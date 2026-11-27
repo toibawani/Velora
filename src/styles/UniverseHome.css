@@ -1,150 +1,117 @@
 /* ==========================================================================
-   UniverseHome — a warm editorial knowledge atlas
-   Cream paper, espresso type, soft cards. The utility class names stay in JSX
-   so the visual contract is visible; this stylesheet supplies their behavior.
+   UniverseHome.css — Squared Paper-and-Ink Workspace & Atlas Directory
    ========================================================================== */
 
-.universe-home,
-.universe-home.min-h-screen {
+.universe-home {
   min-height: 100vh;
-  /* Flat paper. Two large radial washes used to warm the top corners of every
-     visit; at 900px they read as a gradient, not as light, and a reference book
-     does not have one. The cream itself is the identity. */
   background: var(--bg-primary);
   color: var(--text-primary);
   font-family: var(--font-body);
 }
 
-.universe-home * { box-sizing: border-box; }
-.universe-home p { color: inherit; max-width: none; }
+.universe-home * {
+  box-sizing: border-box;
+}
 
 .universe-home button,
-.universe-home input {
+.universe-home input,
+.universe-home textarea {
   font: inherit;
 }
 
-.universe-home button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  cursor: pointer;
-}
-
-/* Solid warm-paper header — no backdrop-filter, no transparency */
-.uh-header--paper {
-  background: var(--bg-tertiary);
-}
-
-/* Legacy utility stubs kept so stale className strings do not crash */
-.universe-home .bg-\[--bg-tertiary\]\/85 {
-  background: var(--bg-tertiary);
-}
-
-.universe-home .backdrop-blur-md {
-  /* intentionally empty: backdrop-blur removed from editorial design */
-}
-
-.universe-home .border-b { border-bottom-style: solid; }
-.universe-home .border-\[\#3E2718\]\/10 { border-color: var(--border-default); }
-.universe-home .font-serif { font-family: var(--font-display); }
-.universe-home .text-2xl { font-size: clamp(1.5rem, 2.6vw, 2rem); }
-.universe-home .font-light { font-weight: 460; }
-.universe-home .tracking-wide { letter-spacing: -0.035em; }
-.universe-home .text-\[\#2C2118\] { color: var(--text-primary); }
-.universe-home .text-\[\#FFF8F1\] { color: var(--inverse-text); }
-.universe-home .bg-\[\#FFF9F1\] { background: var(--bg-elevated); }
-.universe-home .rounded-3xl { border-radius: var(--radius-2xl); }
-.universe-home .rounded-full { border-radius: var(--radius-full); }
-.universe-home .p-6 { padding: var(--space-6); }
-.universe-home .px-5 { padding-left: var(--space-5) !important; padding-right: var(--space-5) !important; }
-.universe-home .py-2\.5 { padding-top: var(--space-3) !important; padding-bottom: var(--space-3) !important; }
-.universe-home .transition-all { transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease; }
-.universe-home .hover\:border-\[\#8C4A2F\]\/40:hover { border-color: var(--accent-line); }
-.universe-home .bg-\[\#8C4A2F\] { background: var(--accent-primary) !important; color: var(--accent-contrast) !important; }
-.universe-home .hover\:bg-\[\#6E3822\]:hover { background: var(--accent-primary-hover) !important; }
-.universe-home .font-medium { font-weight: var(--weight-semibold); }
-.universe-home .shadow-lg { box-shadow: 0 14px 30px var(--shadow-color); }
+/* ==================== Header ==================== */
 
 .uh-header {
-  min-height: 60px;
-  padding: 0 2vw;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: var(--space-6);
   position: sticky;
   top: 0;
-  z-index: 80;
-  border-bottom: 1px solid var(--border-subtle);
+  z-index: var(--z-sticky);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-5);
+  min-height: 64px;
+  padding: 0 clamp(1.25rem, 3vw, 2.5rem);
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-default);
 }
 
 .uh-brand {
-  justify-self: start;
-  padding: 0 !important;
-  background: transparent !important;
-  color: var(--text-primary) !important;
-  border: 0 !important;
-  box-shadow: none !important;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
   text-align: left;
-  border-radius: 0 !important;
+  cursor: pointer;
 }
 
-.uh-brand:hover { background: transparent !important; box-shadow: none !important; transform: none; }
 .uh-brand-mark {
-  width: 42px;
-  height: 42px;
   display: grid;
   place-items: center;
-  border-radius: var(--radius-lg);
-  background: var(--inverse-surface);
-  color: var(--inverse-text);
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--band-ink);
+  color: var(--band-ink-text);
   font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: var(--weight-semibold);
+  font-size: 1.125rem;
+  font-weight: 600;
 }
-.uh-brand > span:last-child { display: grid; gap: var(--space-1); }
+
+.uh-brand > span:last-child {
+  display: grid;
+  gap: 1px;
+}
+
 .uh-brand strong {
   font-family: var(--font-display);
-  font-size: 0.95rem;
-  font-weight: var(--weight-semibold);
+  font-size: 0.9375rem;
+  font-weight: 600;
   letter-spacing: 0.16em;
+  line-height: 1.1;
 }
-.uh-brand small { color: var(--text-tertiary); font-size: 0.72rem; font-style: italic; letter-spacing: 0; }
 
-/* Navigation reads as a row of links on the header, not as a floating pill
-   inside a floating pill. The active item is marked with weight and a hairline
-   under it, which is what a tab in a reference site looks like. */
+.uh-brand small {
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  line-height: 1.1;
+}
+
 .uh-nav-links {
   justify-self: center;
   display: flex;
   align-items: center;
   gap: var(--space-1);
-  padding: 0;
-  background: transparent;
-  border: 0;
 }
 
 .uh-nav-item {
   position: relative;
-  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
   padding: 0 var(--space-3);
-  background: transparent;
-  color: var(--text-secondary);
   border: 0;
   border-radius: var(--radius-sm);
-  font-size: 0.875rem;
-  letter-spacing: 0.005em;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-weight: 500;
+  cursor: pointer;
 }
 
 .uh-nav-item:hover {
+  background: var(--bg-hover);
   color: var(--text-primary);
-  background: var(--bg-tertiary);
 }
 
 .uh-nav-item.active {
   color: var(--text-primary);
-  background: transparent;
   font-weight: 600;
 }
 
@@ -153,1297 +120,131 @@
   position: absolute;
   left: var(--space-3);
   right: var(--space-3);
-  bottom: 3px;
+  bottom: 4px;
   height: 2px;
-  border-radius: 1px;
   background: var(--accent-primary);
-}
-
-.uh-header-actions { justify-self: end; display: flex; align-items: center; gap: var(--space-3); }
-.uh-user-greeting { max-width: 190px; overflow: hidden; color: var(--text-secondary); font-size: 0.875rem; text-overflow: ellipsis; white-space: nowrap; }
-.uh-icon-button {
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  background: transparent;
-  color: var(--text-secondary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.uh-icon-button:hover {
-  background: var(--bg-tertiary);
-  color: var(--text-primary);
-}
-.uh-icon-button:hover { background: var(--bg-tertiary); color: var(--text-primary); }
-
-.uh-main {
-  width: min(100% - 2rem, 1120px);
-  margin: 0 auto;
-  padding: clamp(1.75rem, 3.5vw, 2.75rem) 0 4rem;
-}
-
-/* The hero is a page header, not a landing page. It used to run to six and a
-   half rem of display type across four lines, which pushed the first thing
-   anyone can act on - the atlas itself - below the fold on a laptop. */
-.uh-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(240px, 0.6fr);
-  gap: clamp(1.5rem, 3vw, 3rem);
-  align-items: start;
-  padding: 0 0 clamp(2rem, 4vw, 3rem);
-}
-
-.uh-eyebrow {
-  margin: 0 0 var(--space-3);
-  color: var(--accent-primary) !important;
-  font-family: var(--font-body);
-  font-size: 0.78rem;
-  font-weight: 650;
-  font-style: italic;
-  letter-spacing: 0.04em;
-  text-transform: none;
-}
-
-.uh-hero h1 {
-  max-width: 22ch;
-  margin: 0;
-  color: var(--text-primary);
-  font-family: var(--font-display);
-  /* One display step for every hero in the book. The atlas used to cap its own
-     headline at 45px, so the screen a reader starts on had a smaller title than
-     the cover and read as a section of it rather than its own page. */
-  font-size: var(--text-display);
-  overflow-wrap: anywhere;
-  font-weight: 550;
-  letter-spacing: -0.022em;
-  line-height: 1.12;
-}
-
-.uh-lede {
-  max-width: 34rem;
-  margin: var(--space-4) 0 0;
-  color: var(--text-secondary) !important;
-  font-size: 1.02rem;
-  line-height: 1.6;
-}
-
-.uh-hero-actions { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-6); flex-wrap: wrap; }
-.uh-hero-actions > span { color: var(--text-tertiary); font-size: 0.875rem; }
-
-/* One filled button on the page, because there is one primary action on it. */
-.universe-home .uh-primary {
-  min-height: 40px;
-  padding: 0 var(--space-4);
-  background: var(--accent-primary);
-  color: var(--accent-contrast);
-  border: 1px solid var(--accent-primary);
-  border-radius: var(--radius-sm);
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.universe-home .uh-primary:hover {
-  background: var(--accent-primary-hover);
-  border-color: var(--accent-primary-hover);
-}
-
-.uh-hero-index {
-  padding: var(--space-5);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
-}
-.uh-index-label { color: var(--text-tertiary); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
-.uh-hero-index dl { display: grid; gap: 0; margin: var(--space-3) 0 var(--space-2); }
-.uh-hero-index dl div { display: flex; align-items: baseline; justify-content: space-between; padding: var(--space-3) 0; border-bottom: 1px solid var(--border-subtle); }
-.uh-hero-index dt { color: var(--text-secondary); font-size: 0.95rem; }
-.uh-hero-index dd { margin: 0; color: var(--text-primary); font-family: var(--font-display); font-size: 1.35rem; font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
-.uh-hero-index > p:last-child { margin: var(--space-3) 0 0; color: var(--text-tertiary); font-size: 0.78rem; }
-
-.uh-atlas-section { scroll-margin-top: var(--space-16); }
-.uh-section-heading-row {
-  display: grid;
-  /* minmax(0, ...) rather than a 240px floor: at 320px the fixed floor kept the
-     row in two columns and pushed the right-hand paragraph past the edge. A
-     grid track that cannot shrink below its content is not responsive. */
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.7fr);
-  gap: var(--space-10);
-  align-items: end;
-  padding: 0 0 var(--space-6);
-}
-.uh-section-heading-row .uh-eyebrow { margin-bottom: var(--space-2); }
-.uh-section-heading-row h2 {
-  margin: 0;
-  color: var(--text-primary);
-  font-family: var(--font-display);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-}
-.uh-section-heading-row > p { margin: 0 0 var(--space-1); color: var(--text-secondary); font-size: 1.02rem; line-height: 1.6; overflow-wrap: anywhere; }
-
-.uh-search-wrap { position: relative; margin: var(--space-2) 0 var(--space-5); display: flex; align-items: center; }
-.uh-search-wrap > svg { position: absolute; left: 1.15rem; z-index: 2; color: var(--text-tertiary); pointer-events: none; }
-.uh-search-wrap input {
-  width: 100%;
-  min-height: 44px;
-  padding: 0 var(--space-10);
-  color: var(--text-primary);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-md);
-  outline: none;
-  font-size: 0.95rem;
-}
-.uh-search-wrap input::placeholder { color: var(--text-tertiary); }
-.uh-search-wrap input:focus { border-color: var(--accent-primary); box-shadow: 0 0 0 3px var(--accent-soft); }
-.uh-search-wrap > button {
-  position: absolute;
-  right: 0.7rem;
-  width: 38px;
-  height: 38px;
-  padding: 0 !important;
-  background: transparent !important;
-  color: var(--text-secondary) !important;
-  border-radius: var(--radius-full) !important;
-  box-shadow: none !important;
-}
-
-.uh-search-results {
-  position: absolute;
-  inset: calc(100% + 0.55rem) 0 auto;
-  z-index: 60;
-  padding: var(--space-2);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-2xl);
-  box-shadow: 0 22px 50px var(--shadow-color);
-}
-.uh-search-results > p { margin: 0; padding: var(--space-2) var(--space-3) var(--space-3); color: var(--text-tertiary); font-size: 0.78rem; font-style: italic; }
-.uh-search-results button {
-  width: 100%;
-  justify-content: space-between;
-  gap: var(--space-4);
-  padding: var(--space-3) var(--space-3) !important;
-  background: transparent !important;
-  color: var(--text-primary) !important;
-  border-radius: var(--radius-lg) !important;
-  box-shadow: none !important;
-  text-align: left;
-}
-.uh-search-results button:hover { background: var(--bg-primary) !important; box-shadow: none !important; transform: none; }
-.uh-search-results button span { color: var(--text-primary); font-size: 1rem; }
-.uh-search-results button small { color: var(--text-tertiary); font-size: 0.78rem; }
-
-.uh-atlas-grid {
-  display: grid;
-  grid-template-columns: 250px minmax(0, 1fr);
-  min-height: 640px;
-  background: var(--bg-glass);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-3xl);
-  overflow: hidden;
-}
-
-/*
- * The indexed variant drops the fixed minimum height.
- *
- * The old grid reserved 640px because the card stack inside it was tall. An
- * index has no such floor: it is as long as the content and no longer. Left
- * alone, the reservation made every field - including Literature's 92 topics -
- * sit in a scroll box inside a panel that was already scrolling, which is two
- * nested scrollers and a lot of wasted space.
- */
-.uh-atlas-indexed { min-height: 0; }
-
-/* The key above the index: what the two markers mean. */
-.uh-index-key {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-6);
-  margin: 0 0 var(--space-6);
-  padding-bottom: var(--space-3);
-  border-bottom: 1px solid var(--border-subtle);
-  color: var(--text-tertiary);
-  font-size: 0.8rem;
-}
-.uh-key-item {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-/* The key reuses the entry's marker classes, so the dot and label sit at the
-   same size the reader will meet on every line below. */
-.uh-key-item .aix-marker { font-size: 0.8rem; }
-.uh-key-item .aix-marker-text { font-size: 0.8rem; }
-
-.uh-field-rail { padding: var(--space-5) var(--space-3) var(--space-6); background: var(--bg-tertiary); }
-.uh-field-panel { min-width: 0; padding: var(--space-8) var(--space-6) var(--space-8); }
-.uh-field-header {
-  display: grid;
-  grid-template-columns: minmax(180px, 0.7fr) 1fr;
-  gap: var(--space-6);
-  align-items: end;
-  margin-bottom: var(--space-6);
-}
-.uh-field-header .uh-eyebrow { margin-bottom: var(--space-1); }
-.uh-field-header h3 {
-  margin: 0;
-  color: var(--text-primary);
-  font-family: var(--font-display);
-  font-size: clamp(2.6rem, 5vw, 4.4rem);
-  font-weight: var(--weight-semibold);
-  letter-spacing: -0.045em;
-  line-height: 0.94;
-}
-.uh-field-header > p { max-width: 34rem; margin: 0 0 var(--space-2); color: var(--text-secondary); font-size: 1.02rem; line-height: 1.6; }
-
-/*
- * Three children now: the description block, the coverage line, and the button.
- * The coverage line is placed in the button's column and the button stays on the
- * row below it, so the grid reads as "what this is / how much exists / open it"
- * rather than pushing the description off to one side.
- */
-.uh-topic-preview {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--space-4) var(--space-8);
-  align-items: center;
-  /* It sits above the index now, not after it. At the old position the panel
-     was 3,400px below the topic a reader had just tapped, so a tap looked
-     like nothing happened. */
-  margin: var(--space-6) 0;
-  padding: var(--space-6) var(--space-6);
-  background: var(--inverse-surface);
-  color: var(--inverse-text);
-  border-radius: var(--radius-2xl);
-}
-.uh-topic-preview .uh-eyebrow { color: var(--inverse-text) !important; }
-.uh-breadcrumbs { margin: 0 0 var(--space-3) !important; color: var(--inverse-text) !important; font-size: 0.84rem; font-style: italic; letter-spacing: 0; text-transform: none; }
-.uh-breadcrumbs span { margin: 0 var(--space-1); color: var(--inverse-text); }
-.uh-topic-preview h2 {
-  margin: 0;
-  color: var(--inverse-text);
-  font-family: var(--font-display);
-  font-size: clamp(2.2rem, 4.5vw, 3.8rem);
-  font-weight: var(--weight-semibold);
-  letter-spacing: -0.04em;
-  line-height: 0.98;
-}
-.uh-topic-preview > div > p:last-child { max-width: 40rem; margin: var(--space-3) 0 0; color: var(--inverse-text); font-size: 1rem; line-height: 1.6; }
-
-/*
- * The coverage count. It sits above the button in the same column, and is
- * allowed to wrap: "Literature: 0 of 92 topics written" is a long string for a
- * 375px screen and a nowrap rule here would reintroduce horizontal overflow.
- */
-.uh-coverage {
-  grid-column: 2;
-  margin: 0;
-  max-width: 22rem;
-  color: var(--inverse-text);
-  font-size: 0.84rem;
-  line-height: 1.45;
-  opacity: 0.82;
-}
-.uh-coverage strong { font-weight: var(--weight-semibold); }
-
-.uh-topic-preview > button { grid-column: 2; min-height: 48px; white-space: nowrap; background: var(--inverse-text) !important; color: var(--inverse-surface) !important; }
-.uh-topic-preview > button:hover { background: var(--inverse-text) !important; }
-
-@media (max-width: 720px) {
-  .uh-coverage,
-  .uh-topic-preview > button { grid-column: 1 / -1; max-width: none; }
-  .uh-topic-preview > button { width: 100%; }
-}
-
-.uh-method-section { display: grid; grid-template-columns: minmax(220px, 0.7fr) 1.3fr; gap: var(--space-10); padding: var(--space-16) var(--space-1) 0; }
-.uh-method-section h2 { max-width: 12ch; margin: 0; color: var(--text-primary); font-family: var(--font-display); font-weight: var(--weight-semibold); letter-spacing: -0.04em; line-height: 1.02; }
-.uh-method-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
-.uh-method-grid article {
-  padding: var(--space-5) var(--space-4) var(--space-5);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-2xl);
-}
-.uh-method-grid article > span { color: var(--accent-primary); font-family: var(--font-display); font-size: 0.95rem; font-style: italic; }
-.uh-method-grid h3 { margin: var(--space-6) 0 var(--space-2); color: var(--text-primary); font-family: var(--font-display); font-size: 1.25rem; font-weight: var(--weight-semibold); }
-.uh-method-grid p { margin: 0; color: var(--text-secondary); font-size: 0.95rem; line-height: 1.55; }
-
-.uh-footer {
-  width: min(100% - 2rem, 1180px);
-  margin: 0 auto;
-  padding: var(--space-2) 0 var(--space-10);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: var(--text-tertiary);
-}
-.uh-footer span { color: var(--text-tertiary); font-family: var(--font-display); font-size: 0.82rem; font-weight: 600; letter-spacing: 0.16em; }
-.uh-footer p { margin: 0; font-family: var(--font-display); font-size: 0.95rem; font-style: italic; color: var(--text-secondary); }
-
-.universe-home :focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 3px; }
-
-@media (max-width: 1050px) {
-  .uh-header { grid-template-columns: auto 1fr auto; }
-  .uh-user-greeting { display: none; }
-  .uh-hero { grid-template-columns: 1fr; gap: var(--space-6); }
-  .uh-hero h1 { max-width: 14ch; }
-  .uh-hero-index { max-width: 420px; }
-  .uh-atlas-grid { grid-template-columns: 210px minmax(0, 1fr); }
-  .uh-field-panel { padding: var(--space-6) var(--space-4) var(--space-6); }
-  .uh-method-section { grid-template-columns: 1fr; gap: var(--space-6); }
-  .uh-method-section h2 { max-width: none; }
-}
-
-@media (max-width: 768px) {
-  .uh-header { min-height: 68px; padding: 0 var(--space-4); grid-template-columns: 1fr auto; }
-  .uh-nav-links { display: none !important; }
-  /* Three theme segments plus the logout button left about 180px for a
-     42px mark and two lines of wordmark, so the brand wrapped under the
-     controls at 375px. The theme also lives in Settings, which is where the
-     phone navigation already sends people. */
-  .uh-header-actions .theme-toggle { display: none; }
-  .uh-main { width: min(100% - 1.4rem, 1180px); padding-top: var(--space-8); }
-  .uh-hero { padding-bottom: var(--space-10); }
-  /* The hero keeps the display token's 56px floor on a phone: at 18px body
-     type that is 3.1x, which is the ratio the brief asks for. It wraps rather
-     than shrinking. */
-  .uh-hero h1 { max-width: none; }
-  .uh-section-heading-row { grid-template-columns: 1fr; gap: var(--space-3); }
-  .uh-atlas-grid { display: block; min-height: 0; border-radius: var(--radius-2xl); }
-  /* The thumb-index goes horizontal on a phone. The rail-specific rules that
-     used to live here are gone with the rail; .aix-tabs carries its own
-     responsive treatment in AtlasIndex.css so the two stay in one place. */
-  .uh-field-panel { padding: var(--space-5) var(--space-4) var(--space-5); }
-  .uh-field-header { grid-template-columns: 1fr; gap: var(--space-3); }
-  .uh-topic-preview { grid-template-columns: 1fr; padding: var(--space-5) var(--space-4); }
-  .uh-topic-preview > button { justify-self: start; }
-  .uh-method-grid { grid-template-columns: 1fr; }
-  .uh-footer { align-items: flex-start; gap: var(--space-1); flex-direction: column; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .universe-home * { scroll-behavior: auto !important; transition: none !important; }
-}
-
-/* ---- Today's question & resume cards (daily return hook) ---- */
-.uh-card-section {
-  padding: 0 3vw var(--space-10);
-}
-
-.uh-card-row {
-  display: flex;
-  gap: var(--space-5);
-  flex-wrap: wrap;
-  margin-top: var(--space-6);
-}
-
-.uh-card-row--return {
-  justify-content: flex-start;
-}
-
-.uh-card {
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  background: var(--bg-elevated);
-  padding: var(--space-4) var(--space-5);
-  min-width: 260px;
-  /* Capped, because a single card in a flex row used to stretch to the full
-     1120px page width and leave one sentence in a band of empty paper. */
-  flex: 0 1 420px;
-  max-width: 520px;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  box-shadow: var(--shadow-md);
-  transition: box-shadow 0.2s ease, border-color 0.2s ease;
-}
-
-.uh-card--today {
-  border-color: var(--accent-line);
-  background: var(--bg-tertiary);
-}
-
-.uh-card--resume {
-  border-color: var(--border-default);
-}
-
-.uh-card-eyebrow {
-  margin: 0;
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-}
-
-.uh-card h2 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 500;
-  line-height: 1.4;
-  color: var(--text-primary);
-}
-
-.uh-card-subject {
-  margin: 0;
-  font-size: 0.8rem;
-  color: var(--text-secondary);
-}
-
-.uh-card-answer {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.55;
-  color: var(--text-primary);
-}
-
-.uh-card-hint {
-  margin: 0;
-  font-size: 0.85rem;
-  font-style: italic;
-  color: var(--text-secondary);
-}
-
-.uh-card-reveal,
-.uh-card-lookup,
-.uh-card-resume {
-  margin-top: var(--space-1);
-  min-height: 34px;
-  padding: 0 var(--space-3);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-sm);
-  background: var(--bg-primary);
-  color: var(--text-primary);
-  font-size: 0.85rem;
-}
-
-.uh-card-reveal:hover,
-.uh-card-lookup:hover,
-.uh-card-resume:hover {
-  border-color: var(--accent-primary);
-}
-
-.uh-card-lookup,
-.uh-card-resume {
-  width: fit-content;
-  align-self: flex-start;
-  background: transparent;
-  border-color: var(--border-strong);
-  color: var(--text-primary);
-  font-weight: 600;
-}
-
-.uh-resume-bar {
-  width: 100%;
-  max-width: 220px;
-  height: 4px;
-  margin-top: var(--space-3);
-  border-radius: var(--radius-full);
-  background: var(--bg-tertiary);
-  overflow: hidden;
-}
-
-.uh-resume-fill {
-  display: block;
-  height: 100%;
-  background: var(--accent-primary);
-  border-radius: inherit;
-}
-
-.uh-resume-percent {
-  margin: var(--space-1) 0 0;
-  font-size: 0.75rem;
-  color: var(--text-tertiary);
-  font-variant-numeric: tabular-nums;
-}
-
-.uh-card-lookup:hover,
-.uh-card-resume:hover {
-  background: var(--accent-primary);
-  color: var(--bg-primary);
-}
-
-@media (max-width: 768px) {
-  .uh-card-section { padding: 0 var(--space-4) var(--space-8); }
-  .uh-card-row { gap: var(--space-4); }
-}
-
-.uh-card {
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  background: var(--bg-elevated);
-  padding: var(--space-4) var(--space-5);
-  min-width: 260px;
-  /* Capped, because a single card in a flex row used to stretch to the full
-     1120px page width and leave one sentence in a band of empty paper. */
-  flex: 0 1 420px;
-  max-width: 520px;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  box-shadow: var(--shadow-md);
-  transition: box-shadow 0.2s ease, border-color 0.2s ease;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* ==========================================================================
-   Collection pass — the atlas as a spread
-   --------------------------------------------------------------------------
-   The rules below replace the page's original card-and-panel rhythm. They are
-   appended rather than folded into the blocks above because that whole file is
-   organised by component; this block is organised by composition, and it is
-   easier to read one page's new arrangement in one place than to hunt for nine
-   edited rules.
-
-   What changed in kind: the hero is a statement column against a pigment index
-   panel rather than two cards side by side; the search field is a hairline
-   rule rather than a boxed input; the method section lost its card borders and
-   became three ruled columns. Nothing here adds a shadow.
-   ========================================================================== */
-
-.uh-main {
-  width: min(100% - 2rem, 1180px);
-  padding-top: clamp(2rem, 4vw, 3.5rem);
-}
-
-/* ---- Hero ---- */
-
-.uh-hero {
-  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.62fr);
-  gap: clamp(1.75rem, 4vw, 3.5rem);
-  align-items: end;
-  padding-bottom: clamp(2.5rem, 5vw, 4rem);
-}
-
-.uh-hero h1 {
-  max-width: 20ch;
-  margin-top: var(--space-5);
-  font-size: var(--text-display);
-  overflow-wrap: anywhere;
-  font-weight: 600;
-  font-variation-settings: 'SOFT' 0, 'WONK' 1, 'opsz' 96;
-  letter-spacing: -0.032em;
-  line-height: 0.98;
-}
-
-.uh-hero h1 em {
-  font-style: italic;
-  font-weight: 400;
-}
-
-.uh-lede {
-  max-width: 38ch;
-  margin-top: var(--space-5);
-  font-family: var(--font-body);
-  font-size: 1.0625rem;
-  line-height: 1.62;
-}
-
-.uh-hero-actions {
-  margin-top: var(--space-8);
-}
-
-.universe-home .uh-primary {
-  min-height: 46px;
-  padding: 0 var(--space-6);
-  border-radius: var(--radius-full);
-  font-size: var(--text-ui);
-}
-
-.universe-home .uh-primary:hover {
-  transform: translateY(-1px);
-}
-
-/* The pigment panel. It is the one warm block on the page, so the eye lands on
-   the numbers before it reads the headline — which is the order a cover wants. */
-.uh-hero-index {
-  padding: clamp(1.25rem, 2.2vw, 1.75rem);
-  border: 0;
-  border-radius: var(--radius-3xl);
-  background: var(--field-butter);
-  color: var(--field-butter-ink);
-}
-
-.uh-hero-index dt,
-.uh-hero-index dd,
-.uh-hero-index .uh-index-label,
-.uh-hero-index .uh-index-path {
-  color: inherit;
-}
-
-.uh-index-label {
-  margin-bottom: var(--space-4);
-  font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  opacity: 0.75;
-}
-
-.uh-hero-index dl {
-  margin: 0;
-}
-
-.uh-hero-index dl div {
-  padding: var(--space-3) 0;
-  border-bottom: 1px solid currentColor;
-}
-
-.uh-hero-index dl div:first-child {
-  border-top: 1px solid currentColor;
-}
-
-.uh-hero-index dt {
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  opacity: 0.85;
-}
-
-.uh-hero-index dd {
-  font-size: 1.9rem;
-  line-height: 1;
-}
-
-.uh-hero-index > .uh-index-path {
-  margin-top: var(--space-4);
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  letter-spacing: 0.02em;
-  opacity: 0.7;
-}
-
-/* ---- Section headers ---- */
-
-.uh-section-heading-row {
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.65fr);
-  gap: var(--space-8);
-  padding-bottom: var(--space-5);
-  border-bottom: 1px solid var(--border-default);
-  margin-bottom: var(--space-6);
-}
-
-.uh-section-heading-row h2 {
-  font-size: clamp(1.7rem, 2.8vw, 2.35rem);
-  font-weight: 600;
-  letter-spacing: -0.022em;
-  line-height: 1.08;
-}
-
-.uh-section-heading-row > p {
-  font-family: var(--font-sans);
-  font-size: 0.9375rem;
-  line-height: 1.55;
-}
-
-/* ---- Search as a rule, not a box ---- */
-
-.uh-search-wrap {
-  margin: var(--space-2) 0 var(--space-6);
-  border-bottom: 1px solid var(--border-strong);
-  transition: border-color var(--duration-fast) var(--ease-standard);
-}
-
-.uh-search-wrap:focus-within {
-  border-color: var(--text-primary);
-}
-
-.uh-search-wrap > svg {
-  left: 0;
-}
-
-.uh-search-wrap input {
-  padding: var(--space-4) var(--space-8) var(--space-4) var(--space-8);
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  font-family: var(--font-display);
-  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
-  font-weight: 500;
-}
-
-.uh-search-wrap input:focus {
-  box-shadow: none;
-  border-color: transparent;
-}
-
-.uh-search-wrap > button {
-  right: 0;
-}
-
-/* ---- Topic preview: the dark plate ---- */
-
-.uh-topic-preview {
-  padding: clamp(1.75rem, 3.2vw, 2.75rem);
-  border-radius: var(--radius-3xl);
-  margin: var(--space-8) 0 clamp(2rem, 4vw, 3rem);
-}
-
-.uh-topic-preview h2 {
-  font-size: clamp(2.4rem, 5.5vw, 4.4rem);
-  letter-spacing: -0.038em;
-  line-height: 0.92;
-}
-
-.uh-topic-preview .uh-eyebrow {
-  margin-bottom: var(--space-4);
-  font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  font-style: normal;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  opacity: 0.7;
-}
-
-.uh-breadcrumbs {
-  margin-bottom: var(--space-4) !important;
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-style: normal;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  opacity: 0.65;
-}
-
-.uh-topic-preview > button {
-  border-radius: var(--radius-full);
-  min-height: 46px;
-  padding: 0 var(--space-6);
-  font-family: var(--font-sans);
-  font-weight: 600;
-}
-
-/* ---- Method: three ruled columns ---- */
-
-.uh-method-section {
-  grid-template-columns: minmax(200px, 0.62fr) 1.38fr;
-  gap: clamp(2rem, 5vw, 4rem);
-  padding-top: clamp(3rem, 7vw, 5rem);
-  border-top: 1px solid var(--border-default);
-  margin-top: clamp(2rem, 5vw, 4rem);
-}
-
-.uh-method-section h2 {
-  max-width: 11ch;
-  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
-  letter-spacing: -0.03em;
-  line-height: 0.98;
-}
-
-.uh-method-grid {
-  gap: clamp(1.25rem, 2.5vw, 2.25rem);
-}
-
-.uh-method-grid article {
-  padding: var(--space-4) 0 0;
-  background: transparent;
-  border: 0;
-  border-top: 1px solid var(--border-default);
-  border-radius: 0;
-}
-
-.uh-method-grid article > .vl-numeral {
-  font-size: 0.8125rem;
-  letter-spacing: 0.04em;
-}
-
-.uh-method-grid h3 {
-  margin: var(--space-8) 0 var(--space-2);
-  font-size: 1.1875rem;
-}
-
-.uh-method-grid p {
-  font-family: var(--font-sans);
-  font-size: 0.9375rem;
-  line-height: 1.55;
-}
-
-/* ---- Footer ---- */
-
-.uh-footer {
-  border-top: 1px solid var(--border-default);
-  padding-top: var(--space-5);
-  margin-top: var(--space-10);
-}
-
-@media (max-width: 900px) {
-  .uh-hero {
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-  }
-
-  .uh-hero-index {
-    max-width: 30rem;
-  }
-
-  .uh-method-section {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .uh-method-section h2 {
-    max-width: 18ch;
-  }
-}
-
-/* ==========================================================================
-   The daily return — two pigment plates
-   --------------------------------------------------------------------------
-   The question and the resumable lesson were two light cards of different
-   widths in a flex row, which is the shape of a dashboard. They are now two
-   equal plates of pigment: clay for the question, lilac for the place you left
-   off, with the type inside inheriting each plate's own ink.
-   ========================================================================== */
-
-.uh-card-section {
-  padding: 0;
-  margin: clamp(2rem, 4vw, 3rem) 0 clamp(2.5rem, 5vw, 4rem);
-}
-
-.uh-return-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-4);
-  padding-bottom: var(--space-3);
-  margin-bottom: var(--space-5);
-  border-bottom: 1px solid var(--border-default);
-}
-
-.uh-return-date {
-  color: var(--text-tertiary);
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-}
-
-.uh-card-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: var(--space-4);
-  margin-top: 0;
-}
-
-.uh-card {
-  min-width: 0;
-  max-width: none;
-  flex: none;
-  border: 0;
-  border-radius: var(--radius-3xl);
-  box-shadow: none;
-  /* The plate behind it supplies the ground, so the card must not paint one. */
-  background: transparent;
-  padding: clamp(1.5rem, 2.4vw, 2rem);
-  gap: var(--space-4);
-  justify-content: space-between;
-}
-
-/* The plate supplies its own ground. Only the old light-theme card edges are
-   removed here, so `.vl-field--clay` and `.vl-field--lilac` can paint. */
-.uh-card--today,
-.uh-card--resume {
-  border: 0;
-}
-
-/* Doubled class on purpose: `.uh-card`'s own reset and `.vl-field--clay` have
-   the same specificity, and this file loads after the shared layer, so a single
-   class here would win and leave the plate paint-less. */
-.uh-card.vl-field--clay {
-  background: var(--field-clay);
-  color: var(--field-clay-ink);
-}
-
-.uh-card.vl-field--lilac {
-  background: var(--field-lilac);
-  color: var(--field-lilac-ink);
-}
-
-.uh-card-body {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-3);
-}
-
-.uh-card-eyebrow {
-  font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  opacity: 0.7;
-}
-
-.uh-card h2 {
-  max-width: 24ch;
-  font-size: clamp(1.35rem, 2vw, 1.75rem);
-  font-weight: 600;
-  letter-spacing: -0.018em;
-  line-height: 1.16;
-}
-
-.uh-card-subject {
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  opacity: 0.7;
-}
-
-.uh-card-answer,
-.uh-card-hint {
-  font-family: var(--font-body);
-  font-size: 1rem;
-  line-height: 1.6;
-}
-
-.uh-card-hint {
-  font-style: italic;
-  opacity: 0.75;
-}
-
-.uh-card .uh-card-reveal {
-  margin-top: var(--space-2);
-  min-height: 38px;
-  padding: 0 var(--space-4);
-  border: 1px solid currentColor;
-  border-radius: var(--radius-full);
-  background: transparent;
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-.uh-card .uh-card-reveal:hover {
-  background: var(--field-ink);
-  border-color: var(--field-ink);
-  color: var(--field-ink-text);
-}
-
-.uh-card .uh-card-lookup {
-  align-self: flex-start;
-  margin-top: var(--space-1);
-  font-size: 0.8125rem;
-}
-
-.uh-resume-bar {
-  max-width: 100%;
-  height: 3px;
-  margin-top: var(--space-4);
-  background: var(--field-tint);
-}
-
-.uh-resume-fill {
-  background: currentColor;
-}
-
-.uh-resume-percent {
-  font-family: var(--font-sans);
-  font-size: 0.71875rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  opacity: 0.72;
-}
-
-/* The one solid slab in the plate. It was drawing as a bordered outline on a
-   light ground; on pigment the action has to be the darkest object in the
-   block, so it takes the ink role and the label takes the ink's paper. */
-.uh-card .uh-card-resume {
-  align-self: flex-start;
-  min-height: 42px;
-  padding: 0 var(--space-5);
-  border: 1px solid var(--field-ink);
-  border-radius: var(--radius-full);
-  background: var(--field-ink);
-  color: var(--field-ink-text);
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-.uh-card .uh-card-resume:hover {
-  background: var(--field-ink);
-  color: var(--field-ink-text);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-1px);
-}
-
-.uh-card .uh-card-resume svg {
-  color: inherit;
-}
-
-/* ---- Header at laptop widths ----
-   The greeting, the theme lozenge and the forget control together were wider
-   than the header's last grid column, which is why "Welcome, Toiba" rendered as
-   "Welcome, T…". The greeting is the only one of the three that is decoration,
-   so it is the one that goes. */
-@media (max-width: 1500px) {
-  .uh-user-greeting {
-    display: none;
-  }
 }
 
 .uh-header-actions {
-  gap: var(--space-2);
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
 }
 
-.uh-brand strong {
-  letter-spacing: 0.2em;
+.uh-user-greeting {
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
 }
 
-/* ---- The atlas sheet ----
-   The index used to sit in a translucent glass panel. On paper it reads better
-   as a sheet: one hairline edge, no fill, with the tab column inset from that
-   edge by its own padding rather than by a nested box. */
-.uh-atlas-grid {
-  grid-template-columns: 236px minmax(0, 1fr);
-  background: var(--bg-elevated);
+.uh-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
   border: 1px solid var(--border-default);
-  border-radius: var(--radius-3xl);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
 }
 
-.uh-atlas-grid .aix-tabs {
-  padding: var(--space-4) var(--space-3);
-  border-right: 1px solid var(--border-subtle);
+.uh-icon-button:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
 }
 
-.uh-field-panel {
-  padding: clamp(1.5rem, 3vw, 2.5rem);
+/* ==================== Main Container ==================== */
+
+.uh-main {
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem) clamp(1.25rem, 4vw, 3rem) clamp(5rem, 8vw, 7rem);
 }
 
-.uh-field-header {
-  align-items: start;
-  margin-bottom: var(--space-5);
-}
-
-.uh-field-header h3 {
-  font-size: clamp(2.2rem, 4.4vw, 3.6rem);
-  font-variation-settings: 'SOFT' 0, 'WONK' 1, 'opsz' 96;
-  letter-spacing: -0.035em;
-  line-height: 0.94;
-}
-
-.uh-field-header > p {
-  font-family: var(--font-sans);
-  font-size: 0.9375rem;
-  line-height: 1.6;
-}
-
-.uh-index-key {
-  padding-bottom: var(--space-3);
-  margin-bottom: var(--space-5);
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.uh-field-header .uh-eyebrow {
-  font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  font-style: normal;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-
-@media (max-width: 900px) {
-  .uh-atlas-grid .aix-tabs {
-    border-right: 0;
-    border-bottom: 1px solid var(--border-subtle);
-  }
-}
-
-/* The plate is wide, so its contents sit on a baseline: the question on the
-   left, the way into the dictionary at the bottom right. Stacked in a column,
-   a single plate left two thirds of the clay empty. */
-.uh-card--today {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: var(--space-4) var(--space-6);
-}
-
-.uh-card--today .uh-card-body {
-  grid-column: 1;
-  grid-row: 1;
-}
-
-.uh-card--today > .uh-card-lookup {
-  grid-column: 2;
-  grid-row: 1;
-  align-self: end;
-  margin: 0;
-}
-
-@media (max-width: 780px) {
-  .uh-card--today {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .uh-card--today > .uh-card-lookup {
-    grid-column: 1;
-    grid-row: 2;
-    justify-self: start;
-  }
-}
-
-/* ---- Phone override that has to stay last ----
-   The Collection pass above re-declares .uh-section-heading-row with two
-   columns, and because it comes after the 768px block it beat that block's
-   single-column rule at every width. At 320px the row then kept a 240px second
-   track and pushed its paragraph 51px past the edge. Restated here, at the end
-   of the file, so the phone rule actually wins the cascade. */
-@media (max-width: 768px) {
-  .uh-section-heading-row { grid-template-columns: 1fr; }
-}
-
-/* ==========================================================================
-   The Daily Rabbit Hole and the field shelf
-   --------------------------------------------------------------------------
-   This block replaces the home page's structure, not its palette. The page is
-   still paper and ink with one ember accent, hairline rules and near-square
-   corners; what changed is what is on it and in what order.
-
-   Two layouts live here because "Today" and a field are two screens that share
-   one URL. Today leads with a single card. A field replaces the page with a
-   discipline rail and a topic index, so a tap on a topic opens the content
-   rather than moving a preview panel the reader then has to find.
-   ========================================================================== */
-
-.rh-main,
-.shelf-main {
-  width: min(100% - 2rem, 1120px);
-  padding-top: clamp(2rem, 4vw, 3.25rem);
-}
-
-/* ---- Today: the dateline and the one statement ---- */
+/* ==================== Today Hero & Two-Zone Workspace ==================== */
 
 .rh-dateline {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1);
-  margin: 0 0 var(--space-6);
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--text-primary);
-  color: var(--text-tertiary);
+  margin: 0 0 var(--space-2);
+  color: var(--accent-primary);
   font-family: var(--font-sans);
-  font-size: 0.75rem;
+  font-size: var(--text-micro);
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
 .rh-title {
-  max-width: 18ch;
+  max-width: 24ch;
   margin: 0;
   color: var(--text-primary);
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 6vw, 4.75rem);
+  font-size: clamp(2.1rem, 4.2vw, 3.25rem);
   font-weight: 600;
-  font-variation-settings: 'SOFT' 0, 'WONK' 1, 'opsz' 96;
-  letter-spacing: -0.04em;
-  line-height: 0.95;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
 }
 
 .rh-title em {
   display: block;
-  margin-top: var(--space-2);
+  font-style: normal;
   color: var(--text-secondary);
   font-weight: 400;
-  font-style: italic;
-  letter-spacing: -0.02em;
 }
 
 .rh-intro {
-  max-width: 54ch;
-  margin: var(--space-5) 0 0;
+  max-width: 60ch;
+  margin: var(--space-3) 0 var(--space-8);
   color: var(--text-secondary);
-  font-family: var(--font-reading);
-  font-size: 1.0625rem;
-  line-height: 1.62;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
-/* ---- The day card: one focus, ruled rather than boxed ---- */
+.rh-workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(290px, 0.72fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.rh-side-rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* ---- Daily Rabbit Hole Card ---- */
 
 .rh-day {
-  margin: clamp(2.25rem, 5vw, 3.75rem) 0 0;
-  padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
-  border-top: 1px solid var(--border-default);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
 }
 
 .rh-day-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--space-4);
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
   color: var(--text-tertiary);
   font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-size: var(--text-micro);
   font-weight: 600;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -1452,308 +253,236 @@
 }
 
 .rh-day h2 {
-  max-width: 26ch;
-  margin: var(--space-5) 0 0;
+  margin: var(--space-4) 0 var(--space-2);
   color: var(--text-primary);
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 3.8vw, 3rem);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.04;
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
 .rh-lead {
-  max-width: 52ch;
-  margin: var(--space-3) 0 0;
+  margin: 0 0 var(--space-5);
   color: var(--text-secondary);
-  font-family: var(--font-reading);
-  font-size: 1.125rem;
-  font-style: italic;
-  line-height: 1.55;
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  line-height: 1.6;
 }
 
 .rh-day-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: clamp(1.5rem, 3.5vw, 3rem);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--space-5);
   align-items: start;
-  margin-top: clamp(1.5rem, 3vw, 2.25rem);
 }
 
-.rh-day-figure { grid-column: 2; grid-row: 1; }
-.rh-write { grid-column: 1; grid-row: 1; }
-
-/* ---- The diagram ---- */
-
-.rh-diagram { display: grid; gap: var(--space-4); }
-
-.rh-figure {
-  margin: 0;
-  border: 1px solid var(--border-default);
-  background: var(--bg-elevated);
-}
-
-.rh-figure-svg { display: block; width: 100%; height: auto; }
-
-.rh-grid-line,
-.rh-orbit-guide {
-  fill: none;
-  stroke: var(--border-strong);
-  stroke-width: 0.8;
-}
-
-.rh-orbit-guide { stroke-dasharray: 3 5; }
-.rh-horizon { fill: var(--text-primary); }
-.rh-horizon-ring { fill: none; stroke: var(--accent-primary); stroke-width: 1.2; }
-.rh-mass { fill: var(--text-primary); }
-.rh-probe-path { fill: none; stroke: var(--accent-primary); stroke-width: 1.6; }
-.rh-box { fill: none; stroke: var(--border-strong); stroke-width: 1; }
-.rh-box-split { stroke: var(--border-default); stroke-width: 1; stroke-dasharray: 4 4; }
-.rh-particle { fill: var(--text-secondary); }
-.rh-axis { stroke: var(--border-default); stroke-width: 1; }
-.rh-wave-bar { stroke: var(--text-primary); stroke-width: 2.2; }
-.rh-cave-wall { stroke: var(--text-primary); stroke-width: 2; }
-.rh-fire { fill: var(--accent-primary); }
-.rh-object { fill: none; stroke: var(--text-secondary); stroke-width: 1.5; }
-.rh-shadow { fill: none; stroke: var(--text-tertiary); stroke-width: 2; stroke-dasharray: 3 3; }
-
-.rh-figure-label {
-  fill: var(--text-tertiary);
-  font-family: var(--font-sans);
-  font-size: 10px;
-  letter-spacing: 0.06em;
-}
-
-.rh-controls { display: grid; gap: var(--space-2); }
-
-.rh-controls label,
-.rh-write label {
-  color: var(--text-secondary);
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.rh-controls input[type='range'] {
-  width: 100%;
-  height: 44px;
-  margin: 0;
-  accent-color: var(--accent-primary);
-  background: transparent;
-}
-
-.rh-readout {
-  margin: 0;
-  color: var(--text-secondary);
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.5;
-}
-
-.rh-readout strong { color: var(--text-primary); }
-
-.rh-shake {
-  justify-self: start;
-  min-height: 44px;
+.rh-day-figure {
+  padding: var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
 }
 
 .rh-notice {
-  margin: var(--space-4) 0 0;
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--border-subtle);
+  margin: var(--space-3) 0 0;
   color: var(--text-secondary);
-  font-family: var(--font-reading);
-  font-size: 0.95rem;
-  line-height: 1.55;
-}
-
-.rh-notice strong {
-  color: var(--text-primary);
   font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-/* ---- Writing it back ---- */
-
-.rh-write { display: grid; gap: var(--space-3); align-content: start; }
-
-.rh-write textarea {
-  width: 100%;
-  min-height: 168px;
-  padding: var(--space-4);
-  color: var(--text-primary);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-sm);
-  font-family: var(--font-reading);
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  resize: vertical;
-}
-
-.rh-write textarea::placeholder { color: var(--text-tertiary); }
-.rh-write textarea:focus { border-color: var(--accent-primary); outline: 2px solid var(--accent-primary); outline-offset: 1px; }
-
-.rh-write-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3) var(--space-5);
-}
-
-.rh-save {
-  min-height: 44px;
-  padding: 0 var(--space-5);
-  background: var(--accent-primary);
-  color: var(--accent-contrast);
-  border: 1px solid var(--accent-primary);
-  border-radius: var(--radius-sm);
-  font-family: var(--font-sans);
-  font-size: 0.9375rem;
-  font-weight: 600;
-}
-
-.rh-save:hover:not(:disabled) { background: var(--accent-primary-hover); border-color: var(--accent-primary-hover); }
-.rh-save:disabled { opacity: 0.45; cursor: not-allowed; }
-
-.rh-save-note {
-  min-height: 1.2em;
-  margin: 0;
-  color: var(--text-tertiary);
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   line-height: 1.5;
 }
 
-/* Text links keep a 44px hit area without drawing a box. */
-.rh-textlink {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0;
-  background: none;
-  border: 0;
-  color: var(--text-primary);
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  text-decoration: underline;
-  text-decoration-color: var(--accent-line);
-  text-underline-offset: 4px;
+.rh-write {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
 }
 
-.rh-textlink:hover { text-decoration-color: var(--accent-primary); }
+.rh-write label {
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
 
-/* ---- The dictionary answer, folded away until asked for ---- */
+.rh-write textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.rh-write textarea:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+}
+
+.rh-write-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.rh-save-note {
+  margin: 0;
+  min-height: 1.25rem;
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+}
 
 .rh-compare {
-  margin-top: clamp(1.75rem, 3vw, 2.5rem);
-  border-top: 1px solid var(--border-default);
-  border-bottom: 1px solid var(--border-default);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .rh-compare summary {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  min-height: 52px;
-  cursor: pointer;
+  min-height: 44px;
   color: var(--text-primary);
   font-family: var(--font-sans);
-  font-size: 0.875rem;
+  font-size: var(--text-small);
   font-weight: 600;
-  letter-spacing: 0.02em;
+  cursor: pointer;
 }
-
-.rh-compare summary::marker { color: var(--accent-primary); }
-.rh-compare[open] { padding-bottom: var(--space-5); }
 
 .rh-compare p {
-  max-width: var(--measure);
+  margin: var(--space-2) 0 0;
   color: var(--text-secondary);
-  font-family: var(--font-reading);
-  font-size: 1.0625rem;
-  line-height: 1.65;
-}
-
-.rh-compare .rh-term { margin-top: var(--space-4); color: var(--text-primary); }
-.rh-compare .rh-term strong { font-family: var(--font-display); font-size: 1.25rem; }
-.rh-compare .rh-example { font-style: italic; }
-
-.rh-day-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  margin-top: var(--space-5);
-  color: var(--text-tertiary);
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.rh-day-foot .vl-btn { min-height: 44px; }
-
-/* ---- The notebook ---- */
-
-.rh-notebook {
-  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--text-primary);
-}
-
-.rh-notebook-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-2) var(--space-6);
-}
-
-.rh-notebook-head h2,
-.rh-shelf-head h2 {
-  margin: 0;
-  color: var(--text-primary);
-  font-family: var(--font-display);
-  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-}
-
-.rh-notebook-head p,
-.rh-shelf-head > p {
-  max-width: 46ch;
-  margin: 0;
-  color: var(--text-secondary);
-  font-family: var(--font-sans);
-  font-size: 0.9rem;
-  line-height: 1.55;
-}
-
-.rh-empty {
-  max-width: 62ch;
-  margin: var(--space-5) 0 0;
-  color: var(--text-tertiary);
-  font-family: var(--font-reading);
-  font-size: 1rem;
-  font-style: italic;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
   line-height: 1.6;
 }
 
+.rh-term strong {
+  color: var(--text-primary);
+  margin-right: var(--space-2);
+}
+
+.rh-example {
+  font-style: italic;
+}
+
+.rh-day-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---- Side Rail: Resume + Notebook ---- */
+
+.rh-resume {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+}
+
+.rh-eyebrow {
+  margin: 0 0 var(--space-2);
+  color: var(--accent-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.rh-resume h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.rh-resume-subject {
+  margin: var(--space-1) 0 0;
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.rh-resume-bar {
+  height: 4px;
+  margin-top: var(--space-3);
+  background: var(--border-subtle);
+  overflow: hidden;
+}
+
+.rh-resume-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent-primary);
+}
+
+.rh-resume-percent {
+  margin: var(--space-2) 0 0;
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  font-variant-numeric: tabular-nums;
+}
+
+.rh-notebook {
+  padding: var(--space-5);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+}
+
+.rh-notebook-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.rh-notebook-head p,
+.rh-empty {
+  margin: var(--space-2) 0 0;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  line-height: 1.55;
+}
+
 .rh-entries {
-  margin: var(--space-5) 0 0;
+  margin: var(--space-4) 0 0;
   padding: 0;
   list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
 }
 
 .rh-entry {
-  padding: var(--space-4) 0;
+  padding-top: var(--space-3);
   border-top: 1px solid var(--border-subtle);
 }
 
@@ -1761,160 +490,131 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-4);
+  gap: var(--space-2);
 }
 
 .rh-entry-head time {
   color: var(--text-tertiary);
   font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  font-size: var(--text-micro);
   text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
 .rh-entry-remove {
-  width: 44px;
-  height: 44px;
-  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
   background: transparent;
-  border: 0;
   color: var(--text-tertiary);
+  cursor: pointer;
 }
 
-.rh-entry-remove:hover { color: var(--text-primary); }
+.rh-entry-remove:hover {
+  border-color: var(--border-default);
+  color: var(--color-error);
+}
 
 .rh-entry-question {
-  max-width: 52ch;
-  margin: var(--space-2) 0 0;
-  color: var(--text-tertiary);
+  margin: var(--space-1) 0;
+  color: var(--text-primary);
   font-family: var(--font-sans);
-  font-size: 0.85rem;
-  line-height: 1.5;
+  font-size: var(--text-small);
+  font-weight: 600;
 }
 
 .rh-entry-answer {
-  max-width: 62ch;
-  margin: var(--space-2) 0 0;
-  color: var(--text-primary);
-  font-family: var(--font-reading);
-  font-size: 1.0625rem;
-  line-height: 1.65;
-  white-space: pre-wrap;
-}
-
-/* ---- The resume card, kept as one quiet line ---- */
-
-.rh-resume {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  margin-top: clamp(2rem, 4vw, 3rem);
-  padding: var(--space-4) 0;
-  border-top: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.rh-eyebrow {
-  margin: 0 0 var(--space-2);
-  color: var(--accent-primary);
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.rh-resume h2 {
   margin: 0;
-  color: var(--text-primary);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+/* ==================== Atlas Directory Section ==================== */
+
+.rh-shelf {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--border-default);
+}
+
+.rh-shelf-head h2 {
+  margin: 0;
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
   font-weight: 600;
   letter-spacing: -0.02em;
 }
 
-.rh-resume-subject {
-  margin: var(--space-1) 0 0;
-  color: var(--text-tertiary);
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.rh-shelf-head > p:last-child {
+  max-width: 58ch;
+  margin: var(--space-2) 0 0;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
 }
-
-.rh-resume-bar {
-  width: min(240px, 100%);
-  height: 3px;
-  margin-top: var(--space-3);
-  background: var(--bg-tertiary);
-  overflow: hidden;
-}
-
-.rh-resume-fill { display: block; height: 100%; background: var(--text-primary); }
-.rh-resume-percent {
-  margin: var(--space-1) 0 0;
-  color: var(--text-tertiary);
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-/* ---- The shelf: six fields as tabs ---- */
-
-.rh-shelf {
-  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--text-primary);
-}
-
-.rh-shelf-head { display: grid; gap: var(--space-2); }
-.rh-shelf-head > p { max-width: 56ch; }
 
 .rh-search {
   position: relative;
   display: flex;
   align-items: center;
-  margin: var(--space-6) 0 var(--space-5);
-  border-bottom: 1px solid var(--border-strong);
+  margin: var(--space-5) 0;
 }
 
-.rh-search > svg { color: var(--text-tertiary); flex: none; }
+.rh-search > svg {
+  position: absolute;
+  left: var(--space-4);
+  color: var(--text-tertiary);
+  pointer-events: none;
+}
 
 .rh-search input {
   width: 100%;
-  min-height: 48px;
-  padding: var(--space-3) var(--space-2);
+  min-height: 46px;
+  padding: 0 var(--space-12) 0 var(--space-10);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
   color: var(--text-primary);
-  background: transparent;
-  border: 0;
-  outline: none;
-  font-family: var(--font-display);
-  font-size: 1.0625rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-ui);
 }
 
-.rh-search input::placeholder { color: var(--text-tertiary); font-family: var(--font-sans); font-size: 0.95rem; }
+.rh-search input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+}
 
 .rh-search-clear {
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  background: transparent;
+  position: absolute;
+  right: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
   border: 0;
-  color: var(--text-tertiary);
-  flex: none;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
 }
 
 .rh-search-results {
   position: absolute;
-  inset: calc(100% + 0.25rem) 0 auto;
-  z-index: 60;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: var(--z-dropdown);
   padding: var(--space-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
   background: var(--bg-elevated);
-  border: 1px solid var(--border-default);
 }
 
 .rh-search-results > p {
@@ -1922,311 +622,342 @@
   padding: var(--space-2) var(--space-3);
   color: var(--text-tertiary);
   font-family: var(--font-sans);
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
+  font-size: var(--text-micro);
   text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 .rh-search-results button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
   width: 100%;
   min-height: 44px;
   padding: var(--space-2) var(--space-3);
-  background: transparent;
   border: 0;
   border-top: 1px solid var(--border-subtle);
+  background: transparent;
   color: var(--text-primary);
-  justify-content: space-between;
-  gap: var(--space-4);
+  font-family: var(--font-sans);
   text-align: left;
+  cursor: pointer;
 }
 
-.rh-search-results button:hover { background: var(--bg-primary); }
-.rh-search-results button span { font-family: var(--font-reading); font-size: 1rem; }
-.rh-search-results button small { color: var(--text-tertiary); font-family: var(--font-sans); font-size: 0.75rem; }
+.rh-search-results button:hover {
+  background: var(--bg-hover);
+}
+
+.rh-search-results button small {
+  color: var(--text-tertiary);
+  font-size: var(--text-micro);
+}
+
+/* ---- Field Tabs (6 fields) ---- */
 
 .rh-fields {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid var(--border-default);
-  border-left: 1px solid var(--border-default);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border-default);
+  border: 1px solid var(--border-default);
 }
 
 .rh-field {
   display: grid;
-  /* The shared button rule centres its content; in a grid that centres the
-     tracks themselves, which collapsed every tab to the middle of its cell. */
-  justify-content: stretch;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: var(--space-1) var(--space-3);
+  grid-template-columns: 2.2rem minmax(0, 1fr) auto;
   align-items: baseline;
-  min-height: 84px;
+  gap: var(--space-2);
+  min-height: 54px;
   padding: var(--space-3) var(--space-4);
-  background: transparent;
   border: 0;
-  border-right: 1px solid var(--border-default);
-  border-bottom: 1px solid var(--border-default);
-  border-radius: 0;
+  background: var(--bg-elevated);
   color: var(--text-primary);
   text-align: left;
+  cursor: pointer;
 }
 
-.rh-field:hover { background: var(--bg-elevated); }
+.rh-field:hover {
+  background: var(--bg-hover);
+}
 
 .rh-field[aria-pressed='true'] {
-  background: var(--bg-elevated);
-  box-shadow: inset 0 -2px 0 var(--accent-primary);
+  background: var(--band-ink);
+  color: var(--band-ink-text);
 }
 
 .rh-field-number {
-  grid-row: span 2;
   color: var(--accent-primary);
-  font-family: var(--font-display);
-  font-size: 0.85rem;
-  font-style: italic;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+}
+
+.rh-field[aria-pressed='true'] .rh-field-number,
+.rh-field[aria-pressed='true'] .rh-field-meta {
+  color: var(--band-ink-text);
+  opacity: 0.85;
 }
 
 .rh-field-name {
   font-family: var(--font-display);
   font-size: 1.0625rem;
   font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.2;
 }
 
 .rh-field-meta {
   color: var(--text-tertiary);
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.04em;
 }
 
 .rh-totals {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-4);
-  margin: var(--space-6) 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  margin: var(--space-5) 0 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
 }
 
-.rh-totals div {
+.rh-totals > div {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding-top: var(--space-2);
-  border-top: 1px solid var(--border-subtle);
+  gap: var(--space-2);
 }
 
 .rh-totals dt {
   color: var(--text-tertiary);
   font-family: var(--font-sans);
-  font-size: 0.78rem;
-  letter-spacing: 0.06em;
+  font-size: var(--text-micro);
   text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
 
 .rh-totals dd {
   margin: 0;
   color: var(--text-primary);
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.25rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
-/* ---- A field page ---- */
+/* ==================== Subject / Atlas Directory View ==================== */
 
 .shelf-back {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
   min-height: 44px;
-  padding: 0;
+  padding: 0 var(--space-4);
+  margin-bottom: var(--space-5);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
   background: transparent;
-  border: 0;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   font-family: var(--font-sans);
-  font-size: 0.875rem;
+  font-size: var(--text-small);
+  font-weight: 600;
+  cursor: pointer;
 }
 
-.shelf-back:hover { color: var(--text-primary); }
+.shelf-back:hover {
+  background: var(--bg-hover);
+}
 
 .shelf-hero {
-  margin: var(--space-4) 0 clamp(1.5rem, 3vw, 2.25rem);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--border-default);
 }
 
 .shelf-hero h1 {
-  max-width: 14ch;
   margin: 0;
-  color: var(--text-primary);
   font-family: var(--font-display);
-  font-size: clamp(3rem, 7.5vw, 6rem);
+  font-size: var(--text-title);
   font-weight: 600;
-  font-variation-settings: 'SOFT' 0, 'WONK' 1, 'opsz' 96;
-  letter-spacing: -0.045em;
-  line-height: 0.9;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
 }
 
 .shelf-description {
-  max-width: 56ch;
-  margin: var(--space-4) 0 0;
+  max-width: 60ch;
+  margin: var(--space-3) 0 var(--space-2);
   color: var(--text-secondary);
-  font-family: var(--font-reading);
-  font-size: 1.125rem;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
   line-height: 1.6;
 }
 
 .shelf-count {
-  margin: var(--space-3) 0 0;
+  margin: 0;
   color: var(--text-tertiary);
   font-family: var(--font-sans);
-  font-size: 0.8rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: var(--text-small);
 }
-
-.shelf-count strong { color: var(--text-primary); font-variant-numeric: tabular-nums; }
 
 .shelf-split {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  gap: clamp(1.5rem, 4vw, 3.5rem);
-  margin-top: clamp(1.75rem, 3vw, 2.5rem);
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--text-primary);
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  margin-top: var(--space-6);
+  align-items: start;
 }
 
 .shelf-disciplines {
-  display: flex;
-  flex-direction: column;
   position: sticky;
   top: 84px;
-  align-self: start;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-default);
+  background: var(--bg-elevated);
 }
 
 .shelf-discipline {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
-  min-height: 44px;
-  padding: var(--space-2) 0;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--border-subtle);
-  border-radius: 0;
-  color: var(--text-secondary);
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  text-align: left;
-}
-
-.shelf-discipline:hover { color: var(--text-primary); }
-
-.shelf-discipline[aria-current='true'] {
-  color: var(--text-primary);
-  font-weight: 600;
-  box-shadow: inset 0 -2px 0 var(--text-primary);
-}
-
-.shelf-discipline-count {
-  color: var(--text-tertiary);
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.shelf-topics-head { margin-bottom: var(--space-6); }
-
-.shelf-topics-head h2 {
-  margin: 0;
-  color: var(--text-primary);
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-
-.shelf-topics-head p {
-  max-width: 52ch;
-  margin: var(--space-2) 0 0;
-  color: var(--text-secondary);
-  font-family: var(--font-sans);
-  font-size: 0.9375rem;
-  line-height: 1.55;
-}
-
-.shelf-module { margin-top: var(--space-6); }
-
-.shelf-module h3 {
-  margin: 0 0 var(--space-2);
-  padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--border-subtle);
-  color: var(--text-tertiary);
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.shelf-module ul { margin: 0; padding: 0; list-style: none; }
-
-.shelf-topic {
-  display: grid;
-  /* A fixed name column is what makes the leader rules line up down the page.
-     With an `auto` column each row sized itself to its own title and the dotted
-     run started at a different x on every line. */
-  grid-template-columns: minmax(0, 17rem) minmax(24px, 1fr) auto;
-  justify-content: stretch;
-  align-items: baseline;
   gap: var(--space-3);
   width: 100%;
   min-height: 44px;
-  padding: var(--space-2) 0;
-  background: transparent;
+  padding: var(--space-2) var(--space-4);
   border: 0;
-  border-radius: 0;
-  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-weight: 500;
   text-align: left;
+  cursor: pointer;
 }
 
-.shelf-topic .shelf-topic-name {
-  font-family: var(--font-reading);
-  font-size: 1.0625rem;
-  line-height: 1.4;
+.shelf-discipline:last-child {
+  border-bottom: 0;
+}
+
+.shelf-discipline:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.shelf-discipline[aria-current='true'] {
+  background: var(--band-ink);
+  color: var(--band-ink-text);
+  font-weight: 600;
+}
+
+.shelf-discipline-count {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+
+.shelf-topics-head {
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-5);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.shelf-topics-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 600;
+}
+
+.shelf-topics-head p {
+  margin: var(--space-2) 0 0;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.shelf-module {
+  margin-bottom: var(--space-6);
+}
+
+.shelf-module h3 {
+  margin: 0 0 var(--space-2);
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.shelf-module ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.shelf-topic {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-2);
+  border: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.shelf-topic:hover {
+  background: var(--bg-hover);
+}
+
+.shelf-topic.is-unwritten {
+  color: var(--text-tertiary);
+  cursor: default;
+}
+
+.shelf-topic-name {
+  flex: 0 1 auto;
 }
 
 .shelf-leader {
-  align-self: center;
+  flex: 1 1 auto;
+  min-width: 1.5rem;
   border-bottom: 1px dotted var(--index-leader);
-  transform: translateY(-2px);
 }
 
 .shelf-topic-status {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  color: var(--text-tertiary);
+  flex: 0 0 auto;
+  color: var(--accent-primary);
   font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-size: var(--text-micro);
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.shelf-topic:hover .shelf-topic-name { color: var(--accent-primary); }
-.shelf-topic:hover .shelf-topic-status { color: var(--accent-primary); }
-
-.shelf-topic.is-unwritten { cursor: default; }
-.shelf-topic.is-unwritten .shelf-topic-name { color: var(--text-tertiary); }
-.shelf-topic.is-unwritten .shelf-topic-status { font-size: 0.68rem; letter-spacing: 0.06em; text-transform: none; }
+.shelf-topic.is-unwritten .shelf-topic-status {
+  color: var(--text-tertiary);
+  font-weight: 400;
+}
 
 .rh-footer {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: var(--space-2);
-  margin-top: clamp(3rem, 6vw, 5rem);
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-top: clamp(3rem, 5vw, 4.5rem);
   padding-top: var(--space-4);
   border-top: 1px solid var(--border-default);
 }
@@ -2234,80 +965,62 @@
 .rh-footer span {
   color: var(--text-tertiary);
   font-family: var(--font-display);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
 }
 
 .rh-footer p {
   margin: 0;
   color: var(--text-secondary);
-  font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-family: var(--font-body);
   font-style: italic;
+  font-size: 0.95rem;
 }
 
-/* ---- Responsive ---- */
+@media (max-width: 1020px) {
+  .uh-user-greeting {
+    display: none;
+  }
 
-@media (max-width: 900px) {
-  .rh-day-grid { grid-template-columns: minmax(0, 1fr); }
-  .rh-day-figure,
-  .rh-write { grid-column: 1; grid-row: auto; }
-  .rh-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .shelf-split { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+  .rh-workspace-grid,
+  .rh-day-grid,
+  .shelf-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .shelf-disciplines {
     position: static;
     flex-direction: row;
     overflow-x: auto;
-    gap: var(--space-2);
-    padding-bottom: var(--space-2);
-    border-bottom: 1px solid var(--border-subtle);
   }
+
   .shelf-discipline {
-    flex: none;
-    gap: var(--space-2);
-    padding: var(--space-2) var(--space-3);
-    border: 1px solid var(--border-subtle);
+    width: auto;
+    white-space: nowrap;
+    border-bottom: 0;
+    border-right: 1px solid var(--border-subtle);
   }
-  .shelf-discipline[aria-current='true'] { box-shadow: none; border-color: var(--text-primary); }
 }
 
-@media (max-width: 560px) {
-  .rh-title { font-size: clamp(2.1rem, 9vw, 2.75rem); }
-  .rh-day h2 { font-size: clamp(1.5rem, 6.4vw, 2rem); }
-  .rh-day-head { flex-direction: column; gap: var(--space-1); }
-  .rh-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .rh-field { min-height: 76px; padding: var(--space-3); }
-  .rh-totals { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
-  .rh-write-row { align-items: stretch; flex-direction: column; }
-  .rh-save { width: 100%; }
-  .shelf-topic { grid-template-columns: minmax(0, 52%) minmax(16px, 1fr) auto; }
-  .shelf-topic .shelf-topic-name { font-size: 1rem; }
-  .rh-textlink { justify-content: flex-start; }
+@media (max-width: 768px) {
+  .uh-header {
+    grid-template-columns: 1fr auto;
+    padding-right: calc(var(--space-4) + 48px + var(--space-3));
+  }
+
+  .uh-nav-links,
+  .uh-header-actions .theme-toggle {
+    display: none;
+  }
+
+  .rh-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-/* ---- Specificity repair ----
-   `.universe-home button` sets `display: inline-flex` and `justify-content:
-   center` for every button on the page. That rule is one class plus one element
-   (0,1,1), so it beat the single-class rules above and quietly turned the topic
-   rows and the field tabs back into centred flex boxes: the leader rule had no
-   column to fill and the names bunched in the middle. These four selectors are
-   qualified so the layouts they describe actually apply. */
-.universe-home .shelf-topic {
-  display: grid;
-  width: 100%;
-  justify-content: stretch;
-}
-
-.universe-home .rh-field {
-  display: grid;
-  justify-content: stretch;
-}
-
-.universe-home .shelf-discipline {
-  display: flex;
-}
-
-.universe-home .shelf-back {
-  display: inline-flex;
+@media (max-width: 520px) {
+  .rh-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

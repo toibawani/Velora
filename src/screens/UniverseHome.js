@@ -374,6 +374,7 @@ function UniverseHome({
             nothing is counted, and what you write stays in this browser until you export it.
           </p>
 
+          <div className="rh-workspace-grid">
           {daily && (
             <article className="rh-day" aria-labelledby="rh-question">
               <div className="rh-day-head">
@@ -443,6 +444,49 @@ function UniverseHome({
             </article>
           )}
 
+          <div className="rh-side-rail">
+            {resumeCard}
+
+            <section className="rh-notebook" aria-labelledby="rh-notebook-title">
+              <div className="rh-notebook-head">
+                <h2 id="rh-notebook-title">Your notebook</h2>
+                <p>
+                  {notebook.length === 0
+                    ? 'Nothing saved yet. Today’s answer will be the first entry.'
+                    : `${notebook.length} ${notebook.length === 1 ? 'answer' : 'answers'} kept in this browser.`}
+                </p>
+              </div>
+
+              {notebook.length === 0 ? (
+                <p className="rh-empty">
+                  The notebook is a local file, not an account. It is here until you clear this
+                  browser’s storage, and the export above is the copy that survives that.
+                </p>
+              ) : (
+                <ol className="rh-entries">
+                  {notebook.map((entry) => (
+                    <li key={entry.date} className="rh-entry">
+                      <div className="rh-entry-head">
+                        <time dateTime={entry.date}>{formatDate(entry.date)}</time>
+                        <button
+                          type="button"
+                          className="rh-entry-remove"
+                          onClick={() => handleDelete(entry.date)}
+                          aria-label={`Delete the answer for ${formatDate(entry.date)}`}
+                        >
+                          <X size={15} />
+                        </button>
+                      </div>
+                      <p className="rh-entry-question">{entry.prompt}</p>
+                      <p className="rh-entry-answer">{entry.text}</p>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </section>
+          </div>
+          </div>
+
           <section className="rh-pillars" aria-labelledby="rh-pillars-title">
             <div className="rh-shelf-head">
               <p className="rh-eyebrow">Three ways in</p>
@@ -489,46 +533,6 @@ function UniverseHome({
               </button>
             </div>
           </section>
-
-          <section className="rh-notebook" aria-labelledby="rh-notebook-title">
-            <div className="rh-notebook-head">
-              <h2 id="rh-notebook-title">Your notebook</h2>
-              <p>
-                {notebook.length === 0
-                  ? 'Nothing saved yet. Today’s answer will be the first entry.'
-                  : `${notebook.length} ${notebook.length === 1 ? 'answer' : 'answers'} kept in this browser.`}
-              </p>
-            </div>
-
-            {notebook.length === 0 ? (
-              <p className="rh-empty">
-                The notebook is a local file, not an account. It is here until you clear this
-                browser’s storage, and the export above is the copy that survives that.
-              </p>
-            ) : (
-              <ol className="rh-entries">
-                {notebook.map((entry) => (
-                  <li key={entry.date} className="rh-entry">
-                    <div className="rh-entry-head">
-                      <time dateTime={entry.date}>{formatDate(entry.date)}</time>
-                      <button
-                        type="button"
-                        className="rh-entry-remove"
-                        onClick={() => handleDelete(entry.date)}
-                        aria-label={`Delete the answer for ${formatDate(entry.date)}`}
-                      >
-                        <X size={15} />
-                      </button>
-                    </div>
-                    <p className="rh-entry-question">{entry.prompt}</p>
-                    <p className="rh-entry-answer">{entry.text}</p>
-                  </li>
-                ))}
-              </ol>
-            )}
-          </section>
-
-          {resumeCard}
 
           <section className="rh-shelf" aria-labelledby="rh-shelf-title">
             <div className="rh-shelf-head">
