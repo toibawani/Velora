@@ -5,216 +5,204 @@ import { KNOWLEDGE_FIELDS, KNOWLEDGE_STATS } from '../data/knowledgeFields';
 import { fieldCoverageByDiscipline } from '../data/atlasResolution';
 import { CURIOUS_TERMS } from '../data/dictionary';
 import { BLACK_HOLE_LEVELS, TOTAL_ENTRIES } from '../data/blackholes';
-import PageHeader from '../components/ui/PageHeader';
 import '../styles/LandingPage.css';
 
 LandingPage.propTypes = { setScreen: PropTypes.func };
 
 function LandingPage({ setScreen }) {
-  const fields = KNOWLEDGE_FIELDS.map((field) => {
+  const fields = KNOWLEDGE_FIELDS.map((field, index) => {
     const topics = field.disciplines.flatMap((discipline) =>
       discipline.modules.flatMap((moduleItem) => moduleItem.topics)
     );
     const coverage = fieldCoverageByDiscipline(field);
     const status =
       field.id === 'science'
-        ? 'flagship'
+        ? 'Flagship'
         : coverage.written === 0
-        ? 'outline'
-        : 'growing';
+        ? 'Outline only'
+        : 'Growing';
     return {
       id: field.id,
       label: field.label,
       total: topics.length,
       written: coverage.written,
-      unwritten: coverage.unwritten + coverage.unmapped,
       status,
+      num: String(index + 1).padStart(2, '0'),
     };
   });
 
-  const written = fields.reduce((sum, field) => sum + field.written, 0);
-  const unwritten = fields.reduce((sum, field) => sum + field.unwritten, 0);
-  const emptyFields = fields.filter((field) => field.written === 0);
-  const writtenShare = Math.round((written / Math.max(KNOWLEDGE_STATS.topics, 1)) * 100);
+  const written = fields.reduce((sum, f) => sum + f.written, 0);
+  const total = KNOWLEDGE_STATS.topics;
+  const writtenShare = Math.round((written / Math.max(total, 1)) * 100);
 
   return (
-    <div className="landing-shell">
-      <PageHeader
-        kicker="Catalogue & Inventory"
-        title="VELORA"
-        onBack={() => setScreen('splash')}
-        backLabel="Back to cover"
-        actions={
-          <button type="button" className="vl-btn" onClick={() => setScreen('profile')}>
-            Set up this device
-          </button>
-        }
-      />
+    <div className="lp-shell">
+      {/* Banner */}
+      <header className="lp-banner" role="banner">
+        <button
+          type="button"
+          className="lp-back"
+          onClick={() => setScreen('splash')}
+          aria-label="Back to cover"
+        >
+          ← Cover
+        </button>
+        <span className="lp-wordmark" aria-hidden="true">VELORA</span>
+        <button
+          type="button"
+          className="lp-banner-cta"
+          onClick={() => setScreen('profile')}
+        >
+          Set up this device
+        </button>
+      </header>
 
-      <main className="landing-page">
-        <section className="lp-hero" aria-labelledby="lp-hero-title">
-          <div className="lp-hero-copy">
-            <p className="vl-kicker">Before you begin</p>
-            <h2 id="lp-hero-title" className="lp-hero-title">
-              Look inside before you start.
-            </h2>
-            <p className="lp-hero-lede">
-              Velora is a reference book for curious people. Every topic is listed from day one.
-              The ones with nothing written behind them say so in the index rather than opening a
-              half-finished page. Nothing to install, and no account to create.
-            </p>
-            <div className="lp-hero-actions">
-              <button type="button" className="vl-btn" onClick={() => setScreen('profile')}>
-                Set up this device
-              </button>
-              <span className="lp-fine-note">
-                Asks only for a display name stored in this browser.
-              </span>
-            </div>
+      <main id="main-content" className="lp-main">
+
+        {/* Hero */}
+        <section className="lp-hero" aria-labelledby="lp-title">
+          <p className="lp-eyebrow">Catalogue &amp; inventory</p>
+          <h1 id="lp-title" className="lp-title">
+            Look inside<br />before you start.
+          </h1>
+          <p className="lp-lede">
+            Velora is a reference book for curious people. Every topic is listed
+            from day one. The ones with nothing written behind them say so rather
+            than opening a half-finished page. No install. No account.
+          </p>
+          <div className="lp-hero-actions">
+            <button
+              type="button"
+              className="lp-primary-btn"
+              onClick={() => setScreen('profile')}
+            >
+              Set up this device
+            </button>
+            <span className="lp-fine">
+              Asks only for a display name, stored in this browser.
+            </span>
           </div>
 
-          <aside className="lp-hero-plate" aria-label="Written coverage summary">
-            <p className="lp-plate-label">Written so far</p>
-            <p className="lp-plate-number">{written}</p>
-            <p className="lp-plate-caption">
-              of {KNOWLEDGE_STATS.topics} topics listed across {KNOWLEDGE_STATS.fields} fields
-            </p>
-            <div className="lp-plate-meter" aria-hidden="true">
-              <span style={{ width: `${writtenShare}%` }} />
+          <div className="lp-coverage" aria-label="Written coverage">
+            <div
+              className="lp-coverage-bar"
+              role="progressbar"
+              aria-valuenow={writtenShare}
+              aria-valuemin={0}
+              aria-valuemax={100}
+            >
+              <span className="lp-coverage-fill" style={{ width: `${writtenShare}%` }} />
             </div>
-            <p className="lp-plate-foot">
-              {unwritten} topics are listed and marked as not written yet.
+            <p className="lp-coverage-label">
+              <strong>{written}</strong> of {total} topics written
+              <span className="lp-coverage-sep" aria-hidden="true"> · </span>
+              {total - written} listed, not yet written
             </p>
-          </aside>
+          </div>
         </section>
 
-        <section className="lp-catalogue-spread" aria-label="Inventory and field coverage">
-          <div className="lp-inventory" aria-labelledby="inventory-title">
-            <div className="lp-section-head">
-              <span className="vl-kicker">01 / Whole inventory</span>
-              <h2 id="inventory-title" className="vl-heading">
-                What exists today
-              </h2>
-            </div>
-
-            <dl className="lp-inventory-list">
-              <div>
-                <dt>Atlas topics</dt>
-                <dd>
-                  <strong>{written}</strong> of {KNOWLEDGE_STATS.topics} written
-                </dd>
-              </div>
-              <div>
-                <dt>Dictionary entries</dt>
-                <dd>
-                  <strong>{CURIOUS_TERMS.length}</strong> sourced terms
-                </dd>
-              </div>
-              <div>
-                <dt>Black hole levels</dt>
-                <dd>
-                  <strong>{BLACK_HOLE_LEVELS.length}</strong> levels, {TOTAL_ENTRIES} entries
-                </dd>
-              </div>
-              <div>
-                <dt>Fields with content</dt>
-                <dd>
-                  <strong>{fields.filter((field) => field.written > 0).length}</strong> of{' '}
-                  {KNOWLEDGE_STATS.fields}
-                </dd>
-              </div>
-            </dl>
+        {/* Field table */}
+        <section className="lp-table-section" aria-labelledby="lp-table-title">
+          <div className="lp-section-rule">
+            <span className="lp-section-num" aria-hidden="true">01</span>
+            <h2 id="lp-table-title" className="lp-section-title">Coverage by field</h2>
           </div>
 
-          <div className="lp-fields" aria-labelledby="coverage-title">
-            <div className="lp-section-head">
-              <span className="vl-kicker">02 / By field</span>
-              <h2 id="coverage-title" className="vl-heading">
-                Three written, three outlined
-              </h2>
-            </div>
-
-            <ul className="lp-field-list">
-              {fields.map((field, index) => {
-                const share = Math.round((field.written / Math.max(field.total, 1)) * 100);
+          <table className="lp-table" aria-label="Topics written per field">
+            <thead>
+              <tr>
+                <th scope="col" className="lp-th lp-th--num">#</th>
+                <th scope="col" className="lp-th lp-th--field">Field</th>
+                <th scope="col" className="lp-th lp-th--status">Status</th>
+                <th scope="col" className="lp-th lp-th--bar">
+                  <span className="sr-only">Coverage</span>
+                </th>
+                <th scope="col" className="lp-th lp-th--count">Written</th>
+              </tr>
+            </thead>
+            <tbody>
+              {fields.map((field) => {
+                const pct = Math.round((field.written / Math.max(field.total, 1)) * 100);
                 return (
-                  <li key={field.id} className="lp-field-row">
-                    <span className="vl-numeral">{String(index + 1).padStart(2, '0')}</span>
-                    <span className="lp-field-name">{field.label}</span>
-                    <span className="lp-field-status">{field.status}</span>
-                    <span className="lp-field-bar" aria-hidden="true">
-                      <span style={{ width: `${share}%` }} />
-                    </span>
-                    <span className="lp-field-count">
-                      <strong>{field.written}</strong> / {field.total}
-                    </span>
-                  </li>
+                  <tr key={field.id} className="lp-tr">
+                    <td className="lp-td lp-td--num">{field.num}</td>
+                    <td className="lp-td lp-td--field">{field.label}</td>
+                    <td className="lp-td lp-td--status">{field.status}</td>
+                    <td className="lp-td lp-td--bar" aria-hidden="true">
+                      <span className="lp-bar-track">
+                        <span className="lp-bar-fill" style={{ width: `${pct}%` }} />
+                      </span>
+                    </td>
+                    <td className="lp-td lp-td--count">
+                      <strong>{field.written}</strong>
+                      <span className="lp-of"> / {field.total}</span>
+                    </td>
+                  </tr>
                 );
               })}
-            </ul>
+            </tbody>
+          </table>
 
-            <p className="lp-field-note">
-              {emptyFields.length > 0
-                ? `${emptyFields.map((field) => field.label).join(', ')} are listed in full with no content behind them yet. That is the current state, not a loading error.`
-                : 'Every field has content behind it.'}
-            </p>
-          </div>
+          <dl className="lp-counts">
+            <div>
+              <dt>Dictionary entries</dt>
+              <dd><strong>{CURIOUS_TERMS.length}</strong> sourced terms</dd>
+            </div>
+            <div>
+              <dt>Black hole levels</dt>
+              <dd><strong>{BLACK_HOLE_LEVELS.length}</strong> levels, {TOTAL_ENTRIES} entries</dd>
+            </div>
+            <div>
+              <dt>Fields with any content</dt>
+              <dd><strong>{fields.filter((f) => f.written > 0).length}</strong> of {KNOWLEDGE_STATS.fields}</dd>
+            </div>
+          </dl>
         </section>
 
-        <section className="lp-missing vl-field vl-field--ink" aria-labelledby="missing-title">
-          <div className="lp-missing-head">
-            <span className="vl-kicker">03 / What is not here</span>
-            <h2 id="missing-title" className="lp-missing-title">
-              The missing pieces are part of the design.
-            </h2>
+        {/* Honesty strip */}
+        <section className="lp-honesty" aria-labelledby="lp-honesty-title">
+          <div className="lp-section-rule">
+            <span className="lp-section-num" aria-hidden="true">02</span>
+            <h2 id="lp-honesty-title" className="lp-section-title">What is not here</h2>
           </div>
-          <ul className="lp-missing-list">
-            <li>
-              <span>No account needed, no email, no password. A display name is stored in this browser.</span>
-            </li>
-            <li>
-              <span>Progress lives in this browser and is lost if you clear site data. Optional sync lives in Settings.</span>
-            </li>
-            <li>
-              <span>No comments, likes, or rankings. There are no fabricated users here.</span>
-            </li>
-            <li>
-              <span>No certificates or credentials. Nothing here claims external accreditation.</span>
-            </li>
-            <li>
-              <span>No lessons in Political Science, Geography, or Literature yet. The topics remain visible so the gap is clear.</span>
-            </li>
+          <ul className="lp-honesty-list">
+            <li>No account, no email, no password. A display name lives in this browser.</li>
+            <li>Progress is stored in this browser. Clear site data and it is gone. Optional sync lives in Settings.</li>
+            <li>No comments, likes, or rankings. No fabricated social proof.</li>
+            <li>No certificates. Nothing here claims external accreditation.</li>
+            <li>No lessons in Political Science, Geography, or Literature yet. The topics are listed so the gap is clear.</li>
           </ul>
         </section>
 
-        <section className="lp-final" aria-labelledby="lp-final-title">
-          <div className="lp-final-text">
-            <span className="vl-kicker">04 / Begin</span>
-            <h2 id="lp-final-title" className="lp-final-title">
-              Start with a topic, not a tour.
-            </h2>
-            <p className="lp-final-sub">
-              The atlas opens on a written lesson, and the index marks which topics have one.
-            </p>
+        {/* CTA */}
+        <section className="lp-cta" aria-labelledby="lp-cta-title">
+          <div className="lp-section-rule">
+            <span className="lp-section-num" aria-hidden="true">03</span>
+            <h2 id="lp-cta-title" className="lp-section-title">Begin</h2>
           </div>
-          <button type="button" className="vl-btn" onClick={() => setScreen('profile')}>
+          <p className="lp-cta-body">
+            Start with a topic, not a tour. The atlas opens on a written lesson
+            and the index marks which topics have one.
+          </p>
+          <button
+            type="button"
+            className="lp-primary-btn"
+            onClick={() => setScreen('profile')}
+          >
             Set up this device
           </button>
         </section>
 
-        <footer className="lp-footer">
-          <span className="lp-wordmark">VELORA</span>
-          <p>Learning is exploration, not memorization.</p>
-          <div className="lp-footer-links">
-            <button type="button" className="vl-textlink" onClick={() => setScreen('terms')}>
-              Terms of Service
-            </button>
-            <button type="button" className="vl-textlink" onClick={() => setScreen('privacy')}>
-              Privacy
-            </button>
-          </div>
-        </footer>
       </main>
+
+      <footer className="lp-footer">
+        <span className="lp-footer-brand">VELORA</span>
+        <span className="lp-footer-line">Learning is exploration, not memorization.</span>
+        <nav className="lp-footer-nav" aria-label="Legal">
+          <button type="button" className="lp-text-link" onClick={() => setScreen('terms')}>Terms</button>
+          <button type="button" className="lp-text-link" onClick={() => setScreen('privacy')}>Privacy</button>
+        </nav>
+      </footer>
     </div>
   );
 }

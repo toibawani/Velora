@@ -1,0 +1,768 @@
+[
+  {
+    "game": "Concept Check",
+    "theme": "light",
+    "width": 1440,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/concept-check-1440-light-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/concept-check-1440-light-after.png",
+    "layout": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "offenders": []
+    },
+    "probe": {
+      "wrong": {
+        "progress": "Question 1/7",
+        "score": "Score: 0",
+        "feedback": "Not quite. This is spaced repetition, and the mechanism is the retrieval, not the exposure. Material that is still fresh",
+        "body": "← Back Concept Check Score: 0 CATEGORY All categories Space Biology Chemistry Physics Quantum Philosophy Economics Psychology History Mathematics Politics 7 questions Question 1/7 Psychology Why does spreading the same total study time over several days beat c"
+      },
+      "after": {
+        "progress": "Question 2/7",
+        "score": "Score: 0",
+        "body": "← Back Concept Check Score: 0 CATEGORY All categories Space Biology Chemistry Physics Quantum Philosophy Economics Psychology History Mathematics Politics 7 questions Question 2/7 Psychology A driver cuts you off and you decide they are a reckless person. What"
+      },
+      "questions": "7 questions"
+    }
+  },
+  {
+    "game": "Concept Scrabble",
+    "theme": "light",
+    "width": 1440,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/concept-scrabble-1440-light-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/concept-scrabble-1440-light-after.png",
+    "layout": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "offenders": []
+    },
+    "probe": {
+      "before": {
+        "progress": "Level 1/47",
+        "score": "Score: 0",
+        "body": "← Back Concept Scrabble Score: 0 CATEGORY All categories Space Biology Chemistry Physics Philosophy Mathematics Psychology Economics History Political Science 47 terms Level 1/47 A region of space that nothing can escape once entered Space · Two words Click le"
+      },
+      "after": {
+        "progress": "Level 1/47",
+        "score": "Score: 0",
+        "body": "← Back Concept Scrabble Score: 0 CATEGORY All categories Space Biology Chemistry Physics Philosophy Mathematics Psychology Economics History Political Science 47 terms Level 1/47 A region of space that nothing can escape once entered Space · Two words Click le"
+      }
+    }
+  },
+  {
+    "game": "Knowledge Chain",
+    "theme": "light",
+    "width": 1440,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/knowledge-chain-1440-light-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/knowledge-chain-1440-light-after.png",
+    "layout": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "offenders": []
+    },
+    "probe": {
+      "before": {
+        "score": "Score: 0",
+        "body": "← Back Knowledge Chain Score: 0 Biology Chain Put these four in the order that makes each one cause the next. Cells → Proteins + DNA Cells Proteins Genes ← Undo Hint Check Chain Show me the chain Start Over Chain 1/20"
+      },
+      "after": {
+        "score": "Score: 0",
+        "body": "← Back Knowledge Chain Score: 0 Biology Chain Put these four in the order that makes each one cause the next. Cells → Proteins + DNA Cells Proteins Genes ← Undo Hint Check Chain Show me the chain Start Over Chain 1/20"
+      }
+    }
+  },
+  {
+    "game": "Definition Duel",
+    "theme": "light",
+    "width": 1440,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/definition-duel-1440-light-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/definition-duel-1440-light-after.png",
+    "layout": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "offenders": []
+    },
+    "probe": {
+      "after": {
+        "score": "Score: 0",
+        "feedback": "Not quite. The answer was Predator.",
+        "body": "← Back Definition Duel Score: 0 59s An organism that hunts other organisms for food Submit Hint Skip Not quite. The answer was Predator. 1/60"
+      }
+    }
+  },
+  {
+    "game": "Concept Puzzle",
+    "theme": "light",
+    "width": 1440,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/concept-puzzle-1440-light-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/concept-puzzle-1440-light-after.png",
+    "layout": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "offenders": []
+    },
+    "probe": {
+      "after": {
+        "progress": "Puzzle 1/63",
+        "score": "Score: 0",
+        "body": "← Back Concept Puzzle Score: 0 SUBJECT All Subjects Physics Biology Chemistry Philosophy History Political Science Mathematics Psychology Economics 63 sentences Puzzle 1/63 A massive star that collapses can leave a _____ behind. PHYSICSTwo words Submit answer "
+      }
+    }
+  },
+  {
+    "game": "Connect the Concept",
+    "theme": "light",
+    "width": 1440,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/connect-the-concept-1440-light-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/connect-the-concept-1440-light-after.png",
+    "layout": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "offenders": []
+    },
+    "probe": {
+      "after": {
+        "progress": "Connect the Concept",
+        "feedback": "You spotted the thread! The Stoicism connection was the subtle one. All five describe the one-way arrow of time. In phys",
+        "body": "← Return to Universe BRAIN GAMES PHYSICS SIMULATIONS CONCEPT PUZZLES THE BRAIN ROOM Three ways to test an idea. Connect five terms, check an intuition, or explain a concept back in your own words. One sitting each, scored on this device. CONNECT THE CONCEPT CO"
+      }
+    }
+  },
+  {
+    "game": "Counterintuitive",
+    "theme": "light",
+    "width": 1440,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/counterintuitive-1440-light-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/counterintuitive-1440-light-after.png",
+    "layout": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "offenders": []
+    },
+    "probe": {
+      "after": {
+        "progress": "Counterintuitive (True/Myth)",
+        "feedback": "Intuition confirmed! Medieval window glass was blown into a cylinder and spun flat, the crown glass technique, which lef",
+        "body": "← Return to Universe BRAIN GAMES PHYSICS SIMULATIONS CONCEPT PUZZLES THE BRAIN ROOM Three ways to test an idea. Connect five terms, check an intuition, or explain a concept back in your own words. One sitting each, scored on this device. CONNECT THE CONCEPT CO"
+      }
+    }
+  },
+  {
+    "game": "Explain It Back",
+    "theme": "light",
+    "width": 1440,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/explain-it-back-1440-light-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/explain-it-back-1440-light-after.png",
+    "layout": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "offenders": []
+    },
+    "probe": {
+      "after": {
+        "progress": "Explain It Back (30s Sprint)",
+        "feedback": "YOUR DISTILLATION (20 words) \"momentum is how hard something is to stop and a heavy thing moving slowly still has a lot ",
+        "body": "← Return to Universe BRAIN GAMES PHYSICS SIMULATIONS CONCEPT PUZZLES THE BRAIN ROOM Three ways to test an idea. Connect five terms, check an intuition, or explain a concept back in your own words. One sitting each, scored on this device. CONNECT THE CONCEPT CO"
+      }
+    }
+  },
+  {
+    "theme": "light",
+    "width": 1440,
+    "consoleErrors": []
+  },
+  {
+    "game": "Concept Check",
+    "theme": "light",
+    "width": 375,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/concept-check-375-light-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/concept-check-375-light-after.png",
+    "layout": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "offenders": [
+        "div.mobile-nav-header",
+        "h3.",
+        "button.",
+        "svg.[object"
+      ]
+    },
+    "probe": {
+      "wrong": {
+        "progress": "Question 1/7",
+        "score": "Score: 0",
+        "feedback": "Not quite. This is spaced repetition, and the mechanism is the retrieval, not the exposure. Material that is still fresh",
+        "body": "VELORA Home Learn Curious Dictionary Flow Games Analytics Journey Next up Roadmap Settings Question desk Intellectual Dialogues Privacy Terms of Service Forget this profile ← Back Concept Check Score: 0 CATEGORY All categories Space Biology Chemistry Physics Q"
+      },
+      "after": {
+        "progress": "Question 2/7",
+        "score": "Score: 0",
+        "body": "VELORA Home Learn Curious Dictionary Flow Games Analytics Journey Next up Roadmap Settings Question desk Intellectual Dialogues Privacy Terms of Service Forget this profile ← Back Concept Check Score: 0 CATEGORY All categories Space Biology Chemistry Physics Q"
+      },
+      "questions": "7 questions"
+    }
+  },
+  {
+    "game": "Concept Scrabble",
+    "theme": "light",
+    "width": 375,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/concept-scrabble-375-light-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/concept-scrabble-375-light-after.png",
+    "layout": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "offenders": [
+        "div.mobile-nav-header",
+        "h3.",
+        "button.",
+        "svg.[object"
+      ]
+    },
+    "probe": {
+      "before": {
+        "progress": "Level 1/47",
+        "score": "Score: 0",
+        "body": "VELORA Home Learn Curious Dictionary Flow Games Analytics Journey Next up Roadmap Settings Question desk Intellectual Dialogues Privacy Terms of Service Forget this profile ← Back Concept Scrabble Score: 0 CATEGORY All categories Space Biology Chemistry Physic"
+      },
+      "after": {
+        "progress": "Level 1/47",
+        "score": "Score: 0",
+        "body": "VELORA Home Learn Curious Dictionary Flow Games Analytics Journey Next up Roadmap Settings Question desk Intellectual Dialogues Privacy Terms of Service Forget this profile ← Back Concept Scrabble Score: 0 CATEGORY All categories Space Biology Chemistry Physic"
+      }
+    }
+  },
+  {
+    "game": "Knowledge Chain",
+    "theme": "light",
+    "width": 375,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/knowledge-chain-375-light-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/knowledge-chain-375-light-after.png",
+    "layout": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "offenders": [
+        "div.mobile-nav-header",
+        "h3.",
+        "button.",
+        "svg.[object"
+      ]
+    },
+    "probe": {
+      "before": {
+        "score": "Score: 0",
+        "body": "VELORA Home Learn Curious Dictionary Flow Games Analytics Journey Next up Roadmap Settings Question desk Intellectual Dialogues Privacy Terms of Service Forget this profile"
+      },
+      "after": {
+        "body": "VELORA Home Learn Curious Dictionary Flow Games Analytics Journey Next up Roadmap Settings Question desk Intellectual Dialogues Privacy Terms of Service Forget this profile Atlas VOLUME II · A–Z Curious Dictionary Clear explanations of fundamental concepts, wr"
+      }
+    }
+  },
+  {
+    "game": "Definition Duel",
+    "theme": "light",
+    "width": 375,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/definition-duel-375-light-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/definition-duel-375-light-after.png",
+    "layout": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "offenders": [
+        "div.mobile-nav-header",
+        "h3.",
+        "button.",
+        "svg.[object"
+      ]
+    },
+    "probe": {
+      "after": {
+        "score": "Score: 0",
+        "feedback": "Not quite. The answer was Predator.",
+        "body": "VELORA Home Learn Curious Dictionary Flow Games Analytics Journey Next up Roadmap Settings Question desk Intellectual Dialogues Privacy Terms of Service Forget this profile ← Back Definition Duel Score: 0 59s An organism that hunts other organisms for food Sub"
+      }
+    }
+  },
+  {
+    "game": "Concept Puzzle",
+    "theme": "light",
+    "width": 375,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/concept-puzzle-375-light-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/concept-puzzle-375-light-after.png",
+    "layout": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "offenders": [
+        "div.mobile-nav-header",
+        "h3.",
+        "button.",
+        "svg.[object"
+      ]
+    },
+    "probe": {
+      "after": {
+        "progress": "Puzzle 1/63",
+        "score": "Score: 0",
+        "body": "VELORA Home Learn Curious Dictionary Flow Games Analytics Journey Next up Roadmap Settings Question desk Intellectual Dialogues Privacy Terms of Service Forget this profile ← Back Concept Puzzle Score: 0 SUBJECT All Subjects Physics Biology Chemistry Philosoph"
+      }
+    }
+  },
+  {
+    "game": "Connect the Concept",
+    "theme": "light",
+    "width": 375,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/connect-the-concept-375-light-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/connect-the-concept-375-light-after.png",
+    "layout": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "offenders": [
+        "div.mobile-nav-header",
+        "h3.",
+        "button.",
+        "svg.[object"
+      ]
+    },
+    "probe": {
+      "after": {
+        "progress": "Connect the Concept",
+        "feedback": "Almost! The Stoicism link is what trips most people up. All five describe the one-way arrow of time. In physics and chem",
+        "body": "VELORA Home Learn Curious Dictionary Flow Games Analytics Journey Next up Roadmap Settings Question desk Intellectual Dialogues Privacy Terms of Service Forget this profile ← Return to Universe BRAIN GAMES PHYSICS SIMULATIONS CONCEPT PUZZLES THE BRAIN ROOM Thr"
+      }
+    }
+  },
+  {
+    "game": "Counterintuitive",
+    "theme": "light",
+    "width": 375,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/counterintuitive-375-light-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/counterintuitive-375-light-after.png",
+    "layout": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "offenders": [
+        "div.mobile-nav-header",
+        "h3.",
+        "button.",
+        "svg.[object"
+      ]
+    },
+    "probe": {
+      "after": {
+        "progress": "Counterintuitive (True/Myth)",
+        "feedback": "Intuition confirmed! Medieval window glass was blown into a cylinder and spun flat, the crown glass technique, which lef",
+        "body": "VELORA Home Learn Curious Dictionary Flow Games Analytics Journey Next up Roadmap Settings Question desk Intellectual Dialogues Privacy Terms of Service Forget this profile ← Return to Universe BRAIN GAMES PHYSICS SIMULATIONS CONCEPT PUZZLES THE BRAIN ROOM Thr"
+      }
+    }
+  },
+  {
+    "game": "Explain It Back",
+    "theme": "light",
+    "width": 375,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/explain-it-back-375-light-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/explain-it-back-375-light-after.png",
+    "layout": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "offenders": [
+        "div.mobile-nav-header",
+        "h3.",
+        "button.",
+        "svg.[object"
+      ]
+    },
+    "probe": {
+      "after": {
+        "progress": "Explain It Back (30s Sprint)",
+        "feedback": "YOUR DISTILLATION (20 words) \"momentum is how hard something is to stop and a heavy thing moving slowly still has a lot ",
+        "body": "VELORA Home Learn Curious Dictionary Flow Games Analytics Journey Next up Roadmap Settings Question desk Intellectual Dialogues Privacy Terms of Service Forget this profile ← Return to Universe BRAIN GAMES PHYSICS SIMULATIONS CONCEPT PUZZLES THE BRAIN ROOM Thr"
+      }
+    }
+  },
+  {
+    "theme": "light",
+    "width": 375,
+    "consoleErrors": []
+  },
+  {
+    "game": "Concept Check",
+    "theme": "dark",
+    "width": 1440,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/concept-check-1440-dark-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/concept-check-1440-dark-after.png",
+    "layout": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "offenders": []
+    },
+    "probe": {
+      "wrong": {
+        "progress": "Question 1/7",
+        "score": "Score: 0",
+        "feedback": "Not quite. This is spaced repetition, and the mechanism is the retrieval, not the exposure. Material that is still fresh",
+        "body": "← Back Concept Check Score: 0 CATEGORY All categories Space Biology Chemistry Physics Quantum Philosophy Economics Psychology History Mathematics Politics 7 questions Question 1/7 Psychology Why does spreading the same total study time over several days beat c"
+      },
+      "after": {
+        "progress": "Question 2/7",
+        "score": "Score: 0",
+        "body": "← Back Concept Check Score: 0 CATEGORY All categories Space Biology Chemistry Physics Quantum Philosophy Economics Psychology History Mathematics Politics 7 questions Question 2/7 Psychology A driver cuts you off and you decide they are a reckless person. What"
+      },
+      "questions": "7 questions"
+    }
+  },
+  {
+    "game": "Concept Scrabble",
+    "theme": "dark",
+    "width": 1440,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/concept-scrabble-1440-dark-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/concept-scrabble-1440-dark-after.png",
+    "layout": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "offenders": []
+    },
+    "probe": {
+      "before": {
+        "progress": "Level 1/47",
+        "score": "Score: 0",
+        "body": "← Back Concept Scrabble Score: 0 CATEGORY All categories Space Biology Chemistry Physics Philosophy Mathematics Psychology Economics History Political Science 47 terms Level 1/47 A region of space that nothing can escape once entered Space · Two words Click le"
+      },
+      "after": {
+        "progress": "Level 1/47",
+        "score": "Score: 0",
+        "body": "← Back Concept Scrabble Score: 0 CATEGORY All categories Space Biology Chemistry Physics Philosophy Mathematics Psychology Economics History Political Science 47 terms Level 1/47 A region of space that nothing can escape once entered Space · Two words Click le"
+      }
+    }
+  },
+  {
+    "game": "Knowledge Chain",
+    "theme": "dark",
+    "width": 1440,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/knowledge-chain-1440-dark-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/knowledge-chain-1440-dark-after.png",
+    "layout": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "offenders": []
+    },
+    "probe": {
+      "before": {
+        "score": "Score: 0",
+        "body": "← Back Knowledge Chain Score: 0 Biology Chain Put these four in the order that makes each one cause the next. Cells → Proteins + DNA Cells Proteins Genes ← Undo Hint Check Chain Show me the chain Start Over Chain 1/20"
+      },
+      "after": {
+        "score": "Score: 0",
+        "body": "← Back Knowledge Chain Score: 0 Biology Chain Put these four in the order that makes each one cause the next. Cells → Proteins + DNA Cells Proteins Genes ← Undo Hint Check Chain Show me the chain Start Over Chain 1/20"
+      }
+    }
+  },
+  {
+    "game": "Definition Duel",
+    "theme": "dark",
+    "width": 1440,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/definition-duel-1440-dark-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/definition-duel-1440-dark-after.png",
+    "layout": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "offenders": []
+    },
+    "probe": {
+      "after": {
+        "score": "Score: 0",
+        "feedback": "Not quite. The answer was Predator.",
+        "body": "← Back Definition Duel Score: 0 59s An organism that hunts other organisms for food Submit Hint Skip Not quite. The answer was Predator. 1/60"
+      }
+    }
+  },
+  {
+    "game": "Concept Puzzle",
+    "theme": "dark",
+    "width": 1440,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/concept-puzzle-1440-dark-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/concept-puzzle-1440-dark-after.png",
+    "layout": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "offenders": []
+    },
+    "probe": {
+      "after": {
+        "progress": "Puzzle 1/63",
+        "score": "Score: 0",
+        "body": "← Back Concept Puzzle Score: 0 SUBJECT All Subjects Physics Biology Chemistry Philosophy History Political Science Mathematics Psychology Economics 63 sentences Puzzle 1/63 A massive star that collapses can leave a _____ behind. PHYSICSTwo words Submit answer "
+      }
+    }
+  },
+  {
+    "game": "Connect the Concept",
+    "theme": "dark",
+    "width": 1440,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/connect-the-concept-1440-dark-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/connect-the-concept-1440-dark-after.png",
+    "layout": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "offenders": []
+    },
+    "probe": {
+      "after": {
+        "progress": "Connect the Concept",
+        "feedback": "You spotted the thread! The Stoicism connection was the subtle one. All five describe the one-way arrow of time. In phys",
+        "body": "← Return to Universe BRAIN GAMES PHYSICS SIMULATIONS CONCEPT PUZZLES THE BRAIN ROOM Three ways to test an idea. Connect five terms, check an intuition, or explain a concept back in your own words. One sitting each, scored on this device. CONNECT THE CONCEPT CO"
+      }
+    }
+  },
+  {
+    "game": "Counterintuitive",
+    "theme": "dark",
+    "width": 1440,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/counterintuitive-1440-dark-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/counterintuitive-1440-dark-after.png",
+    "layout": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "offenders": []
+    },
+    "probe": {
+      "after": {
+        "progress": "Counterintuitive (True/Myth)",
+        "feedback": "Intuition confirmed! Medieval window glass was blown into a cylinder and spun flat, the crown glass technique, which lef",
+        "body": "← Return to Universe BRAIN GAMES PHYSICS SIMULATIONS CONCEPT PUZZLES THE BRAIN ROOM Three ways to test an idea. Connect five terms, check an intuition, or explain a concept back in your own words. One sitting each, scored on this device. CONNECT THE CONCEPT CO"
+      }
+    }
+  },
+  {
+    "game": "Explain It Back",
+    "theme": "dark",
+    "width": 1440,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/explain-it-back-1440-dark-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/explain-it-back-1440-dark-after.png",
+    "layout": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "offenders": []
+    },
+    "probe": {
+      "after": {
+        "progress": "Explain It Back (30s Sprint)",
+        "feedback": "YOUR DISTILLATION (20 words) \"momentum is how hard something is to stop and a heavy thing moving slowly still has a lot ",
+        "body": "← Return to Universe BRAIN GAMES PHYSICS SIMULATIONS CONCEPT PUZZLES THE BRAIN ROOM Three ways to test an idea. Connect five terms, check an intuition, or explain a concept back in your own words. One sitting each, scored on this device. CONNECT THE CONCEPT CO"
+      }
+    }
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "consoleErrors": []
+  },
+  {
+    "game": "Concept Check",
+    "theme": "dark",
+    "width": 375,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/concept-check-375-dark-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/concept-check-375-dark-after.png",
+    "layout": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "offenders": [
+        "div.mobile-nav-header",
+        "h3.",
+        "button.",
+        "svg.[object"
+      ]
+    },
+    "probe": {
+      "wrong": {
+        "progress": "Question 1/7",
+        "score": "Score: 0",
+        "feedback": "Not quite. This is spaced repetition, and the mechanism is the retrieval, not the exposure. Material that is still fresh",
+        "body": "VELORA Home Learn Curious Dictionary Flow Games Analytics Journey Next up Roadmap Settings Question desk Intellectual Dialogues Privacy Terms of Service Forget this profile ← Back Concept Check Score: 0 CATEGORY All categories Space Biology Chemistry Physics Q"
+      },
+      "after": {
+        "progress": "Question 2/7",
+        "score": "Score: 0",
+        "body": "VELORA Home Learn Curious Dictionary Flow Games Analytics Journey Next up Roadmap Settings Question desk Intellectual Dialogues Privacy Terms of Service Forget this profile ← Back Concept Check Score: 0 CATEGORY All categories Space Biology Chemistry Physics Q"
+      },
+      "questions": "7 questions"
+    }
+  },
+  {
+    "game": "Concept Scrabble",
+    "theme": "dark",
+    "width": 375,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/concept-scrabble-375-dark-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/concept-scrabble-375-dark-after.png",
+    "layout": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "offenders": [
+        "div.mobile-nav-header",
+        "h3.",
+        "button.",
+        "svg.[object"
+      ]
+    },
+    "probe": {
+      "before": {
+        "progress": "Level 1/47",
+        "score": "Score: 0",
+        "body": "VELORA Home Learn Curious Dictionary Flow Games Analytics Journey Next up Roadmap Settings Question desk Intellectual Dialogues Privacy Terms of Service Forget this profile ← Back Concept Scrabble Score: 0 CATEGORY All categories Space Biology Chemistry Physic"
+      },
+      "after": {
+        "progress": "Level 1/47",
+        "score": "Score: 0",
+        "body": "VELORA Home Learn Curious Dictionary Flow Games Analytics Journey Next up Roadmap Settings Question desk Intellectual Dialogues Privacy Terms of Service Forget this profile ← Back Concept Scrabble Score: 0 CATEGORY All categories Space Biology Chemistry Physic"
+      }
+    }
+  },
+  {
+    "game": "Knowledge Chain",
+    "theme": "dark",
+    "width": 375,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/knowledge-chain-375-dark-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/knowledge-chain-375-dark-after.png",
+    "layout": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "offenders": [
+        "div.mobile-nav-header",
+        "h3.",
+        "button.",
+        "svg.[object"
+      ]
+    },
+    "probe": {
+      "before": {
+        "score": "Score: 0",
+        "body": "VELORA Home Learn Curious Dictionary Flow Games Analytics Journey Next up Roadmap Settings Question desk Intellectual Dialogues Privacy Terms of Service Forget this profile"
+      },
+      "after": {
+        "body": "VELORA Home Learn Curious Dictionary Flow Games Analytics Journey Next up Roadmap Settings Question desk Intellectual Dialogues Privacy Terms of Service Forget this profile Atlas VOLUME II · A–Z Curious Dictionary Clear explanations of fundamental concepts, wr"
+      }
+    }
+  },
+  {
+    "game": "Definition Duel",
+    "theme": "dark",
+    "width": 375,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/definition-duel-375-dark-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/definition-duel-375-dark-after.png",
+    "layout": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "offenders": [
+        "div.mobile-nav-header",
+        "h3.",
+        "button.",
+        "svg.[object"
+      ]
+    },
+    "probe": {
+      "after": {
+        "score": "Score: 0",
+        "feedback": "Not quite. The answer was Predator.",
+        "body": "VELORA Home Learn Curious Dictionary Flow Games Analytics Journey Next up Roadmap Settings Question desk Intellectual Dialogues Privacy Terms of Service Forget this profile ← Back Definition Duel Score: 0 59s An organism that hunts other organisms for food Sub"
+      }
+    }
+  },
+  {
+    "game": "Concept Puzzle",
+    "theme": "dark",
+    "width": 375,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/concept-puzzle-375-dark-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/concept-puzzle-375-dark-after.png",
+    "layout": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "offenders": [
+        "div.mobile-nav-header",
+        "h3.",
+        "button.",
+        "svg.[object"
+      ]
+    },
+    "probe": {
+      "after": {
+        "progress": "Puzzle 1/63",
+        "score": "Score: 0",
+        "body": "VELORA Home Learn Curious Dictionary Flow Games Analytics Journey Next up Roadmap Settings Question desk Intellectual Dialogues Privacy Terms of Service Forget this profile ← Back Concept Puzzle Score: 0 SUBJECT All Subjects Physics Biology Chemistry Philosoph"
+      }
+    }
+  },
+  {
+    "game": "Connect the Concept",
+    "theme": "dark",
+    "width": 375,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/connect-the-concept-375-dark-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/connect-the-concept-375-dark-after.png",
+    "layout": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "offenders": [
+        "div.mobile-nav-header",
+        "h3.",
+        "button.",
+        "svg.[object"
+      ]
+    },
+    "probe": {
+      "after": {
+        "progress": "Connect the Concept",
+        "feedback": "You spotted the thread! The Stoicism connection was the subtle one. All five describe the one-way arrow of time. In phys",
+        "body": "VELORA Home Learn Curious Dictionary Flow Games Analytics Journey Next up Roadmap Settings Question desk Intellectual Dialogues Privacy Terms of Service Forget this profile ← Return to Universe BRAIN GAMES PHYSICS SIMULATIONS CONCEPT PUZZLES THE BRAIN ROOM Thr"
+      }
+    }
+  },
+  {
+    "game": "Counterintuitive",
+    "theme": "dark",
+    "width": 375,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/counterintuitive-375-dark-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/counterintuitive-375-dark-after.png",
+    "layout": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "offenders": [
+        "div.mobile-nav-header",
+        "h3.",
+        "button.",
+        "svg.[object"
+      ]
+    },
+    "probe": {
+      "after": {
+        "progress": "Counterintuitive (True/Myth)",
+        "feedback": "Intuition confirmed! Medieval window glass was blown into a cylinder and spun flat, the crown glass technique, which lef",
+        "body": "VELORA Home Learn Curious Dictionary Flow Games Analytics Journey Next up Roadmap Settings Question desk Intellectual Dialogues Privacy Terms of Service Forget this profile ← Return to Universe BRAIN GAMES PHYSICS SIMULATIONS CONCEPT PUZZLES THE BRAIN ROOM Thr"
+      }
+    }
+  },
+  {
+    "game": "Explain It Back",
+    "theme": "dark",
+    "width": 375,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play2/explain-it-back-375-dark-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play2/explain-it-back-375-dark-after.png",
+    "layout": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "offenders": [
+        "div.mobile-nav-header",
+        "h3.",
+        "button.",
+        "svg.[object"
+      ]
+    },
+    "probe": {
+      "after": {
+        "progress": "Explain It Back (30s Sprint)",
+        "feedback": "YOUR DISTILLATION (20 words) \"momentum is how hard something is to stop and a heavy thing moving slowly still has a lot ",
+        "body": "VELORA Home Learn Curious Dictionary Flow Games Analytics Journey Next up Roadmap Settings Question desk Intellectual Dialogues Privacy Terms of Service Forget this profile ← Return to Universe BRAIN GAMES PHYSICS SIMULATIONS CONCEPT PUZZLES THE BRAIN ROOM Thr"
+      }
+    }
+  },
+  {
+    "theme": "dark",
+    "width": 375,
+    "consoleErrors": []
+  }
+]

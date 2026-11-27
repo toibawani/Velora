@@ -93,7 +93,20 @@ function App() {
   // A returning visitor has already read the welcome screen and already given
   // a name, so asking again on every reload made the app look like it had
   // forgotten them. The splash is the first-run screen, not a gate.
-  const [screen, setScreen] = useState(() => (getProfile() ? 'universe' : 'splash'));
+  //
+  // In development the Puppeteer screenshot script sets
+  // window.__INITIAL_SCREEN_OVERRIDE__ before the page loads so we can
+  // capture any screen without manual navigation.
+  const [screen, setScreen] = useState(() => {
+    if (
+      process.env.NODE_ENV !== 'production' &&
+      typeof window !== 'undefined' &&
+      window.__INITIAL_SCREEN_OVERRIDE__
+    ) {
+      return window.__INITIAL_SCREEN_OVERRIDE__;
+    }
+    return getProfile() ? 'universe' : 'splash';
+  });
 
   // Register already did this for its steps: move focus to the new step's heading
   // so a keyboard or screen-reader user lands on the content rather than being

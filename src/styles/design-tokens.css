@@ -234,17 +234,22 @@
   --band-oxblood-text: #F7F0E4;
   --folio-ink: #6F5F4D;
 
-  /* Standard 8px spatial grid */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
-  --space-8: 32px;
+  /* Standard 8px spatial grid
+     --space-7, --space-20, --space-24 were added to absorb raw 28px / 80px /
+     96px values that appeared in three CSS files and in the Phase 2 audit. */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-7:  28px;
+  --space-8:  32px;
   --space-10: 40px;
   --space-12: 48px;
   --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
 
   /* ---- Radii ----
      Deliberately few, and every radius in the app points here. The scale was
@@ -301,20 +306,54 @@
   --shadow-lg: inset 0 0 0 1px var(--border-strong);
   --shadow-hover: inset 0 0 0 1px var(--border-strong);
 
-  /* ---- Transitions ---- */
-  /* Motion is a state change, not an arrival. Colours cross-fade in 90ms so a
-     hover does not blink; nothing enters, slides, springs or settles. */
-  --ease-standard: ease-out;
-  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
-  --duration-fast: 90ms;
-  --duration-normal: 120ms;
+  /* ---- Transitions ----
+     Motion is a state change, not an arrival.
+     Each duration name carries a semantic meaning so feature CSS does not
+     pick a number by feel. The easing ladder uses Google Material easing
+     curves because they are measured, well-documented, and correct.
+     --ease-spring is kept for the rare intentional bounce (a correct answer
+     reveal, a game score pop) and must not be used for routine hover states.
+     prefers-reduced-motion in index.css collapses all of these to 0.01ms. */
+  --duration-instant: 0ms;    /* toggle, checkbox — no visible transition */
+  --duration-quick:   80ms;   /* colour only: hover, focus ring */
+  --duration-fast:    90ms;   /* legacy alias; kept for call-site compat */
+  --duration-short:   140ms;  /* position: height change, nudge */
+  --duration-normal:  150ms;  /* legacy alias */
+  --duration-medium:  220ms;  /* panel slide, drawer open */
+  --duration-long:    360ms;  /* full-width sheet, screen-level (use sparingly) */
+
+  --ease-out:      cubic-bezier(0.0, 0.0, 0.2, 1); /* decelerate to rest */
+  --ease-in:       cubic-bezier(0.4, 0.0, 1.0, 1); /* accelerate from rest */
+  --ease-inout:    cubic-bezier(0.4, 0.0, 0.2, 1); /* cross-fade */
+  --ease-standard: ease-out;                        /* legacy alias */
+  --ease-spring:   cubic-bezier(0.16, 1, 0.3, 1);  /* rare, meaningful bounce */
+
+  /* ---- Surface roles ----
+     Aliases for bg tokens, named by role rather than by lightness tier.
+     Feature CSS reaches for the role it needs; the tier resolves automatically
+     and both themes stay correct. */
+  --surface-base:    var(--bg-primary);   /* page ground */
+  --surface-raised:  var(--bg-elevated);  /* cards above the page */
+  --surface-sunken:  var(--bg-secondary); /* wells, inset panels */
+  --surface-overlay: var(--bg-glass);     /* sticky bars, drawers */
+
+  /* ---- Layout widths ----
+     Replace the five different hardcoded max-width values across five screens
+     with one source of truth. Each name describes who uses it, not how wide. */
+  --content-narrow: 46rem;  /* 736px — reader, onboarding, settings */
+  --content-mid:    64rem;  /* 1024px — dictionary, analytics */
+  --content-wide:   76rem;  /* 1216px — dashboard, atlas two-pane */
+  --content-full:   100%;   /* games canvas, simulation */
+
+  --page-h-pad: clamp(1.25rem, 4vw, 3rem);    /* horizontal page padding */
+  --page-v-pad: clamp(1.5rem, 4vh, 3.5rem);   /* vertical breathing */
 
   /* ---- Layer depth ---- */
-  --z-dropdown: 100;
-  --z-sticky: 200;
+  --z-dropdown:       100;
+  --z-sticky:         200;
   --z-modal-backdrop: 300;
-  --z-modal: 400;
-  --z-toast: 500;
+  --z-modal:          400;
+  --z-toast:          500;
 }
 /* ==========================================================================
    Dark theme — the same identity dimmed, not a different design.
