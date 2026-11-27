@@ -575,10 +575,37 @@ function UniverseHome({
               </p>
             </header>
 
-            {fieldTabs(activeField.id, openField, 'Knowledge fields')}
+            {/* Editorial horizontal strip for switching field */}
+            <div className="atlas-field-bar">
+              <span className="atlas-field-bar-label">Fields</span>
+              <div className="atlas-field-pills" role="tablist" aria-label="Knowledge fields">
+                {KNOWLEDGE_FIELDS.map((field, idx) => {
+                  const { written, total } = fieldTotals(field);
+                  const isCurrent = activeField.id === field.id;
+                  return (
+                    <button
+                      type="button"
+                      key={field.id}
+                      role="tab"
+                      aria-selected={isCurrent}
+                      className={`atlas-field-pill ${isCurrent ? 'active' : ''}`}
+                      onClick={() => openField(field)}
+                    >
+                      <span className="atlas-pill-num">{String(idx + 1).padStart(2, '0')}</span>
+                      <span className="atlas-pill-name">{field.label}</span>
+                      <span className="atlas-pill-ratio">{written}/{total}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
-            <div className="shelf-split">
+            <div className="shelf-split atlas-ledger">
               <nav className="shelf-disciplines" aria-label={`Disciplines in ${activeField.label}`}>
+                <div className="shelf-disciplines-header">
+                  <span>Disciplines</span>
+                  <span>Topics</span>
+                </div>
                 {activeField.disciplines.map((discipline) => {
                   const count = discipline.modules.reduce((sum, item) => sum + item.topics.length, 0);
                   const isActive = discipline.id === activeDiscipline.id;
@@ -599,6 +626,7 @@ function UniverseHome({
 
               <div className="shelf-topics">
                 <header className="shelf-topics-head">
+                  <div className="shelf-topics-tag">DISCIPLINE</div>
                   <h2>{activeDiscipline.name}</h2>
                   <p>{activeDiscipline.description}</p>
                 </header>
@@ -606,7 +634,7 @@ function UniverseHome({
                 {activeDiscipline.modules.map((moduleItem) => (
                   <section key={moduleItem.name} className="shelf-module" aria-labelledby={`mod-${moduleItem.name}`}>
                     <h3 id={`mod-${moduleItem.name}`}>{moduleItem.name}</h3>
-                    <ul>
+                    <ul className="shelf-topic-list">
                       {moduleItem.topics.map((topic) => {
                         const resolution = resolveAtlasTopic({
                           fieldId: activeField.id,
@@ -620,10 +648,11 @@ function UniverseHome({
                             {written ? (
                               <button
                                 type="button"
-                                className="shelf-topic"
+                                className="shelf-topic is-written"
                                 aria-label={`${topic}, open`}
                                 onClick={() => openTopic(activeField, activeDiscipline, moduleItem, topic)}
                               >
+                                <span className="shelf-topic-bullet" aria-hidden="true">■</span>
                                 <span className="shelf-topic-name">{topic}</span>
                                 <span className="shelf-leader" aria-hidden="true" />
                                 <span className="shelf-topic-status">
@@ -633,6 +662,7 @@ function UniverseHome({
                               </button>
                             ) : (
                               <span className="shelf-topic is-unwritten" aria-label={`${topic}, not written yet`}>
+                                <span className="shelf-topic-bullet" aria-hidden="true">□</span>
                                 <span className="shelf-topic-name">{topic}</span>
                                 <span className="shelf-leader" aria-hidden="true" />
                                 <span className="shelf-topic-status">not written yet</span>
