@@ -291,6 +291,39 @@ function Dictionary({ setScreen, initialTerm = null, onTermOpened }) {
             </div>
           }
         />
+
+        {/* Global horizontal A-Z jump strip across all viewports */}
+        <div className="dict-alphabet-strip" role="toolbar" aria-label="Alphabetical Jump Bar">
+          <div className="dict-alphabet-inner">
+            <button
+              type="button"
+              className={`dict-strip-pill ${selectedLetter === 'ALL' ? 'active' : ''}`}
+              onClick={() => setSelectedLetter('ALL')}
+              aria-pressed={selectedLetter === 'ALL'}
+              aria-label="Filter: All letters"
+            >
+              All
+            </button>
+            {ALPHABET.map((char) => {
+              const count = letterCounts[char] || 0;
+              const isSelected = selectedLetter === char;
+              return (
+                <button
+                  key={char}
+                  type="button"
+                  disabled={count === 0}
+                  className={`dict-strip-pill ${isSelected ? 'active' : ''} ${count === 0 ? 'disabled' : ''}`}
+                  onClick={() => setSelectedLetter(char)}
+                  aria-pressed={isSelected}
+                  aria-label={`Filter by ${char} (${count})`}
+                >
+                  <span className="dict-strip-char">{char}</span>
+                  {count > 0 && <span className="dict-strip-count">{count}</span>}
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
 
       <main className="dict-main-layout">
@@ -527,10 +560,11 @@ function Dictionary({ setScreen, initialTerm = null, onTermOpened }) {
                     <div className="entry-title-wrap">
                       <span className="entry-letter-badge">{entry.letter}</span>
                       <div>
-                        {/* The list already narrowed to the matching entries;
-                          * marking the matched characters inside each one is
-                          * what saves the reader hunting for the word in a card
-                          * with three blocks of text on it. */}
+                        <div className="entry-breadcrumb">
+                          <span className="entry-subject-label" data-testid="entry-subject">
+                            {entry.subject.replace('-', ' ')}
+                          </span>
+                        </div>
                         <h2 className="entry-term">
                           <HighlightedText text={entry.term} query={searchQuery} />
                         </h2>
@@ -539,12 +573,6 @@ function Dictionary({ setScreen, initialTerm = null, onTermOpened }) {
                         </p>
                       </div>
                     </div>
-                    <span
-                      className={`entry-domain-badge domain-${entry.subject}`}
-                      data-testid="entry-subject"
-                    >
-                      {entry.subject.replace('-', ' ')}
-                    </span>
                   </div>
 
                   <div className="entry-body-content">
@@ -552,7 +580,7 @@ function Dictionary({ setScreen, initialTerm = null, onTermOpened }) {
 
                     {entry.example && (
                       <div className="entry-analogy-box">
-                        <span className="analogy-label">Concrete Example:</span>
+                        <span className="analogy-label">Example</span>
                         <p className="analogy-text">{entry.example}</p>
                       </div>
                     )}
