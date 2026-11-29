@@ -39,6 +39,7 @@ function LessonReader({ topic, subject, onBack, showToast, onOpenDialogue, onOpe
   const [rabbitHoleOpen, setRabbitHoleOpen] = useState(false);
   const [completed, setCompleted] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [progressPercent, setProgressPercent] = useState(0);
   // How far through this lesson the reader got last time, when that is worth
   // offering. A lesson reopened at its first heading when someone was two
   // thirds down it is the reason this exists.
@@ -79,6 +80,7 @@ function LessonReader({ topic, subject, onBack, showToast, onOpenDialogue, onOpe
       if (scrollable > 0) {
         const percent = Math.round((scrollTop / scrollable) * 100);
         lastPercent.current = percent;
+        setProgressPercent(percent);
         const now = Date.now();
         // Throttled: one write per half second of scrolling is plenty for a
         // position that only matters when the page is closed.
@@ -149,6 +151,10 @@ function LessonReader({ topic, subject, onBack, showToast, onOpenDialogue, onOpe
     <div className="lesson-reader">
       <header className="lesson-reader-header">
         <button className="learn-back-btn" onClick={onBack}><ArrowLeft size={16} /> Back to path</button>
+        <div className="lesson-header-center" aria-hidden="true">
+          <span className="lesson-header-topic">{topic.title}</span>
+          <span className="lesson-header-progress-label">{progressPercent}% read</span>
+        </div>
         <div className="lesson-reader-actions">
           <button
             type="button"
@@ -168,6 +174,10 @@ function LessonReader({ topic, subject, onBack, showToast, onOpenDialogue, onOpe
             {copiedLink ? <Check size={14} aria-hidden="true" /> : <Share2 size={14} aria-hidden="true" />}
             {copiedLink ? 'Link copied' : 'Share'}
           </button>
+        </div>
+        {/* Subtle reading progress rail at bottom of header */}
+        <div className="lesson-progress-rail" aria-hidden="true">
+          <div className="lesson-progress-bar" style={{ width: `${progressPercent}%` }} />
         </div>
       </header>
       <main className="lesson-reader-main" ref={mainRef}>
@@ -258,6 +268,39 @@ function LessonReader({ topic, subject, onBack, showToast, onOpenDialogue, onOpe
             </button>
           </section>
         )}
+
+        {/* Persistent bottom editorial reading bar */}
+        <div className="lesson-footer-bar">
+          <div className="lesson-footer-meta">
+            <span className="lesson-footer-label">Module</span>
+            <span className="lesson-footer-val">{topic.moduleTitle}</span>
+          </div>
+          <div className="lesson-footer-ctrls">
+            <button
+              type="button"
+              className="lesson-footer-btn"
+              onClick={() => {
+                if (mainRef.current) mainRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            >
+              Top of lesson
+            </button>
+            <button
+              type="button"
+              className={`lesson-footer-btn ${saved ? 'active' : ''}`}
+              onClick={toggleSaved}
+            >
+              {saved ? '✓ Saved for review' : '+ Save for review'}
+            </button>
+            <button
+              type="button"
+              className="lesson-footer-btn primary"
+              onClick={onBack}
+            >
+              Finish & return
+            </button>
+          </div>
+        </div>
       </main>
       <RabbitHoleSidebar
         topicId={topic.id}
