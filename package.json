@@ -39,7 +39,8 @@
     "test:levels": "node scripts/levelsVerify.js",
     "test:sources": "node scripts/checkSources.js",
     "sources:build": "node scripts/buildProvenance.js",
-    "purge:accounts": "node scripts/purgeAccounts.js"
+    "purge:accounts": "node scripts/purgeAccounts.js",
+    "test:objections": "node scripts/checkObjectionSources.js"
   },
   "jest": {
     "coverageThreshold": {
