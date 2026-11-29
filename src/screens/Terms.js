@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { GRACE_PERIOD_DAYS, POLICY_UPDATED } from '../backend/dpdp';
 import '../styles/Legal.css';
 
 /**
@@ -24,7 +25,7 @@ function TermsScreen({ setScreen }) {
       <main className="legal-content">
         <div className="legal-inner">
           <h1>Terms of Service</h1>
-          <p className="legal-date">Last updated: 19 October 2026</p>
+          <p className="legal-date">Last updated: {POLICY_UPDATED}</p>
 
           <section className="legal-section">
             <h2>What you are using</h2>
@@ -39,7 +40,7 @@ function TermsScreen({ setScreen }) {
           </section>
 
           <section className="legal-section">
-            <h2>No account needed</h2>
+            <h2>Reading without an account, and what an account adds</h2>
             <p>
               Every lesson, game and simulation works without an account, and
               nothing is asked for on the way in beyond a display name that stays
@@ -50,10 +51,47 @@ function TermsScreen({ setScreen }) {
               study minutes.
             </p>
             <p>
+              Creating an account is the one place where you are asked to agree
+              to something. Before the sign-in link is requested, Settings shows
+              the notice from{' '}
+              <a href="https://github.com/toibawani/Velora/blob/main/src/backend/dpdp.js">
+                src/backend/dpdp.js
+              </a>{' '}
+              as separate purposes, each with what it collects, why and how long
+              it is kept. Every box starts unticked, and the one that sends the
+              link cannot be submitted until you tick it. Your answers are saved
+              in this browser first, because the email address is processed
+              before any session exists, and are uploaded on the first signed-in
+              render. Withdrawing a purpose later records a new event; it does not
+              rewrite the old one, so the history stays readable.
+            </p>
+            <p>
               Signed out, everything you write is stored in this
               browser&apos;s localStorage. Clearing site data deletes it,
               switching browsers leaves it behind, and no one, including the
               author, can recover it.
+            </p>
+          </section>
+
+          <section className="legal-section">
+            <h2>Ending your account</h2>
+            <p>
+              Settings takes a deletion request, and it starts a {GRACE_PERIOD_DAYS}
+              -day wait rather than deleting at once. The wait is deliberate: a
+              link opened by mistake, or a request made in anger, can be cancelled
+              in the same panel. You confirm with a typed phrase, and the request
+              is cancellable until the wait ends.
+            </p>
+            <p>
+              When the wait ends, a scheduled database function deletes the
+              account&apos;s rows. What remains is a single audit row: when the
+              request was made, when it completed, and a one-way hash of the typed
+              phrase. It holds no email address, no display name and no content,
+              and nothing can be recovered from it. The sign-in record itself, the
+              email address, sits in the authentication schema, which a
+              user&apos;s own database privileges cannot delete; the operator
+              removes it with the provider&apos;s admin API as part of the same
+              runbook, and the audit row is where that step is recorded.
             </p>
           </section>
 
