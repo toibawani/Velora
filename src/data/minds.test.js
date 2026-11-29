@@ -91,6 +91,25 @@ describe('retrieval', () => {
     const position = MIND_BY_ID.sontag.positions.find((item) => item.id === 'illness-as-metaphor');
     expect(scorePosition(position, 'Is illness a metaphor?')).toBeGreaterThan(0);
   });
+
+  test('prose words in a title cannot qualify a match on their own', () => {
+    // Regression: "Can we know the world as it is?" matched Einstein on
+    // simultaneity because "world" is in that position's title, not its themes.
+    const { matched } = findPosition(MIND_BY_ID.einstein, 'What is a fact about the world?');
+    expect(matched).toBe(false);
+  });
+
+  test('a synonym reaches the right position through the alias layer', () => {
+    const { position, matched } = findPosition(MIND_BY_ID.nietzsche, 'Is ethics objective?');
+    expect(matched).toBe(true);
+    expect(position.id).toBe('genealogy-of-morals');
+  });
+
+  test('a reply names the terms that produced it', () => {
+    const reply = composeReply({ mindId: 'bohr', mode: 'ask', query: 'What does measurement mean here?' });
+    expect(reply.matchedOn).toContain('measurement');
+    expect(reply.followUp).toMatch(/^A question to take further:/);
+  });
 });
 
 describe('composing a reply', () => {

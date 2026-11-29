@@ -84,31 +84,93 @@ export const tokenize = (text) =>
     .filter((word) => word.length > 2 && !STOPWORDS.has(word));
 
 /**
+ * A small, conservative stemmer.
+ *
+ * The retrieval layer used to compare raw tokens, so "ethics" did not meet
+ * "morality", "measure" did not meet "measurement", and a plural missed its
+ * own subject. The suffixes below are the ones that actually appear in the
+ * profiles' vocabulary. It is deliberately not a full Porter stemmer: an
+ * aggressive stem turns distinct terms into the same key and makes the
+ * "nothing matched" result disappear.
+ */
+const SUFFIXES = ['ments', 'ment', 'ings', 'ing', 'ity', 'ly'];
+
+/** Words a reader uses for a figure's term but the profiles spell differently. */
+const ALIASES = {
+  ethic: 'moral',
+  conscious: 'mind',
+  consciousness: 'mind',
+  ai: 'machine',
+  artificial: 'machine',
+  computer: 'machine',
+  computing: 'machine',
+  thinking: 'mind',
+};
+
+export const stem = (word) => {
+  let w = String(word || '').toLowerCase();
+  if (w.endsWith('ies') && w.length > 4) w = `${w.slice(0, -3)}y`;
+  for (const suffix of SUFFIXES) {
+    if (w.endsWith(suffix) && w.length - suffix.length >= 3) {
+      w = w.slice(0, -suffix.length);
+      break;
+    }
+  }
+  if (w.endsWith('es') && w.length > 4) w = w.slice(0, -2);
+  else if (w.endsWith('s') && w.length > 3) w = w.slice(0, -1);
+  return ALIASES[w] || w;
+};
+
+export const normalizeQuery = (text) => tokenize(text).map(stem);
+
+/** Themes are retrieval keys, so only a theme hit can qualify a match. */
+const matchedThemes = (position, tokens, lower) => {
+  const hits = [];
+  position.themes.forEach((theme) => {
+    if (theme.includes(' ')) {
+      if (lower.includes(theme)) hits.push(theme);
+      return;
+    }
+    if (tokens.includes(stem(theme))) hits.push(theme);
+  });
+  return hits;
+};
+
+/**
+ * The words that made an answer happen. Shown under a reply so a reader can
+ * see that the match is lexical, not a claim of understanding.
+ */
+export function matchTerms(position, query) {
+  const tokens = normalizeQuery(query);
+  const lower = String(query || '').toLowerCase();
+  const themes = matchedThemes(position, tokens, lower);
+  const title = normalizeQuery(position.title).filter((word) => tokens.includes(word));
+  return [...new Set([...themes, ...title])];
+}
+
+export const hasThemeHit = (position, query) =>
+  matchedThemes(position, normalizeQuery(query), String(query || '').toLowerCase()).length > 0;
+
+/**
  * Score one position against a query. Theme phrases may be multi-word, so a
  * phrase hit counts more than a token hit. Title words count too, because a
- * reader often asks about the named idea ("complementarity").
+ * reader often asks about the named idea ("complementarity"), but at half a
+ * theme's weight: a title is prose, and matching prose alone was how "the
+ * world" pulled a question about knowledge onto a question about simultaneity.
  */
 export function scorePosition(position, query) {
   const lower = String(query || '').toLowerCase();
-  const tokens = tokenize(query);
-  let strong = 0;
+  const tokens = normalizeQuery(query);
+  const themes = matchedThemes(position, tokens, lower);
 
-  position.themes.forEach((theme) => {
-    if (theme.includes(' ')) {
-      if (lower.includes(theme)) strong += 3;
-      return;
-    }
-    if (tokens.includes(theme)) strong += 2;
-    else if (lower.includes(theme)) strong += 1;
-  });
+  let strong = themes.reduce((total, theme) => total + (theme.includes(' ') ? 3 : 2), 0);
 
-  tokenize(position.title).forEach((word) => {
-    if (tokens.includes(word)) strong += 2;
+  normalizeQuery(position.title).forEach((word) => {
+    if (tokens.includes(word)) strong += 1;
   });
 
   // A weak overlap with the prose is not evidence that the question is about
   // this position: almost every paragraph contains words like "world" or "think".
-  // Without this gate, "who won the World Cup" matched a position on physics.
   if (strong === 0) return 0;
 
   let weak = 0;
@@ -122,15 +184,26 @@ export function scorePosition(position, query) {
 
 /** The best position for a query, with an explicit "nothing matched" result. */
 export function findPosition(mind, query, excludeIds = []) {
-  if (!mind) return { position: null, score: 0, matched: false };
+  if (!mind) return { position: null, score: 0, matched: false, matchedOn: [] };
   const candidates = mind.positions
     .filter((position) => !excludeIds.includes(position.id))
-    .map((position) => ({ position, score: scorePosition(position, query) }))
+    .map((position) => ({
+      position,
+      score: scorePosition(position, query),
+      qualified: hasThemeHit(position, query),
+    }))
     .sort((a, b) => b.score - a.score);
 
   const best = candidates[0];
-  if (!best || best.score < 2) return { position: null, score: best?.score || 0, matched: false };
-  return { position: best.position, score: best.score, matched: true };
+  if (!best || !best.qualified || best.score < 2) {
+    return { position: null, score: best?.score || 0, matched: false, matchedOn: [] };
+  }
+  return {
+    position: best.position,
+    score: best.score,
+    matched: true,
+    matchedOn: matchTerms(best.position, query),
+  };
 }
 
 const pick = (list, index) => list[index % list.length];
@@ -154,9 +227,15 @@ export function findKnowledge(mindId, query, excludeIds = []) {
   const entries = knowledgeFor(mindId);
   const best = entries
     .filter((entry) => !excludeIds.includes(entry.id))
-    .map((entry) => ({ entry, score: scoreKnowledge(entry, query) }))
+    .map((entry) => ({
+      entry,
+      score: scoreKnowledge(entry, query),
+      qualified: hasThemeHit({ themes: entry.themes }, query),
+    }))
     .sort((a, b) => b.score - a.score)[0];
-  if (!best || best.score < 2) return { entry: null, score: best?.score || 0, matched: false };
+  if (!best || !best.qualified || best.score < 2) {
+    return { entry: null, score: best?.score || 0, matched: false };
+  }
   return { entry: best.entry, score: best.score, matched: true };
 }
 
@@ -181,7 +260,7 @@ export function composeReply({ mindId, mode = 'ask', query, history = [] }) {
     .map((message) => message.positionId);
   const turn = Math.floor(history.filter((message) => message.sender === 'bot').length / 1);
 
-  const { position, matched } = findPosition(mind, query, usedIds);
+  const { position, matched, matchedOn } = findPosition(mind, query, usedIds);
   // If everything has been used, allow a repeat rather than answering nothing.
   const chosen = position || findPosition(mind, query).position || mind.positions[0];
 
@@ -324,6 +403,7 @@ export function composeReply({ mindId, mode = 'ask', query, history = [] }) {
     positionId: chosen.id,
     positionTitle: chosen.title,
     matched,
+    matchedOn,
     note,
     attribution,
     followUp: `A question to take further: ${pick(mind.voice.probes || [followUpFor(chosen)], turn)}`,
@@ -456,7 +536,7 @@ export function composeSeminarReply({ mindId, query, prior = [], preferredPositi
   const pinned = preferredPositionId
     ? mind.positions.find((item) => item.id === preferredPositionId)
     : null;
-  const { position, matched } = findPosition(mind, query, excluded);
+  const { position, matched, matchedOn } = findPosition(mind, query, excluded);
   const chosen = pinned || position || mind.positions[0];
   const isPinned = Boolean(pinned);
 
@@ -501,6 +581,8 @@ export function composeSeminarReply({ mindId, query, prior = [], preferredPositi
     positionId: chosen.id,
     positionTitle: chosen.title,
     matched: isPinned || matched,
+    matchedOn: isPinned ? [] : matchedOn,
+    followUp: pick(mind.voice.probes || ['What would change your mind?'], prior.length),
     note: previous
       ? 'Seminar reply: composed after the previous speaker, from a position this figure is documented to hold.'
       : 'Opening reply: composed from the closest documented position.',
@@ -525,6 +607,8 @@ export const SEMINARS = [
       bohr: 'complementarity',
       nietzsche: 'no-facts-only-interpretations',
     },
+    faultLine:
+      'Einstein keeps a reality that does not depend on being measured, and concludes that the quantum description is therefore incomplete. Bohr keeps the completeness of the description, but only relative to an apparatus, so there is no fact about the electron apart from an arrangement. Nietzsche denies the view from nowhere that both of them need in order to argue about what is really there. The split is not about evidence; it is whether knowing names a relation or a thing.',
   },
   {
     id: 'how-should-we-live',
@@ -537,6 +621,8 @@ export const SEMINARS = [
       dostoevsky: 'guilt-and-responsibility',
       'ibn-khaldun': 'cyclical-dynasties',
     },
+    faultLine:
+      'Nietzsche treats values as made, and the task as legislating your own; Dostoevsky treats guilt as a relation that cannot be legislated away, because it is the evidence that you are answerable to someone; Ibn Khaldun treats the person as carried by a solidarity that existed before any choice. They are not disagreeing about the same unit. One is speaking about the individual, one about the soul before another person, one about the group that makes individuality possible at all.',
   },
   {
     id: 'what-is-a-mind',
@@ -549,6 +635,8 @@ export const SEMINARS = [
       feynman: 'name-versus-know',
       mcclintock: 'seeing-the-organism',
     },
+    faultLine:
+      'Turing replaces an unanswerable question with a test that can be run, and treats the test as the meaning of the question. Feynman shows that a test can be passed without understanding, because knowing the name is not knowing the thing. McClintock says understanding is neither a criterion nor a feeling but a practice: it starts with knowing one organism so well that its exceptions become legible. The disagreement is about what would count as success.',
   },
   {
     id: 'who-owns-discovery',
@@ -561,6 +649,8 @@ export const SEMINARS = [
       mcclintock: 'being-ignored',
       noether: 'exclusion-is-institutional',
     },
+    faultLine:
+      'Curie refuses ownership in the form of a patent, and treats the discovery as a public instrument. McClintock shows that ownership can be withheld even when nobody holds a patent: credit is a social act, and work can be correct and still not become usable. Noether locates the exclusion one step earlier, in the institution that decides which positions exist. They are describing three different mechanisms — property, credit, and permission — and a remedy for one does not touch the others.',
   },
   {
     id: 'image-of-suffering',
@@ -573,6 +663,8 @@ export const SEMINARS = [
       dostoevsky: 'problem-of-evil',
       'ibn-khaldun': 'asabiyya',
     },
+    faultLine:
+      'Dostoevsky makes the obligation unconditional: one child’s suffering is not a cost that a larger harmony can repay. Sontag refuses the consolation that looking is a form of action, and asks what the image is for politically. Ibn Khaldun describes solidarity as real but bounded, strongest among people who already share a life. The split is whether obligation is universal in principle or group-shaped in practice, and whether seeing a distant person can count as doing anything at all.',
   },
   {
     id: 'unreasonable-effectiveness',
@@ -585,6 +677,8 @@ export const SEMINARS = [
       turing: 'computable-numbers',
       feynman: 'nobody-understands',
     },
+    faultLine:
+      'Noether says the law is the symmetry: a conservation principle is what an invariance looks like when it is written down, so mathematics is not a description of the world but its structure. Turing marks the boundary of what any formal system can decide, which makes mathematics a constrained human practice rather than a transparent window. Feynman says the equations predict and still do not explain, and that this is not a temporary gap. The disagreement is whether mathematics describes the world, limits what can be said about it, or merely models it well enough to act.',
   },
 ];
 
