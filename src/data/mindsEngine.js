@@ -1,5 +1,6 @@
 import { MINDS, MIND_BY_ID } from './minds';
 import { knowledgeFor } from './minds/knowledge';
+import { objectionFor } from './minds/objections';
 
 /**
  * The conversation engine.
@@ -322,8 +323,15 @@ export function composeReply({ mindId, mode = 'ask', query, history = [] }) {
   const caveat = matched ? null : attribution;
   let text = '';
   let note = '';
+  let objection = null;
 
   if (mode === 'debate') {
+    // A recorded objection is the difference between a position and an
+    // argument: the reader gets the strongest counter-argument on the record,
+    // attributed, and the reply the position is entitled to. Where none is
+    // recorded, the mode says nothing about an objection rather than composing
+    // one, which is the rule the rest of this engine follows.
+    objection = objectionFor(chosen.id);
     text = [
       `${opener} You have stated a view. Let me put the strongest objection to it.`,
       move,
@@ -331,12 +339,17 @@ export function composeReply({ mindId, mode = 'ask', query, history = [] }) {
       anchorLine,
       `${chosen.claim}`,
       `${chosen.argument}`,
+      objection ? `The strongest objection on record is from ${objection.by}. ${objection.statement}` : null,
+      objection ? `The reply open to this position: ${objection.reply}` : null,
       `Now defend your premise. ${chosen.tension}`,
       closer,
     ]
       .filter(Boolean)
       .join('\n\n');
-    note = 'Debate mode: the reply argues from the position rather than summarising it. The tension at the end is the part the position itself has not resolved.';
+    note = objection
+      ? 'Debate mode: the claim, the argument, the strongest recorded objection and the reply. The tension at the end is the part the position has not resolved.'
+      : 'Debate mode: the reply argues from the position rather than summarising it. No objection is recorded for this position yet, so none is invented. The tension at the end is the part the position itself has not resolved.';
+
   } else if (mode === 'teach') {
     text = [
       `${opener}`,
@@ -402,6 +415,7 @@ export function composeReply({ mindId, mode = 'ask', query, history = [] }) {
     citation: chosen.citation,
     positionId: chosen.id,
     positionTitle: chosen.title,
+    ...(objection ? { objection } : {}),
     matched,
     matchedOn,
     note,
