@@ -358,8 +358,14 @@ email, name or content; a `CHECK` rejects an `@` in it, and
 user privileges cannot reach that schema. **That key is server-side only and
 never enters the bundle.**
 
-What is not covered: nothing schedules the purge functions, so the 14 days
-depend on a person running them (G-1 in [DPDP.md](DPDP.md)); withdrawal of a
+The purge runs from `pg_cron` inside the database, hourly for due deletions and
+daily for retention, so the 14 days no longer depend on anyone remembering; an
+account due at an arbitrary hour goes within the hour. The sign-in record is
+`scripts/purgeAccounts.js`, which refuses the publishable key by name and
+confirms the cascade before counting a success.
+
+What is not covered: the operator script itself is a manual weekly run (G-2 in
+[DPDP.md](DPDP.md)), nothing alerts when the queue grows (G-5); withdrawal of a
 purpose does not delete rows already uploaded (G-6); and the client library's
 own session key is not in the local storage inventory the Privacy page lists
 (G-9). `supabase/tests/dpdp.sql` covers the two-user isolation, the idempotent

@@ -69,9 +69,19 @@ automatically (G-8).
    a `CHECK` that rejects an `@` in the subject, and `auditEntryHoldsNoPII`
    enforces the same rule in JS before a row is built.
 4. **The sign-in record is a separate step.** The address lives in `auth.users`,
-   which a user's own privileges cannot delete. The operator removes it with the
-   Supabase Admin API, using the service role key, as part of the same runbook.
-   That key must never enter the bundle, and the client never calls it.
+   which a user's own privileges cannot delete. `scripts/purgeAccounts.js` does
+   it with the Admin API and the service role key: dry run by default, `--apply`
+   to delete, and it verifies the request row is gone rather than trusting the
+   response code. That key never enters the bundle and the client never calls
+   it. The queue needs no extra column, because the request row is `references
+   auth.users on delete cascade`: a completed request that still exists is an
+   account whose email has not been deleted yet, and a successful deletion
+   removes the row.
+5. Both purge functions run from `pg_cron` inside the database
+   (`20261129_003_schedule_purges.sql`): due deletions hourly at :07, retention
+   daily at 03:41, cancelled requests daily at 04:23. `public.purge_backlog()`
+   returns the three numbers worth watching — waiting, overdue by a day, and
+   awaiting the sign-in deletion.
 
 The user-facing copy states step 4 explicitly rather than implying the database
 function finished the job. `src/screens/Privacy.js` and `src/screens/Terms.js`
@@ -89,6 +99,8 @@ both say so.
 | `deletion_audit` | 24 months | `purge_expired_records` |
 | `security_audit_log` | 12 months | `purge_expired_records` |
 | `breach_events` | No automatic expiry | nothing — deliberate, they answer the Board |
+| `deletion_requests`, pending and completed | Until erased: this row is the queue | `purge_due_deletions` schedules, then `scripts/purgeAccounts.js` |
+| `deletion_requests`, cancelled | 90 days from the request | `purge_cancelled_requests`, scheduled daily |
 | `localStorage` | Until the visitor clears it or the account is erased with the local wipe ticked | client |
 
 There is **no dormant-account sweep**. The notice previously promised "24 months
@@ -119,17 +131,23 @@ There is no paging or alerting: detection is a person noticing (G-5).
 
 ### Critical
 
-- **G-1 — Nothing schedules the purge functions.** `purge_due_deletions()` and
-  `purge_expired_records()` exist and are tested, but no cron job, no Edge
-  Function and no CI step calls them. Until something does, "erased after 14
-  days" is true of the code and false of the deployment.
-  *File:* `supabase/migrations/20261129_002_dpdp.sql`. *Fix:* a `pg_cron`
-  schedule, or a documented operator calendar with a dated checklist.
-- **G-2 — The `auth.users` deletion is manual.** Erasure of the sign-in record
-  depends on a person running the Admin API with the service role key. It is
-  documented, not automated, and nothing fails loudly if it is skipped.
-  *Fix:* a small operator script that reads due audit rows and calls the Admin
-  API, plus a test that the key never appears in the client bundle.
+- **G-1 — Nothing scheduled the purge functions. (Fixed 29 Nov 2026.)**
+  `20261129_003_schedule_purges.sql` schedules the three purge jobs with
+  `pg_cron`, and `public.purge_backlog()` makes an overdue queue visible from
+  inside the database. *Still open:* `pg_cron` availability differs per project,
+  so the migration warns instead of failing when it is absent, and
+  `supabase/tests/purge-schedule.sql` is the by-hand check that the warning did
+  not apply to this project. Run it once before launch. Nothing alerts on
+  `overdue_by_a_day` yet — that is part of G-5.
+- **G-2 — The `auth.users` deletion was manual. (Script written 29 Nov 2026.)**
+  `scripts/purgeAccounts.js` lists the completed requests that still exist — the
+  definition of "email not yet deleted" — and deletes the user on `--apply`,
+  then re-reads to confirm the cascade ran. It refuses the publishable key by
+  name, because that mistake produces an empty run that reads as "nothing to
+  do". *Still open:* nothing runs it on a schedule, because a service role key
+  in CI is a worse risk than a weekly manual run; put it in the calendar with
+  the other operator steps, or move it into a scheduled Edge Function that holds
+  the key server-side. No test yet asserts the key cannot enter the bundle.
 - **G-3 — No grievance address is configured.** Without
   `REACT_APP_GRIEVANCE_EMAIL` the s.13 route does not exist, and the page says
   so. This is honest, but it is a launch blocker, not a gap to live with.
@@ -196,8 +214,12 @@ Run and passing on 29 November 2026:
 
 - `src/backend/dpdp.test.js`, `src/utils/consent.test.js`,
   `src/components/AccountSection.test.js`, `src/screens/Privacy.test.js`.
-- `supabase/tests/dpdp.sql` is written but **not run in CI**: CI has no
-  database. It must be run by hand against the project before launch.
+- `supabase/tests/dpdp.sql` and `supabase/tests/purge-schedule.sql` are written
+  but **not run in CI**: CI has no database. Both must be run by hand against
+  the project before launch.
+- `scripts/purgeAccounts.js` was exercised only for its refusals: no
+  configuration, and the publishable key rejected. It has **not** run against a
+  real project, because that deletes an account.
 
 Not verified, and not claimed anywhere in the UI:
 
@@ -211,10 +233,16 @@ Not verified, and not claimed anywhere in the UI:
 ## 8. Launch checklist
 
 1. Set `REACT_APP_GRIEVANCE_EMAIL` and check the rendered address.
-2. Run `supabase/tests/dpdp.sql` against the project; keep the output.
-3. Schedule `purge_due_deletions()` and `purge_expired_records()` (G-1).
-4. Write the Admin API erasure script and run it once against a test account.
-5. Decide G-6 and write the answer into this file, whichever way it goes.
-6. File the vendor list (G-10) and put the retention review in the calendar
+2. Apply the migrations, then run `supabase/tests/dpdp.sql` and
+   `supabase/tests/purge-schedule.sql` against the project; keep the output.
+3. Confirm `pg_cron` is enabled and the three jobs appear in
+   `extensions.cron.job` (the migration warns rather than fails when it is not).
+4. Create a test account, request deletion, back-date `scheduled_for`, and watch
+   the hourly job purge it; then run `scripts/purgeAccounts.js` without
+   `--apply`, check the one row it lists, and run it with `--apply`.
+5. Put the `purgeAccounts.js` run in the calendar (weekly is enough at this
+   size) and point a reminder at `public.purge_backlog()`.
+6. Decide G-6 and write the answer into this file, whichever way it goes.
+7. File the vendor list (G-10) and put the retention review in the calendar
    (G-13).
-7. Read the commencement notification for Rule 7 in force on the launch date.
+8. Read the commencement notification for Rule 7 in force on the launch date.
