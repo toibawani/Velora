@@ -1,5 +1,5 @@
-import { backendEnabled, supabase } from './supabaseClient';
-
+// Each test loads the module fresh with require, because `backendEnabled` is
+// computed once at import time from the env vars.
 const originalUrl = process.env.REACT_APP_SUPABASE_URL;
 const originalKey = process.env.REACT_APP_SUPABASE_ANON_KEY;
 
