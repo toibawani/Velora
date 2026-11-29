@@ -45,6 +45,8 @@ export const saveBotConversation = (figureId, messages, authUid = 'local_scholar
       note: sanitizeText(msg.note || '', 400),
       mode: msg.mode || null,
       matched: typeof msg.matched === 'boolean' ? msg.matched : undefined,
+      matchedOn: Array.isArray(msg.matchedOn) ? msg.matchedOn.slice(0, 8) : [],
+      followUp: sanitizeText(msg.followUp || '', 400),
       citation: msg.citation && msg.citation.url
         ? { label: sanitizeText(msg.citation.label || '', 300), url: msg.citation.url }
         : null,

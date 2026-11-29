@@ -78,6 +78,10 @@ export const KEYS = {
   // settle themselves after three figures answered the same question. Stored
   // as [{ question, mindIds, text, savedAt }], newest last.
   SEMINAR_VERDICTS: 'velora_seminar_verdicts',
+  // "Say it back": the reader's own explanation of a reply, one key per
+  // figure, e.g. velora_mind_note_einstein. A reply is not learning until the
+  // reader has tried to reconstruct it in their own words.
+  MIND_NOTE_PREFIX: 'velora_mind_note_',
 };
 
 /**
@@ -127,6 +131,7 @@ const KEY_LABELS = {
   [KEYS.GAME_RESULTS]: 'Game results',
   [KEYS.RECENT_TERMS]: 'Recently opened terms',
   [KEYS.SEMINAR_VERDICTS]: 'Seminar verdicts',
+  [KEYS.MIND_NOTE_PREFIX]: 'Your explanation of a mind',
 };
 
 /**
@@ -147,6 +152,9 @@ export const describeStoredKey = (key) => {
   }
   if (key.startsWith(KEYS.PREFERENCE_PREFIX)) {
     return `Preference · ${key.slice(KEYS.PREFERENCE_PREFIX.length)}`;
+  }
+  if (key.startsWith(KEYS.MIND_NOTE_PREFIX)) {
+    return `Explanation · ${key.slice(KEYS.MIND_NOTE_PREFIX.length)}`;
   }
   return `Saved item · ${key.replace(KEY_PREFIX, '')}`;
 };
