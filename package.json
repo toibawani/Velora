@@ -38,7 +38,8 @@
     "test:atlas-tap": "node scripts/atlasTapAudit.js",
     "test:levels": "node scripts/levelsVerify.js",
     "test:sources": "node scripts/checkSources.js",
-    "sources:build": "node scripts/buildProvenance.js"
+    "sources:build": "node scripts/buildProvenance.js",
+    "purge:accounts": "node scripts/purgeAccounts.js"
   },
   "jest": {
     "coverageThreshold": {
