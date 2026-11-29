@@ -339,11 +339,40 @@ These are the honest limits of validation that lives in the page:
 | The Supabase project is paused | Every backend call fails with a message, the local copy is untouched, and reading, games and lessons keep working. |
 | Someone shares a crafted link | The hash parser no longer throws; an unknown target opens the app normally or shows "not written yet". |
 
+## Personal data: consent, erasure and what is not automatic
+
+An account is the only place an email address is used. Before the sign-in link
+is requested, Settings shows an itemised notice — each purpose with the data it
+collects, why, and how long it is kept — and refuses to submit until the one
+required purpose is ticked. The boxes start unticked because a pre-ticked box
+is not consent. The record is written to localStorage first (the address is
+processed while anonymous) and uploaded once a session exists; the rows are
+append-only, with `update` and `delete` revoked, so a withdrawal is a new event
+rather than an edit.
+
+Erasure is a typed phrase, then a 14-day grace period that can be cancelled,
+then `purge_due_deletions()`. What remains is one `deletion_audit` row with no
+email, name or content; a `CHECK` rejects an `@` in it, and
+`auditEntryHoldsNoPII` refuses to build one in JS. The sign-in record in
+`auth.users` is deleted separately by the operator with the Admin API, because
+user privileges cannot reach that schema. **That key is server-side only and
+never enters the bundle.**
+
+What is not covered: nothing schedules the purge functions, so the 14 days
+depend on a person running them (G-1 in [DPDP.md](DPDP.md)); withdrawal of a
+purpose does not delete rows already uploaded (G-6); and the client library's
+own session key is not in the local storage inventory the Privacy page lists
+(G-9). `supabase/tests/dpdp.sql` covers the two-user isolation, the idempotent
+request, the privilege denials and the purge assertions, and is run by hand
+because CI has no database.
+
 ## Tests that pin this document
 
 `src/securityHeaders.test.js` (the policy, including the exact `connect-src`
 list), `src/backend/sync.test.js` (local first, union merge, failure states),
-`src/backend/merge.test.js`, `src/components/AccountSection.test.js`,
+`src/backend/merge.test.js`, `src/backend/dpdp.test.js`,
+`src/utils/consent.test.js`, `src/screens/Privacy.test.js`,
+`src/components/AccountSection.test.js`,
 `src/components/AccountSection.disabled.test.js`,
 `src/components/PeerExplanations.review.test.js`,
 `src/fabricatedScreens.test.js`, `src/themeScript.test.js`,

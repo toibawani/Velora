@@ -10,8 +10,9 @@ picture to the frontier. Other subjects are growing; their counts are below.
 
 1. Open **[toibawani.github.io/Velora](https://toibawani.github.io/Velora/)**.
 2. Click **Look around first** if you want the inventory before the app asks for
-   a name, or **Start learning** to go straight in. The name stays in your
-   browser; there is no email, password or account.
+   a    name, or **Start learning** to go straight in. The name stays in your
+   browser; nothing is asked for on the way in. An account is optional and lives
+   in Settings, where it is the only place an email address is ever used.
 3. On the atlas, the selected topic sits at the top with a **Read the lesson**
    button. Try Gravitation, then tap the dotted word **spacetime** in section 04
    for an inline definition.
@@ -26,7 +27,9 @@ Three things that are not the usual demo:
 - **No account is required.** All content is in this repository and all state
   is in localStorage. An optional account, in Settings, copies progress to
   another device and submits explanations for review. Nothing is sent anywhere
-  until you choose that.
+  until you choose that. When you do, it is a real account: itemised consent
+  before the first sign-in link, an export, and deletion with a 14-day grace
+  period. [docs/DPDP.md](docs/DPDP.md) lists what is enforced and what is not.
 - **The checks are proven to fail.** Each gate was broken on purpose and watched
   going red before it was trusted. See [the case study](docs/CASE-STUDY.md) for
   three of them, with commit hashes.
@@ -75,6 +78,20 @@ Two of the suites check the checks: `src/fabricatedScreens.test.js` fails if a
 screen prints a number it cannot measure or a person it cannot see, and
 `src/auditCoverage.test.js` fails if an audit stops exercising what it claims
 to exercise.
+
+---
+
+## Where the claims come from
+
+Every URL the app prints is collected by `node scripts/buildProvenance.js`,
+which reads the real data modules and walks them for objects carrying a link,
+and writes `docs/provenance.json`. `npm run test:sources` rebuilds that file and
+compares it byte for byte, so the manifest cannot drift from the content. It
+fails when a citation has no label, when a URL is not absolute, and when a file
+that carries sources yields no rows at all, which is how a hand-written
+catalogue of plausible-looking links was caught before. `node
+scripts/checkSources.js --resolve` additionally opens every link and fails on a
+404 or 410.
 
 ---
 
@@ -141,6 +158,7 @@ CI=true npx react-scripts test --watchAll=false
 npm run build
 npm run lint
 node scripts/checkContrast.js
+npm run test:sources      # every cited URL traced to a generated manifest
 npm run test:layout        # then naming, games, a11y, atlas-topics, atlas-tap, levels
 ```
 
