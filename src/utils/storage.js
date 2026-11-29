@@ -78,6 +78,10 @@ export const KEYS = {
   // settle themselves after three figures answered the same question. Stored
   // as [{ question, mindIds, text, savedAt }], newest last.
   SEMINAR_VERDICTS: 'velora_seminar_verdicts',
+  // The DPDP consent record: which purposes were granted or refused, the policy
+  // version, the language the notice was read in, and when. Written before a
+  // sign-in link is requested and uploaded on the first signed-in render.
+  CONSENT: 'velora_consent',
   // "Say it back": the reader's own explanation of a reply, one key per
   // figure, e.g. velora_mind_note_einstein. A reply is not learning until the
   // reader has tried to reconstruct it in their own words.
@@ -131,6 +135,7 @@ const KEY_LABELS = {
   [KEYS.GAME_RESULTS]: 'Game results',
   [KEYS.RECENT_TERMS]: 'Recently opened terms',
   [KEYS.SEMINAR_VERDICTS]: 'Seminar verdicts',
+  [KEYS.CONSENT]: 'Consent record',
   [KEYS.MIND_NOTE_PREFIX]: 'Your explanation of a mind',
 };
 
