@@ -1146,3 +1146,40 @@
     justify-content: center;
   }
 }
+
+/* -- Reading shelf --------------------------------------------------------- */
+
+.vm-shelf-note {
+  margin: 0 0 0.6rem;
+  color: var(--text-tertiary);
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+
+.vm-shelf {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vm-shelf li {
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--border-default);
+}
+
+.vm-shelf a {
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  line-height: 1.45;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+
+.vm-shelf a:hover {
+  color: var(--accent-primary);
+  text-decoration-color: var(--accent-primary);
+}

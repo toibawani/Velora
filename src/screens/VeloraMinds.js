@@ -2,11 +2,21 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import { ArrowLeft, ArrowRight, Send, Sparkles, Trash2, X } from 'lucide-react';
 import { MINDS, MIND_BY_ID } from '../data/minds';
-import { DEBATES, MODES, composeReply, getDebate } from '../data/mindsEngine';
+import {
+  DEBATES,
+  MODES,
+  SEMINARS,
+  composeReply,
+  composeSeminarReply,
+  getDebate,
+} from '../data/mindsEngine';
 import { getBotConversation, saveBotConversation, clearBotConversation } from '../utils/botStorage';
 import { getProfile } from '../utils/localProfile';
+import { knowledgeFor } from '../data/minds/knowledge';
+import { KEYS, readValue, writeValue } from '../utils/storage';
 import GlossaryText from '../components/GlossaryText';
 import '../styles/VeloraMinds.css';
+import '../styles/VeloraMindsSeminar.css';
 
 /**
  * Velora Minds.
@@ -32,7 +42,7 @@ Monogram.propTypes = {
   size: PropTypes.string,
 };
 
-function Library({ onOpen, onDebate }) {
+function Library({ onOpen, onDebate, onSeminar }) {
   const [theme, setTheme] = useState('all');
   const visible = theme === 'all' ? MINDS : MINDS.filter((mind) => mind.themes.includes(theme));
 
@@ -137,6 +147,33 @@ function Library({ onOpen, onDebate }) {
         </ol>
       </section>
 
+      <section className="vm-seminar-call" aria-labelledby="vm-seminar-call-heading">
+        <div className="vm-section-head">
+          <p className="vm-kicker">The seminar room</p>
+          <h2 id="vm-seminar-call-heading">Three minds, one question, no consensus</h2>
+          <p>
+            A conversation gives you one figure at a time. A seminar puts the same question to three of
+            them, in order, so each has to answer what the last one said. You read the disagreement and
+            then write the verdict yourself — it is the one part of the room no reconstruction can supply.
+          </p>
+        </div>
+        <button type="button" className="vm-seminar-open" onClick={onSeminar}>
+          Convene a seminar <ArrowRight size={16} aria-hidden="true" />
+        </button>
+        <ul className="vm-seminar-preview">
+          {SEMINARS.slice(0, 3).map((seminar) => (
+            <li key={seminar.id}>
+              <span>
+                {seminar.mindIds
+                  .map((id) => MIND_BY_ID[id].name.split(' ').slice(-1)[0])
+                  .join(' · ')}
+              </span>
+              <strong>{seminar.question}</strong>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className="vm-method" aria-labelledby="vm-method-heading">
         <h2 id="vm-method-heading">How a reply is made</h2>
         <div className="vm-method-grid">
@@ -173,6 +210,7 @@ function Library({ onOpen, onDebate }) {
 Library.propTypes = {
   onOpen: PropTypes.func.isRequired,
   onDebate: PropTypes.func.isRequired,
+  onSeminar: PropTypes.func.isRequired,
 };
 
 function Conversation({ mind, mode, setMode }) {
@@ -415,6 +453,34 @@ function Figure({ mind, onBack, onDebate }) {
             </ul>
           </section>
           <section>
+            <h2>Reading shelf</h2>
+            <p className="vm-shelf-note">
+              The papers, books and editions the positions and background answers are drawn from. Every
+              one is a link, so a claim in the conversation can be checked at its source.
+            </p>
+            <ul className="vm-shelf">
+              {(() => {
+                const seen = new Set();
+                const sources = [];
+                const add = (citation) => {
+                  if (!citation || !citation.url || seen.has(citation.url)) return;
+                  seen.add(citation.url);
+                  sources.push(citation);
+                };
+                mind.positions.forEach((position) => add(position.citation));
+                knowledgeFor(mind.id).forEach((entry) => add(entry.source));
+                return sources.map((source) => (
+                  <li key={source.url}>
+                    <a href={source.url} target="_blank" rel="noreferrer noopener">
+                      {source.label}
+                    </a>
+                  </li>
+                ));
+              })()}
+            </ul>
+          </section>
+
+          <section>
             <h2>Documented positions</h2>
             <ol className="vm-positions">
               {mind.positions.map((position) => (
@@ -552,6 +618,286 @@ Debate.propTypes = {
   onOpenMind: PropTypes.func.isRequired,
 };
 
+/**
+ * The seminar room.
+ *
+ * Three figures answer the same question in sequence. Each reply after the
+ * first is composed against the previous speaker's position, so the panel is a
+ * disagreement rather than three résumés. The reader then writes the verdict,
+ * which is stored on this device: the point of the surface is the part the
+ * library cannot do for them.
+ */
+function Seminar({ onBack, onOpenMind }) {
+  const profile = getProfile();
+  const uid = profile?.name || 'local_scholar';
+  const [panel, setPanel] = useState(null);
+  const [draft, setDraft] = useState('');
+  const [selected, setSelected] = useState([]);
+  const [question, setQuestion] = useState('');
+  const [verdicts, setVerdicts] = useState(() => {
+    const stored = readValue(KEYS.SEMINAR_VERDICTS, []);
+    return Array.isArray(stored) ? stored : [];
+  });
+  const [saveState, setSaveState] = useState(null);
+
+  const start = (text, mindIds, positions = {}) => {
+    const clean = String(text || '').trim();
+    if (!clean || mindIds.length < 2) return;
+    const replies = [];
+    mindIds.forEach((mindId) => {
+      const reply = composeSeminarReply({
+        mindId,
+        query: clean,
+        prior: replies,
+        preferredPositionId: positions[mindId] || null,
+      });
+      if (reply) replies.push(reply);
+    });
+    setPanel({ question: clean, replies });
+    setDraft('');
+    setSaveState(null);
+    window.scrollTo?.({ top: 0 });
+  };
+
+  const toggleMind = (id) => {
+    setSelected((current) => {
+      if (current.includes(id)) return current.filter((item) => item !== id);
+      if (current.length >= 3) return current;
+      return [...current, id];
+    });
+  };
+
+  const saveVerdict = (event) => {
+    event.preventDefault();
+    const text = draft.trim();
+    if (!text || !panel) return;
+    const entry = {
+      question: panel.question,
+      mindIds: panel.replies.map((reply) => reply.mindId),
+      text,
+      savedAt: new Date().toISOString(),
+    };
+    const next = [...verdicts, entry].slice(-50);
+    const result = writeValue(KEYS.SEMINAR_VERDICTS, next);
+    setVerdicts(next);
+    setDraft('');
+    setSaveState(result === 'none' ? 'saved' : 'failed');
+  };
+
+  const questionVerdicts = panel
+    ? verdicts.filter((entry) => entry.question === panel.question).slice(-3).reverse()
+    : [];
+
+  return (
+    <main className="vm-main vm-seminar">
+      <div className="vm-figure-bar">
+        <button type="button" className="vm-back" onClick={onBack}>
+          <ArrowLeft size={16} aria-hidden="true" /> All minds
+        </button>
+        <span>Seminar room</span>
+      </div>
+
+      <header className="vm-seminar-head">
+        <p className="vm-kicker">Three positions, one question</p>
+        <h1>
+          The <em>Seminar</em>
+        </h1>
+        <p className="vm-lead">
+          Pick a question, or write your own, and put it to two or three figures. Each answers from a
+          documented position and has to face the answer before it. The verdict is yours, and it stays in
+          this browser.
+        </p>
+      </header>
+
+      {!panel && (
+        <>
+          <section className="vm-seminar-curated" aria-labelledby="vm-curated-heading">
+            <h2 id="vm-curated-heading">Questions already worth arguing about</h2>
+            <ul>
+              {SEMINARS.map((seminar) => (
+                <li key={seminar.id}>
+                  <button
+                    type="button"
+                    className="vm-seminar-card"
+                    onClick={() => start(seminar.question, seminar.mindIds, seminar.positions)}
+                  >
+                    <span className="vm-seminar-panel-names">
+                      {seminar.mindIds.map((id) => MIND_BY_ID[id].name.split(' ').slice(-1)[0]).join(' · ')}
+                    </span>
+                    <strong>{seminar.question}</strong>
+                    <span className="vm-seminar-blurb">{seminar.blurb}</span>
+                    <span className="vm-debate-open">
+                      Open the seminar <ArrowRight size={14} aria-hidden="true" />
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="vm-seminar-custom" aria-labelledby="vm-custom-heading">
+            <h2 id="vm-custom-heading">Or convene your own</h2>
+            <label htmlFor="vm-seminar-question">Your question</label>
+            <textarea
+              id="vm-seminar-question"
+              rows={2}
+              value={question}
+              onChange={(event) => setQuestion(event.target.value)}
+              placeholder="Is a photograph evidence, or an argument?"
+            />
+            <p className="vm-seminar-pick-label">
+              Choose two or three figures <span>{selected.length} selected</span>
+            </p>
+            <div className="vm-seminar-picks">
+              {MINDS.map((mind) => {
+                const active = selected.includes(mind.id);
+                return (
+                  <button
+                    key={mind.id}
+                    type="button"
+                    className={active ? 'active' : ''}
+                    aria-pressed={active}
+                    onClick={() => toggleMind(mind.id)}
+                  >
+                    {mind.name.split(' ').slice(-1)[0]}
+                  </button>
+                );
+              })}
+            </div>
+            <button
+              type="button"
+              className="vm-seminar-start"
+              disabled={!question.trim() || selected.length < 2}
+              onClick={() => start(question, selected)}
+            >
+              Convene the seminar
+            </button>
+          </section>
+        </>
+      )}
+
+      {panel && (
+        <>
+          <section className="vm-seminar-question" aria-labelledby="vm-seminar-question-heading">
+            <p className="vm-kicker">The question</p>
+            <h2 id="vm-seminar-question-heading">{panel.question}</h2>
+          </section>
+
+          <ol className="vm-seminar-answers">
+            {panel.replies.map((reply, index) => {
+              const mind = MIND_BY_ID[reply.mindId];
+              return (
+                <li key={reply.mindId}>
+                  <article className="vm-seminar-answer">
+                    <header>
+                      <span className="vm-seminar-index">{String(index + 1).padStart(2, '0')}</span>
+                      <Monogram mind={mind} size="card" />
+                      <div>
+                        <button type="button" className="vm-seminar-name" onClick={() => onOpenMind(mind.id)}>
+                          {mind.name}
+                        </button>
+                        <span className="vm-seminar-discipline">{mind.discipline}</span>
+                      </div>
+                    </header>
+                    <p className="vm-seminar-position">
+                      Position: <strong>{reply.positionTitle}</strong>
+                      {reply.matched === false ? ' (nearest match)' : ''}
+                    </p>
+                    {reply.text.split('\n\n').map((paragraph, i) => (
+                      <p key={i}>
+                        <GlossaryText text={paragraph} />
+                      </p>
+                    ))}
+                    <footer>
+                      <a href={reply.citation.url} target="_blank" rel="noreferrer noopener">
+                        {reply.citation.label}
+                      </a>
+                    </footer>
+                  </article>
+                </li>
+              );
+            })}
+          </ol>
+
+          <section className="vm-seminar-verdict" aria-labelledby="vm-verdict-heading">
+            <p className="vm-kicker">The part no one can do for you</p>
+            <h2 id="vm-verdict-heading">Write the verdict</h2>
+            <p>
+              Not a summary. Which answer survives the others, what each of them left out, and what you
+              would still need before you could decide. It is kept on this device and nowhere else.
+            </p>
+            <form onSubmit={saveVerdict}>
+              <label className="sr-only" htmlFor="vm-verdict-input">
+                Your verdict on {panel.question}
+              </label>
+              <textarea
+                id="vm-verdict-input"
+                rows={5}
+                value={draft}
+                onChange={(event) => setDraft(event.target.value)}
+                placeholder="The strongest answer is… because… The part it cannot account for is…"
+              />
+              <div className="vm-verdict-foot">
+                <button type="submit" disabled={!draft.trim()}>
+                  Save the verdict
+                </button>
+                <button
+                  type="button"
+                  className="vm-verdict-again"
+                  onClick={() => {
+                    setPanel(null);
+                    setQuestion('');
+                    setSelected([]);
+                    window.scrollTo?.({ top: 0 });
+                  }}
+                >
+                  New seminar
+                </button>
+              </div>
+              {saveState === 'saved' && (
+                <p className="vm-verdict-status" role="status">
+                  Saved on this device.
+                </p>
+              )}
+              {saveState === 'failed' && (
+                <p className="vm-verdict-status" role="status">
+                  This browser refused the write, so the verdict was not kept.
+                </p>
+              )}
+            </form>
+
+            {questionVerdicts.length > 0 && (
+              <div className="vm-verdicts">
+                <h3>Your verdicts on this question</h3>
+                <ul>
+                  {questionVerdicts.map((entry) => (
+                    <li key={`${entry.savedAt}-${entry.text.slice(0, 12)}`}>
+                      <time dateTime={entry.savedAt}>
+                        {new Date(entry.savedAt).toLocaleDateString(undefined, {
+                          day: 'numeric',
+                          month: 'short',
+                          year: 'numeric',
+                        })}
+                      </time>
+                      <p>{entry.text}</p>
+                    </li>
+                  ))}
+                </ul>
+                <span className="vm-verdict-uid">Kept for {uid} on this device.</span>
+              </div>
+            )}
+          </section>
+        </>
+      )}
+    </main>
+  );
+}
+
+Seminar.propTypes = {
+  onBack: PropTypes.func.isRequired,
+  onOpenMind: PropTypes.func.isRequired,
+};
+
 export default function VeloraMinds({ setScreen, initialFigureId }) {
   const [view, setView] = useState(() => (initialFigureId && MIND_BY_ID[initialFigureId] ? 'figure' : 'library'));
   const [figureId, setFigureId] = useState(() => (MIND_BY_ID[initialFigureId] ? initialFigureId : 'einstein'));
@@ -586,9 +932,12 @@ export default function VeloraMinds({ setScreen, initialFigureId }) {
         <span>VELORA MINDS</span>
       </div>
 
-      {view === 'library' && <Library onOpen={openMind} onDebate={openDebate} />}
+      {view === 'library' && (
+        <Library onOpen={openMind} onDebate={openDebate} onSeminar={() => setView('seminar')} />
+      )}
       {view === 'figure' && mind && <Figure mind={mind} onBack={goLibrary} onDebate={openDebate} />}
       {view === 'debate' && <Debate debateId={debateId} onBack={goLibrary} onOpenMind={openMind} />}
+      {view === 'seminar' && <Seminar onBack={goLibrary} onOpenMind={openMind} />}
     </div>
   );
 }

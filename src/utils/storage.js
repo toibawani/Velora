@@ -74,6 +74,10 @@ export const KEYS = {
   // velora_dialogue_socrates. Kept here for the same reason as the others: a
   // prefix spelled in two files is a prefix that drifts.
   DIALOGUE_PREFIX: 'velora_dialogue',
+  // Written verdicts from the Minds seminar: one argument the reader had to
+  // settle themselves after three figures answered the same question. Stored
+  // as [{ question, mindIds, text, savedAt }], newest last.
+  SEMINAR_VERDICTS: 'velora_seminar_verdicts',
 };
 
 /**
@@ -122,6 +126,7 @@ const KEY_LABELS = {
   [KEYS.LAST_LESSON]: 'Last lesson opened',
   [KEYS.GAME_RESULTS]: 'Game results',
   [KEYS.RECENT_TERMS]: 'Recently opened terms',
+  [KEYS.SEMINAR_VERDICTS]: 'Seminar verdicts',
 };
 
 /**

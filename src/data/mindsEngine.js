@@ -1,4 +1,5 @@
 import { MINDS, MIND_BY_ID } from './minds';
+import { knowledgeFor } from './minds/knowledge';
 
 /**
  * The conversation engine.
@@ -135,6 +136,31 @@ export function findPosition(mind, query, excludeIds = []) {
 const pick = (list, index) => list[index % list.length];
 
 /**
+ * The knowledge layer answers questions inside the figure's field that are not
+ * one of the five documented positions: the photoelectric effect, ring theory,
+ * the Genealogy, the Black Death, radium's isolation, Ac/Ds. It is scored with
+ * the same theme-and-title method as a position, and a position always wins
+ * when one matches, because an argument the figure is known for is a better
+ * answer than an encyclopedia entry.
+ */
+export function scoreKnowledge(entry, query) {
+  return scorePosition(
+    { themes: entry.themes, title: entry.question, claim: entry.answer.slice(0, 500), argument: entry.answer },
+    query,
+  );
+}
+
+export function findKnowledge(mindId, query, excludeIds = []) {
+  const entries = knowledgeFor(mindId);
+  const best = entries
+    .filter((entry) => !excludeIds.includes(entry.id))
+    .map((entry) => ({ entry, score: scoreKnowledge(entry, query) }))
+    .sort((a, b) => b.score - a.score)[0];
+  if (!best || best.score < 2) return { entry: null, score: best?.score || 0, matched: false };
+  return { entry: best.entry, score: best.score, matched: true };
+}
+
+/**
  * Compose a reply. `history` is the transcript, used only for turn count and to
  * avoid repeating a position the figure has already used in this conversation.
  */
@@ -158,6 +184,44 @@ export function composeReply({ mindId, mode = 'ask', query, history = [] }) {
   const { position, matched } = findPosition(mind, query, usedIds);
   // If everything has been used, allow a repeat rather than answering nothing.
   const chosen = position || findPosition(mind, query).position || mind.positions[0];
+
+  // No documented position matched: try the domain knowledge layer before
+  // admitting that the question falls outside the profile.
+  if (!matched) {
+    const usedKnowledge = history
+      .filter((message) => message.sender === 'bot' && message.knowledgeId)
+      .map((message) => message.knowledgeId);
+    const { entry } = findKnowledge(mind.id, query, usedKnowledge);
+    if (entry) {
+      const domainOpener = pick(mind.voice.openers, turn);
+      const domainCloser = pick(mind.voice.closers, turn + 1);
+      const anchor = turn < 2 ? mind.voice.anchors?.[turn] : null;
+      const text = [
+        domainOpener,
+        mode === 'debate'
+          ? 'You want an argument rather than a summary, so here is the answer I would defend, and the place where it can be pushed.'
+          : null,
+        anchor ? `A case I keep returning to — ${anchor.year}: ${anchor.text}` : null,
+        entry.answer,
+        entry.caveat ? `Where it is contested: ${entry.caveat}` : null,
+        `The source for this is ${entry.source.label}.`,
+        domainCloser,
+      ]
+        .filter(Boolean)
+        .join('\n\n');
+      return {
+        text,
+        citation: entry.source,
+        positionId: null,
+        knowledgeId: entry.id,
+        positionTitle: entry.question,
+        matched: true,
+        note: 'Domain answer: this question is outside the five documented positions, so it is answered from the background knowledge for this field. The source is named in the reply.',
+        attribution: `This is background from ${entry.source.label}, not one of the documented positions.`,
+        followUp: `A question to take further: ${pick(mind.voice.probes || ['What would change your mind?'], turn)}`,
+      };
+    }
+  }
 
   const opener = pick(mind.voice.openers, turn);
   const closer = pick(mind.voice.closers, turn + 1);
@@ -367,3 +431,164 @@ export function relatedPositions(mind, positionId, limit = 2) {
 }
 
 export const MINDS_BY_THEME = (theme) => MINDS.filter((mind) => mind.themes.includes(theme));
+
+/**
+ * A seminar reply.
+ *
+ * The single-figure conversation answers a reader; a seminar has to answer the
+ * room. Each speaker after the first is told who spoke before them and what
+ * position they took, and the composing step names the disagreement instead of
+ * producing three parallel monologues. The disagreement is derived from the
+ * data: if the two positions share a theme word, the second speaker says that
+ * the shared word is being used differently, which is exactly what is happening
+ * in the Nietzsche/Dostoevsky case. Otherwise it says the answers start from
+ * different places, and it names both.
+ */
+export function composeSeminarReply({ mindId, query, prior = [], preferredPositionId = null }) {
+  const mind = MIND_BY_ID[mindId];
+  if (!mind) return null;
+
+  const previous = prior[prior.length - 1] || null;
+  const excluded = prior.map((entry) => entry.positionId).filter(Boolean);
+  // A curated seminar names the position it was built around, because the
+  // question is deliberately broader than any one figure's vocabulary: "can we
+  // know the world" matched Einstein on simultaneity through the word "world".
+  const pinned = preferredPositionId
+    ? mind.positions.find((item) => item.id === preferredPositionId)
+    : null;
+  const { position, matched } = findPosition(mind, query, excluded);
+  const chosen = pinned || position || mind.positions[0];
+  const isPinned = Boolean(pinned);
+
+  let cross = null;
+  if (previous) {
+    const previousMind = MIND_BY_ID[previous.mindId];
+    const surname = previousMind ? previousMind.name.split(' ').slice(-1)[0] : 'the last speaker';
+    const previousPosition = previousMind?.positions.find((item) => item.id === previous.positionId);
+    const shared = chosen.themes.find((theme) =>
+      previousPosition ? previousPosition.themes.includes(theme) : false
+    );
+    cross = shared
+      ? `${surname} and I are both speaking about ${shared}, and we do not mean the same thing by it. That word is where the argument actually is.`
+      : `${surname} has answered from “${previous.positionTitle}”. I start somewhere else, and the distance between the two is the thing to examine.`;
+  }
+
+  const opener = pick(mind.voice.openers, prior.length);
+  const closer = pick(mind.voice.closers, prior.length + 1);
+
+  // A question the positions do not address must not be answered as though
+  // they did. The nearest position is offered, and named as the nearest.
+  const caveat = isPinned || matched
+    ? null
+    : `Nothing in my documented positions addresses that directly. The nearest is “${chosen.title}”, and I will not present it as an answer to what you actually asked.`;
+
+  const text = [
+    opener,
+    cross,
+    caveat,
+    chosen.claim,
+    chosen.argument,
+    `Where this position strains: ${chosen.tension}`,
+    closer,
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+
+  return {
+    mindId,
+    text,
+    citation: chosen.citation,
+    positionId: chosen.id,
+    positionTitle: chosen.title,
+    matched: isPinned || matched,
+    note: previous
+      ? 'Seminar reply: composed after the previous speaker, from a position this figure is documented to hold.'
+      : 'Opening reply: composed from the closest documented position.',
+  };
+}
+
+/**
+ * The curated seminar questions. Each names a panel whose documented positions
+ * genuinely bear on the question, so a reader is not handed three people who
+ * happen to be famous. The panels are data, not generated: a wrong pairing
+ * would produce a conversation of non-sequiturs.
+ */
+export const SEMINARS = [
+  {
+    id: 'what-can-we-know',
+    question: 'Can we know the world as it is, or only as we measure it?',
+    blurb:
+      'The oldest question in the library, put to the three figures whose answers cannot be made to agree.',
+    mindIds: ['einstein', 'bohr', 'nietzsche'],
+    positions: {
+      einstein: 'quantum-incomplete',
+      bohr: 'complementarity',
+      nietzsche: 'no-facts-only-interpretations',
+    },
+  },
+  {
+    id: 'how-should-we-live',
+    question: 'If nothing hands us a purpose, how should a person live?',
+    blurb:
+      'A moral question with three incompatible answers: create values, answer for guilt, or see the person as a bearer of a cycle.',
+    mindIds: ['nietzsche', 'dostoevsky', 'ibn-khaldun'],
+    positions: {
+      nietzsche: 'genealogy-of-morals',
+      dostoevsky: 'guilt-and-responsibility',
+      'ibn-khaldun': 'cyclical-dynasties',
+    },
+  },
+  {
+    id: 'what-is-a-mind',
+    question: 'What would it mean to understand a mind?',
+    blurb:
+      'Turing replaces the question with a test, Feynman insists the name is not the thing, and McClintock says understanding starts with one organism, known intimately.',
+    mindIds: ['turing', 'feynman', 'mcclintock'],
+    positions: {
+      turing: 'imitation-game',
+      feynman: 'name-versus-know',
+      mcclintock: 'seeing-the-organism',
+    },
+  },
+  {
+    id: 'who-owns-discovery',
+    question: 'Who does a discovery belong to?',
+    blurb:
+      'Curie on the patent she refused, McClintock on work that was not generalised for thirty years, Noether on an institution that judged the position rather than the work.',
+    mindIds: ['curie', 'mcclintock', 'noether'],
+    positions: {
+      curie: 'no-patents',
+      mcclintock: 'being-ignored',
+      noether: 'exclusion-is-institutional',
+    },
+  },
+  {
+    id: 'image-of-suffering',
+    question: 'What do we owe a stranger whose suffering we can see?',
+    blurb:
+      'Sontag on the photograph as acquisition, Dostoevsky on the tear that cannot be redeemed, Ibn Khaldun on the solidarity that binds a group and stops at its edge.',
+    mindIds: ['sontag', 'dostoevsky', 'ibn-khaldun'],
+    positions: {
+      sontag: 'images-need-politics',
+      dostoevsky: 'problem-of-evil',
+      'ibn-khaldun': 'asabiyya',
+    },
+  },
+  {
+    id: 'unreasonable-effectiveness',
+    question: 'Why does mathematics describe a world it was not built for?',
+    blurb:
+      'Noether on symmetry as the source of law, Turing on what a formal system can decide, Feynman on what the equations do not say.',
+    mindIds: ['noether', 'turing', 'feynman'],
+    positions: {
+      noether: 'symmetry-and-conservation',
+      turing: 'computable-numbers',
+      feynman: 'nobody-understands',
+    },
+  },
+];
+
+export const SEMINAR_BY_ID = SEMINARS.reduce((map, seminar) => {
+  map[seminar.id] = seminar;
+  return map;
+}, {});

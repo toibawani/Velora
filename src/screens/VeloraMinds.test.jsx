@@ -63,6 +63,47 @@ describe('Velora Minds', () => {
     expect(screen.getAllByText(/Bell/i).length).toBeGreaterThanOrEqual(1);
   });
 
+  test('a profile shows the reading shelf behind the positions', () => {
+    render(<VeloraMinds setScreen={() => {}} initialFigureId="einstein" />);
+
+    expect(screen.getByRole('heading', { name: /Reading shelf/i })).toBeInTheDocument();
+    const links = screen.getAllByRole('link');
+    expect(links.some((link) => /1905/i.test(link.textContent))).toBe(true);
+  });
+
+  test('the seminar room puts one question to three thinkers, with sources and a fault to argue about', () => {
+    render(<VeloraMinds setScreen={() => {}} />);
+    fireEvent.click(screen.getByRole('button', { name: /Convene a seminar/i }));
+
+    expect(screen.getByRole('heading', { level: 1, name: /The Seminar/i })).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole('button', { name: /Open the seminar/i })[0]);
+
+    expect(screen.getByRole('heading', { name: /Can we know the world as it is/i })).toBeInTheDocument();
+    // Every speaker is named and every answer carries a documented position.
+    expect(screen.getByRole('button', { name: 'Albert Einstein' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Niels Bohr' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Friedrich Nietzsche' })).toBeInTheDocument();
+    expect(screen.getAllByText(/^Position:/).length).toBeGreaterThanOrEqual(3);
+    expect(screen.getAllByRole('link').length).toBeGreaterThanOrEqual(3);
+    // The second and third replies argue with the one before them.
+    expect(screen.getAllByText(/both speaking about|has answered from/i).length).toBeGreaterThanOrEqual(2);
+  });
+
+  test('a written verdict is kept on this device and read back', () => {
+    render(<VeloraMinds setScreen={() => {}} />);
+    fireEvent.click(screen.getByRole('button', { name: /Convene a seminar/i }));
+    fireEvent.click(screen.getAllByRole('button', { name: /Open the seminar/i })[0]);
+
+    fireEvent.change(screen.getByLabelText(/Your verdict on/i), {
+      target: { value: 'Bohr wins on measurement, but he cannot say what the apparatus is made of.' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Save the verdict/i }));
+
+    expect(screen.getByText(/Saved on this device/i)).toBeInTheDocument();
+    expect(screen.getByText(/Bohr wins on measurement/i)).toBeInTheDocument();
+    expect(JSON.parse(window.localStorage.getItem('velora_seminar_verdicts')).data).toHaveLength(1);
+  });
+
   test('the atlas control returns to the app', () => {
     const setScreen = jest.fn();
     render(<VeloraMinds setScreen={setScreen} />);
