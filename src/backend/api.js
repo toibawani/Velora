@@ -7,6 +7,7 @@ import {
   validateTopicId,
   validateReason,
 } from './validate';
+import { validateConsentRecord, purposeById, confirmationMatches } from './dpdp';
 
 /**
  * Every call VELORA makes to the server, in one file.
@@ -170,6 +171,104 @@ export async function reportExplanation(explanationId, reason) {
     .from('reports')
     .insert({ explanation_id: explanationId, reporter_id, reason: reason.trim() });
   if (error) throw mapError(error);
+}
+
+/**
+ * Consent, erasure and the s.12 export.
+ *
+ * `pushConsent` writes rows, never an update: the same purpose consented to
+ * twice, or consented to and then withdrawn, is two rows with two timestamps.
+ * That is what makes a withdrawal reviewable after the fact.
+ */
+export async function pushConsent(record, onlyPurposeIds = null) {
+  requireBackend();
+  const check = validateConsentRecord(record);
+  if (!check.valid) {
+    throw new BackendError('invalid', 'The consent record is incomplete or out of date.');
+  }
+  const user_id = await currentUserId();
+
+  // A device clock can be ahead. The database refuses a future timestamp, and a
+  // refused write would silently lose the record, so it is clamped here.
+  const recordedAt = new Date(record.recordedAt);
+  const recorded_at =
+    recordedAt.getTime() > Date.now() ? new Date().toISOString() : recordedAt.toISOString();
+
+  const wanted = Array.isArray(onlyPurposeIds) ? onlyPurposeIds.filter((id) => purposeById(id)) : null;
+  const rows = record.purposes
+    .filter((purpose) => purposeById(purpose.id))
+    .filter((purpose) => !wanted || wanted.includes(purpose.id))
+    .map((purpose) => ({
+      user_id,
+      policy_version: record.policyVersion,
+      purpose: purpose.id,
+      granted: purpose.granted === true,
+      locale: record.locale,
+      recorded_at,
+    }));
+
+  if (!rows.length) return 0;
+  const { error } = await supabase.from('consent_events').insert(rows);
+  if (error) throw mapError(error);
+  return rows.length;
+}
+
+export async function fetchConsentHistory() {
+  requireBackend();
+  const { data, error } = await supabase
+    .from('consent_events')
+    .select('purpose, granted, locale, policy_version, recorded_at')
+    .order('recorded_at', { ascending: false })
+    .limit(100);
+  if (error) throw mapError(error);
+  return data || [];
+}
+
+export async function requestAccountDeletion() {
+  requireBackend();
+  const { data, error } = await supabase.rpc('request_account_deletion');
+  if (error) throw mapError(error);
+  const row = Array.isArray(data) ? data[0] : data;
+  return { requestId: row ? row.request_id : null, scheduledFor: row ? row.scheduled_for : null };
+}
+
+export async function cancelAccountDeletion() {
+  requireBackend();
+  const { data, error } = await supabase.rpc('cancel_account_deletion');
+  if (error) throw mapError(error);
+  return data === true;
+}
+
+export async function fetchDeletionRequest() {
+  requireBackend();
+  const { data, error } = await supabase
+    .from('deletion_requests')
+    .select('scheduled_for, status, requested_at')
+    .eq('status', 'pending')
+    .order('requested_at', { ascending: false })
+    .limit(1);
+  if (error) throw mapError(error);
+  const row = (data || [])[0];
+  return row ? { scheduledFor: row.scheduled_for, requestedAt: row.requested_at } : null;
+}
+
+/** Every row this account holds, as one object. Server-side, scoped by auth.uid(). */
+export async function exportMyData() {
+  requireBackend();
+  const { data, error } = await supabase.rpc('export_my_data');
+  if (error) throw mapError(error);
+  return data;
+}
+
+/**
+ * A delete is only attempted for the exact phrase, checked here as well as in
+ * the component: a caller that skips the screen does not skip the rule.
+ */
+export async function requestAccountDeletionConfirmed(typed) {
+  if (!confirmationMatches(typed)) {
+    throw new BackendError('invalid', 'Type the confirmation phrase exactly before deleting.');
+  }
+  return requestAccountDeletion();
 }
 
 export async function countApprovedExplanations() {

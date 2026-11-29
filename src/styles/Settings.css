@@ -610,3 +610,219 @@
 .st-sync .st-choice {
   min-height: 44px;
 }
+
+/* ==========================================================================
+   Consent and erasure
+   --------------------------------------------------------------------------
+   The consent notice is a fieldset, not a paragraph with a checkbox under it:
+   the legend, the three itemised purposes and the withdrawal line are one
+   group, so a screen reader announces the notice as a unit and the boxes can be
+   reached with Tab in order. Nothing here is styled to look important enough to
+   tick — the boxes start empty and the primary button is disabled until the
+   account purpose is granted.
+   ========================================================================== */
+
+.st-consent {
+  margin: var(--space-5) 0 var(--space-4);
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg, var(--radius-sm));
+  background: var(--bg-secondary);
+  min-width: 0;
+}
+
+.st-consent legend {
+  padding: 0 var(--space-2);
+  margin-left: calc(var(--space-2) * -1);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.st-consent-locale {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.st-locale {
+  min-height: 38px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--field-line-strong, var(--border-strong));
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.st-locale:hover {
+  background: var(--wash, var(--bg-elevated));
+  color: var(--text-primary);
+}
+
+.st-locale.is-current {
+  background: var(--field-ink, var(--text-primary));
+  border-color: var(--field-ink, var(--text-primary));
+  color: var(--field-ink-text, var(--bg-primary));
+}
+
+.st-consent-lede,
+.st-consent-withdraw {
+  max-width: var(--measure, 62ch);
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.st-consent-withdraw {
+  margin: var(--space-4) 0 0;
+  color: var(--text-tertiary);
+}
+
+.st-consent-option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--border-subtle);
+  cursor: pointer;
+}
+
+/* The checkbox itself is a 24px target with a 44px row around it, so the whole
+   row is clickable and a thumb does not have to find a small square. */
+.st-consent-option input[type='checkbox'],
+.st-check input[type='checkbox'] {
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: 0.2rem;
+  accent-color: var(--accent-primary);
+  cursor: pointer;
+}
+
+.st-consent-body {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.st-consent-body strong {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.st-consent-line {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.st-consent-key {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.st-consent-links {
+  margin: var(--space-4) 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.7;
+  color: var(--text-tertiary);
+}
+
+.st-account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.st-secondary {
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--field-line-strong, var(--border-strong));
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.st-secondary:hover {
+  background: var(--wash, var(--bg-elevated));
+}
+
+.st-secondary:disabled,
+.st-locale:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.st-danger-zone {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.st-danger-zone h3 {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-error);
+}
+
+.st-delete-form {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--measure, 62ch);
+}
+
+.st-check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-height: 44px;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.st-section .st-primary:disabled,
+.st-section .st-danger:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .st-consent {
+    padding: var(--space-4) var(--space-4) var(--space-3);
+  }
+
+  .st-account-actions {
+    gap: var(--space-2);
+  }
+}

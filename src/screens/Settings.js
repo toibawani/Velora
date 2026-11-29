@@ -315,7 +315,7 @@ function Settings({ user, setScreen, onForgetProfile }) {
           </button>
         </section>
 
-        <AccountSection />
+        <AccountSection onNavigate={setScreen} />
 
         <section className="st-section" aria-labelledby="st-storage">
           <h2 id="st-storage">What is stored</h2>
