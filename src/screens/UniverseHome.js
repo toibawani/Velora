@@ -1,11 +1,30 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, LogOut, Search, X } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  CalendarDays,
+  Check,
+  Clock3,
+  Compass,
+  Flame,
+  Layers,
+  LogOut,
+  Menu,
+  NotebookPen,
+  Search,
+  Sparkles,
+  Target,
+  X,
+} from 'lucide-react';
 import { KNOWLEDGE_FIELDS, KNOWLEDGE_STATS } from '../data/knowledgeFields';
 import { resolveAtlasTopic } from '../data/atlasResolution';
-import { PRIMARY_SCREENS } from '../navigation';
+import { PRIMARY_SCREENS, SCREENS } from '../navigation';
 import { trackEvent } from '../utils/analytics';
 import { trackTopicOpened } from '../utils/siteAnalytics';
 import { getLastLesson, saveLastLesson } from '../utils/resumePath';
+import { getAnalyticsData } from '../utils/analyticsStorage';
 import {
   getDailyRabbitHole,
   readNotebook,
@@ -21,8 +40,28 @@ import '../styles/pillars.css';
 
 const SUBJECT_BY_FIELD = { philosophy: 'philosophy', history: 'history', science: 'physics' };
 
+const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
 const formatDate = (date) =>
   new Date(date).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
+
+const greetingFor = (hour) => {
+  if (hour < 5) return 'Still reading';
+  if (hour < 12) return 'Good morning';
+  if (hour < 18) return 'Good afternoon';
+  return 'Good evening';
+};
+
+const isToday = (timestamp) => {
+  if (!Number.isFinite(timestamp)) return false;
+  const then = new Date(timestamp);
+  const now = new Date();
+  return (
+    then.getFullYear() === now.getFullYear() &&
+    then.getMonth() === now.getMonth() &&
+    then.getDate() === now.getDate()
+  );
+};
 
 const fieldTotals = (field) => {
   let total = 0;
@@ -44,6 +83,51 @@ const fieldTotals = (field) => {
   return { total, written };
 };
 
+/** Every topic in the atlas that actually has something to read behind it. */
+const writtenEntries = () => {
+  const entries = [];
+  KNOWLEDGE_FIELDS.forEach((field) => {
+    field.disciplines.forEach((discipline) => {
+      discipline.modules.forEach((moduleItem) => {
+        moduleItem.topics.forEach((topic) => {
+          const resolution = resolveAtlasTopic({
+            fieldId: field.id,
+            disciplineId: discipline.id,
+            moduleName: moduleItem.name,
+            topic,
+          });
+          if (resolution.kind === 'lesson' || resolution.kind === 'deep-read') {
+            entries.push({ field, discipline, module: moduleItem, resolution });
+          }
+        });
+      });
+    });
+  });
+  return entries;
+};
+
+/** A ring that shows one real percentage. */
+function ProgressRing({ percent = 0, label }) {
+  const radius = 34;
+  const circumference = 2 * Math.PI * radius;
+  const filled = circumference * (Math.max(0, Math.min(100, percent)) / 100);
+  return (
+    <div className="dash-ring" role="img" aria-label={label}>
+      <svg viewBox="0 0 88 88" aria-hidden="true">
+        <circle className="dash-ring-track" cx="44" cy="44" r={radius} />
+        <circle
+          className="dash-ring-fill"
+          cx="44"
+          cy="44"
+          r={radius}
+          strokeDasharray={`${filled} ${circumference - filled}`}
+        />
+      </svg>
+      <span className="dash-ring-value">{percent}%</span>
+    </div>
+  );
+}
+
 function UniverseHome({
   user,
   setScreen,
@@ -58,8 +142,19 @@ function UniverseHome({
   const [activeDisciplineId, setActiveDisciplineId] = useState(KNOWLEDGE_FIELDS[0].disciplines[0].id);
   const [query, setQuery] = useState('');
   const [notebook, setNotebook] = useState(() => readNotebook());
+  const searchRef = useRef(null);
 
   const daily = useMemo(() => getDailyRabbitHole(), []);
+  const analytics = useMemo(() => getAnalyticsData(), []);
+  const coverage = useMemo(
+    () => KNOWLEDGE_FIELDS.map((field) => ({ field, ...fieldTotals(field) })),
+    []
+  );
+  const shelf = useMemo(() => writtenEntries(), []);
+
+  const totalWritten = coverage.reduce((sum, item) => sum + item.written, 0);
+  const totalListed = coverage.reduce((sum, item) => sum + item.total, 0);
+
   const savedToday = useMemo(
     () => notebook.find((item) => item.date === daily?.date) || null,
     [notebook, daily]
@@ -68,8 +163,90 @@ function UniverseHome({
   const [saveNote, setSaveNote] = useState('');
   const lastLesson = getLastLesson();
 
+  const firstName = (user?.name || 'scholar').split(' ')[0];
+  const greeting = greetingFor(new Date().getHours());
+
+  const week = useMemo(() => {
+    const byDay = new Map();
+    (analytics.weeklyActivity || []).forEach((day) => {
+      byDay.set(day.day, (byDay.get(day.day) || 0) + (Number(day.minutes) || 0));
+    });
+    return WEEKDAYS.map((day) => ({ day, minutes: byDay.get(day) || 0 }));
+  }, [analytics]);
+
+  const weekMinutes = week.reduce((sum, day) => sum + day.minutes, 0);
+  const weekPeak = Math.max(60, ...week.map((day) => day.minutes));
+  const sessions = (analytics.weeklyActivity || []).reduce(
+    (sum, day) => sum + (Number(day.sessions) || 0),
+    0
+  );
+
+  // The three honest goals the dashboard can show: they are derived from what
+  // the device recorded, not from a target invented on the learner's behalf.
+  const goals = [
+    {
+      id: 'today',
+      label: 'Open something today',
+      detail: lastLesson ? lastLesson.topicTitle : 'No lesson opened yet',
+      done: Boolean(lastLesson && isToday(lastLesson.openedAt)),
+      value: lastLesson && isToday(lastLesson.openedAt) ? 100 : 0,
+    },
+    {
+      id: 'note',
+      label: 'Write it back',
+      detail: `${notebook.length} of 3 notebook answers`,
+      done: notebook.length >= 3,
+      value: Math.min(100, Math.round((notebook.length / 3) * 100)),
+    },
+    {
+      id: 'read',
+      label: 'Read for two hours',
+      detail: `${analytics.totalHoursStudied || 0} of 2 hours recorded`,
+      done: (analytics.totalHoursStudied || 0) >= 2,
+      value: Math.min(100, Math.round(((analytics.totalHoursStudied || 0) / 2) * 100)),
+    },
+  ];
+
+  // Real recommendations: written topics from the atlas, skipping whatever is
+  // already open, spread across fields so the suggestion is not one subject.
+  const recommendations = useMemo(() => {
+    const picked = [];
+    const seenFields = new Set();
+    const passes = [true, false];
+    passes.forEach((onlyNewFields) => {
+      shelf.forEach((entry) => {
+        if (picked.length >= 3) return;
+        if (lastLesson && entry.resolution.topicId === lastLesson.topicId) return;
+        if (picked.some((item) => item.resolution.topicId === entry.resolution.topicId)) return;
+        if (onlyNewFields && seenFields.has(entry.field.id)) return;
+        picked.push(entry);
+        seenFields.add(entry.field.id);
+      });
+    });
+    return picked.slice(0, 3);
+  }, [shelf, lastLesson]);
+
+  const resumeTarget = lastLesson
+    ? { kind: 'resume', subject: lastLesson.subject, topicId: lastLesson.topicId, title: lastLesson.topicTitle }
+    : recommendations[0]
+      ? {
+          kind: 'recommend',
+          subject:
+            recommendations[0].resolution.kind === 'deep-read'
+              ? SUBJECT_BY_FIELD[recommendations[0].resolution.fieldId] || 'physics'
+              : recommendations[0].resolution.subject,
+          readId: recommendations[0].resolution.readId,
+          levelId: recommendations[0].resolution.levelId,
+          topicId: recommendations[0].resolution.topicId,
+          title: recommendations[0].resolution.title,
+          field: recommendations[0].field.label,
+        }
+      : null;
+
+  const resumePercent = lastLesson && Number.isFinite(lastLesson.percent) ? lastLesson.percent : null;
+
   useEffect(() => {
-    trackEvent('screen_view', { screen: 'universe', design: 'workspace-rail' });
+    trackEvent('screen_view', { screen: 'universe', design: 'workspace-v2' });
   }, []);
 
   const activeField = KNOWLEDGE_FIELDS.find((field) => field.id === activeFieldId) || KNOWLEDGE_FIELDS[0];
@@ -93,7 +270,7 @@ function UniverseHome({
     ).slice(0, 8);
   }, [query]);
 
-  const openResolution = (resolution, fieldLabel, coverage) => {
+  const openResolution = (resolution, fieldLabel, fieldCoverage) => {
     trackTopicOpened(resolution.title, resolution.subject || fieldLabel);
 
     if (resolution.kind === 'lesson') {
@@ -108,7 +285,7 @@ function UniverseHome({
       return;
     }
     showToast?.(
-      `${resolution.title} is listed in the atlas but not written yet. ${coverage.written} of ${coverage.total} topics in ${fieldLabel} have content today.`,
+      `${resolution.title} is listed in the atlas but not written yet. ${fieldCoverage.written} of ${fieldCoverage.total} topics in ${fieldLabel} have content today.`,
       'info'
     );
   };
@@ -127,6 +304,10 @@ function UniverseHome({
       topic,
       outcome: resolution.kind,
     });
+  };
+
+  const openRecommendation = (entry) => {
+    openResolution(entry.resolution, entry.field.label, fieldTotals(entry.field));
   };
 
   const openField = (field) => {
@@ -190,8 +371,13 @@ function UniverseHome({
     }
   };
 
+  const focusSearch = () => {
+    searchRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
+    searchRef.current?.querySelector('input')?.focus();
+  };
+
   const searchBox = (
-    <div className="rh-search">
+    <div className="rh-search" ref={searchRef}>
       <Search size={18} aria-hidden="true" />
       <label className="sr-only" htmlFor="curriculum-search">Search the knowledge atlas</label>
       <input
@@ -233,66 +419,143 @@ function UniverseHome({
     </div>
   );
 
-  const fieldTabs = (current, onOpen, label) => (
-    <nav className="rh-fields" aria-label={label}>
-      {KNOWLEDGE_FIELDS.map((field, index) => {
-        const { written, total } = fieldTotals(field);
-        return (
-          <button
-            type="button"
-            key={field.id}
-            className="rh-field"
-            aria-pressed={current === field.id}
-            aria-label={`${field.label}, ${written} of ${total} topics written`}
-            onClick={() => onOpen(field)}
-          >
-            <span className="rh-field-number">{String(index + 1).padStart(2, '0')}</span>
-            <span className="rh-field-name">{field.label}</span>
-            <span className="rh-field-meta">{written}/{total}</span>
-          </button>
-        );
-      })}
-    </nav>
-  );
+  const resumeCard = resumeTarget && (
+    <section
+      className="dash-resume"
+      aria-label={resumeTarget.title}
+    >
+      <div className="dash-resume-body">
+        <div className="dash-resume-copy">
+        <p className="dash-resume-kicker">
+          {resumeTarget.kind === 'resume' ? 'Continue where you left off' : 'A good place to begin'}
+        </p>
+        <h2 className="dash-resume-title">{resumeTarget.title}</h2>
+        <p className="dash-resume-meta">
+          {resumeTarget.kind === 'resume'
+            ? `${resumeTarget.subject} · pick up your reading`
+            : `${resumeTarget.field || 'The atlas'} · written and ready`}
+        </p>
 
-  const resumeCard = lastLesson && (
-    <section className="rh-resume" aria-labelledby="rh-resume-title">
-      <div>
-        <p className="rh-eyebrow">Pick up where you left off</p>
-        <h2 id="rh-resume-title">{lastLesson.topicTitle}</h2>
-        <p className="rh-resume-subject">{lastLesson.subject}</p>
-        {Number.isFinite(lastLesson.percent) && (
-          <>
+        {resumeTarget.kind === 'resume' && resumePercent !== null && (
+          <div className="dash-resume-progress">
             <div
-              className="rh-resume-bar"
+              className="dash-resume-bar"
               role="progressbar"
-              aria-label={`${lastLesson.topicTitle} read`}
-              aria-valuenow={lastLesson.percent}
+              aria-label={`${resumeTarget.title} read`}
+              aria-valuenow={resumePercent}
               aria-valuemin={0}
               aria-valuemax={100}
             >
-              <span className="rh-resume-fill" style={{ width: `${lastLesson.percent}%` }} />
+              <span className="dash-resume-fill" style={{ width: `${resumePercent}%` }} />
             </div>
-            <p className="rh-resume-percent">{lastLesson.percent}% read</p>
-          </>
+            <p className="dash-resume-percent">{resumePercent}% read</p>
+          </div>
         )}
+        </div>
+
+        <div className="dash-resume-action">
+        <button
+          type="button"
+          className="dash-btn dash-btn--light"
+          onClick={() => {
+            if (resumeTarget.kind === 'resume') {
+              setSelectedSubject(resumeTarget.subject);
+              onOpenLesson?.(resumeTarget.subject, resumeTarget.topicId);
+              return;
+            }
+            if (resumeTarget.readId) {
+              setSelectedSubject(resumeTarget.subject);
+              onOpenDeepRead?.(resumeTarget.readId, resumeTarget.levelId);
+              return;
+            }
+            setSelectedSubject(resumeTarget.subject);
+            onOpenLesson?.(resumeTarget.subject, resumeTarget.topicId);
+          }}
+        >
+          {resumeTarget.kind === 'resume' ? 'Resume lesson' : 'Begin lesson'}
+          <ArrowRight size={15} aria-hidden="true" />
+        </button>
+        </div>
       </div>
-      <button
-        type="button"
-        className="vl-btn vl-btn--quiet"
-        onClick={() => {
-          setSelectedSubject(lastLesson.subject);
-          onOpenLesson?.(lastLesson.subject, lastLesson.topicId);
-        }}
-      >
-        Resume <ArrowRight size={15} aria-hidden="true" />
-      </button>
+
+      {resumePercent !== null && <ProgressRing percent={resumePercent} label={`${resumeTarget.title}, ${resumePercent} percent read`} />}
+    </section>
+  );
+
+  const goalsCard = (
+    <section className="dash-card dash-goals" aria-labelledby="dash-goals-title">
+      <header className="dash-card-head">
+        <div>
+          <p className="dash-kicker">Momentum</p>
+          <h2 id="dash-goals-title">Your goals</h2>
+        </div>
+        <Target size={18} aria-hidden="true" className="dash-head-icon" />
+      </header>
+      <div className="dash-goal-list">
+        {goals.map((goal) => (
+          <div key={goal.id} className={`dash-goal ${goal.done ? 'is-done' : ''}`}>
+            <span className="dash-goal-check" aria-hidden="true">
+              {goal.done ? <Check size={13} /> : <span className="dash-goal-dot" />}
+            </span>
+            <div className="dash-goal-body">
+              <div className="dash-goal-top">
+                <span className="dash-goal-label">{goal.label}</span>
+                <span className="dash-goal-value">{goal.value}%</span>
+              </div>
+              <p className="dash-goal-detail">{goal.detail}</p>
+              <span className="dash-goal-track">
+                <span style={{ width: `${goal.value}%` }} />
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+
+  const weekCard = (
+    <section className="dash-card dash-week" aria-labelledby="dash-week-title">
+      <header className="dash-card-head">
+        <div>
+          <p className="dash-kicker">Recorded time</p>
+          <h2 id="dash-week-title">This week</h2>
+        </div>
+        <span className="dash-pill">
+          <Clock3 size={13} aria-hidden="true" />
+          {analytics.totalHoursStudied || 0} hrs
+        </span>
+      </header>
+
+      {weekMinutes === 0 ? (
+        <p className="dash-week-empty">
+          No sessions recorded yet this week. Close a lesson and its minutes appear here.
+        </p>
+      ) : (
+        <div className="dash-week-chart" role="group" aria-label={`Minutes recorded by weekday: ${week.map((day) => `${day.day} ${day.minutes}`).join(', ')}`}>
+          {week.map((day) => (
+            <div key={day.day} className="dash-week-col">
+              <span className="dash-week-bar-track">
+                <span
+                  className="dash-week-bar"
+                  style={{ height: `${Math.max(3, Math.round((day.minutes / weekPeak) * 100))}%` }}
+                />
+              </span>
+              <span className="dash-week-day">{day.day}</span>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div className="dash-week-foot">
+        <span><strong>{sessions}</strong> sessions closed</span>
+        <span><strong>{Math.round(weekMinutes / 60 * 10) / 10}</strong> hrs this device</span>
+      </div>
     </section>
   );
 
   return (
     <div className="universe-home uh-app-shell">
-      {/* ── Desktop Left Navigation Rail ──────────────────────── */}
+      {/* ── Workspace navigation ─────────────────────────────── */}
       <aside className="uh-sidebar" aria-label="Velora sidebar navigation">
         <div className="uh-sidebar-top">
           <button className="uh-brand" type="button" onClick={() => setView('today')} aria-label="VELORA home">
@@ -305,22 +568,57 @@ function UniverseHome({
         </div>
 
         <nav className="uh-sidebar-nav" aria-label="Primary navigation">
-          {PRIMARY_SCREENS.map((item) => (
-            <button
-              type="button"
-              key={item.id}
-              className={`uh-nav-item ${item.id === 'universe' ? 'active' : ''}`}
-              onClick={() => setScreen(item.id)}
-              aria-current={item.id === 'universe' ? 'page' : undefined}
-            >
-              <span className="uh-nav-label">{item.label}</span>
-            </button>
-          ))}
+          {PRIMARY_SCREENS.map((item) => {
+            const Icon = item.icon;
+            const isHere = item.id === 'universe';
+            return (
+              <button
+                type="button"
+                key={item.id}
+                className={`uh-nav-item ${isHere ? 'active' : ''}`}
+                onClick={() => setScreen(item.id)}
+                aria-current={isHere ? 'page' : undefined}
+              >
+                <Icon size={17} strokeWidth={1.7} aria-hidden="true" />
+                <span className="uh-nav-label">{item.label}</span>
+              </button>
+            );
+          })}
         </nav>
+
+        {/* The intellectual destinations live one level below the daily nav.
+            Velora Minds was reachable only from the drawer and a card near the
+            bottom of the page, which is why the bots were easy to miss. */}
+        <nav className="uh-sidebar-nav uh-sidebar-more" aria-label="The library">
+          <p className="uh-nav-group">The library</p>
+          {SCREENS.filter((item) => ['dialogues', 'dossiers', 'lab'].includes(item.id)).map((item) => {
+            const Icon = item.icon;
+            return (
+              <button
+                type="button"
+                key={item.id}
+                className="uh-nav-item"
+                onClick={() => setScreen(item.id)}
+              >
+                <Icon size={17} strokeWidth={1.7} aria-hidden="true" />
+                <span className="uh-nav-label">{item.id === 'dialogues' ? 'Minds' : item.label}</span>
+              </button>
+            );
+          })}
+        </nav>
+
+        <div className="uh-sidebar-note">
+          <Sparkles size={15} aria-hidden="true" />
+          <p>Learning is exploration, not memorisation.</p>
+        </div>
 
         <div className="uh-sidebar-footer">
           <div className="uh-sidebar-user">
-            <span className="uh-user-greeting">Welcome, {user?.name || 'scholar'}</span>
+            <span className="uh-user-avatar" aria-hidden="true">{firstName.slice(0, 1).toUpperCase()}</span>
+            <span className="uh-user-meta">
+              <strong>{user?.name || 'Scholar'}</strong>
+              <small>On this device</small>
+            </span>
           </div>
           <div className="uh-sidebar-controls">
             <ThemeToggle />
@@ -337,14 +635,22 @@ function UniverseHome({
         </div>
       </aside>
 
-      {/* ── Main App Content Canvas ────────────────────────── */}
+      {/* ── Main workspace ───────────────────────────────────── */}
       <div className="uh-content-area">
         <header className="uh-mobile-header">
           <button className="uh-brand" type="button" onClick={() => setView('today')} aria-label="VELORA home">
             <span className="uh-brand-mark">V</span>
-            <span><strong>VELORA</strong><small>The knowledge atlas</small></span>
+            <span className="uh-brand-text"><strong>VELORA</strong><small>The knowledge atlas</small></span>
           </button>
           <div className="uh-mobile-header-actions">
+            <button
+              type="button"
+              className="uh-icon-button"
+              onClick={() => window.dispatchEvent(new Event('velora:open-nav'))}
+              aria-label="Open navigation"
+            >
+              <Menu size={18} aria-hidden="true" />
+            </button>
             <button
               type="button"
               className="uh-icon-button"
@@ -357,140 +663,273 @@ function UniverseHome({
         </header>
 
         {view === 'today' ? (
-          <main className="uh-main rh-main">
-            <header className="rh-header-zone">
-              <p className="rh-dateline">
-                The Daily Rabbit Hole
-                <span aria-hidden="true"> · </span>
-                <time dateTime={daily?.date}>{daily ? formatDate(daily.date) : ''}</time>
-              </p>
+          <main className="uh-main uh-dashboard">
+            <header className="dash-hero">
+              <div className="dash-hero-copy">
+                <p className="dash-dateline">
+                  <CalendarDays size={14} aria-hidden="true" />
+                  <time dateTime={daily?.date}>{formatDate(new Date())}</time>
+                  <span className="dash-dateline-sep" aria-hidden="true" />
+                  Your learning workspace
+                </p>
+                <h1 className="dash-title">
+                  {greeting}, <em>{firstName}.</em>
+                </h1>
+                <p className="dash-intro">
+                  {lastLesson
+                    ? `You left off in ${lastLesson.topicTitle}. There is a question waiting, and ${totalWritten} written ideas to wander through.`
+                    : `There are ${totalWritten} written ideas across ${KNOWLEDGE_STATS.fields} fields. Start anywhere — the atlas keeps track of where you have been.`}
+                </p>
+                <div className="dash-hero-actions">
+                  <button type="button" className="dash-btn dash-btn--ink" onClick={() => setScreen('learn')}>
+                    <BookOpen size={16} aria-hidden="true" />
+                    Go to Learn
+                  </button>
+                  <button type="button" className="dash-btn dash-btn--quiet" onClick={focusSearch}>
+                    <Search size={15} aria-hidden="true" />
+                    Search the atlas
+                  </button>
+                </div>
+              </div>
 
-              <h1 className="rh-title">
-                One question a day.
-                <em>Answer it in your own words.</em>
-              </h1>
-              <p className="rh-intro">
-                The question stays the same until midnight, then changes. Nothing is scored,
-                nothing is counted, and what you write stays in this browser until you export it.
-              </p>
+              <div className="dash-hero-stats" aria-label="At a glance">
+                <div className="dash-stat">
+                  <span className="dash-stat-value">{totalWritten}</span>
+                  <span className="dash-stat-label">written topics</span>
+                  <span className="dash-stat-bar"><span style={{ width: `${Math.round((totalWritten / totalListed) * 100)}%` }} /></span>
+                </div>
+                <div className="dash-stat">
+                  <span className="dash-stat-value">{analytics.totalHoursStudied || 0}<small>h</small></span>
+                  <span className="dash-stat-label">reading recorded</span>
+                  <span className="dash-stat-note">Measured, never estimated</span>
+                </div>
+                <div className="dash-stat">
+                  <span className="dash-stat-value">{notebook.length}</span>
+                  <span className="dash-stat-label">notebook answers</span>
+                  <span className="dash-stat-note">Stored in this browser</span>
+                </div>
+              </div>
             </header>
 
-            <div className="rh-workspace-grid">
-              {daily && (
-                <article className="rh-day" aria-labelledby="rh-question">
-                  <div className="rh-day-head">
-                    <span>{daily.term.subject} · Curious Dictionary</span>
-                    <span className="rh-day-tag">{daily.term.term}</span>
-                  </div>
-
-                  <h2 id="rh-question">{daily.prompt}</h2>
-                  <p className="rh-lead">{daily.lead}</p>
-
-                  <div className="rh-day-grid">
-                    <div className="rh-day-figure">
-                      <DailyDiagram kind={daily.diagram} />
-                      <p className="rh-notice">
-                        <strong>What to notice.</strong> {daily.notice}
-                      </p>
-                    </div>
-
-                    <div className="rh-write">
-                      <label htmlFor="rh-answer">Explain it back, in your own words</label>
-                      <textarea
-                        id="rh-answer"
-                        rows={4}
-                        value={draft}
-                        onChange={(event) => {
-                          setDraft(event.target.value);
-                          setSaveNote('');
-                        }}
-                        placeholder="Start anywhere. One sentence is enough."
-                      />
-                      <div className="rh-write-row">
-                        <button
-                          type="button"
-                          className="vl-btn rh-save"
-                          onClick={handleSave}
-                          disabled={!draft.trim()}
-                        >
-                          {savedToday ? 'Update today’s answer' : 'Save to notebook'}
-                        </button>
-                        <button type="button" className="vl-textlink" onClick={exportNotebook}>
-                          Export notebook as Markdown
-                        </button>
-                      </div>
-                      <p className="rh-save-note" role="status">
-                        {saveNote || (savedToday ? 'An answer for today is already in your notebook.' : '')}
-                      </p>
-                    </div>
-                  </div>
-
-                  <details className="rh-compare">
-                    <summary>Compare with the dictionary</summary>
-                    <p className="rh-term">
-                      <strong>{daily.term.term}</strong> {daily.term.tagline}
-                    </p>
-                    <p>{daily.term.explanation}</p>
-                    <p className="rh-example">Example. {daily.term.example}</p>
-                  </details>
-
-                  <div className="rh-day-foot">
-                    {daily.read && (
-                      <button type="button" className="vl-btn vl-btn--quiet" onClick={readTheFullIdea}>
-                        Read the full idea <ArrowRight size={15} aria-hidden="true" />
-                      </button>
-                    )}
-                    <span>{daily.term.term} · {daily.term.subject}</span>
-                  </div>
-                </article>
-              )}
-
-              <div className="rh-side-rail">
+            <div className="dash-grid">
+              <div className="dash-main-col">
                 {resumeCard}
 
-                <section className="rh-notebook" aria-labelledby="rh-notebook-title">
-                  <div className="rh-notebook-head">
-                    <h2 id="rh-notebook-title">Your notebook</h2>
-                    <p>
-                      {notebook.length === 0
-                        ? 'Nothing saved yet. Today’s answer will be the first entry.'
-                        : `${notebook.length} ${notebook.length === 1 ? 'answer' : 'answers'} kept in this browser.`}
-                    </p>
+                <section className="dash-next" aria-labelledby="dash-next-title">
+                  <header className="dash-card-head dash-card-head--plain">
+                    <div>
+                      <p className="dash-kicker">Recommended</p>
+                      <h2 id="dash-next-title">What to learn next</h2>
+                    </div>
+                    <button type="button" className="dash-textlink" onClick={() => setScreen('learn')}>
+                      All subjects <ArrowUpRight size={14} aria-hidden="true" />
+                    </button>
+                  </header>
+
+                  <div className="dash-next-list">
+                    {recommendations.length === 0 && (
+                      <p className="dash-empty">Nothing to recommend yet. The atlas is still being written.</p>
+                    )}
+                    {recommendations.map((entry, index) => (
+                      <button
+                        type="button"
+                        key={`${entry.field.id}-${entry.resolution.topicId}`}
+                        className="dash-next-item"
+                        onClick={() => openRecommendation(entry)}
+                      >
+                        <span className="dash-next-index">{String(index + 1).padStart(2, '0')}</span>
+                        <span className="dash-next-body">
+                          <span className="dash-next-topic">{entry.resolution.title}</span>
+                          <span className="dash-next-meta">
+                            {entry.field.label} · {entry.discipline.name} · {entry.resolution.kind === 'deep-read' ? 'deep read' : 'lesson'}
+                          </span>
+                        </span>
+                        <span className="dash-next-go" aria-hidden="true">
+                          <ArrowRight size={16} />
+                        </span>
+                      </button>
+                    ))}
                   </div>
+                </section>
+
+                <section className="dash-daily" aria-labelledby="dash-daily-title">
+                  <header className="dash-daily-head">
+                    <div>
+                      <p className="dash-kicker">The daily rabbit hole</p>
+                      <h2 id="dash-daily-title">One question a day.<em>Answer it in your own words.</em></h2>
+                    </div>
+                    <span className="dash-pill dash-pill--teal">
+                      <Flame size={13} aria-hidden="true" />
+                      {daily?.term.subject || 'Curious Dictionary'}
+                    </span>
+                  </header>
+
+                  {daily && (
+                    <>
+                      <div className="dash-daily-question">
+                        <h3 id="rh-question">{daily.prompt}</h3>
+                        <p className="dash-daily-lead">{daily.lead}</p>
+                      </div>
+
+                      <div className="dash-daily-grid">
+                        <div className="dash-daily-figure">
+                          <DailyDiagram kind={daily.diagram} />
+                          <p className="dash-notice">
+                            <strong>What to notice.</strong> {daily.notice}
+                          </p>
+                        </div>
+
+                        <div className="dash-write">
+                          <label htmlFor="rh-answer">Explain it back, in your own words</label>
+                          <textarea
+                            id="rh-answer"
+                            rows={4}
+                            value={draft}
+                            onChange={(event) => {
+                              setDraft(event.target.value);
+                              setSaveNote('');
+                            }}
+                            placeholder="Start anywhere. One sentence is enough."
+                          />
+                          <div className="dash-write-row">
+                            <button
+                              type="button"
+                              className="dash-btn dash-btn--ink"
+                              onClick={handleSave}
+                              disabled={!draft.trim()}
+                            >
+                              {savedToday ? 'Update today’s answer' : 'Save to notebook'}
+                            </button>
+                            <button type="button" className="dash-textlink" onClick={exportNotebook}>
+                              Export notebook as Markdown
+                            </button>
+                          </div>
+                          <p className="dash-save-note" role="status">
+                            {saveNote || (savedToday ? 'An answer for today is already in your notebook.' : '')}
+                          </p>
+                        </div>
+                      </div>
+
+                      <details className="rh-compare">
+                        <summary>Compare with the dictionary</summary>
+                        <p className="rh-term">
+                          <strong>{daily.term.term}</strong> {daily.term.tagline}
+                        </p>
+                        <p>{daily.term.explanation}</p>
+                        <p className="rh-example">Example. {daily.term.example}</p>
+                      </details>
+
+                      <div className="dash-daily-foot">
+                        {daily.read && (
+                          <button type="button" className="dash-btn dash-btn--quiet" onClick={readTheFullIdea}>
+                            Read the full idea <ArrowRight size={15} aria-hidden="true" />
+                          </button>
+                        )}
+                        <span>{daily.term.term} · {daily.term.subject}</span>
+                      </div>
+                    </>
+                  )}
+                </section>
+              </div>
+
+              <aside className="dash-rail" aria-label="Your progress">
+                {weekCard}
+                {goalsCard}
+
+                <section className="dash-card dash-notebook" aria-labelledby="rh-notebook-title">
+                  <header className="dash-card-head">
+                    <div>
+                      <p className="dash-kicker">In your words</p>
+                      <h2 id="rh-notebook-title">Your notebook</h2>
+                    </div>
+                    <NotebookPen size={18} aria-hidden="true" className="dash-head-icon" />
+                  </header>
+                  <p className="dash-notebook-count">
+                    {notebook.length === 0
+                      ? 'Nothing saved yet. Today’s answer will be the first entry.'
+                      : `${notebook.length} ${notebook.length === 1 ? 'answer' : 'answers'} kept in this browser.`}
+                  </p>
 
                   {notebook.length === 0 ? (
-                    <p className="rh-empty">
+                    <p className="dash-empty">
                       The notebook is a local file, not an account. It is here until you clear this
-                      browser’s storage, and the export above is the copy that survives that.
+                      browser’s storage, and the export is the copy that survives that.
                     </p>
                   ) : (
-                    <ol className="rh-entries">
+                    <div className="dash-entries">
                       {notebook.map((entry) => (
-                        <li key={entry.date} className="rh-entry">
-                          <div className="rh-entry-head">
+                        <article key={entry.date} className="dash-entry">
+                          <div className="dash-entry-head">
                             <time dateTime={entry.date}>{formatDate(entry.date)}</time>
                             <button
                               type="button"
-                              className="rh-entry-remove"
+                              className="dash-entry-remove"
                               onClick={() => handleDelete(entry.date)}
                               aria-label={`Delete the answer for ${formatDate(entry.date)}`}
                             >
                               <X size={15} />
                             </button>
                           </div>
-                          <p className="rh-entry-question">{entry.prompt}</p>
-                          <p className="rh-entry-answer">{entry.text}</p>
-                        </li>
+                          <p className="dash-entry-question">{entry.prompt}</p>
+                          <p className="dash-entry-answer">{entry.text}</p>
+                        </article>
                       ))}
-                    </ol>
+                    </div>
                   )}
                 </section>
-              </div>
+              </aside>
             </div>
+
+            {/* ── The atlas ─────────────────────────────────── */}
+            <section className="rh-shelf dash-atlas" aria-labelledby="rh-shelf-title">
+              <div className="dash-atlas-head">
+                <div>
+                  <p className="dash-kicker">The atlas · {KNOWLEDGE_STATS.disciplines} disciplines</p>
+                  <h2 id="rh-shelf-title">Every field is a way in.</h2>
+                  <p>
+                    Open a field and its disciplines unfold: modules on the left of the ledger,
+                    their topics on the right, and anything written opens on the spot.
+                  </p>
+                </div>
+                <div className="dash-atlas-totals">
+                  <span><strong>{KNOWLEDGE_STATS.fields}</strong> fields</span>
+                  <span><strong>{KNOWLEDGE_STATS.topics}</strong> topics</span>
+                  <span><strong>{totalWritten}</strong> written</span>
+                </div>
+              </div>
+
+              {searchBox}
+
+              <div className="rh-fields">
+                {coverage.map(({ field, written, total }, index) => {
+                  const percent = total ? Math.round((written / total) * 100) : 0;
+                  return (
+                    <button
+                      type="button"
+                      key={field.id}
+                      className="rh-field"
+                      aria-label={`${field.label}, ${written} of ${total} topics written`}
+                      onClick={() => openField(field)}
+                    >
+                      <span className="rh-field-top">
+                        <span className="rh-field-number">{String(index + 1).padStart(2, '0')}</span>
+                        <span className="rh-field-arrow" aria-hidden="true"><ArrowUpRight size={15} /></span>
+                      </span>
+                      <span className="rh-field-name">{field.label}</span>
+                      <span className="rh-field-eyebrow">{field.eyebrow}</span>
+                      <span className="rh-field-meter" aria-hidden="true">
+                        <span style={{ width: `${percent}%` }} />
+                      </span>
+                      <span className="rh-field-meta">{written}/{total} written</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
 
             <section className="rh-pillars" aria-labelledby="rh-pillars-title">
               <div className="rh-shelf-head">
-                <p className="rh-eyebrow">Three ways in</p>
+                <p className="dash-kicker">Three ways in</p>
                 <h2 id="rh-pillars-title">Go deeper than a topic.</h2>
                 <p>
                   A written library of strange results, a laboratory whose numbers come from real
@@ -535,26 +974,6 @@ function UniverseHome({
               </div>
             </section>
 
-            <section className="rh-shelf" aria-labelledby="rh-shelf-title">
-              <div className="rh-shelf-head">
-                <p className="rh-eyebrow">The atlas</p>
-                <h2 id="rh-shelf-title">Every field is a shelf.</h2>
-                <p>
-                  Open one and it replaces this page: its disciplines on the left, their topics on
-                  the right, and anything written opens on the spot.
-                </p>
-              </div>
-
-              {searchBox}
-              {fieldTabs(null, openField, 'Knowledge fields')}
-
-              <dl className="rh-totals">
-                <div><dt>Fields</dt><dd>{String(KNOWLEDGE_STATS.fields).padStart(2, '0')}</dd></div>
-                <div><dt>Disciplines</dt><dd>{KNOWLEDGE_STATS.disciplines}</dd></div>
-                <div><dt>Topics listed</dt><dd>{KNOWLEDGE_STATS.topics}</dd></div>
-              </dl>
-            </section>
-
             <footer className="rh-footer">
               <span>VELORA</span>
               <p>Learning is exploration, not memorization.</p>
@@ -562,20 +981,34 @@ function UniverseHome({
           </main>
         ) : (
           <main className="uh-main shelf-main">
-            <button type="button" className="shelf-back" onClick={() => setView('today')}>
+            <button type="button" className="shelf-back" onClick={() => setView('today')} aria-label="Today">
               <ArrowLeft size={16} aria-hidden="true" /> Today
             </button>
 
             <header className="shelf-hero">
-              <p className="rh-eyebrow">The atlas · {activeField.eyebrow}</p>
-              <h1>{activeField.label}</h1>
-              <p className="shelf-description">{activeField.description}</p>
-              <p className="shelf-count">
-                <strong>{totals.written}</strong> of {totals.total} topics written
-              </p>
+              <div className="shelf-hero-copy">
+                <p className="dash-kicker">
+                  <Compass size={13} aria-hidden="true" /> The atlas · {activeField.eyebrow}
+                </p>
+                <h1>{activeField.label}</h1>
+                <p className="shelf-description">{activeField.description}</p>
+                <p className="shelf-count">
+                  <strong>{totals.written}</strong> of {totals.total} topics written
+                </p>
+              </div>
+              <div className="shelf-hero-panel">
+                <ProgressRing
+                  percent={totals.total ? Math.round((totals.written / totals.total) * 100) : 0}
+                  label={`${activeField.label}: ${totals.written} of ${totals.total} topics written`}
+                />
+                <div className="shelf-hero-panel-copy">
+                  <Layers size={16} aria-hidden="true" />
+                  <span>{activeField.disciplines.length} disciplines</span>
+                  <span className="shelf-hero-panel-note">Written topics open in one click.</span>
+                </div>
+              </div>
             </header>
 
-            {/* Editorial horizontal strip for switching field */}
             <div className="atlas-field-bar">
               <span className="atlas-field-bar-label">Fields</span>
               <div className="atlas-field-pills" role="tablist" aria-label="Knowledge fields">

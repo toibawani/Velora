@@ -15,10 +15,10 @@
 .rh-pillar-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
+  gap: 14px;
   margin-top: 1.5rem;
-  background: var(--border-default);
-  border: 1px solid var(--border-default);
+  background: none;
+  border: 0;
 }
 
 .rh-pillar {
@@ -26,23 +26,27 @@
   flex-direction: column;
   gap: 0.6rem;
   text-align: left;
-  background: var(--bg-primary);
-  border: none;
-  padding: 1.4rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: 13px;
+  padding: 20px;
   color: inherit;
   cursor: pointer;
-  transition: background 180ms ease;
-  min-height: 210px;
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--duration-short) var(--ease-out), box-shadow var(--duration-short) var(--ease-out);
+  min-height: 200px;
 }
 
 .rh-pillar:hover {
   background: var(--bg-elevated);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
 .rh-pillar-number {
   font-family: var(--font-mono);
   font-size: var(--text-micro);
-  color: var(--accent-primary);
+  color: var(--accent-teal);
 }
 
 .rh-pillar strong {

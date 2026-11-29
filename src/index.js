@@ -59,6 +59,9 @@ import './styles/ShareAchievementModal.css';
 // comment above is exactly why: this list is the cascade order, so the pass that
 // has to win goes at the end of it rather than next to the tokens.
 import './styles/book.css';
+// The workspace pass: one masthead, card, field and type scale for Learn,
+// Insights, Dictionary, Flow, Journey and the reader. Last, so it wins.
+import './styles/workspace.css';
 import { ThemeProvider } from './context/ThemeContext';
 import reportWebVitals from './reportWebVitals';
 

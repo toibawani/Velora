@@ -18,7 +18,7 @@
 
 :root {
   /* One interaction answer, used by every control on every screen. */
-  --control-radius: var(--radius-sm);
+  --control-radius: 8px;
   --control-height: 44px;
   --control-border: 1px solid var(--border-strong);
   --control-focus: 2px solid var(--ring);
@@ -382,7 +382,7 @@ select {
 }
 
 /* ==========================================================================
-   4. Separation: a rule, not a shadow
+   4. Separation: a soft rule and one quiet elevation
    --------------------------------------------------------------------------
    The elevation tokens are inner rules now, so most surfaces already lost their
    blur. These catch the handful of literal shadows left in page CSS and the two
