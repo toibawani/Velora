@@ -1183,3 +1183,138 @@
   color: var(--accent-primary);
   text-decoration-color: var(--accent-primary);
 }
+
+/* -- Socratic follow-up, match transparency, say-it-back ------------------ */
+
+.vm-followup {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.85rem 1rem;
+  border-left: 2px solid var(--accent-teal);
+  background: var(--bg-secondary);
+}
+
+.vm-followup-label {
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.vm-followup p {
+  margin: 0;
+  font-family: var(--font-reading);
+  font-size: var(--text-body);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.vm-followup button {
+  justify-self: start;
+  margin-top: 0.2rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  cursor: pointer;
+}
+
+.vm-followup button:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.vm-match-terms {
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+}
+
+.vm-sayit {
+  border-top: 1px dashed var(--border-default);
+  padding-top: 0.65rem;
+}
+
+.vm-sayit-toggle {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.vm-sayit-toggle:hover {
+  color: var(--accent-primary);
+}
+
+.vm-sayit-form {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.vm-sayit-form label {
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.vm-sayit-help {
+  margin: 0;
+  color: var(--text-tertiary);
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+
+.vm-sayit-form textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border-default);
+  border-radius: var(--control-radius, 8px);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-reading);
+  font-size: var(--text-ui);
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.vm-sayit-form textarea:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.vm-sayit-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  color: var(--color-success);
+}
+
+.vm-sayit-foot button {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--accent-primary);
+  background: transparent;
+  color: var(--accent-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vm-sayit-foot button:disabled {
+  border-color: var(--border-default);
+  color: var(--text-tertiary);
+  cursor: not-allowed;
+}

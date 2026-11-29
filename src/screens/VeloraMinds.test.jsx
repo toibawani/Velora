@@ -42,6 +42,26 @@ describe('Velora Minds', () => {
     expect(screen.getByText(/Position: Simultaneity/i)).toBeInTheDocument();
   });
 
+  test('a reply offers the next question and a scaffold to explain it back', () => {
+    render(<VeloraMinds setScreen={() => {}} initialFigureId="einstein" />);
+    fireEvent.click(screen.getByText('Do you think time actually exists, or is it a human invention?'));
+
+    expect(screen.getByText(/A question to take further/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Put it back to Albert/i }));
+    expect(screen.getAllByText(/A question to take further/i).length).toBeGreaterThanOrEqual(2);
+
+    fireEvent.click(screen.getAllByRole('button', { name: /^Say it back$/i })[0]);
+    fireEvent.change(screen.getByLabelText(/Explain this answer in your own words/i), {
+      target: { value: 'The claim is that simultaneity depends on the frame. It follows from the constancy of light. The limit is that causal order stays absolute.' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Save to my notes/i }));
+
+    expect(screen.getByText(/Saved on this device/i)).toBeInTheDocument();
+    const stored = JSON.parse(window.localStorage.getItem('velora_mind_note_einstein')).data;
+    expect(stored).toHaveLength(1);
+    expect(stored[0].text).toMatch(/simultaneity depends on the frame/i);
+  });
+
   test('switching mode changes the shape of the next reply', () => {
     render(<VeloraMinds setScreen={() => {}} initialFigureId="bohr" />);
     fireEvent.click(screen.getByRole('tab', { name: /Teach me/i }));
@@ -87,6 +107,9 @@ describe('Velora Minds', () => {
     expect(screen.getAllByRole('link').length).toBeGreaterThanOrEqual(3);
     // The second and third replies argue with the one before them.
     expect(screen.getAllByText(/both speaking about|has answered from/i).length).toBeGreaterThanOrEqual(2);
+    // The room states the fault line and collects the documents behind it.
+    expect(screen.getByRole('heading', { name: /The fault line/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /The shelf for this question/i })).toBeInTheDocument();
   });
 
   test('a written verdict is kept on this device and read back', () => {

@@ -213,6 +213,83 @@ Library.propTypes = {
   onSeminar: PropTypes.func.isRequired,
 };
 
+/** The follow-up is stored with its label; the question is what gets sent. */
+const followUpQuestion = (text) =>
+  String(text || '').replace(/^A question to take further:\s*/i, '');
+
+/**
+ * "Say it back".
+ *
+ * Prompted self-explanation is one of the better-supported study moves there
+ * is: a meta-analysis of 69 effect sizes puts it at g = .55, and the effect is
+ * larger when the prompt is scaffolded rather than open. So the box asks for
+ * three specific parts — the claim, why it follows, and the limit — instead of
+ * "what do you think?". It is deliberately not graded: there is no model here
+ * to judge prose, and a fake verdict would teach the reader to trust it.
+ */
+function SayItBack({ mind, positionTitle, timestamp }) {
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState('');
+  const [status, setStatus] = useState(null);
+  const key = `${KEYS.MIND_NOTE_PREFIX}${mind.id}`;
+  const fieldId = `vm-sayit-${mind.id}-${String(timestamp).replace(/[^0-9]/g, '')}`;
+
+  const save = (event) => {
+    event.preventDefault();
+    const clean = text.trim();
+    if (!clean) return;
+    const existing = readValue(key, []);
+    const next = [
+      ...(Array.isArray(existing) ? existing : []),
+      { text: clean, positionTitle, savedAt: new Date().toISOString() },
+    ].slice(-50);
+    setStatus(writeValue(key, next) === 'none' ? 'saved' : 'failed');
+    setText('');
+  };
+
+  return (
+    <div className="vm-sayit">
+      <button
+        type="button"
+        className="vm-sayit-toggle"
+        aria-expanded={open}
+        onClick={() => setOpen((value) => !value)}
+      >
+        {open ? 'Close the explanation box' : 'Say it back'}
+      </button>
+      {open && (
+        <form className="vm-sayit-form" onSubmit={save}>
+          <label htmlFor={fieldId}>Explain this answer in your own words</label>
+          <p className="vm-sayit-help">
+            Three parts: the claim, the reason it follows, and the part that strains. Naming the limit is
+            what separates understanding from agreement.
+          </p>
+          <textarea
+            id={fieldId}
+            rows={4}
+            value={text}
+            onChange={(event) => setText(event.target.value)}
+            placeholder="The claim is… It follows because… The part that strains is…"
+          />
+          <div className="vm-sayit-foot">
+            <button type="submit" disabled={!text.trim()}>
+              Save to my notes
+            </button>
+            {status === 'saved' && <span role="status">Saved on this device.</span>}
+            {status === 'failed' && <span role="status">This browser refused the write.</span>}
+          </div>
+        </form>
+      )}
+    </div>
+  );
+}
+
+SayItBack.propTypes = {
+  mind: PropTypes.object.isRequired,
+  positionTitle: PropTypes.string,
+  timestamp: PropTypes.string,
+};
+
 function Conversation({ mind, mode, setMode }) {
   const profile = getProfile();
   const uid = profile?.name || 'local_scholar';
@@ -247,6 +324,8 @@ function Conversation({ mind, mode, setMode }) {
       citation: reply.citation,
       note: reply.note,
       matched: reply.matched,
+      matchedOn: reply.matchedOn || [],
+      followUp: reply.followUp || null,
       mode,
     };
     const next = [...withUser, botMessage];
@@ -337,7 +416,26 @@ function Conversation({ mind, mode, setMode }) {
                   </a>
                 )}
                 {message.note && <span className="vm-message-note">{message.note}</span>}
+                {message.matchedOn?.length > 0 && (
+                  <span className="vm-match-terms">Matched on: {message.matchedOn.join(', ')}</span>
+                )}
               </footer>
+            )}
+            {message.sender === 'bot' && message.followUp && (
+              <div className="vm-followup">
+                <span className="vm-followup-label">A question to take further</span>
+                <p>{followUpQuestion(message.followUp)}</p>
+                <button type="button" onClick={() => send(followUpQuestion(message.followUp))}>
+                  Put it back to {mind.name.split(' ')[0]}
+                </button>
+              </div>
+            )}
+            {message.sender === 'bot' && (
+              <SayItBack
+                mind={mind}
+                positionTitle={message.positionTitle}
+                timestamp={message.timestamp}
+              />
             )}
           </article>
         ))}
@@ -653,7 +751,7 @@ function Seminar({ onBack, onOpenMind }) {
       });
       if (reply) replies.push(reply);
     });
-    setPanel({ question: clean, replies });
+    setPanel({ question: clean, replies, mindIds: [...mindIds] });
     setDraft('');
     setSaveState(null);
     window.scrollTo?.({ top: 0 });
@@ -813,11 +911,64 @@ function Seminar({ onBack, onOpenMind }) {
                         {reply.citation.label}
                       </a>
                     </footer>
+                    {reply.followUp && (
+                      <div className="vm-seminar-probe">
+                        <span>Put this to the panel</span>
+                        <button type="button" onClick={() => start(reply.followUp, panel.mindIds)}>
+                          {reply.followUp}
+                        </button>
+                      </div>
+                    )}
                   </article>
                 </li>
               );
             })}
           </ol>
+
+          {(() => {
+            const curated = SEMINARS.find((seminar) => seminar.question === panel.question);
+            const seen = new Set();
+            const sources = [];
+            panel.replies.forEach((reply) => {
+              if (!reply.citation?.url || seen.has(reply.citation.url)) return;
+              seen.add(reply.citation.url);
+              sources.push(reply.citation);
+            });
+            return (
+              <>
+                {curated?.faultLine && (
+                  <section className="vm-seminar-fault" aria-labelledby="vm-seminar-fault-heading">
+                    <p className="vm-kicker">Where they actually divide</p>
+                    <h2 id="vm-seminar-fault-heading">The fault line</h2>
+                    <p>
+                      <GlossaryText text={curated.faultLine} />
+                    </p>
+                    <p className="vm-seminar-fault-note">
+                      This is the disagreement stated as precisely as the three positions allow. It is not
+                      a synthesis, and it does not pick a winner for you.
+                    </p>
+                  </section>
+                )}
+
+                <section className="vm-seminar-shelf" aria-labelledby="vm-seminar-shelf-heading">
+                  <h2 id="vm-seminar-shelf-heading">The shelf for this question</h2>
+                  <p>
+                    Every answer above rests on a document. These are the ones this seminar used, collected
+                    in one place so the panel can be checked rather than believed.
+                  </p>
+                  <ul>
+                    {sources.map((source) => (
+                      <li key={source.url}>
+                        <a href={source.url} target="_blank" rel="noreferrer noopener">
+                          {source.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              </>
+            );
+          })()}
 
           <section className="vm-seminar-verdict" aria-labelledby="vm-verdict-heading">
             <p className="vm-kicker">The part no one can do for you</p>
