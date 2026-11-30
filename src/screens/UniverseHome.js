@@ -419,9 +419,15 @@ function UniverseHome({
     </div>
   );
 
+  // The layout audit opens a lesson through this control rather than by reaching
+  // into React state, so it needs a hook that survives a restyle. It used to
+  // look for `.rh-resume`, a class the home rebuild renamed to `dash-resume`;
+  // the check then reported "resume card not found" for two subjects at both
+  // widths while the card was on screen the whole time.
   const resumeCard = resumeTarget && (
     <section
       className="dash-resume"
+      data-testid="home-resume"
       aria-label={resumeTarget.title}
     >
       <div className="dash-resume-body">
