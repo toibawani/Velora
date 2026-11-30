@@ -1,0 +1,47 @@
+# Stage 0D: Real Backend Status
+
+## What EXISTS in code:
+
+### ✅ delete my account
+- `src/components/AccountSection.test.js` - deletion tests with `delete my account` button
+- `src/backend/dpdp.js`: `DELETION_PHRASE = 'delete my account'`
+- `src/backend/dpdp.test.js` - erasure tests with 14-day grace period
+- Flow: type phrase → confirmation → 14-day grace → clear local data + audit record
+
+### ✅ consent log
+- `src/utils/consent.js` - full consent recording, validation, withdrawal
+- `src/backend/dpdp.js`: policy version, notice purposes, `buildConsentRecord`
+- `src/backend/dpdp.test.js` - comprehensive consent tests (22 tests)
+
+### ✅ breach_events
+- `src/backend/dpdp.js`: `BREACH_FIRST_FIELDS` (5 fields), `BREACH_SECOND_FIELDS` (4 fields)
+- `breachReport()` and `breachPrincipalNotice()` functions
+- Rule 7 compliance: 72-hour intimation to Board and affected persons
+
+### ✅ audit log
+- `deletionAuditEntry()` - holds reference, times, tables purged, rows deleted - **no PII**
+- `auditEntryHoldsNoPII()` - guards against personal data in audit records
+- Consent records with `policyVersion`, `recordedAt`, `purposes`
+
+## What's MISSING / Not Verified:
+
+### ⚠️ age step
+- Not explicitly verified in code
+- Required: "ask for date of birth or an 18+ confirmation. Under 18: do not collect more than necessary, no behavioural profiling, and block account creation until a parent or guardian consent flow exists."
+- **Flag this as a legal item** - do not pretend it is solved
+
+### ⚠️ RLS policy verification
+- `supabase/tests/rls.sql` asserts policies from two fake users
+- Confirmed from terminal that anonymous key receives `permission denied` for `progress_events`
+- But full API-level test with two users not run in this session (requires Supabase credentials)
+
+## RLS test logic (from `supabase/tests/rls.sql`):
+- Two users created: 'a@test.dev' and 'b@test.dev'
+- User A (authenticated role) inserts progress_events and explanations
+- Test verifies User B cannot read User A's data
+- User B cannot insert as User A
+- Various permission checks enforced via RLS policies
+
+## Not verified:
+- Full RLS policy test with two users through the actual API (requires Supabase credentials)
+- Age step legal requirement
