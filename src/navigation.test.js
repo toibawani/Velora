@@ -16,7 +16,7 @@
  */
 import fs from 'fs';
 import path from 'path';
-import { PRIMARY_SCREENS, SCREENS } from './navigation';
+import { BAR_SCREEN_IDS, PRIMARY_SCREENS, SCREENS } from './navigation';
 
 const read = (...parts) => fs.readFileSync(path.join(__dirname, ...parts), 'utf8');
 const app = read('App.js');
@@ -60,19 +60,36 @@ test('every registry entry is a screen the router can reach', () => {
   });
 });
 
-test('the bottom bar carries the dictionary, the games and the journey', () => {
-  // The three that went missing. Dictionary and Games sat in the header where
-  // they were visible only on wide screens; Journey was in no nav at all, which
-  // grep found exactly one hit for: its own render line in App.js.
-  const primaryIds = PRIMARY_SCREENS.map((screen) => screen.id);
-  expect(primaryIds).toEqual(expect.arrayContaining(['dictionary', 'games', 'journey']));
+test('the bottom bar is the five doors, in the order they are used', () => {
+  // Learn, Minds, the Dictionary, Play and Simulate. Everything else is in the
+  // drawer, which is one tap from anywhere. The order is asserted, not just the
+  // membership, because the bar is read left to right and the registry above is
+  // ordered for the drawer instead (Home first, legal last).
+  expect(PRIMARY_SCREENS.map((screen) => screen.id)).toEqual(BAR_SCREEN_IDS);
+  expect(PRIMARY_SCREENS.length).toBe(5);
 });
 
-test('the bottom bar stays at six, because seven overflows a 375px viewport', () => {
-  // Seven 52px-wide labels plus 24px of padding is 388px. The layout check walks
-  // the built app in real Chrome at 375 and fails on overflow, so this is a
-  // build-breaking number, not a taste question.
-  expect(PRIMARY_SCREENS.length).toBeLessThanOrEqual(6);
+test('the primary flag and the bar order say the same five things', () => {
+  // Two sources of truth for one bar, so a screen cannot be flagged primary and
+  // then silently left out of it, or listed in it without the flag that the
+  // registry parser in scripts/layoutCheck.js reads.
+  const flagged = SCREENS.filter((screen) => screen.primary).map((screen) => screen.id).sort();
+  expect(flagged).toEqual([...BAR_SCREEN_IDS].sort());
+});
+
+test('the atlas is the root, not a tab', () => {
+  // It is where the app opens and where the drawer's Home entry returns to. As a
+  // tab it took a sixth of the bar to point at the page you were already on,
+  // which is what pushed the bar to the 375px limit in the first place.
+  expect(SCREENS.map((screen) => screen.id)).toContain('universe');
+  expect(PRIMARY_SCREENS.map((screen) => screen.id)).not.toContain('universe');
+});
+
+test('the bar fits five 52px labels with room to spare at 375', () => {
+  // Five labels of 52px plus the bar's own padding is under 300px, against the
+  // 388px that seven would need. The Chrome pass still measures the real thing;
+  // this is the build-breaking number stated where it can be read.
+  expect(PRIMARY_SCREENS.length * 52 + 24).toBeLessThanOrEqual(375);
 });
 
 test('no nav surface invents an entry list of its own', () => {

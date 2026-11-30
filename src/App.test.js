@@ -116,9 +116,11 @@ describe('focus on route change', () => {
     writeValue(KEYS.LOCAL_PROFILE, { name: 'Ada', createdAt: '2026-01-01T00:00:00.000Z' });
     writeValue(KEYS.ONBOARDING_DONE, true);
     renderApp();
-    // Wait for the bar, not for any "Insights" button: the header renders the
-    // same shared list, so a bare findByRole matches two and throws.
-    await waitFor(() => expect(bottomBarButton('Insights')).toBeInTheDocument(), PATIENCE);
+    // Wait for the bar, not for any one label: the header renders the same
+    // shared list, so a bare findByRole matches two and throws. Learn is used
+    // rather than Insights because the bar is the five doors now and Insights
+    // moved into the drawer with the other reports.
+    await waitFor(() => expect(bottomBarButton('Learn')).toBeInTheDocument(), PATIENCE);
   };
 
   test('moves focus into the new screen rather than leaving it on the nav', async () => {
@@ -151,8 +153,10 @@ describe('focus on route change', () => {
 
   test('names the route it moved to', async () => {
     await startSignedIn();
-    fireEvent.click(bottomBarButton('Insights'));
+    // Play, not Insights: Insights is a drawer entry now, and this test needs a
+    // control that is in the bar for everyone.
+    fireEvent.click(bottomBarButton('Play'));
     await settle();
-    expect(screen.getByLabelText('Your progress')).toHaveFocus();
+    expect(screen.getByLabelText('Flow games')).toHaveFocus();
   });
 });

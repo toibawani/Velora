@@ -182,6 +182,26 @@ const clickByText = async (page, text) =>
     return true;
   }, text);
 
+// The atlas became the root rather than a tab, so it is no longer in the bottom
+// bar and cannot be reached by clicking "Atlas" there. This goes the way a
+// person does: the drawer listens for this event, and its Home entry is the
+// atlas. Going through the bar instead would measure a control the app no
+// longer draws, which is the same mistake the resume-card selector made.
+const goHome = async (page) => {
+  await page.evaluate(() => window.dispatchEvent(new Event('velora:open-nav')));
+  await new Promise((r) => setTimeout(r, 400));
+  return page.evaluate(() => {
+    const drawer = document.querySelector('.mobile-nav');
+    if (!drawer) return false;
+    const target = [...drawer.querySelectorAll('button')].find(
+      (button) => button.textContent.trim() === 'Home'
+    );
+    if (!target) return false;
+    target.click();
+    return true;
+  });
+};
+
 // The screens this walks come from src/navigation.js, split by how they are
 // reached: primary ones sit in the bottom bar, the rest are opened through the
 // drawer. It used to visit a hardcoded five, which is how this check went on
@@ -235,7 +255,7 @@ const openLesson = async (page, lesson) => {
       JSON.stringify({ ...entry, openedAt: Date.now() })
     );
   }, lesson);
-  const onAtlas = await clickByText(page, 'Atlas');
+  const onAtlas = await goHome(page);
   if (!onAtlas) return false;
   await new Promise((r) => setTimeout(r, 800));
   const clicked = await page.evaluate(() => {
