@@ -352,12 +352,12 @@ const playExplain = async (page) => {
 };
 
 /**
- * Plays the six cards in the Concept Puzzles tab end to end.
+ * Plays the five cards in the Concept Puzzles tab end to end.
  *
  * The script used to snapshot the hub and then play only the three Brain Games
- * modes, while printing "every game reached and played". The six cards in this
+ * modes, while printing "every game reached and played". The cards in this
  * tab - Concept Check, Concept Scrabble, Knowledge Chain, Definition Duel,
- * Concept Puzzle and the Relativity Lab simulation - were never opened by
+ * Concept Puzzle - were never opened by
  * anything. A deck with an unreachable card, a crash on mount, or an input that
  * never fires would have passed CI every single time.
  *
@@ -372,7 +372,6 @@ const CLASSIC = [
   { name: 'Knowledge Chain', clue: null },
   { name: 'Definition Duel', clue: '.duel-definition' },
   { name: 'Concept Puzzle', clue: null },
-  { name: 'Relativity Lab', clue: null },
 ];
 
 const PHILOSOPHY_CLUE_MARKERS = [

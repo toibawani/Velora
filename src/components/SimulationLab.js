@@ -1442,7 +1442,7 @@ function SilenceLab() {
   );
 }
 
-export default function SimulationLab({ onBack, onOpenClassic }) {
+export default function SimulationLab({ onBack, onOpenClassic, onOpenRelativity }) {
   return (
     <div className="lab-shell">
       <header className="lab-masthead">
@@ -1467,6 +1467,11 @@ export default function SimulationLab({ onBack, onOpenClassic }) {
           {onOpenClassic && (
             <button type="button" className="lab-classic-link" onClick={onOpenClassic}>
               Open the mechanics lab →
+            </button>
+          )}
+          {onOpenRelativity && (
+            <button type="button" className="lab-classic-link" onClick={onOpenRelativity}>
+              Open the relativity lab →
             </button>
           )}
         </div>
@@ -1494,4 +1499,5 @@ export default function SimulationLab({ onBack, onOpenClassic }) {
 SimulationLab.propTypes = {
   onBack: PropTypes.func,
   onOpenClassic: PropTypes.func,
+  onOpenRelativity: PropTypes.func,
 };

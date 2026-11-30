@@ -1,13 +1,12 @@
 import PropTypes from 'prop-types';
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { Target, Type, Link2, FileText, Puzzle, Orbit, Clock, ArrowRight, Brain } from 'lucide-react';
+import { Target, Type, Link2, FileText, Puzzle, Clock, ArrowRight, Brain } from 'lucide-react';
 import FlowStateGame from '../components/FlowStateGame';
 import ConceptScrabble from '../games/ConceptScrabble';
 import QuantumQuiz from '../games/QuantumQuiz';
 import DefinitionDuel from '../games/DefinitionDuel';
 import KnowledgeChain from '../games/KnowledgeChain';
 import WordPuzzle from '../games/WordPuzzle';
-import RelativityLab from '../components/RelativityLab';
 import BrainGames, { BRAIN_GAMES } from '../components/BrainGames';
 // The decks themselves, so each card can say how much there is to do and that
 // number cannot drift from the game it describes. The descriptions above used
@@ -90,14 +89,6 @@ export const CLASSIC_GAMES = [
     itemCount: PUZZLES.length,
     itemUnit: 'puzzles',
   },
-  {
-    id: 'relativity',
-    name: 'Relativity Lab',
-    type: 'simulation',
-    description: 'Play with time dilation, length contraction and event horizons',
-    icon: Orbit,
-    difficulty: 'Advanced',
-  },
 ];
 
 // Every game the hub can open, counted from the arrays it renders. The README
@@ -111,10 +102,11 @@ export const CLASSIC_GAMES = [
 // room that no longer exists. scripts/by-the-numbers.js still counts the
 // simulations from their source, so the app-wide total is not lost.
 //
-// Relativity Lab sits in the classic grid and is a simulation, so it is
-// subtracted here rather than inflating the game count.
-export const TOTAL_GAMES =
-  CLASSIC_GAMES.filter((game) => game.type !== 'simulation').length + BRAIN_GAMES.length;
+// Relativity Lab used to sit in this grid, which is why the count subtracted
+// simulations: it was a laboratory counted as a game. It has moved to the
+// Simulate screen, so the count is simply the two lists that are left, and it
+// no longer has to explain a card it is not counting.
+export const TOTAL_GAMES = CLASSIC_GAMES.length + BRAIN_GAMES.length;
 
 /**
  * How much there is to play, counted from the decks rather than written down.
@@ -133,27 +125,16 @@ export const TOTAL_PROMPTS =
  * Offers both classic interactive modes and distraction-free Flow State learning
  * sessions tailored for deep conceptual mastery.
  */
-GameHub.propTypes = { setScreen: PropTypes.shape({"setScreen": PropTypes.func}),
-  initialGame: PropTypes.string,
-  onGameOpened: PropTypes.func };
+GameHub.propTypes = { setScreen: PropTypes.shape({"setScreen": PropTypes.func}) };
 
-function GameHub({ setScreen, initialGame = null, onGameOpened }) {
+function GameHub({ setScreen }) {
   // Two rooms: brain games and concept puzzles. Simulations were a third, which
   // made Play a second door into a laboratory the Simulate tab already owns.
   // The room is gone, so the state has no 'sims' value to hold and the prop that
   // could open the hub on it is gone with it.
   const [hubTab, setHubTab] = useState('classic'); // 'brain' | 'classic'
-  const [selectedGame, setSelectedGame] = useState(initialGame || null);
+  const [selectedGame, setSelectedGame] = useState(null);
   const cardRefs = useRef([]);
-
-  // A lesson deep-linked here with a specific game. Open it once and tell the
-  // app to clear the request so a later, unprompted visit to games does not
-  // spring the same game on the reader again.
-  useEffect(() => {
-    if (!initialGame || !onGameOpened) return;
-    onGameOpened();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
   // What this device has actually recorded. Read once on mount, the same way
   // Journey reads it, so the two screens cannot disagree about the same numbers.
   const [analytics] = useState(() => getAnalyticsData());
@@ -280,15 +261,6 @@ function GameHub({ setScreen, initialGame = null, onGameOpened }) {
   if (selectedGame) {
     const activeGameConfig = CLASSIC_GAMES.find(g => g.id === selectedGame) || CLASSIC_GAMES[0];
 
-    if (activeGameConfig.type === 'simulation') {
-      return (
-        <RelativityLab
-          onBack={() => setSelectedGame(null)}
-          backLabel="Back to the games room"
-        />
-      );
-    }
-
     if (useFlowMode) {
       return (
         <FlowStateGame
@@ -307,9 +279,6 @@ function GameHub({ setScreen, initialGame = null, onGameOpened }) {
       duel: <DefinitionDuel onBack={() => setSelectedGame(null)} />,
       chain: <KnowledgeChain onBack={() => setSelectedGame(null)} />,
       puzzle: <WordPuzzle onBack={() => setSelectedGame(null)} />,
-      relativity: (
-        <RelativityLab onBack={() => setSelectedGame(null)} backLabel="Back to the games room" />
-      ),
     };
 
     return gameMap[selectedGame] || <FlowStateGame gameName={activeGameConfig.name} onBack={() => setSelectedGame(null)} />;
@@ -372,7 +341,7 @@ function GameHub({ setScreen, initialGame = null, onGameOpened }) {
       {hubTab === 'classic' && (
         <>
           {/* The hero that used to sit here said "Master Concepts Through Deep
-            * Interaction" in three rem of display type above the six games, and
+            * Interaction" in three rem of display type above the games, and
             * then the insights panel below it said "no artificial scoreboards"
             * beside a row of invented statistics. Neither sentence was needed:
             * the games are listed underneath, and what they measure is on each
@@ -380,7 +349,7 @@ function GameHub({ setScreen, initialGame = null, onGameOpened }) {
           <section className="games-hero-copy">
             <p className="vl-kicker vl-kicker--rule">The games room</p>
             <h1 className="games-title">
-              Six rounds, one sitting.
+              Five rounds, one sitting.
             </h1>
             <p className="games-intro">
               Each one scores the round you played and keeps the result on this device. No
@@ -394,9 +363,9 @@ function GameHub({ setScreen, initialGame = null, onGameOpened }) {
 
       {/* Difficulty filter.
         *
-        * Six cards sat in one grid with a difficulty printed on each and no way
-        * to use it, so someone with ten minutes and no appetite for Relativity
-        * Lab had to read all six cards to find the two marked Easy. Every label
+        * Cards sat in one grid with a difficulty printed on each and no way to
+        * use it, so someone with ten minutes and no appetite for the hardest
+        * one had to read all of them to find the two marked Easy. Every label
         * on the filter is read off the cards, so a game given a new difficulty
         * shows up here without anyone remembering to add it.
         */}

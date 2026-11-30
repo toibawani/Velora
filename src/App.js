@@ -163,9 +163,6 @@ function App() {
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [keyboardHelpOpen, setKeyboardHelpOpen] = useState(false);
   const [topicRequest, setTopicRequest] = useState(null);
-  // Which game a lesson points at, handed to the games hub so a reader can jump
-  // straight to the related game (for example Relativity Lab from black holes).
-  const [gameRequest, setGameRequest] = useState(null);
   // Which dictionary entry was asked for, if any.
   const [termRequest, setTermRequest] = useState(null);
   // Which level a deep read should open on, when the topic that was tapped names
@@ -222,19 +219,6 @@ function App() {
     setLearnView(route.view);
     setScreen('learn');
   };
-
-  // A game request handed to the games hub by a lesson. Lets a lesson point at
-  // its related game instead of only at the games screen in general.
-  //
-  // There used to be a second argument naming a room to open first. It only ever
-  // carried 'classic', and the room it could have named - simulations - is no
-  // longer part of the hub, so the parameter went with the room.
-  const openGame = (gameId) => {
-    setGameRequest({ gameId });
-    setScreen('games');
-  };
-
-  const clearGameRequest = () => setGameRequest(null);
 
   // Open whatever a shared link points at, if anything. A link cannot bypass
   // first-run setup (the app is account-free and on-device), but once a profile
@@ -332,7 +316,6 @@ function App() {
             deepReadLevel={deepReadLevel}
             pendingTopic={topicRequest}
             onLessonOpened={() => setTopicRequest(null)}
-            onOpenGame={openGame}
             onOpenDialogue={openDialogue}
             showToast={showToast}
           />
@@ -354,13 +337,7 @@ function App() {
           />
         )}
 
-        {screen === 'games' && user && (
-          <GameHubScreen
-            setScreen={setScreen}
-            initialGame={gameRequest?.gameId}
-            onGameOpened={clearGameRequest}
-          />
-        )}
+        {screen === 'games' && user && <GameHubScreen setScreen={setScreen} />}
 
         {screen === 'journey' && user && (
           <JourneyScreen setScreen={setScreen} />
