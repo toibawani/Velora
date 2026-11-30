@@ -30,6 +30,7 @@ const GameHubScreen = lazy(() => import('./screens/Games'));
 const JourneyScreen = lazy(() => import('./screens/Journey'));
 const RoadmapScreen = lazy(() => import('./screens/Roadmap'));
 const SettingsScreen = lazy(() => import('./screens/Settings'));
+const AccountScreen = lazy(() => import('./screens/Account'));
 const NextUpScreen = lazy(() => import('./screens/NextUp'));
 const DossiersScreen = lazy(() => import('./screens/Dossiers'));
 const LabScreen = lazy(() => import('./screens/Lab'));
@@ -60,6 +61,7 @@ const ROUTE_LABELS = {
   journey: 'Your journey',
   roadmap: 'Roadmap',
   settings: 'Settings',
+  account: 'Account',
   tasks: 'Next up',
   dossiers: 'Dossiers',
   lab: 'The Lab',
@@ -365,6 +367,10 @@ function App() {
 
         {screen === 'roadmap' && user && (
           <RoadmapScreen setScreen={setScreen} />
+        )}
+
+        {screen === 'account' && (
+          <AccountScreen setScreen={setScreen} />
         )}
 
         {screen === 'settings' && user && (

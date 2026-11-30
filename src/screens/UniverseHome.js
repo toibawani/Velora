@@ -591,7 +591,11 @@ function UniverseHome({
             bottom of the page, which is why the bots were easy to miss. */}
         <nav className="uh-sidebar-nav uh-sidebar-more" aria-label="The library">
           <p className="uh-nav-group">The library</p>
-          {SCREENS.filter((item) => ['dialogues', 'dossiers', 'lab'].includes(item.id)).map((item) => {
+          {/* An account has to be findable from the place people look, which is
+              the navigation, not a settings page they have no reason to open. */}
+          {SCREENS.filter((item) =>
+            ['dialogues', 'dossiers', 'lab', 'account'].includes(item.id),
+          ).map((item) => {
             const Icon = item.icon;
             return (
               <button

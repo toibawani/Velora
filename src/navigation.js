@@ -33,6 +33,7 @@ import {
   Clock,
   Map,
   Settings as SettingsIcon,
+  UserRound,
   ListTodo,
   MessageSquareQuote,
   EyeOff,
@@ -120,6 +121,14 @@ export const SCREENS = [
     drawerLabel: 'Roadmap',
     description: 'What is built, what is half-built, what is not started',
     icon: Map,
+    primary: false,
+  },
+  {
+    id: 'account',
+    label: 'Account',
+    drawerLabel: 'Account',
+    description: 'Sign in, the consent record, an export of your data, and deletion',
+    icon: UserRound,
     primary: false,
   },
   {
