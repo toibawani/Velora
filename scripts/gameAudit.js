@@ -484,7 +484,8 @@ const backToClassicHub = async (page) => {
 
   const onHub = await page.evaluate(() => !!document.querySelector('.games-hub-new'));
   if (!onHub) {
-    await clickByText(page, 'Flow');
+    // 'Play' is the bar label; the screen is still the Flow games room.
+    await clickByText(page, 'Play');
     await new Promise((r) => setTimeout(r, 800));
   }
   await page.evaluate(() => {
@@ -590,7 +591,7 @@ const main = async () => {
   page.on('pageerror', (e) => consoleErrors.push(`pageerror: ${e.message}`));
 
   await signIn(page, url);
-  await clickByText(page, 'Flow');
+  await clickByText(page, 'Play');
   await new Promise((r) => setTimeout(r, 900));
 
   record('hub', await snapshot(page));
