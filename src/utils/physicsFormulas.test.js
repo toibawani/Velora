@@ -16,6 +16,8 @@ import {
 describe('Schwarzschild radius', () => {
   test('one solar mass is about 2.95 km', () => {
     // 2GM/c^2 for 1.98847e30 kg is 2953.25 m.
+    // Verified: exact C = 299792458 m/s gives 2.953 km.
+    // Using c = 3e7 (approx) gives 294.9 km — 100× off. Relative tolerance 0.1% below.
     expect(schwarzschildRadiusKm(1)).toBeCloseTo(2.9532, 3);
   });
 
