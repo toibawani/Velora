@@ -1,135 +1,217 @@
 /* ==========================================================================
-   Journey.css — Epistemic Learning Journey & Milestones Roadmap
+   Journey.css — the recorded learning path
    --------------------------------------------------------------------------
-   Disciplined, high-contrast timeline layout with design tokens.
+   A path, not a feed of cards: one continuous rail, a numbered node per step,
+   and a bar that compares the sitting to the longest one on record. The only
+   numbers on the page are minutes the device actually recorded.
    ========================================================================== */
 
 .journey-console {
   min-height: 100vh;
   background: var(--bg-primary);
   color: var(--text-primary);
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
 }
 
-/* Navbar */
-.journey-navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: var(--space-4) var(--space-8);
-  background: var(--bg-primary);
-  border-bottom: 1px solid var(--border-default);
-  position: sticky;
-  top: 0;
-  z-index: var(--z-sticky);
-}
+/* ---- Masthead ---- */
 
-.journey-nav-left {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-}
-
-.journey-title-col {
-  display: flex;
-  flex-direction: column;
-}
-
-.journey-title {
-  margin: 0;
-  font-size: 1.125rem;
-  font-weight: var(--weight-bold);
-  letter-spacing: var(--tracking-tight);
-  color: var(--text-primary);
-}
-
-.journey-sub {
-  font-size: 0.8125rem;
-  color: var(--text-secondary);
+.journey-masthead {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 4vw, 2.5rem) clamp(1.5rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .journey-back-btn {
-  background: transparent;
-  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 13px;
   border: 1px solid var(--border-default);
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-sm);
-  font-size: 0.8125rem;
-  font-weight: var(--weight-medium);
+  border-radius: 9px;
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: all var(--duration-fast) var(--ease-standard);
-  box-shadow: none;
 }
 
 .journey-back-btn:hover {
   background: var(--bg-hover);
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-hover);
+  color: var(--text-primary);
 }
 
-/* Main Layout */
+.journey-masthead-copy {
+  margin-top: 26px;
+}
+
+.journey-kicker {
+  margin: 0;
+  color: var(--accent-teal);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.journey-title {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 4.4vw, 3.4rem);
+  font-weight: 600;
+  letter-spacing: -0.034em;
+  line-height: 1;
+  font-variation-settings: 'SOFT' 0, 'WONK' 1, 'opsz' 72;
+}
+
+.journey-lede {
+  max-width: 56ch;
+  margin: 12px 0 0;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* ---- Layout ---- */
+
 .journey-main-layout {
-  max-width: 820px;
+  max-width: 980px;
   margin: 0 auto;
-  padding: var(--space-8) var(--space-4) var(--space-20);
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 4vw, 2.5rem) clamp(4rem, 8vw, 6rem);
+}
+
+/* ---- Totals as figures ---- */
+
+.journey-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+  background: var(--border-subtle);
+  box-shadow: var(--shadow-xs);
+}
+
+.journey-summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 18px 20px;
+  background: var(--bg-elevated);
+}
+
+.journey-summary-value {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.journey-summary-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+}
+
+.journey-summary-label svg {
+  color: var(--accent-teal);
+}
+
+/* ---- The path ---- */
+
+.journey-path-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.journey-path-note {
+  margin: 0;
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
 }
 
 .journey-timeline-feed {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
-  position: relative;
-  padding-left: var(--space-6);
+  gap: 6px;
 }
 
+/* The continuous thread behind the numbered nodes. */
 .journey-timeline-feed::before {
   content: '';
   position: absolute;
-  left: 36px;
-  top: 15px;
-  bottom: 15px;
-  width: 2px;
-  background: var(--border-default);
+  left: 19px;
+  top: 22px;
+  bottom: 22px;
+  width: 1px;
+  background: linear-gradient(180deg, var(--accent-primary), var(--accent-teal));
+  opacity: 0.35;
 }
 
 .journey-feed-item {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-4);
   position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 8px 0;
+}
+
+.journey-step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  padding-top: 14px;
 }
 
 .journey-node-marker {
-  width: 36px;
-  height: 36px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border-default);
   border-radius: 50%;
-  background: var(--bg-primary);
-  border: 2px solid var(--border-strong);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-  z-index: 2;
-  flex-shrink: 0;
+  background: var(--bg-elevated);
+  color: var(--accent-primary);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 5px var(--bg-primary);
 }
 
 .journey-entry-card {
-  background: var(--bg-secondary);
+  padding: 16px 18px;
   border: 1px solid var(--border-default);
-  border-radius: var(--radius-md);
-  padding: var(--space-5);
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  transition: border-color var(--duration-fast) var(--ease-standard),
-              box-shadow var(--duration-fast) var(--ease-standard);
-  box-shadow: none;
+  border-radius: 13px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--duration-short) var(--ease-out), box-shadow var(--duration-short) var(--ease-out);
 }
 
 .journey-entry-card:hover {
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
 }
 
 .entry-head {
@@ -139,200 +221,68 @@
 }
 
 .milestone-day-tag {
-  font-size: 0.6875rem;
-  font-weight: var(--weight-bold);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wide);
+  display: inline-flex;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
   color: var(--accent-primary);
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
 }
 
 .milestone-topic-title {
-  margin: 0;
-  font-size: 1.0625rem;
-  font-weight: var(--weight-bold);
+  margin: 8px 0 10px;
   color: var(--text-primary);
-  line-height: var(--leading-tight);
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  line-height: 1.2;
+}
+
+.journey-entry-bar {
+  height: 4px;
+  margin-bottom: 9px;
+  border-radius: 999px;
+  background: var(--bg-tertiary);
+  overflow: hidden;
+}
+
+.journey-entry-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-teal));
 }
 
 .milestone-stats-row {
   display: flex;
-  gap: var(--space-4);
-  font-size: 0.8125rem;
-  color: var(--text-secondary);
-  padding-top: var(--space-1);
-}
-
-/* The totals strip above the timeline. It reports three numbers the storage
-   actually holds, which is why it is a line of text rather than three tiles:
-   tiles would invite a number per tile, and there are only three real ones. */
-.journey-summary {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-5);
-  align-items: center;
-  padding-bottom: var(--space-5);
-  margin-bottom: var(--space-2);
-  border-bottom: 1px solid var(--border-default);
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-}
-
-.journey-summary-item {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.journey-summary-item > svg {
-  color: var(--text-muted);
-  flex-shrink: 0;
-}
-/* ==========================================================================
-   Collection pass — the journey as a ledger
-   --------------------------------------------------------------------------
-   Three counts were printed as a row of small chips with clock icons, and every
-   recorded session was another bordered card beside a timeline dot. The counts
-   are now figures set in the display face — the only thing on this page that is
-   actually a number — and the feed is a single ruled column with an ink dot per
-   entry, so the page reads as a record rather than a list of cards.
-   ========================================================================== */
-
-.journey-navbar {
-  align-items: flex-start;
-  padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1.25rem, 4vw, 3rem) var(--space-5);
-  background: transparent;
-}
-
-.journey-nav-left {
-  align-items: flex-start;
-  gap: clamp(1rem, 2.5vw, 2rem);
-}
-
-.journey-back-btn {
-  margin-top: var(--space-1);
-  border-radius: var(--radius-full);
-  font-family: var(--font-sans);
-}
-
-.journey-title-col {
-  gap: var(--space-2);
-}
-
-.journey-title {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 4.2vw, 3.2rem);
-  font-variation-settings: 'SOFT' 0, 'WONK' 1, 'opsz' 96;
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 0.94;
-}
-
-.journey-sub {
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  gap: 16px;
   color: var(--text-tertiary);
-}
-
-.journey-main-layout {
-  padding: 0 clamp(1.25rem, 4vw, 3rem) clamp(4rem, 8vw, 6rem);
-}
-
-/* ---- Totals as figures ---- */
-
-.journey-summary {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-  gap: 0;
-  margin-bottom: clamp(2rem, 4vw, 3rem);
-  padding: var(--space-5) 0;
-  border-top: 1px solid var(--border-default);
-  border-bottom: 1px solid var(--border-default);
-}
-
-.journey-summary-item {
-  display: flex;
-  flex-direction: column-reverse;
-  align-items: flex-start;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-4) var(--space-2) 0;
-  border: 0;
-  background: none;
-  color: var(--text-secondary);
   font-family: var(--font-sans);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.journey-summary-item > svg {
-  display: none;
-}
-
-/* The number is the string itself, so it is emphasised rather than re-set: this
-   markup is "12 hours recorded", not a figure and a label. */
-.journey-summary-item {
-  color: var(--text-primary);
-  font-size: 1.05rem;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-/* ---- The feed ---- */
-
-.journey-timeline-feed {
-  position: relative;
-}
-
-.journey-timeline-feed::before {
-  background: var(--border-default);
-}
-
-.journey-node-marker {
-  border: 1px solid var(--border-default);
-  background: var(--bg-primary);
-  color: var(--accent-primary);
-}
-
-.journey-entry-card {
-  border: 0;
-  border-bottom: 1px solid var(--border-subtle);
-  border-radius: 0;
-  background: transparent;
-  padding: var(--space-4) 0;
-}
-
-.journey-entry-card:hover {
-  background: transparent;
-  border-color: var(--border-default);
-  transform: none;
-}
-
-.milestone-day-tag {
-  border: 1px solid var(--field-line-strong);
-  border-radius: var(--radius-full);
-  background: transparent;
-  padding: 2px var(--space-2);
-  font-family: var(--font-sans);
-  font-size: 0.625rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-}
-
-.milestone-topic-title {
-  margin: var(--space-2) 0 var(--space-1);
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-size: 0.76rem;
 }
 
 .time-stat {
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 560px) {
+  .journey-feed-item {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .journey-node-marker {
+    width: 32px;
+    height: 32px;
+    font-size: 0.6rem;
+  }
+
+  .journey-timeline-feed::before {
+    left: 15px;
+  }
 }

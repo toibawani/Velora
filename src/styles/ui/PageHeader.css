@@ -1,0 +1,107 @@
+/* ==========================================================================
+   PageHeader.css — Unified Editorial Header & BackButton
+   ========================================================================== */
+
+.vl-page-header {
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-default);
+  z-index: var(--z-sticky);
+}
+
+.vl-page-header--sticky {
+  position: sticky;
+  top: 0;
+}
+
+.vl-page-header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: var(--space-3) clamp(1.25rem, 4vw, 3rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.vl-page-header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.vl-page-header-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.vl-page-header-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.vl-page-header-sub {
+  margin: 0;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  line-height: 1.4;
+}
+
+.vl-page-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.vl-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+              border-color var(--duration-fast) var(--ease-standard);
+}
+
+.vl-back-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--text-primary);
+}
+
+.vl-back-btn:active {
+  transform: translateY(1px);
+}
+
+/* Reserve top-right clearance for the fixed 48px mobile drawer toggle */
+@media (max-width: 768px) {
+  .vl-page-header-inner {
+    padding-right: calc(var(--space-4) + 48px + var(--space-3));
+    align-items: flex-start;
+  }
+
+  .vl-page-header-left {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+}

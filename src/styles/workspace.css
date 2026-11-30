@@ -1,0 +1,1453 @@
+/* ==========================================================================
+   workspace.css — the shared surface for Learn, Insights, Dictionary, Flow,
+   the Journey and the lesson reader.
+   --------------------------------------------------------------------------
+   Loaded after book.css so it is the last word on these screens. It does not
+   restructure their markup: it gives the same masthead, the same card, the same
+   field and the same type scale to every one of them, so the product reads as
+   one workspace rather than a set of separately built pages.
+
+   Everything here is expressed in design tokens. No raw colours.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Page mastheads
+   ========================================================================== */
+
+.learn-container,
+.analytics-page-root,
+.dictionary-console,
+.games-hub-new,
+.journey-console {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Learn / Dictionary share the page header component. One bar, one rule. */
+.app .vl-page-header {
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+  backdrop-filter: none;
+}
+
+.app .vl-page-header-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 18px clamp(1.25rem, 4vw, 2.75rem);
+  align-items: center;
+}
+
+.app .vl-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 13px;
+  border: 1px solid var(--border-default);
+  border-radius: 9px;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.app .vl-back-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.app .vl-page-header-titles {
+  gap: 5px;
+}
+
+.app .vl-page-header-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  line-height: 1.05;
+}
+
+.app .vl-page-header-sub {
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+}
+
+.app .vl-kicker {
+  color: var(--accent-teal);
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Learn's own header. */
+.learn-container .learn-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 18px clamp(1.25rem, 4vw, 2.75rem);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+}
+
+.learn-container .learn-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 13px;
+  border: 1px solid var(--border-default);
+  border-radius: 9px;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.learn-container .learn-back-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.learn-container .learn-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.learn-container .learn-title svg {
+  color: var(--accent-teal) !important;
+}
+
+.learn-container .learn-main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1.25rem, 4vw, 2.75rem) clamp(5rem, 8vw, 7rem);
+}
+
+.learn-container .learn-section {
+  margin-bottom: clamp(2rem, 3.5vw, 3rem);
+}
+
+.learn-container .section-title {
+  margin: 0 0 16px;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+/* ==========================================================================
+   2. Modules and topics
+   ========================================================================== */
+
+.learn-container .modules-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.learn-container .module-card {
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-xs);
+}
+
+.learn-container .module-card.in-progress {
+  border-color: var(--accent-line);
+}
+
+.learn-container .module-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.learn-container .module-name {
+  margin: 0 0 5px;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+}
+
+.learn-container .module-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.learn-container .module-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 150px;
+}
+
+.learn-container .progress-bar {
+  flex: 1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--bg-tertiary);
+}
+
+.learn-container .progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-teal));
+}
+
+.learn-container .progress-text {
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.learn-container .module-topics {
+  display: flex;
+  flex-direction: column;
+}
+
+.learn-container .topic-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 20px;
+  border: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--duration-quick) var(--ease-out);
+}
+
+.learn-container .topic-btn:last-child {
+  border-bottom: 0;
+}
+
+.learn-container .topic-btn:hover {
+  background: var(--bg-secondary);
+}
+
+.learn-container .topic-name {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+}
+
+.learn-container .topic-lessons {
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+}
+
+/* ---- Game + tool tiles inside Learn ---- */
+
+.learn-container .games-grid,
+.learn-container .tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.learn-container .game-card,
+.learn-container .tool-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 18px;
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-xs);
+  cursor: pointer;
+  transition: transform var(--duration-short) var(--ease-out), box-shadow var(--duration-short) var(--ease-out);
+}
+
+.learn-container .game-card:hover,
+.learn-container .tool-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.learn-container .game-icon,
+.learn-container .tool-icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 6px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+}
+
+.learn-container .game-icon svg,
+.learn-container .tool-icon svg {
+  color: var(--accent-primary) !important;
+}
+
+.learn-container .game-title,
+.learn-container .tool-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+
+.learn-container .game-desc,
+.learn-container .tool-desc {
+  margin: 0;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.learn-container .game-time {
+  margin-top: 8px;
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   3. Insights (Analytics)
+   ========================================================================== */
+
+.analytics-page-root .analytics-top-nav {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 18px clamp(1.25rem, 4vw, 2.75rem);
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.analytics-page-root .analytics-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 13px;
+  border: 1px solid var(--border-default);
+  border-radius: 9px;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.analytics-page-root .analytics-brand-title {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.analytics-page-root .analytics-privacy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--border-default);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+}
+
+.analytics-page-root .analytics-main-container {
+  max-width: 1180px;
+  padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1.25rem, 4vw, 2.75rem) clamp(5rem, 8vw, 7rem);
+  gap: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.analytics-page-root .analytics-hero-section {
+  align-items: flex-end;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.analytics-page-root .analytics-greeting {
+  margin: 0 0 6px;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  font-weight: 600;
+  letter-spacing: -0.032em;
+  line-height: 1;
+}
+
+.analytics-page-root .analytics-lead,
+.analytics-page-root .analytics-scope-note {
+  max-width: 62ch;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.analytics-page-root .analytics-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.analytics-page-root .metric-box {
+  padding: 20px;
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-xs);
+}
+
+.analytics-page-root .metric-caption {
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.analytics-page-root .metric-big-num {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 3.4vw, 2.8rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.analytics-page-root .metric-unit {
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+}
+
+.analytics-page-root .metric-subtext {
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+
+.analytics-page-root .analytics-split-layout {
+  gap: clamp(1.25rem, 2.4vw, 1.75rem);
+}
+
+.analytics-page-root .analytics-card {
+  padding: clamp(18px, 2.4vw, 24px);
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-xs);
+}
+
+.analytics-page-root .analytics-card .card-heading {
+  margin: 0 0 5px;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.analytics-page-root .analytics-card .card-subhead {
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.analytics-page-root .analytics-empty-note {
+  padding: 18px;
+  border: 1px dashed var(--border-default);
+  border-radius: 10px;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+}
+
+.analytics-page-root .analytics-card .topic-dist-list {
+  gap: 14px;
+}
+
+.analytics-page-root .analytics-card .dist-title-row {
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+}
+
+.analytics-page-root .analytics-card .bar-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--bg-tertiary);
+}
+
+.analytics-page-root .analytics-card .bar-fill {
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-teal));
+}
+
+.analytics-page-root .recommendation-pill {
+  padding: 12px 14px;
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.analytics-page-root .unmeasured-list li {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.analytics-page-root .unmeasured-name {
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.analytics-page-root .unmeasured-reason {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   4. Dictionary
+   ========================================================================== */
+
+.dictionary-console {
+  font-family: var(--font-sans);
+}
+
+.dictionary-console .dict-main-layout {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1.25rem, 4vw, 2.75rem) clamp(5rem, 8vw, 7rem);
+  gap: clamp(1.25rem, 2.4vw, 2rem);
+}
+
+.dictionary-console .dict-index-rail {
+  gap: 16px;
+}
+
+.dictionary-console .dict-controls-card,
+.dictionary-console .dict-recent,
+.dictionary-console .dict-letter-bar {
+  border: 1px solid var(--border-default);
+  border-radius: 13px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-xs);
+}
+
+.dictionary-console .dict-search-wrap {
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  background: var(--bg-primary);
+  box-shadow: none;
+}
+
+.dictionary-console .dict-search-input {
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+}
+
+.dictionary-console .dict-search-kbd {
+  border: 1px solid var(--border-default);
+  border-radius: 5px;
+  background: var(--bg-secondary);
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+}
+
+.dictionary-console .dict-stat-pill {
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.dictionary-console .dict-order-label {
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.dictionary-console .dict-order-select {
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+}
+
+.dictionary-console .dict-alphabet-strip {
+  border: 1px solid var(--border-default);
+  border-radius: 13px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-xs);
+}
+
+.dictionary-console .dict-strip-char,
+.alphabet-selector-strip .dict-strip-char {
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+}
+
+.dictionary-console .dict-strip-char.active {
+  background: var(--accent-primary);
+  color: var(--accent-contrast);
+}
+
+.dictionary-console .dict-result-count,
+.dictionary-console .dict-order-label {
+  font-variant-numeric: tabular-nums;
+}
+
+.dictionary-console .dict-entries-stream {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dictionary-console .lexicon-entry-card {
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--duration-quick) var(--ease-out), box-shadow var(--duration-quick) var(--ease-out);
+}
+
+.dictionary-console .lexicon-entry-card:hover {
+  border-color: var(--accent-line);
+  box-shadow: var(--shadow-sm);
+}
+
+.dictionary-console .lexicon-entry-card.expanded {
+  border-color: var(--accent-line);
+  box-shadow: var(--shadow-md);
+}
+
+.dictionary-console .entry-term {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  font-weight: 600;
+  letter-spacing: -0.018em;
+}
+
+.dictionary-console .entry-letter-badge {
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.dictionary-console .entry-subject-label {
+  color: var(--accent-teal);
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.dictionary-console .entry-tagline {
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.dictionary-console .entry-explanation {
+  max-width: var(--measure);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.dictionary-console .entry-analogy-box {
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-primary);
+}
+
+.dictionary-console .entry-related .related-chip {
+  border: 1px solid var(--border-default);
+  border-radius: 999px;
+  background: var(--bg-primary);
+  color: var(--accent-primary);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+}
+
+/* ---- Dictionary filters ---- */
+
+.dictionary-console .dict-index-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dictionary-console .dict-alphabet-strip {
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  border-radius: 13px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-xs);
+}
+
+.dictionary-console .dict-alphabet-inner {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  overflow-x: auto;
+  padding: 7px 10px;
+}
+
+.dictionary-console .dict-strip-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 30px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.dictionary-console .dict-strip-pill:hover:not(:disabled) {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.dictionary-console .dict-strip-pill.active {
+  background: var(--accent-primary);
+  color: var(--accent-contrast);
+  font-weight: 600;
+}
+
+.dictionary-console .dict-strip-pill.active .dict-strip-char,
+.dictionary-console .dict-strip-pill.active .dict-strip-count {
+  color: var(--accent-contrast);
+  opacity: 0.85;
+}
+
+.dictionary-console .dict-strip-pill:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+.dictionary-console .dict-strip-pill.active::after {
+  display: none;
+}
+
+.dictionary-console .dict-subject-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 12px;
+}
+
+.dictionary-console .sub-filter-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dictionary-console .sub-filter-pill:hover {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.dictionary-console .sub-filter-pill.active {
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.dictionary-console .sub-count {
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.dictionary-console .sub-filter-pill.active .sub-count {
+  color: var(--accent-primary);
+}
+
+.dictionary-console .alphabet-selector-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 8px 10px;
+}
+
+.dictionary-console .letter-pill {
+  min-width: 26px;
+  min-height: 26px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.dictionary-console .letter-pill:hover:not(:disabled) {
+  background: var(--bg-secondary);
+}
+
+.dictionary-console .letter-pill.active {
+  background: var(--accent-primary);
+  color: var(--accent-contrast);
+}
+
+.dictionary-console .letter-pill:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.dictionary-console .dict-letter-bar-head {
+  padding: 10px 12px 4px;
+}
+
+/* ==========================================================================
+   5. Flow games
+   ========================================================================== */
+
+.games-hub-new {
+  font-family: var(--font-sans);
+}
+
+.games-hub-new .games-header-new {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 4vw, 2.75rem) 0;
+}
+
+.games-hub-new .games-title {
+  margin: 10px 0 0;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.032em;
+  line-height: 1;
+}
+
+.games-hub-new .games-intro {
+  max-width: 62ch;
+  margin: 12px 0 0;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.games-hub-new .games-hub-tabs {
+  display: inline-flex;
+  gap: 4px;
+  margin-top: 20px;
+  padding: 4px;
+  border: 1px solid var(--border-default);
+  border-radius: 999px;
+  background: var(--bg-elevated);
+}
+
+.games-hub-new .games-hub-tabs button {
+  min-height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.games-hub-new .games-hub-tabs button[aria-pressed='true'],
+.games-hub-new .games-hub-tabs button.active {
+  background: var(--accent-primary);
+  color: var(--accent-contrast);
+}
+
+.games-hub-new .games-grid-main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 2.5vw, 2rem) clamp(1.25rem, 4vw, 2.75rem) clamp(5rem, 8vw, 7rem);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.games-hub-new .game-card-large {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--duration-short) var(--ease-out), box-shadow var(--duration-short) var(--ease-out);
+}
+
+.games-hub-new .game-card-large:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* No decorative disc: a coloured blob behind a corner is decoration doing the
+   job the card's own hierarchy should do. */
+.games-hub-new .game-card-large::before {
+  display: none;
+}
+
+/* The card must be as tall as its action, not one line shorter. */
+.games-hub-new .game-card-large {
+  height: auto;
+  overflow: visible;
+}
+
+.games-hub-new .games-grid-main {
+  align-items: stretch;
+  grid-auto-rows: auto;
+}
+
+.games-hub-new .play-btn-large {
+  flex-shrink: 0;
+  margin-top: 10px;
+  padding: 0 14px;
+  border-top: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: var(--accent-primary);
+  color: var(--accent-contrast);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.games-hub-new .game-card-large:hover .play-btn-large {
+  background: var(--accent-primary-hover);
+  color: var(--accent-contrast);
+}
+
+.games-hub-new .game-icon-large {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+}
+
+.games-hub-new .game-description {
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.games-hub-new .game-card-header {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.games-hub-new .game-meta-row {
+  margin-top: 4px;
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+}
+
+.games-hub-new .play-btn-large {
+  min-height: 40px;
+  border-radius: 9px;
+  background: var(--accent-primary);
+  color: var(--accent-contrast);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.games-hub-new .play-btn-large:hover {
+  background: var(--accent-primary-hover);
+}
+
+.games-hub-new .games-stats,
+.games-hub-new .games-records,
+.games-hub-new .games-resume {
+  border: 1px solid var(--border-default);
+  border-radius: 13px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-xs);
+}
+
+.games-hub-new .stat-number {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.games-hub-new .stat-label {
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+}
+
+/* ==========================================================================
+   6. Lesson reader
+   ========================================================================== */
+
+.lesson-reader {
+  background: var(--bg-primary);
+}
+
+.lesson-reader-header {
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.lesson-reader-main {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1.25rem, 4vw, 2rem) clamp(5rem, 8vw, 7rem);
+}
+
+.lesson-reader .lesson-header-topic {
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.lesson-reader .lesson-progress-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--bg-tertiary);
+  overflow: hidden;
+}
+
+.lesson-reader .lesson-progress-rail {
+  border-radius: 6px;
+}
+
+.lesson-reader .lesson-block {
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.lesson-reader .lesson-block-number {
+  color: var(--accent-teal);
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.lesson-reader .lesson-card-heading {
+  margin: 8px 0 12px;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.lesson-reader .lesson-story p,
+.lesson-reader .lesson-story li {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.78;
+  color: var(--text-secondary);
+}
+
+.lesson-reader .lesson-section-card {
+  padding: 20px;
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-xs);
+}
+
+.lesson-reader .lesson-section-label {
+  color: var(--accent-teal);
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.lesson-reader .lesson-callout {
+  padding: 18px 20px;
+  border: 1px solid var(--accent-line);
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+.lesson-reader .lesson-callout-heading {
+  margin: 0 0 6px;
+  color: var(--accent-primary);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.lesson-reader .lesson-footer-bar {
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+}
+
+.lesson-reader .lesson-footer-btn {
+  border: 1px solid var(--border-default);
+  border-radius: 9px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.lesson-reader .lesson-footer-btn.primary {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--accent-contrast);
+}
+
+.lesson-reader .lesson-kicker {
+  color: var(--accent-teal);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   6b. The mastery path (the first thing Learn shows)
+   ========================================================================== */
+
+.learn-container .mastery-path-card {
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--border-default);
+  border-radius: 16px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-sm);
+}
+
+.learn-container .path-overline {
+  color: var(--accent-teal);
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.learn-container .path-title {
+  margin: 6px 0 0;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 2.8vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  line-height: 1.05;
+}
+
+.learn-container .path-duration-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-secondary);
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.learn-container .path-progress-text {
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+}
+
+.learn-container .path-progress-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-tertiary);
+  overflow: hidden;
+}
+
+.learn-container .path-progress-fill {
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-teal));
+}
+
+.learn-container .path-lessons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.learn-container .lesson-row-item {
+  padding: 12px 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-primary);
+  transition: transform var(--duration-quick) var(--ease-out), border-color var(--duration-quick) var(--ease-out), background var(--duration-quick) var(--ease-out);
+}
+
+.learn-container .lesson-row-item:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent-line);
+  background: var(--bg-elevated);
+}
+
+.learn-container .lesson-check-indicator {
+  border-radius: 50%;
+}
+
+.learn-container .lesson-title {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+
+.learn-container .lesson-time {
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+}
+
+.learn-container .lesson-status {
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.learn-container .lesson-status.is-read {
+  color: var(--accent-teal);
+}
+
+/* ==========================================================================
+   7. Shared cards used across these screens
+   ========================================================================== */
+
+.app .vl-card,
+.st-section,
+.discussion-card,
+.explanation-card {
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-xs);
+}
+
+/* ==========================================================================
+   8. App chrome
+   ========================================================================== */
+
+.theme-toggle {
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--bg-primary);
+  padding: 2px;
+}
+
+.theme-toggle-segment {
+  min-height: 30px;
+  border-radius: 6px;
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+}
+
+.theme-toggle-segment[aria-pressed='true'] {
+  background: var(--accent-primary);
+  color: var(--accent-contrast);
+}
+
+.mobile-bottom-nav {
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.mobile-bottom-nav .mobile-nav-label {
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 500;
+}
+
+.mobile-bottom-nav .mobile-nav-btn.active .mobile-nav-label {
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.mobile-nav-toggle {
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 768px) {
+  /* The drawer button floats above the bottom bar instead of sitting on top
+     of each screen's own masthead. */
+  .mobile-nav-toggle {
+    top: auto;
+    bottom: 86px;
+    right: 14px;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: var(--accent-contrast);
+  }
+
+  /* The workspace header carries its own menu button, so the floating one
+     would be a second, overlapping answer to the same question. */
+  .app:has(.universe-home) .mobile-nav-toggle {
+    display: none;
+  }
+}
+
+.mobile-nav {
+  background: var(--bg-elevated);
+  border-right: 1px solid var(--border-subtle);
+}
+
+.mobile-nav-item {
+  border-radius: 9px;
+  font-family: var(--font-sans);
+}
+
+.mobile-nav-item.active {
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+}
+
+@media (max-width: 900px) {
+  .analytics-page-root .analytics-top-nav {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .dictionary-console .dict-main-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .learn-container .module-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .learn-container .module-progress {
+    width: 100%;
+  }
+
+  .games-hub-new .games-hub-tabs {
+    display: flex;
+    width: 100%;
+    overflow-x: auto;
+  }
+}

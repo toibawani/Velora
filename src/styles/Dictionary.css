@@ -1,157 +1,142 @@
 /* ==========================================================================
-   Curious Dictionary — Top-Level Destination Styles
-   --------------------------------------------------------------------------
-   Disciplined, human-first reference system.
-   Inter typeface, generous margins, sharp subtle borders, accessible touch targets.
+   Dictionary.css — Split Reference Lexicon (Squared Paper-and-Ink)
    ========================================================================== */
 
 .dictionary-console {
   min-height: 100vh;
   background: var(--bg-primary);
   color: var(--text-primary);
-  font-family: var(--font-sans);
-  position: relative;
-}
-
-/* Paper. The grain has to be its own layer rather than a background-image on
-   the console, because the opacity needs to come from the token, and CSS
-   cannot fade a background-image on its own - the fade would have to be baked
-   into the tile, which would then be one fixed alpha for both themes.
-   z-index: -1 puts it above the console's own background and below its
-   content, so the grain is only ever visible on the bare page ground. Cards
-   and text sit on top unfiltered, which is the whole point: the surface is
-   textured, the ink is not. */
-.dictionary-console::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image: var(--texture-paper);
-  background-repeat: repeat;
-  opacity: var(--texture-paper-alpha);
-  pointer-events: none;
-}
-
-/* Navbar */
-.dict-navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: var(--space-4) var(--space-8);
-  background: var(--bg-primary);
-  border-bottom: 1px solid var(--border-default);
-  position: sticky;
-  top: 0;
-  z-index: var(--z-sticky);
-
-}
-
-@media (max-width: 768px) {
-  .dict-navbar {
-    padding: var(--space-3) var(--space-4);
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-2);
-  }
-}
-
-.dict-nav-left {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-}
-
-.dict-title-col {
-  display: flex;
-  flex-direction: column;
-}
-
-.dict-title {
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-}
-
-.dict-sub {
-  font-size: 0.8125rem;
-  color: var(--text-secondary);
-}
-
-.dict-back-btn {
-  background: transparent;
-  color: var(--text-primary);
-  border: 1px solid var(--border-default);
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-full);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  transition: all var(--duration-fast) var(--ease-standard);
-}
-
-.dict-back-btn:hover {
-  background: var(--bg-hover);
-  border-color: var(--border-strong);
+  font-family: var(--font-body);
 }
 
 .dict-stat-pill {
   display: inline-flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
   gap: var(--space-1) var(--space-2);
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-  background: var(--bg-secondary);
+  padding: var(--space-2) var(--space-3);
   border: 1px solid var(--border-default);
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  color: var(--text-secondary);
 }
 
-/* The verified count is the smaller half of a two-part claim, and it is the
-   half that can be zero. Keeping it on its own line when the pill runs out of
-   room is better than hiding it at 320px, where it is most useful. */
+.dict-stat-number {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
 .dict-verified-count {
-  font-size: 0.7rem;
-  color: var(--text-secondary);
-  opacity: 0.85;
-  white-space: nowrap;
+  color: var(--text-tertiary);
 }
 
-/* Main Layout */
-.dict-main-layout {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: var(--space-8) var(--space-4) var(--space-20);
+/* ---- Two-Column Reference Layout ---- */
+
+.dict-alphabet-strip {
+  background: var(--surface-raised);
+  border-bottom: 1px solid var(--border-default);
+  padding: var(--space-2) clamp(1rem, 3vw, 2.5rem);
+  overflow-x: auto;
+}
+
+.dict-alphabet-inner {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
+  align-items: center;
+  gap: var(--space-1);
+  max-width: 1220px;
+  margin: 0 auto;
 }
 
-/* Search & Filter Controls */
-.dict-controls-card {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
-  padding: var(--space-5);
+.dict-strip-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 38px;
+  height: 34px;
+  padding: 0 var(--space-1);
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--duration-quick) var(--ease-out);
+}
+
+.dict-strip-pill:hover:not(.disabled) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+.dict-strip-pill.active {
+  background: var(--band-ink);
+  color: var(--band-ink-text);
+  border-color: var(--band-ink);
+}
+
+.dict-strip-pill.disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.dict-strip-char {
+  line-height: 1;
+}
+
+.dict-strip-count {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  opacity: 0.75;
+}
+
+.dict-main-layout {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 4vw, 3rem) var(--space-16);
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.dict-index-rail {
+  position: sticky;
+  top: 84px;
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+  width: 240px;
+}
+
+.dict-controls-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
 }
 
 .dict-search-wrap {
+  position: relative;
   display: flex;
   align-items: center;
-  background: var(--bg-primary);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-full);
-  padding: var(--space-3) var(--space-4);
   gap: var(--space-2);
-  transition: border-color var(--duration-fast) var(--ease-standard);
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
 }
 
 .dict-search-wrap:focus-within {
@@ -165,20 +150,14 @@
 
 .dict-search-input {
   flex: 1;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
+  min-width: 0;
+  min-height: 42px;
+  border: 0;
+  background: transparent;
   color: var(--text-primary);
   font-family: var(--font-sans);
-  font-size: 0.9375rem;
-  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-ui);
   outline: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.dict-search-input:focus {
-  border-color: var(--accent-primary);
-  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .dict-search-input::placeholder {
@@ -186,175 +165,248 @@
 }
 
 .search-clear-btn {
-  background: transparent;
-  border: none;
-  color: var(--text-tertiary);
-  cursor: pointer;
-  padding: var(--space-1);
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin-right: calc(var(--space-2) * -1);
+  border: 0;
+  background: transparent;
+  color: var(--text-tertiary);
+  cursor: pointer;
 }
 
-.search-clear-btn:hover {
-  color: var(--text-primary);
-}
-
-/* The "/" hint, shown only while the box is empty. */
 .dict-search-kbd {
-  font-family: inherit;
-  font-size: 0.72rem;
-  line-height: 1;
-  padding: 3px 6px;
+  padding: 2px 6px;
   border: 1px solid var(--border-default);
   border-radius: var(--radius-xs);
   color: var(--text-tertiary);
-  background: var(--bg-primary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
 }
 
-/* Subject Horizontal Scroll / Wrap */
-/* Order of the result list: a small labelled control, not a filter. */
 .dict-order-row {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-2);
 }
 
 .dict-order-label {
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .dict-order-select {
-  background: var(--bg-primary);
+  min-height: 44px;
+  padding: 0 var(--space-3);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-sm);
-  color: var(--text-secondary);
-  font-family: inherit;
-  font-size: 0.82rem;
-  padding: 4px var(--space-2);
-}
-
-.dict-order-select:focus-visible {
-  outline: 2px solid var(--accent-primary);
-  outline-offset: 1px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
 }
 
 .dict-subject-scroll {
   display: flex;
-  gap: var(--space-2);
-  flex-wrap: wrap;
-  align-items: center;
+  flex-direction: column;
+  border-top: 1px solid var(--border-subtle);
 }
 
 .sub-filter-pill {
-  background: var(--bg-primary);
-  border: 1px solid var(--border-default);
-  color: var(--text-secondary);
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-full);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  cursor: pointer;
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-2);
-  transition: all var(--duration-fast) var(--ease-standard);
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
 }
 
 .sub-filter-pill:hover {
   background: var(--bg-hover);
   color: var(--text-primary);
-  border-color: var(--border-strong);
 }
 
 .sub-filter-pill.active {
-  background: var(--text-primary);
-  color: var(--text-inverse);
-  border-color: var(--text-primary);
+  background: var(--band-ink);
+  color: var(--band-ink-text);
   font-weight: 600;
+  padding-inline: var(--space-3);
 }
 
 .sub-count {
-  font-size: 0.6875rem;
-  background: rgba(0, 0, 0, 0.08);
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
 }
 
-.sub-filter-pill.active .sub-count {
-  background: rgba(255, 255, 255, 0.25);
-  color: var(--text-inverse);
+/* ---- A-Z Index Grid ---- */
+
+.dict-letter-bar {
+  padding: var(--space-4);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
 }
 
-/* Alphabet Jump Bar */
+.dict-letter-bar-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.dict-letter-bar-label,
+.dict-result-count {
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
 .alphabet-selector-strip {
   display: flex;
-  gap: var(--space-1);
   flex-wrap: wrap;
-  border-top: 1px solid var(--border-subtle);
-  padding-top: var(--space-3);
-  align-items: center;
+  gap: var(--space-1);
 }
 
 .letter-pill {
-  background: transparent;
-  border: none;
-  color: var(--text-secondary);
-  min-width: 28px;
-  height: 28px;
-  padding: 0 var(--space-1);
-  border-radius: var(--radius-xs);
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: 0.8125rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 2px var(--space-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
   font-weight: 600;
   cursor: pointer;
-  transition: all var(--duration-fast) var(--ease-standard);
 }
 
 .letter-pill:hover:not(.disabled) {
   background: var(--bg-hover);
+  border-color: var(--border-strong);
   color: var(--text-primary);
 }
 
 .letter-pill.active {
   background: var(--accent-primary);
+  border-color: var(--accent-primary);
   color: var(--accent-contrast);
 }
 
 .letter-pill.disabled {
-  color: var(--border-strong);
+  opacity: 0.35;
   cursor: not-allowed;
-  opacity: 0.4;
 }
 
-/* Entries Stream */
+.letter-count {
+  font-size: 0.5625rem;
+  font-weight: 400;
+  line-height: 1;
+  opacity: 0.75;
+}
+
+/* ---- Content Column ---- */
+
+.dict-content-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.dict-recent {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.dict-recent-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.dict-recent-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.dict-recent-chip {
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  cursor: pointer;
+}
+
+.dict-recent-chip.active,
+.dict-recent-chip:hover {
+  border-color: var(--accent-primary);
+}
+
+/* ---- Ruled Lexicon Entries ---- */
+
 .dict-entries-stream {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  border-top: 1px solid var(--border-strong);
 }
 
 .lexicon-entry-card {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
-  padding: var(--space-6);
-  cursor: pointer;
+  padding: var(--space-6) 0;
+  border: 0;
+  border-bottom: 1px solid var(--border-default);
+  background: transparent;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  transition: border-color var(--duration-fast) var(--ease-standard),
-              box-shadow var(--duration-fast) var(--ease-standard);
+  cursor: pointer;
 }
 
 .lexicon-entry-card:hover {
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-hover);
+  border-bottom-color: var(--border-strong);
 }
 
 .entry-head-row {
@@ -368,39 +420,26 @@
   display: flex;
   align-items: flex-start;
   gap: var(--space-3);
-  /* A flex item defaults to min-width: auto, so this column refuses to shrink
-     below the width of the longest word in the term. On a 375px screen that
-     pushed the domain badge off the right edge, where it could never be
-     scrolled to: html and body clip overflow-x, so the text was cut off with
-     no way to read it. Letting it shrink is what lets the tagline wrap. */
   min-width: 0;
   flex: 1 1 auto;
-}
-
-.entry-head-row > .entry-domain-badge {
-  flex: 0 0 auto;
 }
 
 .entry-letter-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-sm);
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
   background: var(--bg-elevated);
-  border: 1px solid var(--border-default);
-  font-weight: 800;
-  font-size: 0.9375rem;
   color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
   flex-shrink: 0;
 }
 
-/*
- * The matched characters inside a term or tagline. Underlined as well as
- * tinted, because a background tint alone is invisible to a reader who cannot
- * distinguish it from the card behind it.
- */
 .text-match {
   background: transparent;
   color: var(--text-primary);
@@ -411,154 +450,87 @@
 }
 
 .entry-term {
-  margin: 0 0 var(--space-1);
-  font-family: var(--font-display);
-  font-size: 1.375rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  margin: 0 0 2px;
   color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .entry-tagline {
   margin: 0;
-  font-size: 0.875rem;
   color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
   font-style: italic;
 }
 
-.entry-domain-badge {
-  font-size: 0.6875rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-sm);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-default);
-  color: var(--text-secondary);
-  white-space: nowrap;
+.entry-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: var(--space-1);
 }
 
-.domain-physics { color: var(--subject-physics); border-color: var(--border-subtle); }
-.domain-biology { color: var(--subject-biology); border-color: var(--border-subtle); }
-.domain-chemistry { color: var(--subject-chemistry); border-color: var(--border-subtle); }
-.domain-philosophy { color: var(--subject-philosophy); border-color: var(--border-subtle); }
-.domain-history { color: var(--subject-history); border-color: var(--border-subtle); }
-.domain-political-science { color: var(--subject-political-science); border-color: var(--border-subtle); }
-.domain-mathematics { color: var(--subject-mathematics); border-color: var(--border-subtle); }
-.domain-psychology { color: var(--subject-psychology); border-color: var(--border-subtle); }
-.domain-economics { color: var(--subject-economics); border-color: var(--border-subtle); }
+.entry-subject-label {
+  color: var(--accent-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
 
 .entry-body-content {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  margin-top: var(--space-1);
 }
 
 .entry-explanation {
+  max-width: var(--measure);
   margin: 0;
-  font-size: 0.9375rem;
-  line-height: 1.65;
   color: var(--text-primary);
+  font-family: var(--font-reading);
+  font-size: 1.03rem;
+  line-height: 1.65;
 }
 
 .entry-analogy-box {
-  background: var(--bg-primary);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-sm);
+  max-width: var(--measure);
   padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  background: var(--surface-sunken);
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
 }
 
 .analogy-label {
-  font-size: 0.6875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
   font-weight: 700;
-  color: var(--text-primary);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .analogy-text {
   margin: 0;
-  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
   line-height: 1.55;
-  color: var(--text-secondary);
-}
-
-.entry-link-row {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.entry-copy-link {
-  background: transparent;
-  border: none;
-  color: var(--text-tertiary);
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 0.75rem;
-  padding: 0;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.entry-copy-link:hover,
-.entry-copy-link:focus-visible {
-  color: var(--text-primary);
-}
-
-.entry-copy-error {
-  font-size: 0.72rem;
-  color: var(--text-tertiary);
-}
-
-/* Where to go next, inside an expanded entry. */
-.entry-related {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  padding-top: var(--space-2);
-}
-
-.related-label {
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-tertiary);
-  font-weight: 600;
-}
-
-.related-chip {
-  background: var(--bg-primary);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-sm);
-  color: var(--text-secondary);
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 0.78rem;
-  padding: 3px var(--space-3);
-  transition: border-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
-}
-
-.related-chip:hover,
-.related-chip:focus-visible {
-  border-color: var(--accent-primary);
-  color: var(--text-primary);
 }
 
 .entry-source-row {
   display: flex;
   align-items: baseline;
+  flex-wrap: wrap;
   gap: var(--space-2);
-  padding-top: var(--space-2);
-  border-top: 1px solid var(--border-subtle);
-  font-size: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
 }
 
 .source-label {
@@ -571,628 +543,106 @@
   font-style: italic;
 }
 
-/* Empty State */
-.dict-empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-12) var(--space-6);
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
-  text-align: center;
-  gap: var(--space-3);
-}
-
-.dict-empty-state h3 {
-  margin: 0;
-  font-size: 1.125rem;
-  color: var(--text-primary);
-}
-
-.dict-empty-state p {
-  margin: 0;
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-  max-width: 380px;
-}
-
-.dict-reset-filter-btn {
-  margin-top: var(--space-2);
-  background: var(--bg-primary);
-  border: 1px solid var(--border-default);
-  color: var(--text-primary);
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-full);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all var(--duration-fast) var(--ease-standard);
-}
-
-.dict-reset-filter-btn:hover {
-  background: var(--bg-hover);
-  border-color: var(--border-strong);
-}
-
-/* A source you can actually open, and an honest label on the ones you cannot. */
 .source-link {
   color: var(--accent-primary);
   text-decoration: underline;
-  text-underline-offset: 2px;
-  cursor: pointer;
-}
-
-.source-link:hover {
-  color: var(--accent-primary-hover);
 }
 
 .source-flag {
-  margin-left: var(--space-2);
-  padding: var(--space-1) var(--space-2);
-  font-size: 0.6875rem;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-  background: var(--bg-tertiary);
+  padding: 2px var(--space-2);
   border: 1px solid var(--border-default);
-  border-radius: var(--radius-full);
-  cursor: help;
-}
-
-/* A-Z index, kept in view while the entry list scrolls underneath it. */
-/* Sits just below the sticky navbar rather than at the top of the viewport,
-   where it would disappear behind it. The offset matches the navbar padding
-   and content height; --dict-navbar-h is set to that measured height so the
-   two cannot drift apart if the navbar restyles. */
-.dict-recent {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  flex-wrap: wrap;
-  padding: var(--space-3) var(--space-4);
-  margin-bottom: var(--space-3);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-}
-
-.dict-recent-label {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-  white-space: nowrap;
-}
-
-.dict-recent-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.dict-recent-chip {
-  min-height: 32px;
-  padding: 0 var(--space-3);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-full);
-  background: var(--bg-secondary);
-  color: var(--color-text);
-  font: inherit;
-  font-size: 0.8125rem;
-  cursor: pointer;
-}
-
-.dict-recent-chip:hover {
-  border-color: var(--accent-primary);
-}
-
-.dict-recent-chip.active {
-  border-color: var(--accent-primary);
-  background: var(--accent-soft, var(--bg-tertiary));
-  font-weight: 600;
-}
-
-.dict-letter-bar {
-  position: sticky;
-  top: var(--dict-navbar-h, 73px);
-  z-index: calc(var(--z-sticky) - 1);
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  margin-bottom: var(--space-4);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  /* Sticky, so it does need to read as layered. A rule says that without a
-     blurred smear under a rail of 8px letters. */
-  box-shadow: none;
-}
-
-.dict-letter-bar-label,
-.dict-result-count {
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-  white-space: nowrap;
-}
-
-.dict-result-count {
-  margin-left: auto;
-  font-variant-numeric: tabular-nums;
-}
-
-/* The strip now has to scroll on its own rather than wrap, or the bar
-   grows tall enough to eat the viewport on a phone. */
-.dict-letter-bar .alphabet-selector-strip {
-  flex: 1;
-  min-width: 0;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  scrollbar-width: thin;
-  -webkit-overflow-scrolling: touch;
-  border-top: none;
-  padding-top: 0;
-}
-
-.dict-letter-bar .letter-pill {
-  flex: 0 0 auto;
-  min-width: 32px;
-  height: 32px;
-}
-
-/* Touch target, since on a phone this is the main way people navigate. */
-@media (max-width: 768px) {
-  .dict-letter-bar .letter-pill {
-    min-width: 44px;
-    height: 44px;
-  }
-}
-
-.letter-count {
-  display: block;
-  font-size: 0.5625rem;
-  line-height: 1;
-  font-weight: 400;
-  opacity: 0.65;
-  font-variant-numeric: tabular-nums;
-}
-
-/* ==========================================================================
-   Collection pass — the dictionary as a printed lexicon
-   --------------------------------------------------------------------------
-   The screen was a console: a sticky bar, a controls card that held a search
-   field, a select and a row of chips, a jump bar, and then 144 boxes each with
-   its own border, tint and shadow. It is now an index: the masthead states the
-   volume and the counts, the search is a rule you type on, the entries are
-   ruled lines rather than cards, and the one piece of colour per entry is the
-   example, which is the part a reader actually remembers.
-
-   Nothing below changes what the screen does. Every control keeps its label and
-   its role; only its material changes.
-   ========================================================================== */
-
-.dictionary-console {
-  font-family: var(--font-body);
-}
-
-/* The grain is global now (index.css paints it on the body), so the console's
-   own layer would double it. */
-.dictionary-console::before {
-  display: none;
-}
-
-/* ---- Masthead ---- */
-
-.dict-navbar {
-  align-items: flex-start;
-  gap: clamp(1.5rem, 4vw, 3.5rem);
-  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 4vw, 3rem) var(--space-5);
-  border-bottom: 1px solid var(--border-default);
-}
-
-.dict-nav-left {
-  align-items: flex-start;
-  gap: clamp(1rem, 2.5vw, 2rem);
-}
-
-.dict-back-btn {
-  flex: none;
-  margin-top: var(--space-1);
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-full);
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-}
-
-.dict-title-col {
-  gap: var(--space-3);
-  min-width: 0;
-}
-
-.dict-title {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 4.4vw, 3.4rem);
-  font-variation-settings: 'SOFT' 0, 'WONK' 1, 'opsz' 96;
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 0.94;
-}
-
-.dict-sub {
-  max-width: 46ch;
-  font-family: var(--font-sans);
-  font-size: 0.9375rem;
-  line-height: 1.55;
-}
-
-/* The counts, as two figures on a hairline — not a pill. */
-.dict-stat-pill {
-  display: grid;
-  grid-template-columns: auto auto;
-  align-items: baseline;
-  gap: var(--space-1) var(--space-5);
-  flex: none;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  text-align: right;
-}
-
-.dict-stat-number {
-  grid-row: 1;
-  color: var(--text-primary);
-  font-family: var(--font-display);
-  font-size: 2.25rem;
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-
-.dict-stat-label {
-  grid-row: 1;
+  border-radius: var(--radius-xs);
   color: var(--text-tertiary);
-  font-family: var(--font-sans);
   font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
   text-transform: uppercase;
 }
 
-.dict-verified-count {
-  grid-column: 1 / -1;
-  padding-top: var(--space-2);
-  border-top: 1px solid var(--border-subtle);
-  color: var(--text-tertiary);
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-}
-
-/* ---- Controls: a rule you type on, chips for the subjects ---- */
-
-.dict-main-layout {
-  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 4vw, 3rem) clamp(4rem, 8vw, 6rem);
-}
-
-.dict-controls-card {
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.dict-search-wrap {
-  border-bottom: 1px solid var(--border-strong);
-  border-radius: 0;
-  background: transparent;
-  transition: border-color var(--duration-fast) var(--ease-standard);
-}
-
-.dict-search-wrap:focus-within {
-  border-color: var(--text-primary);
-}
-
-.dict-search-input {
-  padding: var(--space-4) var(--space-5) var(--space-4) var(--space-6);
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  font-family: var(--font-display);
-  font-size: clamp(1.05rem, 1.7vw, 1.4rem);
-  font-weight: 500;
-  letter-spacing: -0.012em;
-}
-
-.dict-search-input:focus {
-  box-shadow: none;
-}
-
-.dict-order-row {
-  margin-top: var(--space-4);
-}
-
-.dict-order-select {
-  min-height: 36px;
-  padding: 0 var(--space-3);
-  border: 1px solid var(--field-line-strong);
-  border-radius: var(--radius-full);
-  background: transparent;
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-}
-
-.dict-subject-scroll {
-  gap: var(--space-2);
-  margin-top: var(--space-4);
-  padding-bottom: var(--space-2);
-}
-
-.sub-filter-pill {
-  min-height: 34px;
-  padding: 0 var(--space-3);
-  border: 1px solid var(--field-line-strong);
-  border-radius: var(--radius-full);
-  background: transparent;
-  color: var(--text-secondary);
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-}
-
-.sub-filter-pill:hover {
-  background: var(--wash);
-  color: var(--text-primary);
-}
-
-.sub-filter-pill.active {
-  background: var(--field-ink);
-  border-color: var(--field-ink);
-  color: var(--field-ink-text);
-}
-
-.sub-filter-pill.active .sub-count {
-  color: var(--field-ink-text);
-  opacity: 0.75;
-}
-
-.sub-count {
-  font-variant-numeric: tabular-nums;
-}
-
-.dict-recent {
-  margin-top: var(--space-5);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--border-subtle);
-}
-
-.dict-recent-label {
-  font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-tertiary);
-}
-
-.dict-recent-chips {
-  gap: var(--space-2);
-}
-
-/* ---- Jump bar ---- */
-
-.dict-letter-bar {
-  margin: var(--space-8) 0 var(--space-4);
-  padding-bottom: var(--space-3);
-  border-bottom: 1px solid var(--border-default);
-  align-items: baseline;
-}
-
-.dict-letter-bar-label,
-.dict-result-count {
-  font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-tertiary);
-}
-
-.alphabet-selector-strip {
-  gap: 2px;
-}
-
-.alphabet-selector-strip button {
-  min-width: 30px;
-  min-height: 30px;
-  border-radius: var(--radius-full);
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--text-tertiary);
-}
-
-.alphabet-selector-strip button:hover {
-  background: var(--wash);
-  color: var(--text-primary);
-}
-
-.letter-count {
-  font-size: 0.625rem;
-  font-variant-numeric: tabular-nums;
-  opacity: 0.6;
-}
-
-/* ---- Entries: lines in an index ---- */
-
-.dict-entries-stream {
-  gap: 0;
-}
-
-.lexicon-entry-card {
-  padding: var(--space-6) 0;
-  border: 0;
-  border-bottom: 1px solid var(--border-subtle);
-  border-radius: 0;
-  background: transparent;
-  gap: var(--space-4);
-  transition: background-color var(--duration-fast) var(--ease-standard);
-}
-
-.lexicon-entry-card:hover {
-  background: var(--wash);
-  box-shadow: none;
-  border-color: var(--border-subtle);
-}
-
-/* The open entry is the one object on the page with a ground of its own: it is
-   being read, not scanned. */
-.lexicon-entry-card.expanded {
-  margin: var(--space-4) 0;
-  padding: clamp(1.5rem, 2.6vw, 2rem);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-3xl);
-  background: var(--bg-elevated);
-}
-
-.entry-head-row {
-  align-items: baseline;
-}
-
-.entry-title-wrap {
-  gap: var(--space-4);
-}
-
-/* A drop cap instead of a boxed badge: the letter is a printer's mark here,
-   not a status. */
-.entry-letter-badge {
-  width: 2.25rem;
-  height: auto;
-  justify-content: flex-start;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: var(--accent-primary);
-  font-family: var(--font-display);
-  font-size: 1.75rem;
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 0.9;
-}
-
-.entry-term {
-  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
-  font-weight: 600;
-  letter-spacing: -0.022em;
-  line-height: 1.1;
-}
-
-.entry-tagline {
-  max-width: 62ch;
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  line-height: 1.5;
-}
-
-.entry-domain-badge {
-  padding: 3px var(--space-2);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-full);
-  background: transparent;
-  font-family: var(--font-sans);
-  font-size: 0.625rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-}
-
-.entry-body-content {
-  margin-top: var(--space-2);
-  gap: var(--space-4);
-}
-
-.entry-explanation {
-  max-width: 68ch;
-  font-family: var(--font-reading);
-  font-size: 1.0625rem;
-  line-height: 1.7;
-}
-
-/* The example is the one pigment field on the page, and it is sage because the
-   example is the part that is supposed to be grounded. */
-.entry-analogy-box {
-  max-width: 68ch;
-  padding: var(--space-4) var(--space-5);
-  border: 0;
-  border-radius: var(--radius-2xl);
-  background: var(--field-sage);
-  color: var(--field-sage-ink);
-}
-
-.analogy-label {
-  font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  opacity: 0.75;
-}
-
-.analogy-text {
-  margin-top: var(--space-2);
-  font-family: var(--font-reading);
-  font-size: 1rem;
-  line-height: 1.6;
-}
-
-.entry-source-row {
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--border-subtle);
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-}
-
+.entry-link-row,
 .entry-related {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: var(--space-2);
-}
-
-.related-chip {
-  min-height: 30px;
-  padding: 0 var(--space-3);
-  border: 1px solid var(--field-line-strong);
-  border-radius: var(--radius-full);
-  background: transparent;
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-}
-
-.related-chip:hover {
-  background: var(--field-ink);
-  border-color: var(--field-ink);
-  color: var(--field-ink-text);
 }
 
 .entry-copy-link {
-  min-height: 34px;
-  padding: 0 var(--space-3);
-  border: 1px solid var(--field-line-strong);
-  border-radius: var(--radius-full);
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
   font-family: var(--font-sans);
-  font-size: 0.75rem;
+  font-size: var(--text-small);
+  text-decoration: underline;
+  cursor: pointer;
 }
 
-@media (max-width: 768px) {
-  .dict-navbar {
-    flex-direction: column;
-    align-items: flex-start;
+.related-label {
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.related-chip {
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  cursor: pointer;
+}
+
+.related-chip:hover {
+  border-color: var(--accent-primary);
+}
+
+.dict-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-8) 0;
+}
+
+.dict-reset-filter-btn {
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 960px) {
+  .dict-main-layout {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .dict-stat-pill {
-    text-align: left;
+  .dict-index-rail {
+    position: static;
+  }
+
+  .dict-subject-scroll {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    border-top: 0;
+  }
+
+  .sub-filter-pill {
+    width: auto;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    padding: 0 var(--space-3);
   }
 }

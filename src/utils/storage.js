@@ -49,6 +49,10 @@ export const KEYS = {
   // answered it. Stored as { date, questionId, answered }. One question per
   // calendar day, picked deterministically so everyone sees the same one.
   TODAY_QUESTION: 'velora_today_question',
+  // The Daily Rabbit Hole notebook: one answer per calendar day, written in the
+  // reader's own words. Stored as an array of
+  // { date, entryId, prompt, termId, text, savedAt }, newest last.
+  RABBIT_HOLE_NOTEBOOK: 'velora_rabbit_hole_notebook',
   // Dated progress, as { topic_id, kind, day }. This is the local original; the
   // account holds a copy. Kept apart from the usage log because the usage log is
   // pruned after thirty days and progress must not be.
@@ -70,6 +74,14 @@ export const KEYS = {
   // velora_dialogue_socrates. Kept here for the same reason as the others: a
   // prefix spelled in two files is a prefix that drifts.
   DIALOGUE_PREFIX: 'velora_dialogue',
+  // Written verdicts from the Minds seminar: one argument the reader had to
+  // settle themselves after three figures answered the same question. Stored
+  // as [{ question, mindIds, text, savedAt }], newest last.
+  SEMINAR_VERDICTS: 'velora_seminar_verdicts',
+  // "Say it back": the reader's own explanation of a reply, one key per
+  // figure, e.g. velora_mind_note_einstein. A reply is not learning until the
+  // reader has tried to reconstruct it in their own words.
+  MIND_NOTE_PREFIX: 'velora_mind_note_',
 };
 
 /**
@@ -113,10 +125,13 @@ const KEY_LABELS = {
   [KEYS.ANALYTICS_OPTIN]: 'Analytics opt-in',
   [KEYS.RETURN_VISITS]: 'Return visits',
   [KEYS.TODAY_QUESTION]: 'Today’s question',
+  [KEYS.RABBIT_HOLE_NOTEBOOK]: 'Rabbit hole notebook',
   [KEYS.PROGRESS_EVENTS]: 'Progress',
   [KEYS.LAST_LESSON]: 'Last lesson opened',
   [KEYS.GAME_RESULTS]: 'Game results',
   [KEYS.RECENT_TERMS]: 'Recently opened terms',
+  [KEYS.SEMINAR_VERDICTS]: 'Seminar verdicts',
+  [KEYS.MIND_NOTE_PREFIX]: 'Your explanation of a mind',
 };
 
 /**
@@ -137,6 +152,9 @@ export const describeStoredKey = (key) => {
   }
   if (key.startsWith(KEYS.PREFERENCE_PREFIX)) {
     return `Preference · ${key.slice(KEYS.PREFERENCE_PREFIX.length)}`;
+  }
+  if (key.startsWith(KEYS.MIND_NOTE_PREFIX)) {
+    return `Explanation · ${key.slice(KEYS.MIND_NOTE_PREFIX.length)}`;
   }
   return `Saved item · ${key.replace(KEY_PREFIX, '')}`;
 };

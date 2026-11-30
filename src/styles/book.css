@@ -18,7 +18,7 @@
 
 :root {
   /* One interaction answer, used by every control on every screen. */
-  --control-radius: var(--radius-sm);
+  --control-radius: 8px;
   --control-height: 44px;
   --control-border: 1px solid var(--border-strong);
   --control-focus: 2px solid var(--ring);
@@ -382,7 +382,7 @@ select {
 }
 
 /* ==========================================================================
-   4. Separation: a rule, not a shadow
+   4. Separation: a soft rule and one quiet elevation
    --------------------------------------------------------------------------
    The elevation tokens are inner rules now, so most surfaces already lost their
    blur. These catch the handful of literal shadows left in page CSS and the two
@@ -482,4 +482,211 @@ select {
   letter-spacing: 0.04em;
   color: var(--text-tertiary);
   font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   7. Shared Paper-and-Ink Primitives (consolidated from edition.css)
+   ========================================================================== */
+
+:root {
+  --field-cream: var(--bg-elevated);
+  --field-ink: var(--band-ink);
+  --field-ink-text: var(--band-ink-text);
+  --field-line: var(--border-default);
+  --field-line-strong: var(--border-strong);
+  --rule-hair: 1px solid var(--border-default);
+  --rule-ink: 1px solid var(--text-primary);
+}
+
+.vl-page {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(1.75rem, 4vw, 3.5rem) clamp(1.25rem, 4vw, 3rem) clamp(6rem, 10vw, 8rem);
+}
+
+.vl-page--wide {
+  max-width: 1320px;
+}
+
+.vl-statement {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5.4vw, 4.5rem);
+  font-weight: 600;
+  font-variation-settings: 'SOFT' 0, 'WONK' 1, 'opsz' 96;
+  letter-spacing: -0.028em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.vl-heading {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  line-height: 1.12;
+}
+
+.vl-lede {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  line-height: 1.6;
+}
+
+.vl-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-6);
+}
+
+.vl-section-head > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.vl-rule {
+  height: 1px;
+  border: 0;
+  margin: var(--space-8) 0;
+  background: var(--border-default);
+}
+
+.vl-numeral {
+  color: var(--accent-primary);
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.vl-numeral::before {
+  content: '';
+  display: inline-block;
+  width: 1.5rem;
+  height: 1px;
+  margin-right: var(--space-3);
+  vertical-align: middle;
+  background: var(--border-strong);
+}
+
+.vl-field {
+  position: relative;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.vl-field--ink {
+  background: var(--band-ink);
+  color: var(--band-ink-text);
+  border-color: var(--band-ink);
+}
+
+.vl-field--ink :is(h1, h2, h3, h4, p, span, dt, dd, li, a) {
+  color: inherit;
+}
+
+.vl-field--ink .vl-kicker,
+.vl-field--ink .vl-lede {
+  color: inherit;
+  opacity: 0.78;
+}
+
+.vl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-6);
+  border: 1px solid var(--accent-primary);
+  border-radius: var(--radius-sm);
+  background: var(--accent-primary);
+  color: var(--accent-contrast);
+  font-family: var(--font-sans);
+  font-size: var(--text-ui);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.vl-btn:hover {
+  background: var(--accent-primary-hover);
+  border-color: var(--accent-primary-hover);
+  color: var(--accent-contrast);
+}
+
+.vl-btn--quiet {
+  background: transparent;
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.vl-btn--quiet:hover {
+  border-color: var(--text-primary);
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: transparent;
+}
+
+.theme-toggle-segment {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.theme-toggle-segment:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.theme-toggle-segment[aria-pressed='true'] {
+  background: var(--band-ink);
+  color: var(--band-ink-text);
+}
+
+@media (max-width: 1240px) {
+  .theme-toggle-segment span {
+    display: none;
+  }
+
+  .theme-toggle-segment {
+    padding: 0 8px;
+  }
 }

@@ -8,6 +8,46 @@ import { SCRABBLE_LEVELS } from '../games/ConceptScrabble';
 import { CHAINS } from '../games/KnowledgeChain';
 import { recordGameResult } from '../utils/gameResults';
 
+describe('the games room chrome', () => {
+  test('names the three rooms once each, with one current room', () => {
+    render(<GameHub setScreen={() => {}} />);
+
+    const nav = screen.getByRole('navigation', { name: /games rooms/i });
+    const rooms = within(nav).getAllByRole('button');
+    expect(rooms.map((room) => room.textContent.trim())).toEqual([
+      'Brain games',
+      'Physics simulations',
+      'Concept puzzles',
+    ]);
+    expect(rooms.filter((room) => room.getAttribute('aria-current') === 'page')).toHaveLength(1);
+  });
+
+  // `color="--text-secondary"` is a token name, not a colour, so every card
+  // icon rendered with an invalid stroke and nothing was drawn.
+  test('every card icon inherits ink instead of a token name in an attribute', () => {
+    render(<GameHub setScreen={() => {}} />);
+
+    const icons = screen.getAllByTestId('game-icon');
+    expect(icons.length).toBe(6);
+    icons.forEach((icon) => expect(icon).not.toHaveAttribute('color'));
+  });
+
+  test('the count sentence lives in the statement, not the sticky bar', () => {
+    render(<GameHub setScreen={() => {}} />);
+
+    expect(screen.getByRole('banner')).not.toHaveTextContent(/holding/i);
+    expect(screen.getByText(/questions, chains, terms and puzzles/i)).toBeInTheDocument();
+  });
+
+  test('the brain room does not add a second way out of the same screen', () => {
+    render(<GameHub setScreen={() => {}} />);
+    fireEvent.click(screen.getByRole('button', { name: /brain games/i }));
+
+    expect(screen.queryByRole('button', { name: /^← back$/i })).not.toBeInTheDocument();
+    expect(screen.getByText(/three ways to test an idea/i)).toBeInTheDocument();
+  });
+});
+
 describe('Game hub listings', () => {
   test('every game is described in plain words, without inflated names', () => {
     render(<GameHub setScreen={() => {}} />);
@@ -283,13 +323,14 @@ describe('what each game has actually produced', () => {
 
     // The hub is replaced by a round, whichever game it drew.
     expect(screen.queryByTestId('games-pick')).toBeNull();
-    // The picker draws at random, and one of the six draws a screen whose own
-    // heading is longer than its catalogue name: Relativity Lab opens as
-    // "General Relativity & Spacetime Laboratory". Matching the catalogue name
-    // exactly made this test fail on that one draw and pass on the other five,
-    // which is why CI went red once and then green on the same code. "Relativity"
-    // is the part both names share, so it is the part this asserts.
-    const names = CLASSIC_GAMES.map((game) => game.name.replace('Relativity Lab', 'Relativity'));
+    // The picker draws at random, and one of the six does not carry its
+    // catalogue name as a heading: the relativity lab opens on
+    // "One second here, measured from far away." Matching the catalogue names
+    // alone made this fail on that one draw, which is how a red CI run landed
+    // on a commit that had not touched the picker at all.
+    const names = CLASSIC_GAMES.map((game) =>
+      game.name.replace('Relativity Lab', 'One second here')
+    );
     expect(screen.getByRole('heading', { name: new RegExp(names.join('|')) })).toBeInTheDocument();
   });
 

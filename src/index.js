@@ -38,13 +38,8 @@ import '@fontsource/source-serif-4/latin-400-italic.css';
 // Preserve compatibility tokens for existing feature screens while index.css
 // owns the new global editorial surface.
 import './styles/design-tokens.css';
-// The Collection layer: pigment fields, arch/scallop shapes, pills and the
-// editorial type scale. It sits between the tokens and the page CSS so every
-// screen can compose it without re-declaring a primitive.
-import './styles/edition.css';
 import './index.css';
 import App from './App';
-import './styles/global-compat.css';
 // Last, so its @media print rules win without a single !important ladder.
 import './styles/print.css';
 
@@ -64,6 +59,9 @@ import './styles/ShareAchievementModal.css';
 // comment above is exactly why: this list is the cascade order, so the pass that
 // has to win goes at the end of it rather than next to the tokens.
 import './styles/book.css';
+// The workspace pass: one masthead, card, field and type scale for Learn,
+// Insights, Dictionary, Flow, Journey and the reader. Last, so it wins.
+import './styles/workspace.css';
 import { ThemeProvider } from './context/ThemeContext';
 import reportWebVitals from './reportWebVitals';
 

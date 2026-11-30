@@ -1,0 +1,208 @@
+[
+  {
+    "game": "Concept Check",
+    "theme": "light",
+    "width": 1440,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play3/concept-check-1440-light-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play3/concept-check-1440-light-after.png",
+    "layout": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "offenders": []
+    },
+    "probe": {
+      "wrong": {
+        "progress": "Question 1/7",
+        "score": "Score: 0",
+        "feedback": "Not quite. This is spaced repetition, and the mechanism is the retrieval, not the exposure. Material that is still fresh",
+        "body": "← Back Concept Check Score: 0 CATEGORY All categories Space Biology Chemistry Physics Quantum Philosophy Economics Psychology History Mathematics Politics 7 questions Question 1/7 Psychology Why does spreading the same total study time over several days beat c"
+      },
+      "after": {
+        "progress": "Question 2/7",
+        "score": "Score: 0",
+        "body": "← Back Concept Check Score: 0 CATEGORY All categories Space Biology Chemistry Physics Quantum Philosophy Economics Psychology History Mathematics Politics 7 questions Question 2/7 Psychology A driver cuts you off and you decide they are a reckless person. What"
+      },
+      "end": "Psychology round complete 2 of 7 correct 29% Longest run: 2 in a row. A single category is scored here but not stored as a best, because it is not comparable to the whole deck. The ones below are worth rereading, they are the point. THE 5 THAT GOT AWAY What is an event horizon? ANSWER: The boundary "
+    }
+  },
+  {
+    "game": "Concept Scrabble",
+    "theme": "light",
+    "width": 1440,
+    "error": "could not open"
+  },
+  {
+    "game": "Knowledge Chain",
+    "theme": "light",
+    "width": 1440,
+    "error": "could not open"
+  },
+  {
+    "game": "Definition Duel",
+    "theme": "light",
+    "width": 1440,
+    "error": "could not open"
+  },
+  {
+    "theme": "light",
+    "width": 1440,
+    "consoleErrors": []
+  },
+  {
+    "game": "Concept Check",
+    "theme": "light",
+    "width": 375,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play3/concept-check-375-light-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play3/concept-check-375-light-after.png",
+    "layout": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "offenders": [
+        "div.mobile-nav-header",
+        "h3.",
+        "button.",
+        "svg.[object"
+      ]
+    },
+    "probe": {
+      "wrong": {
+        "progress": "Question 1/7",
+        "score": "Score: 0",
+        "feedback": "Not quite. This is spaced repetition, and the mechanism is the retrieval, not the exposure. Material that is still fresh",
+        "body": "VELORA Home Learn Curious Dictionary Flow Games Analytics Journey Next up Roadmap Settings Question desk Intellectual Dialogues Privacy Terms of Service Forget this profile ← Back Concept Check Score: 0 CATEGORY All categories Space Biology Chemistry Physics Q"
+      },
+      "after": {
+        "progress": "Question 2/7",
+        "score": "Score: 0",
+        "body": "VELORA Home Learn Curious Dictionary Flow Games Analytics Journey Next up Roadmap Settings Question desk Intellectual Dialogues Privacy Terms of Service Forget this profile ← Back Concept Check Score: 0 CATEGORY All categories Space Biology Chemistry Physics Q"
+      },
+      "end": "Psychology round complete 2 of 7 correct 29% Longest run: 2 in a row. A single category is scored here but not stored as a best, because it is not comparable to the whole deck. The ones below are worth rereading, they are the point. THE 5 THAT GOT AWAY What is an event horizon? ANSWER: The boundary "
+    }
+  },
+  {
+    "game": "Concept Scrabble",
+    "theme": "light",
+    "width": 375,
+    "error": "could not open"
+  },
+  {
+    "game": "Knowledge Chain",
+    "theme": "light",
+    "width": 375,
+    "error": "could not open"
+  },
+  {
+    "game": "Definition Duel",
+    "theme": "light",
+    "width": 375,
+    "error": "could not open"
+  },
+  {
+    "theme": "light",
+    "width": 375,
+    "consoleErrors": []
+  },
+  {
+    "game": "Concept Check",
+    "theme": "dark",
+    "width": 1440,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play3/concept-check-1440-dark-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play3/concept-check-1440-dark-after.png",
+    "layout": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "offenders": []
+    },
+    "probe": {
+      "wrong": {
+        "progress": "Question 1/7",
+        "score": "Score: 0",
+        "feedback": "Not quite. This is spaced repetition, and the mechanism is the retrieval, not the exposure. Material that is still fresh",
+        "body": "← Back Concept Check Score: 0 CATEGORY All categories Space Biology Chemistry Physics Quantum Philosophy Economics Psychology History Mathematics Politics 7 questions Question 1/7 Psychology Why does spreading the same total study time over several days beat c"
+      },
+      "after": {
+        "progress": "Question 2/7",
+        "score": "Score: 0",
+        "body": "← Back Concept Check Score: 0 CATEGORY All categories Space Biology Chemistry Physics Quantum Philosophy Economics Psychology History Mathematics Politics 7 questions Question 2/7 Psychology A driver cuts you off and you decide they are a reckless person. What"
+      },
+      "end": "Psychology round complete 2 of 7 correct 29% Longest run: 2 in a row. A single category is scored here but not stored as a best, because it is not comparable to the whole deck. The ones below are worth rereading, they are the point. THE 5 THAT GOT AWAY What is an event horizon? ANSWER: The boundary "
+    }
+  },
+  {
+    "game": "Concept Scrabble",
+    "theme": "dark",
+    "width": 1440,
+    "error": "could not open"
+  },
+  {
+    "game": "Knowledge Chain",
+    "theme": "dark",
+    "width": 1440,
+    "error": "could not open"
+  },
+  {
+    "game": "Definition Duel",
+    "theme": "dark",
+    "width": 1440,
+    "error": "could not open"
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "consoleErrors": []
+  },
+  {
+    "game": "Concept Check",
+    "theme": "dark",
+    "width": 375,
+    "start": "/Users/apple/velora/docs/redesign/games-after/play3/concept-check-375-dark-start.png",
+    "end": "/Users/apple/velora/docs/redesign/games-after/play3/concept-check-375-dark-after.png",
+    "layout": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "offenders": [
+        "div.mobile-nav-header",
+        "h3.",
+        "button.",
+        "svg.[object"
+      ]
+    },
+    "probe": {
+      "wrong": {
+        "progress": "Question 1/7",
+        "score": "Score: 0",
+        "feedback": "Not quite. This is spaced repetition, and the mechanism is the retrieval, not the exposure. Material that is still fresh",
+        "body": "VELORA Home Learn Curious Dictionary Flow Games Analytics Journey Next up Roadmap Settings Question desk Intellectual Dialogues Privacy Terms of Service Forget this profile ← Back Concept Check Score: 0 CATEGORY All categories Space Biology Chemistry Physics Q"
+      },
+      "after": {
+        "progress": "Question 2/7",
+        "score": "Score: 0",
+        "body": "VELORA Home Learn Curious Dictionary Flow Games Analytics Journey Next up Roadmap Settings Question desk Intellectual Dialogues Privacy Terms of Service Forget this profile ← Back Concept Check Score: 0 CATEGORY All categories Space Biology Chemistry Physics Q"
+      },
+      "end": "Psychology round complete 2 of 7 correct 29% Longest run: 2 in a row. A single category is scored here but not stored as a best, because it is not comparable to the whole deck. The ones below are worth rereading, they are the point. THE 5 THAT GOT AWAY What is an event horizon? ANSWER: The boundary "
+    }
+  },
+  {
+    "game": "Concept Scrabble",
+    "theme": "dark",
+    "width": 375,
+    "error": "could not open"
+  },
+  {
+    "game": "Knowledge Chain",
+    "theme": "dark",
+    "width": 375,
+    "error": "could not open"
+  },
+  {
+    "game": "Definition Duel",
+    "theme": "dark",
+    "width": 375,
+    "error": "could not open"
+  },
+  {
+    "theme": "dark",
+    "width": 375,
+    "consoleErrors": []
+  }
+]

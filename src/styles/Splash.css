@@ -1,14 +1,5 @@
 /* ==========================================================================
-   Splash.css — the cover
-   --------------------------------------------------------------------------
-   Three objects on one sheet: a blush plate carrying the drawing, the title
-   column, and a butter index panel with the counts. They are deliberately not
-   the same height and not the same width — a cover is composed, not tabulated.
-
-   Below 1000px the plate moves to the top as a banner and the index becomes a
-   four-across strip under the actions. Below 640px everything is one column and
-   the counts become a two-column list, which is the only arrangement where
-   four numbers still read as a list.
+   Splash.css — Two-Zone Editorial Cover (Squared Paper-and-Ink)
    ========================================================================== */
 
 .splash {
@@ -22,10 +13,8 @@
 
 .splash-cover {
   width: 100%;
-  max-width: 1240px;
+  max-width: 1180px;
 }
-
-/* ==================== Masthead ==================== */
 
 .splash-topbar {
   display: flex;
@@ -33,82 +22,40 @@
   justify-content: space-between;
   gap: var(--space-4);
   padding-bottom: var(--space-4);
-  border-bottom: 1px solid var(--border-default);
-  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
-  padding-left: calc(var(--space-4) * 2);
+  border-bottom: 1px solid var(--border-strong);
+  margin-bottom: clamp(1.75rem, 3.5vw, 3rem);
 }
 
 .splash-imprint {
-  color: var(--text-secondary);
-  font-family: var(--font-display);
-  font-size: 0.9375rem;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .splash-edition {
   color: var(--text-tertiary);
   font-family: var(--font-sans);
-  font-size: 0.6875rem;
+  font-size: var(--text-micro);
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-/* ==================== The three objects ==================== */
-
-.splash-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.3fr) minmax(0, 0.68fr);
-  gap: clamp(1rem, 2vw, 1.75rem);
-  align-items: stretch;
-}
-
-/* ---- Plate ---- */
-
-.splash-plate {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--space-5);
-  margin: 0;
-  padding: clamp(1.25rem, 2.2vw, 1.75rem);
-  border-radius: var(--radius-3xl) var(--radius-3xl) var(--radius-xl) var(--radius-xl);
-  min-height: 27rem;
-}
-
-.splash-plate-art {
-  width: 100%;
-  height: auto;
-  flex: 1 1 auto;
-  min-height: 0;
-  color: var(--field-blush-ink);
-}
-
-.splash-plate-caption {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding-top: var(--space-3);
-  border-top: 1px solid currentColor;
-  color: inherit;
-  font-family: var(--font-sans);
-  font-size: 0.6875rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  opacity: 0.8;
 }
 
-/* ---- Statement ---- */
+.splash-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.75fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: start;
+}
 
 .splash-statement {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: clamp(1rem, 1.8vw, 1.5rem);
-  padding: clamp(0.5rem, 2vw, 2rem) clamp(0.25rem, 1.5vw, 1.5rem);
+  gap: var(--space-5);
+  padding-top: var(--space-3);
 }
 
 .splash-wordmark {
@@ -116,18 +63,17 @@
   color: var(--text-primary);
   font-family: var(--font-display);
   font-size: var(--text-display);
-  overflow-wrap: anywhere;
   font-variation-settings: 'SOFT' 0, 'WONK' 1, 'opsz' 144;
   font-weight: 600;
   letter-spacing: -0.035em;
-  line-height: 0.86;
+  line-height: 0.88;
 }
 
 .splash-tagline {
-  max-width: 33ch;
+  max-width: 40ch;
   color: var(--text-secondary);
   font-family: var(--font-body);
-  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
   line-height: 1.62;
 }
 
@@ -143,147 +89,126 @@
   min-width: 11.5rem;
 }
 
-/* The bare confirmation line. It is a footnote, so it is set like one: small,
-   muted, and separated from the actions by a rule. */
 .splash-footer {
-  max-width: 32ch;
-  margin-top: var(--space-2);
+  max-width: 40ch;
+  margin-top: var(--space-4);
   padding-top: var(--space-4);
   border-top: 1px solid var(--border-subtle);
   color: var(--text-tertiary);
   font-family: var(--font-sans);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   line-height: 1.55;
 }
 
-/* ---- Index panel ---- */
+/* ---- Colophon & Live Ledger ---- */
+
+.splash-colophon {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+}
+
+.splash-plate {
+  margin: 0;
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.splash-plate-art {
+  display: block;
+  width: 100%;
+  max-height: 180px;
+  height: auto;
+  color: var(--accent-primary);
+}
+
+.splash-plate-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-tertiary);
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
 
 .splash-index {
-  display: flex;
-  flex-direction: column;
-  padding: clamp(1.25rem, 2vw, 1.6rem);
-  border-radius: var(--radius-3xl);
+  padding: var(--space-5);
 }
 
 .splash-index-label {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin-bottom: var(--space-4);
+  margin: 0 0 var(--space-3);
+  color: var(--text-tertiary);
   font-family: var(--font-sans);
-  font-size: 0.6875rem;
+  font-size: var(--text-micro);
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  opacity: 0.72;
 }
 
 .splash-index-list {
   display: flex;
   flex-direction: column;
   margin: 0;
-  flex: 1 1 auto;
 }
 
-/* Rows, not cards. The rule between them is what makes four numbers read as one
-   table rather than four floating statistics. */
 .splash-index-list > div {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: var(--space-3) 0;
-  border-bottom: 1px solid currentColor;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .splash-index-list > div:first-child {
-  border-top: 1px solid currentColor;
+  border-top: 1px solid var(--border-default);
 }
 
 .splash-index-list dt {
+  color: var(--text-secondary);
   font-family: var(--font-sans);
-  font-size: 0.75rem;
+  font-size: var(--text-small);
   font-weight: 500;
-  letter-spacing: 0.02em;
-  opacity: 0.82;
 }
 
 .splash-index-list dd {
   margin: 0;
+  color: var(--text-primary);
   font-family: var(--font-display);
-  font-size: 1.6rem;
+  font-size: 1.45rem;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   letter-spacing: -0.02em;
-  line-height: 1;
+  line-height: 1.1;
 }
 
 .splash-index-note {
-  margin-top: var(--space-4);
+  margin: var(--space-4) 0 0;
+  color: var(--text-tertiary);
   font-family: var(--font-sans);
-  font-size: 0.71875rem;
+  font-size: var(--text-micro);
   line-height: 1.5;
-  opacity: 0.7;
 }
 
-/* ==================== Responsive ==================== */
-
-@media (max-width: 1000px) {
-  .splash-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas:
-      'statement plate'
-      'index index';
-  }
-
-  .splash-statement { grid-area: statement; }
-  .splash-plate { grid-area: plate; min-height: 20rem; }
-  .splash-index { grid-area: index; }
-
-  .splash-index-list {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: var(--space-4);
-  }
-
-  .splash-index-list > div {
-    flex: 1 1 8rem;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-2);
-    border-bottom: 0;
-    border-top: 1px solid currentColor;
-    padding-top: var(--space-3);
-  }
-
-  .splash-index-list > div:first-child {
-    border-top: 1px solid currentColor;
+@media (max-width: 900px) {
+  .splash-layout {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 620px) {
   .splash {
     align-items: flex-start;
   }
 
   .splash-edition {
     display: none;
-  }
-
-  .splash-grid {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      'statement'
-      'plate'
-      'index';
-  }
-
-  .splash-statement {
-    padding: 0;
-  }
-
-  .splash-plate {
-    min-height: 17rem;
   }
 
   .splash-actions {
@@ -293,9 +218,5 @@
 
   .splash-actions .vl-btn {
     width: 100%;
-  }
-
-  .splash-index-list > div {
-    flex-basis: calc(50% - var(--space-4));
   }
 }

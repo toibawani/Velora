@@ -20,6 +20,15 @@ function MobileNav({ currentScreen, setScreen, onForgetProfile }) {
   const drawerRef = useRef(null);
   useFocusTrap(isOpen, drawerRef, { onClose: () => setIsOpen(false) });
 
+  // The dashboard draws its own compact header and needs to open this drawer
+  // from it, so the drawer listens for a small same-page event. Without this
+  // the workspace header had no route to the secondary screens on a phone.
+  useEffect(() => {
+    const open = () => setIsOpen(true);
+    window.addEventListener('velora:open-nav', open);
+    return () => window.removeEventListener('velora:open-nav', open);
+  }, []);
+
   // Close nav on escape key
   useEffect(() => {
     const handleEscape = (e) => {

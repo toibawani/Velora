@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import React, { useState, useMemo, useRef, useEffect } from 'react';
-import { ArrowLeft, Search, X, BookOpen, History } from 'lucide-react';
+import { Search, X, BookOpen, History } from 'lucide-react';
+import PageHeader from '../components/ui/PageHeader';
 import HighlightedText from '../components/HighlightedText';
 import { copyText, COPY_OK } from '../utils/clipboard';
 import { buildTermShareUrl } from '../utils/shareLinks';
@@ -270,156 +271,36 @@ function Dictionary({ setScreen, initialTerm = null, onTermOpened }) {
 
   return (
     <div className="dictionary-console">
-      {/* Top Navbar */}
-      <header className="dict-navbar" ref={navbarRef}>
-        <div className="dict-nav-left">
-          <button
-            type="button"
-            className="dict-back-btn"
-            onClick={() => setScreen('universe')}
-            aria-label="Return to knowledge atlas"
-          >
-            <ArrowLeft size={16} /> Atlas
-          </button>
-          <div className="dict-title-col">
-            <p className="vl-kicker vl-kicker--rule">Volume II · A–Z</p>
-            <h1 className="dict-title">Curious Dictionary</h1>
-            <span className="dict-sub">Clear explanations of fundamental concepts, written for genuine understanding</span>
-          </div>
-        </div>
-        <div className="dict-stat-pill">
-          <span className="dict-stat-number">{CURIOUS_TERMS.length}</span>
-          <span className="dict-stat-label">Concepts Index</span>
-          {/* The count that matters more than the size. An absent verified flag
-              means nobody has read the entry against its source, so saying it
-              here is the honest version of a number that otherwise reads as
-              "138 checked". */}
-          <span
-            className="dict-verified-count"
-            title="Entries read back against their listed source, not entries with a source link."
-          >
-            {verifiedTermCount} of {CURIOUS_TERMS.length} checked against source
-          </span>
-        </div>
-      </header>
-
-      <main className="dict-main-layout">
-        {/* Search Bar & Subject Tabs */}
-        <section className="dict-controls-card">
-          <div className="dict-search-wrap">
-            <Search size={18} className="search-icon-svg" />
-            <input
-              type="text"
-              ref={searchRef}
-              className="dict-search-input"
-              placeholder="Search across all subjects (e.g. momentum, cognitive dissonance, entropy, Rawls)..."
-              value={searchQuery}
-              onChange={(e) => {
-                setSearchQuery(e.target.value);
-                if (selectedLetter !== 'ALL') setSelectedLetter('ALL');
-              }}
-              aria-label="Search across all subjects"
-            />
-            {/* The shortcut is invisible otherwise, and a key nobody is told
-                about is a key nobody uses. */}
-            {!searchQuery && (
-              <kbd className="dict-search-kbd" aria-hidden="true">
-                /
-              </kbd>
-            )}
-            {searchQuery && (
-              <button
-                type="button"
-                className="search-clear-btn"
-                onClick={() => setSearchQuery('')}
-                aria-label="Clear search"
+      <div ref={navbarRef}>
+        <PageHeader
+          kicker="Volume II · A–Z"
+          title="Curious Dictionary"
+          subtitle="Clear explanations of fundamental concepts, written for genuine understanding"
+          onBack={() => setScreen('universe')}
+          backLabel="Atlas"
+          actions={
+            <div className="dict-stat-pill">
+              <span className="dict-stat-number">{CURIOUS_TERMS.length}</span>
+              <span className="dict-stat-label">Concepts Index</span>
+              <span
+                className="dict-verified-count"
+                title="Entries read back against their listed source, not entries with a source link."
               >
-                <X size={15} />
-              </button>
-            )}
-          </div>
-
-          {/* Order. A native select rather than another row of pills, because
-              this is a preference about the list and not a filter on it. */}
-          <div className="dict-order-row">
-            <label className="dict-order-label" htmlFor="dict-order">
-              Order
-            </label>
-            <select
-              id="dict-order"
-              className="dict-order-select"
-              value={orderId}
-              onChange={(e) => {
-                setOrderId(e.target.value);
-                setPreference(ORDER_PREFERENCE, e.target.value);
-              }}
-            >
-              {DICTIONARY_ORDERS.map((order) => (
-                <option key={order.id} value={order.id}>
-                  {order.label}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* Subject Pills */}
-          <div className="dict-subject-scroll">
-            {DICTIONARY_SUBJECTS.map((sub) => {
-              const isActive = selectedSubject === sub.id;
-              const count = countTermsBySubject(sub.id);
-              return (
-                <button
-                  key={sub.id}
-                  type="button"
-                  className={`sub-filter-pill ${isActive ? 'active' : ''}`}
-                  onClick={() => {
-                    setSelectedSubject(sub.id);
-                    setSelectedLetter('ALL');
-                  }}
-                  aria-pressed={isActive}
-                >
-                  {sub.name}
-                  <span className="sub-count">{count}</span>
-                </button>
-              );
-            })}
-          </div>
-
-        </section>
-
-        {/* Recently opened. Only while nothing is filtering the list: the strip
-            is a shortcut back to something already read, and it belongs above a
-            list of everything rather than above a search result. */}
-        {recent.length > 0 && !searchQuery && selectedSubject === 'all' && selectedLetter === 'ALL' && (
-          <section className="dict-recent" aria-label="Recently opened">
-            <span className="dict-recent-label">
-              <History size={13} aria-hidden="true" /> Recently opened
-            </span>
-            <div className="dict-recent-chips">
-              {recent.map((term) => (
-                <button
-                  key={term.id}
-                  type="button"
-                  className={`dict-recent-chip ${activeEntryId === term.id ? 'active' : ''}`}
-                  onClick={() => openEntry(term.id)}
-                >
-                  {term.term}
-                </button>
-              ))}
+                {verifiedTermCount} of {CURIOUS_TERMS.length} checked against source
+              </span>
             </div>
-          </section>
-        )}
+          }
+        />
 
-        {/* A-to-Z index. Sits outside the controls card so it can stay put
-            while the list scrolls underneath it. */}
-        <div className="dict-letter-bar">
-          <span className="dict-letter-bar-label">Jump to</span>
-          <div className="alphabet-selector-strip" role="toolbar" aria-label="Alphabetical Jump Bar">
+        {/* Global horizontal A-Z jump strip across all viewports */}
+        <div className="dict-alphabet-strip" role="toolbar" aria-label="Alphabetical Jump Bar">
+          <div className="dict-alphabet-inner">
             <button
               type="button"
-              className={`letter-pill ${selectedLetter === 'ALL' ? 'active' : ''}`}
+              className={`dict-strip-pill ${selectedLetter === 'ALL' ? 'active' : ''}`}
               onClick={() => setSelectedLetter('ALL')}
               aria-pressed={selectedLetter === 'ALL'}
+              aria-label="Filter: All letters"
             >
               All
             </button>
@@ -431,25 +312,162 @@ function Dictionary({ setScreen, initialTerm = null, onTermOpened }) {
                   key={char}
                   type="button"
                   disabled={count === 0}
-                  className={`letter-pill ${isSelected ? 'active' : ''} ${count === 0 ? 'disabled' : ''}`}
+                  className={`dict-strip-pill ${isSelected ? 'active' : ''} ${count === 0 ? 'disabled' : ''}`}
                   onClick={() => setSelectedLetter(char)}
                   aria-pressed={isSelected}
-                  aria-label={`Jump to ${char}, ${count} ${count === 1 ? 'term' : 'terms'}`}
-                  title={count === 0 ? `No terms under ${char}` : `${count} under ${char}`}
+                  aria-label={`Filter by ${char} (${count})`}
                 >
-                  {char}
-                  {count > 0 && <span className="letter-count">{count}</span>}
+                  <span className="dict-strip-char">{char}</span>
+                  {count > 0 && <span className="dict-strip-count">{count}</span>}
                 </button>
               );
             })}
           </div>
-          <span className="dict-result-count" role="status">
-            {filteredTerms.length} {filteredTerms.length === 1 ? 'entry' : 'entries'}
-          </span>
         </div>
+      </div>
 
-        {/* Entries Stream */}
-        <section className="dict-entries-stream" aria-live="polite">
+      <main className="dict-main-layout">
+        <aside className="dict-index-rail" aria-label="Dictionary index and filters">
+          {/* Search Bar & Subject Tabs */}
+          <section className="dict-controls-card">
+            <div className="dict-search-wrap">
+              <Search size={18} className="search-icon-svg" />
+              <input
+                type="text"
+                ref={searchRef}
+                className="dict-search-input"
+                placeholder="Search across all subjects (e.g. momentum, cognitive dissonance, entropy, Rawls)..."
+                value={searchQuery}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  if (selectedLetter !== 'ALL') setSelectedLetter('ALL');
+                }}
+                aria-label="Search across all subjects"
+              />
+              {!searchQuery && (
+                <kbd className="dict-search-kbd" aria-hidden="true">
+                  /
+                </kbd>
+              )}
+              {searchQuery && (
+                <button
+                  type="button"
+                  className="search-clear-btn"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Clear search"
+                >
+                  <X size={15} />
+                </button>
+              )}
+            </div>
+
+            <div className="dict-order-row">
+              <label className="dict-order-label" htmlFor="dict-order">
+                Order
+              </label>
+              <select
+                id="dict-order"
+                className="dict-order-select"
+                value={orderId}
+                onChange={(e) => {
+                  setOrderId(e.target.value);
+                  setPreference(ORDER_PREFERENCE, e.target.value);
+                }}
+              >
+                {DICTIONARY_ORDERS.map((order) => (
+                  <option key={order.id} value={order.id}>
+                    {order.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="dict-subject-scroll">
+              {DICTIONARY_SUBJECTS.map((sub) => {
+                const isActive = selectedSubject === sub.id;
+                const count = countTermsBySubject(sub.id);
+                return (
+                  <button
+                    key={sub.id}
+                    type="button"
+                    className={`sub-filter-pill ${isActive ? 'active' : ''}`}
+                    onClick={() => {
+                      setSelectedSubject(sub.id);
+                      setSelectedLetter('ALL');
+                    }}
+                    aria-pressed={isActive}
+                  >
+                    <span>{sub.name}</span>
+                    <span className="sub-count">{count}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* A-to-Z index */}
+          <div className="dict-letter-bar">
+            <div className="dict-letter-bar-head">
+              <span className="dict-letter-bar-label">Jump to</span>
+              <span className="dict-result-count" role="status">
+                {filteredTerms.length} {filteredTerms.length === 1 ? 'entry' : 'entries'}
+              </span>
+            </div>
+            <div className="alphabet-selector-strip" role="toolbar" aria-label="Alphabetical Jump Bar">
+              <button
+                type="button"
+                className={`letter-pill ${selectedLetter === 'ALL' ? 'active' : ''}`}
+                onClick={() => setSelectedLetter('ALL')}
+                aria-pressed={selectedLetter === 'ALL'}
+              >
+                All
+              </button>
+              {ALPHABET.map((char) => {
+                const count = letterCounts[char] || 0;
+                const isSelected = selectedLetter === char;
+                return (
+                  <button
+                    key={char}
+                    type="button"
+                    disabled={count === 0}
+                    className={`letter-pill ${isSelected ? 'active' : ''} ${count === 0 ? 'disabled' : ''}`}
+                    onClick={() => setSelectedLetter(char)}
+                    aria-pressed={isSelected}
+                    aria-label={`Jump to ${char}, ${count} ${count === 1 ? 'term' : 'terms'}`}
+                    title={count === 0 ? `No terms under ${char}` : `${count} under ${char}`}
+                  >
+                    {char}
+                    {count > 0 && <span className="letter-count">{count}</span>}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </aside>
+
+        <div className="dict-content-col">
+          {recent.length > 0 && !searchQuery && selectedSubject === 'all' && selectedLetter === 'ALL' && (
+            <section className="dict-recent" aria-label="Recently opened">
+              <span className="dict-recent-label">
+                <History size={13} aria-hidden="true" /> Recently opened
+              </span>
+              <div className="dict-recent-chips">
+                {recent.map((term) => (
+                  <button
+                    key={term.id}
+                    type="button"
+                    className={`dict-recent-chip ${activeEntryId === term.id ? 'active' : ''}`}
+                    onClick={() => openEntry(term.id)}
+                  >
+                    {term.term}
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Entries Stream */}
+          <section className="dict-entries-stream" aria-live="polite">
           {filteredTerms.length === 0 ? (
             <div className="dict-empty-state">
               <BookOpen size={36} strokeWidth={1.5} color="var(--color-text-muted)" />
@@ -542,10 +560,11 @@ function Dictionary({ setScreen, initialTerm = null, onTermOpened }) {
                     <div className="entry-title-wrap">
                       <span className="entry-letter-badge">{entry.letter}</span>
                       <div>
-                        {/* The list already narrowed to the matching entries;
-                          * marking the matched characters inside each one is
-                          * what saves the reader hunting for the word in a card
-                          * with three blocks of text on it. */}
+                        <div className="entry-breadcrumb">
+                          <span className="entry-subject-label" data-testid="entry-subject">
+                            {entry.subject.replace('-', ' ')}
+                          </span>
+                        </div>
                         <h2 className="entry-term">
                           <HighlightedText text={entry.term} query={searchQuery} />
                         </h2>
@@ -554,12 +573,6 @@ function Dictionary({ setScreen, initialTerm = null, onTermOpened }) {
                         </p>
                       </div>
                     </div>
-                    <span
-                      className={`entry-domain-badge domain-${entry.subject}`}
-                      data-testid="entry-subject"
-                    >
-                      {entry.subject.replace('-', ' ')}
-                    </span>
                   </div>
 
                   <div className="entry-body-content">
@@ -567,7 +580,7 @@ function Dictionary({ setScreen, initialTerm = null, onTermOpened }) {
 
                     {entry.example && (
                       <div className="entry-analogy-box">
-                        <span className="analogy-label">Concrete Example:</span>
+                        <span className="analogy-label">Example</span>
                         <p className="analogy-text">{entry.example}</p>
                       </div>
                     )}
@@ -656,6 +669,7 @@ function Dictionary({ setScreen, initialTerm = null, onTermOpened }) {
             })
           )}
         </section>
+        </div>
       </main>
     </div>
   );

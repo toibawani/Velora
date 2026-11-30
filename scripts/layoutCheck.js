@@ -239,7 +239,17 @@ const openLesson = async (page, lesson) => {
   if (!onAtlas) return false;
   await new Promise((r) => setTimeout(r, 800));
   const clicked = await page.evaluate(() => {
-    const resume = document.querySelector('.uh-card-resume');
+    // The atlas is two views now: Today leads with the day's card, and the
+    // resume control sits in its own quiet section. The check still opens the
+    // lesson through the app's own control rather than by calling React.
+    //
+    // It is addressed by `data-testid` and not by class name. The selector used
+    // to be `.rh-resume`, and the home rebuild renamed that section to
+    // `dash-resume` without touching this file, so the audit reported "resume
+    // card not found" for both subjects at both widths while the card was on
+    // screen. A testid is a contract; a class name is a styling detail that is
+    // free to change.
+    const resume = document.querySelector('[data-testid="home-resume"] button');
     if (!resume) return false;
     resume.click();
     return true;
