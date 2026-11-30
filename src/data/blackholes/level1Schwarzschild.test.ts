@@ -24,6 +24,17 @@ const schwarzschildRadiusKm = (solarMasses: number) =>
   (2 * G * solarMasses * SOLAR_MASS_KG) / (C * C) / 1000;
 
 /**
+ * The same formula with the speed of light passed in, so the guard below can
+ * compute what a wrong constant would produce without changing the one the
+ * level data is checked against.
+ */
+const radiusKmAt = (solarMasses: number, c: number) =>
+  (2 * G * solarMasses * SOLAR_MASS_KG) / (c * c) / 1000;
+
+/** The approximation the exact constant replaced: 3 × 10^7 m/s, not 2.998 × 10^8. */
+const APPROX_C = 3e7;
+
+/**
  * Within 1% of `expected`.
  *
  * A relative tolerance rather than toBeCloseTo, because these values span nine
@@ -42,6 +53,20 @@ const expectWithin = (actual: number, expected: number) => {
 const level1Text = LEVEL_1.entries!.map((entry) => `${entry.name} ${entry.deeper} ${entry.matters}`).join(' ');
 
 describe('the Schwarzschild radius table in Level 1', () => {
+  test('uses the exact speed of light, not the 3e7 approximation', () => {
+    // c = 299792458 m/s is exact by definition of the metre. The approximation
+    // 3e7 is 100.07x too small, so 2GM/c^2 comes out 100.14x too large: 294.9
+    // km instead of 2.953 km for one solar mass. That is the failure this file
+    // exists to catch, so it is asserted directly rather than left implicit in
+    // the rounded comparisons below.
+    expect(C).toBe(299792458);
+    const exact = radiusKmAt(1, C);
+    const approximate = radiusKmAt(1, APPROX_C);
+    expect(approximate / exact).toBeGreaterThan(99);
+    expect(approximate / exact).toBeLessThan(101);
+    expectWithin(exact, 2.95);
+  });
+
   test('one solar mass gives about 3 km', () => {
     expectWithin(schwarzschildRadiusKm(1), 2.95);
     // The text says "about 3 km" for one solar mass.
