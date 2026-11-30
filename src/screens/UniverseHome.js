@@ -576,14 +576,12 @@ function UniverseHome({
         <nav className="uh-sidebar-nav" aria-label="Primary navigation">
           {PRIMARY_SCREENS.map((item) => {
             const Icon = item.icon;
-            const isHere = item.id === 'universe';
             return (
               <button
                 type="button"
                 key={item.id}
-                className={`uh-nav-item ${isHere ? 'active' : ''}`}
+                className="uh-nav-item"
                 onClick={() => setScreen(item.id)}
-                aria-current={isHere ? 'page' : undefined}
               >
                 <Icon size={17} strokeWidth={1.7} aria-hidden="true" />
                 <span className="uh-nav-label">{item.label}</span>
@@ -592,12 +590,14 @@ function UniverseHome({
           })}
         </nav>
 
-        {/* The intellectual destinations live one level below the daily nav.
-            Velora Minds was reachable only from the drawer and a card near the
-            bottom of the page, which is why the bots were easy to miss. */}
+        {/* One level below the doors: the long-form library, which has no tab of
+            its own. Minds and Simulate were listed here too, so once they became
+            doors the sidebar showed each of them twice - once in the bar order
+            above and once in this group. A shortcut that duplicates a door is
+            not a shortcut. */}
         <nav className="uh-sidebar-nav uh-sidebar-more" aria-label="The library">
           <p className="uh-nav-group">The library</p>
-          {SCREENS.filter((item) => ['dialogues', 'dossiers', 'lab'].includes(item.id)).map((item) => {
+          {SCREENS.filter((item) => ['dossiers', 'account'].includes(item.id)).map((item) => {
             const Icon = item.icon;
             return (
               <button
@@ -607,7 +607,7 @@ function UniverseHome({
                 onClick={() => setScreen(item.id)}
               >
                 <Icon size={17} strokeWidth={1.7} aria-hidden="true" />
-                <span className="uh-nav-label">{item.id === 'dialogues' ? 'Minds' : item.label}</span>
+                <span className="uh-nav-label">{item.label}</span>
               </button>
             );
           })}

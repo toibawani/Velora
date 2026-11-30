@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { Target, Type, Link2, FileText, Puzzle, Orbit, Clock, ArrowRight, Brain, Zap } from 'lucide-react';
+import { Target, Type, Link2, FileText, Puzzle, Orbit, Clock, ArrowRight, Brain } from 'lucide-react';
 import FlowStateGame from '../components/FlowStateGame';
 import ConceptScrabble from '../games/ConceptScrabble';
 import QuantumQuiz from '../games/QuantumQuiz';
@@ -9,7 +9,6 @@ import KnowledgeChain from '../games/KnowledgeChain';
 import WordPuzzle from '../games/WordPuzzle';
 import RelativityLab from '../components/RelativityLab';
 import BrainGames, { BRAIN_GAMES } from '../components/BrainGames';
-import PhysicsSimulations, { PHYSICS_SIMULATIONS } from '../components/PhysicsSimulations';
 // The decks themselves, so each card can say how much there is to do and that
 // number cannot drift from the game it describes. The descriptions above used
 // to carry the counts in prose, and one of them still claimed ten questions
@@ -104,11 +103,16 @@ export const CLASSIC_GAMES = [
 // Every game the hub can open, counted from the arrays it renders. The README
 // and scripts/by-the-numbers.js read the same two exports, so the number cannot
 // say 5 in one place and 8 in another.
-export const TOTAL_SIMULATIONS =
-  PHYSICS_SIMULATIONS.length + CLASSIC_GAMES.filter((game) => game.type === 'simulation').length;
-
+//
+// The simulation count that sat beside this one is gone. The hub used to have a
+// room for the five interactive simulations, so the figure described what was
+// "on this screen"; it is a laboratory rather than a game, it lives behind the
+// Simulate door now, and a sentence counting it here would be advertising a
+// room that no longer exists. scripts/by-the-numbers.js still counts the
+// simulations from their source, so the app-wide total is not lost.
+//
 // Relativity Lab sits in the classic grid and is a simulation, so it is
-// subtracted here and counted in TOTAL_SIMULATIONS instead.
+// subtracted here rather than inflating the game count.
 export const TOTAL_GAMES =
   CLASSIC_GAMES.filter((game) => game.type !== 'simulation').length + BRAIN_GAMES.length;
 
@@ -129,12 +133,16 @@ export const TOTAL_PROMPTS =
  * Offers both classic interactive modes and distraction-free Flow State learning
  * sessions tailored for deep conceptual mastery.
  */
-GameHub.propTypes = { setScreen: PropTypes.shape({"setScreen": PropTypes.func}), initialTab: PropTypes.string,
+GameHub.propTypes = { setScreen: PropTypes.shape({"setScreen": PropTypes.func}),
   initialGame: PropTypes.string,
   onGameOpened: PropTypes.func };
 
-function GameHub({ setScreen, initialTab = 'classic', initialGame = null, onGameOpened }) {
-  const [hubTab, setHubTab] = useState(initialTab); // 'brain' | 'sims' | 'classic'
+function GameHub({ setScreen, initialGame = null, onGameOpened }) {
+  // Two rooms: brain games and concept puzzles. Simulations were a third, which
+  // made Play a second door into a laboratory the Simulate tab already owns.
+  // The room is gone, so the state has no 'sims' value to hold and the prop that
+  // could open the hub on it is gone with it.
+  const [hubTab, setHubTab] = useState('classic'); // 'brain' | 'classic'
   const [selectedGame, setSelectedGame] = useState(initialGame || null);
   const cardRefs = useRef([]);
 
@@ -307,19 +315,6 @@ function GameHub({ setScreen, initialTab = 'classic', initialGame = null, onGame
     return gameMap[selectedGame] || <FlowStateGame gameName={activeGameConfig.name} onBack={() => setSelectedGame(null)} />;
   }
 
-  // The laboratory is a screen of its own, not a tab inside the games header.
-  // Two headers stacked at 375 pushed the experiment below the fold and cut
-  // the index rail off mid-word, so the lab now draws its own masthead and the
-  // games chrome steps out of the way.
-  if (hubTab === 'sims') {
-    return (
-      <PhysicsSimulations
-        onBack={() => setHubTab('classic')}
-        backLabel="Back to the games room"
-      />
-    );
-  }
-
   return (
     <div className="games-hub-new">
       {/* Header */}
@@ -334,7 +329,6 @@ function GameHub({ setScreen, initialTab = 'classic', initialGame = null, onGame
         <nav className="games-hub-tabs" aria-label="Games rooms">
           {[
             { id: 'brain', label: 'Brain games', icon: Brain },
-            { id: 'sims', label: 'Physics simulations', icon: Zap },
             { id: 'classic', label: 'Concept puzzles', icon: Puzzle },
           ].map((room) => {
             const RoomIcon = room.icon;
@@ -393,9 +387,8 @@ function GameHub({ setScreen, initialTab = 'classic', initialGame = null, onGame
               rankings, no other players, nothing to sign up for.
             </p>
             <p className="games-hero-meta">
-              {TOTAL_GAMES} games and {TOTAL_SIMULATIONS} simulations, holding{' '}
-              {TOTAL_PROMPTS} questions, chains, terms and puzzles between them.
-              Counted from the lists on this screen.
+              {TOTAL_GAMES} games, holding {TOTAL_PROMPTS} questions, chains, terms and puzzles
+              between them. Counted from the lists in this room.
             </p>
           </section>
 

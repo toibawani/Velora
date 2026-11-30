@@ -1,9 +1,6 @@
 /**
- * VELORA navigation registry
- * Screen definitions and navigation helpers
- */
-/**
- * Every top-level screen, in one list, with the places it can be reached from.
+ * VELORA navigation registry: every top-level screen, in one list, with the
+ * places it can be reached from.
  *
  * There used to be four separate item lists - the bottom bar, the mobile
  * drawer, the header on the atlas, and the command palette - written out
@@ -76,7 +73,7 @@ export const SCREENS = [
   {
     id: 'lab',
     label: 'Simulate',
-    drawerLabel: 'The Lab',
+    drawerLabel: 'Simulate',
     description: 'Four numerical experiments with live parameters, equations and stated limits',
     icon: Microscope,
     primary: true,
@@ -92,7 +89,7 @@ export const SCREENS = [
   {
     id: 'games',
     label: 'Play',
-    drawerLabel: 'Flow Games',
+    drawerLabel: 'Play',
     description: 'Short question-first games over what you have read',
     icon: Gamepad2,
     primary: true,
@@ -179,11 +176,9 @@ export const SCREENS = [
  * the bar is ordered for use: what you can do, then the reference shelf. A test
  * asserts the flagged screens are exactly these five, so the two cannot drift.
  */
-const BAR_ORDER = ['learn', 'dialogues', 'dictionary', 'games', 'lab'];
+export const BAR_SCREEN_IDS = ['learn', 'dialogues', 'dictionary', 'games', 'lab'];
 
-export const BAR_SCREEN_IDS = BAR_ORDER;
-
-export const PRIMARY_SCREENS = BAR_ORDER.map((id) => SCREENS.find((screen) => screen.id === id)).filter(
+export const PRIMARY_SCREENS = BAR_SCREEN_IDS.map((id) => SCREENS.find((screen) => screen.id === id)).filter(
   (screen) => Boolean(screen)
 );
 

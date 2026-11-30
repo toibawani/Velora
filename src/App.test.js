@@ -157,6 +157,6 @@ describe('focus on route change', () => {
     // control that is in the bar for everyone.
     fireEvent.click(bottomBarButton('Play'));
     await settle();
-    expect(screen.getByLabelText('Flow games')).toHaveFocus();
+    expect(screen.getByLabelText('Play')).toHaveFocus();
   });
 });

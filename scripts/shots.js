@@ -88,6 +88,31 @@ const clickText = (page, re) =>
 
 const settle = (ms = 900) => new Promise((r) => setTimeout(r, ms));
 
+/**
+ * Return to the atlas, which is the root rather than a bar tab.
+ *
+ * This used to click an 'Atlas' label in the bottom bar. The bar became the five
+ * doors and 'Atlas' is now the drawer's Home entry, so the click matched
+ * nothing and the shots after it were taken wherever the previous step left the
+ * page. The drawer is opened through the app's own event, the same way
+ * scripts/layoutCheck.js does it.
+ */
+const goHome = async (page) => {
+  await page.evaluate(() => window.dispatchEvent(new Event('velora:open-nav')));
+  await settle(400);
+  const found = await page.evaluate(() => {
+    const drawer = document.querySelector('.mobile-nav');
+    const home = drawer
+      ? [...drawer.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Home')
+      : null;
+    if (!home) return false;
+    home.click();
+    return true;
+  });
+  if (!found) console.error('Home was not in the drawer; the next shot is not the atlas');
+  return found;
+};
+
 const main = async () => {
   const themeArg = process.argv.indexOf('--theme');
   const theme = themeArg === -1 ? null : process.argv[themeArg + 1];
@@ -130,10 +155,10 @@ const main = async () => {
     await shot('home');
     await clickNav(page, 'Learn'); await shot('learn');
     await clickNav(page, 'Dictionary'); await shot('dictionary');
-    await clickNav(page, 'Flow'); await shot('games');
+    await clickNav(page, 'Play'); await shot('games');
 
     // The Atlas index lives on Home; scroll it into view for a dedicated shot.
-    await clickNav(page, 'Atlas');
+    await goHome(page);
     await page.evaluate(() => {
       document.getElementById('knowledge-atlas')?.scrollIntoView();
     });
@@ -161,7 +186,7 @@ const main = async () => {
     }
 
     // Settings, reached through the drawer (MobileNav), not the bottom bar.
-    await clickNav(page, 'Atlas');
+    await goHome(page);
     await page.evaluate(() => {
       document.querySelector('.mobile-nav-toggle')?.click();
     });
@@ -180,7 +205,7 @@ const main = async () => {
     // The share modal, opened by finishing a game (Concept Check) and tapping
     // Share Milestone on the completion screen. The flow is start -> Begin Flow
     // Session -> Complete Early (skips the quiz) -> complete -> Share Milestone.
-    await clickNav(page, 'Flow');
+    await clickNav(page, 'Play');
     await settle();
     if (await clickText(page, /Concept Check/)) {
       await settle(700);

@@ -9,17 +9,33 @@ import { CHAINS } from '../games/KnowledgeChain';
 import { recordGameResult } from '../utils/gameResults';
 
 describe('the games room chrome', () => {
-  test('names the three rooms once each, with one current room', () => {
+  test('names the two rooms once each, with one current room', () => {
     render(<GameHub setScreen={() => {}} />);
 
     const nav = screen.getByRole('navigation', { name: /games rooms/i });
     const rooms = within(nav).getAllByRole('button');
     expect(rooms.map((room) => room.textContent.trim())).toEqual([
       'Brain games',
-      'Physics simulations',
       'Concept puzzles',
     ]);
     expect(rooms.filter((room) => room.getAttribute('aria-current') === 'page')).toHaveLength(1);
+  });
+
+  /*
+   * Play and Simulate were two doors into a laboratory.
+   *
+   * The hub carried a third room, "Physics simulations", which opened the same
+   * kind of page the Simulate tab opens. Two tabs leading to a laboratory made
+   * the bar ambiguous and left the simulations with two homes. This asserts the
+   * room is gone, so it cannot come back as a quiet convenience.
+   */
+  test('the games room offers no way into the simulations', () => {
+    render(<GameHub setScreen={() => {}} />);
+
+    const nav = screen.getByRole('navigation', { name: /games rooms/i });
+    expect(within(nav).queryByRole('button', { name: /simulat/i })).toBeNull();
+    // And nothing else in the room names them either.
+    expect(screen.queryByText(/physics simulations/i)).toBeNull();
   });
 
   // `color="--text-secondary"` is a token name, not a colour, so every card

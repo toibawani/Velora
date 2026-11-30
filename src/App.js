@@ -56,13 +56,13 @@ const ROUTE_LABELS = {
   community: 'Question desk',
   analytics: 'Your progress',
   dictionary: 'Curious Dictionary',
-  games: 'Flow games',
+  games: 'Play',
   journey: 'Your journey',
   roadmap: 'Roadmap',
   settings: 'Settings',
   tasks: 'Next up',
   dossiers: 'Dossiers',
-  lab: 'The Lab',
+  lab: 'Simulate',
   dialogues: 'Velora Minds',
   privacy: 'Privacy',
   terms: 'Terms of Service',
@@ -225,8 +225,12 @@ function App() {
 
   // A game request handed to the games hub by a lesson. Lets a lesson point at
   // its related game instead of only at the games screen in general.
-  const openGame = (gameId, tab = 'classic') => {
-    setGameRequest({ gameId, tab });
+  //
+  // There used to be a second argument naming a room to open first. It only ever
+  // carried 'classic', and the room it could have named - simulations - is no
+  // longer part of the hub, so the parameter went with the room.
+  const openGame = (gameId) => {
+    setGameRequest({ gameId });
     setScreen('games');
   };
 
@@ -354,7 +358,6 @@ function App() {
           <GameHubScreen
             setScreen={setScreen}
             initialGame={gameRequest?.gameId}
-            initialTab={gameRequest?.tab}
             onGameOpened={clearGameRequest}
           />
         )}
