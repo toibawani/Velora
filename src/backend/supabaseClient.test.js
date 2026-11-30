@@ -1,5 +1,6 @@
-import { backendEnabled, supabase } from './supabaseClient';
-
+// The module is loaded through require() below so each test can reset it with a
+// fresh environment; the named imports here would be the pre-reset bindings and
+// were never read, which lint:all counts as two unused-variable warnings.
 const originalUrl = process.env.REACT_APP_SUPABASE_URL;
 const originalKey = process.env.REACT_APP_SUPABASE_ANON_KEY;
 
