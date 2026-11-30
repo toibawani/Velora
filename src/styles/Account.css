@@ -1,0 +1,118 @@
+/**
+ * Account screen.
+ *
+ * A document column with the account controls inside it, not a settings grid.
+ * Every value here is an existing token, so the contrast gate covers it and no
+ * new colour enters the system.
+ */
+
+.acct-screen {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.acct-main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 2.5rem) clamp(4rem, 8vw, 6rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.acct-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.acct-kicker {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.acct-head h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5vw, 3rem);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+}
+
+.acct-standfirst {
+  margin: 0;
+  max-width: var(--measure);
+  font-family: var(--font-reading);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.acct-meta {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  color: var(--text-tertiary);
+}
+
+.acct-setup {
+  padding: var(--space-5);
+  border: 1px solid var(--border-default);
+  border-left: 3px solid var(--accent-primary);
+  background: var(--bg-secondary);
+}
+
+.acct-setup h2,
+.acct-read h2 {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  line-height: 1.2;
+}
+
+.acct-setup p,
+.acct-read p {
+  margin: 0 0 var(--space-3);
+  max-width: var(--measure);
+  font-family: var(--font-reading);
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+}
+
+.acct-setup code,
+.acct-read code {
+  padding: 1px 5px;
+  border-radius: var(--radius-xs);
+  background: var(--wash);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+.acct-read {
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.acct-link {
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  color: var(--accent-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.acct-link:hover,
+.acct-link:focus-visible {
+  color: var(--accent-primary-hover);
+}
