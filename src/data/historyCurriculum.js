@@ -80,12 +80,16 @@ export const HISTORY_CURRICULUM = {
         ]
       },
       { id: 'modern-era', title: 'Modern Era', kicker: 'The story is still being written', minutes: 15,
-        story: 'Wars, independence movements, electricity, computing, and the internet changed ordinary life, while questions about power returned in new forms.',
+        story: 'Wars, independence movements, electricity, computing and the internet changed ordinary life, while questions about power returned in new forms: who controls the network, who owns the data, who decides the border.',
         sections: [
           { heading: 'World wars', body: 'The world wars were shaped by nationalism, imperial rivalry, industrial capacity, and political decisions. Consequences included redrawn borders, new international institutions, and civilian suffering that changed political memory.' },
           { heading: 'Decolonization', body: 'Colonial rule shaped economies, languages, borders, and identities. Independence movements were led by organisers, soldiers, students, workers, women, and communities. Independence won the flag and the seat at the United Nations, but the borders, currencies and debts were mostly drawn by the departing power.' },
-          { heading: 'Technology and globalization', body: 'Electricity, computing, and the internet made communication and commerce faster. Globalisation can spread medicine, knowledge, and opportunity while increasing dependency and pressure on cultures and ecosystems.' }
-        ], connections: ['War redraws political maps.', 'Technology changes the scale of connection.', 'Globalisation joins economies and ecosystems.'], uncertainty: 'The recent past is contested because records are uneven and consequences continue today.',career: 'Policy, journalism, software, international relations, climate work, and education read change without flattening it.',
+          { heading: 'Technology and globalization', body: 'Electricity, computing and the internet made communication and commerce faster, and the same networks that spread medicine and knowledge also spread dependency and pressure on cultures and ecosystems.' },
+          { heading: 'The one idea', body: 'The modern era is still being written: wars, independence and technology changed ordinary life, while questions about power returned in new forms.' },
+          { heading: 'Worked example', body: 'The United Nations was founded in 1945 with 51 members and now has 193. It was built to prevent another world war, and it has not prevented all of them, but it has given small states a voice they did not have before.' },
+          { heading: 'Common mistake', body: 'People think decolonisation ended in the 1960s. It did not: the borders, currencies and debts were mostly drawn by the departing power, and the process is still unfinished.' },
+          { heading: 'Remember it', body: 'Power returns in new forms. Three checks: (1) What shaped the two world wars? (2) Why is decolonisation unfinished? (3) Explain to a friend why the recent past is harder to write than the distant past.' }
+        ], connections: ['War redraws political maps.', 'Technology changes the scale of connection.', 'Globalisation joins economies and ecosystems.'], uncertainty: 'The recent past is contested because records are uneven, consequences continue today, and the people who lived it are still arguing about what happened.',career: 'Policy, journalism, software, international relations, climate work, and education read change without flattening it.',
         sources: [
           { label: 'United Nations, History of the United Nations', url: 'https://www.un.org/en/about-us/history-of-the-un' },
           { label: 'United Nations, Decolonization', url: 'https://www.un.org/en/global-issues/decolonization' }
