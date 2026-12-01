@@ -91,6 +91,25 @@ const signIn = async (page, port) => {
   await wait(1000);
 };
 
+/** The topic ledger and its search are the atlas screen, a drawer destination. */
+const openTheAtlas = async (page) => {
+  await page.evaluate(() => {
+    const toggle = document.querySelector('.mobile-nav-toggle');
+    if (toggle) toggle.click();
+  });
+  await wait(500);
+  const ok = await page.evaluate(() => {
+    const item = [...document.querySelectorAll('.mobile-nav-item')].find(
+      (b) => b.textContent.trim() === 'The atlas'
+    );
+    if (!item) return false;
+    item.click();
+    return true;
+  });
+  await wait(1400);
+  return ok;
+};
+
 (async () => {
   const server = await serve(ROOT);
   const port = server.address().port;
@@ -102,9 +121,13 @@ const signIn = async (page, port) => {
   page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
   await signIn(page, port);
 
-  // Reach the black hole masterclass through the Atlas, the new path. A
+  // Reach the black hole masterclass through the atlas, the new path. A
   // search result opens the deep read on its own now: the preview panel and
   // its second button were removed with the one-page index.
+  if (!(await openTheAtlas(page))) {
+    console.error('Could not open the atlas from the drawer');
+    process.exit(1);
+  }
   await page.type('#curriculum-search', 'Black Holes', { delay: 15 });
   await new Promise(r => setTimeout(r, 600));
   await page.evaluate(() => {
