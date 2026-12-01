@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { KNOWLEDGE_FIELDS, KNOWLEDGE_STATS } from '../data/knowledgeFields';
 import { resolveAtlasTopic } from '../data/atlasResolution';
+import { domainForDiscipline } from '../data/domains';
 import { PRIMARY_SCREENS, SCREENS } from '../navigation';
 import { trackEvent } from '../utils/analytics';
 import { trackTopicOpened } from '../utils/siteAnalytics';
@@ -145,6 +146,7 @@ function ProgressRing({ percent = 0, label }) {
 function Atlas({
   user,
   setScreen,
+  onOpenDomain,
   setSelectedSubject,
   onOpenLesson,
   onOpenDeepRead,
@@ -1084,6 +1086,15 @@ function Atlas({
                   <div className="shelf-topics-tag">DISCIPLINE</div>
                   <h2>{activeDiscipline.name}</h2>
                   <p>{activeDiscipline.description}</p>
+                  {domainForDiscipline(activeDiscipline.id) && (
+                    <button
+                      type="button"
+                      className="shelf-open-domain"
+                      onClick={() => onOpenDomain?.(domainForDiscipline(activeDiscipline.id).id)}
+                    >
+                      Open the {activeDiscipline.name} page →
+                    </button>
+                  )}
                 </header>
 
                 {activeDiscipline.modules.map((moduleItem) => (

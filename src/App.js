@@ -23,6 +23,7 @@ import { initSync } from './backend/sync';
 const UniverseHome = lazy(() => import('./screens/UniverseHome'));
 const LandingPage = lazy(() => import('./screens/LandingPage'));
 const AtlasScreen = lazy(() => import('./screens/Atlas'));
+const DomainScreen = lazy(() => import('./screens/Domain'));
 const LearnScreen = lazy(() => import('./screens/Learn'));
 const CommunityScreen = lazy(() => import('./screens/Community'));
 const AnalyticsScreen = lazy(() => import('./screens/Analytics'));
@@ -54,6 +55,7 @@ function ScreenLoader() {
 const ROUTE_LABELS = {
   universe: 'Your atlas',
   atlas: 'The atlas',
+  domain: 'Domain page',
   learn: 'Learn',
   community: 'Question desk',
   analytics: 'Your progress',
@@ -165,6 +167,9 @@ function App() {
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [keyboardHelpOpen, setKeyboardHelpOpen] = useState(false);
   const [topicRequest, setTopicRequest] = useState(null);
+  // Which domain page is open. A detail route, like a lesson: it is reached from
+  // the atlas rather than from the bar, so nothing iterates it as a destination.
+  const [domainRequest, setDomainRequest] = useState('physics');
   // Which dictionary entry was asked for, if any.
   const [termRequest, setTermRequest] = useState(null);
   // Which level a deep read should open on, when the topic that was tapped names
@@ -315,6 +320,20 @@ function App() {
             onOpenLesson={openLesson}
             onOpenDeepRead={openDeepRead}
             showToast={showToast}
+            onOpenDomain={(id) => {
+              setDomainRequest(id);
+              setScreen('domain');
+            }}
+          />
+        )}
+
+        {screen === 'domain' && user && (
+          <DomainScreen
+            domainId={domainRequest}
+            setScreen={setScreen}
+            setSelectedSubject={setSelectedSubject}
+            onOpenLesson={openLesson}
+            onOpenDeepRead={openDeepRead}
           />
         )}
 

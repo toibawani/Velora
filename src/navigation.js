@@ -44,6 +44,7 @@ import {
   Library,
   Microscope,
   Network,
+  Atom,
 } from 'lucide-react';
 
 export const SCREENS = [
@@ -61,6 +62,14 @@ export const SCREENS = [
     drawerLabel: 'The atlas',
     description: 'Every field, its disciplines, and all 572 topics, written or not yet',
     icon: Network,
+    primary: false,
+  },
+  {
+    id: 'domain',
+    label: 'Physics',
+    drawerLabel: 'Physics',
+    description: 'A subject page: what the field is, where to start, what is still argued',
+    icon: Atom,
     primary: false,
   },
   {

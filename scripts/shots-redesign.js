@@ -110,14 +110,41 @@ const clickText = (page, src) =>
     return true;
   }, src);
 
-const walk = async (page) => {
-  if (SCREEN === 'home') return true;
+const walk = async (page, screen = SCREEN) => {
+  if (screen === 'home') return true;
   if (SCREEN === 'learn') return clickBar(page, 'Learn');
-  if (SCREEN === 'lab') return clickBar(page, 'Simulate');
+  if (screen === 'lab') return clickBar(page, 'Simulate');
   if (SCREEN === 'lab-mechanics') {
     if (!(await clickBar(page, 'Simulate'))) return false;
     await settle(900);
     return clickText(page, 'open the mechanics lab');
+  }
+  if (screen === 'atlas') {
+    await page.evaluate(() => document.querySelector('.mobile-nav-toggle')?.click());
+    await settle(500);
+    const opened = await page.evaluate(() => {
+      const item = [...document.querySelectorAll('.mobile-nav-item')].find(
+        (b) => b.textContent.trim() === 'The atlas'
+      );
+      if (!item) return false;
+      item.click();
+      return true;
+    });
+    await settle(1400);
+    return opened;
+  }
+  if (SCREEN === 'domain') {
+    if (!(await walk(page, 'atlas'))) return false;
+    const opened = await page.evaluate(() => {
+      const link = [...document.querySelectorAll('button')].find((b) =>
+        /^Open the Physics page/.test(b.textContent.trim())
+      );
+      if (!link) return false;
+      link.click();
+      return true;
+    });
+    await settle(1400);
+    return opened;
   }
   throw new Error(`unknown --screen ${SCREEN}`);
 };
@@ -155,7 +182,7 @@ const main = async () => {
     // The whole first screen at 1440; the first viewport at 375, because a
     // full-page shot there draws the fixed bottom bar across the middle of the
     // page and makes a working screen look broken.
-    const fullPage = SCREEN === 'home' && width === 1440;
+    const fullPage = width === 1440;
     await page.screenshot({ path: path.join(OUT, `${LABEL}-${width}.png`), fullPage });
     console.log(`wrote ${path.join(OUT, `${LABEL}-${width}.png`)} at ${width}px`);
     await page.close();

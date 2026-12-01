@@ -1875,6 +1875,23 @@
   letter-spacing: -0.022em;
 }
 
+.shelf-open-domain {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent);
+  font-family: var(--font-sans);
+  font-size: var(--text-ui);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
 .shelf-topics-head p {
   margin: 8px 0 0;
   color: var(--text-secondary);
