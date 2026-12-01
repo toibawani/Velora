@@ -414,3 +414,58 @@
     font-size: 2.8em;
   }
 }
+
+/* ---- The masthead at phone width ------------------------------------------
+   The three actions keep their words at desktop and lose them here. Written
+   out, "Rabbit Hole", "Save for review" and "Share" plus the back button need
+   more than 375 pixels, so the header wrapped onto three rows and pushed the
+   lesson itself below the fold. As icons they fit one row with the back button
+   still spelled out, and every one of them still announces its name.
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  .lesson-reader-header {
+    flex-wrap: nowrap;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .lesson-header-center {
+    display: none;
+  }
+
+  .lesson-reader-header .lesson-reader-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-width: 0;
+    margin-left: auto;
+  }
+
+  .lesson-reader-header .rabbit-hole-trigger-btn,
+  .lesson-reader-header .lesson-save-btn,
+  .lesson-reader-header .lesson-share-btn {
+    width: 40px;
+    min-height: 40px;
+    padding: 0;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .lesson-action-label {
+    display: none;
+  }
+}
+
+/* Below 480 the drop cap is a stair the paragraph climbs over: the first line
+   starts 90 pixels in and the next four are ragged beside it. The paragraph
+   reads better flush left at that width than decorated. */
+@media (max-width: 480px) {
+  .lesson-story p::first-letter {
+    font-size: 1em;
+    float: none;
+    margin: 0;
+    color: inherit;
+    line-height: inherit;
+  }
+}

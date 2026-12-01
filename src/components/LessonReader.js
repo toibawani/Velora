@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Link2, Compass, BriefcaseBusiness, CircleHelp, Users, CalendarClock, Sparkles, Zap, Share2, Check } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Link2, Compass, BriefcaseBusiness, CircleHelp, Users, CalendarClock, Sparkles, Zap, Share2, Check, Bookmark } from 'lucide-react';
 import PeerExplanations from './PeerExplanations';
 import ConceptMap from './ConceptMap';
 import SmartReviewPlanner from './SmartReviewPlanner';
@@ -163,9 +163,17 @@ function LessonReader({ topic, subject, onBack, showToast, onOpenDialogue, onOpe
             onClick={() => setRabbitHoleOpen(true)}
             aria-label="Open Rabbit Hole Mode"
           >
-            <Sparkles size={14} aria-hidden="true" /> Rabbit Hole
+            <Sparkles size={14} aria-hidden="true" />
+            <span className="lesson-action-label">Rabbit Hole</span>
           </button>
-          <button className={`lesson-save-btn ${saved ? 'saved' : ''}`} onClick={toggleSaved}>{saved ? 'Saved' : 'Save for review'}</button>
+          <button
+            className={`lesson-save-btn ${saved ? 'saved' : ''}`}
+            onClick={toggleSaved}
+            aria-label={saved ? 'Saved for review' : 'Save for review'}
+          >
+            <Bookmark size={14} aria-hidden="true" />
+            <span className="lesson-action-label">{saved ? 'Saved' : 'Save for review'}</span>
+          </button>
           <button
             type="button"
             className={`lesson-share-btn ${copiedLink ? 'copied' : ''}`}
@@ -173,7 +181,7 @@ function LessonReader({ topic, subject, onBack, showToast, onOpenDialogue, onOpe
             aria-label="Copy a link to this lesson"
           >
             {copiedLink ? <Check size={14} aria-hidden="true" /> : <Share2 size={14} aria-hidden="true" />}
-            {copiedLink ? 'Link copied' : 'Share'}
+            <span className="lesson-action-label">{copiedLink ? 'Link copied' : 'Share'}</span>
           </button>
         </div>
         {/* Subtle reading progress rail at bottom of header */}

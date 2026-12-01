@@ -31,7 +31,7 @@
   }
 
   /* Add padding bottom to pages so content is not obscured by bottom bar */
-  body, .universe-home, .learn-container, .analytics-page-root, .games-hub-new, .community-page {
+  body, .universe-home, .learn-container, .analytics-page-root, .games-hub-new, .community-page, .lesson-reader-main {
     padding-bottom: var(--space-16) !important;
   }
 }

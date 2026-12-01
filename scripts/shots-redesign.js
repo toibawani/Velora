@@ -13,7 +13,7 @@
  *   --url    base URL of a running dev server (default http://localhost:3111)
  *   --out    output directory (default docs/redesign)
  *   --label  file prefix, e.g. home-before
- *   --screen home | lab | lab-mechanics | learn | home-atlas
+ *   --screen home | lab | lab-mechanics | learn | lesson | atlas | domain
  */
 const fs = require('fs');
 const path = require('path');
@@ -112,6 +112,21 @@ const clickText = (page, src) =>
 
 const walk = async (page, screen = SCREEN) => {
   if (screen === 'home') return true;
+  // The reader itself: Learn, then the first written topic in the list.
+  if (SCREEN === 'lesson') {
+    if (!(await clickBar(page, 'Learn'))) return false;
+    await settle(1400);
+    const opened = await page.evaluate(() => {
+      const name = (b) => (b.querySelector('.topic-name')?.textContent || '').trim();
+      const buttons = [...document.querySelectorAll('.topic-btn')];
+      const target = buttons.find((b) => name(b) === 'Motion') || buttons[0];
+      if (!target) return false;
+      target.click();
+      return true;
+    });
+    await settle(1800);
+    return opened;
+  }
   if (SCREEN === 'learn') return clickBar(page, 'Learn');
   if (screen === 'lab') return clickBar(page, 'Simulate');
   if (SCREEN === 'lab-mechanics') {

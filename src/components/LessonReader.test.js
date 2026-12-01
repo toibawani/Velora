@@ -256,3 +256,19 @@ describe('the concrete facts the lessons claim actually render', () => {
   });
 });
 
+/**
+ * At 640px and below the masthead hides the three actions' words and keeps the
+ * icons, because written out they wrapped the header onto three rows and pushed
+ * the lesson below the fold at 375. Hidden text is still readable to nobody, so
+ * each button has to carry the name itself.
+ */
+test('the masthead actions keep an accessible name when their words are hidden', () => {
+  renderLesson(thermo.topics[0]);
+
+  expect(screen.getByRole('button', { name: /open rabbit hole mode/i })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /copy a link to this lesson/i })).toBeInTheDocument();
+  // The footer repeats the save action in words, so both are checked by name.
+  const saves = screen.getAllByRole('button', { name: /save for review/i });
+  expect(saves.length).toBeGreaterThan(0);
+  saves.forEach((button) => expect(button).toHaveAccessibleName(/save for review/i));
+});
