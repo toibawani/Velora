@@ -53,7 +53,7 @@ workflow files. Run it and compare.
 | Fields / disciplines | 6 fields, 34 disciplines |
 | Dictionary entries | 186, every one with a source URL |
 | Black hole deep read | 8 levels, 61 entries |
-| Games / simulations | 8 games (5 concept, 3 brain), 6 simulations |
+| Games / simulations | 8 games (5 concept, 3 brain), 12 simulations (6 in the Lab, 5 mechanics, 1 relativity) |
 | CI jobs / checks | 5 jobs, 8 checks (7 real-Chrome audits and the contrast gate) |
 | Lighthouse, mobile | performance 99, accessibility 100, best practices 100, SEO 100 |
 | Lighthouse measured | 18 October 2026, Lighthouse 12.2.1, [docs/lighthouse.json](docs/lighthouse.json) |

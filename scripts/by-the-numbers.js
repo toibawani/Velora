@@ -168,6 +168,26 @@ const physicsSims = (simBlock.match(/id: '[a-z-]+'/g) || []).length;
 // simulations would print five and quietly drop the sixth.
 const labSource = fs.readFileSync(path.join(ROOT, 'src', 'screens', 'Lab.js'), 'utf8');
 const relativityLab = /from '\.\.\/components\/RelativityLab'/.test(labSource) ? 1 : 0;
+// The five mechanics experiments had a second entrance in Learn's physics page,
+// so the count below could say "six simulations" while a seventh screen was
+// running behind a lessons tab. The Simulate screen is the only door now, and
+// this line fails if the mechanics lab leaves it.
+if (!/from '\.\.\/components\/PhysicsSimulations'/.test(labSource)) {
+  throw new Error('the Simulate screen no longer opens the mechanics lab; Learn is a second door again');
+}
+
+// The six numerical experiments are one page, so the only honest count is the
+// number of panels it renders. Each panel is a component whose name ends in
+// "Lab", alone on its own line inside the page body.
+const simLabSource = fs.readFileSync(path.join(ROOT, 'src', 'components', 'SimulationLab.js'), 'utf8');
+const labPanels = (simLabSource.match(/^ {6}<[A-Z][A-Za-z]+Lab \/>$/gm) || []).length;
+if (labPanels === 0) throw new Error('no experiment panels found in SimulationLab; refusing to print a count');
+
+// And the other direction: no lesson screen may open a simulation again.
+const learnSource = fs.readFileSync(path.join(ROOT, 'src', 'screens', 'Learn.js'), 'utf8');
+if (/from '\.\.\/components\/(PhysicsSimulations|RelativityLab)'/.test(learnSource)) {
+  throw new Error('Learn opens a simulation again; every simulation belongs behind Simulate');
+}
 
 // A parser that silently returns zero would print a confident wrong number,
 // which is the failure this script exists to stop. Fail loudly instead.
@@ -179,11 +199,13 @@ console.log('\nGAMES');
 console.log('  ' + String(classicGames).padEnd(4) + 'concept games: ' + gameFiles.map((f) => f.replace('.js', '')).join(', '));
 console.log('  ' + String(brainGames).padEnd(4) + 'brain games: ' + (brainBlock.match(/label: '([^']+)'/g) || []).map((l) => l.replace(/label: '|'/g, '')).join(', '));
 console.log('  ' + String(classicGames + brainGames).padEnd(4) + 'games total');
-console.log('  ' + String(physicsSims + relativityLab).padEnd(4) + 'simulations (counted separately)');
+console.log('  ' + String(labPanels + physicsSims + relativityLab).padEnd(4) + 'simulations (' + labPanels + ' lab models, ' + physicsSims + ' mechanics, ' + relativityLab + ' relativity)');
 counts.games = classicGames + brainGames;
 counts.conceptGames = classicGames;
 counts.brainGames = brainGames;
-counts.simulations = physicsSims + relativityLab;
+counts.labPanels = labPanels;
+counts.mechanicsSims = physicsSims;
+counts.simulations = labPanels + physicsSims + relativityLab;
 
 // ---- Tests: ask jest, do not count the word "test(" -----------------------
 const JEST_RESULT = path.join(os.tmpdir(), 'velora-jest-numbers.json');

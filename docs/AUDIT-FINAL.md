@@ -30,7 +30,9 @@ Source of truth used for every number:
 - `src/screens/Games.js` (`CLASSIC_GAMES` + the one `simulation` entry inside it),
   `src/components/BrainGames.js` (`BRAIN_GAMES`, 3) and
   `src/components/PhysicsSimulations.js` (`PHYSICS_SIMULATIONS`, 5 + the `simulation`
-  entry inside the classic grid). Total: 8 games, 6 simulations.
+  entry inside the classic grid). Total at the time of this audit: 8 games, 6 simulations.
+  The mechanics laboratory later moved behind Simulate as well, so the simulated
+  total is now 12 (6 lab models, 5 mechanics, 1 relativity).
 - `src/screens/Learn.js` and `src/App.js` (all rendered route states).
 - `src/utils/siteAnalytics.js`, `src/components/WhatIfSimulator.js`,
   `src/components/ui/stack-spread.tsx`, `scripts/secrets-scan-report.txt`,
@@ -207,7 +209,7 @@ Every number below is what the repo and the script say.
 | Lint | `npm run lint` exit 0 | Done |
 | tsc | `npx tsc --noEmit` exit 0 | Done |
 | Contrast | `node scripts/checkContrast.js` prints `contrast check passed: every named pair holds WCAG AA` | Done |
-| Games/simulations | 8 and 6, printed by the script and rendered on the Games screen | Done |
+| Games/simulations | 8 and 12, printed by the script (6 models, 5 mechanics, 1 relativity) | Done |
 | Lighthouse | `docs/lighthouse.json`, measured 18 October 2026, 99/100/100/100 | Done |
 | CI | `gh run list --limit 2` shows 2 completed, successful runs on main, both 2026-10-19 | Done |
 | Last commit audit | `0cacea4 docs(audit): record stage 0 findings and evidence`, green in 4m38s, deploy green in 1m29s | Done |

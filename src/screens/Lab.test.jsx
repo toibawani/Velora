@@ -35,4 +35,26 @@ describe('the Simulate screen', () => {
 
     expect(setScreen).toHaveBeenCalledWith('universe');
   });
+
+  /*
+   * The five mechanics experiments used to open from a card in Learn's physics
+   * page, which made Learn a second door to a laboratory. Learn no longer
+   * imports them, and this is the contract that keeps them reachable here.
+   */
+  test('opens the mechanics lab from inside the laboratory', () => {
+    render(<Lab setScreen={() => {}} />);
+
+    fireEvent.click(screen.getByRole('button', { name: /open the mechanics lab/i }));
+
+    expect(screen.getByRole('heading', { name: /five experiments you can disturb/i })).toBeInTheDocument();
+  });
+
+  test('returns to the experiments from the mechanics lab', () => {
+    render(<Lab setScreen={() => {}} />);
+
+    fireEvent.click(screen.getByRole('button', { name: /open the mechanics lab/i }));
+    fireEvent.click(screen.getByRole('button', { name: /back to the lab/i }));
+
+    expect(screen.getByRole('heading', { name: 'The Lab' })).toBeInTheDocument();
+  });
 });

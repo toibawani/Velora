@@ -8,7 +8,6 @@ import {
   Type,
   Link2,
   FileText,
-  Orbit,
   Disc,
   Edit3,
   Palette,
@@ -28,8 +27,6 @@ import BlackHoleMastery from '../components/BlackHoleMastery';
 import PhilosophyDeepRead from '../components/PhilosophyDeepRead';
 import HistoryDeepRead from '../components/HistoryDeepRead';
 import ComputerScienceDeepRead from '../components/ComputerScienceDeepRead';
-import RelativityLab from '../components/RelativityLab';
-import PhysicsSimulations from '../components/PhysicsSimulations';
 import FlowStateGame from '../components/FlowStateGame';
 import AIWhiteboard from '../components/AIWhiteboard';
 import CreatorStudio from '../components/CreatorStudio';
@@ -291,7 +288,7 @@ function Learn({ setScreen, selectedSubject, setSelectedSubject, initialView = '
     return (
       <BlackHoleMastery
         onBack={handleBack}
-        onOpenLab={() => setCurrentView('relativity-lab')}
+        onOpenLab={() => setScreen('lab')}
         onOpenDialogue={onOpenDialogue}
       />
     );
@@ -340,28 +337,10 @@ function Learn({ setScreen, selectedSubject, setSelectedSubject, initialView = '
     );
   }
 
-  // View: Relativity Lab
-  if (currentView === 'relativity-lab') {
-    return (
-      <RelativityLab
-        onBack={handleBack}
-      />
-    );
-  }
-
-  // View: Interactive Physics Simulations Laboratory
-  //
-  // The lab draws its own masthead. This used to wrap it in the curriculum
-  // header as well, which put two titles and two back buttons on the screen and
-  // repeated the stacking defect the games entry point had.
-  if (currentView === 'physics-sims') {
-    return (
-      <PhysicsSimulations
-        onBack={handleBack}
-        backLabel="Back to the curriculum"
-      />
-    );
-  }
+  // There used to be two more views here: the Relativity Lab and the mechanics
+  // laboratory. Both are simulations, and both now live behind Simulate, which
+  // is the only door to them. Learn is the place a subject is read, not a
+  // second entrance to a laboratory.
 
   // Last resort before the overview renders: the course record is what the
   // overview is made of. handleBack never leaves a reader here (it returns to
@@ -390,42 +369,13 @@ function Learn({ setScreen, selectedSubject, setSelectedSubject, initialView = '
         {/* Mastery Path */}
         <MasteryPath subject={subject} selectedSubject={selectedSubject || 'physics'} />
 
-            {/* Interactive Physics Simulations (for Physics) */}
-            {(selectedSubject === 'physics' || !selectedSubject) && (
-              <section className="learn-section">
-                <div
-                  className="card p-6 border border-border rounded-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4 shadow-sm mb-6"
-                  style={{ background: 'var(--bg-primary)', padding: '1.5rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-default)' }}
-                >
-                  <div>
-                    <span style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-secondary)', display: 'block', marginBottom: '4px' }}>
-                      Interactive Laboratory
-                    </span>
-                    <h3 style={{ fontFamily: 'Fraunces, Georgia, serif', fontSize: '1.35rem', margin: '0 0 6px', color: 'var(--text-primary)', }}>
-                      Physics in Motion: 5 Hands-On Simulations
-                    </h3>
-                    <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--text-secondary)', maxWidth: '640px' }}>
-                      Test Newton's second law on a live track, angle ballistic projectiles, drop objects in a vacuum chamber, watch ripple waves interfere, and fire thruster burns in Keplerian orbit.
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setCurrentView('physics-sims')}
-                    style={{ whiteSpace: 'nowrap', backgroundColor: 'var(--text-secondary)', color: 'var(--bg-primary)', borderRadius: 'var(--radius-sm)', minHeight: '44px', padding: '10px 20px', fontWeight: 600, border: 'none', cursor: 'pointer' }}
-                  >
-                    Open Physics Lab →
-                  </button>
-                </div>
-              </section>
-            )}
-
             {/* Black Holes Special (for Physics) */}
             {(selectedSubject === 'physics' || !selectedSubject) && (
               <section className="learn-section">
                 <h2 className="section-title">Featured: Black Holes & Spacetime</h2>
                 <BlackHolesElite
                   onExploreMasterclass={() => setCurrentView('black-hole-mastery')}
-                  onOpenLab={() => setCurrentView('relativity-lab')}
+                  onOpenLab={() => setScreen('lab')}
                 />
               </section>
             )}
@@ -577,17 +527,6 @@ function Learn({ setScreen, selectedSubject, setSelectedSubject, initialView = '
         <section className="learn-section">
           <h2 className="section-title">Deep Exploration Tools</h2>
           <div className="tools-grid">
-            <div
-              className="tool-card"
-              onClick={() => setCurrentView('relativity-lab')}
-            >
-              <span className="tool-icon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Orbit size={24} strokeWidth={1.5} color="var(--color-accent)" />
-              </span>
-              <h4 className="tool-title">Relativity Lab</h4>
-              <p className="tool-desc">Simulate spacetime curvature</p>
-            </div>
-
             <div
               className="tool-card"
               onClick={() => setCurrentView('black-hole-mastery')}
