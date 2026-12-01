@@ -256,7 +256,7 @@ describe('fieldCoverage', () => {
       return kind === 'lesson' || kind === 'deep-read';
     }).length;
 
-    expect(written).toBe(116);
+    expect(written).toBe(117);
     expect(all.length).toBeGreaterThan(500);
   });
 
@@ -286,14 +286,14 @@ describe('fieldCoverage', () => {
     // Measured, not assumed. The first version of this test guessed fifteen for
     // philosophy and eighteen for history on the reasoning that "ten philosophy
     // topics plus some lessons" ought to come to that, and was wrong on both -
-    // philosophy is 13 and history is 14. A coverage assertion written from a
+    // philosophy is 14 and history is 14. A coverage assertion written from a
     // guess is worse than none, because the guess reads as knowledge.
     //
     // Science is 89: thirty-seven physics entry points, thirty-two chemistry
     // lessons, eight biology lessons, one space-science deep read, and eleven
     // computer-science deep reads.
     expect(perField.science.written).toBe(89);
-    expect(perField.philosophy.written).toBe(13);
+    expect(perField.philosophy.written).toBe(14);
     // History: two pre-existing lessons, plus the twelve history entries.
     expect(perField.history.written).toBe(14);
     expect(perField.history.total).toBe(78);
@@ -305,6 +305,6 @@ describe('fieldCoverage', () => {
     // And the parts still have to add up to the whole, which is what catches a
     // field being added to the map but never counted.
     const summed = Object.values(perField).reduce((total, field) => total + field.written, 0);
-    expect(summed).toBe(116);
+    expect(summed).toBe(117);
   });
 });
