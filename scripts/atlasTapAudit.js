@@ -83,8 +83,33 @@ const signIn = async (page, port) => {
     });
     await wait(800);
   }
-  await page.waitForSelector('.rh-field', { timeout: 20000 });
+  await openTheAtlas(page);
+  await page.waitForSelector('.atlas-field-pill', { timeout: 20000 });
   await wait(800);
+};
+
+/**
+ * The topic ledger is its own screen now, reached from the drawer. Home became a
+ * first screen with one button and five doors, so the field grid this audit used
+ * to wait for is here rather than there.
+ */
+const openTheAtlas = async (page) => {
+  if (await page.$('.atlas-field-pill')) return true;
+  await page.evaluate(() => {
+    const toggle = document.querySelector('.mobile-nav-toggle');
+    if (toggle) toggle.click();
+  });
+  await wait(500);
+  const ok = await page.evaluate(() => {
+    const item = [...document.querySelectorAll('.mobile-nav-item')].find(
+      (b) => b.textContent.trim() === 'The atlas'
+    );
+    if (!item) return false;
+    item.click();
+    return true;
+  });
+  await wait(1200);
+  return ok;
 };
 
 (async () => {
@@ -120,7 +145,7 @@ const signIn = async (page, port) => {
   // Home is ready when its field tabs are on screen. Returning to it is a
   // click, and a click is not a navigation guarantee.
   const waitForAtlas = async () => {
-    await page.waitForFunction(() => document.querySelectorAll('.rh-field').length > 0, { timeout: 20000 });
+    await page.waitForFunction(() => document.querySelectorAll('.atlas-field-pill').length > 0, { timeout: 20000 });
   };
 
   const consoleErrors = [];
@@ -130,23 +155,18 @@ const signIn = async (page, port) => {
   await signIn(page, port);
 
   const fieldNames = await evaluate(() =>
-    [...document.querySelectorAll('.rh-field')].map((b) => ({
-      label: b.querySelector('.rh-field-name')?.textContent.trim() || b.getAttribute('aria-label') || '',
+    [...document.querySelectorAll('.atlas-field-pill')].map((b) => ({
+      label: b.querySelector('.atlas-pill-name')?.textContent.trim() || b.getAttribute('aria-label') || '',
     }))
   );
   console.log(`reached atlas: true (${fieldNames.length} fields)`);
 
   const openField = async (name) => {
-    // A lesson leaves home; the Atlas item in the bottom bar brings it back.
-    await evaluate(() => {
-      const nav = [...document.querySelectorAll('.mobile-bottom-nav button, .mobile-nav-item')]
-        .find((b) => /^(Atlas|Home)$/.test(b.textContent.trim()));
-      if (nav) nav.click();
-    });
-    await wait(500);
+    // A lesson leaves the atlas; the drawer entry brings it back.
+    await openTheAtlas(page);
     await evaluate((label) => {
-      const tab = [...document.querySelectorAll('.rh-field')]
-        .find((b) => b.querySelector('.rh-field-name')?.textContent.trim() === label);
+      const tab = [...document.querySelectorAll('.atlas-field-pill')]
+        .find((b) => b.querySelector('.atlas-pill-name')?.textContent.trim() === label);
       if (tab) tab.click();
     }, name);
     await page.waitForFunction(() => document.querySelectorAll('.shelf-discipline').length > 0, { timeout: 15000 });

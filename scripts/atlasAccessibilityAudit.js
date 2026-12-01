@@ -89,10 +89,31 @@ const signIn = async (page, port) => {
     });
     await wait(900);
   }
-  // Home is the daily card now. The field tabs are the first index-shaped
-  // control on it, and the search field below them is what this audit reads.
-  await page.waitForSelector('.rh-field', { timeout: 20000 });
+  // The field rail and the search field live on the atlas screen, which is a
+  // drawer destination since Home became a first screen.
+  await openTheAtlas(page);
+  await page.waitForSelector('.atlas-field-pill', { timeout: 20000 });
   await wait(600);
+};
+
+/** The atlas screen: drawer, then the entry. */
+const openTheAtlas = async (page) => {
+  if (await page.$('.atlas-field-pill')) return true;
+  await page.evaluate(() => {
+    const toggle = document.querySelector('.mobile-nav-toggle');
+    if (toggle) toggle.click();
+  });
+  await wait(500);
+  const ok = await page.evaluate(() => {
+    const item = [...document.querySelectorAll('.mobile-nav-item')].find(
+      (b) => b.textContent.trim() === 'The atlas'
+    );
+    if (!item) return false;
+    item.click();
+    return true;
+  });
+  await wait(1200);
+  return ok;
 };
 
 (async () => {
@@ -122,7 +143,7 @@ const signIn = async (page, port) => {
       const style = label ? getComputedStyle(label) : null;
       // The accent in either theme. An index line still wearing it is a pill.
       const accent = /rgb\(\s*(140,\s*74,\s*47|217,\s*142,\s*99)/i;
-      const controls = [...document.querySelectorAll('.shelf-topic, .rh-field')];
+      const controls = [...document.querySelectorAll('.shelf-topic, .atlas-field-pill')];
       const filled = controls.filter((c) => accent.test(getComputedStyle(c).backgroundColor));
       return {
         label: {
@@ -147,8 +168,8 @@ const signIn = async (page, port) => {
     // every index line is text rather than a filled control, and it has to
     // cover the rows as well as the field tabs.
     await page.evaluate(() => {
-      const tab = [...document.querySelectorAll('.rh-field')]
-        .find((b) => /^Science,/.test(b.getAttribute('aria-label') || ''));
+      const tab = [...document.querySelectorAll('.atlas-field-pill')]
+        .find((b) => b.querySelector('.atlas-pill-name')?.textContent.trim() === 'Science');
       if (tab) tab.click();
     });
     await page.waitForSelector('.shelf-topic', { timeout: 20000 });
