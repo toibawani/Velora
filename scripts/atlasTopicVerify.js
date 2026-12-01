@@ -92,6 +92,29 @@ const signIn = async (page, port) => {
 };
 
 /**
+ * The topic ledger and its search are their own screen now: Home became a first
+ * screen with one button and five doors, and browsing 572 titles moved to the
+ * drawer. This opens it the way a person does - the drawer, then the entry.
+ */
+const openTheAtlas = async (page) => {
+  await page.evaluate(() => {
+    const toggle = document.querySelector('.mobile-nav-toggle');
+    if (toggle) toggle.click();
+  });
+  await wait(500);
+  const ok = await page.evaluate(() => {
+    const item = [...document.querySelectorAll('.mobile-nav-item')].find(
+      (b) => b.textContent.trim() === 'The atlas'
+    );
+    if (!item) return false;
+    item.click();
+    return true;
+  });
+  await wait(1400);
+  return ok;
+};
+
+/**
  * Verification for the Atlas topic fix.
  *
  * The first audit script's "opened overlay" verdict was matching the navigation
@@ -114,12 +137,7 @@ const signIn = async (page, port) => {
 const selectTopicViaSearch = async (page, query, topic) => {
   const onAtlas = await page.evaluate(() => Boolean(document.querySelector('#curriculum-search')));
   if (!onAtlas) {
-    await page.evaluate(() => {
-      const back = [...document.querySelectorAll('button')]
-        .find((b) => /^(Home|Atlas)$/.test(b.textContent.trim()));
-      back && back.click();
-    });
-    await wait(900);
+    await openTheAtlas(page);
   }
 
   // Type for real rather than assigning .value and dispatching an event. React's
@@ -175,7 +193,11 @@ const reportAfterSelection = (page) =>
       // class rather than the text, because the text is capitalised
       // differently depending on where in the component it lands.
       levelRailOpen: Boolean(document.querySelector('.bhm-pager, .bhm-level-rail')),
-      stillOnAtlas: Boolean(document.querySelector('.rh-fields')),
+      // The atlas screen's field rail. This was `.rh-fields`, the field grid
+      // inside the dashboard that used to be Home; the ledger has its own rail
+      // now, and the old selector reported every unwritten topic as navigated
+      // away from.
+      stillOnAtlas: Boolean(document.querySelector('.atlas-field-pills')),
       // The whole body, not a slice: the "not written yet" notice sits far
       // below the fold in the markup, so a 200-character sample never reached
       // it and every unwritten case looked like a failure.
@@ -239,6 +261,10 @@ const CASES = [
   page.on('pageerror', (e) => consoleErrors.push(`pageerror: ${e.message}`));
 
   await signIn(page, port);
+  if (!(await openTheAtlas(page))) {
+    console.error('Could not open the atlas from the drawer');
+    process.exit(1);
+  }
 
   let failures = 0;
   console.log('case'.padEnd(40), 'cta label'.padEnd(20), 'outcome');

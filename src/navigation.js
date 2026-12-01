@@ -43,6 +43,7 @@ import {
   FileText,
   Library,
   Microscope,
+  Network,
 } from 'lucide-react';
 
 export const SCREENS = [
@@ -52,6 +53,14 @@ export const SCREENS = [
     drawerLabel: 'Home',
     description: 'Your learning home, and the knowledge atlas',
     icon: Compass,
+    primary: false,
+  },
+  {
+    id: 'atlas',
+    label: 'The atlas',
+    drawerLabel: 'The atlas',
+    description: 'Every field, its disciplines, and all 572 topics, written or not yet',
+    icon: Network,
     primary: false,
   },
   {

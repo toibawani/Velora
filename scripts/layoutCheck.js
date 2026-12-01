@@ -259,17 +259,14 @@ const openLesson = async (page, lesson) => {
   if (!onAtlas) return false;
   await new Promise((r) => setTimeout(r, 800));
   const clicked = await page.evaluate(() => {
-    // The atlas is two views now: Today leads with the day's card, and the
-    // resume control sits in its own quiet section. The check still opens the
-    // lesson through the app's own control rather than by calling React.
+    // Home is a first screen now: with a last lesson in storage its one filled
+    // button reads Continue, and pressing it opens that lesson. The check still
+    // opens the lesson through the app's own control rather than by calling
+    // React.
     //
-    // It is addressed by `data-testid` and not by class name. The selector used
-    // to be `.rh-resume`, and the home rebuild renamed that section to
-    // `dash-resume` without touching this file, so the audit reported "resume
-    // card not found" for both subjects at both widths while the card was on
-    // screen. A testid is a contract; a class name is a styling detail that is
-    // free to change.
-    const resume = document.querySelector('[data-testid="home-resume"] button');
+    // It is addressed by `data-testid` and not by class name, because a class is
+    // a styling detail that is free to change and a testid is a contract.
+    const resume = document.querySelector('[data-testid="home-primary"]');
     if (!resume) return false;
     resume.click();
     return true;

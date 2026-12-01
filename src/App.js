@@ -22,6 +22,7 @@ import { initSync } from './backend/sync';
 // Lazy-loaded heavy module bundles for ultra-fast initial paint & code-splitting
 const UniverseHome = lazy(() => import('./screens/UniverseHome'));
 const LandingPage = lazy(() => import('./screens/LandingPage'));
+const AtlasScreen = lazy(() => import('./screens/Atlas'));
 const LearnScreen = lazy(() => import('./screens/Learn'));
 const CommunityScreen = lazy(() => import('./screens/Community'));
 const AnalyticsScreen = lazy(() => import('./screens/Analytics'));
@@ -52,6 +53,7 @@ function ScreenLoader() {
 /** What each route is called when focus moves to it. */
 const ROUTE_LABELS = {
   universe: 'Your atlas',
+  atlas: 'The atlas',
   learn: 'Learn',
   community: 'Question desk',
   analytics: 'Your progress',
@@ -302,6 +304,16 @@ function App() {
             onOpenDeepRead={openDeepRead}
             onOpenDialogue={openDialogue}
             onForgetProfile={handleForgetProfile}
+            showToast={showToast}
+          />
+        )}
+
+        {screen === 'atlas' && user && (
+          <AtlasScreen
+            setScreen={setScreen}
+            setSelectedSubject={setSelectedSubject}
+            onOpenLesson={openLesson}
+            onOpenDeepRead={openDeepRead}
             showToast={showToast}
           />
         )}
