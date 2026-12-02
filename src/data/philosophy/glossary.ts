@@ -206,6 +206,77 @@ const TERMS: GlossaryEntry[] = [
       'The claim that you are morally responsible for an action only if you could have done otherwise. Frankfurt built a case that is meant to refute it.',
     see: 'compatibilism',
   },
+
+  // --- Aesthetics ----------------------------------------------------------
+  // Added with the Aesthetics lesson. Each definition is one sentence plus an
+  // everyday example, because a term a reader cannot use the same evening is a
+  // term they will not keep.
+  {
+    term: 'aesthetic judgment',
+    definition:
+      'A claim that something is beautiful, graceful or moving - a claim that asks other people to agree, not a report that your own mood happened to change.',
+  },
+  {
+    term: 'disinterestedness',
+    definition:
+      'Pleasure taken in how something looks or sounds, with no plan to own it, eat it or sell it. You can admire a neighbour\'s garden without wanting the deed to their house.',
+    see: 'aesthetic judgment',
+  },
+  {
+    term: 'taste',
+    definition:
+      'The trained ability to notice fine differences between works, the way a piano tuner hears a string that sounds acceptable to everyone else.',
+  },
+  {
+    term: 'ready-made',
+    definition:
+      'An ordinary manufactured object shown as art with little or no alteration, as Duchamp did with a urinal in 1917; the question it poses is what the object is being asked to do, not what it is made of.',
+  },
+  {
+    term: 'institutional theory',
+    definition:
+      'The view that something is art because people authorised by the art world - curators, critics, dealers, other artists - treat it as a candidate for appreciation.',
+    see: 'ready-made',
+  },
+  {
+    term: 'sublime',
+    definition:
+      'The feeling of being overwhelmed by something vast or threatening that you can contemplate safely from where you stand, like a storm seen from a cliff path rather than from a boat.',
+    see: 'aesthetic judgment',
+  },
+
+  // --- Language ------------------------------------------------------------
+  {
+    term: 'sense',
+    definition:
+      'Frege term for the way a thing is presented, as opposed to the thing itself: the morning star and the evening star present one object under two different modes.',
+  },
+  {
+    term: 'reference',
+    definition:
+      'The object a word or phrase picks out in the world. The reference of London is the city, whatever you happen to believe about it.',
+    see: 'sense',
+  },
+  {
+    term: 'definite description',
+    definition:
+      'A phrase of the form the so-and-so, which claims there is exactly one thing fitting the description, as in the first person to reach the South Pole.',
+  },
+  {
+    term: 'performative',
+    definition:
+      'An utterance that does something rather than describing something, as a promise commits you and a judge sentence changes your legal status.',
+  },
+  {
+    term: 'implicature',
+    definition:
+      'What a speaker suggests without literally saying it. Asked whether you liked the cake, the answer it was certainly ambitious suggests you did not.',
+  },
+  {
+    term: 'rigid designator',
+    definition:
+      'A term that picks out the same object in every possible world, so a name like Napoleon still names that man even in a story where he never left Corsica.',
+  },
 ];
 
 /** Term -> entry, for lookup by whatever is written inside the double braces. */
