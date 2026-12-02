@@ -277,6 +277,131 @@ const TERMS: GlossaryEntry[] = [
     definition:
       'A term that picks out the same object in every possible world, so a name like Napoleon still names that man even in a story where he never left Corsica.',
   },
+  // --- Religion ------------------------------------------------------------
+  {
+    term: 'theism',
+    definition:
+      'The belief that one God exists, created the world and remains involved with it; deism keeps the creator and drops the involvement.',
+  },
+  {
+    term: 'cosmological argument',
+    definition:
+      'The family of arguments that infer a first cause or a necessary ground from the existence and contingency of the world, as in the first three of the five ways of Aquinas.',
+    see: 'theism',
+  },
+  {
+    term: 'ontological argument',
+    definition:
+      'An argument that moves from the concept of a greatest conceivable being to its existence without using observation; Anselm’s version dates from 1078.',
+    see: 'theism',
+  },
+  {
+    term: 'theodicy',
+    definition:
+      'An attempt to show that God is justified in permitting evil, usually by naming a greater good that requires it; a defence only has to show that evil is possible under God.',
+  },
+  {
+    term: 'free will defence',
+    definition:
+      'Plantinga’s answer to the logical problem of evil: a world with significantly free creatures who may do wrong could be better than any world without them.',
+    see: 'theodicy',
+  },
+  {
+    term: 'religious experience',
+    definition:
+      'An experience the subject takes to be of God or ultimate reality, such as Pascal’s night of fire; the question is what it can justify for anyone else.',
+  },
+  // --- Mathematics ---------------------------------------------------------
+  {
+    term: 'axiom',
+    definition:
+      'A starting sentence accepted without proof because it is fruitful and apparently safe, as the rules of a game are agreed before play.',
+  },
+  {
+    term: 'consistency',
+    definition:
+      'The property of a system in which no contradiction can be derived from the axioms; a consistent system can still be false of the world.',
+    see: 'axiom',
+  },
+  {
+    term: 'completeness',
+    definition:
+      'The property of a system in which every sentence in its language can be either proved or disproved; arithmetic cannot have it, as Gödel showed.',
+    see: 'consistency',
+  },
+  {
+    term: 'platonism',
+    definition:
+      'In the philosophy of mathematics, the view that numbers, sets and proofs exist independently of anyone thinking about them, so mathematicians discover rather than invent.',
+  },
+  {
+    term: 'structuralism',
+    definition:
+      'The view that mathematics studies patterns and positions rather than particular objects, so the number 3 is whatever sits third in a progression, not a particular set.',
+  },
+  {
+    term: 'diagonal argument',
+    definition:
+      'Cantor’s method of building an object that escapes any proposed list by changing the nth feature of the nth item, which is how he showed the reals cannot be listed.',
+    see: 'completeness',
+  },
+  // --- Metaphysics ---------------------------------------------------------
+  {
+    term: 'a series',
+    definition:
+      'The ordering of events as past, present and future, which changes as time passes; the B series orders them as earlier and later and never changes.',
+  },
+  {
+    term: 'presentism',
+    definition:
+      'The view that only the present moment and what is in it exist, so the past and future are not real places.',
+    see: 'eternalism',
+  },
+  {
+    term: 'eternalism',
+    definition:
+      'The view that past, present and future all exist equally, often pictured as a four-dimensional block in which the present is simply where we are.',
+    see: 'presentism',
+  },
+  {
+    term: 'persistence',
+    definition:
+      'The question of what makes an object the same object at two different times, as with a ship whose planks are replaced one by one.',
+  },
+  {
+    term: 'possible world',
+    definition:
+      'A complete way things could have been, used to analyse possibility and necessity; saying you could have been a pianist means there is a world where you are.',
+  },
+  {
+    term: 'grounding',
+    definition:
+      'The relation by which one fact holds because another does, as the statue exists because the clay does, which is not the same as one event causing another.',
+    see: 'persistence',
+  },
+  {
+    term: 'second-order desire',
+    definition:
+      'A desire about which desires to act on, as when someone wants not to want a cigarette; Frankfurt used it to distinguish a free will from a merely effective one.',
+  },
+  {
+    term: 'agent causation',
+    definition:
+      'The view that a person, rather than an event in the person, is the cause of an action, so that reasons explain a choice without determining it.',
+    see: 'libertarian free will',
+  },
+  {
+    term: 'readiness potential',
+    definition:
+      'A slow build-up of electrical activity over the motor cortex that precedes a voluntary movement by several hundred milliseconds, first measured by Libet.',
+    see: 'libertarian free will',
+  },
+  {
+    term: 'manipulation argument',
+    definition:
+      'An argument that takes a Frankfurt-style case and replaces the intervener with scientists who implanted the agent’s reasons, asking whether the agent can still be called free.',
+    see: 'compatibilism',
+  },
 ];
 
 /** Term -> entry, for lookup by whatever is written inside the double braces. */

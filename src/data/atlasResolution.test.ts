@@ -61,7 +61,7 @@ describe('resolveAtlasTopic', () => {
       ['Knowledge', 'what-we-can-know'],
       ['Morality', 'what-we-should-do'],
       ['Identity', 'who-we-are'],
-      ['Free Will', 'are-we-free'],
+      ['Determinism', 'are-we-free'],
     ];
     cases.forEach(([topic, levelId]) => {
       expect(at('philosophy', topic)).toEqual({
@@ -77,8 +77,8 @@ describe('resolveAtlasTopic', () => {
   test('leaves an unwritten philosophy topic unwritten rather than sending it to the read', () => {
     // The failure mode this whole design guards against: opening one subject's
     // material for every topic in the field, so the index shows "written" for
-    // 88 topics when 10 have entries. 'Being' is listed but not written.
-    expect(at('philosophy', 'Being').kind).toBe('unwritten');
+    // 88 topics while only a dozen have entries. 'Nietzsche' is listed in the
+    // field and has neither a lesson nor a deep-read entry of its own.
     expect(at('philosophy', 'Nietzsche').kind).toBe('unwritten');
   });
 
@@ -256,7 +256,7 @@ describe('fieldCoverage', () => {
       return kind === 'lesson' || kind === 'deep-read';
     }).length;
 
-    expect(written).toBe(129);
+    expect(written).toBe(134);
     expect(all.length).toBeGreaterThan(500);
   });
 
@@ -299,7 +299,7 @@ describe('fieldCoverage', () => {
     // Arguments; Mind-Body Problem; Justice and Liberty). Before the alias map
     // existed this read 14, and Logic, Political Philosophy and Philosophy of
     // Mind were written but uncounted.
-    expect(perField.philosophy.written).toBe(26);
+    expect(perField.philosophy.written).toBe(31);
     // History: two pre-existing lessons, plus the twelve history entries.
     expect(perField.history.written).toBe(14);
     expect(perField.history.total).toBe(78);
@@ -311,7 +311,7 @@ describe('fieldCoverage', () => {
     // And the parts still have to add up to the whole, which is what catches a
     // field being added to the map but never counted.
     const summed = Object.values(perField).reduce((total, field) => total + field.written, 0);
-    expect(summed).toBe(129);
+    expect(summed).toBe(134);
   });
 
   test('every written philosophy lesson is reachable from at least one Atlas topic', () => {

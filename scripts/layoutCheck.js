@@ -228,6 +228,10 @@ const LESSONS = [
   // real phone-width viewport has not been measured at all.
   { subject: 'philosophy', topicId: 'aesthetics', topicTitle: 'Aesthetics' },
   { subject: 'philosophy', topicId: 'philosophy-of-language', topicTitle: 'Philosophy of Language' },
+  { subject: 'philosophy', topicId: 'philosophy-of-religion', topicTitle: 'Philosophy of Religion' },
+  { subject: 'philosophy', topicId: 'philosophy-of-mathematics', topicTitle: 'Philosophy of Mathematics' },
+  { subject: 'philosophy', topicId: 'metaphysics', topicTitle: 'Metaphysics' },
+  { subject: 'philosophy', topicId: 'free-will', topicTitle: 'Free Will' },
 ];
 
 // Opens one lesson the way a reader does: set the last lesson that the atlas
