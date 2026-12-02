@@ -122,6 +122,9 @@ const LESSON_TOPIC_ALIASES: Record<string, string[]> = {
   // Political philosophy likewise: justice and liberty are the two topics its
   // sections actually work through.
   'political-philosophy': ['justice', 'liberty'],
+  // Aesthetics is likewise a module heading, with Beauty, Art and Taste as
+  // its topics.
+  aesthetics: ['beauty', 'art', 'taste'],
 };
 
 /** Alias slug + subject -> the lesson that answers it. */
