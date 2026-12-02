@@ -193,7 +193,7 @@ const DEEP_READS: Record<string, { readId: string; title: string; levelId?: stri
   'general-relativity': { readId: 'black-holes', title: 'Black Holes' },
   'special-relativity': { readId: 'black-holes', title: 'Black Holes' },
 
-  // Philosophy: the ten topics with entries written, each pointing at the level
+  // Philosophy: the topics with entries written, each pointing at the level
   // it lives in. Topics left off this list stay 'unwritten', which is the honest
   // marker and the reason the list is explicit rather than a subject-wide flag.
   reality: { readId: 'philosophy-core', levelId: 'what-is-there', title: 'The big questions' },
@@ -204,7 +204,8 @@ const DEEP_READS: Record<string, { readId: string; title: string; levelId?: stri
   consequentialism: { readId: 'philosophy-core', levelId: 'what-we-should-do', title: 'The big questions' },
   identity: { readId: 'philosophy-core', levelId: 'who-we-are', title: 'The big questions' },
   consciousness: { readId: 'philosophy-core', levelId: 'who-we-are', title: 'The big questions' },
-  'free-will': { readId: 'philosophy-core', levelId: 'are-we-free', title: 'The big questions' },
+  // 'free-will' is deliberately absent: the written lesson is the fuller
+  // destination, and Determinism still opens the are-we-free level.
   determinism: { readId: 'philosophy-core', levelId: 'are-we-free', title: 'The big questions' },
 
   // History: twelve entries across five levels, keyed to the exact Atlas topic

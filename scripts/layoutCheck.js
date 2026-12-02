@@ -231,6 +231,7 @@ const LESSONS = [
   { subject: 'philosophy', topicId: 'philosophy-of-religion', topicTitle: 'Philosophy of Religion' },
   { subject: 'philosophy', topicId: 'philosophy-of-mathematics', topicTitle: 'Philosophy of Mathematics' },
   { subject: 'philosophy', topicId: 'metaphysics', topicTitle: 'Metaphysics' },
+  { subject: 'philosophy', topicId: 'free-will', topicTitle: 'Free Will' },
 ];
 
 // Opens one lesson the way a reader does: set the last lesson that the atlas

@@ -61,7 +61,7 @@ describe('resolveAtlasTopic', () => {
       ['Knowledge', 'what-we-can-know'],
       ['Morality', 'what-we-should-do'],
       ['Identity', 'who-we-are'],
-      ['Free Will', 'are-we-free'],
+      ['Determinism', 'are-we-free'],
     ];
     cases.forEach(([topic, levelId]) => {
       expect(at('philosophy', topic)).toEqual({

@@ -164,13 +164,14 @@ describe('editorial knowledge atlas', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /^Philosophy,/ }));
     fireEvent.change(screen.getByLabelText('Search the knowledge atlas'), {
-      target: { value: 'Free Will' },
+      target: { value: 'Determinism' },
     });
-    fireEvent.click(screen.getByRole('button', { name: /Free Will.*Philosophy/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Determinism.*Philosophy/i }));
     fireEvent.click(screen.getByRole('button', { name: /Open the deep read/i }));
 
-    // Tapping "Free Will" has to land on the free will level, not the top of the
-    // subject. Anyone who comes back for one part should not have to walk to it.
+    // Tapping "Determinism" has to land on the free will level, not the top of
+    // the subject. Anyone who comes back for one part should not have to walk
+    // to it; Free Will itself now opens the written lesson.
     expect(onOpenDeepRead).toHaveBeenCalledWith('philosophy-core', 'are-we-free');
     expect(onOpenLesson).not.toHaveBeenCalled();
   });

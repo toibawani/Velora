@@ -379,6 +379,29 @@ const TERMS: GlossaryEntry[] = [
       'The relation by which one fact holds because another does, as the statue exists because the clay does, which is not the same as one event causing another.',
     see: 'persistence',
   },
+  {
+    term: 'second-order desire',
+    definition:
+      'A desire about which desires to act on, as when someone wants not to want a cigarette; Frankfurt used it to distinguish a free will from a merely effective one.',
+  },
+  {
+    term: 'agent causation',
+    definition:
+      'The view that a person, rather than an event in the person, is the cause of an action, so that reasons explain a choice without determining it.',
+    see: 'libertarian free will',
+  },
+  {
+    term: 'readiness potential',
+    definition:
+      'A slow build-up of electrical activity over the motor cortex that precedes a voluntary movement by several hundred milliseconds, first measured by Libet.',
+    see: 'libertarian free will',
+  },
+  {
+    term: 'manipulation argument',
+    definition:
+      'An argument that takes a Frankfurt-style case and replaces the intervener with scientists who implanted the agent’s reasons, asking whether the agent can still be called free.',
+    see: 'compatibilism',
+  },
 ];
 
 /** Term -> entry, for lookup by whatever is written inside the double braces. */
