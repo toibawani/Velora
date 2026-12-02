@@ -190,6 +190,29 @@ const TERMS: GlossaryEntry[] = [
     definition:
       'The seasonal wind that brings heavy summer rain to South Asia; its weakening is central to the argument that climate helped end the Indus cities.',
   },
+  // --- Empire and the first state -------------------------------------------
+  {
+    term: 'achaemenid',
+    definition:
+      'The Persian dynasty founded by Cyrus the Great and ended by Alexander, named after a legendary ancestor; it ruled from the Aegean to the Indus at its height.',
+    see: 'satrapy',
+  },
+  {
+    term: 'satrapy',
+    definition:
+      'A province of the Persian empire governed by a satrap, with its own tribute assessment, garrison and local administration.',
+  },
+  {
+    term: 'trilingual inscription',
+    definition:
+      'A text carved in three scripts or languages, like Behistun, which let scholars compare known and unknown writing and so decipher cuneiform.',
+    see: 'primary source',
+  },
+  {
+    term: 'zoroastrianism',
+    definition:
+      'The Iranian religion centred on Ahura Mazda and the opposition of truth and lie, which shaped Persian royal ideology without functioning as a simple state church.',
+  },
 ];
 
 export const GLOSSARY: Record<string, GlossaryEntry> = TERMS.reduce(
