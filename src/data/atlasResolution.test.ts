@@ -256,7 +256,7 @@ describe('fieldCoverage', () => {
       return kind === 'lesson' || kind === 'deep-read';
     }).length;
 
-    expect(written).toBe(130);
+    expect(written).toBe(131);
     expect(all.length).toBeGreaterThan(500);
   });
 
@@ -299,7 +299,7 @@ describe('fieldCoverage', () => {
     // Arguments; Mind-Body Problem; Justice and Liberty). Before the alias map
     // existed this read 14, and Logic, Political Philosophy and Philosophy of
     // Mind were written but uncounted.
-    expect(perField.philosophy.written).toBe(27);
+    expect(perField.philosophy.written).toBe(28);
     // History: two pre-existing lessons, plus the twelve history entries.
     expect(perField.history.written).toBe(14);
     expect(perField.history.total).toBe(78);
@@ -311,7 +311,7 @@ describe('fieldCoverage', () => {
     // And the parts still have to add up to the whole, which is what catches a
     // field being added to the map but never counted.
     const summed = Object.values(perField).reduce((total, field) => total + field.written, 0);
-    expect(summed).toBe(130);
+    expect(summed).toBe(131);
   });
 
   test('every written philosophy lesson is reachable from at least one Atlas topic', () => {
