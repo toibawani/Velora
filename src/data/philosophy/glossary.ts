@@ -311,6 +311,40 @@ const TERMS: GlossaryEntry[] = [
     definition:
       'An experience the subject takes to be of God or ultimate reality, such as Pascal’s night of fire; the question is what it can justify for anyone else.',
   },
+  // --- Mathematics ---------------------------------------------------------
+  {
+    term: 'axiom',
+    definition:
+      'A starting sentence accepted without proof because it is fruitful and apparently safe, as the rules of a game are agreed before play.',
+  },
+  {
+    term: 'consistency',
+    definition:
+      'The property of a system in which no contradiction can be derived from the axioms; a consistent system can still be false of the world.',
+    see: 'axiom',
+  },
+  {
+    term: 'completeness',
+    definition:
+      'The property of a system in which every sentence in its language can be either proved or disproved; arithmetic cannot have it, as Gödel showed.',
+    see: 'consistency',
+  },
+  {
+    term: 'platonism',
+    definition:
+      'In the philosophy of mathematics, the view that numbers, sets and proofs exist independently of anyone thinking about them, so mathematicians discover rather than invent.',
+  },
+  {
+    term: 'structuralism',
+    definition:
+      'The view that mathematics studies patterns and positions rather than particular objects, so the number 3 is whatever sits third in a progression, not a particular set.',
+  },
+  {
+    term: 'diagonal argument',
+    definition:
+      'Cantor’s method of building an object that escapes any proposed list by changing the nth feature of the nth item, which is how he showed the reals cannot be listed.',
+    see: 'completeness',
+  },
 ];
 
 /** Term -> entry, for lookup by whatever is written inside the double braces. */
