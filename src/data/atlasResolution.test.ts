@@ -256,7 +256,7 @@ describe('fieldCoverage', () => {
       return kind === 'lesson' || kind === 'deep-read';
     }).length;
 
-    expect(written).toBe(133);
+    expect(written).toBe(134);
     expect(all.length).toBeGreaterThan(500);
   });
 
@@ -301,7 +301,7 @@ describe('fieldCoverage', () => {
     // Mind were written but uncounted.
     expect(perField.philosophy.written).toBe(26);
     // History: two pre-existing lessons, plus the twelve history entries.
-    expect(perField.history.written).toBe(18);
+    expect(perField.history.written).toBe(19);
     expect(perField.history.total).toBe(78);
     // The three fields with no curriculum must still report as unwritten rather
     // than quietly counting as written, and their totals still have to sum.
@@ -311,7 +311,7 @@ describe('fieldCoverage', () => {
     // And the parts still have to add up to the whole, which is what catches a
     // field being added to the map but never counted.
     const summed = Object.values(perField).reduce((total, field) => total + field.written, 0);
-    expect(summed).toBe(133);
+    expect(summed).toBe(134);
   });
 
   test('every written philosophy lesson is reachable from at least one Atlas topic', () => {

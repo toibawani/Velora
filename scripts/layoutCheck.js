@@ -231,6 +231,7 @@ const LESSONS = [
   { subject: 'history', topicId: 'mesopotamia', topicTitle: 'Mesopotamia' },
   { subject: 'history', topicId: 'indus-valley-civilization', topicTitle: 'Indus Valley Civilization' },
   { subject: 'history', topicId: 'persian-empires', topicTitle: 'Persian Empires' },
+  { subject: 'history', topicId: 'ancient-china', topicTitle: 'Ancient China' },
 ];
 
 // Opens one lesson the way a reader does: set the last lesson that the atlas

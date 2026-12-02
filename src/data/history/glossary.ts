@@ -213,6 +213,28 @@ const TERMS: GlossaryEntry[] = [
     definition:
       'The Iranian religion centred on Ahura Mazda and the opposition of truth and lie, which shaped Persian royal ideology without functioning as a simple state church.',
   },
+  {
+    term: 'oracle bone',
+    definition:
+      'A cattle shoulder blade or turtle shell heated until it cracked, used by Shang diviners to ask the ancestors a question and read the answer in the fissure.',
+    see: 'primary source',
+  },
+  {
+    term: 'mandate of heaven',
+    definition:
+      'The Zhou doctrine that a ruler governs with heaven’s sanction, which is withdrawn when he misrules, so victory can be read as virtue and defeat as corruption.',
+  },
+  {
+    term: 'legalism',
+    definition:
+      'The Chinese school of statecraft that trusts published law, fixed punishments and administrative procedure over moral example; it shaped the Qin state.',
+  },
+  {
+    term: 'commandery',
+    definition:
+      'An administrative province run by appointed officials rather than a hereditary lord, the unit through which the Qin governed their new empire.',
+    see: 'legalism',
+  },
 ];
 
 export const GLOSSARY: Record<string, GlossaryEntry> = TERMS.reduce(
