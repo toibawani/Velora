@@ -256,7 +256,7 @@ describe('fieldCoverage', () => {
       return kind === 'lesson' || kind === 'deep-read';
     }).length;
 
-    expect(written).toBe(117);
+    expect(written).toBe(125);
     expect(all.length).toBeGreaterThan(500);
   });
 
@@ -293,7 +293,13 @@ describe('fieldCoverage', () => {
     // lessons, eight biology lessons, one space-science deep read, and eleven
     // computer-science deep reads.
     expect(perField.science.written).toBe(89);
-    expect(perField.philosophy.written).toBe(14);
+    // Philosophy is 22: ten deep-read topics, Stoicism and Existentialism by
+    // exact title, Philosophy of Science, and eight topics now reached through
+    // the lesson aliases (Truth; Duty and Virtue; Deductive Reasoning and
+    // Arguments; Mind-Body Problem; Justice and Liberty). Before the alias map
+    // existed this read 14, and Logic, Political Philosophy and Philosophy of
+    // Mind were written but uncounted.
+    expect(perField.philosophy.written).toBe(22);
     // History: two pre-existing lessons, plus the twelve history entries.
     expect(perField.history.written).toBe(14);
     expect(perField.history.total).toBe(78);
@@ -305,6 +311,28 @@ describe('fieldCoverage', () => {
     // And the parts still have to add up to the whole, which is what catches a
     // field being added to the map but never counted.
     const summed = Object.values(perField).reduce((total, field) => total + field.written, 0);
-    expect(summed).toBe(117);
+    expect(summed).toBe(125);
+  });
+
+  test('every written philosophy lesson is reachable from at least one Atlas topic', () => {
+    // The Step 0 failure this guards: three of four new lessons were written,
+    // readable from the Learn tab, and completely absent from the Atlas count
+    // because their titles were module headings rather than topic names. A
+    // lesson nobody can reach from the map is a lesson the app cannot honestly
+    // claim to have.
+    const field = KNOWLEDGE_FIELDS.find((candidate) => candidate.id === 'philosophy');
+    expect(field).toBeDefined();
+    const reached = new Set<string>();
+    (field as unknown as { disciplines: Array<{ id: string; modules: Array<{ topics: string[] }> }> }).disciplines.forEach((discipline) => {
+      discipline.modules.forEach((moduleItem) => {
+        moduleItem.topics.forEach((topic) => {
+          const resolution = at('philosophy', discipline.id, topic);
+          if (resolution.kind === 'lesson') reached.add(resolution.topicId);
+        });
+      });
+    });
+    ['stoicism', 'epistemology', 'ethics', 'existentialism', 'logic', 'philosophy-of-mind', 'political-philosophy', 'philosophy-of-science'].forEach((topicId) => {
+      expect(Array.from(reached)).toContain(topicId);
+    });
   });
 });

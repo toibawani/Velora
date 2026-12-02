@@ -86,6 +86,51 @@ const LESSON_INDEX: Array<{
       }))
   )
 );
+
+/**
+ * Lessons whose own title is not an Atlas topic name.
+ *
+ * The Atlas is a map of disciplines, so three of its eight written philosophy
+ * lessons sit under a module heading (Logic, Political Philosophy, Philosophy
+ * of Mind) rather than under a topic of the same name, and two more are
+ * broader than any single topic (Epistemology, Ethics). Matching on the title
+ * alone therefore counted exactly one of the four lessons written in the last
+ * content batch - Philosophy of Science - while its three siblings sat in the
+ * same file invisible to the counter, and the Atlas honestly reported topics
+ * like 'Justice' and 'Deductive Reasoning' as unwritten even though a lesson
+ * that covers them was one tap away.
+ *
+ * The fix is an explicit list rather than fuzzy matching. A lesson answers a
+ * named topic or it does not; guessing from word overlap would eventually send
+ * 'Arguments' to a lesson about arguments in ethics. Each entry below names the
+ * Atlas topic whose reader is best served by that lesson, and the test at the
+ * bottom of this file asserts that every written philosophy lesson resolves
+ * from at least one Atlas topic, so a lesson can no longer be written and left
+ * uncounted.
+ */
+const LESSON_TOPIC_ALIASES: Record<string, string[]> = {
+  // Epistemology covers truth, belief and justification; the Atlas lists
+  // 'Truth' as its own topic under Branches > Epistemology.
+  epistemology: ['truth'],
+  // The ethics lesson is built around the three families, so it answers the
+  // two Atlas topics that name them.
+  ethics: ['duty', 'virtue'],
+  // Logic lives as a module heading, with its content in four topics.
+  logic: ['deductive-reasoning', 'arguments'],
+  // The mind lesson's centre of gravity is the mind-body problem.
+  'philosophy-of-mind': ['mind-body-problem'],
+  // Political philosophy likewise: justice and liberty are the two topics its
+  // sections actually work through.
+  'political-philosophy': ['justice', 'liberty'],
+};
+
+/** Alias slug + subject -> the lesson that answers it. */
+const ALIAS_INDEX = new Map<string, (typeof LESSON_INDEX)[number]>();
+LESSON_INDEX.forEach((entry) => {
+  (LESSON_TOPIC_ALIASES[entry.topicId] ?? []).forEach((alias) => {
+    ALIAS_INDEX.set(`${entry.subject}:${alias}`, entry);
+  });
+});
 /** An Atlas topic located precisely enough that no two collide. */
 export interface AtlasAddress {
   fieldId: string;
@@ -274,6 +319,14 @@ export const resolveAtlasTopic = ({ fieldId, disciplineId, topic }: AtlasAddress
 
   if (lesson) {
     return { kind: 'lesson', subject: lesson.subject, topicId: lesson.topicId, title: lesson.title, fieldId };
+  }
+
+  // A lesson can answer an Atlas topic without sharing its name. Checked after
+  // the exact match so an alias can never shadow a lesson written for the
+  // topic itself.
+  const aliased = ALIAS_INDEX.get(`${subject}:${topicSlug}`);
+  if (aliased) {
+    return { kind: 'lesson', subject: aliased.subject, topicId: aliased.topicId, title: aliased.title, fieldId };
   }
 
   return { kind: 'unwritten', reason: 'no-content-yet', title: topic, fieldId };
