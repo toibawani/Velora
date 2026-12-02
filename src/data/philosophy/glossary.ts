@@ -277,6 +277,40 @@ const TERMS: GlossaryEntry[] = [
     definition:
       'A term that picks out the same object in every possible world, so a name like Napoleon still names that man even in a story where he never left Corsica.',
   },
+  // --- Religion ------------------------------------------------------------
+  {
+    term: 'theism',
+    definition:
+      'The belief that one God exists, created the world and remains involved with it; deism keeps the creator and drops the involvement.',
+  },
+  {
+    term: 'cosmological argument',
+    definition:
+      'The family of arguments that infer a first cause or a necessary ground from the existence and contingency of the world, as in the first three of the five ways of Aquinas.',
+    see: 'theism',
+  },
+  {
+    term: 'ontological argument',
+    definition:
+      'An argument that moves from the concept of a greatest conceivable being to its existence without using observation; Anselm’s version dates from 1078.',
+    see: 'theism',
+  },
+  {
+    term: 'theodicy',
+    definition:
+      'An attempt to show that God is justified in permitting evil, usually by naming a greater good that requires it; a defence only has to show that evil is possible under God.',
+  },
+  {
+    term: 'free will defence',
+    definition:
+      'Plantinga’s answer to the logical problem of evil: a world with significantly free creatures who may do wrong could be better than any world without them.',
+    see: 'theodicy',
+  },
+  {
+    term: 'religious experience',
+    definition:
+      'An experience the subject takes to be of God or ultimate reality, such as Pascal’s night of fire; the question is what it can justify for anyone else.',
+  },
 ];
 
 /** Term -> entry, for lookup by whatever is written inside the double braces. */
