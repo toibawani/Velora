@@ -146,6 +146,29 @@ const TERMS: GlossaryEntry[] = [
     definition:
       'The post-1945 American policy of keeping Soviet expansion from spreading, whatever the cost. It shaped four decades of alliances, wars, and arms spending and is still debated for what it cost and what it bought.',
   },
+  // --- The first cities ----------------------------------------------------
+  {
+    term: 'cuneiform',
+    definition:
+      'The wedge-shaped script pressed into wet clay with a cut reed, used across the ancient Near East for three thousand years; the name comes from the Latin for wedge.',
+    see: 'primary source',
+  },
+  {
+    term: 'city-state',
+    definition:
+      'A city that governs itself and the farmland around it, with its own ruler, gods and army, as Uruk and Lagash did before empires swallowed them.',
+  },
+  {
+    term: 'stele',
+    definition:
+      'An upright stone slab carrying a carved inscription or relief, set up in public to record a treaty, a law or a king’s achievements.',
+    see: 'primary source',
+  },
+  {
+    term: 'sexagesimal',
+    definition:
+      'A number system that counts in sixties rather than tens, inherited from Babylonian astronomy; it is why an hour has sixty minutes and a circle has 360 degrees.',
+  },
 ];
 
 export const GLOSSARY: Record<string, GlossaryEntry> = TERMS.reduce(

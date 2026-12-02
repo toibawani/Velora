@@ -228,6 +228,7 @@ const LESSONS = [
   // real phone-width viewport has not been measured at all.
   { subject: 'philosophy', topicId: 'aesthetics', topicTitle: 'Aesthetics' },
   { subject: 'philosophy', topicId: 'philosophy-of-language', topicTitle: 'Philosophy of Language' },
+  { subject: 'history', topicId: 'mesopotamia', topicTitle: 'Mesopotamia' },
 ];
 
 // Opens one lesson the way a reader does: set the last lesson that the atlas
