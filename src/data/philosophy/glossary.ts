@@ -244,6 +244,39 @@ const TERMS: GlossaryEntry[] = [
       'The feeling of being overwhelmed by something vast or threatening that you can contemplate safely from where you stand, like a storm seen from a cliff path rather than from a boat.',
     see: 'aesthetic judgment',
   },
+
+  // --- Language ------------------------------------------------------------
+  {
+    term: 'sense',
+    definition:
+      'Frege term for the way a thing is presented, as opposed to the thing itself: the morning star and the evening star present one object under two different modes.',
+  },
+  {
+    term: 'reference',
+    definition:
+      'The object a word or phrase picks out in the world. The reference of London is the city, whatever you happen to believe about it.',
+    see: 'sense',
+  },
+  {
+    term: 'definite description',
+    definition:
+      'A phrase of the form the so-and-so, which claims there is exactly one thing fitting the description, as in the first person to reach the South Pole.',
+  },
+  {
+    term: 'performative',
+    definition:
+      'An utterance that does something rather than describing something, as a promise commits you and a judge sentence changes your legal status.',
+  },
+  {
+    term: 'implicature',
+    definition:
+      'What a speaker suggests without literally saying it. Asked whether you liked the cake, the answer it was certainly ambitious suggests you did not.',
+  },
+  {
+    term: 'rigid designator',
+    definition:
+      'A term that picks out the same object in every possible world, so a name like Napoleon still names that man even in a story where he never left Corsica.',
+  },
 ];
 
 /** Term -> entry, for lookup by whatever is written inside the double braces. */
