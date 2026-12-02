@@ -345,6 +345,40 @@ const TERMS: GlossaryEntry[] = [
       'Cantor’s method of building an object that escapes any proposed list by changing the nth feature of the nth item, which is how he showed the reals cannot be listed.',
     see: 'completeness',
   },
+  // --- Metaphysics ---------------------------------------------------------
+  {
+    term: 'a series',
+    definition:
+      'The ordering of events as past, present and future, which changes as time passes; the B series orders them as earlier and later and never changes.',
+  },
+  {
+    term: 'presentism',
+    definition:
+      'The view that only the present moment and what is in it exist, so the past and future are not real places.',
+    see: 'eternalism',
+  },
+  {
+    term: 'eternalism',
+    definition:
+      'The view that past, present and future all exist equally, often pictured as a four-dimensional block in which the present is simply where we are.',
+    see: 'presentism',
+  },
+  {
+    term: 'persistence',
+    definition:
+      'The question of what makes an object the same object at two different times, as with a ship whose planks are replaced one by one.',
+  },
+  {
+    term: 'possible world',
+    definition:
+      'A complete way things could have been, used to analyse possibility and necessity; saying you could have been a pianist means there is a world where you are.',
+  },
+  {
+    term: 'grounding',
+    definition:
+      'The relation by which one fact holds because another does, as the statue exists because the clay does, which is not the same as one event causing another.',
+    see: 'persistence',
+  },
 ];
 
 /** Term -> entry, for lookup by whatever is written inside the double braces. */

@@ -125,6 +125,9 @@ const LESSON_TOPIC_ALIASES: Record<string, string[]> = {
   // Aesthetics is likewise a module heading, with Beauty, Art and Taste as
   // its topics.
   aesthetics: ['beauty', 'art', 'taste'],
+  // Metaphysics is a module heading too; the lesson covers the topics the
+  // module lists rather than one topic of the same name.
+  metaphysics: ['being', 'time', 'space'],
 };
 
 /** Alias slug + subject -> the lesson that answers it. */
