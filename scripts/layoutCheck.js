@@ -229,6 +229,7 @@ const LESSONS = [
   { subject: 'philosophy', topicId: 'aesthetics', topicTitle: 'Aesthetics' },
   { subject: 'philosophy', topicId: 'philosophy-of-language', topicTitle: 'Philosophy of Language' },
   { subject: 'history', topicId: 'mesopotamia', topicTitle: 'Mesopotamia' },
+  { subject: 'history', topicId: 'indus-valley-civilization', topicTitle: 'Indus Valley Civilization' },
 ];
 
 // Opens one lesson the way a reader does: set the last lesson that the atlas

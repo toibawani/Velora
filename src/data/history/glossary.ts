@@ -169,6 +169,27 @@ const TERMS: GlossaryEntry[] = [
     definition:
       'A number system that counts in sixties rather than tens, inherited from Babylonian astronomy; it is why an hour has sixty minutes and a circle has 360 degrees.',
   },
+  {
+    term: 'harappan',
+    definition:
+      'The archaeological name for the Indus valley civilisation and its material, taken from the first site excavated, Harappa, in what is now Punjab.',
+    see: 'primary source',
+  },
+  {
+    term: 'seal',
+    definition:
+      'A small carved stone pressed into clay to leave an image and a short inscription, probably marking ownership, trade or office; the Indus seals carry the undeciphered script.',
+  },
+  {
+    term: 'heterarchy',
+    definition:
+      'A system in which power is spread among several groups, such as lineages, guilds or assemblies, without one ruler or institution at the top.',
+  },
+  {
+    term: 'monsoon',
+    definition:
+      'The seasonal wind that brings heavy summer rain to South Asia; its weakening is central to the argument that climate helped end the Indus cities.',
+  },
 ];
 
 export const GLOSSARY: Record<string, GlossaryEntry> = TERMS.reduce(
