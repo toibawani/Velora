@@ -50,6 +50,16 @@ export const MINDS = [
     mode: 'voice',
     domain: 'Physics, mathematics, natural philosophy',
   },
+  {
+    slug: 'charles-darwin',
+    name: 'Charles Darwin',
+    dates: '1809–1882',
+    deathYear: 1882,
+    groups: [SCIENTISTS],
+    tagline: 'The naturalist who showed that life is a genealogy, not a ladder.',
+    mode: 'voice',
+    domain: 'Evolution, natural history, geology',
+  },
 ];
 
 export const PLANNED_MINDS = [
@@ -60,7 +70,7 @@ export const PLANNED_MINDS = [
   { slug: 'stephen-hawking', name: 'Stephen Hawking', dates: '1942–2018', deathYear: 2018, groups: [SCIENTISTS], tagline: '', mode: 'voice', domain: '' },
   { slug: 'alan-turing', name: 'Alan Turing', dates: '1912–1954', deathYear: 1954, groups: [SCIENTISTS], tagline: '', mode: 'voice', domain: '' },
   { slug: 'ada-lovelace', name: 'Ada Lovelace', dates: '1815–1852', deathYear: 1852, groups: [SCIENTISTS], tagline: '', mode: 'voice', domain: '', collections: ['women'] },
-  { slug: 'charles-darwin', name: 'Charles Darwin', dates: '1809–1882', deathYear: 1882, groups: [SCIENTISTS], tagline: '', mode: 'voice', domain: '' },
+  { slug: 'ada-lovelace', name: 'Ada Lovelace', dates: '1815–1852', deathYear: 1852, groups: [SCIENTISTS], tagline: '', mode: 'voice', domain: '', collections: ['women'] },
   { slug: 'galileo-galilei', name: 'Galileo Galilei', dates: '1564–1642', deathYear: 1642, groups: [SCIENTISTS], tagline: '', mode: 'voice', domain: '' },
   { slug: 'leonardo-da-vinci', name: 'Leonardo da Vinci', dates: '1452–1519', deathYear: 1519, groups: [SCIENTISTS, ARTISTS], tagline: '', mode: 'voice', domain: '' },
   { slug: 'srinivasa-ramanujan', name: 'Srinivasa Ramanujan', dates: '1887–1920', deathYear: 1920, groups: [SCIENTISTS], tagline: '', mode: 'voice', domain: '' },
