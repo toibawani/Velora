@@ -1,5 +1,5 @@
 import React from 'react';
-import { MessageSquareQuote } from 'lucide-react';
+import { MessageSquareQuote } from './icons';
 import { getSelfReportedStyle } from '../utils/onboardingPreferences';
 import '../styles/SelfReportedStyle.css';
 

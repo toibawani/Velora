@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
-import { Microscope, FileText, MessageCircle, Rocket } from 'lucide-react';
+import { Microscope, FileText, MessageCircle, Rocket } from './icons';
 import '../styles/ExpertMode.css';
 
 /**

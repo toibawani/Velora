@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import React, { useRef, useState } from 'react';
-import { Check, Download, Monitor, Moon, Sun, Upload } from 'lucide-react';
+import { Check, Download, Monitor, Moon, Sun, Upload } from '../components/icons';
 import { useTheme } from '../context/ThemeContext';
 import { FAILURE, describeStorage, describeStoredKey, storageUsage } from '../utils/storage';
 import { formatBytes } from '../utils/format';

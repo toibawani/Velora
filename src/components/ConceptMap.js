@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
-import { X } from 'lucide-react';
+import { X } from './icons';
 import '../styles/ConceptMap.css';
 
 /**

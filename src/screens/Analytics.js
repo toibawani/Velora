@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import React, { useState, useEffect } from 'react';
-import { Shield, Lightbulb, Target } from 'lucide-react';
+import { Shield, Lightbulb, Target } from '../components/icons';
 import { getAnalyticsData } from '../utils/analyticsStorage';
 import { trackEvent } from '../utils/analytics';
 import '../styles/Analytics.css';

@@ -12,7 +12,7 @@ import {
   Lightbulb,
   MessageSquare,
   Check
-} from 'lucide-react';
+} from './icons';
 import { sanitizeText } from '../utils/sanitize';
 import { KEYS, EXPLANATION_BOARD, readValue, writeValue } from '../utils/storage';
 import { trackEvent } from '../utils/analytics';

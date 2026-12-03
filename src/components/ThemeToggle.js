@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Monitor, Moon, Sun } from 'lucide-react';
+import { Monitor, Moon, Sun } from './icons';
 import { useTheme } from '../context/ThemeContext';
 import { trackEvent } from '../utils/analytics';
 

@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { Globe, Sun, Sparkles, Orbit, Clapperboard, CircleDot, Atom } from 'lucide-react';
+import { Globe, Sun, Sparkles, Orbit, Clapperboard, CircleDot, Atom } from './icons';
 
 /**
  * RelativityLab - interactive general-relativity playground: mass, proximity

@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, ChevronDown, List, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown, List, Sparkles } from './icons';
 import ConceptEntry from './ConceptEntry';
 import { parseInlineTerms } from './GlossaryTerm';
 import RabbitHoleSidebar from './RabbitHoleSidebar';

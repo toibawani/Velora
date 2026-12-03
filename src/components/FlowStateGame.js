@@ -15,7 +15,7 @@ import {
   Star,
   Sparkle,
   Check
-} from 'lucide-react';
+} from './icons';
 import ShareAchievementModal from './ShareAchievementModal';
 
 /**

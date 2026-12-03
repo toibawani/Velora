@@ -21,7 +21,7 @@ import {
   Circle,
   FlaskConical,
   Dna
-} from 'lucide-react';
+} from '../components/icons';
 import MasteryPath from '../components/MasteryPath';
 import BlackHolesElite from '../components/BlackHolesElite';
 import BlackHoleMastery from '../components/BlackHoleMastery';

@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import React, { useRef, useState } from 'react';
-import { ArrowRight, Check, HardDrive } from 'lucide-react';
+import { ArrowRight, Check, HardDrive } from '../components/icons';
 import '../styles/Auth.css';
 import { isValidName, normalizeName, saveProfile } from '../utils/localProfile';
 

@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import React, { useEffect, useRef, useState } from 'react';
-import { AlertTriangle, BookOpen, Check, ListTodo, Pencil, Trash2, Undo2 } from 'lucide-react';
+import { AlertTriangle, BookOpen, Check, ListTodo, Pencil, Trash2, Undo2 } from '../components/icons';
 import { CURRICULUM } from '../data/curriculum';
 import {
   MAX_LENGTH,

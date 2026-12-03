@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
-import { ArrowLeft, Send, Sparkles, Trash2 } from 'lucide-react';
+import { ArrowLeft, Send, Sparkles, Trash2 } from '../components/icons';
 import { BOTS, BOT_LIST, generateBotResponse } from '../data/conversationBots';
 import {
   getBotConversation,

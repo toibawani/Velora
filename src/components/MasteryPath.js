@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import PropTypes from 'prop-types';
 
-import { Check, Circle } from 'lucide-react';
+import { Check, Circle } from './icons';
 import { getAnalytics } from '../utils/analytics';
 import { getAnalyticsData } from '../utils/analyticsStorage';
 import '../styles/MasteryPath.css';

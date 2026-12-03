@@ -2,10 +2,12 @@ import React from 'react';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'jest-axe';
+import { MemoryRouter } from 'react-router-dom';
 import CommandPalette from './CommandPalette';
 import KeyboardHelp from './KeyboardHelp';
 import MobileNav from './MobileNav';
 import UniverseBuilder from './UniverseBuilder';
+import { SCREENS } from '../navigation';
 
 /*
  * A modal the keyboard cannot leave is a trap the user can only escape by
@@ -68,19 +70,22 @@ describe('keyboard help', () => {
   });
 });
 
-describe('mobile nav drawer', () => {
-  test('has no detectable axe violations while open', async () => {
-    render(<MobileNav currentScreen="universe" setScreen={() => {}} onLogout={() => {}} />);
-    await userEvent.click(screen.getByLabelText('Open mobile navigation'));
-    const drawer = screen.getByRole('dialog', { name: 'Mobile navigation menu' });
-    expect((await axe(drawer)).violations).toEqual([]);
-  });
-
-  test('keeps Tab inside the open drawer', async () => {
-    render(<MobileNav currentScreen="universe" setScreen={() => {}} onLogout={() => {}} />);
-    await userEvent.click(screen.getByLabelText('Open mobile navigation'));
-    const drawer = screen.getByRole('dialog', { name: 'Mobile navigation menu' });
-    await expectTabWraps('Mobile navigation menu', within(drawer).getByRole('button', { name: 'Close navigation' }));
+describe('mobile bottom bar', () => {
+  // The drawer is gone: under 768px the five destinations are always visible
+  // along the bottom, so there is no open/close state to trap focus in and the
+  // thing worth testing is that every label is reachable and readable.
+  test('shows every destination with its label', async () => {
+    const { container } = render(
+      <MemoryRouter>
+        <MobileNav currentScreen="home" setScreen={() => {}} onLogout={() => {}} />
+      </MemoryRouter>
+    );
+    const bar = screen.getByRole('navigation', { name: /mobile navigation/i });
+    expect(within(bar).getAllByRole('link')).toHaveLength(SCREENS.length);
+    SCREENS.forEach((screen) => {
+      expect(within(bar).getByRole('link', { name: new RegExp(`^${screen.label}$`, 'i') })).toBeVisible();
+    });
+    expect((await axe(container)).violations).toEqual([]);
   });
 });
 
