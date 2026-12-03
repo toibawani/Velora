@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import React, { useState, useEffect, useRef } from 'react';
-import { AlertTriangle, Lightbulb } from 'lucide-react';
+import { AlertTriangle, Lightbulb } from './icons';
 import EmptyState from './EmptyState';
 import { sanitizeText } from '../utils/sanitize';
 import { EXPLANATION_BOARD, readValue, writeValue } from '../utils/storage';

@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
-import { Calendar, BookOpen } from 'lucide-react';
+import { Calendar, BookOpen } from './icons';
 import EmptyState from './EmptyState';
 import { getReviewItems, reviewStatus, stepLabel } from '../utils/reviewPlanner';
 import '../styles/SmartRevision.css';

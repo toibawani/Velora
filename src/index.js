@@ -1,4 +1,6 @@
 import React from 'react';
+import { SESSION_KEYS } from './utils/storage';
+import { installChunkRecovery } from './utils/chunkRecovery';
 import ReactDOM from 'react-dom/client';
 // Three families, each with one job. Source Serif 4 used to be removed from
 // here to save four font files, which left --font-reading aliased to the UI sans
@@ -38,10 +40,6 @@ import '@fontsource/source-serif-4/latin-400-italic.css';
 // Preserve compatibility tokens for existing feature screens while index.css
 // owns the new global editorial surface.
 import './styles/design-tokens.css';
-// The Collection layer: pigment fields, arch/scallop shapes, pills and the
-// editorial type scale. It sits between the tokens and the page CSS so every
-// screen can compose it without re-declaring a primitive.
-import './styles/edition.css';
 import './index.css';
 import App from './App';
 import './styles/global-compat.css';
@@ -66,6 +64,30 @@ import './styles/ShareAchievementModal.css';
 import './styles/book.css';
 import { ThemeProvider } from './context/ThemeContext';
 import reportWebVitals from './reportWebVitals';
+import { BASENAME } from './utils/basePath';
+
+/**
+ * Put a deep link back before the router mounts.
+ *
+ * public/404.html catches the refresh GitHub Pages cannot serve and hands the
+ * path over in sessionStorage. Restoring it here means BrowserRouter starts on
+ * the real URL, so Back and sharing behave as they do on a server that rewrites.
+ */
+function restoreDeepLink() {
+  let stored = null;
+  try {
+    stored = sessionStorage.getItem(SESSION_KEYS.DEEP_LINK_REDIRECT);
+    if (stored) sessionStorage.removeItem(SESSION_KEYS.DEEP_LINK_REDIRECT);
+  } catch (error) {
+    stored = null;
+  }
+  if (!stored || !stored.startsWith('/')) return;
+  window.history.replaceState(null, '', `${BASENAME === '/' ? '' : BASENAME}${stored}`);
+}
+
+restoreDeepLink();
+
+installChunkRecovery();
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(

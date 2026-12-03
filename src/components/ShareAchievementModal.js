@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Orbit, Check } from 'lucide-react';
+import { Orbit, Check } from './icons';
 import { copyText, COPY_OK } from '../utils/clipboard';
 
 /**

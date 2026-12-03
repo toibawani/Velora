@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Clock, BookOpen, Waves, Lightbulb } from 'lucide-react';
+import { Clock, BookOpen, Waves, Lightbulb } from './icons';
 import { getAnalyticsData } from '../utils/analyticsStorage';
 import '../styles/LearningAnalytics.css';
 

@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { Pen, Eraser, X } from 'lucide-react';
+import { Pen, Eraser, X } from './icons';
 import '../styles/Whiteboard.css';
 
 /**

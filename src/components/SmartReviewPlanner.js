@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import React, { useEffect, useState } from 'react';
-import { AlertCircle, Check, Clock, Timer, Lightbulb } from 'lucide-react';
+import { AlertCircle, Check, Clock, Timer, Lightbulb } from './icons';
 import {
   REVIEW_LADDER,
   completeReviewItem,

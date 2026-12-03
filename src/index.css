@@ -31,24 +31,12 @@ body {
   min-height: 100vh;
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  font-family: var(--font-body);
-  font-size: var(--text-body);
+  font-family: var(--font-sans);
+  font-size: var(--text-ui);
   line-height: var(--leading-normal);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-}
-
-/* The grain is applied to the body rather than the html element so it scrolls
-   with the page and never shows a seam where a fixed layer would end. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image: var(--texture-paper);
-  opacity: var(--texture-paper-alpha);
 }
 
 #root {
@@ -63,7 +51,7 @@ h5,
 h6 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-medium);
   letter-spacing: var(--tracking-tight);
   line-height: var(--leading-tight);
   text-wrap: balance;

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
-import { X, Sparkles, ArrowRight } from 'lucide-react';
+import { X, Sparkles, ArrowRight } from './icons';
 import { getRabbitHoleConnections } from '../data/rabbitHoles';
 import '../styles/RabbitHole.css';
 

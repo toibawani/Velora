@@ -1,7 +1,8 @@
 import React from 'react';
-import { AlertTriangle } from 'lucide-react';
+import { AlertTriangle } from './icons';
 import './ErrorBoundary.css';
 import { KEYS, writeValue } from '../utils/storage';
+import { isChunkError, recoverFromChunkError } from '../utils/chunkRecovery';
 
 /**
  * ErrorBoundary - catches render errors, logs them to on-device storage,
@@ -18,6 +19,10 @@ class ErrorBoundary extends React.Component {
   }
 
   componentDidCatch(error, errorInfo) {
+    // A lazy route whose file was replaced by a deploy is not a broken page:
+    // reload once to pick up the new build, and fall through to the recovery
+    // screen only if that reload already happened a moment ago.
+    if (isChunkError(error && error.message) && recoverFromChunkError() === 'reloaded') return;
     console.error('ErrorBoundary caught an error:', error, errorInfo);
     try {
       writeValue(KEYS.LAST_ERROR, JSON.stringify({ message: error.message, timestamp: new Date().toISOString() }));

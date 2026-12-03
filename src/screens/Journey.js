@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
-import { Clock, Compass } from 'lucide-react';
+import { Clock, Compass } from '../components/icons';
 import { getAnalyticsData } from '../utils/analyticsStorage';
 import EmptyState from '../components/EmptyState';
 import '../styles/Journey.css';

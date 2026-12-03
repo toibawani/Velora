@@ -1,33 +1,30 @@
-/**
- * PART 1 audit: what actually happens when you tap a topic in the Atlas.
- *
- * Walks every field -> discipline in the real built app in real Chrome, taps
- * one topic per discipline, and records what the DOM did. The point is to find
- * out whether a dead topic is one bug or many, so it reports per discipline.
- *
- * Usage: node scripts/atlasTapAudit.js
- */
+// Multi-level reads still render every level.
+//
+// Black holes is the read with the most levels; the philosophy, history and
+// computer science reads share the same component. This opens each deep read on
+// its own route and checks the level rail has real entries and every entry
+// renders a titled level rather than an empty panel.
 const fs = require('fs');
 const path = require('path');
 const http = require('http');
+
 const puppeteer = require('puppeteer-core');
 
 const ROOT = path.join(__dirname, '..', 'build');
-// Chrome discovery lives in scripts/chrome.js.
-//
-// This list named only the macOS bundle and /usr/bin/chromium. On a GitHub
-// Actions ubuntu runner Chrome is at /usr/bin/google-chrome, so these four
-// scripts would all have exited with "No Chrome found" - which is why none of
-// them was in CI, and why nobody could tell the difference between an audit
-// that found nothing and one that never ran.
+const PORT = Number(process.env.PORT || 4179);
 const { findChrome } = require('./chrome');
-const { stripBase } = require('./auditServe');
-const CHROME = findChrome();
+const { stripBase, basePath } = require('./auditServe');
 
 const MIME = {
-  '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
-  '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png',
-  '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.ico': 'image/x-icon',
+  '.html': 'text/html',
+  '.js': 'text/javascript',
+  '.css': 'text/css',
+  '.json': 'application/json',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.woff2': 'font/woff2',
+  '.ttf': 'font/ttf',
+  '.ico': 'image/x-icon',
 };
 
 const serve = (root) =>
@@ -35,141 +32,80 @@ const serve = (root) =>
     const server = http.createServer((req, res) => {
       const stripped = stripBase(req.url);
       const file = path.join(root, stripped === '/' ? 'index.html' : stripped);
-      fs.readFile(file, (err, data) => {
-        if (err) { res.writeHead(404); res.end('nope'); return; }
-        res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream' });
-        res.end(data);
-      });
+      const target = !fs.existsSync(file) || fs.statSync(file).isDirectory() ? path.join(root, 'index.html') : file;
+      res.writeHead(200, { 'Content-Type': MIME[path.extname(target)] || 'application/octet-stream' });
+      res.end(fs.readFileSync(target));
     });
-    server.listen(0, '127.0.0.1', () => resolve(server));
+    server.listen(PORT, () => resolve(server));
   });
 
-const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const READS = ['black-holes', 'philosophy-core', 'history-core', 'cs-core'];
 
-// The onboarding preference key is the same one layoutCheck.js seeds. Setting it
-// is not faking a session: there is no session. It only skips the interest
-// question, which is not what this audit is measuring.
-const SEED = { velora_onboarding_done: 'true' };
-
-const signIn = async (page, port) => {
-  // Navigate before touching localStorage: the initial about:blank document has
-  // an opaque origin and throws SecurityError on any storage access.
-  await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'domcontentloaded' });
-  await page.evaluate((seed) => {
-    localStorage.clear();
-    Object.entries(seed).forEach(([k, v]) => localStorage.setItem(k, v));
-  }, SEED);
-  await page.reload({ waitUntil: 'networkidle0' });
-  await page.waitForSelector('button', { timeout: 20000 });
-
-  // Walk splash -> landing -> profile by clicking whatever the screen offers.
-  const deadline = Date.now() + 20000;
-  while (Date.now() < deadline) {
-    if (await page.$('#profile-name')) break;
-    const moved = await page.evaluate(() => {
-      const b = [...document.querySelectorAll('button, a')].find((x) =>
-        /start learning|look around|begin your exploration/i.test(x.textContent.trim()));
-      if (!b) return false;
-      b.click();
-      return true;
-    });
-    await wait(moved ? 600 : 400);
+const main = async () => {
+  if (!fs.existsSync(ROOT)) {
+    console.error('build/ not found. Run npm run build first.');
+    process.exit(2);
   }
-  await page.waitForSelector('#profile-name', { timeout: 20000 });
-  await page.type('#profile-name', 'Ada Lovelace');
-  await page.click('button[type="submit"]');
-  await wait(800);
-  const interests = await page.$('.subject-selection-grid');
-  if (interests) {
-    await page.evaluate(() => {
-      const b = [...document.querySelectorAll('button[type="submit"]')].pop();
-      b && b.click();
-    });
-    await wait(800);
+  const chrome = findChrome();
+  if (!chrome) {
+    console.error('No Chrome found. Set CHROME_PATH.');
+    process.exit(1);
   }
-  await page.waitForFunction(() => document.querySelectorAll('nav').length > 0, { timeout: 20000 });
-  await wait(1000);
+  const server = await serve(ROOT);
+  const url = `http://127.0.0.1:${server.address().port}`;
+  const browser = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--no-sandbox'] });
+  const page = await browser.newPage();
+  await page.setViewport({ width: 1440, height: 900 });
+  const errors = [];
+  page.on('pageerror', (err) => errors.push(String(err.message || err)));
+  const failures = [];
+  const BASE = basePath();
+
+  for (const read of READS) {
+    await page.goto(`${url}${BASE}/deep/${read}`, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('.deep-read-container', { timeout: 20000 }).catch(() => {});
+    const levels = await page.evaluate(() =>
+      [...document.querySelectorAll('.bhm-rail-list li')].map((item) => item.innerText.trim()).filter(Boolean)
+    );
+    if (levels.length === 0) {
+      failures.push({ read, reason: 'no levels in the rail' });
+      continue;
+    }
+    for (let index = 0; index < levels.length; index += 1) {
+      const clicked = await page.evaluate((i) => {
+        const button = document.querySelectorAll('.bhm-rail-list li button, .bhm-rail-list li a')[i];
+        if (!button) return false;
+        button.click();
+        return true;
+      }, index);
+      if (!clicked) {
+        failures.push({ read, level: index, reason: 'level is not clickable' });
+        continue;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 250));
+      const state = await page.evaluate(() => ({
+        title: document.querySelector('.bhm-level-title')?.textContent.trim() || null,
+        text: (document.querySelector('.bhm-content')?.innerText || '').length,
+      }));
+      if (!state.title) failures.push({ read, level: index, reason: 'level has no title' });
+      if (state.text < 200) failures.push({ read, level: index, reason: 'level has almost no content' });
+    }
+    console.log(`${read}: ${levels.length} levels rendered`);
+  }
+
+  if (errors.length) failures.push({ reason: 'page error', errors: errors.slice(0, 5) });
+
+  await browser.close();
+  server.close();
+  if (failures.length) {
+    console.error('\nFAILURES:');
+    failures.forEach((failure) => console.error(JSON.stringify(failure)));
+    process.exit(1);
+  }
+  console.log('\ndeep reads verified: every level renders real content');
 };
 
-(async () => {
-  const server = await serve(ROOT);
-  const port = server.address().port;
-  const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--no-sandbox'] });
-  const page = await browser.newPage();
-  await page.setViewport({ width: 375, height: 800 });
-  const errors = [];
-  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-  page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
-  await signIn(page, port);
-
-  // Reach the black hole masterclass through the Atlas, the new path.
-  await page.type('#curriculum-search', 'Black Holes', { delay: 15 });
-  await new Promise(r => setTimeout(r, 600));
-  await page.evaluate(() => {
-    [...document.querySelectorAll('.uh-search-results button')][0]?.click();
-  });
-  await new Promise(r => setTimeout(r, 500));
-  await page.evaluate(() => document.querySelector('.uh-topic-preview button')?.click());
-  await new Promise(r => setTimeout(r, 900));
-  console.log('viewport 375px');
-  console.log('reached masterclass:', await page.evaluate(() => Boolean(document.querySelector('.bhm-pager'))));
-
-  const total = await page.evaluate(() => {
-    return document.querySelectorAll('.bhm-rail-item').length;
-  });
-  console.log('level buttons in rail:', total);
-
-  // Proving this one can fail: if the masterclass never opened, or the rail
-  // rendered no level buttons, the loop below would run zero times, `bad` would
-  // stay at 0, and the script would exit 0 having checked nothing at all. That
-  // is the same "a green suite that is lying" failure this sweep is about - the
-  // script reported a clean run because it had nothing to complain about.
-  const reached = await page.evaluate(() => Boolean(document.querySelector('.bhm-pager')));
-  if (!reached) {
-    console.error('\nnever reached the black hole masterclass; no levels were checked');
-    await browser.close(); server.close();
-    process.exit(1);
-  }
-  if (total === 0) {
-    console.error('\nmasterclass opened but the level rail rendered no buttons; nothing was checked');
-    await browser.close(); server.close();
-    process.exit(1);
-  }
-
-  // Click each level in turn and confirm it renders real content.
-  let bad = 0;
-  let checked = 0;
-  for (let i = 0; i < total; i++) {
-    const r = await page.evaluate((idx) => {
-      const btn = document.querySelectorAll('.bhm-rail-item')[idx];
-      if (!btn) return null;
-      const label = btn.textContent.trim().replace(/\s+/g, ' ');
-      btn.click();
-      return label;
-    }, i);
-    if (!r) continue;
-    checked++;
-    await new Promise(res => setTimeout(res, 450));
-    const info = await page.evaluate(() => {
-      const main = document.querySelector('main') || document.body;
-      const text = main.innerText.replace(/\s+/g, ' ');
-      const entries = document.querySelectorAll('.gt-trigger').length;
-      return { chars: text.length, entries, head: text.slice(0, 70) };
-    });
-    const ok = info.chars > 200;
-    if (!ok) bad++;
-    console.log(`${ok ? 'OK  ' : 'FAIL'} ${r.padEnd(42)} ${String(info.chars).padStart(6)} chars, ${info.entries} glossary terms`);
-  }
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-  console.log('horizontal overflow at 375:', overflow);
-  console.log(`\nlevels checked: ${checked} of ${total}`);
-  console.log('empty levels:', bad);
-  console.log('console errors:', errors.length);
-  errors.slice(0,5).forEach(e => console.log(' !', e.slice(0,140)));
-  await browser.close(); server.close();
-  // Checking fewer levels than the rail offers is itself a failure. The loop
-  // used to `continue` past a rail item that had vanished, which skipped the
-  // level without counting it, and the script still exited 0 on the strength of
-  // the levels it did reach.
-  process.exit(bad || errors.length || checked !== total ? 1 : 0);
-})().catch(e => { console.error(e); process.exit(1); });
+main().catch((err) => {
+  console.error(err);
+  process.exit(2);
+});

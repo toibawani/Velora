@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-import { UserCheck, Orbit, Atom } from 'lucide-react';
+import { UserCheck, Orbit, Atom } from './icons';
 import '../styles/BlackHolesElite.css';
 
 /**

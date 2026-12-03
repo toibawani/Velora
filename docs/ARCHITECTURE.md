@@ -2,36 +2,41 @@
 
 What follows is the shape of the app as it exists in `src/`, not a plan. Every
 file named here is one you can open; every number was read from the data files
-or from `node scripts/by-the-numbers.js` on 26 October 2026.
+or from `node scripts/by-the-numbers.js` on 3 December 2026.
 
 ## One paragraph
 
 VELORA is a React application built with Create React App that renders entirely
 in the browser. Content is TypeScript and JavaScript in `src/data/`; state is
 localStorage, behind one registry; the build is a folder of static files. A
-learner can open it on a school iPad, read, close the tab, and come back without
-anything having been sent anywhere or any account being made. An optional
-account, reached from Settings, adds a Supabase project as a copy of progress
-and a reviewed explanation board; every call in `src/backend/` is skipped when
-that account is not configured or not signed in.
+learner can open it on a school iPad, sign in, read, close the tab, and come back
+to the same place. Accounts are Supabase Auth; progress, notes, questions, next
+up and game results are rows owned by `auth.uid()` and protected by row level
+security. Local storage is the cache in front of the account, not the source of
+truth. Every call in `src/backend/` is skipped when the build has no Supabase
+project configured, which is how the local test build runs.
 
 ## Screens and routing
 
-`src/App.js` holds the active screen in React state. There is no URL router: a
-screen is a value, and `setScreen(id)` changes it. The screen bundles are loaded
-with `React.lazy`, so the initial paint does not wait for the dictionary, the
-games or the deep reads.
+`src/App.js` is the router. `BrowserRouter` takes its basename from
+`package.json`'s `homepage`, every page is a `React.lazy` import, and the URL is
+the state, so Back, refresh and a shared lesson all work. Public routes are the
+landing page, sign in, sign up, forgot password, reset password, verify email,
+privacy and terms. Everything else is inside `ProtectedRoute` and the shell.
 
-`src/navigation.js` is the registry of 13 screens. Each entry names the id, the
-label in the bottom bar, the label in the drawer, a description and whether it is
-primary. The navigation components render from this list, and so do the audits:
-`scripts/layoutCheck.js` parses `SCREENS` rather than carrying its own copy, which
-is why adding a screen gets it measured without editing the audit.
+`src/navigation.js` is the registry of five destinations. Each entry names the
+id, the path, the label and the icon. The sidebar and the mobile bottom bar
+render from this list, and so do the audits: `scripts/layoutCheck.js` parses
+`ROUTES`, which is why adding a route gets it measured without editing the
+audit.
 
-A lesson is not a screen. It opens inside Learn and is reached from a topic, so
-the screen registry cannot see it. `scripts/layoutCheck.js` keeps a short
-`LESSONS` list for this reason and opens the newest written subjects at both
-widths.
+Learn drills down with real URLs: `/learn/:fieldId`,
+`/learn/:fieldId/:disciplineId` and
+`/learn/:fieldId/:disciplineId/:topicSlug`; lessons are the last one. A lesson is
+not a destination, so it is a child route rather than an entry in the registry.
+`layoutCheck` keeps a short `LESSONS` list for this reason and opens the newest
+written subjects at both widths, and it measures the five auth screens at 375
+and 1440.
 
 ## Content model
 

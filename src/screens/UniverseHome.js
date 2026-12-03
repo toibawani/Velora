@@ -4,7 +4,7 @@ import {
   LogOut,
   Search,
   X,
-} from 'lucide-react';
+} from '../components/icons';
 import { KNOWLEDGE_FIELDS, KNOWLEDGE_STATS } from '../data/knowledgeFields';
 import { resolveAtlasTopic, fieldCoverageByDiscipline } from '../data/atlasResolution';
 import AtlasIndex from '../components/AtlasIndex';

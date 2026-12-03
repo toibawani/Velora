@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import React, { useEffect } from 'react';
-import { X } from 'lucide-react';
+import { X } from './icons';
 import '../styles/Toast.css';
 
 const STATUS_WORD = { success: 'Done', error: 'Error', warning: 'Warning', info: 'Note' };

@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import React, { useState, useMemo, useRef, useEffect } from 'react';
-import { ArrowLeft, Search, X, BookOpen, History } from 'lucide-react';
+import { ArrowLeft, Search, X, BookOpen, History } from '../components/icons';
 import HighlightedText from '../components/HighlightedText';
 import { copyText, COPY_OK } from '../utils/clipboard';
 import { buildTermShareUrl } from '../utils/shareLinks';

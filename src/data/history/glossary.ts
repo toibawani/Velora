@@ -146,6 +146,95 @@ const TERMS: GlossaryEntry[] = [
     definition:
       'The post-1945 American policy of keeping Soviet expansion from spreading, whatever the cost. It shaped four decades of alliances, wars, and arms spending and is still debated for what it cost and what it bought.',
   },
+  // --- The first cities ----------------------------------------------------
+  {
+    term: 'cuneiform',
+    definition:
+      'The wedge-shaped script pressed into wet clay with a cut reed, used across the ancient Near East for three thousand years; the name comes from the Latin for wedge.',
+    see: 'primary source',
+  },
+  {
+    term: 'city-state',
+    definition:
+      'A city that governs itself and the farmland around it, with its own ruler, gods and army, as Uruk and Lagash did before empires swallowed them.',
+  },
+  {
+    term: 'stele',
+    definition:
+      'An upright stone slab carrying a carved inscription or relief, set up in public to record a treaty, a law or a king’s achievements.',
+    see: 'primary source',
+  },
+  {
+    term: 'sexagesimal',
+    definition:
+      'A number system that counts in sixties rather than tens, inherited from Babylonian astronomy; it is why an hour has sixty minutes and a circle has 360 degrees.',
+  },
+  {
+    term: 'harappan',
+    definition:
+      'The archaeological name for the Indus valley civilisation and its material, taken from the first site excavated, Harappa, in what is now Punjab.',
+    see: 'primary source',
+  },
+  {
+    term: 'seal',
+    definition:
+      'A small carved stone pressed into clay to leave an image and a short inscription, probably marking ownership, trade or office; the Indus seals carry the undeciphered script.',
+  },
+  {
+    term: 'heterarchy',
+    definition:
+      'A system in which power is spread among several groups, such as lineages, guilds or assemblies, without one ruler or institution at the top.',
+  },
+  {
+    term: 'monsoon',
+    definition:
+      'The seasonal wind that brings heavy summer rain to South Asia; its weakening is central to the argument that climate helped end the Indus cities.',
+  },
+  // --- Empire and the first state -------------------------------------------
+  {
+    term: 'achaemenid',
+    definition:
+      'The Persian dynasty founded by Cyrus the Great and ended by Alexander, named after a legendary ancestor; it ruled from the Aegean to the Indus at its height.',
+    see: 'satrapy',
+  },
+  {
+    term: 'satrapy',
+    definition:
+      'A province of the Persian empire governed by a satrap, with its own tribute assessment, garrison and local administration.',
+  },
+  {
+    term: 'trilingual inscription',
+    definition:
+      'A text carved in three scripts or languages, like Behistun, which let scholars compare known and unknown writing and so decipher cuneiform.',
+    see: 'primary source',
+  },
+  {
+    term: 'zoroastrianism',
+    definition:
+      'The Iranian religion centred on Ahura Mazda and the opposition of truth and lie, which shaped Persian royal ideology without functioning as a simple state church.',
+  },
+  {
+    term: 'oracle bone',
+    definition:
+      'A cattle shoulder blade or turtle shell heated until it cracked, used by Shang diviners to ask the ancestors a question and read the answer in the fissure.',
+    see: 'primary source',
+  },
+  {
+    term: 'mandate of heaven',
+    definition:
+      'The Zhou doctrine that a ruler governs with heaven’s sanction, which is withdrawn when he misrules, so victory can be read as virtue and defeat as corruption.',
+  },
+  {
+    term: 'legalism',
+    definition:
+      'The Chinese school of statecraft that trusts published law, fixed punishments and administrative procedure over moral example; it shaped the Qin state.',
+  },
+  {
+    term: 'commandery',
+    definition:
+      'An administrative province run by appointed officials rather than a hereditary lord, the unit through which the Qin governed their new empire.',
+    see: 'legalism',
+  },
 ];
 
 export const GLOSSARY: Record<string, GlossaryEntry> = TERMS.reduce(

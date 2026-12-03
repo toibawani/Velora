@@ -12,7 +12,7 @@ import {
   Info,
   Flame,
   Rocket
-} from 'lucide-react';
+} from './icons';
 import {
   G,
   predictedFallTime,

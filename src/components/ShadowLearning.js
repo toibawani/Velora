@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
-import { ArrowLeft, NotebookPen, Check, GraduationCap } from 'lucide-react';
+import { ArrowLeft, NotebookPen, Check, GraduationCap } from './icons';
 import { KEYS, readValue, writeValue } from '../utils/storage';
 import { sanitizeText } from '../utils/sanitize';
 import '../styles/ShadowLearning.css';

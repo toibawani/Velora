@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { BookOpen, Rocket } from 'lucide-react';
+import { BookOpen, Rocket } from './icons';
 import EmptyState from './EmptyState';
 
 describe('EmptyState Component', () => {

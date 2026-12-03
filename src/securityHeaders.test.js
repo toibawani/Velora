@@ -59,27 +59,22 @@ describe('content security policy', () => {
     expect(sources('object-src')).toEqual(["'none'"]);
     expect(sources('base-uri')).toEqual(["'self'"]);
     expect(sources('form-action')).toEqual(["'none'"]);
-    expect(sources('frame-src')).toEqual(["'none'"]);
+    // Google sign-in renders in a frame; nothing else may.
+    expect(sources('frame-src')).toEqual(['https://accounts.google.com']);
   });
 
-  test('permits outbound requests to this origin, the analytics host and one Supabase project', () => {
+  test('permits outbound requests to this origin and Supabase only', () => {
     // connect-src is the list of servers this page can talk to, so it is worth
-    // pinning exactly rather than checking for a substring. One project, by
-    // full origin: a wildcard for *.supabase.co would let any project on the
-    // platform receive a signed-in person's token if a URL were ever changed.
+    // pinning exactly rather than checking for a substring. The Supabase
+    // wildcard is deliberate: the project URL is supplied at build time and a
+    // static policy cannot know the project ref. It still cannot reach any
+    // other host. Analytics is not in the policy because no host is configured
+    // and `track()` is a no-op until one is.
     expect(sources('connect-src').sort()).toEqual(
-      [
-        "'self'",
-        'https://*.goatcounter.com',
-        'https://wxiqtqvofdmxfrbbjsju.supabase.co',
-        'wss://wxiqtqvofdmxfrbbjsju.supabase.co',
-      ].sort(),
+      ["'self'", 'https://*.supabase.co', 'wss://*.supabase.co'].sort(),
     );
-    expect(sources('connect-src')).not.toContain('https://*.supabase.co');
-    expect(sources('connect-src')).not.toContain('wss://*.supabase.co');
-    expect(sources('img-src').sort()).toEqual(
-      ["'self'", 'data:', 'https://*.goatcounter.com'].sort(),
-    );
+    expect(sources('connect-src')).not.toContain('*');
+    expect(sources('img-src').sort()).toEqual(["'self'", 'data:', 'https://*.supabase.co'].sort());
     expect(sources('font-src')).toEqual(["'self'"]);
   });
 
