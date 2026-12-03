@@ -1318,3 +1318,87 @@
   color: var(--text-tertiary);
   cursor: not-allowed;
 }
+
+.vm-positions-note {
+  margin: 0 0 var(--space-3);
+  max-width: var(--measure);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  color: var(--text-tertiary);
+}
+
+/* ==========================================================================
+   Objections
+   --------------------------------------------------------------------------
+   A position is a claim; an objection is someone arguing back. The block is a
+   rule and a hanging indent rather than a card, so it reads as the second half
+   of the position above it instead of as a separate product surface. The
+   absent state is set in italic at a smaller size: it is a note about the
+   library's coverage, not a headline.
+   ========================================================================== */
+
+.vm-objection {
+  margin-top: var(--space-3);
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.vm-objection--compact {
+  margin-top: var(--space-2);
+  gap: 4px;
+}
+
+.vm-objection-kicker {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.vm-objection-statement,
+.vm-objection-reply {
+  margin: 0;
+  max-width: var(--measure);
+  font-family: var(--font-reading);
+  font-size: var(--text-body);
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+}
+
+.vm-objection--compact .vm-objection-statement,
+.vm-objection--compact .vm-objection-reply {
+  font-size: var(--text-small);
+}
+
+.vm-objection-reply strong {
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+.vm-objection-source {
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  color: var(--accent-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.vm-objection-source:hover,
+.vm-objection-source:focus-visible {
+  color: var(--accent-primary-hover);
+}
+
+.vm-objection--empty {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-sans);
+  font-style: italic;
+  font-size: var(--text-small);
+  color: var(--text-tertiary);
+}

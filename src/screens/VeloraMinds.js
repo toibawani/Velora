@@ -13,8 +13,10 @@ import {
 import { getBotConversation, saveBotConversation, clearBotConversation } from '../utils/botStorage';
 import { getProfile } from '../utils/localProfile';
 import { knowledgeFor } from '../data/minds/knowledge';
+import { OBJECTIONS } from '../data/minds/objections';
 import { KEYS, readValue, writeValue } from '../utils/storage';
 import GlossaryText from '../components/GlossaryText';
+import ObjectionBlock from '../components/ObjectionBlock';
 import '../styles/VeloraMinds.css';
 import '../styles/VeloraMindsSeminar.css';
 
@@ -580,6 +582,11 @@ function Figure({ mind, onBack, onDebate }) {
 
           <section>
             <h2>Documented positions</h2>
+            <p className="vm-positions-note">
+              {Object.keys(OBJECTIONS).length} of {MINDS.reduce((total, m) => total + m.positions.length, 0)}{' '}
+              positions across the library have a named objection on record. The rest say so
+              instead of borrowing one.
+            </p>
             <ol className="vm-positions">
               {mind.positions.map((position) => (
                 <li key={position.id}>
@@ -590,6 +597,7 @@ function Figure({ mind, onBack, onDebate }) {
                   <a href={position.citation.url} target="_blank" rel="noreferrer noopener">
                     {position.citation.label}
                   </a>
+                  <ObjectionBlock positionId={position.id} compact />
                 </li>
               ))}
             </ol>
@@ -659,6 +667,7 @@ function Debate({ debateId, onBack, onOpenMind }) {
       <p className="vm-side-tension">
         <strong>Where it strains:</strong> {entry.position.tension}
       </p>
+      <ObjectionBlock positionId={entry.position.id} />
       <a href={entry.position.citation.url} target="_blank" rel="noreferrer noopener">
         {entry.position.citation.label}
       </a>
