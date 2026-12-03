@@ -35,6 +35,7 @@ import {
   Settings as SettingsIcon,
   ListTodo,
   MessageSquareQuote,
+  Brain,
   EyeOff,
   FileText,
 } from 'lucide-react';
@@ -126,6 +127,14 @@ export const SCREENS = [
     drawerLabel: 'Intellectual Dialogues',
     description: 'Scripted dialogues with six historical figures, written from their surviving work',
     icon: MessageSquareQuote,
+    primary: false,
+  },
+  {
+    id: 'minds',
+    label: 'Minds',
+    drawerLabel: 'Minds',
+    description: 'Talk with reconstructed historical thinkers, grounded in their writings',
+    icon: Brain,
     primary: false,
   },
   {

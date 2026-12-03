@@ -113,6 +113,28 @@ verification, and the screen no longer presents it as if it were.
 
 ---
 
+## Velora Minds
+
+**Minds** is a section where you talk with a reconstruction of a historical
+thinker — Einstein on physics, Marx on capital, Rumi on love — grounded in
+their own writings and the historical record. Each Mind has a dossier
+(`src/minds/dossiers/<slug>.json`), a roster entry (`src/minds/roster.js`), a
+chat at `/minds/<slug>`, and a "Their World" tab with the research behind it.
+
+Adding a Mind is adding one JSON file and moving one line in the roster, then
+`npm run minds:check`. Progress and the remaining roster live in
+[MINDS_PROGRESS.md](MINDS_PROGRESS.md).
+
+Chat runs through `api/minds-chat.js`, a serverless function that retrieves
+the relevant dossier sections (BM25) and streams a reply from the Anthropic
+API. It needs `ANTHROPIC_API_KEY` set server-side (see `.env.example`) and a
+host that runs `/api/*` functions — the GitHub Pages build serves the app but
+cannot execute it, so Minds chat works when the repo is deployed to Vercel
+(see `vercel.json`). Without the function, browsing and Their World still work;
+sending a message returns a clear "not configured" error.
+
+---
+
 ## How to run it
 
 ```bash
@@ -140,6 +162,7 @@ npx tsc --noEmit
 CI=true npx react-scripts test --watchAll=false
 npm run build
 npm run lint
+npm run minds:check
 node scripts/checkContrast.js
 npm run test:layout        # then naming, games, a11y, atlas-topics, atlas-tap, levels
 ```

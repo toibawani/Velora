@@ -20,7 +20,8 @@
     "react-dom": "^19.2.6",
     "react-scripts": "^5.0.1",
     "typescript": "^4.9.5",
-    "web-vitals": "^2.1.4"
+    "web-vitals": "^2.1.4",
+    "zod": "^3.25.76"
   },
   "scripts": {
     "start": "react-scripts start",
@@ -36,7 +37,8 @@
     "test:games": "node scripts/gameAudit.js",
     "test:atlas-topics": "node scripts/atlasTopicVerify.js",
     "test:atlas-tap": "node scripts/atlasTapAudit.js",
-    "test:levels": "node scripts/levelsVerify.js"
+    "test:levels": "node scripts/levelsVerify.js",
+    "minds:check": "node scripts/check-minds.js"
   },
   "jest": {
     "coverageThreshold": {
