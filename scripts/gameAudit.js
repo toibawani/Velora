@@ -352,12 +352,12 @@ const playExplain = async (page) => {
 };
 
 /**
- * Plays the six cards in the Concept Puzzles tab end to end.
+ * Plays the five cards in the Concept Puzzles tab end to end.
  *
  * The script used to snapshot the hub and then play only the three Brain Games
- * modes, while printing "every game reached and played". The six cards in this
+ * modes, while printing "every game reached and played". The cards in this
  * tab - Concept Check, Concept Scrabble, Knowledge Chain, Definition Duel,
- * Concept Puzzle and the Relativity Lab simulation - were never opened by
+ * Concept Puzzle - were never opened by
  * anything. A deck with an unreachable card, a crash on mount, or an input that
  * never fires would have passed CI every single time.
  *
@@ -372,7 +372,6 @@ const CLASSIC = [
   { name: 'Knowledge Chain', clue: null },
   { name: 'Definition Duel', clue: '.duel-definition' },
   { name: 'Concept Puzzle', clue: null },
-  { name: 'Relativity Lab', clue: null },
 ];
 
 const PHILOSOPHY_CLUE_MARKERS = [
@@ -484,7 +483,8 @@ const backToClassicHub = async (page) => {
 
   const onHub = await page.evaluate(() => !!document.querySelector('.games-hub-new'));
   if (!onHub) {
-    await clickByText(page, 'Flow');
+    // 'Play' is the bar label; the screen is still the Flow games room.
+    await clickByText(page, 'Play');
     await new Promise((r) => setTimeout(r, 800));
   }
   await page.evaluate(() => {
@@ -590,7 +590,7 @@ const main = async () => {
   page.on('pageerror', (e) => consoleErrors.push(`pageerror: ${e.message}`));
 
   await signIn(page, url);
-  await clickByText(page, 'Flow');
+  await clickByText(page, 'Play');
   await new Promise((r) => setTimeout(r, 900));
 
   record('hub', await snapshot(page));

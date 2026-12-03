@@ -9,17 +9,33 @@ import { CHAINS } from '../games/KnowledgeChain';
 import { recordGameResult } from '../utils/gameResults';
 
 describe('the games room chrome', () => {
-  test('names the three rooms once each, with one current room', () => {
+  test('names the two rooms once each, with one current room', () => {
     render(<GameHub setScreen={() => {}} />);
 
     const nav = screen.getByRole('navigation', { name: /games rooms/i });
     const rooms = within(nav).getAllByRole('button');
     expect(rooms.map((room) => room.textContent.trim())).toEqual([
       'Brain games',
-      'Physics simulations',
       'Concept puzzles',
     ]);
     expect(rooms.filter((room) => room.getAttribute('aria-current') === 'page')).toHaveLength(1);
+  });
+
+  /*
+   * Play and Simulate were two doors into a laboratory.
+   *
+   * The hub carried a third room, "Physics simulations", which opened the same
+   * kind of page the Simulate tab opens. Two tabs leading to a laboratory made
+   * the bar ambiguous and left the simulations with two homes. This asserts the
+   * room is gone, so it cannot come back as a quiet convenience.
+   */
+  test('the games room offers no way into the simulations', () => {
+    render(<GameHub setScreen={() => {}} />);
+
+    const nav = screen.getByRole('navigation', { name: /games rooms/i });
+    expect(within(nav).queryByRole('button', { name: /simulat/i })).toBeNull();
+    // And nothing else in the room names them either.
+    expect(screen.queryByText(/physics simulations/i)).toBeNull();
   });
 
   // `color="--text-secondary"` is a token name, not a colour, so every card
@@ -28,7 +44,7 @@ describe('the games room chrome', () => {
     render(<GameHub setScreen={() => {}} />);
 
     const icons = screen.getAllByTestId('game-icon');
-    expect(icons.length).toBe(6);
+    expect(icons.length).toBe(5);
     icons.forEach((icon) => expect(icon).not.toHaveAttribute('color'));
   });
 
@@ -167,7 +183,7 @@ describe('the difficulty filter', () => {
 
   test('the grid holds every game until a difficulty is chosen', () => {
     render(<GameHub setScreen={() => {}} />);
-    expect(screen.getAllByTestId('game-card')).toHaveLength(6);
+    expect(screen.getAllByTestId('game-card')).toHaveLength(5);
   });
 
   test('choosing a difficulty leaves only the games marked with it', () => {
@@ -180,7 +196,7 @@ describe('the difficulty filter', () => {
     cards.forEach((card) => {
       expect(within(card).getByTestId('game-difficulty')).toHaveTextContent('Easy');
     });
-    expect(cards.length).toBeLessThan(6);
+    expect(cards.length).toBeLessThan(5);
   });
 
   test('every difficulty on a card is offered as a filter', () => {
@@ -197,13 +213,13 @@ describe('the difficulty filter', () => {
     render(<GameHub setScreen={() => {}} />);
     fireEvent.click(screen.getByRole('button', { name: /^Easy/ }));
     fireEvent.click(screen.getByRole('button', { name: /^All/ }));
-    expect(screen.getAllByTestId('game-card')).toHaveLength(6);
+    expect(screen.getAllByTestId('game-card')).toHaveLength(5);
   });
 
   test('the filter says how many games each difficulty holds', () => {
     render(<GameHub setScreen={() => {}} />);
     const all = screen.getByRole('button', { name: /^All/ });
-    expect(all).toHaveTextContent('6');
+    expect(all).toHaveTextContent('5');
   });
 });
 
@@ -237,10 +253,15 @@ describe('how much there is to do, counted from the decks', () => {
     expect(byId.chain.itemCount).toBe(CHAINS.length);
   });
 
-  test('a simulation with no deck does not claim a count', () => {
+  test('no card in the games room is a simulation', () => {
+    // Relativity Lab was the sixth card and the only simulation in the grid. It
+    // is behind the Simulate door now, and a card that opened it here would make
+    // Play a second door to a laboratory again - which is what the room being
+    // removed in the first place was meant to end.
     render(<GameHub setScreen={() => {}} />);
-    const relativity = CLASSIC_GAMES.find((game) => game.id === 'relativity');
-    expect(relativity.itemCount).toBeUndefined();
+    expect(CLASSIC_GAMES.map((game) => game.id)).not.toContain('relativity');
+    CLASSIC_GAMES.forEach((game) => expect(game.type).not.toBe('simulation'));
+    expect(screen.queryByText(/relativity/i)).toBeNull();
   });
 });
 
@@ -300,8 +321,8 @@ describe('what each game has actually produced', () => {
   });
 
   test('the picker prefers the one game with nothing recorded yet', () => {
-    // With five of six finished, the only card that can teach anything new is
-    // the sixth, and it is the one a person choosing by name is least likely to
+    // With four of five finished, the only card that can teach anything new is
+    // the fifth, and it is the one a person choosing by name is least likely to
     // guess. The pool is that single game, so the pick is not luck.
     CLASSIC_GAMES.filter((game) => game.id !== 'chain').forEach((game) =>
       recordGameResult(game.id, { score: 1, max: 2 })
@@ -323,14 +344,11 @@ describe('what each game has actually produced', () => {
 
     // The hub is replaced by a round, whichever game it drew.
     expect(screen.queryByTestId('games-pick')).toBeNull();
-    // The picker draws at random, and one of the six does not carry its
-    // catalogue name as a heading: the relativity lab opens on
-    // "One second here, measured from far away." Matching the catalogue names
-    // alone made this fail on that one draw, which is how a red CI run landed
-    // on a commit that had not touched the picker at all.
-    const names = CLASSIC_GAMES.map((game) =>
-      game.name.replace('Relativity Lab', 'One second here')
-    );
+    // Every card left in the grid opens on a heading carrying its catalogue
+    // name. The relativity lab was the exception - it opened on "One second
+    // here, measured from far away" - and it is no longer a card, so the special
+    // case that papered over it went with it.
+    const names = CLASSIC_GAMES.map((game) => game.name);
     expect(screen.getByRole('heading', { name: new RegExp(names.join('|')) })).toBeInTheDocument();
   });
 
@@ -426,8 +444,8 @@ describe('filtering by what has been played', () => {
     recordGameResult('quiz', { score: 10, max: 140 });
     render(<GameHub setScreen={() => {}} />);
 
-    expect(cards()).toHaveLength(6);
-    expect(within(screen.getByRole('group', { name: /by progress/i })).getByRole('button', { name: /^Any/ })).toHaveTextContent('6');
+    expect(cards()).toHaveLength(5);
+    expect(within(screen.getByRole('group', { name: /by progress/i })).getByRole('button', { name: /^Any/ })).toHaveTextContent('5');
   });
 
   test('Not yet leaves only the games with no record', () => {
@@ -437,7 +455,7 @@ describe('filtering by what has been played', () => {
 
     filter('Not yet');
 
-    expect(cards()).toHaveLength(4);
+    expect(cards()).toHaveLength(3);
     expect(cards().every((card) => within(card).queryByTestId('game-best') === null)).toBe(true);
   });
 
@@ -458,7 +476,7 @@ describe('filtering by what has been played', () => {
 
     const group = screen.getByRole('group', { name: /by progress/i });
     expect(within(group).getByRole('button', { name: /^Finished/ })).toHaveTextContent('1');
-    expect(within(group).getByRole('button', { name: /^Not yet/ })).toHaveTextContent('5');
+    expect(within(group).getByRole('button', { name: /^Not yet/ })).toHaveTextContent('4');
   });
 
   test('the progress and difficulty filters apply together', () => {
@@ -538,8 +556,8 @@ describe('Game hub keyboard access', () => {
     render(<GameHub setScreen={() => {}} />);
     const cards = screen.getAllByTestId('game-card');
 
-    expect(cards).toHaveLength(6);
-    ['Concept Check', 'Knowledge Chain', 'Concept Scrabble', 'Definition Duel', 'Concept Puzzle', 'Relativity Lab'].forEach(
+    expect(cards).toHaveLength(5);
+    ['Concept Check', 'Knowledge Chain', 'Concept Scrabble', 'Definition Duel', 'Concept Puzzle'].forEach(
       (name) => expect(screen.getByRole('heading', { name: new RegExp(name, 'i') })).toBeInTheDocument()
     );
 

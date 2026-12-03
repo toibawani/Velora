@@ -34,6 +34,11 @@ if (typeof window !== 'undefined' && window.HTMLCanvasElement) {
     measureText: () => ({ width: 0 }),
     transform: () => {},
     resetTransform: () => {},
+    // The labs draw dashed guide lines. This stub used to have no setLineDash,
+    // so rendering SimulationLab anywhere under Jest threw before it painted
+    // anything - which is why the six experiments had no test of their screen.
+    setLineDash: () => {},
+    getLineDash: () => [],
     createRadialGradient: () => ({
       addColorStop: () => {},
     }),

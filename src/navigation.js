@@ -1,9 +1,6 @@
 /**
- * VELORA navigation registry
- * Screen definitions and navigation helpers
- */
-/**
- * Every top-level screen, in one list, with the places it can be reached from.
+ * VELORA navigation registry: every top-level screen, in one list, with the
+ * places it can be reached from.
  *
  * There used to be four separate item lists - the bottom bar, the mobile
  * drawer, the header on the atlas, and the command palette - written out
@@ -16,12 +13,19 @@
  *
  * One list, four renderings. Adding a screen means adding an entry here.
  *
- * `primary: true` puts a screen in the bottom bar as well as the drawer. That
- * bar is limited to six: at 375px, seven labels of 52px plus padding overflow
- * the viewport, and the layout check fails the build on exactly that. So
- * "primary" means used often enough to deserve the always-visible slot. The
- * rest are still one click from anywhere via the drawer, which keeps every
- * live feature within two clicks of the atlas.
+ * `primary: true` puts a screen in the bottom bar as well as the drawer. There
+ * are exactly five of them, and they are the five things the app is: Learn,
+ * Minds, the Dictionary, Play and Simulate. Every other screen - the atlas
+ * itself, Dossiers, Journey, Insights, Next up, Roadmap, Settings, the question
+ * desk, Privacy and Terms - lives in the drawer, which is one tap from
+ * anywhere. The atlas is not a tab because it is the root: it is where the app
+ * opens, and the drawer's Home entry returns to it.
+ *
+ * Three used to be primary as well - Atlas, Insights and Journey - which made
+ * six tabs, the most the 375px viewport holds. Six was not six different
+ * things: Journey and Insights were both reports on what you had already read,
+ * and Atlas was the page you started on. A bar that spends half its width on
+ * where you have been leaves none for what you can do next.
  */
 import {
   Compass,
@@ -48,7 +52,7 @@ export const SCREENS = [
     drawerLabel: 'Home',
     description: 'Your learning home, and the knowledge atlas',
     icon: Compass,
-    primary: true,
+    primary: false,
   },
   {
     id: 'learn',
@@ -68,11 +72,11 @@ export const SCREENS = [
   },
   {
     id: 'lab',
-    label: 'Lab',
-    drawerLabel: 'The Lab',
+    label: 'Simulate',
+    drawerLabel: 'Simulate',
     description: 'Four numerical experiments with live parameters, equations and stated limits',
     icon: Microscope,
-    primary: false,
+    primary: true,
   },
   {
     id: 'dictionary',
@@ -84,8 +88,8 @@ export const SCREENS = [
   },
   {
     id: 'games',
-    label: 'Flow',
-    drawerLabel: 'Flow Games',
+    label: 'Play',
+    drawerLabel: 'Play',
     description: 'Short question-first games over what you have read',
     icon: Gamepad2,
     primary: true,
@@ -96,7 +100,7 @@ export const SCREENS = [
     drawerLabel: 'Analytics',
     description: 'Time actually spent, and what it went on',
     icon: BarChart3,
-    primary: true,
+    primary: false,
   },
   {
     id: 'journey',
@@ -104,7 +108,7 @@ export const SCREENS = [
     drawerLabel: 'Journey',
     description: 'A timeline of the study sessions on this device',
     icon: Clock,
-    primary: true,
+    primary: false,
   },
   {
     id: 'tasks',
@@ -144,7 +148,7 @@ export const SCREENS = [
     drawerLabel: 'Velora Minds',
     description: 'Researched intellectual profiles, with conversations composed from documented positions',
     icon: MessageSquareQuote,
-    primary: false,
+    primary: true,
   },
   {
     id: 'privacy',
@@ -164,7 +168,19 @@ export const SCREENS = [
   },
 ];
 
-export const PRIMARY_SCREENS = SCREENS.filter((screen) => screen.primary);
+/**
+ * The five doors, in the order they sit in the bar.
+ *
+ * The order is written out rather than inherited from the registry above,
+ * because the registry is ordered for the drawer (Home first, legal last) and
+ * the bar is ordered for use: what you can do, then the reference shelf. A test
+ * asserts the flagged screens are exactly these five, so the two cannot drift.
+ */
+export const BAR_SCREEN_IDS = ['learn', 'dialogues', 'dictionary', 'games', 'lab'];
+
+export const PRIMARY_SCREENS = BAR_SCREEN_IDS.map((id) => SCREENS.find((screen) => screen.id === id)).filter(
+  (screen) => Boolean(screen)
+);
 
 export const SCREEN_IDS = SCREENS.map((screen) => screen.id);
 

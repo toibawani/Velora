@@ -143,10 +143,15 @@ const gamesSource = fs.readFileSync(path.join(ROOT, 'src', 'screens', 'Games.js'
 const classicBlock = (gamesSource.match(/export const CLASSIC_GAMES = \[([\s\S]*?)\n\];/) || [])[1];
 if (!classicBlock) throw new Error('CLASSIC_GAMES not found in src/screens/Games.js');
 const classicBlockEntries = (classicBlock.match(/id: '[a-z-]+'/g) || []).length;
+// The grid holds games and nothing else. Relativity Lab used to be the one
+// exception, subtracted from the game count; it opens from the Simulate screen
+// now and is counted there, so a simulation reappearing in this block is a
+// regression rather than something to subtract.
 const classicSimulations = (classicBlock.match(/type: 'simulation'/g) || []).length;
-// Relativity Lab sits in the classic grid but is a simulation, so the game
-// count is the grid minus the entries marked as simulations.
-const classicGames = classicBlockEntries - classicSimulations;
+if (classicSimulations !== 0) {
+  throw new Error('CLASSIC_GAMES contains a simulation again; Play is games only, and a laboratory belongs behind Simulate');
+}
+const classicGames = classicBlockEntries;
 
 const brainSource = fs.readFileSync(path.join(ROOT, 'src', 'components', 'BrainGames.js'), 'utf8');
 const brainBlock = (brainSource.match(/export const BRAIN_GAMES = \[([\s\S]*?)\n\];/) || [])[1];
@@ -158,9 +163,15 @@ const simBlock = (simSource.match(/export const PHYSICS_SIMULATIONS = \[([\s\S]*
 if (!simBlock) throw new Error('PHYSICS_SIMULATIONS not found in src/components/PhysicsSimulations.js');
 const physicsSims = (simBlock.match(/id: '[a-z-]+'/g) || []).length;
 
+// Relativity Lab is a simulation that is no longer a card in the games grid, so
+// it is counted from the laboratory that opens it. Counting only the physics
+// simulations would print five and quietly drop the sixth.
+const labSource = fs.readFileSync(path.join(ROOT, 'src', 'screens', 'Lab.js'), 'utf8');
+const relativityLab = /from '\.\.\/components\/RelativityLab'/.test(labSource) ? 1 : 0;
+
 // A parser that silently returns zero would print a confident wrong number,
 // which is the failure this script exists to stop. Fail loudly instead.
-if (classicGames === 0 || brainGames === 0 || physicsSims === 0) {
+if (classicGames === 0 || brainGames === 0 || physicsSims === 0 || relativityLab === 0) {
   throw new Error('Game arrays were found but no entries parsed; refusing to print a count');
 }
 
@@ -168,11 +179,11 @@ console.log('\nGAMES');
 console.log('  ' + String(classicGames).padEnd(4) + 'concept games: ' + gameFiles.map((f) => f.replace('.js', '')).join(', '));
 console.log('  ' + String(brainGames).padEnd(4) + 'brain games: ' + (brainBlock.match(/label: '([^']+)'/g) || []).map((l) => l.replace(/label: '|'/g, '')).join(', '));
 console.log('  ' + String(classicGames + brainGames).padEnd(4) + 'games total');
-console.log('  ' + String(physicsSims + classicSimulations).padEnd(4) + 'simulations (counted separately)');
+console.log('  ' + String(physicsSims + relativityLab).padEnd(4) + 'simulations (counted separately)');
 counts.games = classicGames + brainGames;
 counts.conceptGames = classicGames;
 counts.brainGames = brainGames;
-counts.simulations = physicsSims + classicSimulations;
+counts.simulations = physicsSims + relativityLab;
 
 // ---- Tests: ask jest, do not count the word "test(" -----------------------
 const JEST_RESULT = path.join(os.tmpdir(), 'velora-jest-numbers.json');

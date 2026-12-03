@@ -15,7 +15,7 @@ import '../styles/BottomNav.css';
  * widths where this bar is the only permanent nav, the dictionary was one
  * drawer tap away instead of one tap. The list used to live here, and a
  * screen added to the app could easily be left out of it, so it lives in one
- * place now and this bar is capped at the six entries marked primary.
+ * place now and this bar holds exactly the five doors marked primary.
  */
 BottomNav.propTypes = { currentScreen: PropTypes.string, setScreen: PropTypes.shape({"setScreen": PropTypes.func}) };
 

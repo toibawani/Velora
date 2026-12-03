@@ -115,9 +115,10 @@ function LessonReader({ topic, subject, onBack, showToast, onOpenDialogue, onOpe
   if (!topic) return null;
 
   // The Black Holes lesson's related game is the Relativity Lab, which lets a
-  // reader play with event horizons right after reading about them.
+  // reader play with event horizons right after reading about them. It used to
+  // name a hub room as well; the lab is a card in the one room that remains.
   const relatedGame = subject === 'physics' && topic?.id === 'black-holes'
-    ? { id: 'relativity', name: 'Relativity Lab', tab: 'classic' }
+    ? { id: 'relativity', name: 'Relativity Lab' }
     : null;
 
   // Copy a clean, shareable link to this lesson. It resolves to the lesson for
@@ -262,7 +263,7 @@ function LessonReader({ topic, subject, onBack, showToast, onOpenDialogue, onOpe
             <button
               type="button"
               className="lesson-related-game-btn"
-              onClick={() => onOpenGame(relatedGame.id, relatedGame.tab)}
+              onClick={() => onOpenGame(relatedGame.id)}
             >
               Open {relatedGame.name} <ArrowRight size={14} />
             </button>
