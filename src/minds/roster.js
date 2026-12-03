@@ -60,6 +60,16 @@ export const MINDS = [
     mode: 'voice',
     domain: 'Evolution, natural history, geology',
   },
+  {
+    slug: 'plato',
+    name: 'Plato',
+    dates: 'c. 428–348 BCE',
+    deathYear: -348,
+    groups: [PHILOSOPHERS],
+    tagline: 'The student who turned Socrates into a method and founded the Academy.',
+    mode: 'voice',
+    domain: 'Metaphysics, political philosophy, epistemology',
+  },
 ];
 
 export const PLANNED_MINDS = [
@@ -84,7 +94,6 @@ export const PLANNED_MINDS = [
   { slug: 'katherine-johnson', name: 'Katherine Johnson', dates: '1918–2020', deathYear: 2020, groups: [SCIENTISTS], tagline: '', mode: 'voice', domain: '', collections: ['women'] },
   // Philosophers & Thinkers
   { slug: 'socrates', name: 'Socrates', dates: 'c. 470–399 BCE', deathYear: -399, groups: [PHILOSOPHERS], tagline: '', mode: 'voice', domain: '' },
-  { slug: 'plato', name: 'Plato', dates: 'c. 428–348 BCE', deathYear: -348, groups: [PHILOSOPHERS], tagline: '', mode: 'voice', domain: '' },
   { slug: 'aristotle', name: 'Aristotle', dates: '384–322 BCE', deathYear: -322, groups: [PHILOSOPHERS], tagline: '', mode: 'voice', domain: '' },
   { slug: 'friedrich-nietzsche', name: 'Friedrich Nietzsche', dates: '1844–1900', deathYear: 1900, groups: [PHILOSOPHERS], tagline: '', mode: 'voice', domain: '' },
   { slug: 'soren-kierkegaard', name: 'Søren Kierkegaard', dates: '1813–1855', deathYear: 1855, groups: [PHILOSOPHERS], tagline: '', mode: 'voice', domain: '' },
