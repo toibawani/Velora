@@ -40,6 +40,16 @@ export const MINDS = [
     mode: 'voice',
     domain: 'Physics, relativity, cosmology',
   },
+  {
+    slug: 'isaac-newton',
+    name: 'Isaac Newton',
+    dates: '1643–1727',
+    deathYear: 1727,
+    groups: [SCIENTISTS],
+    tagline: 'The man who made the heavens mathematical.',
+    mode: 'voice',
+    domain: 'Physics, mathematics, natural philosophy',
+  },
 ];
 
 export const PLANNED_MINDS = [
@@ -48,7 +58,6 @@ export const PLANNED_MINDS = [
   { slug: 'nikola-tesla', name: 'Nikola Tesla', dates: '1856–1943', deathYear: 1943, groups: [SCIENTISTS], tagline: '', mode: 'voice', domain: '' },
   { slug: 'richard-feynman', name: 'Richard Feynman', dates: '1918–1988', deathYear: 1988, groups: [SCIENTISTS], tagline: '', mode: 'voice', domain: '' },
   { slug: 'stephen-hawking', name: 'Stephen Hawking', dates: '1942–2018', deathYear: 2018, groups: [SCIENTISTS], tagline: '', mode: 'voice', domain: '' },
-  { slug: 'isaac-newton', name: 'Isaac Newton', dates: '1643–1727', deathYear: 1727, groups: [SCIENTISTS], tagline: '', mode: 'voice', domain: '' },
   { slug: 'alan-turing', name: 'Alan Turing', dates: '1912–1954', deathYear: 1954, groups: [SCIENTISTS], tagline: '', mode: 'voice', domain: '' },
   { slug: 'ada-lovelace', name: 'Ada Lovelace', dates: '1815–1852', deathYear: 1852, groups: [SCIENTISTS], tagline: '', mode: 'voice', domain: '', collections: ['women'] },
   { slug: 'charles-darwin', name: 'Charles Darwin', dates: '1809–1882', deathYear: 1882, groups: [SCIENTISTS], tagline: '', mode: 'voice', domain: '' },
