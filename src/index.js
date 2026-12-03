@@ -1,5 +1,6 @@
 import React from 'react';
 import { SESSION_KEYS } from './utils/storage';
+import { installChunkRecovery } from './utils/chunkRecovery';
 import ReactDOM from 'react-dom/client';
 // Three families, each with one job. Source Serif 4 used to be removed from
 // here to save four font files, which left --font-reading aliased to the UI sans
@@ -85,6 +86,8 @@ function restoreDeepLink() {
 }
 
 restoreDeepLink();
+
+installChunkRecovery();
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
