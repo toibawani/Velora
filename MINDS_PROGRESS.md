@@ -17,19 +17,23 @@ and must never get a dossier while she lives.
 | Mind | Words | Verified | Notes |
 |---|---|---|---|
 | einstein | ~6,000 | yes | Reference dossier; quotes checked against primary sources |
+| isaac-newton | ~4,500 | no | Quotes from Principia/Opticks and Stukeley's memoir; needs source check |
+| charles-darwin | ~4,500 | no | Quotes from Origin/Descent and letters; needs source check |
+| plato | ~4,200 | no | Quotes from Apology/Republic/Symposium; needs source check |
 
 ## In progress
 
-(none)
+(none — next up per the group order: aristotle, then the rest of philosophers)
 
 ## Remaining
 
 Everything else in `PLANNED_MINDS`, in the order the groups appear there:
-scientists first (marie-curie, nikola-tesla, richard-feynman, stephen-hawking,
-isaac-newton, alan-turing, ada-lovelace, charles-darwin, galileo-galilei,
-leonardo-da-vinci, srinivasa-ramanujan, emmy-noether, carl-friedrich-gauss,
-john-von-neumann, rosalind-franklin, michael-faraday, niels-bohr, max-planck,
-katherine-johnson), then philosophers, writers, artists, psychologists,
+philosophers next (aristotle, socrates, friedrich-nietzsche, ...), then
+scientists remainder (marie-curie, nikola-tesla, richard-feynman,
+stephen-hawking, alan-turing, ada-lovelace, galileo-galilei, leonardo-da-vinci,
+srinivasa-ramanujan, emmy-noether, carl-friedrich-gauss, john-von-neumann,
+rosalind-franklin, michael-faraday, niels-bohr, max-planck, katherine-johnson),
+then writers, artists, psychologists,
 revolutionaries, spiritual thinkers, leaders, mathematicians, explorers, and the
 remaining women-of-history names.
 
