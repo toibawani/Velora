@@ -1,0 +1,91 @@
+.landing {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 10vh 24px 64px;
+}
+
+.landing-inner {
+  width: 100%;
+  max-width: 720px;
+}
+
+.landing-wordmark {
+  display: inline-block;
+  margin-bottom: 48px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.landing h1 {
+  margin: 0 0 16px;
+  max-width: 18ch;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.landing-sentence {
+  margin: 0 0 32px;
+  max-width: 52ch;
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 64px;
+}
+
+.landing-numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 24px;
+  margin: 0 0 40px;
+  padding: 24px 0;
+  border-top: 1px solid var(--border-default);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.landing-numbers div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.landing-numbers dt {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  color: var(--text-tertiary);
+}
+
+.landing-numbers dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.5rem;
+  color: var(--text-primary);
+}
+
+.landing-foot {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  color: var(--text-tertiary);
+}
+.landing-foot a {
+  color: var(--text-secondary);
+  text-underline-offset: 3px;
+}

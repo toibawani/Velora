@@ -9,12 +9,11 @@ picture to the frontier. Other subjects are growing; their counts are below.
 ## If you have 60 seconds
 
 1. Open **[toibawani.github.io/Velora](https://toibawani.github.io/Velora/)**.
-2. Click **Look around first** if you want the inventory before the app asks for
-   a name, or **Start learning** to go straight in. The name stays in your
-   browser; there is no email, password or account.
-3. On the atlas, the selected topic sits at the top with a **Read the lesson**
-   button. Try Gravitation, then tap the dotted word **spacetime** in section 04
-   for an inline definition.
+2. Create an account with a display name, email and password, or sign in with
+   Google. A confirmation link arrives before the first session.
+3. On Learn, pick a field, a discipline and a topic. Try Science → Physics →
+   Motion, then tap the dotted word **spacetime** in the lesson for an inline
+   definition.
 
 ![Atlas, then a lesson, then an inline glossary term](docs/images/velora-tour.gif)
 
@@ -23,17 +22,20 @@ Three things that are not the usual demo:
 - **Unwritten topics are visible.** The index marks every topic as written or
   "not written yet". Three of the six fields have no curriculum yet and the
   atlas says so instead of opening a placeholder page.
-- **No account is required.** All content is in this repository and all state
-  is in localStorage. An optional account, in Settings, copies progress to
-  another device and submits explanations for review. Nothing is sent anywhere
-  until you choose that.
+- **Accounts, not a local profile.** Email/password and Google sign-in are run
+  by Supabase Auth; the database is protected by row level security, so one
+  account cannot read another's rows. Local storage is still the cache that
+  makes a slow connection feel instant, and it is flushed to the account with a
+  retrying outbox. The public pages are the landing page, the five account
+  screens and the two legal documents. Setup steps are in
+  [docs/AUTH.md](docs/AUTH.md).
 - **The checks are proven to fail.** Each gate was broken on purpose and watched
   going red before it was trusted. See [the case study](docs/CASE-STUDY.md) for
   three of them, with commit hashes.
 
 The full tour, including the parts that are still rough, is in
 [docs/CASE-STUDY.md](docs/CASE-STUDY.md). The design choices are in
-[docs/DECISIONS.md](docs/DECISIONS.md).
+[docs/DECISIONS.md](docs/DECISIONS.md); accounts are in [docs/AUTH.md](docs/AUTH.md).
 
 ---
 
@@ -107,8 +109,8 @@ verification, and the screen no longer presents it as if it were.
   topics are listed so the gap is visible, not hidden.
 - Science, Philosophy and History are partly written. The index shows the exact
   count per field.
-- No account is needed. Clearing site data removes this browser's progress; an
-  optional account keeps a copy.
+- An account is needed to read. Local storage is only the cache, so clearing
+  site data does not delete what is already saved to the account.
 - The games play and report; they are content audits, not finished products.
 
 ---
@@ -128,10 +130,13 @@ mismatch looks like a broken repository rather than a version difference. If
 `npm ci` fails on a lockfile error, run `npm --version` first; the answer is
 usually there.
 
-The app reads its content from files in this repository and needs no
-configuration to run. Two optional variables, `REACT_APP_SUPABASE_URL` and
-`REACT_APP_SUPABASE_ANON_KEY`, switch the optional account on. Without them the
-build is the signed-out app and makes no network calls at all.
+The app reads its content from files in this repository. Accounts need a
+Supabase project: set `REACT_APP_SUPABASE_URL` and `REACT_APP_SUPABASE_ANON_KEY`
+in an untracked `.env`, run `supabase/migrations/0001_accounts.sql`, and deploy
+`supabase/functions/delete-account`. Without the two variables the build has no
+accounts to check, so it runs the app with local storage only and Me → Account
+says so; that is how CI runs. The full list of steps is
+[docs/AUTH.md](docs/AUTH.md).
 
 To run what CI runs:
 
@@ -156,13 +161,15 @@ The browser audits need Chrome. `scripts/chrome.js` finds it, or set
 - TypeScript for the data layer, plain JavaScript for the UI
 - CSS custom properties for every colour, spacing and type token
 - Puppeteer and real Chrome for the audits
-- GitHub Actions and GitHub Pages, no other services
+- Supabase (Postgres, Auth, Edge Functions) for accounts
+- GitHub Actions and GitHub Pages for the build and hosting
 
 ---
 
 ## The rest of the docs
 
-- [docs/DESIGN.md](docs/DESIGN.md): the visual system — pigment fields, arches, type, motion, print
+- [docs/DESIGN.md](docs/DESIGN.md): the visual system — palette, type, spacing, motion
+- [docs/AUTH.md](docs/AUTH.md): accounts, the migration, and the steps only the owner can do
 - [docs/CASE-STUDY.md](docs/CASE-STUDY.md): three real bugs, with hashes and measurements
 - [docs/DECISIONS.md](docs/DECISIONS.md): what I chose, what I rejected, and why
 - [docs/GOOD-FIRST-ISSUES.md](docs/GOOD-FIRST-ISSUES.md): five open issues in projects I use
