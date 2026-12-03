@@ -32,6 +32,7 @@ const RoadmapScreen = lazy(() => import('./screens/Roadmap'));
 const SettingsScreen = lazy(() => import('./screens/Settings'));
 const NextUpScreen = lazy(() => import('./screens/NextUp'));
 const ConversationBotsScreen = lazy(() => import('./screens/ConversationBots'));
+const MindsApp = lazy(() => import('./screens/MindsApp'));
 const PrivacyScreen = lazy(() => import('./screens/Privacy'));
 const TermsScreen = lazy(() => import('./screens/Terms'));
 
@@ -60,6 +61,7 @@ const ROUTE_LABELS = {
   settings: 'Settings',
   tasks: 'Next up',
   dialogues: 'Intellectual Dialogues',
+  minds: 'Minds',
   privacy: 'Privacy',
   terms: 'Terms of Service',
   landing: 'VELORA',
@@ -79,6 +81,22 @@ const DEEP_READ_ROUTES = {
   'philosophy-core': { subject: 'philosophy', view: 'philosophy-core' },
   'history-core': { subject: 'history', view: 'history-core' },
   'cs-core': { subject: 'computer science', view: 'cs-core' },
+};
+
+/**
+ * Minds keeps its own URL space (/minds, /minds/<slug>) inside the screen
+ * router. These helpers read it so a shared or refreshed link opens the right
+ * Mind, and so leaving Minds can put the address bar back.
+ */
+const MINDS_PATH = /\/minds(?:\/([a-z0-9-]+))?\/?$/;
+const mindsSlugFromPath = () => {
+  if (typeof window === 'undefined') return null;
+  const match = window.location.pathname.match(MINDS_PATH);
+  return match ? match[1] || '' : null;
+};
+const stripMindsPath = () => {
+  const base = window.location.pathname.replace(/\/minds(?:\/[a-z0-9-]+)?\/?$/, '');
+  return base || '/';
 };
 
 function App() {
@@ -155,6 +173,26 @@ function App() {
   // one. Null means "open at the top", which is what a generic entry point wants.
   const [deepReadLevel, setDeepReadLevel] = useState(null);
   const [dialogueFigure, setDialogueFigure] = useState('einstein');
+  // Which Mind a /minds/<slug> link asked for, if any.
+  const [mindSlug, setMindSlug] = useState(() => mindsSlugFromPath() || '');
+
+  // A shared or refreshed /minds link opens Minds once a profile exists.
+  useEffect(() => {
+    if (!user) return;
+    const slug = mindsSlugFromPath();
+    if (slug != null) {
+      setMindSlug(slug);
+      setScreen('minds');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user]);
+
+  // Leaving Minds puts the address bar back so a refresh does not reopen it.
+  useEffect(() => {
+    if (screen !== 'minds' && mindsSlugFromPath() != null && window.history?.replaceState) {
+      window.history.replaceState(null, '', stripMindsPath());
+    }
+  }, [screen]);
 
   const openDialogue = (figureId = 'einstein') => {
     setDialogueFigure(figureId);
@@ -364,6 +402,13 @@ function App() {
             setScreen={setScreen}
             initialFigureId={dialogueFigure}
             showToast={showToast}
+          />
+        )}
+
+        {screen === 'minds' && user && (
+          <MindsApp
+            initialSlug={mindSlug}
+            onExit={() => setScreen('universe')}
           />
         )}
 
