@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import { GoogleLogo } from '@phosphor-icons/react';
-import '../../styles/auth.css';
+import '../../styles/Auth.css';
 
 /**
  * The frame for a public form. One column, one heading, no decoration.
