@@ -17,6 +17,11 @@
 // Privacy-respecting storage module.
 // All data stays on-device.
 
+/** Session-scoped keys: survive a redirect, not a closed tab. */
+export const SESSION_KEYS = {
+  DEEP_LINK_REDIRECT: 'velora_redirect',
+};
+
 export const KEYS = {
   THEME: 'velora_theme_preference',
   PREFERENCES: 'velora_preferences',
@@ -62,6 +67,16 @@ export const KEYS = {
   // Concept Scrabble had never been finished was to open it and look. Stored as
   // { <gameId>: { best, max, plays, at } }.
   GAME_RESULTS: 'velora_game_results',
+  // The account sync outbox. A write that could not reach the server is kept
+  // here, with its table and payload, until a retry succeeds.
+  SYNC_OUTBOX: 'velora_sync_outbox',
+  // Which user ids have already been offered the "add this device's progress"
+  // merge. The offer is once per account, not once per sign-in.
+  SYNC_MERGED: 'velora_sync_merged_users',
+  // A thought written against one topic, read back from the lesson reader and
+  // from Me > Notes. Kept apart from the question desk, which is a question with
+  // notes under it, not a note under a topic.
+  TOPIC_NOTES: 'velora_topic_notes',
   // Dictionary entries opened recently, newest first, as ids. The console had
   // no memory of what someone had just read, so going back to an entry that was
   // open a minute ago meant searching for it again.
@@ -117,6 +132,9 @@ const KEY_LABELS = {
   [KEYS.LAST_LESSON]: 'Last lesson opened',
   [KEYS.GAME_RESULTS]: 'Game results',
   [KEYS.RECENT_TERMS]: 'Recently opened terms',
+  [KEYS.TOPIC_NOTES]: 'Notes on topics',
+  [KEYS.SYNC_OUTBOX]: 'Waiting to sync',
+  [KEYS.SYNC_MERGED]: 'Accounts merged with this device',
 };
 
 /**
@@ -303,12 +321,32 @@ export const readValue = (key, fallback = null) => {
   return migrate(key, 0, parsed);
 };
 
+/**
+ * A listener told about every successful local write.
+ *
+ * The account sync layer registers one, so a write reaches the server without
+ * every utility having to know that accounts exist. It is set by sync rather
+ * than imported here, which keeps storage.js free of a network dependency.
+ */
+let writeListener = null;
+export const setWriteListener = (listener) => {
+  writeListener = typeof listener === 'function' ? listener : null;
+};
+
 /** Writes a wrapped, versioned payload. Returns FAILURE.NONE or the reason. */
 export const writeValue = (key, data) => {
   const store = storage();
   if (!store) return FAILURE.DISABLED;
   try {
     store.setItem(key, JSON.stringify({ v: CURRENT_VERSION, data }));
+    if (writeListener) {
+      try {
+        writeListener(key, data);
+      } catch (error) {
+        // A listener failure must not make a successful save look failed.
+        if (process.env.NODE_ENV !== 'production') console.warn('[storage] write listener failed', error);
+      }
+    }
     return FAILURE.NONE;
   } catch (err) {
     if (err && (err.name === 'QuotaExceededError' || err.name === 'NS_ERROR_DOM_QUOTA_REACHED' || err.code === 22)) {

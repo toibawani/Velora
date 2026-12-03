@@ -1,153 +1,124 @@
 /**
- * VELORA navigation registry
- * Screen definitions and navigation helpers
- */
-/**
- * Every top-level screen, in one list, with the places it can be reached from.
+ * VELORA navigation registry.
  *
- * There used to be four separate item lists - the bottom bar, the mobile
- * drawer, the header on the atlas, and the command palette - written out
- * independently. They drifted: the Curious Dictionary was in the header and the
- * drawer but not the bottom bar, the Journey was in none of them, and the
- * question desk was still labelled "Community" after the invented forum behind
- * that name was deleted. Four lists means four chances to forget a feature, and
- * the feature that gets forgotten is the one nobody clicks, so nobody notices
- * it is gone.
+ * One list of destinations, one list of routes. The sidebar, the mobile bar and
+ * the audits all read from here, so a destination cannot exist in one surface
+ * and be missing from another.
  *
- * One list, four renderings. Adding a screen means adding an entry here.
- *
- * `primary: true` puts a screen in the bottom bar as well as the drawer. That
- * bar is limited to six: at 375px, seven labels of 52px plus padding overflow
- * the viewport, and the layout check fails the build on exactly that. So
- * "primary" means used often enough to deserve the always-visible slot. The
- * rest are still one click from anywhere via the drawer, which keeps every
- * live feature within two clicks of the atlas.
+ * Five destinations, and no more. Every other page is reached by drilling into
+ * one of them, which is what keeps the bar at five items at 375px.
  */
 import {
-  Compass,
-  BookOpen,
-  BookText,
-  Gamepad2,
-  BarChart3,
-  Users,
-  Clock,
-  Map,
-  Settings as SettingsIcon,
-  ListTodo,
-  MessageSquareQuote,
-  EyeOff,
-  FileText,
-} from 'lucide-react';
+  House,
+  Books,
+  BookOpenText,
+  PuzzlePiece,
+  UserCircle,
+} from '@phosphor-icons/react';
 
-export const SCREENS = [
+export const DESTINATIONS = [
   {
-    id: 'universe',
-    label: 'Atlas',
-    drawerLabel: 'Home',
-    description: 'Your learning home, and the knowledge atlas',
-    icon: Compass,
-    primary: true,
+    id: 'home',
+    label: 'Home',
+    path: '/home',
+    icon: House,
+    description: 'Where you left off, one suggested topic, and your recent notes',
   },
   {
     id: 'learn',
     label: 'Learn',
-    drawerLabel: 'Learn',
-    description: 'Choose a subject and follow your curiosity',
-    icon: BookOpen,
-    primary: true,
+    path: '/learn',
+    icon: Books,
+    description: 'The library: six fields, their disciplines, and what is written',
   },
   {
     id: 'dictionary',
     label: 'Dictionary',
-    drawerLabel: 'Curious Dictionary',
-    description: 'Terms you looked up, with what they actually mean',
-    icon: BookText,
-    primary: true,
+    path: '/dictionary',
+    icon: BookOpenText,
+    description: 'Terms looked up, with what they actually mean',
   },
   {
-    id: 'games',
-    label: 'Flow',
-    drawerLabel: 'Flow Games',
-    description: 'Short question-first games over what you have read',
-    icon: Gamepad2,
-    primary: true,
+    id: 'practice',
+    label: 'Practice',
+    path: '/practice',
+    icon: PuzzlePiece,
+    description: 'Games and simulations built over what you have read',
   },
   {
-    id: 'analytics',
-    label: 'Insights',
-    drawerLabel: 'Analytics',
-    description: 'Time actually spent, and what it went on',
-    icon: BarChart3,
-    primary: true,
-  },
-  {
-    id: 'journey',
-    label: 'Journey',
-    drawerLabel: 'Journey',
-    description: 'A timeline of the study sessions on this device',
-    icon: Clock,
-    primary: true,
-  },
-  {
-    id: 'tasks',
-    label: 'Next up',
-    drawerLabel: 'Next up',
-    description: 'Things you noticed while reading and want to come back to',
-    icon: ListTodo,
-    primary: false,
-  },
-  {
-    id: 'roadmap',
-    label: 'Roadmap',
-    drawerLabel: 'Roadmap',
-    description: 'What is built, what is half-built, what is not started',
-    icon: Map,
-    primary: false,
-  },
-  {
-    id: 'settings',
-    label: 'Settings',
-    drawerLabel: 'Settings',
-    description: 'Theme, and the answers you gave during setup',
-    icon: SettingsIcon,
-    primary: false,
-  },
-  {
-    id: 'community',
-    label: 'Questions',
-    drawerLabel: 'Question desk',
-    description: 'Questions you wrote down, and notes against them',
-    icon: Users,
-    primary: false,
-  },
-  {
-    id: 'dialogues',
-    label: 'Dialogues',
-    drawerLabel: 'Intellectual Dialogues',
-    description: 'Scripted dialogues with six historical figures, written from their surviving work',
-    icon: MessageSquareQuote,
-    primary: false,
-  },
-  {
-    id: 'privacy',
-    label: 'Privacy',
-    drawerLabel: 'Privacy',
-    description: 'What leaves this browser, and what never does',
-    icon: EyeOff,
-    primary: false,
-  },
-  {
-    id: 'terms',
-    label: 'Terms',
-    drawerLabel: 'Terms of Service',
-    description: 'The short terms that match what the app actually does',
-    icon: FileText,
-    primary: false,
+    id: 'me',
+    label: 'Me',
+    path: '/me',
+    icon: UserCircle,
+    description: 'Progress, notes, next up, settings and your account',
   },
 ];
 
-export const PRIMARY_SCREENS = SCREENS.filter((screen) => screen.primary);
+export const DESTINATION_IDS = DESTINATIONS.map((item) => item.id);
 
-export const SCREEN_IDS = SCREENS.map((screen) => screen.id);
+/**
+ * Every address the app answers.
+ *
+ * `audit: true` means the layout audit opens it directly. Dynamic routes name
+ * one real example so the audit measures a page that exists rather than a
+ * pattern it cannot construct.
+ */
+export const ROUTES = [
+  { id: 'landing', name: 'Landing', path: '/', public: true },
+  { id: 'home', name: 'Home', path: '/home', destination: 'home' },
+  { id: 'learn', name: 'Learn', path: '/learn', destination: 'learn' },
+  { id: 'learn-field', name: 'Learn: field', path: '/learn/science', pattern: '/learn/:fieldId', destination: 'learn' },
+  { id: 'learn-discipline', name: 'Learn: discipline', path: '/learn/science/physics', pattern: '/learn/:fieldId/:disciplineId', destination: 'learn' },
+  {
+    id: 'learn-topic',
+    name: 'Learn: topic',
+    path: '/learn/science/physics/motion',
+    pattern: '/learn/:fieldId/:disciplineId/:topicSlug',
+    destination: 'learn',
+  },
+  { id: 'dialogues', name: 'Dialogues', path: '/learn/dialogues', destination: 'learn' },
+  {
+    id: 'dialogue-figure',
+    name: 'Dialogue: figure',
+    path: '/learn/dialogues/einstein',
+    pattern: '/learn/dialogues/:figureId',
+    destination: 'learn',
+  },
+  { id: 'deep-read', name: 'Deep read', path: '/deep/black-holes', pattern: '/deep/:readId', destination: 'learn' },
+  { id: 'dictionary', name: 'Dictionary', path: '/dictionary', destination: 'dictionary' },
+  { id: 'dictionary-term', name: 'Dictionary: entry', path: '/dictionary/momentum', pattern: '/dictionary/:termId', destination: 'dictionary' },
+  { id: 'practice', name: 'Practice', path: '/practice', destination: 'practice' },
+  { id: 'practice-game', name: 'Practice: game', path: '/practice/games/quiz', pattern: '/practice/games/:gameId', destination: 'practice' },
+  { id: 'me', name: 'Me', path: '/me', destination: 'me' },
+  { id: 'me-progress', name: 'Me: progress', path: '/me/progress', destination: 'me' },
+  { id: 'me-notes', name: 'Me: notes', path: '/me/notes', destination: 'me' },
+  { id: 'me-next-up', name: 'Me: next up', path: '/me/next-up', destination: 'me' },
+  { id: 'me-settings', name: 'Me: settings', path: '/me/settings', destination: 'me' },
+  { id: 'me-account', name: 'Me: account', path: '/me/account', destination: 'me' },
+  { id: 'me-about', name: 'Me: about', path: '/me/about', destination: 'me' },
+  { id: 'login', name: 'Log in', path: '/login', public: true },
+  { id: 'signup', name: 'Create account', path: '/signup', public: true },
+  { id: 'forgot-password', name: 'Forgot password', path: '/forgot-password', public: true },
+  { id: 'reset-password', name: 'Reset password', path: '/reset-password', public: true },
+  { id: 'verify-email', name: 'Verify email', path: '/verify-email', public: true },
+  { id: 'privacy', name: 'Privacy', path: '/privacy', public: true },
+  { id: 'terms', name: 'Terms', path: '/terms', public: true },
+];
+
+/**
+ * Kept under its old name because the audits and older tests import it, but it
+ * now means "the five destinations", not "the thirteen screens".
+ */
+export const SCREENS = DESTINATIONS.map((item) => ({
+  ...item,
+  drawerLabel: item.label,
+  primary: true,
+}));
+
+export const PRIMARY_SCREENS = SCREENS;
+
+export const SCREEN_IDS = DESTINATION_IDS;
 
 export const findScreen = (id) => SCREENS.find((screen) => screen.id === id) || null;
+
+export const findRoute = (path) => ROUTES.find((route) => route.path === path) || null;

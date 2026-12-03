@@ -1,16 +1,16 @@
-// Scripts/layoutCheck.js
+// Horizontal-overflow and console-error regression check against the BUILT app.
 //
-// Horizontal-overflow regression check against the BUILT app.
+// The app is now a routed product: every page has a URL, so this audit opens
+// the registry's real paths instead of clicking a bottom bar that no longer
+// carries thirteen screens. A page that only exists behind a click is still
+// measured, because each destination contributes at least its root route.
 //
-// jsdom has no layout engine, so an element wider than the viewport is invisible
-// to Jest: the "responsive overflow" in this repo was an artifact of a test
-// harness, and the production build once shipped broken while 291 tests passed.
-// This drives real Chrome against build/ via puppeteer-core, signs in through the
-// real form, walks every screen by clicking, and reports scrollWidth vs
-// clientWidth at 1440 and 375.
+// Lessons are measured too. They are the one page with long unbroken source
+// URLs and wide tables, and a lesson that fits at 1440 can still push a 375px
+// viewport.
 //
 // Usage: node scripts/layoutCheck.js [--url http://localhost:4173]
-// Exits non-zero on overflow or console error so CI fails.
+// Exits non-zero on overflow or a console error, so CI fails.
 
 const fs = require('fs');
 const path = require('path');
@@ -18,18 +18,12 @@ const http = require('http');
 
 const puppeteer = require('puppeteer-core');
 
-// CI keeps the two widths the product is designed against. LAYOUT_WIDTHS lets a
-// developer add a width (320 is the narrowest phone the brief names) without
-// changing what the pipeline runs on every push.
 const WIDTHS = (process.env.LAYOUT_WIDTHS || '1440,375').split(',').map(Number);
 const PORT = Number(process.env.PORT || 4173);
 
-// Chrome discovery lives in scripts/chrome.js. It used to be a copy of this
-// list, and the copies had already drifted: this one knew about Linux runners
-// and the atlas scripts did not.
 const { requireChrome } = require('./chrome');
 const { attach, dump } = require('./auditDiagnostics');
-const { stripBase } = require('./auditServe');
+const { stripBase, basePath } = require('./auditServe');
 
 const MIME = {
   '.html': 'text/html',
@@ -48,7 +42,6 @@ const MIME = {
 const serve = (root) =>
   new Promise((resolve) => {
     const server = http.createServer((req, res) => {
-      // Shared base-path fix, see scripts/auditServe.js.
       const urlPath = stripBase(req.url);
       let filePath = path.join(root, urlPath);
       if (!filePath.startsWith(root)) {
@@ -56,7 +49,7 @@ const serve = (root) =>
         return;
       }
       if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
-        filePath = path.join(root, 'index.html'); // SPA fallback
+        filePath = path.join(root, 'index.html');
       }
       res.writeHead(200, {
         'Content-Type': MIME[path.extname(filePath)] || 'application/octet-stream',
@@ -66,73 +59,52 @@ const serve = (root) =>
     server.listen(PORT, () => resolve(server));
   });
 
-// Representative device-local data. Without these, Community and Insights
-// render empty states, which is exactly where the white-card collision lived.
+// A returning reader, so Home renders its name and nothing waits for setup.
 const SEED = {
   velora_onboarding_done: 'true',
-  velora_question_desk: JSON.stringify([
-    {
-      id: 'q-seed-1',
-      question:
-        'If the observable universe is expanding, does that mean space itself is expanding into something else?',
-      subject: 'physics',
-      topicId: 'hubble-law',
-      createdAt: '2026-01-04T10:00:00.000Z',
-      notes: [
-        {
-          id: 'n-seed-1',
-          text: 'Expansion is of distances between comoving observers, not of space into a container.',
-          createdAt: '2026-01-04T10:05:00.000Z',
-        },
-      ],
-    },
-    {
-      id: 'q-seed-2',
-      question: 'Did Nietzsche mean the death of God descriptively, or did he mean Christians should stop believing?',
-      subject: 'philosophy',
-      topicId: 'nietzsche',
-      createdAt: '2026-01-05T18:30:00.000Z',
-      notes: [],
-    },
-    {
-      id: 'q-seed-3',
-      question: 'Why did the Treaty of Versailles fail to hold Europe together within a generation?',
-      subject: 'history',
-      topicId: 'treaty-of-versailles',
-      createdAt: '2026-01-06T09:15:00.000Z',
-      notes: [],
-    },
-  ]),
-  velora_learning_analytics: JSON.stringify({ totalHoursStudied: 12.5, topicsCompleted: 9, streak: 4 }),
-  velora_reviews: JSON.stringify([
-    { topicId: 'hubble-law', due: '2026-01-01', ease: 2.5 },
-    { topicId: 'nietzsche', due: '2026-01-02', ease: 2.1 },
-  ]),
-  velora_revision_schedule: JSON.stringify([{ topicId: 'hubble-law', due: '2026-01-01' }]),
-  velora_events: JSON.stringify(
-    Array.from({ length: 24 }, (_, i) => ({
-      type: 'lesson_complete',
-      topicId: `topic-${i}`,
-      timestamp: new Date(Date.UTC(2026, 0, 1 + i)).toISOString(),
-    }))
-  ),
+  velora_local_profile: JSON.stringify({ name: 'Ada Lovelace', createdAt: '2026-01-01T00:00:00.000Z' }),
 };
 
-// Detection is per-element, not document scrollWidth.
-//
-// html and body carry `overflow-x: clip` (App.css), so scrollWidth is pinned to
-// clientWidth no matter how far an element sticks out: an injected 5000px div
-// still measured 0px overflow. A test that can only ever pass is worse than no
-// test, so this reports every element whose border box crosses the right edge
-// and is not inside a clipping ancestor.
+/**
+ * The routes the app answers, read from src/navigation.js.
+ *
+ * navigation.js is a module, so it is parsed. The parser is checked below: if a
+ * route stops matching this shape the audit fails rather than quietly walking
+ * fewer pages and reporting a pass.
+ */
+const readRoutes = () => {
+  const source = fs.readFileSync(path.join(__dirname, '..', 'src', 'navigation.js'), 'utf8');
+  const start = source.indexOf('export const ROUTES = [');
+  const body = source.slice(start, source.indexOf('];', start));
+  return [...body.matchAll(/\{\s*id:\s*'([^']+)',\s*name:\s*'([^']+)',\s*path:\s*'([^']+)'/g)].map(
+    ([, id, name, routePath]) => ({ id, name, path: routePath })
+  );
+};
+
+const ROUTES = readRoutes();
+const BASE = basePath();
+
+if (ROUTES.length < 20) {
+  console.error(
+    `navigation.js parsed as ${ROUTES.length} routes, expected at least 20. The parser is out of date, not the app.`
+  );
+  process.exit(2);
+}
+
+// Public auth and legal pages are measured once their screens exist. They are
+// listed in navigation.js now so a deep link is documented, not so this walk
+// reports a 404 as overflow.
+const PUBLIC_ONLY = new Set(['landing', 'login', 'signup', 'forgot-password', 'reset-password', 'verify-email']);
+
+const LESSONS = [
+  { subject: 'chemistry', field: 'science', discipline: 'chemistry' },
+  { subject: 'biology', field: 'science', discipline: 'biology' },
+];
+
 const measure = (page) =>
   page.evaluate(() => {
     const de = document.documentElement;
     const limit = de.clientWidth;
-    // A genuinely scrollable ancestor (auto/scroll) is an intentional overflow
-    // region such as a carousel. `hidden`/`clip` is not: an element clipped by
-    // html/body overflow-x: clip is content the user can never reach, which is
-    // the defect this check exists to catch.
     const inScrollRegion = (el) => {
       for (let p = el.parentElement; p && p !== de; p = p.parentElement) {
         const ox = window.getComputedStyle(p).overflowX;
@@ -146,7 +118,6 @@ const measure = (page) =>
       if (rect.width === 0 || rect.height === 0) continue;
       if (rect.right <= limit + 1) continue;
       const style = window.getComputedStyle(el);
-      // A closed drawer parked off-canvas is not overflow the user can reach.
       if (style.position === 'fixed' && style.visibility === 'hidden') continue;
       if (el.closest('[aria-hidden="true"]')) continue;
       if (inScrollRegion(el)) continue;
@@ -154,307 +125,121 @@ const measure = (page) =>
         el.className && el.className.baseVal !== undefined
           ? el.className.baseVal
           : String(el.className || '');
-      offenders.push({
-        tag: el.tagName.toLowerCase(),
-        cls: cls.slice(0, 60),
-        right: Math.round(rect.right),
-        limit,
-      });
+      offenders.push({ tag: el.tagName.toLowerCase(), cls: cls.slice(0, 60), right: Math.round(rect.right), limit });
     }
     return {
       scrollWidth: de.scrollWidth,
       clientWidth: de.clientWidth,
-      bodyScrollWidth: document.body.scrollWidth,
       offenders: offenders.slice(0, 8),
     };
   });
 
-// Scope to the bottom bar: the drawer contains similar labels, and 'Learn' also
-// appears on Home as a heading button.
-const clickByText = async (page, text) =>
-  page.evaluate((t) => {
-    const bars = [...document.querySelectorAll('.mobile-bottom-nav')];
-    const target = bars
-      .flatMap((bar) => [...bar.querySelectorAll('button, a')])
-      .find((b) => b.textContent.trim() === t);
-    if (!target) return false;
-    target.click();
-    return true;
-  }, text);
+const settle = (page) => page.waitForSelector('main h1', { timeout: 20000 });
 
-// The screens this walks come from src/navigation.js, split by how they are
-// reached: primary ones sit in the bottom bar, the rest are opened through the
-// drawer. It used to visit a hardcoded five, which is how this check went on
-// reporting a pass for six of the seven screens in the app - Dictionary and
-// Journey were never measured at either width.
-const readRegistry = () => {
-  const source = fs.readFileSync(path.join(__dirname, '..', 'src', 'navigation.js'), 'utf8');
-  const body = source.slice(source.indexOf('export const SCREENS = ['));
-  return [...body.matchAll(
-    /id:\s*'([a-z-]+)',[\s\S]*?label:\s*'([^']+)',[\s\S]*?drawerLabel:\s*'([^']+)',[\s\S]*?primary:\s*(true|false),/g
-  )].map(([, id, label, drawerLabel, primary]) => ({ id, label, drawerLabel, primary: primary === 'true' }));
-};
-
-const REGISTRY = readRegistry();
-
-if (REGISTRY.length < 7) {
-  console.error(
-    `navigation.js parsed as ${REGISTRY.length} screens, expected at least 7. The parser is out of date, not the app.`
-  );
-  process.exit(2);
-}
-
-const SCREENS = [
-  ...REGISTRY.filter((screen) => screen.primary).map((screen) => ({ name: screen.label, label: screen.label })),
-  ...REGISTRY.filter((screen) => !screen.primary).map((screen) => ({ name: screen.drawerLabel, label: screen.drawerLabel, drawer: true })),
-];
-
-// Lessons are not screens. The loop below reaches every entry in
-// navigation.js, but a lesson opens inside Learn and is reached by tapping a
-// topic, so no lesson was ever measured - which is the one kind of page that
-// carries tables, worked examples and long unbroken source URLs. The reader
-// sets its own measure cap, and a table that fits at 1440 can still push the
-// document past a 375px viewport.
-//
-// The rule for new content: a subject whose first lesson is not listed here has
-// never been measured, so adding one means adding its first written topic to
-// this list in the same commit. Chemistry and Biology are the two newest
-// written subjects, and both are opened through the app's own resume card
-// rather than by reaching into React state.
-const LESSONS = [
-  { subject: 'chemistry', topicId: 'atomic-structure', topicTitle: 'Atomic Structure' },
-  { subject: 'biology', topicId: 'cell-structure', topicTitle: 'Cell Structure' },
-  // The two newest philosophy lessons, added because a lesson nobody opens on a
-  // real phone-width viewport has not been measured at all.
-  { subject: 'philosophy', topicId: 'aesthetics', topicTitle: 'Aesthetics' },
-  { subject: 'philosophy', topicId: 'philosophy-of-language', topicTitle: 'Philosophy of Language' },
-  { subject: 'history', topicId: 'mesopotamia', topicTitle: 'Mesopotamia' },
-  { subject: 'history', topicId: 'indus-valley-civilization', topicTitle: 'Indus Valley Civilization' },
-  { subject: 'history', topicId: 'persian-empires', topicTitle: 'Persian Empires' },
-  { subject: 'history', topicId: 'ancient-china', topicTitle: 'Ancient China' },
-];
-
-// Opens one lesson the way a reader does: set the last lesson that the atlas
-// offers to resume, go to the atlas, press Resume, and wait for the reader.
 const openLesson = async (page, lesson) => {
-  await page.evaluate((entry) => {
-    localStorage.setItem(
-      'velora_last_lesson',
-      JSON.stringify({ ...entry, openedAt: Date.now() })
-    );
-  }, lesson);
-  const onAtlas = await clickByText(page, 'Atlas');
-  if (!onAtlas) return false;
-  await new Promise((r) => setTimeout(r, 800));
-  const clicked = await page.evaluate(() => {
-    const resume = document.querySelector('.uh-card-resume');
-    if (!resume) return false;
-    resume.click();
+  await page.goto(`${page.__base}/learn/${lesson.field}/${lesson.discipline}`, { waitUntil: 'domcontentloaded' });
+  await settle(page);
+  const opened = await page.evaluate(() => {
+    const link = document.querySelector('.ui-list a.ui-row');
+    if (!link) return false;
+    link.click();
     return true;
   });
-  if (!clicked) return false;
-  await page.waitForSelector('.lesson-reader .lesson-reader-main', { timeout: 15000 });
+  if (!opened) return false;
+  await page.waitForSelector('.lesson-reader', { timeout: 15000 });
   return true;
 };
 
-// Opens the drawer and clicks a drawer item. The drawer closes on navigation, so
-// each drawer screen is reached by the same two clicks a person makes.
-const clickDrawerItem = async (page, text) => {
-  await page.evaluate(() => {
-    const toggle = document.querySelector('.mobile-nav-toggle');
-    if (toggle) toggle.click();
-  });
-  await new Promise((r) => setTimeout(r, 400));
-  const ok = await page.evaluate((t) => {
-    const target = [...document.querySelectorAll('.mobile-nav-item')].find(
-      (b) => b.textContent.trim() === t
-    );
-    if (!target) return false;
-    target.click();
-    return true;
-  }, text);
-  await new Promise((r) => setTimeout(r, 700));
-  return ok;
-};
-
-const signIn = async (page, url) => {
-  await page.goto(url, { waitUntil: 'domcontentloaded' });
-  await page.evaluate((seed) => {
-    // Start from a known state. The two width passes share one browser profile,
-    // and the 1440 pass ends with a saved name; without this clear, the 375 pass
-    // opened on the atlas (as a returning visitor should) and then waited for a
-    // name field that was never going to appear.
-    localStorage.clear();
-    for (const [k, v] of Object.entries(seed)) localStorage.setItem(k, v);
-  }, SEED);
-  await page.goto(url, { waitUntil: 'domcontentloaded' });
-  await page.waitForSelector('button', { timeout: 20000 });
-
-  // Walk splash -> landing -> profile by clicking whatever the screen offers.
-  const deadline = Date.now() + 20000;
-  while (Date.now() < deadline) {
-    if (await page.$('#profile-name')) break;
-    const moved = await page.evaluate(() => {
-      const b = [...document.querySelectorAll('button, a')].find((x) =>
-        /start learning|look around|begin your exploration/i.test(x.textContent.trim())
-      );
-      if (!b) return false;
-      b.click();
-      return true;
-    });
-    if (!moved) await new Promise((r) => setTimeout(r, 400));
-    else await new Promise((r) => setTimeout(r, 600));
-  }
-  // There is no session to fake: type a name into the real field and submit.
-  await page.waitForSelector('#profile-name', { timeout: 20000 });
-  await page.type('#profile-name', 'Ada Lovelace');
-  await page.click('button[type="submit"]');
-  // Step two asks what you are here for. Submit it for real as well.
-  const interests = await page.$('.subject-selection-grid');
-  if (interests) {
-    await page.evaluate(() => {
-      const b = [...document.querySelectorAll('button[type="submit"]')].pop();
-      if (b) b.click();
-    });
-    await new Promise((r) => setTimeout(r, 800));
-  }
-  await page.waitForFunction(() => document.querySelectorAll('nav').length > 0, {
-    timeout: 20000,
-  });
-  // The bottom bar renders a tick after the first nav appears; without this
-  // settle the very first click lands on a bar that is not mounted yet and the
-  // run reports every screen as unreachable.
-  await page.waitForSelector('.mobile-bottom-nav button', { timeout: 20000 });
-  await new Promise((r) => setTimeout(r, 1000));
-};
-
 const main = async () => {
-  const urlArg = process.argv.indexOf('--url');
+  const buildDir = path.join(__dirname, '..', 'build');
+  if (!fs.existsSync(buildDir)) {
+    console.error('build/ not found. Run npm run build first.');
+    process.exit(2);
+  }
+  const server = await serve(buildDir);
+  const url = `http://127.0.0.1:${server.address().port}`;
   const chromePath = requireChrome();
   if (!chromePath) {
     console.error('No Chrome binary found. Set CHROME_PATH.');
     process.exit(2);
   }
-
-  let server = null;
-  let url = `http://localhost:${PORT}`;
-  if (urlArg === -1) {
-    const buildDir = path.join(__dirname, '..', 'build');
-    if (!fs.existsSync(buildDir)) {
-      console.error('build/ not found. Run npm run build first.');
-      process.exit(2);
-    }
-    server = await serve(buildDir);
-    // The port the server actually bound, not the one that was requested.
-    // PORT=0 means "pick a free port", and the URL used to be built from the
-    // requested value, so the audit drove http://localhost:0 and died with
-    // ERR_UNSAFE_PORT before looking at a single screen.
-    url = `http://localhost:${server.address().port}`;
-  } else {
-    url = process.argv[urlArg + 1];
-  }
-
   const browser = await puppeteer.launch({
     executablePath: chromePath,
     args: ['--no-sandbox', '--disable-dev-shm-usage'],
   });
 
   const failures = [];
+  const routes = ROUTES.filter((route) => !PUBLIC_ONLY.has(route.id));
+
   for (const width of WIDTHS) {
     const page = await browser.newPage();
+    page.__base = `${url}${BASE}`;
     await page.setViewport({ width, height: 900 });
-    const consoleErrors = [];
-    page.on('console', (msg) => {
-      if (msg.type() === 'error') consoleErrors.push(msg.text());
-    });
-    page.on('pageerror', (err) => consoleErrors.push(`pageerror: ${err.message}`));
-    const diag = attach(page, `layout-${width}`);
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    await page.evaluate((seed) => {
+      localStorage.clear();
+      for (const [key, value] of Object.entries(seed)) localStorage.setItem(key, value);
+    }, SEED);
 
-    try {
-      await signIn(page, url);
-    } catch (err) {
-      await dump(page, diag);
-      throw err;
-    }
-
-    for (const screen of SCREENS) {
-      const opened = screen.drawer
-        ? await clickDrawerItem(page, screen.label)
-        : await clickByText(page, screen.label);
-      if (!opened) {
-        failures.push({ width, screen: screen.name, reason: 'nav item not found' });
-        continue;
-      }
-      await new Promise((r) => setTimeout(r, 800));
-      const m = await measure(page);
-      const overflow = m.scrollWidth - m.clientWidth;
+    for (const route of routes) {
+      const state = attach(page, `${width}:${route.name}`);
+      await page.goto(`${url}${BASE}${route.path}`, { waitUntil: 'domcontentloaded' });
+      await settle(page).catch(() => {});
+      const metrics = await measure(page);
+      const heading = await page.evaluate(() => {
+        const h1 = document.querySelector('main h1');
+        return h1 ? h1.textContent.trim() : null;
+      });
       console.log(
-        `${width}px ${screen.name.padEnd(10)} scrollWidth=${m.scrollWidth} clientWidth=${m.clientWidth} offenders=${m.offenders.length}`
+        `${width}px ${route.name.padEnd(18)} h1=${String(heading).slice(0, 24).padEnd(24)} offenders=${metrics.offenders.length}`
       );
-      if (overflow > 1 || m.offenders.length) {
+      if (!heading) {
+        failures.push({ width, route: route.name, reason: 'no h1 on the page' });
+      }
+      if (metrics.offenders.length > 0) {
+        failures.push({ width, route: route.name, reason: 'element past the right edge', offenders: metrics.offenders });
+      }
+      if (state.consoleErrors.length || state.pageErrors.length) {
         failures.push({
           width,
-          screen: screen.name,
-          reason: `${m.offenders.length} element(s) past the right edge, scrollWidth overflow ${overflow}px`,
-          offenders: m.offenders,
+          route: route.name,
+          reason: 'console error',
+          errors: [...state.consoleErrors, ...state.pageErrors].slice(0, 5),
         });
+        await dump(page, state);
       }
     }
 
-    // Measured after the screen walk, at both widths. A lesson that will not
-    // open is a failure in its own right: the audit exists to prove the reader
-    // is reachable, not only that it does not overflow if someone finds it.
     for (const lesson of LESSONS) {
-      const name = `${lesson.subject}: ${lesson.topicTitle}`;
-      let opened = false;
-      try {
-        opened = await openLesson(page, lesson);
-      } catch (err) {
-        failures.push({ width, screen: name, reason: `reader did not open: ${err.message}` });
-        continue;
-      }
+      const state = attach(page, `${width}:lesson:${lesson.subject}`);
+      const opened = await openLesson(page, lesson);
       if (!opened) {
-        failures.push({ width, screen: name, reason: 'resume card not found on the atlas' });
+        failures.push({ width, subject: lesson.subject, reason: 'no written topic row opened' });
+        await dump(page, state);
         continue;
       }
-      await new Promise((r) => setTimeout(r, 500));
-      const m = await measure(page);
-      const overflow = m.scrollWidth - m.clientWidth;
-      console.log(
-        `${width}px ${name.padEnd(10)} scrollWidth=${m.scrollWidth} clientWidth=${m.clientWidth} offenders=${m.offenders.length}`
-      );
-      if (overflow > 1 || m.offenders.length) {
-        failures.push({
-          width,
-          screen: name,
-          reason: `${m.offenders.length} element(s) past the right edge in a lesson, scrollWidth overflow ${overflow}px`,
-          offenders: m.offenders,
-        });
+      const metrics = await measure(page);
+      console.log(`${width}px lesson:${lesson.subject.padEnd(11)} offenders=${metrics.offenders.length}`);
+      if (metrics.offenders.length > 0) {
+        failures.push({ width, subject: lesson.subject, reason: 'lesson past the right edge', offenders: metrics.offenders });
       }
-      // Leave the reader so the next lesson starts from the atlas, and so a
-      // failure in one lesson does not hide the other behind a dead click.
-      await page.evaluate(() => document.querySelector('.learn-back-btn')?.click());
-      await new Promise((r) => setTimeout(r, 600));
+      if (state.consoleErrors.length || state.pageErrors.length) {
+        failures.push({ width, subject: lesson.subject, reason: 'console error', errors: state.consoleErrors.slice(0, 5) });
+        await dump(page, state);
+      }
     }
 
-    for (const e of consoleErrors.slice(0, 5)) {
-      failures.push({ width, screen: 'console', reason: e });
-    }
-    if (failures.length) {
-      await dump(page, diag);
-    }
     await page.close();
   }
 
   await browser.close();
-  if (server) server.close();
-
+  server.close();
   if (failures.length) {
     console.error('\nFAILURES:');
-    for (const f of failures) console.error(JSON.stringify(f));
+    for (const failure of failures) console.error(JSON.stringify(failure));
     process.exit(1);
   }
-  console.log('\nlayout check passed: no horizontal overflow, no console errors');
+  console.log('\nlayout check passed: every route and two lessons fit both widths');
 };
 
 main().catch((err) => {

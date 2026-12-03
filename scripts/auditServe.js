@@ -16,4 +16,24 @@ const stripBase = (url) => {
   return urlPath;
 };
 
-module.exports = { stripBase };
+/**
+ * The path the app is mounted at, from package.json's homepage.
+ *
+ * The build's router uses the same value as its basename, so an audit that
+ * navigates to /home while the app is mounted at /Velora gets the 404 page.
+ * Reads the field rather than hard-coding /Velora: changing the homepage must
+ * move the audits with it.
+ */
+const basePath = () => {
+  try {
+    const fs = require('fs');
+    const path = require('path');
+    const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'));
+    if (!pkg.homepage) return '';
+    return new URL(pkg.homepage).pathname.replace(/\/$/, '');
+  } catch (error) {
+    return '';
+  }
+};
+
+module.exports = { stripBase, basePath };
