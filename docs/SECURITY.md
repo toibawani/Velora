@@ -189,9 +189,9 @@ and every script.
 default-src 'self';
 script-src 'self';
 style-src 'self' 'unsafe-inline';
-img-src 'self' data: https://*.goatcounter.com;
+img-src 'self' data: https://*.supabase.co;
 font-src 'self';
-connect-src 'self' https://*.goatcounter.com https://wxiqtqvofdmxfrbbjsju.supabase.co;
+connect-src 'self' https://*.supabase.co wss://*.supabase.co;
 media-src 'self';
 manifest-src 'self';
 base-uri 'self';
@@ -255,7 +255,7 @@ Scan performed in this pass:
 | Fonts (Fraunces, Source Serif 4, Source Sans 3) | this origin | `@fontsource` packages, copied into the build by webpack. |
 | Icons | this origin | `lucide-react` renders inline SVG in the bundle. |
 | Paper texture | `data:` URI | Inline SVG filter, no network request. |
-| Analytics | `*.goatcounter.com` | Only when opted in **and** a subdomain is configured. This build configures none. |
+| Analytics | none | `track()` is a no-op until a subdomain is configured; that host would have to be added to `connect-src` at the same time. |
 | Account | `wxiqtqvqofdmxfrbbjsju.supabase.co` | Auth, progress and reviewed explanations. No request until sign-in except the approved-explanation read on a lesson page, which sends no identity. |
 
 `via.placeholder.com` appears in four dead URLs in `src/components/WhatIfSimulator.js`

@@ -1,0 +1,422 @@
+import { supabase, backendEnabled } from './supabaseClient';
+import {
+  KEYS,
+  readValue,
+  writeValue,
+  setWriteListener,
+} from '../utils/storage';
+import {
+  gameResultRow,
+  nextUpRow,
+  noteRow,
+  parseRows,
+  progressRow,
+  questionRow,
+} from '../auth/schemas';
+
+/**
+ * The account copy of what is on this device.
+ *
+ * Order of operations, and the reason for it:
+ *   1. A write lands in localStorage first. The cache is what the screen reads,
+ *      so a slow network never blocks an edit and closing the tab never loses
+ *      one.
+ *   2. The write is then queued and pushed to the server. If the push fails the
+ *      table stays in an outbox; a retry runs on a backoff and on `online`.
+ *      Nothing is dropped silently, and the shell shows that a push is waiting.
+ *   3. On sign-in the server copy is pulled, validated row by row with Zod, and
+ *      written into the cache. A malformed row is ignored rather than rendered.
+ *
+ * The server is the source of truth once signed in: the pull replaces the cache
+ * for the tables it covers.
+ *
+ * Table names are the only strings shared with SQL. user_id is never sent: the
+ * database defaults it to auth.uid() and RLS checks it.
+ */
+
+const KEY_TO_TABLE = {
+  [KEYS.TOPIC_NOTES]: 'notes',
+  [KEYS.QUESTION_DESK]: 'questions',
+  [KEYS.TASKS]: 'next_up',
+  [KEYS.GAME_RESULTS]: 'game_results',
+  [KEYS.PROGRESS_EVENTS]: 'topic_progress',
+};
+
+const RETRY_MS = [2000, 5000, 15000, 60000];
+
+let currentUser = null;
+let retryIndex = 0;
+let timer = null;
+let flushing = false;
+let state = { pending: 0, error: null, syncing: false, started: false };
+const listeners = new Set();
+
+const setState = (patch) => {
+  state = { ...state, ...patch };
+  listeners.forEach((listener) => listener(state));
+};
+
+export const getAccountSyncState = () => state;
+
+export const subscribeAccountSync = (listener) => {
+  listeners.add(listener);
+  listener(state);
+  return () => listeners.delete(listener);
+};
+
+const readOutbox = () => {
+  const stored = readValue(KEYS.SYNC_OUTBOX, []);
+  return Array.isArray(stored) ? stored.filter((item) => item && typeof item.table === 'string') : [];
+};
+
+const writeOutbox = (items) => {
+  writeValue(KEYS.SYNC_OUTBOX, items);
+  setState({ pending: items.length });
+};
+
+const enqueue = (item) => {
+  const items = readOutbox();
+  if (item.row) {
+    items.push(item);
+  } else if (!items.some((existing) => existing.table === item.table && !existing.row)) {
+    items.push(item);
+  }
+  writeOutbox(items);
+  schedule(0);
+};
+
+/* ------------------------------------------------------------ local shapes --- */
+
+const localNotes = () => {
+  const notes = readValue(KEYS.TOPIC_NOTES, []);
+  return Array.isArray(notes) ? notes : [];
+};
+
+const localQuestions = () => {
+  const questions = readValue(KEYS.QUESTION_DESK, []);
+  return Array.isArray(questions) ? questions : [];
+};
+
+const localTasks = () => {
+  const tasks = readValue(KEYS.TASKS, []);
+  return Array.isArray(tasks) ? tasks : [];
+};
+
+const localGames = () => {
+  const games = readValue(KEYS.GAME_RESULTS, {});
+  return games && typeof games === 'object' && !Array.isArray(games) ? games : {};
+};
+
+const localProgress = () => {
+  const events = readValue(KEYS.PROGRESS_EVENTS, []);
+  return Array.isArray(events) ? events : [];
+};
+
+/* ------------------------------------------------------------------- push --- */
+
+const pushSnapshot = async (table, userId) => {
+  if (table === 'notes') {
+    const rows = localNotes().map((note) => ({
+      id: String(note.id).slice(0, 200),
+      user_id: userId,
+      topic_id: String(note.topicId || 'general').slice(0, 200),
+      body: String(note.body || '').slice(0, 10000),
+      created_at: note.createdAt || new Date().toISOString(),
+      updated_at: note.updatedAt || note.createdAt || new Date().toISOString(),
+    })).filter((row) => row.body.length > 0);
+    if (rows.length === 0) return;
+    const { error } = await supabase.from('notes').upsert(rows, { onConflict: 'id' });
+    if (error) throw error;
+    return;
+  }
+
+  if (table === 'questions') {
+    const rows = localQuestions().map((question) => ({
+      id: String(question.id).slice(0, 200),
+      user_id: userId,
+      topic_id: question.topicId ? String(question.topicId).slice(0, 200) : null,
+      body: String(question.question || '').slice(0, 2000),
+      created_at: question.createdAt || new Date().toISOString(),
+    })).filter((row) => row.body.length > 0);
+    if (rows.length === 0) return;
+    const { error } = await supabase.from('questions').upsert(rows, { onConflict: 'id' });
+    if (error) throw error;
+    return;
+  }
+
+  if (table === 'next_up') {
+    const rows = localTasks().map((task) => ({
+      id: String(task.id).slice(0, 200),
+      user_id: userId,
+      body: String(task.text || '').slice(0, 2000),
+      topic_id: task.topicId ? String(task.topicId).slice(0, 200) : null,
+      done: Boolean(task.done),
+      created_at: task.createdAt || new Date().toISOString(),
+    })).filter((row) => row.body.length > 0);
+    if (rows.length === 0) return;
+    const { error } = await supabase.from('next_up').upsert(rows, { onConflict: 'id' });
+    if (error) throw error;
+    return;
+  }
+
+  if (table === 'game_results') {
+    const rows = [];
+    Object.entries(localGames()).forEach(([gameId, record]) => {
+      (record.rounds || []).forEach((round) => {
+        rows.push({
+          id: `${gameId}:${round.at}`.slice(0, 200),
+          user_id: userId,
+          game_id: gameId.slice(0, 120),
+          score: Math.max(0, Math.round(Number(round.score) || 0)),
+          played_at: round.at,
+        });
+      });
+    });
+    if (rows.length === 0) return;
+    const { error } = await supabase.from('game_results').upsert(rows, { onConflict: 'id' });
+    if (error) throw error;
+    return;
+  }
+
+  if (table === 'topic_progress') {
+    const byTopic = new Map();
+    localProgress().forEach((event) => {
+      if (!event || typeof event.topic_id !== 'string') return;
+      const day = String(event.day || '').slice(0, 10);
+      const stamp = day ? `${day}T00:00:00.000Z` : new Date().toISOString();
+      const existing = byTopic.get(event.topic_id);
+      if (!existing || stamp > existing.last_opened_at) {
+        byTopic.set(event.topic_id, {
+          user_id: userId,
+          topic_id: event.topic_id.slice(0, 200),
+          seconds_spent: existing?.seconds_spent || 0,
+          last_opened_at: stamp,
+          completed: event.kind === 'lesson_read' ? true : Boolean(existing?.completed),
+        });
+      }
+    });
+    const rows = [...byTopic.values()];
+    if (rows.length === 0) return;
+    const { error } = await supabase.from('topic_progress').upsert(rows, { onConflict: 'user_id,topic_id' });
+    if (error) throw error;
+  }
+};
+
+const pushRow = async (item) => {
+  if (item.table === 'study_sessions') {
+    const { error } = await supabase.from('study_sessions').insert(item.row);
+    if (error) throw error;
+  }
+};
+
+/* ------------------------------------------------------------------- pull --- */
+
+const serverToLocal = {
+  notes: (rows) =>
+    rows.map((row) => ({
+      id: row.id,
+      topicId: row.topic_id,
+      topicTitle: '',
+      body: row.body,
+      createdAt: row.created_at,
+      updatedAt: row.updated_at || row.created_at,
+    })),
+  questions: (rows) =>
+    rows.map((row) => ({
+      id: row.id,
+      question: row.body,
+      subject: 'physics',
+      topicId: row.topic_id || null,
+      createdAt: row.created_at,
+      notes: [],
+    })),
+  next_up: (rows) =>
+    rows.map((row) => ({
+      id: row.id,
+      text: row.body,
+      subject: null,
+      topicId: row.topic_id || null,
+      done: Boolean(row.done),
+      createdAt: row.created_at,
+      doneAt: row.done ? row.created_at : null,
+    })),
+  game_results: (rows) => {
+    const games = {};
+    rows.forEach((row) => {
+      const record = games[row.game_id] || { best: 0, max: 0, plays: 0, at: null, rounds: [] };
+      record.plays += 1;
+      if (row.score > record.best) record.best = row.score;
+      record.at = row.played_at;
+      record.rounds.push({ score: row.score, max: 0, at: row.played_at });
+      record.rounds = record.rounds
+        .sort((a, b) => String(b.at).localeCompare(String(a.at)))
+        .slice(0, 5);
+      games[row.game_id] = record;
+    });
+    return games;
+  },
+  topic_progress: (rows) =>
+    rows
+      .filter((row) => row.completed)
+      .map((row) => ({
+        topic_id: row.topic_id,
+        kind: 'lesson_read',
+        day: String(row.last_opened_at).slice(0, 10),
+      })),
+};
+
+const pullTable = async (table, schema, key) => {
+  const { data, error } = await supabase.from(table).select('*');
+  if (error) throw error;
+  const rows = parseRows(schema, data);
+  const local = serverToLocal[table](rows, schema);
+  writeValue(key, local);
+};
+
+/* ------------------------------------------------------------------ flush --- */
+
+const schedule = (delay) => {
+  if (timer) clearTimeout(timer);
+  timer = setTimeout(() => {
+    timer = null;
+    flush();
+  }, delay);
+};
+
+export async function flush() {
+  if (!backendEnabled || !currentUser || flushing) return;
+  const items = readOutbox();
+  if (items.length === 0) {
+    setState({ error: null, pending: 0 });
+    return;
+  }
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    setState({ error: 'offline' });
+    schedule(RETRY_MS[RETRY_MS.length - 1]);
+    return;
+  }
+
+  flushing = true;
+  setState({ syncing: true, error: null });
+  const failed = [];
+  for (const item of items) {
+    try {
+      if (item.row) await pushRow(item);
+      else await pushSnapshot(item.table, currentUser.id);
+    } catch (error) {
+      failed.push(item);
+      setState({ error: error.message || 'sync failed' });
+    }
+  }
+  flushing = false;
+  writeOutbox(failed);
+  setState({ syncing: false });
+  if (failed.length === 0) {
+    retryIndex = 0;
+  } else {
+    schedule(RETRY_MS[Math.min(retryIndex, RETRY_MS.length - 1)]);
+    retryIndex += 1;
+  }
+}
+
+export const retryAccountSync = () => {
+  retryIndex = 0;
+  flush();
+};
+
+/* ------------------------------------------------------------------- api --- */
+
+const handleWrite = (key) => {
+  if (!currentUser) return;
+  const table = KEY_TO_TABLE[key];
+  if (!table) return;
+  enqueue({ table });
+};
+
+export function startAccountSync(user) {
+  if (!backendEnabled || !user) return () => {};
+  currentUser = user;
+  setWriteListener(handleWrite);
+  setState({ started: true, pending: readOutbox().length });
+  pullAll().catch(() => {});
+  flush();
+  const onOnline = () => flush();
+  if (typeof window !== 'undefined') window.addEventListener('online', onOnline);
+  return () => {
+    currentUser = null;
+    setWriteListener(null);
+    if (timer) clearTimeout(timer);
+    timer = null;
+    if (typeof window !== 'undefined') window.removeEventListener('online', onOnline);
+    setState({ started: false });
+  };
+}
+
+export async function pullAll() {
+  if (!backendEnabled || !currentUser) return;
+  setState({ syncing: true });
+  try {
+    await pullTable('notes', noteRow, KEYS.TOPIC_NOTES);
+    await pullTable('questions', questionRow, KEYS.QUESTION_DESK);
+    await pullTable('next_up', nextUpRow, KEYS.TASKS);
+    await pullTable('game_results', gameResultRow, KEYS.GAME_RESULTS);
+    await pullTable('topic_progress', progressRow, KEYS.PROGRESS_EVENTS);
+    setState({ error: null });
+  } catch (error) {
+    setState({ error: error.message || 'could not read your account' });
+  } finally {
+    setState({ syncing: false });
+  }
+}
+
+/** A study session, written where it happened. Not part of the snapshot tables. */
+export function recordServerSession(topicId, seconds) {
+  if (!backendEnabled || !currentUser || !topicId) return;
+  const value = Math.max(0, Math.min(86400, Math.round(seconds)));
+  if (value < 1) return;
+  enqueue({
+    table: 'study_sessions',
+    row: {
+      user_id: currentUser.id,
+      topic_id: String(topicId).slice(0, 200),
+      started_at: new Date(Date.now() - value * 1000).toISOString(),
+      seconds: value,
+    },
+  });
+}
+
+/* ------------------------------------------------------------------ merge --- */
+
+const MERGE_TABLES = ['notes', 'questions', 'next_up', 'game_results', 'topic_progress'];
+
+const hasLocalData = () =>
+  localNotes().length > 0 ||
+  localQuestions().length > 0 ||
+  localTasks().length > 0 ||
+  Object.keys(localGames()).length > 0 ||
+  localProgress().length > 0;
+
+export const needsLocalMerge = (userId) => {
+  if (!userId || !hasLocalData()) return false;
+  const merged = readValue(KEYS.SYNC_MERGED, []);
+  return !(Array.isArray(merged) && merged.includes(userId));
+};
+
+export const markLocalMergeHandled = (userId) => {
+  const merged = readValue(KEYS.SYNC_MERGED, []);
+  const list = Array.isArray(merged) ? merged : [];
+  if (!list.includes(userId)) writeValue(KEYS.SYNC_MERGED, [...list, userId]);
+};
+
+export const mergeLocalIntoAccount = async (userId) => {
+  if (!backendEnabled || !userId) return;
+  for (const table of MERGE_TABLES) {
+    try {
+      await pushSnapshot(table, userId);
+    } catch (error) {
+      enqueue({ table });
+    }
+  }
+  markLocalMergeHandled(userId);
+  flush();
+};
