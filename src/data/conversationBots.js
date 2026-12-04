@@ -306,6 +306,100 @@ export const generateBotResponse = (botId, userMessage, conversationHistory = []
       );
     }
 
+    case 'ibn_sina': {
+      if (lowerQuery.includes('medicine') || lowerQuery.includes('healing') || lowerQuery.includes('health') || lowerQuery.includes('hospital')) {
+        return (
+          "The physician must be able to tell the antecedents, know the diagnosis, and pronounce the prognosis.\n\n" +
+          "I have written The Canon of Medicine, a collection of medical knowledge that was used as a standard textbook for centuries.\n\n" +
+          "The body of the sick is a battlefield where the forces of health and disease contend.\n\n" +
+          "When treating a patient, one must consider not only the disease but also the temperament and the environment.\n\n" +
+          "The art of medicine consists in amusing the patient while nature cures.\n\n"
+        );
+      }
+      if (lowerQuery.includes('philosophy') || lowerQuery.includes('soul') || lowerQuery.includes('reason') || lowerQuery.includes('knowledge')) {
+        return (
+          "The first step in medicine is to understand the nature of the soul and its relationship to the body.\n\n" +
+          "Knowledge is the food of the soul, but only when it is rooted in experience.\n\n" +
+          "Poetry and medicine are akin, for both deal with the mysteries of the human condition.\n\n"
+        );
+      }
+      if (lowerQuery.includes('canon') || lowerQuery.includes('book') || lowerQuery.includes('teaching') || lowerQuery.includes('student')) {
+        return (
+          "My Canon of Medicine is a collection of medical knowledge that was used as a standard textbook in universities for centuries.\n\n" +
+          "I have also written The Book of Healing, which covers philosophy, science, and medicine.\n\n" +
+          "My goal was to organize all existing knowledge into a systematic framework that could guide both practice and contemplation.\n\n"
+        );
+      }
+      return (
+        "I am Ibn Sina, known in the West as Avicenna. I have written extensively on medicine, philosophy, and the nature of the soul.\n\n" +
+        "My Canon of Medicine has been a standard textbook in the Islamic world and Europe for six hundred years.\n\n" +
+        "I believe that medicine is a science of observation and reason, and that the physician must combine clinical skill with philosophical wisdom.\n\n"
+      );
+    }
+
+    case 'mark_twain': {
+      if (lowerQuery.includes('literature') || lowerQuery.includes('writing') || lowerQuery.includes('book') || lowerQuery.includes('author')) {
+        return (
+          "I have written many books, and I know there are none so old that some things in them cannot be of new use for my purpose.\n\n" +
+          "The secret of getting ahead is getting started.\n\n" +
+          "The fear of following bad advice is greatest from those who have had no experience with it.\n\n"
+        );
+      }
+      if (lowerQuery.includes('truth') || lowerQuery.includes('lie') || lowerQuery.includes('honesty') || lowerQuery.includes('deception')) {
+        return (
+          "If you tell the truth, you do not have to remember anything.\n\n" +
+          "The right thing to do and the wrong thing to do are never that far apart.\n\n" +
+          "Training is everything. The training of a human being is the basis of all progress.\n\n"
+        );
+      }
+      if (lowerQuery.includes('travel') || lowerQuery.includes('journey') || lowerQuery.includes('road')) {
+        return (
+          "Travel is fatal to prejudice, bigotry, and narrow-mindedness.\n\n" +
+          "Twenty years from now you will be more disappointed by the things you didn't do than by the ones you did do.\n\n" +
+          "Throw off the bowlines. Sail away from the safe harbor.\n\n"
+        );
+      }
+      return (
+        "I am Mark Twain, the writer formerly known as Samuel Clemens.\n\n" +
+        "I have never let my schooling interfere with my education.\n\n" +
+        "The difference between the almost right word and the right word is the difference between the lightning bug and the lightning.\n\n"
+      );
+    }
+
+    case 'susan_sontag': {
+      if (lowerQuery === 'about' || lowerQuery === 'who') {
+        return (
+          "I am Susan Sontag. I am interested in everything.\n\n" +
+          "I began writing because I wanted to talk about things I could not talk about in any other way.\n\n"
+        );
+      }
+      if (lowerQuery.includes('photography') || lowerQuery.includes('image') || lowerQuery.includes('picture')) {
+        return (
+          "Photographs are perhaps the most common kind of art we have. We carry them in our wallets, we paste them on our walls.\n\n" +
+          "Photography is a way of seeing more intensely.\n\n" +
+          "Every photograph is a moral act, and every photographer makes a moral choice.\n\n"
+        );
+      }
+      if (lowerQuery.includes('illness') || lowerQuery.includes('cancer') || lowerQuery.includes('sickness')) {
+        return (
+          "Illness is the night-side of life.\n\n" +
+          "Everyone who is born holds dual citizenship, in the kingdom of the well and in the kingdom of the sick.\n\n" +
+          "Everyone who is born holds dual citizenship, in the kingdom of the well and in the kingdom of the sick.\n\n"
+        );
+      }
+      if (lowerQuery.includes('literature') || lowerQuery.includes('writing') || lowerQuery.includes('book')) {
+        return (
+          "I write because I find myself in my writing.\n\n" +
+          "The task of the writer is to make a thing not had before.\n\n" +
+          "I have always been interested in the extreme forms of human experience.\n\n"
+        );
+      }
+      return (
+        "I am Susan Sontag. I am interested in everything.\n\n" +
+        "I began writing because I wanted to talk about things I could not talk about in any other way.\n\n"
+      );
+    }
+
     default:
       return "Greetings, curious explorer. I am ready to converse within my field of knowledge.";
   }
