@@ -1,388 +1,497 @@
 /* ==========================================================================
-   Velora Minds — browse, chat and Their World
-   Uses the shared design tokens; solid colors, no gradients, serif reading.
+   Velora Minds — browse, chat and Their World.
+   Paper and ink: hairlines, one accent, serif names. No pills, no rounded
+   cards floating on a tint, no gradient: a list you can read down.
    ========================================================================== */
 
 .minds-page {
-  max-width: 880px;
+  max-width: 720px;
   margin: 0 auto;
-  padding: 24px 20px 120px;
-  color: var(--color-text);
-  font-family: var(--font-body);
+  padding: 32px 24px 120px;
+  color: var(--ink);
+  font-family: var(--font-sans);
 }
 
+.minds-room {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ------------------------------------------------------------------ head --- */
+
 .minds-header {
-  margin-bottom: 20px;
+  margin-bottom: 28px;
 }
 
 .minds-back {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  margin: 0 0 20px;
+  padding: 4px 0;
+  border: 0;
   background: none;
-  border: none;
-  color: var(--color-text-muted);
-  font-family: var(--font-ui);
-  font-size: 0.85rem;
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
   cursor: pointer;
-  padding: 6px 0;
-  margin-bottom: 12px;
 }
-.minds-back:hover { color: var(--color-text); }
+.minds-back:hover { color: var(--ink); }
+.minds-back:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
 
 .minds-kicker {
-  font-family: var(--font-ui);
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
+  margin: 0 0 10px;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
-  color: var(--color-accent);
-  margin: 0 0 6px;
+  color: var(--ink-2);
 }
 
-.minds-header h1 {
+.minds-header h1,
+.minds-room-title h1 {
+  margin: 0 0 12px;
   font-family: var(--font-display);
-  font-weight: var(--weight-semibold);
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  line-height: var(--leading-tight);
-  margin: 0 0 10px;
-  color: var(--color-text);
+  font-size: var(--text-28);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: var(--tracking-tight);
+  color: var(--ink);
 }
 
 .minds-lead {
-  font-size: 1rem;
-  line-height: var(--leading-normal);
-  color: var(--color-text-muted);
-  max-width: 60ch;
   margin: 0;
+  max-width: 58ch;
+  font-size: var(--text-16);
+  line-height: var(--leading-relaxed);
+  color: var(--ink-2);
 }
 
 .minds-disclaimer {
-  display: inline-block;
-  margin-top: 10px;
-  font-family: var(--font-ui);
-  font-size: 0.78rem;
-  color: var(--color-text-muted);
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  padding: 4px 12px;
+  margin: 16px 0 0;
+  max-width: 58ch;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  line-height: var(--leading-normal);
+  color: var(--ink-2);
+  border: 0;
+  padding: 0;
 }
 
-/* ---- controls ---- */
+.minds-room-sub {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  color: var(--ink-2);
+}
+
+/* --------------------------------------------------------------- controls --- */
 
 .minds-controls {
-  margin-bottom: 24px;
+  margin-bottom: 8px;
 }
 
 .minds-search {
   display: flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  padding: 8px 12px;
-  max-width: 420px;
-  color: var(--color-text-muted);
-  margin-bottom: 14px;
-  background: var(--bg-elevated);
+  max-width: 360px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line-strong);
+  background: none;
+  color: var(--ink-2);
+}
+.minds-search:focus-within {
+  border-color: var(--ink);
+  color: var(--ink);
 }
 .minds-search input {
-  border: none;
+  flex: 1;
+  border: 0;
   background: none;
   outline: none;
-  flex: 1;
-  font-family: var(--font-ui);
-  font-size: 0.95rem;
-  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  color: var(--ink);
 }
+.minds-search input::placeholder { color: var(--ink-2); }
 
 .minds-tabs {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-wrap: nowrap;
+  gap: 0 20px;
+  margin: 20px 0 0;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
 }
+.minds-tabs::-webkit-scrollbar { display: none; }
 
 .minds-tab {
-  font-family: var(--font-ui);
-  font-size: 0.82rem;
-  padding: 6px 14px;
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  background: var(--bg-elevated);
-  color: var(--color-text-muted);
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 10px 0;
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
   cursor: pointer;
 }
+.minds-tab:hover { color: var(--ink); }
 .minds-tab.is-active {
-  background: var(--color-text);
-  border-color: var(--color-text);
-  color: var(--bg-elevated);
+  color: var(--ink);
+  border-bottom-color: var(--accent-primary);
+  background: none;
+}
+.minds-tab:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
 }
 
-/* ---- cards ---- */
+/* ------------------------------------------------------------------- list --- */
 
 .minds-grid {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 14px;
+  display: block;
+  border-top: 1px solid var(--line);
 }
 
+.minds-grid li { border-bottom: 1px solid var(--line); }
+
 .minds-card {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 20px;
   width: 100%;
+  padding: 18px 4px;
+  border: 0;
+  border-radius: 0;
+  background: none;
   text-align: left;
-  background: var(--bg-elevated);
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-  padding: 18px;
   cursor: pointer;
-  font-family: var(--font-body);
-  color: var(--color-text);
-  transition: border-color 120ms ease;
+  color: var(--ink);
 }
-.minds-card:hover { border-color: var(--color-accent); }
+.minds-card:hover { background: var(--raised); }
+.minds-card:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
 
 .minds-card-name {
   font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: var(--weight-semibold);
-}
-.minds-card-dates {
-  font-family: var(--font-ui);
-  font-size: 0.78rem;
-  color: var(--color-text-muted);
-}
-.minds-card-groups {
-  font-family: var(--font-ui);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-  margin-top: 4px;
-}
-.minds-card-tagline {
-  font-size: 0.92rem;
-  line-height: var(--leading-normal);
-  color: var(--color-text-muted);
-  margin-top: 6px;
-}
-.minds-card-mode {
-  font-family: var(--font-ui);
-  font-size: 0.72rem;
-  color: var(--color-text-muted);
-  border-top: 1px solid var(--color-border);
-  padding-top: 8px;
-  margin-top: 8px;
+  font-size: var(--text-20);
+  font-weight: 500;
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.2;
 }
 
-.minds-empty {
-  color: var(--color-text-muted);
-  font-style: italic;
+.minds-card-dates {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.minds-card-groups {
+  grid-column: 1;
+  margin-top: 2px;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.minds-card-tagline {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+  max-width: 62ch;
+  font-size: var(--text-14);
+  line-height: var(--leading-normal);
+  color: var(--ink-2);
+}
+
+.minds-card-mode {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  color: var(--ink-2);
 }
 
 .minds-footnote {
-  margin-top: 36px;
-  font-family: var(--font-ui);
-  font-size: 0.78rem;
-  color: var(--color-text-muted);
-  border-top: 1px solid var(--color-border);
-  padding-top: 14px;
+  margin: 28px 0 0;
+  max-width: 60ch;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  line-height: var(--leading-normal);
+  color: var(--ink-2);
 }
 
-/* ---- chat room ---- */
-
-.minds-room-title h1 {
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  margin-bottom: 2px;
+.minds-empty,
+.minds-loading {
+  margin: 20px 0;
+  font-size: var(--text-14);
+  color: var(--ink-2);
 }
-.minds-room-sub {
-  font-family: var(--font-ui);
-  font-size: 0.82rem;
-  color: var(--color-text-muted);
-  margin: 0;
-}
-.minds-room .minds-disclaimer { margin-top: 8px; }
 
-.minds-room-tabs { margin-bottom: 18px; }
+/* --------------------------------------------------------------- the room --- */
+
+.minds-room-tabs {
+  margin-bottom: 24px;
+}
+
+.minds-starters {
+  padding: 24px 0 8px;
+}
+.minds-starters p {
+  margin: 0 0 14px;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.minds-starter {
+  display: block;
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  font-family: var(--font-display);
+  font-size: var(--text-16);
+  line-height: var(--leading-normal);
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+}
+.minds-starter:hover { color: var(--accent-primary); }
+.minds-starter:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
 
 .minds-thread {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  min-height: 240px;
-  padding-bottom: 20px;
+  gap: 24px;
+  padding: 8px 0 24px;
 }
 
 .minds-bubble {
-  max-width: 78%;
-  padding: 12px 16px;
-  border-radius: 12px;
-  border: 1px solid var(--color-border);
-  background: var(--bg-elevated);
+  max-width: 62ch;
 }
-.minds-bubble--user {
-  align-self: flex-end;
-  background: var(--color-text);
-  border-color: var(--color-text);
-  color: var(--bg-elevated);
-}
-.minds-bubble--user .minds-bubble-who { color: var(--bg-elevated); opacity: 0.7; }
+
 .minds-bubble-who {
-  font-family: var(--font-ui);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
   margin: 0 0 6px;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--ink-2);
 }
+
 .minds-message-text p {
-  margin: 0 0 0.7em;
-  font-size: 0.98rem;
-  line-height: var(--leading-normal);
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: var(--text-18);
+  line-height: var(--leading-relaxed);
+  color: var(--ink);
 }
 .minds-message-text p:last-child { margin-bottom: 0; }
 
-.minds-typing { color: var(--color-text-muted); font-style: italic; margin: 0; }
-.minds-msg-error { color: var(--color-error); font-size: 0.8rem; margin: 6px 0 0; }
-.minds-stream-error {
-  font-family: var(--font-ui);
-  font-size: 0.85rem;
-  color: var(--color-error);
-  margin: 0;
+.minds-bubble--user {
+  align-self: flex-end;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--raised);
+}
+.minds-bubble--user .minds-message-text p {
+  font-family: var(--font-sans);
+  font-size: var(--text-16);
+  line-height: var(--leading-normal);
 }
 
-.minds-grounded { margin-top: 8px; }
+.minds-typing {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.minds-grounded {
+  margin-top: 8px;
+}
 .minds-grounded-toggle {
-  background: none;
-  border: none;
   padding: 0;
-  font-family: var(--font-ui);
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
 }
+.minds-grounded-toggle:hover { color: var(--ink); }
 .minds-grounded-body {
   margin-top: 6px;
-  font-family: var(--font-ui);
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
-  border-left: 2px solid var(--color-border);
-  padding-left: 10px;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  line-height: var(--leading-normal);
+  color: var(--ink-2);
 }
 .minds-grounded-body p { margin: 0 0 4px; }
 
-.minds-starters {
-  border: 1px dashed var(--color-border);
-  border-radius: 12px;
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.minds-msg-error,
+.minds-stream-error {
+  margin: 8px 0 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  color: var(--color-error);
 }
-.minds-starters > p:first-child {
-  font-family: var(--font-ui);
-  font-size: 0.8rem;
-  color: var(--color-text-muted);
-  margin: 0;
-}
-.minds-starter {
-  text-align: left;
-  background: var(--bg-elevated);
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  padding: 10px 14px;
-  font-family: var(--font-body);
-  font-size: 0.92rem;
-  color: var(--color-text);
-  cursor: pointer;
-}
-.minds-starter:hover { border-color: var(--color-accent); }
+
+/* --------------------------------------------------------------- composer --- */
 
 .minds-composer {
   position: sticky;
   bottom: 0;
   display: flex;
+  align-items: center;
   gap: 8px;
-  padding: 12px 0 4px;
-  background: var(--bg-primary);
+  margin-top: 8px;
+  padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--bg);
 }
+
 .minds-composer input {
   flex: 1;
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-  padding: 12px 14px;
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  color: var(--color-text);
-  background: var(--bg-elevated);
-  outline: none;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-16);
 }
-.minds-composer input:focus { border-color: var(--color-accent); }
+.minds-composer input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+  border-color: var(--ring);
+}
+
 .minds-send,
 .minds-clear {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  border: 1px solid var(--color-border);
-  background: var(--color-text);
-  color: var(--bg-elevated);
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--ink);
   cursor: pointer;
 }
-.minds-clear {
-  background: var(--bg-elevated);
-  color: var(--color-text-muted);
+.minds-send {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--accent-contrast);
 }
-.minds-send:disabled { opacity: 0.4; cursor: default; }
-
-/* ---- Their World ---- */
-
-.minds-world {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  padding-bottom: 40px;
+.minds-send:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
-.minds-world section h3 {
-  font-family: var(--font-ui);
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-accent);
+.minds-send:focus-visible,
+.minds-clear:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------ their world --- */
+
+.minds-world section {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.minds-world h3 {
   margin: 0 0 10px;
-  border-bottom: 1px solid var(--color-border);
-  padding-bottom: 6px;
-}
-.minds-world section p,
-.minds-world section li {
-  font-size: 0.95rem;
-  line-height: var(--leading-normal);
-}
-.minds-world ul, .minds-world ol { padding-left: 20px; margin: 0; }
-.minds-world li { margin-bottom: 6px; }
-.minds-timeline li { margin-bottom: 8px; }
-.minds-idea { margin-bottom: 16px; }
-.minds-idea h4 {
   font-family: var(--font-display);
-  font-size: 1.05rem;
-  margin: 0 0 4px;
+  font-size: var(--text-20);
+  font-weight: 500;
+  letter-spacing: var(--tracking-tight);
 }
-.minds-legacy {
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-  padding: 16px 18px;
-  background: var(--bg-elevated);
+.minds-world p,
+.minds-world li {
+  margin: 0 0 8px;
+  max-width: 62ch;
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  line-height: var(--leading-relaxed);
+  color: var(--ink-2);
+}
+.minds-world ul,
+.minds-world ol {
+  margin: 0;
+  padding-left: 18px;
+}
+.minds-world a {
+  color: var(--ink);
+  text-underline-offset: 3px;
 }
 .minds-world-note {
-  font-family: var(--font-ui);
-  font-size: 0.78rem;
-  color: var(--color-text-muted);
+  font-size: var(--text-12);
+  color: var(--ink-2);
 }
-.minds-loading { color: var(--color-text-muted); font-style: italic; }
+.minds-idea h4 {
+  margin: 0 0 4px;
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  font-weight: 500;
+  color: var(--ink);
+}
+.minds-legacy {
+  padding-bottom: 40px;
+}
+
+@media (max-width: 900px) {
+  /* The floating bottom nav owns the bottom of a phone screen. A sticky
+     composer underneath it is a text box you cannot see, so on small screens
+     the composer sits at the end of the thread instead. */
+  .minds-composer {
+    position: static;
+  }
+
+  .minds-page {
+    padding-bottom: 140px;
+  }
+}
+
+@media (max-width: 480px) {
+  .minds-page {
+    padding: 24px 20px 140px;
+  }
+
+  .minds-card {
+    grid-template-columns: 1fr;
+  }
+
+  .minds-card-dates {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
