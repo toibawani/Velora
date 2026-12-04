@@ -15,7 +15,9 @@
  * can trigger its own reload.
  */
 
-const GUARD_KEY = 'velora_chunk_recovery_at';
+import { KEYS } from './storage';
+
+const GUARD_KEY = KEYS.CHUNK_RECOVERY;
 const GUARD_MS = 10000;
 const CHUNK_ERROR = /loading chunk [\w.-]+ failed|chunkloaderror|loading css chunk|importing a module script failed|failed to fetch dynamically imported module/i;
 

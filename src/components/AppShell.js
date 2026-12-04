@@ -1,22 +1,21 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import PropTypes from 'prop-types';
+import { MagnifyingGlass } from '@phosphor-icons/react';
 import { DESTINATIONS } from '../navigation';
 import { useAuth } from '../auth/AuthContext';
 import MobileNav from './MobileNav';
 import MergePrompt from './MergePrompt';
 import SyncBadge from './SyncBadge';
+import AuthControl from './AuthControl';
+import CommandPalette from './CommandPalette';
 import { startAccountSync } from '../backend/accountSync';
 import '../styles/app-shell.css';
 
 function SidebarLink({ item }) {
   const Icon = item.icon;
   return (
-    <NavLink
-      to={item.path}
-      className={({ isActive }) => `ui-nav-link${isActive ? ' is-active' : ''}`}
-      aria-current={undefined}
-    >
+    <NavLink to={item.path} className={({ isActive }) => `ui-nav-link${isActive ? ' is-active' : ''}`}>
       <Icon size={20} weight="regular" aria-hidden="true" />
       <span>{item.label}</span>
     </NavLink>
@@ -25,25 +24,51 @@ function SidebarLink({ item }) {
 
 SidebarLink.propTypes = { item: PropTypes.object.isRequired };
 
+const isMac = () =>
+  typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+
 /**
- * The frame every signed-in page sits in.
+ * The frame every page sits in.
  *
- * Desktop gets the fixed 240px sidebar; under 768px the same five destinations
- * move to the bottom bar. Both render from src/navigation.js, so the two cannot
- * disagree about what the app contains.
+ * Desktop: a fixed 240px sidebar, then a slim top bar with search and the
+ * account control. Under 768px the sidebar becomes a top bar and the five
+ * destinations move to the bottom, labels always visible.
  */
 export default function AppShell() {
-  const { user, signOut } = useAuth();
+  const { user } = useAuth();
   const { pathname } = useLocation();
   const mainRef = useRef(null);
   const first = useRef(true);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const shortcut = isMac() ? '⌘K' : 'Ctrl K';
 
-  // Start the account copy when there is a signed-in user. The cleanup stops
-  // the outbox timer, so a sign-out does not keep retrying with no owner.
   useEffect(() => {
     if (!user) return undefined;
     return startAccountSync(user);
   }, [user]);
+
+  useEffect(() => {
+    const onKey = (event) => {
+      const target = event.target;
+      const typing =
+        target instanceof HTMLElement &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable);
+      if ((event.key === 'k' || event.key === 'K') && (event.metaKey || event.ctrlKey)) {
+        event.preventDefault();
+        setPaletteOpen(true);
+        return;
+      }
+      if (event.key === '/' && !typing) {
+        event.preventDefault();
+        setPaletteOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   useEffect(() => {
     if (first.current) {
@@ -71,24 +96,46 @@ export default function AppShell() {
           ))}
         </nav>
         <div className="ui-sidebar-foot">
-          {user ? (
-            <>
-              <span className="ui-sidebar-name">{user.displayName}</span>
-              <SyncBadge />
-              <button type="button" className="ui-textlink" onClick={signOut}>
-                Sign out
-              </button>
-            </>
-          ) : null}
+          <SyncBadge />
         </div>
       </aside>
 
-      <main id="main" className="ui-main" tabIndex={-1} ref={mainRef}>
-        <Outlet />
-      </main>
+      <div className="ui-column">
+        <header className="ui-topbar">
+          <NavLink to="/home" className="ui-topbar-wordmark">
+            Velora
+          </NavLink>
+          <button
+            type="button"
+            className="ui-search-trigger"
+            onClick={() => setPaletteOpen(true)}
+            aria-label={`Search Velora, ${shortcut}`}
+          >
+            <MagnifyingGlass size={18} aria-hidden="true" />
+            <span className="ui-search-trigger-label">Search</span>
+            <kbd>{shortcut}</kbd>
+          </button>
+          <div className="ui-topbar-actions">
+            <button
+              type="button"
+              className="ui-icon-btn ui-topbar-search-icon"
+              onClick={() => setPaletteOpen(true)}
+              aria-label="Search Velora"
+            >
+              <MagnifyingGlass size={20} aria-hidden="true" />
+            </button>
+            <AuthControl />
+          </div>
+        </header>
+
+        <main id="main" className="ui-main" tabIndex={-1} ref={mainRef}>
+          <Outlet />
+        </main>
+      </div>
 
       <MobileNav />
       <MergePrompt />
+      <CommandPalette isOpen={paletteOpen} onClose={() => setPaletteOpen(false)} />
     </div>
   );
 }

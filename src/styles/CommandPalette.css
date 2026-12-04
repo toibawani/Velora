@@ -1,135 +1,131 @@
-.command-palette-backdrop { position: fixed; inset: 0; z-index: var(--z-modal); display: flex; align-items: flex-start; justify-content: center; padding: 12vh var(--space-4) var(--space-4); background: rgba(0, 0, 0, 0.42); }
-.command-palette { width: min(100%, 620px); overflow: hidden; background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); animation: command-palette-in 180ms ease-out; }
-.command-search-row { display: flex; align-items: center; gap: var(--space-3); min-height: 64px; padding: var(--space-3) var(--space-5); border-bottom: 1px solid var(--border-default); color: var(--text-secondary); }
-.command-search-row input { flex: 1; min-width: 0; min-height: 48px; border: 0; outline: 0; background: transparent; color: var(--text-primary); font: 400 1rem var(--font-body); }
-.command-close { width: 48px; height: 48px; padding: 0; color: var(--text-secondary); background: transparent; border: 0; }
-.command-results { padding: var(--space-3); }
-.command-result { display: flex; align-items: center; width: 100%; gap: var(--space-3); min-height: 64px; padding: var(--space-3) var(--space-4); color: var(--text-primary); text-align: left; background: transparent; border: 0; border-radius: var(--radius-md); }
-.command-result:hover, .command-result:focus-visible, .command-result.active { background: var(--bg-hover); }
-.command-result.active { box-shadow: inset 0 0 0 1px var(--accent-primary); }
-.command-result-icon { display: grid; place-items: center; width: 36px; height: 36px; color: var(--accent-primary); background: var(--bg-tertiary); border-radius: var(--radius-sm); }
-.command-result span:nth-child(2) { display: flex; flex: 1; flex-direction: column; gap: var(--space-1); }
-.command-result strong { font-size: 0.9375rem; }
-.command-result small { color: var(--text-secondary); font-size: 0.8125rem; }
-.command-enter { color: var(--text-tertiary); font-size: 0.75rem; }
-.command-empty { padding: var(--space-8) var(--space-4); text-align: center; color: var(--text-secondary); }
-.command-footer { display: flex; justify-content: space-between; padding: var(--space-3) var(--space-5); border-top: 1px solid var(--border-default); color: var(--text-tertiary); font-size: 0.75rem; }
-.command-footer span { display: inline-flex; align-items: center; gap: var(--space-1); }
-@keyframes command-palette-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
-@media (max-width: 480px) { .command-palette-backdrop { padding-top: 8vh; } .command-footer { display: none; } }
-@media (prefers-reduced-motion: reduce) { .command-palette { animation: none; } }
+/* Command palette: one dialog, grouped rows, no decoration. */
 
-/* ==========================================================================
-   Collection pass — the palette
-   --------------------------------------------------------------------------
-   The palette was a correct piece of chrome with a small radius, a flat white
-   body and a sienna inset bar for the active row. It now opens like a card from
-   the same deck: a generous radius, a display-face query line, and the active
-   result as a solid ink row. The footer keys stay, in the small caps the rest
-   of the app uses for metadata.
-   ========================================================================== */
-
-.command-palette-backdrop {
-  background: rgba(24, 16, 9, 0.42);
-  padding-top: 14vh;
+.cmdk-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12vh 16px 16px;
+  background: var(--bg-overlay);
 }
 
-.command-palette {
-  width: min(100%, 640px);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-3xl);
-  background: var(--bg-elevated);
-  box-shadow: var(--shadow-lg);
+.cmdk {
+  width: 100%;
+  max-width: 620px;
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--raised);
   overflow: hidden;
 }
 
-.command-search-row {
-  gap: var(--space-4);
-  min-height: 78px;
-  padding: var(--space-4) var(--space-5);
-  border-bottom: 1px solid var(--border-subtle);
-  color: var(--text-tertiary);
+.cmdk-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-2);
 }
 
-.command-search-row input {
-  min-height: 44px;
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 500;
-  letter-spacing: -0.018em;
-}
-
-.command-search-row input::placeholder {
-  color: var(--text-tertiary);
-  font-style: italic;
-}
-
-.command-results {
-  padding: var(--space-2);
-  max-height: min(52vh, 26rem);
-  overflow-y: auto;
-}
-
-.command-result {
-  min-height: 58px;
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-xl);
-  gap: var(--space-3);
-}
-
-.command-result:hover,
-.command-result:focus-visible {
-  background: var(--wash);
-}
-
-.command-result.active {
-  background: var(--field-ink);
-  color: var(--field-ink-text);
-  box-shadow: none;
-}
-
-.command-result.active strong,
-.command-result.active small,
-.command-result.active .command-enter,
-.command-result.active .command-result-icon {
-  color: var(--field-ink-text);
-}
-
-.command-result-icon {
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-full);
+.cmdk-input-row input {
+  flex: 1;
+  border: 0;
   background: transparent;
-  color: var(--text-secondary);
-}
-
-.command-result.active .command-result-icon {
-  border-color: rgba(255, 255, 255, 0.28);
-}
-
-.command-result strong {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: -0.012em;
-}
-
-.command-result small {
+  color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 0.75rem;
+  font-size: var(--text-16);
+  min-height: 28px;
 }
 
-.command-footer {
-  padding: var(--space-3) var(--space-5);
-  border-top: 1px solid var(--border-subtle);
+.cmdk-input-row input:focus {
+  outline: none;
+}
+
+.cmdk-results {
+  overflow-y: auto;
+  padding: 6px;
+}
+
+.cmdk-group {
+  margin: 10px 8px 4px;
   font-family: var(--font-sans);
-  font-size: 0.6875rem;
+  font-size: var(--text-12);
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  color: var(--ink-2);
 }
 
-.command-empty {
-  font-family: var(--font-body);
-  color: var(--text-secondary);
+.cmdk-item {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.cmdk-item.is-active {
+  background: var(--raised-2);
+  outline: 1px solid var(--line);
+}
+
+.cmdk-label {
+  font-family: var(--font-sans);
+  font-size: var(--text-16);
+}
+
+.cmdk-path {
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.cmdk-empty {
+  margin: 0;
+  padding: 24px 12px;
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  color: var(--ink-2);
+}
+
+.cmdk-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  color: var(--ink-2);
+}
+
+@media (max-width: 767px) {
+  .cmdk-backdrop {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .cmdk {
+    max-width: none;
+    max-height: 86vh;
+    border-radius: 12px 12px 0 0;
+    border-width: 1px 0 0;
+  }
+
+  .cmdk-foot span:last-child {
+    display: none;
+  }
 }

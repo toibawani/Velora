@@ -1,22 +1,42 @@
 import React, { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import AuthLayout from './AuthLayout';
 import Field from './Field';
 import { emailSchema, fieldError } from '../../auth/schemas';
-import { useAuth } from '../../auth/AuthContext';
+import { AUTH_ERROR, safeReturnPath, useAuth } from '../../auth/AuthContext';
 
+/**
+ * Sign in.
+ *
+ * A wrong password and an address with no account produce the same sentence, on
+ * purpose: a login form that says "no such user" is a free directory of who has
+ * an account here.
+ *
+ * A correct password for an unconfirmed address is the one case worth telling
+ * apart, and it is not an enumeration risk — the password was right. That user
+ * goes to the page that can resend the link.
+ *
+ * `from` is the page that asked for the account, and it is only ever used when
+ * it is a path inside this app.
+ */
 export default function LogIn() {
-  const { signIn, signInWithGoogle } = useAuth();
+  const { user, ready, signIn, signInWithGoogle } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const from = safeReturnPath(location.state?.from);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState(null);
   const [pending, setPending] = useState(false);
 
+  if (ready && user) {
+    return <Navigate to={user.emailVerified ? from : '/verify-email'} replace />;
+  }
+
   const submit = async (event) => {
     event.preventDefault();
+    setFormError(null);
     const next = {
       email: fieldError(emailSchema, email),
       password: password ? null : 'Enter your password.',
@@ -25,13 +45,21 @@ export default function LogIn() {
     if (next.email || next.password) return;
 
     setPending(true);
-    setFormError(null);
     try {
       await signIn({ email: email.trim(), password });
-      const from = location.state?.from;
-      navigate(from && from.startsWith('/') ? from : '/home', { replace: true });
+      navigate(from, { replace: true });
     } catch (error) {
-      setFormError('Email or password is wrong.');
+      if (error?.code === AUTH_ERROR.UNVERIFIED) {
+        navigate('/verify-email', { replace: true, state: { email: email.trim() } });
+        return;
+      }
+      setFormError(
+        error?.code === AUTH_ERROR.RATE_LIMITED
+          ? 'Too many attempts. Wait a minute and try again.'
+          : error?.code === AUTH_ERROR.NETWORK
+          ? 'Could not reach the server. Check your connection.'
+          : 'Email or password is wrong.'
+      );
     } finally {
       setPending(false);
     }
@@ -40,10 +68,10 @@ export default function LogIn() {
   return (
     <AuthLayout
       title="Sign in"
-      description="Your progress, notes and next up, on every device."
-      onGoogle={signInWithGoogle}
+      description="Your progress, notes and conversations, on every device."
+      onGoogle={() => signInWithGoogle(from)}
       footer={
-        <p className="auth-foot">
+        <p className="auth-switch">
           No account? <Link to="/signup">Create account</Link>
         </p>
       }
@@ -57,6 +85,7 @@ export default function LogIn() {
           onChange={setEmail}
           error={errors.email}
           autoComplete="email"
+          disabled={pending}
         />
         <Field
           id="login-password"
@@ -66,17 +95,24 @@ export default function LogIn() {
           onChange={setPassword}
           error={errors.password}
           autoComplete="current-password"
+          reveal
+          disabled={pending}
         />
-        {formError ? (
-          <p className="auth-error" role="alert">
-            {formError}
-          </p>
-        ) : null}
+
+        <div aria-live="polite">
+          {formError ? (
+            <p className="auth-error auth-error-form" role="alert">
+              {formError}
+            </p>
+          ) : null}
+        </div>
+
         <button type="submit" className="ui-btn ui-btn-primary auth-submit" disabled={pending}>
           {pending ? 'Signing in…' : 'Sign in'}
         </button>
       </form>
-      <p className="auth-foot">
+
+      <p className="auth-switch">
         <Link to="/forgot-password">Forgot your password?</Link>
       </p>
     </AuthLayout>

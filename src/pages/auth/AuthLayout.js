@@ -5,17 +5,22 @@ import { GoogleLogo } from '@phosphor-icons/react';
 import '../../styles/Auth.css';
 
 /**
- * The frame for a public form. One column, one heading, no decoration.
+ * The frame for a public account page.
+ *
+ * One centred column, one heading, one action. No illustration, no second
+ * column of marketing, no gradient. The same frame serves sign in, sign up,
+ * check your email, forgot and reset so moving between them does not move the
+ * page under the reader's hands.
  */
 export default function AuthLayout({ title, description, children, footer, onGoogle }) {
   return (
-    <div className="auth-page">
-      <div className="auth-sheet">
+    <main className="auth-page">
+      <div className="auth-panel">
         <Link to="/" className="auth-wordmark">
           Velora
         </Link>
-        <h1>{title}</h1>
-        {description ? <p className="auth-note">{description}</p> : null}
+        <h1 className="auth-title">{title}</h1>
+        {description ? <p className="auth-lede">{description}</p> : null}
         {children}
         {onGoogle ? (
           <>
@@ -30,7 +35,7 @@ export default function AuthLayout({ title, description, children, footer, onGoo
         ) : null}
         {footer}
       </div>
-    </div>
+    </main>
   );
 }
 

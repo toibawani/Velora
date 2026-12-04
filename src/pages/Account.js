@@ -3,180 +3,231 @@ import PageHeader from '../components/PageHeader';
 import { useAuth } from '../auth/AuthContext';
 import { displayNameSchema, fieldError, passwordSchema } from '../auth/schemas';
 
+/**
+ * Account settings: the name shown in the app, the password, and the way out.
+ *
+ * Every action here is a Supabase SDK call or the delete endpoint; the profile
+ * row is written by the client under RLS, and the delete is done by the server
+ * from the bearer token alone. Nothing on this page accepts a user id from the
+ * person using it.
+ */
 export default function Account() {
-  const { user, backendEnabled, signOut, updateDisplayName, updatePassword, deleteAccount } = useAuth();
+  const { user, backendEnabled, updateDisplayName, updatePassword, deleteAccount } = useAuth();
   const [name, setName] = useState(user?.displayName || '');
-  const [nameError, setNameError] = useState(null);
-  const [nameSaved, setNameSaved] = useState(false);
+  const [nameMessage, setNameMessage] = useState(null);
   const [password, setPassword] = useState('');
-  const [passwordError, setPasswordError] = useState(null);
-  const [passwordSaved, setPasswordSaved] = useState(false);
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [passwordMessage, setPasswordMessage] = useState(null);
   const [confirmEmail, setConfirmEmail] = useState('');
   const [deleteError, setDeleteError] = useState(null);
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(null);
+  const [saved, setSaved] = useState(null);
 
   const saveName = async (event) => {
     event.preventDefault();
+    setSaved(null);
     const message = fieldError(displayNameSchema, name);
-    setNameError(message);
-    setNameSaved(false);
+    setNameMessage(message);
     if (message) return;
-    setBusy(true);
+    setBusy('name');
     try {
       await updateDisplayName(name.trim());
-      setNameSaved(true);
+      setSaved('Your name is saved.');
     } catch (error) {
-      setNameError(error.message);
+      setNameMessage('That name could not be saved. Try again.');
     } finally {
-      setBusy(false);
+      setBusy(null);
     }
   };
 
   const savePassword = async (event) => {
     event.preventDefault();
+    setSaved(null);
+    if (password !== confirmPassword) {
+      setPasswordMessage('The two passwords do not match.');
+      return;
+    }
     const message = fieldError(passwordSchema, password);
-    setPasswordError(message);
-    setPasswordSaved(false);
+    setPasswordMessage(message);
     if (message) return;
-    setBusy(true);
+    setBusy('password');
     try {
       await updatePassword(password);
       setPassword('');
-      setPasswordSaved(true);
+      setConfirmPassword('');
+      setSaved('Your password is changed.');
     } catch (error) {
-      setPasswordError(error.message);
+      setPasswordMessage('That password could not be saved. Try again.');
     } finally {
-      setBusy(false);
+      setBusy(null);
     }
   };
 
   const remove = async () => {
     setDeleteError(null);
+    setSaved(null);
     if (confirmEmail.trim().toLowerCase() !== (user?.email || '').toLowerCase()) {
       setDeleteError('Type the email on this account to confirm.');
       return;
     }
-    setBusy(true);
+    setBusy('delete');
     try {
       await deleteAccount();
     } catch (error) {
-      setDeleteError(error.message);
+      setDeleteError('The account could not be deleted. Try again.');
     } finally {
-      setBusy(false);
+      setBusy(null);
     }
   };
+
+  if (!backendEnabled) {
+    return (
+      <div className="ui-page ui-page-narrow">
+        <PageHeader
+          trail={[{ label: 'Me', to: '/me' }, { label: 'Account settings' }]}
+          title="Account settings"
+        />
+        <p className="ui-note" role="status">
+          Accounts are not configured in this build. Progress stays on this device.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="ui-page ui-page-narrow">
       <PageHeader
-        trail={[{ label: 'Me', to: '/me' }, { label: 'Account' }]}
-        title="Account"
+        trail={[{ label: 'Me', to: '/me' }, { label: 'Account settings' }]}
+        title="Account settings"
         description="Your name, your password, and how to leave."
       />
 
-      {!backendEnabled ? (
-        <p className="ui-note" role="status">
-          Accounts are not configured in this build, so there is nothing to manage here. Progress
-          stays on this device. See <code>docs/AUTH.md</code> to connect a Supabase project.
+      <p className="ui-note">
+        Signed in as {user?.email}. Email confirmed.
+      </p>
+
+      <div aria-live="polite">{saved ? <p className="ui-note">{saved}</p> : null}</div>
+
+      <section className="ui-section" aria-labelledby="account-name-title">
+        <h2 className="ui-section-title" id="account-name-title">
+          Display name
+        </h2>
+        <p className="ui-note">The name shown in the top bar and in the app.</p>
+        <form className="ui-inline-form" onSubmit={saveName} noValidate>
+          <label className="sr-only" htmlFor="account-name">
+            Display name
+          </label>
+          <input
+            id="account-name"
+            value={name}
+            autoComplete="name"
+            onChange={(event) => {
+              setName(event.target.value);
+              setNameMessage(null);
+            }}
+            aria-invalid={Boolean(nameMessage)}
+            aria-describedby={nameMessage ? 'account-name-error' : undefined}
+            disabled={busy === 'name'}
+          />
+          <button type="submit" className="ui-btn ui-btn-primary" disabled={busy === 'name'}>
+            {busy === 'name' ? 'Saving…' : 'Save name'}
+          </button>
+        </form>
+        {nameMessage ? (
+          <p className="auth-error" id="account-name-error" role="alert">
+            {nameMessage}
+          </p>
+        ) : null}
+      </section>
+
+      <section className="ui-section" aria-labelledby="account-password-title">
+        <h2 className="ui-section-title" id="account-password-title">
+          Password
+        </h2>
+        <form className="ui-inline-form" onSubmit={savePassword} noValidate>
+          <label className="sr-only" htmlFor="account-password">
+            New password
+          </label>
+          <input
+            id="account-password"
+            type="password"
+            autoComplete="new-password"
+            value={password}
+            onChange={(event) => {
+              setPassword(event.target.value);
+              setPasswordMessage(null);
+            }}
+            placeholder="New password"
+            aria-invalid={Boolean(passwordMessage)}
+            aria-describedby={passwordMessage ? 'account-password-error' : 'account-password-hint'}
+            disabled={busy === 'password'}
+          />
+          <label className="sr-only" htmlFor="account-confirm-password">
+            Confirm new password
+          </label>
+          <input
+            id="account-confirm-password"
+            type="password"
+            autoComplete="new-password"
+            value={confirmPassword}
+            onChange={(event) => {
+              setConfirmPassword(event.target.value);
+              setPasswordMessage(null);
+            }}
+            placeholder="Confirm new password"
+            aria-describedby="account-password-hint"
+            disabled={busy === 'password'}
+          />
+          <button type="submit" className="ui-btn ui-btn-secondary" disabled={busy === 'password'}>
+            {busy === 'password' ? 'Saving…' : 'Change password'}
+          </button>
+        </form>
+        <p className="auth-hint" id="account-password-hint">
+          At least 8 characters.
         </p>
-      ) : (
-        <>
-          <section className="ui-section">
-            <h2 className="ui-section-title">You</h2>
-            <p className="ui-note">
-              Signed in as {user?.email} — {user?.emailVerified ? 'email confirmed' : 'email not confirmed yet'}.
-            </p>
-          </section>
+        {passwordMessage ? (
+          <p className="auth-error" id="account-password-error" role="alert">
+            {passwordMessage}
+          </p>
+        ) : null}
+      </section>
 
-          <section className="ui-section">
-            <h2 className="ui-section-title">Display name</h2>
-            <form className="ui-inline-form" onSubmit={saveName}>
-              <label className="sr-only" htmlFor="account-name">
-                Display name
-              </label>
-              <input
-                id="account-name"
-                value={name}
-                onChange={(event) => setName(event.target.value)}
-                aria-invalid={Boolean(nameError)}
-                aria-describedby={nameError ? 'account-name-error' : undefined}
-              />
-              <button type="submit" className="ui-btn ui-btn-primary" disabled={busy}>
-                Save
-              </button>
-            </form>
-            {nameError ? (
-              <p className="auth-error" id="account-name-error" role="alert">
-                {nameError}
-              </p>
-            ) : null}
-            {nameSaved ? <p className="ui-note">Name saved.</p> : null}
-          </section>
-
-          <section className="ui-section">
-            <h2 className="ui-section-title">Password</h2>
-            <form className="ui-inline-form" onSubmit={savePassword}>
-              <label className="sr-only" htmlFor="account-password">
-                New password
-              </label>
-              <input
-                id="account-password"
-                type="password"
-                autoComplete="new-password"
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                placeholder="New password"
-                aria-invalid={Boolean(passwordError)}
-                aria-describedby={passwordError ? 'account-password-error' : undefined}
-              />
-              <button type="submit" className="ui-btn ui-btn-secondary" disabled={busy}>
-                Save
-              </button>
-            </form>
-            {passwordError ? (
-              <p className="auth-error" id="account-password-error" role="alert">
-                {passwordError}
-              </p>
-            ) : null}
-            {passwordSaved ? <p className="ui-note">Password changed.</p> : null}
-          </section>
-
-          <section className="ui-section">
-            <h2 className="ui-section-title">Sign out</h2>
-            <button type="button" className="ui-btn ui-btn-secondary" onClick={signOut} disabled={busy}>
-              Sign out
-            </button>
-          </section>
-
-          <section className="ui-section">
-            <h2 className="ui-section-title">Delete account</h2>
-            <p className="ui-note">
-              This removes your progress, notes, questions, next up list and game results, and the
-              account itself. It cannot be undone. Type {user?.email} to confirm.
-            </p>
-            <div className="ui-inline-form">
-              <label className="sr-only" htmlFor="account-confirm">
-                Email
-              </label>
-              <input
-                id="account-confirm"
-                value={confirmEmail}
-                onChange={(event) => setConfirmEmail(event.target.value)}
-                placeholder={user?.email || 'your email'}
-                aria-describedby={deleteError ? 'account-delete-error' : undefined}
-              />
-              <button type="button" className="ui-btn ui-btn-secondary" onClick={remove} disabled={busy}>
-                Delete account
-              </button>
-            </div>
-            {deleteError ? (
-              <p className="auth-error" id="account-delete-error" role="alert">
-                {deleteError}
-              </p>
-            ) : null}
-          </section>
-        </>
-      )}
+      <section className="ui-section" aria-labelledby="account-delete-title">
+        <h2 className="ui-section-title" id="account-delete-title">
+          Delete account
+        </h2>
+        <p className="ui-note">
+          This removes the account, its profile and every Mind chat with it. It cannot be undone.
+          Type {user?.email} to confirm.
+        </p>
+        <div className="ui-inline-form">
+          <label className="sr-only" htmlFor="account-confirm">
+            Email
+          </label>
+          <input
+            id="account-confirm"
+            value={confirmEmail}
+            autoComplete="off"
+            onChange={(event) => setConfirmEmail(event.target.value)}
+            placeholder={user?.email || 'your email'}
+            aria-describedby={deleteError ? 'account-delete-error' : undefined}
+            disabled={busy === 'delete'}
+          />
+          <button
+            type="button"
+            className="ui-btn ui-btn-secondary"
+            onClick={remove}
+            disabled={busy === 'delete'}
+          >
+            {busy === 'delete' ? 'Deleting…' : 'Delete account'}
+          </button>
+        </div>
+        {deleteError ? (
+          <p className="auth-error" id="account-delete-error" role="alert">
+            {deleteError}
+          </p>
+        ) : null}
+      </section>
     </div>
   );
 }

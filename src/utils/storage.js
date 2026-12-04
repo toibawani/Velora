@@ -85,6 +85,10 @@ export const KEYS = {
   // velora_dialogue_socrates. Kept here for the same reason as the others: a
   // prefix spelled in two files is a prefix that drifts.
   DIALOGUE_PREFIX: 'velora_dialogue',
+  // When the last lazy-chunk recovery reload happened, in sessionStorage.
+  // Registered here like every other key, even though it is session-scoped and
+  // written by a module that runs before React mounts.
+  CHUNK_RECOVERY: 'velora_chunk_recovery_at',
 };
 
 /**
@@ -97,6 +101,35 @@ export const KEYS = {
  * not do.
  */
 export const KEY_PREFIX = 'velora_';
+
+/**
+ * Whose data this browser is allowed to read.
+ *
+ * Two people can sign in on one machine, and neither may see the other's notes,
+ * progress or chats. Every key this app writes is therefore scoped to the
+ * signed-in account: `velora_notes` becomes `velora_u<uuid>_notes`. Signed out,
+ * the plain keys are used, which is also where any data written before accounts
+ * existed still lives — nothing is migrated or deleted here.
+ *
+ * The namespace is set by AuthContext before a protected screen renders and
+ * cleared on sign-out. It is a privacy boundary between accounts on a shared
+ * browser, not a security boundary: the database copy is what RLS protects.
+ */
+let namespace = null;
+
+export const setStorageNamespace = (userId) => {
+  namespace = userId ? String(userId).replace(/[^\w-]/g, '') : null;
+};
+
+export const getStorageNamespace = () => namespace;
+
+const NAMESPACE_PREFIX = () => (namespace ? `${KEY_PREFIX}u${namespace}_` : null);
+
+/** The physical key for a logical one, in the current namespace. */
+const scoped = (key) => {
+  if (!namespace || typeof key !== 'string' || !key.startsWith(KEY_PREFIX)) return key;
+  return `${KEY_PREFIX}u${namespace}_${key.slice(KEY_PREFIX.length)}`;
+};
 
 export const EXPLANATION_BOARD = (term) => `${KEYS.EXPLANATION_BOARD_PREFIX}${term}`;
 
@@ -135,6 +168,7 @@ const KEY_LABELS = {
   [KEYS.TOPIC_NOTES]: 'Notes on topics',
   [KEYS.SYNC_OUTBOX]: 'Waiting to sync',
   [KEYS.SYNC_MERGED]: 'Accounts merged with this device',
+  [KEYS.CHUNK_RECOVERY]: 'Last page refresh after an update',
 };
 
 /**
@@ -168,11 +202,19 @@ export const describeStoredKey = (key) => {
 export const listStoredKeys = () => {
   const store = storage();
   if (!store) return [];
+  const own = NAMESPACE_PREFIX();
+  const otherAccount = /^velora_u[\w-]+_/;
   const found = [];
   try {
     for (let index = 0; index < store.length; index += 1) {
       const key = store.key(index);
-      if (typeof key === 'string' && key.startsWith(KEY_PREFIX)) found.push(key);
+      if (typeof key !== 'string' || !key.startsWith(KEY_PREFIX)) continue;
+      if (own) {
+        if (!key.startsWith(own)) continue;
+        found.push(`${KEY_PREFIX}${key.slice(own.length)}`);
+      } else if (!otherAccount.test(key)) {
+        found.push(key);
+      }
     }
   } catch {
     return found.sort();
@@ -203,7 +245,7 @@ export const storageUsage = () => {
   const keys = listStoredKeys().map((key) => {
     let raw = '';
     try {
-      raw = store.getItem(key) || '';
+      raw = store.getItem(scoped(key)) || '';
     } catch {
       raw = '';
     }
@@ -231,7 +273,7 @@ export const clearStoredData = () => {
   let removed = 0;
   listStoredKeys().forEach((key) => {
     try {
-      store.removeItem(key);
+      store.removeItem(scoped(key));
       removed += 1;
     } catch {
       // Leave the rest alone rather than abandoning the loop.
@@ -300,7 +342,7 @@ export const readValue = (key, fallback = null) => {
   if (!store) return fallback;
   let raw;
   try {
-    raw = store.getItem(key);
+    raw = store.getItem(scoped(key));
   } catch {
     return fallback;
   }
@@ -338,7 +380,7 @@ export const writeValue = (key, data) => {
   const store = storage();
   if (!store) return FAILURE.DISABLED;
   try {
-    store.setItem(key, JSON.stringify({ v: CURRENT_VERSION, data }));
+    store.setItem(scoped(key), JSON.stringify({ v: CURRENT_VERSION, data }));
     if (writeListener) {
       try {
         writeListener(key, data);
@@ -360,7 +402,7 @@ export const removeValue = (key) => {
   const store = storage();
   if (!store) return false;
   try {
-    store.removeItem(key);
+    store.removeItem(scoped(key));
     return true;
   } catch {
     return false;
@@ -405,7 +447,7 @@ export const describeStorage = () => {
 export const safeGet = (key, fallback = null) => {
   try {
     if (typeof window === 'undefined' || !window.localStorage) return fallback;
-    const item = window.localStorage.getItem(key);
+    const item = window.localStorage.getItem(scoped(key));
     if (item === null || item === undefined) return fallback;
     try {
       return JSON.parse(item);
@@ -423,7 +465,7 @@ export const safeSet = (key, value) => {
   try {
     if (typeof window === 'undefined' || !window.localStorage) return false;
     const serialized = typeof value === 'string' ? value : JSON.stringify(value);
-    window.localStorage.setItem(key, serialized);
+    window.localStorage.setItem(scoped(key), serialized);
     return true;
   } catch (err) {
     console.warn(`[storage] Failed to write key "${key}":`, err.message);
@@ -434,7 +476,7 @@ export const safeSet = (key, value) => {
 export const safeRemove = (key) => {
   try {
     if (typeof window === 'undefined' || !window.localStorage) return false;
-    window.localStorage.removeItem(key);
+    window.localStorage.removeItem(scoped(key));
     return true;
   } catch (err) {
     console.warn(`[storage] Failed to remove key "${key}":`, err.message);

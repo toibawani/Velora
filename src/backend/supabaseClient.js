@@ -37,3 +37,18 @@ export const supabase = backendEnabled
       },
     })
   : null;
+
+/**
+ * The current access token, for the one place that needs it by hand: the
+ * Authorization header on /api/minds-chat and /api/delete-account.
+ *
+ * getSession refreshes an expired token before answering, so a request made
+ * after a long pause is not sent with a dead token. Returns '' when nobody is
+ * signed in.
+ */
+export async function getAccessToken() {
+  if (!backendEnabled) return '';
+  const { data, error } = await supabase.auth.getSession();
+  if (error) return '';
+  return data.session?.access_token || '';
+}

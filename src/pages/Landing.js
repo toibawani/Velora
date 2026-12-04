@@ -1,34 +1,22 @@
 import React from 'react';
 import { Link, Navigate } from 'react-router-dom';
-import { ArrowRight } from '@phosphor-icons/react';
 import { useAuth } from '../auth/AuthContext';
-import { LEARN_FIELDS } from '../data/learnTree';
-import { CURIOUS_TERMS } from '../data/dictionary';
-import { CLASSIC_GAMES } from '../screens/Games';
 import '../styles/landing.css';
 
-const TOPICS = LEARN_FIELDS.reduce((total, field) => total + field.topicCount, 0);
-const WRITTEN = LEARN_FIELDS.reduce((total, field) => total + field.writtenCount, 0);
-
-/** The first sentence of a field description, for a one-line contents entry. */
-const firstSentence = (text) => String(text || '').split('. ')[0];
-
 /**
- * The word shown in the margin, chosen by the date so it is the same for
- * everyone that day and different tomorrow. No random number on render: a
- * rerender should not swap the word.
+ * The public front page.
+ *
+ * It has one job: say what Velora is in a few sentences a stranger can read,
+ * then offer the two ways in. Signed-in readers never see it — they are sent to
+ * the app — and a build with no accounts configured says so instead of showing
+ * two buttons that cannot work.
  */
-const dayIndex = () => {
-  const start = Date.UTC(2026, 0, 1);
-  const days = Math.floor((Date.now() - start) / 86400000);
-  return ((days % CURIOUS_TERMS.length) + CURIOUS_TERMS.length) % CURIOUS_TERMS.length;
-};
-
 export default function Landing() {
   const { user, ready, backendEnabled } = useAuth();
-  const word = CURIOUS_TERMS[dayIndex()];
 
-  if (backendEnabled && ready && user) return <Navigate to="/home" replace />;
+  if (backendEnabled && ready && user && user.emailVerified) {
+    return <Navigate to="/home" replace />;
+  }
 
   return (
     <main className="landing">
@@ -41,10 +29,11 @@ export default function Landing() {
         </header>
 
         <section className="landing-hero" aria-labelledby="landing-title">
-          <h1 id="landing-title">A reference book for curious people.</h1>
+          <h1 id="landing-title">A place to read slowly, and to argue with the dead.</h1>
           <p className="landing-sentence">
-            Six fields, in plain language, with the sources shown. Read what is written and see
-            honestly what is not.
+            Velora is a reference library for curious people. Long lessons across six fields, a
+            dictionary that shows where each definition comes from, and Velora Minds — conversations
+            with reconstructed historical thinkers, grounded in what they actually wrote.
           </p>
 
           <div className="landing-actions">
@@ -59,67 +48,69 @@ export default function Landing() {
               </>
             ) : (
               <Link className="ui-btn ui-btn-primary" to="/home">
-                Open the library <ArrowRight size={16} aria-hidden="true" />
+                Open the library
               </Link>
             )}
           </div>
+
+          {!backendEnabled ? (
+            <p className="landing-note" role="status">
+              Accounts are not configured in this build, so there is no sign-in yet.
+            </p>
+          ) : null}
         </section>
 
-        <div className="landing-body">
-          <section className="landing-inside" aria-labelledby="landing-inside-title">
-            <h2 className="landing-label" id="landing-inside-title">
-              Inside
-            </h2>
-            <ol className="landing-fields">
-              {LEARN_FIELDS.map((field) => (
-                <li key={field.id}>
-                  <Link to={`/learn/${field.id}`} className="landing-field">
-                    <span className="landing-field-name">{field.label}</span>
-                    <span className="landing-field-note">{firstSentence(field.description)}</span>
-                    <span className="landing-field-count">
-                      {field.writtenCount} of {field.topicCount} written
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </section>
+        <section className="landing-what" aria-labelledby="landing-what-title">
+          <h2 className="landing-label" id="landing-what-title">
+            What is inside
+          </h2>
+          <dl className="landing-list">
+            <div>
+              <dt>Learn</dt>
+              <dd>
+                Six fields, each drilled down to disciplines and topics, with what is written marked
+                honestly against what is only planned.
+              </dd>
+            </div>
+            <div>
+              <dt>Dictionary</dt>
+              <dd>
+                Terms in plain language, with the source of each entry on the page instead of behind
+                a login.
+              </dd>
+            </div>
+            <div>
+              <dt>Minds</dt>
+              <dd>
+                Talk with a reconstruction of Einstein, Newton, Darwin or Plato. Each one is built
+                from a dossier of their writings, says what it does not know, and is labelled as a
+                reconstruction rather than the person.
+              </dd>
+            </div>
+            <div>
+              <dt>Practice</dt>
+              <dd>Games and small simulations built over the material, not beside it.</dd>
+            </div>
+          </dl>
+        </section>
 
-          <aside className="landing-word" aria-labelledby="landing-word-title">
-            <h2 className="landing-label" id="landing-word-title">
-              From the dictionary
-            </h2>
-            <p className="landing-word-term">{word.term}</p>
-            <p className="landing-word-tagline">{word.tagline}</p>
-            <p className="landing-word-source">{word.source}</p>
-            <Link className="ui-textlink landing-word-link" to={`/dictionary/${word.id}`}>
-              Read the entry
-            </Link>
-          </aside>
-        </div>
+        <section className="landing-what" aria-labelledby="landing-account-title">
+          <h2 className="landing-label" id="landing-account-title">
+            What an account does
+          </h2>
+          <p className="landing-note">
+            An account keeps your progress, notes, next-up list and Mind conversations with you
+            across devices. Your email is used to sign in and to send the confirmation and reset
+            links, and nothing else.
+          </p>
+        </section>
 
-        <dl className="landing-numbers" aria-label="What is here today">
-          <div>
-            <dt>Topics listed</dt>
-            <dd>{TOPICS}</dd>
-          </div>
-          <div>
-            <dt>Topics written</dt>
-            <dd>{WRITTEN}</dd>
-          </div>
-          <div>
-            <dt>Dictionary terms</dt>
-            <dd>{CURIOUS_TERMS.length}</dd>
-          </div>
-          <div>
-            <dt>Games</dt>
-            <dd>{CLASSIC_GAMES.length}</dd>
-          </div>
-        </dl>
-
-        <p className="landing-foot">
-          Read <Link to="/privacy">how your data is handled</Link> or the <Link to="/terms">terms</Link>.
-        </p>
+        <footer className="landing-foot">
+          <p>
+            Read <Link to="/privacy">how your data is handled</Link> or the{' '}
+            <Link to="/terms">terms</Link>.
+          </p>
+        </footer>
       </div>
     </main>
   );
