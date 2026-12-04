@@ -13,6 +13,7 @@ const SignUp = lazy(() => import('./pages/auth/SignUp'));
 const ForgotPassword = lazy(() => import('./pages/auth/ForgotPassword'));
 const ResetPassword = lazy(() => import('./pages/auth/ResetPassword'));
 const VerifyEmail = lazy(() => import('./pages/auth/VerifyEmail'));
+const AuthCallback = lazy(() => import('./pages/auth/AuthCallback'));
 
 const Home = lazy(() => import('./pages/Home'));
 const LearnIndex = lazy(() => import('./pages/LearnIndex'));
@@ -21,6 +22,7 @@ const LearnDiscipline = lazy(() => import('./pages/LearnDiscipline'));
 const LessonPage = lazy(() => import('./pages/LessonPage'));
 const DeepReadPage = lazy(() => import('./pages/DeepReadPage'));
 const Dialogues = lazy(() => import('./pages/Dialogues'));
+const MindsPage = lazy(() => import('./pages/Minds'));
 const DictionaryList = lazy(() => import('./pages/DictionaryList'));
 const DictionaryEntry = lazy(() => import('./pages/DictionaryEntry'));
 const Practice = lazy(() => import('./pages/Practice'));
@@ -46,10 +48,15 @@ const Loading = () => (
 /**
  * Routes.
  *
- * Public: the landing page, the five account screens and the two documents.
- * Everything else is behind ProtectedRoute, which sends a signed-out visitor to
- * /login and returns them to the page they asked for. The URL is the state, so
- * Back, refresh and a shared lesson all work.
+ * Public: the landing page, the six account screens (sign in, create account,
+ * check your email, forgot, reset, and the link callback) and the two legal
+ * documents. Everything else — Learn, Dictionary, Minds, Practice, Me — is
+ * behind ProtectedRoute, which sends a signed-out visitor to /login and returns
+ * them to the page they asked for. The URL is the state, so Back, refresh and a
+ * shared lesson all behave.
+ *
+ * /login and /signup redirect a signed-in reader into the app; that check lives
+ * in the pages themselves, where the session is known.
  */
 export default function App() {
   return (
@@ -64,6 +71,7 @@ export default function App() {
               <Route path="/forgot-password" element={<ForgotPassword />} />
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/verify-email" element={<VerifyEmail />} />
+              <Route path="/auth/callback" element={<AuthCallback />} />
               <Route path="/privacy" element={<PrivacyPage />} />
               <Route path="/terms" element={<TermsPage />} />
 
@@ -79,6 +87,8 @@ export default function App() {
                 <Route path="/learn" element={<LearnIndex />} />
                 <Route path="/learn/dialogues" element={<Dialogues />} />
                 <Route path="/learn/dialogues/:figureId" element={<Dialogues />} />
+                <Route path="/minds" element={<MindsPage />} />
+                <Route path="/minds/:slug" element={<MindsPage />} />
                 <Route path="/learn/:fieldId" element={<LearnField />} />
                 <Route path="/learn/:fieldId/:disciplineId" element={<LearnDiscipline />} />
                 <Route path="/learn/:fieldId/:disciplineId/:topicSlug" element={<LessonPage />} />
