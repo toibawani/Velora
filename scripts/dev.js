@@ -3,8 +3,11 @@
  * `npm run dev` — the app and the /api functions, side by side.
  *
  * The app keeps port 3000 and its usual hot reload; the functions listen on
- * 3001 and package.json's `proxy` forwards /api/* to them. Nothing is
- * rewritten in the client, so what runs here is what runs on the host.
+ * 3001 and src/setupProxy.js forwards /api/* to them. Nothing is rewritten in
+ * the client, so what runs here is what runs on the host.
+ *
+ * The app is started through scripts/start.js, which is also what plain
+ * `npm start` runs: both then serve http://localhost:3000/ and print it.
  *
  * Ctrl-C stops both.
  */
@@ -43,4 +46,4 @@ process.on('SIGTERM', () => shutdown(0));
 const nodeArgs = ['--env-file-if-exists=.env'];
 
 start('api', process.execPath, [...nodeArgs, 'scripts/dev-api.js']);
-start('app', 'npm', ['start']);
+start('app', process.execPath, ['scripts/start.js']);

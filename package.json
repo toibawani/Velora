@@ -25,7 +25,7 @@
     "zod": "3.25.76"
   },
   "scripts": {
-    "start": "PUBLIC_URL=/ react-scripts start",
+    "start": "node scripts/start.js",
     "dev": "node scripts/dev.js",
     "dev:api": "node --env-file-if-exists=.env scripts/dev-api.js",
     "build": "INLINE_RUNTIME_CHUNK=false react-scripts build",
