@@ -9,7 +9,26 @@ import SetupNotice from './SetupNotice';
  * people to the wrong file. And it must contain no value, no key-shaped string
  * and no server-only variable name: this screen is reachable in a production
  * build, so anything printed here is public.
+ *
+ * Each test sets the two variables itself. A developer's own `.env` is loaded
+ * by Create React App before the suite runs, so inheriting it would make these
+ * tests pass or fail depending on whose machine they run on.
  */
+const ORIGINAL = {
+  url: process.env.REACT_APP_SUPABASE_URL,
+  key: process.env.REACT_APP_SUPABASE_ANON_KEY,
+};
+
+beforeEach(() => {
+  process.env.REACT_APP_SUPABASE_URL = '';
+  process.env.REACT_APP_SUPABASE_ANON_KEY = '';
+});
+
+afterAll(() => {
+  process.env.REACT_APP_SUPABASE_URL = ORIGINAL.url;
+  process.env.REACT_APP_SUPABASE_ANON_KEY = ORIGINAL.key;
+});
+
 const renderNotice = () =>
   render(
     <MemoryRouter>
@@ -23,9 +42,18 @@ test('it names the two browser variables', () => {
   expect(screen.getByText('REACT_APP_SUPABASE_ANON_KEY')).toBeInTheDocument();
 });
 
-test('it says how to fix it, including the restart', () => {
+test('it names a URL that is set but unusable', () => {
+  process.env.REACT_APP_SUPABASE_URL = 'not-a-url';
+  process.env.REACT_APP_SUPABASE_ANON_KEY = 'sb_publishable_test';
+  renderNotice();
+  expect(screen.getByText(/REACT_APP_SUPABASE_URL \(not a valid URL\)/)).toBeInTheDocument();
+  expect(screen.queryByText('REACT_APP_SUPABASE_ANON_KEY')).not.toBeInTheDocument();
+});
+
+test('it says how to fix it, including the exact filename and the restart', () => {
   renderNotice();
   expect(screen.getByText(/\.env\.example/)).toBeInTheDocument();
+  expect(screen.getByText(/stray suffix/i)).toBeInTheDocument();
   expect(screen.getByText(/npm run dev/)).toBeInTheDocument();
   expect(screen.getByText(/once at startup/i)).toBeInTheDocument();
 });

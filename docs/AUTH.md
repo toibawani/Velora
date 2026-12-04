@@ -84,9 +84,19 @@ Email auth works without any of this; Google is additive.
 
 ## Behaviour you should know
 
-- **No backend configured.** With the two `REACT_APP_` variables unset there is
-  no account to check, so the local app runs and Me → Account says so. That is
-  the state CI builds in; it is not a production mode.
+- **No backend configured.** With either `REACT_APP_` variable unset the app
+  cannot tell who anyone is, so it fails closed: every account page and every
+  protected route shows the "Accounts aren't set up yet" screen, which names the
+  missing variables. The public front page still renders. That is the state CI
+  builds in; it is not a production mode.
+- **The `.env` filename matters.** Create React App reads `.env`,
+  `.env.local`, `.env.development` and their variants — and nothing else. A file
+  saved as `.env.local.` (trailing dot) or `.env.txt` is silently ignored, which
+  looks exactly like never having configured anything.
+- **Configured but unreachable.** Keys that point at a deleted or paused
+  project still count as "configured". The account pages probe
+  `/auth/v1/health` once and, if nothing answers, name the host in a notice
+  above the form. Replace the two values in `.env` and restart.
 - **Verification gate.** An unconfirmed account can sign in but cannot reach any
   protected route: `ProtectedRoute` sends it to `/verify-email`, which is the
   only page that can resend the link (60-second cooldown).

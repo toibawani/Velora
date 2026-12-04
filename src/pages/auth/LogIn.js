@@ -74,7 +74,7 @@ export default function LogIn() {
         error?.code === AUTH_ERROR.RATE_LIMITED
           ? 'Too many attempts. Wait a minute and try again.'
           : error?.code === AUTH_ERROR.NETWORK
-          ? 'Could not reach the server. Check your connection.'
+          ? 'Could not reach the sign-in service. Try again.'
           : 'Email or password is wrong.'
       );
     } finally {

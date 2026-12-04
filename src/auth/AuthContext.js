@@ -1,6 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import PropTypes from 'prop-types';
-import { backendEnabled, supabase } from '../backend/supabaseClient';
+import { backendEnabled, supabase, supabaseProjectHost } from '../backend/supabaseClient';
 import { BASENAME } from '../utils/basePath';
 import { setStorageNamespace } from '../utils/storage';
 import { clearProfile, getProfile, saveProfile } from '../utils/localProfile';
@@ -78,7 +78,9 @@ const classify = (error) => {
     return new AuthError(AUTH_ERROR.RATE_LIMITED, 'Too many attempts. Wait a minute and try again.');
   }
   if (/fetch|network/i.test(message) && !status) {
-    return new AuthError(AUTH_ERROR.NETWORK, 'Could not reach the server. Check your connection.');
+    // "Check your connection" is wrong when the connection is fine and the
+    // project is gone; the notice above the form names the host instead.
+    return new AuthError(AUTH_ERROR.NETWORK, 'Could not reach the sign-in service. Try again.');
   }
   return new AuthError(AUTH_ERROR.BAD_CREDENTIALS, 'Email or password is wrong.');
 };
@@ -92,6 +94,32 @@ const readSession = async () => {
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [ready, setReady] = useState(!backendEnabled);
+  /**
+   * null until a probe answers, then whether the configured project is there.
+   *
+   * This exists because configuration and reachability are different failures:
+   * a `.env` pointing at a deleted or paused project is "set up" and still
+   * cannot sign anyone in. It is deliberately only a notice — a reader who is
+   * signed in and offline must not be locked out of their own notes.
+   */
+  const [backendReachable, setBackendReachable] = useState(null);
+
+  useEffect(() => {
+    if (!backendEnabled) return undefined;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+    fetch(`${process.env.REACT_APP_SUPABASE_URL}/auth/v1/health`, {
+      signal: controller.signal,
+      headers: { apikey: process.env.REACT_APP_SUPABASE_ANON_KEY },
+    })
+      .then((response) => setBackendReachable(response.ok))
+      .catch(() => setBackendReachable(false))
+      .finally(() => clearTimeout(timer));
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, []);
 
   /**
    * Turn a Supabase session into the shape the app reads.
@@ -299,6 +327,8 @@ export function AuthProvider({ children }) {
       user,
       ready,
       backendEnabled,
+      backendReachable,
+      projectHost: supabaseProjectHost,
       signUp,
       resendVerification,
       signIn,
@@ -312,6 +342,7 @@ export function AuthProvider({ children }) {
     [
       user,
       ready,
+      backendReachable,
       signUp,
       resendVerification,
       signIn,

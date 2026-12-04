@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import { GoogleLogo } from '@phosphor-icons/react';
+import { useAuth } from '../../auth/AuthContext';
 import '../../styles/Auth.css';
 
 /**
@@ -13,6 +14,8 @@ import '../../styles/Auth.css';
  * page under the reader's hands.
  */
 export default function AuthLayout({ title, description, children, footer, onGoogle }) {
+  const { backendReachable, projectHost } = useAuth();
+
   return (
     <main className="auth-page">
       <div className="auth-panel">
@@ -21,6 +24,13 @@ export default function AuthLayout({ title, description, children, footer, onGoo
         </Link>
         <h1 className="auth-title">{title}</h1>
         {description ? <p className="auth-lede">{description}</p> : null}
+        {backendReachable === false ? (
+          <p className="auth-notice" role="status">
+            This page is talking to <code>{projectHost}</code>, which did not answer. If that
+            project was deleted or paused, put a live project&rsquo;s URL and publishable key in{' '}
+            <code>.env</code> and restart <code>npm run dev</code>.
+          </p>
+        ) : null}
         {children}
         {onGoogle ? (
           <>

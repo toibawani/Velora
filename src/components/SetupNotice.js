@@ -31,7 +31,7 @@ export default function SetupNotice() {
 
         <section aria-labelledby="setup-missing">
           <h2 className="setup-label" id="setup-missing">
-            {missing.length === 1 ? 'Missing in .env' : 'Missing in .env'}
+            Missing in .env
           </h2>
           <ul className="setup-list">
             {missing.map((name) => (
@@ -48,7 +48,9 @@ export default function SetupNotice() {
           </h2>
           <ol className="setup-steps">
             <li>
-              Copy <code>.env.example</code> to <code>.env</code> in the project root.
+              Copy <code>.env.example</code> to <code>.env</code> in the project root. The name
+              must be exactly <code>.env</code> — a stray suffix such as{' '}
+              <code>.env.local.</code> is ignored by Create React App.
             </li>
             <li>
               Fill in the two values above from your Supabase project (Project Settings &rarr; API).

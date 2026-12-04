@@ -57,11 +57,13 @@ export default function SignUp() {
         navigate('/home', { replace: true });
       }
     } catch (error) {
-      setFormError(
-        error?.code === AUTH_ERROR.RATE_LIMITED
-          ? 'Too many attempts. Wait a minute and try again.'
-          : 'That account could not be created. Try again.'
-      );
+      // "Could not be created" reads like a validation problem. When nothing
+      // answered, say so: the notice above the form names the host.
+      const messages = {
+        [AUTH_ERROR.RATE_LIMITED]: 'Too many attempts. Wait a minute and try again.',
+        [AUTH_ERROR.NETWORK]: 'Could not reach the sign-in service. Try again.',
+      };
+      setFormError(messages[error?.code] || 'That account could not be created. Try again.');
     } finally {
       setPending(false);
     }

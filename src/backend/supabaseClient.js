@@ -27,6 +27,15 @@ const isValidUrl = (value) => {
 
 export const backendEnabled = Boolean(url && key && isValidUrl(url));
 
+/**
+ * The project host, for messages that must name what is unreachable.
+ *
+ * A host is public — it is in every request the browser makes — and naming it
+ * is what turns "something went wrong" into "this project no longer exists".
+ * The key is never exported from here.
+ */
+export const supabaseProjectHost = backendEnabled ? new URL(url).host : '';
+
 export const supabase = backendEnabled
   ? createClient(url, key, {
       auth: {
