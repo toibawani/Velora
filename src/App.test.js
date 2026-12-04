@@ -1,5 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import App from './App';
+import { DESTINATIONS } from './navigation';
 
 /**
  * App-level routing tests.
@@ -14,16 +15,23 @@ const renderAt = (path) => {
   return render(<App />);
 };
 
-test('the shell offers exactly five destinations', async () => {
+test('the shell offers exactly the destinations in the registry', async () => {
   renderAt('/home');
   const nav = await screen.findByRole('navigation', { name: 'Main' });
-  expect(within(nav).getAllByRole('link')).toHaveLength(5);
+  // Counted from navigation.js rather than hard-coded: the bar grew when Minds
+  // arrived, and a literal five here is a test that reports the old design.
+  expect(within(nav).getAllByRole('link')).toHaveLength(DESTINATIONS.length);
+  ['Learn', 'Dictionary', 'Minds'].forEach((label) => {
+    expect(within(nav).getByRole('link', { name: label })).toBeInTheDocument();
+  });
 });
 
-test('Home shows one suggestion and nothing it cannot back up', async () => {
+test('the front page opens for a new reader, with one way in', async () => {
   renderAt('/home');
-  expect(await screen.findByRole('heading', { name: /home/i, level: 1 })).toBeInTheDocument();
-  expect(screen.getByRole('region', { name: 'Suggested topic' })).toBeInTheDocument();
+  expect(
+    await screen.findByRole('heading', { name: 'A reference book you can read slowly.', level: 1 })
+  ).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Start reading' })).toBeInTheDocument();
 });
 
 test('Learn lists the six real fields from the data', async () => {

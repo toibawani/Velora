@@ -17,6 +17,52 @@ picture to the frontier. Other subjects are growing; their counts are below.
 
 ![Atlas, then a lesson, then an inline glossary term](docs/images/velora-tour.gif)
 
+## Run it locally
+
+```bash
+npm install
+cp .env.example .env      # then fill it in; see docs/AUTH.md
+npm run dev               # app on :3000, the /api functions on :3001
+```
+
+`npm start` alone runs the create-react-app dev server. It also works, but
+`/api/*` has nothing behind it, so Minds cannot answer: `npm run dev` starts the
+same function files Vercel runs and `package.json`'s `proxy` entry forwards
+`/api/*` to them. Env changes need a restart, not a reload — CRA reads `.env`
+once at startup.
+
+Two public variables (`REACT_APP_SUPABASE_URL`, `REACT_APP_SUPABASE_ANON_KEY`)
+turn accounts on. Five server-only ones (`SUPABASE_URL`, `SUPABASE_ANON_KEY`,
+`SUPABASE_SERVICE_ROLE_KEY`, `ANTHROPIC_API_KEY`, and optionally
+`MINDS_ALLOWED_ORIGIN`) make the two API functions work. The full list, with
+what each one is for, is in [.env.example](.env.example). Never put a server key
+in a `REACT_APP_` variable: anything with that prefix is compiled into the
+browser bundle.
+
+```bash
+npm run build        # production build
+npm run minds:check  # every Mind dossier against its schema and the roster
+npm test             # jest
+```
+
+## Accounts
+
+Sign up takes a name, an email and a password; Supabase Auth sends the
+confirmation link, and an unconfirmed account cannot enter the app. The public
+pages are the landing page, sign in, create account, check your email, forgot
+password, reset password, `/auth/callback` and the two legal documents.
+Everything else — Learn, Dictionary, Minds, Practice, Me — needs a verified
+session.
+
+Supabase owns passwords, sessions and reset links; there is no auth code of our
+own. The database is protected by row level security, so the publishable key in
+the browser can only reach rows that belong to the signed-in user. Mind
+conversations live in `mind_chats`, one row per account per Mind, and the API
+that answers them checks the caller's token before it spends anything.
+
+Setup, redirect URLs and the Google provider are in [docs/AUTH.md](docs/AUTH.md).
+The SQL is `supabase/migrations/001_accounts.sql`.
+
 Three things that are not the usual demo:
 
 - **Unwritten topics are visible.** The index marks every topic as written or

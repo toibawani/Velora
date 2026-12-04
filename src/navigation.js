@@ -12,6 +12,7 @@ import {
   House,
   Books,
   BookOpenText,
+  Brain,
   PuzzlePiece,
   UserCircle,
 } from '@phosphor-icons/react';
@@ -39,6 +40,13 @@ export const DESTINATIONS = [
     description: 'Terms looked up, with what they actually mean',
   },
   {
+    id: 'minds',
+    label: 'Minds',
+    path: '/minds',
+    icon: Brain,
+    description: 'Talk with reconstructed historical thinkers, grounded in their writings',
+  },
+  {
     id: 'practice',
     label: 'Practice',
     path: '/practice',
@@ -64,7 +72,7 @@ export const DESTINATION_IDS = DESTINATIONS.map((item) => item.id);
  * pattern it cannot construct.
  */
 export const ROUTES = [
-  { id: 'landing', name: 'Landing', path: '/', public: true },
+  { id: 'front', name: 'Front', path: '/', public: true },
   { id: 'home', name: 'Home', path: '/home', destination: 'home' },
   { id: 'learn', name: 'Learn', path: '/learn', destination: 'learn' },
   { id: 'learn-field', name: 'Learn: field', path: '/learn/science', pattern: '/learn/:fieldId', destination: 'learn' },
@@ -85,6 +93,14 @@ export const ROUTES = [
     destination: 'learn',
   },
   { id: 'deep-read', name: 'Deep read', path: '/deep/black-holes', pattern: '/deep/:readId', destination: 'learn' },
+  { id: 'minds', name: 'Minds', path: '/minds', destination: 'minds' },
+  {
+    id: 'mind',
+    name: 'Mind: chat',
+    path: '/minds/einstein',
+    pattern: '/minds/:slug',
+    destination: 'minds',
+  },
   { id: 'dictionary', name: 'Dictionary', path: '/dictionary', destination: 'dictionary' },
   { id: 'dictionary-term', name: 'Dictionary: entry', path: '/dictionary/momentum', pattern: '/dictionary/:termId', destination: 'dictionary' },
   { id: 'practice', name: 'Practice', path: '/practice', destination: 'practice' },
@@ -96,11 +112,8 @@ export const ROUTES = [
   { id: 'me-settings', name: 'Me: settings', path: '/me/settings', destination: 'me' },
   { id: 'me-account', name: 'Me: account', path: '/me/account', destination: 'me' },
   { id: 'me-about', name: 'Me: about', path: '/me/about', destination: 'me' },
-  { id: 'login', name: 'Log in', path: '/login', public: true },
-  { id: 'signup', name: 'Create account', path: '/signup', public: true },
-  { id: 'forgot-password', name: 'Forgot password', path: '/forgot-password', public: true },
+  { id: 'auth-callback', name: 'Auth callback', path: '/auth/callback', public: true },
   { id: 'reset-password', name: 'Reset password', path: '/reset-password', public: true },
-  { id: 'verify-email', name: 'Verify email', path: '/verify-email', public: true },
   { id: 'privacy', name: 'Privacy', path: '/privacy', public: true },
   { id: 'terms', name: 'Terms', path: '/terms', public: true },
 ];

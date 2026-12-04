@@ -3,13 +3,21 @@ import { Link } from 'react-router-dom';
 import AuthLayout from './AuthLayout';
 import Field from './Field';
 import { emailSchema, fieldError } from '../../auth/schemas';
-import { useAuth } from '../../auth/AuthContext';
+import { AUTH_ERROR, useAuth } from '../../auth/AuthContext';
 
+/**
+ * Forgot password.
+ *
+ * The answer is the same sentence whether or not the address has an account,
+ * and whether or not the request succeeded. The one exception is a rate limit,
+ * which is about this IP rather than that address and is worth naming.
+ */
 export default function ForgotPassword() {
-  const { resetPassword } = useAuth();
+  const { requestPasswordReset } = useAuth();
   const [email, setEmail] = useState('');
   const [error, setError] = useState(null);
   const [sent, setSent] = useState(false);
+  const [rateLimited, setRateLimited] = useState(false);
   const [pending, setPending] = useState(false);
 
   const submit = async (event) => {
@@ -17,11 +25,12 @@ export default function ForgotPassword() {
     const message = fieldError(emailSchema, email);
     setError(message);
     if (message) return;
+
     setPending(true);
     try {
-      await resetPassword(email.trim());
+      await requestPasswordReset(email.trim());
     } catch (requestError) {
-      // The same answer either way, on purpose.
+      setRateLimited(requestError?.code === AUTH_ERROR.RATE_LIMITED);
     } finally {
       setPending(false);
       setSent(true);
@@ -33,25 +42,31 @@ export default function ForgotPassword() {
       title="Reset password"
       description="We will email a link to set a new password."
       footer={
-        <p className="auth-foot">
+        <p className="auth-switch">
           <Link to="/login">Back to sign in</Link>
         </p>
       }
     >
       {sent ? (
-        <p className="auth-note" role="status">
-          If that address has an account, a reset link is on its way. Check your inbox and the spam folder.
-        </p>
+        <div aria-live="polite">
+          <p className="auth-note" role="status">
+            If an account exists for that email, we&rsquo;ve sent a link.
+          </p>
+          {rateLimited ? (
+            <p className="auth-error">Too many requests from this connection. Wait a few minutes.</p>
+          ) : null}
+        </div>
       ) : (
         <form onSubmit={submit} noValidate>
           <Field
-            id="reset-email"
+            id="forgot-email"
             label="Email"
             type="email"
             value={email}
             onChange={setEmail}
             error={error}
             autoComplete="email"
+            disabled={pending}
           />
           <button type="submit" className="ui-btn ui-btn-primary auth-submit" disabled={pending}>
             {pending ? 'Sending…' : 'Send reset link'}

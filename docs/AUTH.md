@@ -1,86 +1,118 @@
 # Accounts
 
-Velora uses Supabase Auth for email/password, Google sign-in, email
-verification and password reset. There is no custom password, token or session
-code in this project: the browser uses one `supabase-js` client with the PKCE
-flow, and the database enforces access with Row Level Security.
+Velora uses **Supabase Auth** for email/password, Google sign-in, email
+verification and password reset. There is no custom password, token, session or
+crypto code in this project: the browser uses one `supabase-js` client with the
+PKCE flow, and the database enforces access with Row Level Security.
 
-The public key is the **anon** key. It is public by design and only reaches what
-RLS allows. The **service role** key is used by one Edge Function
-(`delete-account`) on the server and must never appear in `src/`, in a
-`REACT_APP_` variable, in the build or in git.
+Why Supabase rather than a hand-rolled auth table: password hashing, session
+refresh, email delivery, OAuth and reset links are the parts of auth that are
+most often got wrong, and none of them are product work here. Supabase Auth is
+a hosted GoTrue with a Postgres project attached, so the same project also holds
+the rows RLS protects, and the publishable key can sit in the browser because a
+policy — not a secret — decides what it can reach.
+
+The **anon** key is public by design. The **service role** key is used by one
+serverless function (`/api/delete-account`) and must never appear in `src/`, in
+a `REACT_APP_` variable, in the build, or in git.
 
 ## What is in the repository
 
 | File | What it does |
 | --- | --- |
-| `src/backend/supabaseClient.js` | the only client, PKCE, reads `REACT_APP_SUPABASE_URL` and `REACT_APP_SUPABASE_ANON_KEY` |
-| `src/auth/AuthContext.js` | session state from `onAuthStateChange`, sign up/in/out, Google, reset, delete |
-| `src/auth/schemas.js` | Zod: email, password (10+), display name (2–40), server rows |
-| `src/components/ProtectedRoute.js` | skeleton while loading, `/login` when signed out, return to the requested page |
-| `supabase/migrations/0001_accounts.sql` | tables, RLS on every table, owner-only policies |
-| `supabase/functions/delete-account/index.ts` | verifies the caller's JWT, deletes that user's rows and auth user |
-| `src/backend/accountSync.js` | local cache first, server copy second, retrying outbox |
-| `scripts/rlsCheck.js` | manual two-user check that RLS really blocks cross-account access |
+| `src/backend/supabaseClient.js` | the only client; PKCE; reads `REACT_APP_SUPABASE_URL` and `REACT_APP_SUPABASE_ANON_KEY`; `getAccessToken()` for the two API calls |
+| `src/auth/AuthContext.js` | session from `onAuthStateChange`, sign up/in/out, resend, Google, reset, profile name, delete |
+| `src/auth/schemas.js` | Zod: email, password (8+), display name (2–40), confirm password, stored chat rows |
+| `src/components/ProtectedRoute.js` | skeleton while the session loads, `/login` when signed out, `/verify-email` when unconfirmed |
+| `src/pages/Landing.js` | the public front page |
+| `src/pages/auth/*` | sign in, create account, check your email, forgot, reset, `/auth/callback` |
+| `src/utils/storage.js` | local cache, namespaced per account id (`velora_u<id>_…`) |
+| `supabase/migrations/001_accounts.sql` | `profiles`, the signup trigger, `mind_chats`, RLS on both |
+| `api/delete-account.js` | verifies the bearer token, deletes that user with the service role key |
+| `api/minds-chat.js` | verifies the bearer token, rate-limits per user, streams the reply |
+| `api/lib/auth.js` | `requireUser`, rate limiter and strict CORS shared by the functions |
 
-## Manual steps only you can do
+## Public and private routes
 
-1. **Create the Supabase project** at <https://supabase.com/dashboard>. Copy the
-   project URL and the **anon** key from Project Settings → API.
-2. **Add the redirect URLs** in Authentication → URL Configuration:
-   - Site URL: `https://toibawani.github.io/Velora`
-   - Redirect URLs:
-     - `https://toibawani.github.io/Velora/**`
-     - `http://localhost:3000/**` (development)
-   The app sends email links to `/verify-email` and `/reset-password`, and the
-   Google redirect to `/home`.
-3. **Enable the Google provider** in Authentication → Providers → Google. Add
-   the Google client id and secret there. In the Google console, the authorized
-   redirect URI is `https://<project-ref>.supabase.co/auth/v1/callback`.
-4. **Run the migration.** Either paste `supabase/migrations/0001_accounts.sql`
-   into the SQL editor and run it, or use the CLI:
-   `supabase db push` (after `supabase link --project-ref <ref>`).
-5. **Deploy the Edge Function**:
-   ```bash
-   supabase functions deploy delete-account
+Public: `/`, `/login`, `/signup`, `/forgot-password`, `/reset-password`,
+`/auth/callback`, `/verify-email`, `/privacy`, `/terms`.
+
+Everything else — Learn, Dictionary, Minds, Practice, Me — is behind
+`ProtectedRoute`. A signed-out visitor is sent to `/login` with the page they
+asked for, and returned to it after signing in. That return path is checked as a
+relative path, so `//evil.example` cannot be used as an open redirect.
+
+A signed-in reader who opens `/login` or `/signup` is sent to `/home`.
+
+## Local setup
+
+1. **Create the project** at <https://supabase.com/dashboard> → New project.
+2. **Copy the URL and the anon key** from Project Settings → API into `.env`:
    ```
-   `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_URL` and `SUPABASE_ANON_KEY` are
-   provided to functions by Supabase. Do not add them to `.env`.
-6. **Set the two public variables locally** in an untracked `.env`:
-   ```
-   REACT_APP_SUPABASE_URL=https://<project-ref>.supabase.co
+   REACT_APP_SUPABASE_URL=https://<ref>.supabase.co
    REACT_APP_SUPABASE_ANON_KEY=<anon key>
+   SUPABASE_URL=https://<ref>.supabase.co
+   SUPABASE_ANON_KEY=<anon key>
+   SUPABASE_SERVICE_ROLE_KEY=<service role key>   # server only
+   ANTHROPIC_API_KEY=<key>                        # Minds only
    ```
-7. **Set the same two values as GitHub Actions secrets** (Settings → Secrets and
-   variables → Actions) so the Pages build has them:
-   `REACT_APP_SUPABASE_URL`, `REACT_APP_SUPABASE_ANON_KEY`.
-8. **Check RLS with two real users** (optional but recommended):
-   ```
-   SUPABASE_URL=... SUPABASE_ANON_KEY=... \
-   RL5_USER_A_EMAIL=a@example.com RL5_USER_A_PASSWORD=... \
-   RL5_USER_B_EMAIL=b@example.com RL5_USER_B_PASSWORD=... \
-   node scripts/rlsCheck.js
-   ```
-   It signs both in, writes a row as A, and fails if B can read, update or delete
-   it in any table.
-9. **Turn off public sign-ups if you want an invite-only product**
-   (Authentication → Sign In / Up). The app does not depend on it.
+   Restart the dev server after editing `.env`; CRA reads it once at startup.
+3. **Run the migration**: paste `supabase/migrations/001_accounts.sql` into the
+   SQL editor and run it.
+4. **URL Configuration** (Authentication → URL Configuration):
+   - Site URL `http://localhost:3000`
+   - Redirect URLs `http://localhost:3000/auth/callback` and
+     `http://localhost:3000/reset-password`
+   - Add the same two paths on your production origin when you deploy.
+5. **Providers** (Authentication → Providers): Email on, Confirm email on.
+   Google optional — see below.
+6. Start the app and the API together: `npm run dev` (app on :3000, functions
+   on :3001, forwarded by the `proxy` entry in `package.json`).
+
+## Google sign-in
+
+1. Google Cloud Console → APIs & Services → Credentials → Create credentials →
+   OAuth client ID → Web application.
+2. Authorized JavaScript origin: `http://localhost:3000`.
+3. Authorized redirect URI: `https://<project-ref>.supabase.co/auth/v1/callback`
+   (the Supabase callback, not the app).
+4. Paste the client id and secret into Supabase → Authentication → Providers →
+   Google and enable it.
+5. Add `http://localhost:3000/auth/callback` to the Supabase redirect list.
+
+Email auth works without any of this; Google is additive.
 
 ## Behaviour you should know
 
-- **No backend configured.** A build with the two variables unset has no
-  accounts to check, so the local app runs and Me → Account says so. This is the
-  state CI builds in; it is not a production mode.
+- **No backend configured.** With the two `REACT_APP_` variables unset there is
+  no account to check, so the local app runs and Me → Account says so. That is
+  the state CI builds in; it is not a production mode.
+- **Verification gate.** An unconfirmed account can sign in but cannot reach any
+  protected route: `ProtectedRoute` sends it to `/verify-email`, which is the
+  only page that can resend the link (60-second cooldown).
 - **Email enumeration.** Sign-in always says "Email or password is wrong", and
-  sign-up always goes to "Check your email", whether or not the address was new.
-- **Failures** are shown as short sentences. The provider's error object is
-  logged only in development.
-- **Verification** is enforced by Supabase before a session is issued when
-  "Confirm email" is on. The app shows the verify screen, not protected pages.
-- **Content Security Policy.** GitHub Pages cannot set response headers, so
-  `public/index.html` carries a `meta` CSP. It allows `'self'`,
-  `https://*.supabase.co` (HTTPS and WebSocket) and Google's sign-in frame.
-  A meta policy cannot set `frame-ancestors`, HSTS or `X-Frame-Options`; that
-  limit is real and is why the project is not claiming header-level protection.
-- **Delete account** removes the user's rows and the auth user. It is the only
-  place the service role key is used, and it is used on the server.
+  forgot-password always says "If an account exists for that email, we've sent a
+  link." The one exception is a correct password on an unconfirmed account,
+  which goes to the verify page — the password was right, so nothing is leaked.
+- **Sessions** persist across refresh via `supabase-js`. An expired or revoked
+  session produces a `SIGNED_OUT` event, which clears the user and lets
+  `ProtectedRoute` send the tab to `/login`.
+- **Local data is namespaced** by user id, so two accounts on one browser do not
+  share notes, progress or settings. It is not migrated into the database in
+  this pass; see the report's list of what is still local-only.
+- **Delete account** takes no user id. The function verifies the bearer token,
+  derives the id from it, and deletes that user; `profiles` and `mind_chats` go
+  with it by `on delete cascade`.
+- **CSP.** GitHub Pages cannot set response headers, so `public/index.html`
+  carries a `meta` CSP. Vercel deployments should set the real headers
+  (`Strict-Transport-Security`, `X-Frame-Options`, `frame-ancestors`), which a
+  meta policy cannot.
+
+## Email sending
+
+Supabase's built-in sender is rate limited to a few messages per hour, which is
+fine for testing and not fine for launch. For production, add custom SMTP in
+Authentication → Emails → SMTP Settings (Resend, Postmark, SES and similar all
+work). For local testing when the limit is in the way, turn off
+Authentication → Providers → Email → **Confirm email**; the app treats a
+confirmed user normally, and you can turn it back on before testing the gate.

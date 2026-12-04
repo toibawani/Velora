@@ -1,26 +1,21 @@
 /* ==========================================================================
    Velora design tokens
    --------------------------------------------------------------------------
-   Paper, ink and hairlines. One accent. There are no pigment fields, no
-   gradients, no glass and no shadows in this system: a page is a sheet, a
-   section is separated by a rule, and the only coloured thing is the accent on
-   the action you came to take.
+   One sheet of paper, stepped surfaces, hairlines. Depth is a lighter surface
+   and a line, never a shadow. One accent: ink for text, the accent for the one
+   action or mark that matters.
 
-   Both themes are designed, not derived. The measured pairs are checked by
-   scripts/checkContrast.js, which fails the build when one drops below WCAG AA.
-
-   Type is five sizes, three families, three jobs:
-     Fraunces        headings and lesson titles, weight 500
-     Source Serif 4  lesson body, 18px / 1.7
-     Source Sans 3   every piece of interface
+   Two variable families, self-hosted from /public/fonts:
+     Newsreader       display, headings, lesson body (optical size axis)
+     Instrument Sans  every piece of interface
    ========================================================================== */
 
 :root {
   /* ---- Type ---- */
-  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --font-reading: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-  --font-body: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Newsreader Variable', 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-reading: var(--font-display);
+  --font-body: var(--font-display);
+  --font-sans: 'Instrument Sans Variable', 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-ui: var(--font-sans);
   --font-mono: 'SF Mono', 'JetBrains Mono', Consolas, monospace;
 
@@ -31,53 +26,72 @@
   --weight-bold: 700;
   --weight-black: 700;
 
-  --leading-tight: 1.15;
+  --leading-tight: 1.1;
   --leading-snug: 1.35;
-  --leading-normal: 1.6;
+  --leading-normal: 1.55;
   --leading-relaxed: 1.7;
 
-  --tracking-tight: -0.015em;
+  --tracking-tight: -0.02em;
   --tracking-normal: 0;
   --tracking-wide: 0.04em;
 
-  /* ---- Scale: 13, 15, 18, 24, 32 ---- */
-  --text-micro: 0.8125rem;   /* 13 */
-  --text-small: 0.8125rem;   /* 13 */
-  --text-ui: 0.9375rem;      /* 15 */
-  --text-lead: 1.125rem;     /* 18 */
-  --text-body: 1.125rem;     /* 18, long-form */
-  --text-subhead: 1.5rem;    /* 24 */
-  --text-heading: 1.5rem;    /* 24 */
-  --text-title: 2rem;        /* 32 */
-  --text-display: 2rem;      /* 32: nothing in the product is a 5rem headline */
+  /* ---- Scale: 12 14 16 18 20 28 40 64 ---- */
+  --text-12: 0.75rem;
+  --text-14: 0.875rem;
+  --text-16: 1rem;
+  --text-18: 1.125rem;
+  --text-20: 1.25rem;
+  --text-28: 1.75rem;
+  --text-40: 2.5rem;
+  --text-64: 4rem;
+
+  /* Legacy names, mapped onto the same scale so older screens do not invent
+     sizes of their own. */
+  --text-micro: var(--text-12);
+  --text-small: var(--text-14);
+  --text-ui: var(--text-16);
+  --text-lead: var(--text-18);
+  --text-body: var(--text-18);
+  --text-subhead: var(--text-20);
+  --text-heading: var(--text-28);
+  --text-title: var(--text-40);
+  --text-display: var(--text-64);
 
   --measure: 62ch;
   --measure-narrow: 46ch;
   --measure-wide: 76ch;
+  --reading-column: 680px;
 
-  /* ---- Paper ---- */
-  --bg-primary: #F6F4EF;
+  /* ---- Paper, light ---- */
+  --bg: #F6F4EF;
+  --raised: #FBFAF7;
+  --raised-2: #FDFCFA;
+  --line: #DDD8CC;
+  --line-strong: #C9C3B5;
+  --ink: #1B1A17;
+  --ink-2: #5C5850;
+
+  /* Legacy surface names */
+  --bg-primary: var(--bg);
   --bg-secondary: #EFECE4;
   --bg-tertiary: #E7E3D9;
-  --bg-elevated: #FBFAF7;
+  --bg-elevated: var(--raised);
   --bg-hover: #EFECE4;
   --bg-active: #E7E3D9;
   --bg-overlay: rgba(27, 26, 23, 0.45);
-  --color-bg: #F6F4EF;
+  --color-bg: var(--bg);
 
-  /* ---- Ink ---- */
-  --text-primary: #1B1A17;
-  --text-secondary: #5C5850;
-  --text-tertiary: #6B665C;
-  --text-inverse: #F6F4EF;
-  --color-text: #1B1A17;
-  --color-text-muted: #5C5850;
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-2);
+  --text-tertiary: var(--ink-2);
+  --text-inverse: #FBFAF7;
+  --color-text: var(--ink);
+  --color-text-muted: var(--ink-2);
 
-  /* ---- Hairlines ---- */
   --border-subtle: #E7E2D7;
-  --border-default: #DDD8CC;
-  --border-strong: #C9C2B2;
-  --color-border: #DDD8CC;
+  --border-default: var(--line);
+  --border-strong: var(--line-strong);
+  --color-border: var(--line);
 
   /* ---- One accent ---- */
   --accent-primary: #B1431A;
@@ -87,6 +101,23 @@
   --accent-line: rgba(177, 67, 26, 0.40);
   --ring: #B1431A;
   --color-accent: var(--accent-primary);
+
+  /* ---- Field tints: only covers and /learn tiles ---- */
+  --tint-sand: #EAE3D2;
+  --tint-sage: #DCE4D8;
+  --tint-clay: #EBD9CF;
+  --tint-slate: #D9E2E8;
+  --tint-butter: #EFE6C6;
+  --tint-stone: #E3E1DB;
+  --tint-ink: #1B1A17;
+  --ember: #B1431A;
+
+  --field-science: var(--tint-sand);
+  --field-philosophy: var(--tint-sage);
+  --field-history: var(--tint-clay);
+  --field-political-science: var(--tint-slate);
+  --field-geography: var(--tint-butter);
+  --field-literature: var(--tint-stone);
 
   /* ---- Status: only on a real status message ---- */
   --color-success: #2B6239;
@@ -102,15 +133,15 @@
   --warning-line: rgba(126, 81, 9, 0.30);
   --danger-line: rgba(168, 46, 36, 0.28);
 
-  /* ---- Inverted band (used by the roadmap and legal documents) ---- */
+  /* ---- Inverted band (legal documents) ---- */
   --inverse-surface: #1B1A17;
   --inverse-text: #F6F4EF;
 
   /* ---- Legacy roles still read by older feature CSS ---- */
-  --bg-glass: var(--bg-elevated);
+  --bg-glass: var(--raised);
   --bg-glass-strong: var(--bg-secondary);
   --wash: rgba(27, 26, 23, 0.04);
-  --shadow-color: rgba(27, 26, 23, 0.08);
+  --shadow-color: transparent;
   --ambient-warm: transparent;
   --ambient-light: transparent;
   --accent-shadow: transparent;
@@ -124,32 +155,29 @@
   --accent-teal: var(--color-info);
   --accent-gold: var(--color-warning);
 
-  /* Subject identity is not a colour in the chrome. The tokens exist so older
-     stylesheets resolve, and they all point at secondary ink. */
-  --subject-physics: var(--text-secondary);
-  --subject-chemistry: var(--text-secondary);
-  --subject-biology: var(--text-secondary);
-  --subject-philosophy: var(--text-secondary);
-  --subject-history: var(--text-secondary);
-  --subject-political-science: var(--text-secondary);
-  --subject-mathematics: var(--text-secondary);
-  --subject-psychology: var(--text-secondary);
-  --subject-economics: var(--text-secondary);
+  --subject-physics: var(--ink-2);
+  --subject-chemistry: var(--ink-2);
+  --subject-biology: var(--ink-2);
+  --subject-philosophy: var(--ink-2);
+  --subject-history: var(--ink-2);
+  --subject-political-science: var(--ink-2);
+  --subject-mathematics: var(--ink-2);
+  --subject-psychology: var(--ink-2);
+  --subject-economics: var(--ink-2);
 
-  --index-leader: var(--border-default);
+  --index-leader: var(--line);
   --rail-width: 0px;
   --thread: transparent;
   --thread-width: 0;
-  --section-rule: var(--border-default);
+  --section-rule: var(--line);
   --band-ochre: var(--bg-secondary);
-  --band-ochre-ink: var(--text-secondary);
+  --band-ochre-ink: var(--ink-2);
   --band-ink: var(--inverse-surface);
   --band-ink-text: var(--inverse-text);
   --band-oxblood: var(--inverse-surface);
   --band-oxblood-text: var(--inverse-text);
-  --folio-ink: var(--text-tertiary);
+  --folio-ink: var(--ink-2);
 
-  /* No texture, no glow. The sheet is flat. */
   --texture-paper: none;
   --texture-paper-alpha: 0;
   --hero-glow: none;
@@ -166,7 +194,7 @@
   --space-12: 48px;
   --space-16: 64px;
 
-  /* ---- Corners: 4px controls, 6px panels ---- */
+  /* ---- Corners: 4px controls, 6px tiles and sheets ---- */
   --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-md: 4px;
@@ -174,9 +202,9 @@
   --radius-xl: 6px;
   --radius-2xl: 6px;
   --radius-3xl: 6px;
-  --radius-full: 4px;
+  --radius-full: 999px;
 
-  /* ---- No elevation. Separation is a rule. ---- */
+  /* ---- No elevation. Separation is a surface step or a rule. ---- */
   --shadow-none: none;
   --shadow-xs: none;
   --shadow-sm: none;
@@ -184,11 +212,16 @@
   --shadow-lg: none;
   --shadow-hover: none;
 
-  /* ---- Motion: colour only, 120ms ---- */
-  --ease-standard: ease-out;
-  --ease-spring: ease-out;
-  --duration-fast: 120ms;
-  --duration-normal: 120ms;
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-standard: var(--ease-out);
+  --ease-spring: var(--ease-out);
+  --duration-fast: 160ms;
+  --duration-normal: 200ms;
+  --duration-slow: 260ms;
+  --dur-fast: 160ms;
+  --dur-base: 200ms;
+  --dur-slow: 260ms;
 
   /* ---- Layers ---- */
   --z-dropdown: 100;
@@ -199,37 +232,60 @@
 }
 
 /* ==========================================================================
-   Dark: a warm near-black sheet, not the light theme inverted.
+   Dark: a warm near-black room, not the light theme inverted.
    ========================================================================== */
 :root[data-theme='dark'] {
-  --color-bg: #141311;
+  --bg: #0E0E0D;
+  --raised: #151514;
+  --raised-2: #1C1B19;
+  --line: #2A2825;
+  --line-strong: #3A3732;
+  --ink: #F2EFE8;
+  --ink-2: #A8A298;
 
-  --bg-primary: #141311;
-  --bg-secondary: #1C1A17;
-  --bg-tertiary: #242119;
-  --bg-elevated: #1C1A17;
-  --bg-hover: #22201C;
-  --bg-active: #2A2721;
-  --bg-overlay: rgba(0, 0, 0, 0.62);
+  --color-bg: var(--bg);
+  --bg-primary: var(--bg);
+  --bg-secondary: var(--raised);
+  --bg-tertiary: var(--raised-2);
+  --bg-elevated: var(--raised);
+  --bg-hover: var(--raised-2);
+  --bg-active: #242320;
+  --bg-overlay: rgba(0, 0, 0, 0.66);
 
-  --text-primary: #ECE8DF;
-  --text-secondary: #A39D91;
-  --text-tertiary: #9A9488;
-  --text-inverse: #141311;
-  --color-text: #ECE8DF;
-  --color-text-muted: #A39D91;
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-2);
+  --text-tertiary: var(--ink-2);
+  --text-inverse: #0E0E0D;
+  --color-text: var(--ink);
+  --color-text-muted: var(--ink-2);
 
-  --border-subtle: #262421;
-  --border-default: #2E2B26;
-  --border-strong: #3D3931;
-  --color-border: #2E2B26;
+  --border-subtle: #232220;
+  --border-default: var(--line);
+  --border-strong: var(--line-strong);
+  --color-border: var(--line);
 
   --accent-primary: #E27A4E;
   --accent-primary-hover: #EE946D;
-  --accent-contrast: #141311;
+  --accent-contrast: #0E0E0D;
   --accent-soft: rgba(226, 122, 78, 0.14);
   --accent-line: rgba(226, 122, 78, 0.5);
   --ring: #E27A4E;
+
+  --tint-sand: #2A261C;
+  --tint-sage: #1F2A22;
+  --tint-clay: #2E211B;
+  --tint-slate: #1B242B;
+  --tint-butter: #2B2815;
+  --tint-stone: #242320;
+  --tint-ink: #F2EFE8;
+  --ember: #E27A4E;
+
+  --field-science: var(--tint-sand);
+  --field-philosophy: var(--tint-sage);
+  --field-history: var(--tint-clay);
+  --field-political-science: var(--tint-slate);
+  --field-geography: var(--tint-butter);
+  --field-literature: var(--tint-stone);
 
   --color-success: #8CC79E;
   --color-success-hover: #A5D6B4;
@@ -244,37 +300,39 @@
   --warning-line: rgba(232, 178, 92, 0.4);
   --danger-line: rgba(240, 161, 154, 0.4);
 
-  --inverse-surface: #ECE8DF;
-  --inverse-text: #141311;
+  --inverse-surface: #F2EFE8;
+  --inverse-text: #0E0E0D;
 
-  --bg-glass: var(--bg-elevated);
-  --bg-glass-strong: var(--bg-secondary);
-  --wash: rgba(236, 232, 223, 0.05);
-  --shadow-color: rgba(0, 0, 0, 0.4);
+  --bg-glass: var(--raised);
+  --bg-glass-strong: var(--raised-2);
+  --wash: rgba(242, 239, 232, 0.05);
+  --shadow-color: transparent;
   --ambient-warm: transparent;
   --ambient-light: transparent;
   --accent-shadow: transparent;
   --accent-teal: var(--color-info);
   --accent-gold: var(--color-warning);
 
-  --subject-physics: var(--text-secondary);
-  --subject-chemistry: var(--text-secondary);
-  --subject-biology: var(--text-secondary);
-  --subject-philosophy: var(--text-secondary);
-  --subject-history: var(--text-secondary);
-  --subject-political-science: var(--text-secondary);
-  --subject-mathematics: var(--text-secondary);
-  --subject-psychology: var(--text-secondary);
-  --subject-economics: var(--text-secondary);
+  --subject-physics: var(--ink-2);
+  --subject-chemistry: var(--ink-2);
+  --subject-biology: var(--ink-2);
+  --subject-philosophy: var(--ink-2);
+  --subject-history: var(--ink-2);
+  --subject-political-science: var(--ink-2);
+  --subject-mathematics: var(--ink-2);
+  --subject-psychology: var(--ink-2);
+  --subject-economics: var(--ink-2);
 
-  --index-leader: var(--border-default);
+  --index-leader: var(--line);
   --thread: transparent;
-  --section-rule: var(--border-default);
+  --section-rule: var(--line);
   --band-ochre: var(--bg-secondary);
-  --band-ochre-ink: var(--text-secondary);
+  --band-ochre-ink: var(--ink-2);
   --band-ink: var(--inverse-surface);
   --band-ink-text: var(--inverse-text);
-  --folio-ink: var(--text-tertiary);
+  --band-oxblood: var(--inverse-surface);
+  --band-oxblood-text: var(--inverse-text);
+  --folio-ink: var(--ink-2);
 
   --texture-paper: none;
   --texture-paper-alpha: 0;

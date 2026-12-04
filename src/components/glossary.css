@@ -1,0 +1,55 @@
+.gloss {
+  position: relative;
+  display: inline;
+}
+
+.gloss-word {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dotted var(--ink-2);
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  cursor: help;
+}
+
+.gloss-word:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.gloss-card {
+  position: absolute;
+  z-index: var(--z-dropdown);
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+  width: min(280px, 70vw);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--raised-2);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  line-height: 1.45;
+  text-align: left;
+  white-space: normal;
+}
+
+.gloss-card strong {
+  font-family: var(--font-display);
+  font-size: var(--text-18);
+  font-weight: 500;
+}
+
+.gloss-card a {
+  color: var(--accent-primary);
+  font-size: var(--text-12);
+}

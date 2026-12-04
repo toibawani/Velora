@@ -3,8 +3,9 @@
  *
  * The app used to carry thirteen screens in one flat list with four separate
  * nav surfaces, and they drifted: a screen could exist and be unreachable.
- * Now there are five destinations and a route table. These tests keep the two
- * in step, and keep the bar at five.
+ * Now there is one list of destinations and one route table. These tests keep
+ * the two in step, and keep the bar from growing quietly: a new destination has
+ * to be added here as well, which makes it a decision rather than a side effect.
  */
 import fs from 'fs';
 import path from 'path';
@@ -13,8 +14,15 @@ import { DESTINATIONS, ROUTES, SCREENS } from './navigation';
 const read = (...parts) => fs.readFileSync(path.join(__dirname, ...parts), 'utf8');
 const app = read('App.js');
 
-test('exactly five destinations, each with a route', () => {
-  expect(DESTINATIONS).toHaveLength(5);
+test('the destinations are exactly the six reviewed ones, each with a route', () => {
+  expect(DESTINATIONS.map((destination) => destination.id)).toEqual([
+    'home',
+    'learn',
+    'dictionary',
+    'minds',
+    'practice',
+    'me',
+  ]);
   DESTINATIONS.forEach((destination) => {
     expect(ROUTES.some((route) => route.path === destination.path)).toBe(true);
   });
@@ -45,7 +53,6 @@ test('the router declares every registry path', () => {
 
 test('every top-level destination is inside the app shell', () => {
   expect(app).toMatch(/<AppShell \/>/);
-  expect(app).toMatch(/<ProtectedRoute>/);
   DESTINATIONS.forEach((destination) => {
     expect(app).toContain(`path="${destination.path}"`);
   });

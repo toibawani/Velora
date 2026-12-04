@@ -1,70 +1,140 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import PropTypes from 'prop-types';
 import { backendEnabled, supabase } from '../backend/supabaseClient';
+import { BASENAME } from '../utils/basePath';
+import { setStorageNamespace } from '../utils/storage';
 import { clearProfile, getProfile, saveProfile } from '../utils/localProfile';
 
 /**
  * Who is signed in.
  *
  * Supabase owns the session; this provider only mirrors it into React. There is
- * no custom token, cookie or password code in this file: signUp, signIn,
- * signOut, reset and update are SDK calls, and onAuthStateChange is the only
- * source of truth. Until the first session read resolves, `ready` is false so
- * no screen can flash protected content or the login page.
+ * no custom token, cookie, password or crypto code in this file: signUp,
+ * signInWithPassword, signOut, resetPasswordForEmail and updateUser are SDK
+ * calls, and onAuthStateChange is the only source of truth for a change.
  *
- * When the build has no Supabase URL and key, accounts are unavailable. The
- * provider reports `backendEnabled: false` and the router lets the local build
- * run; docs/AUTH.md says how to configure a project.
+ * `ready` stays false until the first session read has resolved, so a
+ * signed-in reload never flashes the login page and a sign-out never flashes
+ * protected content.
+ *
+ * An unverified account is signed in as far as Supabase is concerned, but
+ * `user.emailVerified` is false and the router keeps it on /verify-email. The
+ * gate is enforced here and again by the API, which only trusts a token whose
+ * user Supabase will confirm.
+ *
+ * When the build has no Supabase URL and key, accounts are unavailable and
+ * `backendEnabled` is false; the router says so instead of pretending.
  */
 const AuthContext = createContext(null);
 
-const redirectTo = (path) => {
-  if (typeof window === 'undefined') return undefined;
-  return `${window.location.origin}${process.env.PUBLIC_URL || ''}${path}`;
+export const AUTH_ERROR = {
+  BAD_CREDENTIALS: 'bad_credentials',
+  UNVERIFIED: 'unverified',
+  RATE_LIMITED: 'rate_limited',
+  NETWORK: 'network',
+  UNKNOWN: 'unknown',
 };
 
-const genericAuthError = (error) => {
-  if (process.env.NODE_ENV !== 'production') console.error('[auth]', error);
-  return new Error('Email or password is wrong.');
+/** A thrown auth error carries a code so a page can choose its own words. */
+export class AuthError extends Error {
+  constructor(code, message) {
+    super(message);
+    this.code = code;
+  }
+}
+
+/**
+ * An absolute link for an email to come back to.
+ *
+ * Built from BASENAME rather than PUBLIC_URL: in development PUBLIC_URL is
+ * "/", and concatenating that with "/auth/callback" produces a URL with a
+ * double slash, which Supabase will not match against the redirect allow list.
+ */
+const absoluteUrl = (path) => {
+  if (typeof window === 'undefined') return undefined;
+  return `${window.location.origin}${BASENAME === '/' ? '' : BASENAME}${path}`;
+};
+
+/**
+ * The API lives at the origin root (Vercel functions, and the local dev server),
+ * not under the Pages subpath, so this is never prefixed with PUBLIC_URL.
+ */
+const API_ROOT = '/api';
+
+/**
+ * Supabase's errors are for developers. These are for people, and the two
+ * sign-in failures deliberately read the same so the form cannot be used to
+ * ask which addresses have accounts.
+ */
+const classify = (error) => {
+  if (process.env.NODE_ENV !== 'production' && error) console.error('[auth]', error);
+  const status = error?.status;
+  const code = String(error?.code || '');
+  const message = String(error?.message || '');
+  if (code === 'email_not_confirmed' || /email not confirmed/i.test(message)) {
+    return new AuthError(AUTH_ERROR.UNVERIFIED, 'Confirm your email before signing in.');
+  }
+  if (status === 429 || code === 'over_email_send_rate_limit' || /rate limit/i.test(message)) {
+    return new AuthError(AUTH_ERROR.RATE_LIMITED, 'Too many attempts. Wait a minute and try again.');
+  }
+  if (/fetch|network/i.test(message) && !status) {
+    return new AuthError(AUTH_ERROR.NETWORK, 'Could not reach the server. Check your connection.');
+  }
+  return new AuthError(AUTH_ERROR.BAD_CREDENTIALS, 'Email or password is wrong.');
+};
+
+const readSession = async () => {
+  const { data, error } = await supabase.auth.getSession();
+  if (error) throw error;
+  return data.session;
 };
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [ready, setReady] = useState(!backendEnabled);
 
+  /**
+   * Turn a Supabase session into the shape the app reads.
+   *
+   * The display name comes from the profiles row, which the database creates
+   * with a trigger on signup. The upsert is a fallback for a project where that
+   * migration has not been applied yet; it is never an authorization decision.
+   */
   const hydrate = useCallback(async (session) => {
     if (!session?.user) {
       setUser(null);
+      setStorageNamespace(null);
       return;
     }
+
     const authUser = session.user;
-    let displayName =
+    const fallbackName =
       authUser.user_metadata?.display_name || authUser.email?.split('@')[0] || 'Reader';
+    let displayName = fallbackName;
 
     if (backendEnabled) {
       const { data } = await supabase
         .from('profiles')
-        .select('user_id, display_name')
-        .eq('user_id', authUser.id)
+        .select('id, display_name')
+        .eq('id', authUser.id)
         .maybeSingle();
       if (data?.display_name) {
         displayName = data.display_name;
-      } else if (authUser.user_metadata?.display_name) {
-        // The trigger may not exist on a new project; creating the row here is
-        // a convenience, never an authorization decision.
+      } else {
         await supabase
           .from('profiles')
-          .upsert({ user_id: authUser.id, display_name: displayName }, { onConflict: 'user_id' });
+          .upsert({ id: authUser.id, display_name: fallbackName }, { onConflict: 'id' });
       }
     }
 
+    // Scope every local key to this account before any screen reads one.
+    setStorageNamespace(authUser.id);
     setUser({
       id: authUser.id,
       email: authUser.email || null,
       displayName,
-      emailVerified: Boolean(authUser.email_confirmed_at),
+      emailVerified: Boolean(authUser.email_confirmed_at || authUser.confirmed_at),
     });
-    // Keep the local name in step so a signed-out reload is not anonymous.
     saveProfile(displayName);
   }, []);
 
@@ -72,26 +142,21 @@ export function AuthProvider({ children }) {
     if (!backendEnabled) return undefined;
     let active = true;
 
-    supabase.auth
-      .getSession()
-      .then(({ data }) => {
-        if (!active) return;
-        hydrate(data.session).finally(() => {
-          if (active) setReady(true);
-        });
-      })
+    readSession()
+      .then((session) => hydrate(session))
       .catch((error) => {
         if (process.env.NODE_ENV !== 'production') console.error('[auth] session read failed', error);
-        if (active) {
-          setUser(null);
-          setReady(true);
-        }
+        if (active) setUser(null);
+      })
+      .finally(() => {
+        if (active) setReady(true);
       });
 
     const { data } = supabase.auth.onAuthStateChange((event, session) => {
       if (!active) return;
-      // Supabase asks that the callback not await other auth calls.
-      setTimeout(() => {
+      // Supabase asks that this callback not await other auth calls; the
+      // deferred hydrate keeps it out of the SDK's own update cycle.
+      window.setTimeout(() => {
         if (!active) return;
         hydrate(session).finally(() => {
           if (active) setReady(true);
@@ -106,66 +171,125 @@ export function AuthProvider({ children }) {
   }, [hydrate]);
 
   const signUp = useCallback(async ({ displayName, email, password }) => {
-    const { error } = await supabase.auth.signUp({
+    const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: {
         data: { display_name: displayName },
-        emailRedirectTo: redirectTo('/verify-email'),
+        // The confirmation link lands on the callback, which exchanges the code
+        // and then decides where to go.
+        emailRedirectTo: absoluteUrl('/auth/callback'),
       },
     });
-    if (error) throw error;
+    if (error) throw classify(error);
+    // With confirmation on, Supabase returns a user but no session. Either way
+    // the caller shows "check your email"; the address is never confirmed here.
+    return { needsVerification: !data.session };
+  }, []);
+
+  const resendVerification = useCallback(async (email) => {
+    const { error } = await supabase.auth.resend({
+      type: 'signup',
+      email,
+      options: { emailRedirectTo: absoluteUrl('/auth/callback') },
+    });
+    if (error) throw classify(error);
   }, []);
 
   const signIn = useCallback(async ({ email, password }) => {
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) throw genericAuthError(error);
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) throw classify(error);
+    if (data.user && !data.user.email_confirmed_at && !data.user.confirmed_at) {
+      throw new AuthError(AUTH_ERROR.UNVERIFIED, 'Confirm your email before signing in.');
+    }
   }, []);
 
-  const signInWithGoogle = useCallback(async () => {
+  const signInWithGoogle = useCallback(async (next) => {
+    const redirect = next && next.startsWith('/') && !next.startsWith('//') ? next : '/home';
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
-      options: { redirectTo: redirectTo('/home') },
+      options: {
+        redirectTo: absoluteUrl('/auth/callback'),
+        queryParams: { next },
+      },
     });
-    if (error) throw genericAuthError(error);
+    if (error) throw classify(error);
+    return redirect;
   }, []);
 
   const signOut = useCallback(async () => {
-    if (backendEnabled) await supabase.auth.signOut();
+    if (backendEnabled) {
+      const { error } = await supabase.auth.signOut();
+      if (error) throw new AuthError(AUTH_ERROR.UNKNOWN, 'Could not sign out. Try again.');
+    }
+    setStorageNamespace(null);
     setUser(null);
   }, []);
 
-  const resetPassword = useCallback(async (email) => {
+  const requestPasswordReset = useCallback(async (email) => {
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: redirectTo('/reset-password'),
+      redirectTo: absoluteUrl('/reset-password'),
     });
-    if (error) throw error;
+    // Rate limiting is the only failure worth surfacing; anything else would
+    // answer the question the form must not answer.
+    if (error && classify(error).code === AUTH_ERROR.RATE_LIMITED) throw classify(error);
   }, []);
 
-  const updatePassword = useCallback(async (password) => {
-    const { error } = await supabase.auth.updateUser({ password });
-    if (error) throw new Error('That password could not be saved. Try again.');
-  }, []);
+  const updatePassword = useCallback(
+    async (password) => {
+      if (!user) throw new AuthError(AUTH_ERROR.UNKNOWN, 'Open the link from your email first.');
+      const { error } = await supabase.auth.updateUser({ password });
+      if (error) {
+        throw new AuthError(AUTH_ERROR.UNKNOWN, 'That password could not be saved. Try again.');
+      }
+    },
+    [user]
+  );
 
   const updateDisplayName = useCallback(
     async (displayName) => {
-      if (!user) throw new Error('Sign in first.');
-      const { error } = await supabase.auth.updateUser({ data: { display_name: displayName } });
-      if (error) throw new Error('That name could not be saved. Try again.');
+      if (!user) throw new AuthError(AUTH_ERROR.UNKNOWN, 'Sign in first.');
       const { error: profileError } = await supabase
         .from('profiles')
-        .upsert({ user_id: user.id, display_name: displayName }, { onConflict: 'user_id' });
-      if (profileError) throw new Error('That name could not be saved. Try again.');
-      setUser({ ...user, displayName });
+        .upsert({ id: user.id, display_name: displayName }, { onConflict: 'id' });
+      if (profileError) {
+        throw new AuthError(AUTH_ERROR.UNKNOWN, 'That name could not be saved. Try again.');
+      }
+      // Kept in step so a later signup on another device greets correctly.
+      await supabase.auth.updateUser({ data: { display_name: displayName } });
+      setUser((current) => (current ? { ...current, displayName } : current));
       saveProfile(displayName);
     },
     [user]
   );
 
+  /**
+   * Delete the account through the server, never from the browser.
+   *
+   * The endpoint takes no user id: it verifies the bearer token and deletes the
+   * user that token belongs to, with the service role key that only the server
+   * holds. Profiles and chats go with it by cascade.
+   */
   const deleteAccount = useCallback(async () => {
-    const { data, error } = await supabase.functions.invoke('delete-account', { method: 'POST' });
-    if (error || data?.error) throw new Error('The account could not be deleted. Try again.');
-    await supabase.auth.signOut();
+    const session = await readSession();
+    const token = session?.access_token;
+    if (!token) throw new AuthError(AUTH_ERROR.UNKNOWN, 'Sign in again, then delete the account.');
+
+    let response;
+    try {
+      response = await fetch(`${API_ROOT}/delete-account`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` },
+      });
+    } catch (error) {
+      throw new AuthError(AUTH_ERROR.NETWORK, 'Could not reach the server. Try again.');
+    }
+    if (!response.ok) {
+      throw new AuthError(AUTH_ERROR.UNKNOWN, 'The account could not be deleted. Try again.');
+    }
+
+    await supabase.auth.signOut().catch(() => {});
+    setStorageNamespace(null);
     clearProfile();
     setUser(null);
   }, []);
@@ -176,10 +300,11 @@ export function AuthProvider({ children }) {
       ready,
       backendEnabled,
       signUp,
+      resendVerification,
       signIn,
       signInWithGoogle,
       signOut,
-      resetPassword,
+      requestPasswordReset,
       updatePassword,
       updateDisplayName,
       deleteAccount,
@@ -188,10 +313,11 @@ export function AuthProvider({ children }) {
       user,
       ready,
       signUp,
+      resendVerification,
       signIn,
       signInWithGoogle,
       signOut,
-      resetPassword,
+      requestPasswordReset,
       updatePassword,
       updateDisplayName,
       deleteAccount,
@@ -211,3 +337,16 @@ export function useAuth() {
 
 /** The name to show for the local (no backend configured) build. */
 export const localDisplayName = () => getProfile()?.name || null;
+
+/**
+ * A redirect target is a path in this app or it is nothing.
+ *
+ * `//evil.example` and `https://evil.example` are both rejected, which is the
+ * whole point: an open redirect is a phishing page wearing this site's address.
+ */
+export const safeReturnPath = (value, fallback = '/home') => {
+  if (typeof value !== 'string' || value.length === 0 || value.length > 500) return fallback;
+  if (!value.startsWith('/') || value.startsWith('//')) return fallback;
+  if (/[\s\\]/.test(value)) return fallback;
+  return value;
+};

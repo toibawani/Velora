@@ -44,6 +44,21 @@ const KEY_TO_TABLE = {
 
 const RETRY_MS = [2000, 5000, 15000, 60000];
 
+/**
+ * A table this project has not provisioned yet.
+ *
+ * supabase/migrations/001_accounts.sql creates profiles and mind_chats. The
+ * progress, notes and game tables come from the older migration, and a project
+ * that has only run the first one is a valid setup: sync then has nowhere to
+ * put anything, which is different from a network failure. Missing tables quiet
+ * the badge and leave the data local instead of retrying forever.
+ */
+const isMissingTable = (error) =>
+  ['42P01', 'PGRST205', 'PGRST106'].includes(error?.code) ||
+  /does not exist|schema cache/i.test(error?.message || '');
+
+let syncUnavailable = false;
+
 let currentUser = null;
 let retryIndex = 0;
 let timer = null;
@@ -284,7 +299,7 @@ const schedule = (delay) => {
 };
 
 export async function flush() {
-  if (!backendEnabled || !currentUser || flushing) return;
+  if (!backendEnabled || !currentUser || flushing || syncUnavailable) return;
   const items = readOutbox();
   if (items.length === 0) {
     setState({ error: null, pending: 0 });
@@ -327,7 +342,7 @@ export const retryAccountSync = () => {
 /* ------------------------------------------------------------------- api --- */
 
 const handleWrite = (key) => {
-  if (!currentUser) return;
+  if (!currentUser || syncUnavailable) return;
   const table = KEY_TO_TABLE[key];
   if (!table) return;
   enqueue({ table });
@@ -353,14 +368,28 @@ export function startAccountSync(user) {
 }
 
 export async function pullAll() {
-  if (!backendEnabled || !currentUser) return;
+  if (!backendEnabled || !currentUser || syncUnavailable) return;
   setState({ syncing: true });
+  const tables = [
+    ['notes', noteRow, KEYS.TOPIC_NOTES],
+    ['questions', questionRow, KEYS.QUESTION_DESK],
+    ['next_up', nextUpRow, KEYS.TASKS],
+    ['game_results', gameResultRow, KEYS.GAME_RESULTS],
+    ['topic_progress', progressRow, KEYS.PROGRESS_EVENTS],
+  ];
   try {
-    await pullTable('notes', noteRow, KEYS.TOPIC_NOTES);
-    await pullTable('questions', questionRow, KEYS.QUESTION_DESK);
-    await pullTable('next_up', nextUpRow, KEYS.TASKS);
-    await pullTable('game_results', gameResultRow, KEYS.GAME_RESULTS);
-    await pullTable('topic_progress', progressRow, KEYS.PROGRESS_EVENTS);
+    for (const [table, schema, key] of tables) {
+      try {
+        await pullTable(table, schema, key);
+      } catch (error) {
+        if (isMissingTable(error)) {
+          syncUnavailable = true;
+          setState({ error: null });
+          return;
+        }
+        throw error;
+      }
+    }
     setState({ error: null });
   } catch (error) {
     setState({ error: error.message || 'could not read your account' });
