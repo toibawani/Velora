@@ -4,6 +4,7 @@ import AuthLayout from './AuthLayout';
 import Field from './Field';
 import { schemaErrors, signUpSchema } from '../../auth/schemas';
 import { AUTH_ERROR, useAuth } from '../../auth/AuthContext';
+import SetupNotice from '../../components/SetupNotice';
 
 const empty = { displayName: '', email: '', password: '', confirmPassword: '' };
 
@@ -66,8 +67,12 @@ export default function SignUp() {
     }
   };
 
+  // A sign-up form with nowhere to post is worse than no form: it looks like an
+  // account was created. Fail closed instead.
+  if (!backendEnabled) return <SetupNotice />;
+
   // Same reason as sign in: no form flash for someone who already has a session.
-  if (backendEnabled && !ready) {
+  if (!ready) {
     return (
       <AuthLayout title="Create account">
         <p className="auth-note" role="status">

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import AuthLayout from './AuthLayout';
 import { safeReturnPath, useAuth } from '../../auth/AuthContext';
+import SetupNotice from '../../components/SetupNotice';
 
 /**
  * Where a confirmation link and a Google redirect land.
@@ -17,7 +18,7 @@ import { safeReturnPath, useAuth } from '../../auth/AuthContext';
  * relative path before it is used.
  */
 export default function AuthCallback() {
-  const { user, ready } = useAuth();
+  const { user, ready, backendEnabled } = useAuth();
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const next = safeReturnPath(params.get('next'));
@@ -33,6 +34,8 @@ export default function AuthCallback() {
     if (!ready || !user) return;
     navigate(user.emailVerified ? next : '/verify-email', { replace: true });
   }, [ready, user, next, navigate]);
+
+  if (!backendEnabled) return <SetupNotice />;
 
   const failed = ready && !user && waited;
 

@@ -1,0 +1,121 @@
+/* The "accounts aren't set up" screen: one column, paper and ink. */
+
+.setup-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 10vh 20px 64px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+.setup-inner {
+  width: 100%;
+  max-width: 560px;
+}
+
+.setup-wordmark {
+  margin: 0 0 40px;
+  font-family: var(--font-display);
+  font-size: var(--text-20);
+  font-weight: 500;
+  letter-spacing: var(--tracking-tight);
+}
+
+.setup-wordmark a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.setup-inner h1 {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-size: var(--text-28);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: var(--tracking-tight);
+}
+
+.setup-lede {
+  margin: 0 0 36px;
+  max-width: 52ch;
+  font-size: var(--text-16);
+  line-height: var(--leading-relaxed);
+  color: var(--ink-2);
+}
+
+.setup-inner section {
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+
+.setup-label {
+  margin: 0 0 12px;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  font-weight: 500;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.setup-list,
+.setup-steps {
+  margin: 0;
+  padding-left: 20px;
+  font-size: var(--text-16);
+  line-height: var(--leading-relaxed);
+  color: var(--ink);
+}
+
+.setup-list {
+  list-style: disc;
+}
+
+.setup-list li,
+.setup-steps li {
+  margin-bottom: 8px;
+}
+
+.setup-inner code {
+  padding: 1px 4px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--raised);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+.setup-note {
+  margin: 16px 0 0;
+  font-size: var(--text-14);
+  line-height: var(--leading-normal);
+  color: var(--ink-2);
+}
+
+.setup-foot {
+  margin: 40px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: var(--text-14);
+}
+
+.setup-foot a {
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
+
+.setup-foot a:hover {
+  color: var(--accent-primary);
+}
+
+@media (max-width: 380px) {
+  .setup-page {
+    padding: 32px 16px 48px;
+  }
+
+  .setup-wordmark {
+    margin-bottom: 28px;
+  }
+}

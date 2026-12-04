@@ -4,6 +4,7 @@ import AuthLayout from './AuthLayout';
 import Field from './Field';
 import { schemaErrors, newPasswordSchema } from '../../auth/schemas';
 import { useAuth } from '../../auth/AuthContext';
+import SetupNotice from '../../components/SetupNotice';
 
 /**
  * Where a recovery link lands.
@@ -18,7 +19,7 @@ import { useAuth } from '../../auth/AuthContext';
  * must never be.
  */
 export default function ResetPassword() {
-  const { user, ready, updatePassword } = useAuth();
+  const { user, ready, backendEnabled, updatePassword } = useAuth();
   const navigate = useNavigate();
   const [values, setValues] = useState({ password: '', confirmPassword: '' });
   const [errors, setErrors] = useState({});
@@ -29,6 +30,8 @@ export default function ResetPassword() {
     setValues((current) => ({ ...current, [key]: value }));
     if (errors[key]) setErrors((current) => ({ ...current, [key]: null }));
   };
+
+  if (!backendEnabled) return <SetupNotice />;
 
   const submit = async (event) => {
     event.preventDefault();

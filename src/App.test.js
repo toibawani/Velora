@@ -8,7 +8,20 @@ import { DESTINATIONS } from './navigation';
  * The old suite walked the splash → name form → atlas flow. That flow is gone:
  * the five destinations are the app, and every page has a URL. These tests hold
  * the router to that, including the plain 404.
+ *
+ * A signed-in reader is faked here because these tests are about routes, not
+ * about the gate: with no Supabase configuration the app correctly shows the
+ * setup screen instead of the shell, which would make every route test here
+ * pass for the wrong reason. ProtectedRoute has its own suite for the gate.
  */
+jest.mock('./auth/AuthContext', () => {
+  const actual = jest.requireActual('./auth/AuthContext');
+  const reader = { id: 'test-reader', email: 'reader@example.com', emailVerified: true, name: 'Reader' };
+  return {
+    ...actual,
+    useAuth: () => ({ user: reader, ready: true, backendEnabled: true, signOut: jest.fn() }),
+  };
+});
 const at = (path) => window.history.pushState({}, '', path);
 const renderAt = (path) => {
   at(path);

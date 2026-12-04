@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import AuthLayout from './AuthLayout';
 import { AUTH_ERROR, useAuth } from '../../auth/AuthContext';
+import SetupNotice from '../../components/SetupNotice';
 
 const COOLDOWN_SECONDS = 60;
 
@@ -31,6 +32,8 @@ export default function VerifyEmail() {
     timerRef.current = window.setTimeout(() => setSecondsLeft((value) => value - 1), 1000);
     return () => window.clearTimeout(timerRef.current);
   }, [secondsLeft]);
+
+  if (!backendEnabled) return <SetupNotice />;
 
   if (ready && user?.emailVerified) return <Navigate to="/home" replace />;
 
@@ -79,10 +82,6 @@ export default function VerifyEmail() {
           Open it on this device. Confirming the address is what lets you in — until then the app
           stays closed.
         </p>
-
-        {!backendEnabled ? (
-          <p className="auth-error">Accounts are not configured in this build.</p>
-        ) : null}
 
         {status ? <p className="auth-note">{status}</p> : null}
         {error ? (

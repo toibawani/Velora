@@ -4,6 +4,7 @@ import AuthLayout from './AuthLayout';
 import Field from './Field';
 import { emailSchema, fieldError } from '../../auth/schemas';
 import { AUTH_ERROR, useAuth } from '../../auth/AuthContext';
+import SetupNotice from '../../components/SetupNotice';
 
 /**
  * Forgot password.
@@ -13,12 +14,14 @@ import { AUTH_ERROR, useAuth } from '../../auth/AuthContext';
  * which is about this IP rather than that address and is worth naming.
  */
 export default function ForgotPassword() {
-  const { requestPasswordReset } = useAuth();
+  const { requestPasswordReset, backendEnabled } = useAuth();
   const [email, setEmail] = useState('');
   const [error, setError] = useState(null);
   const [sent, setSent] = useState(false);
   const [rateLimited, setRateLimited] = useState(false);
   const [pending, setPending] = useState(false);
+
+  if (!backendEnabled) return <SetupNotice />;
 
   const submit = async (event) => {
     event.preventDefault();

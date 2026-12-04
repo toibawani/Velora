@@ -4,6 +4,7 @@ import AuthLayout from './AuthLayout';
 import Field from './Field';
 import { emailSchema, fieldError } from '../../auth/schemas';
 import { AUTH_ERROR, safeReturnPath, useAuth } from '../../auth/AuthContext';
+import SetupNotice from '../../components/SetupNotice';
 
 /**
  * Sign in.
@@ -30,9 +31,13 @@ export default function LogIn() {
   const [formError, setFormError] = useState(null);
   const [pending, setPending] = useState(false);
 
+  // No configuration, no sign-in: a form here would collect a password it
+  // cannot check. Fail closed and say what is missing.
+  if (!backendEnabled) return <SetupNotice />;
+
   // Before the session is known, show that something is happening: rendering the
   // form first would flash it at a reader who is already signed in.
-  if (backendEnabled && !ready) {
+  if (!ready) {
     return (
       <AuthLayout title="Sign in">
         <p className="auth-note" role="status">
