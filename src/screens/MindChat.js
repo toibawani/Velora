@@ -4,6 +4,7 @@ import { ArrowLeft, Send, Trash2 } from 'lucide-react';
 import { streamMindReply, MindsApiError } from '../minds/api';
 import { loadMindChat, saveMindChat, clearMindChat, MAX_STORED_MESSAGES } from '../minds/chatStore';
 import { useAuth } from '../auth/AuthContext';
+import '../styles/Minds.css';
 
 /**
  * One Mind: the chat surface and the Their World reading tab.
