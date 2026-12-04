@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import AuthLayout from './AuthLayout';
 import Field from './Field';
 import { schemaErrors, signUpSchema } from '../../auth/schemas';
@@ -19,7 +19,7 @@ const empty = { displayName: '', email: '', password: '', confirmPassword: '' };
  * with confirmation on Supabase returns a user and no session.
  */
 export default function SignUp() {
-  const { signUp, signInWithGoogle } = useAuth();
+  const { user, ready, backendEnabled, signUp, signInWithGoogle } = useAuth();
   const navigate = useNavigate();
   const [values, setValues] = useState(empty);
   const [errors, setErrors] = useState({});
@@ -65,6 +65,19 @@ export default function SignUp() {
       setPending(false);
     }
   };
+
+  // Same reason as sign in: no form flash for someone who already has a session.
+  if (backendEnabled && !ready) {
+    return (
+      <AuthLayout title="Create account">
+        <p className="auth-note" role="status">
+          Checking your session…
+        </p>
+      </AuthLayout>
+    );
+  }
+
+  if (ready && user) return <Navigate to={user.emailVerified ? '/home' : '/verify-email'} replace />;
 
   return (
     <AuthLayout

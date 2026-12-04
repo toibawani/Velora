@@ -20,7 +20,7 @@ import { AUTH_ERROR, safeReturnPath, useAuth } from '../../auth/AuthContext';
  * it is a path inside this app.
  */
 export default function LogIn() {
-  const { user, ready, signIn, signInWithGoogle } = useAuth();
+  const { user, ready, backendEnabled, signIn, signInWithGoogle } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const from = safeReturnPath(location.state?.from);
@@ -29,6 +29,18 @@ export default function LogIn() {
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState(null);
   const [pending, setPending] = useState(false);
+
+  // Before the session is known, show that something is happening: rendering the
+  // form first would flash it at a reader who is already signed in.
+  if (backendEnabled && !ready) {
+    return (
+      <AuthLayout title="Sign in">
+        <p className="auth-note" role="status">
+          Checking your session…
+        </p>
+      </AuthLayout>
+    );
+  }
 
   if (ready && user) {
     return <Navigate to={user.emailVerified ? from : '/verify-email'} replace />;

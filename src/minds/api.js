@@ -21,6 +21,13 @@ export class MindsApiError extends Error {
   }
 }
 
+/**
+ * The functions are served from the origin root — Vercel in production, the
+ * local dev server in development — so this path is never prefixed with
+ * PUBLIC_URL, which is "/Velora" for the Pages build and "/" in dev.
+ */
+const ENDPOINT = '/api/minds-chat';
+
 export async function streamMindReply(
   { slug, message, history = [] },
   { onMeta, onDelta, onDone, onError, signal } = {}
@@ -38,7 +45,7 @@ export async function streamMindReply(
 
   let response;
   try {
-    response = await fetch(`${process.env.PUBLIC_URL || ''}/api/minds-chat`, {
+    response = await fetch(ENDPOINT, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

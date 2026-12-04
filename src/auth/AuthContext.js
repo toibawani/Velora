@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import PropTypes from 'prop-types';
 import { backendEnabled, supabase } from '../backend/supabaseClient';
+import { BASENAME } from '../utils/basePath';
 import { setStorageNamespace } from '../utils/storage';
 import { clearProfile, getProfile, saveProfile } from '../utils/localProfile';
 
@@ -42,10 +43,23 @@ export class AuthError extends Error {
   }
 }
 
+/**
+ * An absolute link for an email to come back to.
+ *
+ * Built from BASENAME rather than PUBLIC_URL: in development PUBLIC_URL is
+ * "/", and concatenating that with "/auth/callback" produces a URL with a
+ * double slash, which Supabase will not match against the redirect allow list.
+ */
 const absoluteUrl = (path) => {
   if (typeof window === 'undefined') return undefined;
-  return `${window.location.origin}${process.env.PUBLIC_URL || ''}${path}`;
+  return `${window.location.origin}${BASENAME === '/' ? '' : BASENAME}${path}`;
 };
+
+/**
+ * The API lives at the origin root (Vercel functions, and the local dev server),
+ * not under the Pages subpath, so this is never prefixed with PUBLIC_URL.
+ */
+const API_ROOT = '/api';
 
 /**
  * Supabase's errors are for developers. These are for people, and the two
@@ -263,7 +277,7 @@ export function AuthProvider({ children }) {
 
     let response;
     try {
-      response = await fetch(`${process.env.PUBLIC_URL || ''}/api/delete-account`, {
+      response = await fetch(`${API_ROOT}/delete-account`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
       });
