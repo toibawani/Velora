@@ -6,10 +6,12 @@ import { useAuth } from '../auth/AuthContext';
 /**
  * The account control in the top bar.
  *
- * Signed out it is one link, "Sign in". Signed in it is the initial on a paper
- * tint, and opening it shows the name the reader chose, Account settings and
- * Log out. Escape, a click outside and a navigation all close it, because a menu
- * that stays open over the page is a bug people blame on the page.
+ * Signed out it is the two things a newcomer needs: Sign in, and Create
+ * account. Offering only "Sign in" leaves a first-time reader hunting for the
+ * way in. Signed in it is the initial on a paper tint, and opening it shows the
+ * name the reader chose, Account settings and Log out. Escape, a click outside
+ * and a navigation all close it, because a menu that stays open over the page
+ * is a bug people blame on the page.
  */
 export default function AuthControl() {
   const { user, signOut } = useAuth();
@@ -44,9 +46,14 @@ export default function AuthControl() {
 
   if (!user) {
     return (
-      <Link to="/login" className="ui-signin">
-        Sign in
-      </Link>
+      <div className="ui-signedout">
+        <Link to="/login" className="ui-signin">
+          Sign in
+        </Link>
+        <Link to="/signup" className="ui-btn ui-btn-primary ui-signup-link">
+          Create account
+        </Link>
+      </div>
     );
   }
 

@@ -7,9 +7,13 @@ import '../styles/landing.css';
  * The public front page.
  *
  * It has one job: say what Velora is in a few sentences a stranger can read,
- * then offer the two ways in. Signed-in readers never see it — they are sent to
- * the app — and a build with no accounts configured says so instead of showing
- * two buttons that cannot work.
+ * then offer both ways in — Create account and Sign in — in the header and in
+ * the hero. A page that only offers "open the library" is a page with no way to
+ * get an account, which is what this used to be.
+ *
+ * Signed-in readers never see it. A build with no accounts configured still
+ * renders it, because the explanation is useful, but the two buttons lead to
+ * the setup screen rather than to a form that cannot work.
  */
 export default function Landing() {
   const { user, ready, backendEnabled } = useAuth();
@@ -25,37 +29,37 @@ export default function Landing() {
           <Link to="/" className="landing-wordmark">
             Velora
           </Link>
-          <p className="landing-kicker">A reference book, not a feed</p>
+          <nav className="landing-nav" aria-label="Account">
+            <Link className="landing-nav-signin" to="/login">
+              Sign in
+            </Link>
+            <Link className="ui-btn ui-btn-primary landing-nav-cta" to="/signup">
+              Create account
+            </Link>
+          </nav>
         </header>
 
         <section className="landing-hero" aria-labelledby="landing-title">
-          <h1 id="landing-title">A place to read slowly, and to argue with the dead.</h1>
+          <h1 id="landing-title">A place to read slowly, and to think for yourself.</h1>
           <p className="landing-sentence">
             Velora is a reference library for curious people. Long lessons across six fields, a
             dictionary that shows where each definition comes from, and Velora Minds — conversations
-            with reconstructed historical thinkers, grounded in what they actually wrote.
+            with reconstructions of historical thinkers, grounded in what they actually wrote.
           </p>
 
           <div className="landing-actions">
-            {backendEnabled ? (
-              <>
-                <Link className="ui-btn ui-btn-primary" to="/signup">
-                  Create account
-                </Link>
-                <Link className="ui-btn ui-btn-secondary" to="/login">
-                  Sign in
-                </Link>
-              </>
-            ) : (
-              <Link className="ui-btn ui-btn-primary" to="/home">
-                Open the library
-              </Link>
-            )}
+            <Link className="ui-btn ui-btn-primary" to="/signup">
+              Create account
+            </Link>
+            <Link className="ui-btn ui-btn-secondary" to="/login">
+              Sign in
+            </Link>
           </div>
 
           {!backendEnabled ? (
             <p className="landing-note" role="status">
-              Accounts are not configured in this build, so there is no sign-in yet.
+              Accounts are not configured in this build yet, so the two links above open a setup
+              screen instead of a form.
             </p>
           ) : null}
         </section>
@@ -82,9 +86,9 @@ export default function Landing() {
             <div>
               <dt>Minds</dt>
               <dd>
-                Talk with a reconstruction of Einstein, Newton, Darwin or Plato. Each one is built
-                from a dossier of their writings, says what it does not know, and is labelled as a
-                reconstruction rather than the person.
+                A conversation with a reconstruction of Einstein, Newton, Darwin or Plato. Each is
+                built from a dossier of their writings, says what it does not know, and is labelled
+                as a reconstruction rather than the person.
               </dd>
             </div>
             <div>

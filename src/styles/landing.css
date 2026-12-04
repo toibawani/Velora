@@ -32,6 +32,29 @@
   text-decoration: none;
 }
 
+.landing-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.landing-nav-signin {
+  font-size: var(--text-14);
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.landing-nav-signin:hover {
+  color: var(--accent-primary);
+}
+
+.landing-nav-cta {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: var(--text-14);
+}
+
 .landing-kicker {
   margin: 0;
   font-size: var(--text-12);
@@ -141,6 +164,20 @@
 @media (max-width: 480px) {
   .landing-inner {
     padding: 32px 20px 64px;
+  }
+
+  .landing-head {
+    flex-wrap: wrap;
+    row-gap: 14px;
+  }
+
+  .landing-nav {
+    width: 100%;
+    gap: 16px;
+  }
+
+  .landing-nav-cta {
+    min-height: 40px;
   }
 
   .landing-hero {

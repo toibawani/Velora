@@ -930,6 +930,19 @@ button.ui-row:hover {
   cursor: pointer;
 }
 
+.ui-signedout {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ui-signup-link {
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: var(--text-14);
+  white-space: nowrap;
+}
+
 .ui-account {
   position: relative;
 }
