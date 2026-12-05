@@ -58,7 +58,7 @@ export async function streamMindReply(
       body: JSON.stringify({
         slug,
         message,
-        history: history.slice(-12),
+        history: history.slice(-20),
         summary: summary.slice(0, 2000),
       }),
       signal,
