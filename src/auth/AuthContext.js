@@ -45,6 +45,33 @@ export class AuthError extends Error {
 }
 
 /**
+ * The origin an email link should return to.
+ *
+ * By default this is wherever the app is open. That is right on a deployed
+ * site and wrong the moment somebody reads email on a phone: a link built from
+ * `localhost` or `127.0.0.1` points at the phone itself, and the browser says
+ * the site cannot be reached. REACT_APP_APP_ORIGIN lets a deployment or a
+ * LAN test pin the address to something every device can resolve. It is
+ * scheme + host (+ port) only; the path is added per link.
+ */
+export const authOrigin = () => {
+  const configured = String(process.env.REACT_APP_APP_ORIGIN || '')
+    .trim()
+    .replace(/\/+$/, '');
+  if (configured) {
+    try {
+      const url = new URL(configured);
+      if (url.protocol === 'http:' || url.protocol === 'https:') return url.origin;
+    } catch {
+      // A malformed value is a configuration mistake, not a reason to break
+      // every sign-in; fall back to the address the app is on.
+    }
+  }
+  if (typeof window === 'undefined') return '';
+  return window.location.origin;
+};
+
+/**
  * An absolute link for an email to come back to.
  *
  * Built from BASENAME rather than PUBLIC_URL: in development PUBLIC_URL is
@@ -52,8 +79,9 @@ export class AuthError extends Error {
  * double slash, which Supabase will not match against the redirect allow list.
  */
 const absoluteUrl = (path) => {
-  if (typeof window === 'undefined') return undefined;
-  return `${window.location.origin}${BASENAME === '/' ? '' : BASENAME}${path}`;
+  const origin = authOrigin();
+  if (!origin) return undefined;
+  return `${origin}${BASENAME === '/' ? '' : BASENAME}${path}`;
 };
 
 /**

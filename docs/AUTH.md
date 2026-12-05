@@ -82,6 +82,35 @@ A signed-in reader who opens `/login` or `/signup` is sent to `/home`.
 
 Email auth works without any of this; Google is additive.
 
+### Confirmation links and phones
+
+The confirmation and reset links are built from the address the app is open
+on, unless `REACT_APP_APP_ORIGIN` is set. That default is right on a deployed
+site and wrong on a phone: `http://localhost:3000/...` and
+`http://127.0.0.1:3000/...` point at the phone itself, so tapping the link in a
+mail app gives **“site can’t be reached”**. The app cannot catch this — the
+browser never reaches a server.
+
+- **Same computer:** open the email on the machine running `npm run dev`, or
+  paste the link into a browser there. The server must still be running.
+- **Phone on the same Wi-Fi:** set
+  `REACT_APP_APP_ORIGIN=http://<computer-lan-ip>:3000`, start the dev server
+  with `HOST=0.0.0.0` (macOS may ask about incoming connections), add both that
+  origin and `http://<computer-lan-ip>:3000/auth/callback` to Supabase →
+  Authentication → URL Configuration, then open the app at that address.
+- **Deployed:** set `REACT_APP_APP_ORIGIN=https://your.domain`, make it the
+  Supabase Site URL, and add `https://your.domain/auth/callback` to the
+  redirect allow list.
+
+A `redirect_to` that is not on the allow list is silently replaced by the Site
+URL, which is another way a link ends up at a host you did not expect. The
+verify-email page now names the host the link will use and warns when it is a
+loopback address.
+
+For local testing only, turning off Authentication → Providers → Email →
+**Confirm email** makes a new signup sign in immediately, with no link to
+open. Turn it back on before testing the verification gate.
+
 ### When Google sign-in lands on a JSON error
 
 If **Continue with Google** leaves the app and shows a page containing:
