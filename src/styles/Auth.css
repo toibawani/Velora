@@ -55,35 +55,6 @@
   color: var(--ink-2);
 }
 
-.auth-tabs {
-  display: flex;
-  gap: 4px;
-  margin-bottom: 20px;
-  padding: 3px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: var(--bg);
-}
-
-.auth-tab {
-  flex: 1;
-  min-height: 32px;
-  border: 0;
-  border-radius: 3px;
-  background: transparent;
-  color: var(--ink-2);
-  font-family: var(--font-sans);
-  font-size: var(--text-14);
-  cursor: pointer;
-}
-
-.auth-tab.is-active {
-  background: var(--raised-2);
-  color: var(--ink);
-  box-shadow: none;
-  outline: 1px solid var(--line);
-}
-
 .auth-field {
   margin-bottom: 14px;
 }

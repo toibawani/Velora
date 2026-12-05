@@ -11,11 +11,13 @@ const renderNav = () =>
     </MemoryRouter>
   );
 
-test('the phone bar carries the same five destinations as the sidebar', () => {
+test('the bottom bar carries every destination in the registry', () => {
   renderNav();
   const bar = screen.getByRole('navigation', { name: 'Mobile Navigation' });
   const links = within(bar).getAllByRole('link');
-  expect(links).toHaveLength(5);
+  // Counted from navigation.js: the bar grew when Minds arrived. A literal
+  // five here asserts the old design, not the contract.
+  expect(links).toHaveLength(DESTINATIONS.length);
   DESTINATIONS.forEach((destination) => {
     expect(within(bar).getByRole('link', { name: destination.label })).toBeInTheDocument();
   });

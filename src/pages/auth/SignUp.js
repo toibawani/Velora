@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import AuthLayout from './AuthLayout';
 import Field from './Field';
-import PhoneCodeForm from './PhoneCodeForm';
 import { schemaErrors, signUpSchema } from '../../auth/schemas';
 import { AUTH_ERROR, useAuth } from '../../auth/AuthContext';
 import SetupNotice from '../../components/SetupNotice';
@@ -12,19 +11,16 @@ const empty = { displayName: '', email: '', password: '', confirmPassword: '' };
 /**
  * Create account.
  *
- * Two ways, one screen. Email takes a name, address and password; phone takes a
- * name and a number, and the six-digit code both confirms the number and
- * creates the account. There is no password on the phone path because Supabase
- * never asks for one — the code is the credential.
+ * A name, an email and a password. The next screen is always "check your
+ * email", never "you are in", because with confirmation on Supabase returns a
+ * user and no session.
  *
- * The next screen after an email signup is always "check your email", never
- * "you are in", because with confirmation on Supabase returns a user and no
- * session. A confirmed phone code returns a session, so it goes straight in.
+ * Phone sign-in is deliberately not offered. Every code is a paid SMS and the
+ * project has no SMS provider connected.
  */
 export default function SignUp() {
   const { user, ready, backendEnabled, signUp, signInWithGoogle } = useAuth();
   const navigate = useNavigate();
-  const [method, setMethod] = useState('email');
   const [values, setValues] = useState(empty);
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState(null);
@@ -38,11 +34,6 @@ export default function SignUp() {
   const checkOne = (key) => () => {
     const next = schemaErrors(signUpSchema, values);
     setErrors((current) => ({ ...current, [key]: next[key] || null }));
-  };
-
-  const chooseMethod = (next) => {
-    setMethod(next);
-    setFormError(null);
   };
 
   const submit = async (event) => {
@@ -99,11 +90,7 @@ export default function SignUp() {
   return (
     <AuthLayout
       title="Create account"
-      description={
-        method === 'email'
-          ? 'A name, an email and a password. Eight characters minimum.'
-          : 'A name and a phone number. The texted code confirms the number.'
-      }
+      description="A name, an email and a password. Eight characters minimum."
       onGoogle={() => signInWithGoogle('/home')}
       footer={
         <p className="auth-switch">
@@ -111,27 +98,7 @@ export default function SignUp() {
         </p>
       }
     >
-      <div className="auth-tabs" role="group" aria-label="Create account with">
-        <button
-          type="button"
-          className={`auth-tab ${method === 'email' ? 'is-active' : ''}`}
-          aria-pressed={method === 'email'}
-          onClick={() => chooseMethod('email')}
-        >
-          Email
-        </button>
-        <button
-          type="button"
-          className={`auth-tab ${method === 'phone' ? 'is-active' : ''}`}
-          aria-pressed={method === 'phone'}
-          onClick={() => chooseMethod('phone')}
-        >
-          Phone
-        </button>
-      </div>
-
-      {method === 'email' ? (
-        <form onSubmit={submit} noValidate>
+      <form onSubmit={submit} noValidate>
           <Field
             id="signup-name"
             label="Full name"
@@ -187,13 +154,10 @@ export default function SignUp() {
             ) : null}
           </div>
 
-          <button type="submit" className="ui-btn ui-btn-primary auth-submit" disabled={pending}>
-            {pending ? 'Creating account…' : 'Create account'}
-          </button>
-        </form>
-      ) : (
-        <PhoneCodeForm requireName onVerified={() => navigate('/home', { replace: true })} />
-      )}
+        <button type="submit" className="ui-btn ui-btn-primary auth-submit" disabled={pending}>
+          {pending ? 'Creating account…' : 'Create account'}
+        </button>
+      </form>
     </AuthLayout>
   );
 }

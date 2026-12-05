@@ -60,10 +60,15 @@ A signed-in reader who opens `/login` or `/signup` is sent to `/home`.
 3. **Run the migration**: paste `supabase/migrations/001_accounts.sql` into the
    SQL editor and run it.
 4. **URL Configuration** (Authentication → URL Configuration):
-   - Site URL `http://localhost:3000`
-   - Redirect URLs `http://localhost:3000/auth/callback` and
+   - Site URL `http://127.0.0.1:3000` (the address `npm run dev` prints)
+   - Redirect URLs: `http://127.0.0.1:3000/auth/callback`,
+     `http://127.0.0.1:3000/reset-password`, `http://localhost:3000/auth/callback`,
      `http://localhost:3000/reset-password`
-   - Add the same two paths on your production origin when you deploy.
+   - Add the same two paths on the production domain when you deploy, e.g.
+     `https://your.domain/auth/callback` and `https://your.domain/reset-password`.
+   - `localhost` and `127.0.0.1` are different origins to Supabase and to the
+     browser, so both must be listed. A `redirect_to` that is not on this list is
+     silently replaced by the Site URL.
 5. **Providers** (Authentication → Providers): Email on, Confirm email on.
    Google optional — see below.
 6. Start the app and the API together: `npm run dev` (app on :3000, functions
@@ -73,37 +78,24 @@ A signed-in reader who opens `/login` or `/signup` is sent to `/home`.
 
 1. Google Cloud Console → APIs & Services → Credentials → Create credentials →
    OAuth client ID → Web application.
-2. Authorized JavaScript origin: `http://localhost:3000`.
+2. Authorized JavaScript origins: `http://127.0.0.1:3000` and
+   `http://localhost:3000`.
 3. Authorized redirect URI: `https://<project-ref>.supabase.co/auth/v1/callback`
    (the Supabase callback, not the app).
 4. Paste the client id and secret into Supabase → Authentication → Providers →
    Google and enable it.
-5. Add `http://localhost:3000/auth/callback` to the Supabase redirect list.
+5. Add both `http://127.0.0.1:3000/auth/callback` and
+   `http://localhost:3000/auth/callback` to the Supabase redirect list.
 
-Email auth works without any of this; Google is additive.
+The app reads `/auth/v1/settings` and renders **Continue with Google** only
+when the project reports `external.google: true`. While the provider is off
+there is no button and no notice: a disabled provider is our configuration,
+not a problem the reader has to solve. Email auth works without any of this.
 
 ### Phone sign-in
 
-Both **Sign in** and **Create account** offer **Email** and **Phone**. The phone
-panel takes a name (on create account), a number and a six-digit code sent by
-SMS; the code confirms the number and creates the account. If the number is
-already registered, the same code signs in instead. It is shown as a working
-form only when the project reports `external.phone: true`, and otherwise says
-the provider is off.
-
-To switch it on:
-
-1. Supabase → Authentication → Providers → **Phone** → Enable.
-2. Choose Twilio (or MessageBird/Vonage/Textlocal) and enter the Account SID,
-   Auth Token and either a Message Service SID or a sender number.
-3. Leave phone confirmations on — the code is the confirmation.
-4. On a Twilio trial, add the test number under Verified Caller IDs: trial
-   accounts only text numbers they have verified.
-
-Every code is a paid SMS. Supabase rate-limits sends per hour, and the form
-adds a 60-second resend cooldown. Numbers must be E.164 (`+14155550123`); the
-form rejects anything else before a request leaves the browser. No environment
-variable is involved — the credentials live in Supabase.
+Phone sign-in is not supported: there is no Phone tab, no SMS provider, and no
+phone-only code path in the client or the API.
 
 ### Confirmation links and phones
 
@@ -154,9 +146,9 @@ curl -s "$REACT_APP_SUPABASE_URL/auth/v1/settings" \
 `"google":false` confirms it. Turn it on with the five steps above; the client
 id and secret must both be present before the provider can be enabled. Until
 then, create the account with email and password — that provider is on by
-default. The app now hides the Google button when the settings call reports the
-provider is off, and refuses the redirect if the button is reached anyway, so
-the raw JSON page should no longer be reachable from this UI.
+default. The app renders the Google button only when the settings call reports the
+provider is on, and refuses the redirect if the button is reached anyway, so
+the raw JSON page is not reachable from this UI.
 
 A `401 {"message":"Invalid API key"}` from that same URL is a different
 problem: the anon key in `.env` does not belong to the project in

@@ -32,12 +32,10 @@ export default function AuthLayout({ title, description, children, footer, onGoo
           </p>
         ) : null}
         {children}
-        {onGoogle && googleEnabled === false ? (
-          <p className="auth-note" role="status">
-            Google sign-in is not enabled for this site. Use your email and password.
-          </p>
-        ) : null}
-        {onGoogle && googleEnabled !== false ? (
+        {/* Only a provider that is definitely on gets a button. When the
+            project reports it off there is no button and no notice: a disabled
+            provider is our configuration, not something a reader must solve. */}
+        {onGoogle && googleEnabled === true ? (
           <>
             <div className="auth-divide" aria-hidden="true">
               or

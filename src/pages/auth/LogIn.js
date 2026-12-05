@@ -2,18 +2,14 @@ import React, { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import AuthLayout from './AuthLayout';
 import Field from './Field';
-import PhoneCodeForm from './PhoneCodeForm';
 import { emailSchema, fieldError } from '../../auth/schemas';
 import { AUTH_ERROR, safeReturnPath, useAuth } from '../../auth/AuthContext';
 import SetupNotice from '../../components/SetupNotice';
 
 /**
- * Sign in.
- *
- * Two ways in, one screen: an email and password, or a phone number and a
- * one-time code. The code path is also a sign-up path — Supabase creates the
- * account when a number is new — so the same panel serves both without a
- * second form that asks for a password nobody will use.
+ * Sign in with an email and a password. Phone sign-in is not supported: the
+ * project has no SMS provider, and a tab that can never send a code is a dead
+ * end rather than a choice.
  *
  * A wrong password and an address with no account produce the same sentence, on
  * purpose: a login form that says "no such user" is a free directory of who has
@@ -32,7 +28,6 @@ export default function LogIn() {
   const location = useLocation();
   const from = safeReturnPath(location.state?.from);
 
-  const [method, setMethod] = useState('email');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState({});
@@ -58,11 +53,6 @@ export default function LogIn() {
   if (ready && user) {
     return <Navigate to={user.emailVerified ? from : '/verify-email'} replace />;
   }
-
-  const chooseMethod = (next) => {
-    setMethod(next);
-    setFormError(null);
-  };
 
   const submit = async (event) => {
     event.preventDefault();
@@ -108,27 +98,7 @@ export default function LogIn() {
         </p>
       }
     >
-      <div className="auth-tabs" role="group" aria-label="Sign in with">
-        <button
-          type="button"
-          className={`auth-tab ${method === 'email' ? 'is-active' : ''}`}
-          aria-pressed={method === 'email'}
-          onClick={() => chooseMethod('email')}
-        >
-          Email
-        </button>
-        <button
-          type="button"
-          className={`auth-tab ${method === 'phone' ? 'is-active' : ''}`}
-          aria-pressed={method === 'phone'}
-          onClick={() => chooseMethod('phone')}
-        >
-          Phone
-        </button>
-      </div>
-
-      {method === 'email' ? (
-        <form onSubmit={submit} noValidate>
+      <form onSubmit={submit} noValidate>
           <Field
             id="login-email"
             label="Email"
@@ -159,19 +129,14 @@ export default function LogIn() {
             ) : null}
           </div>
 
-          <button type="submit" className="ui-btn ui-btn-primary auth-submit" disabled={pending}>
-            {pending ? 'Signing in…' : 'Sign in'}
-          </button>
-        </form>
-      ) : (
-        <PhoneCodeForm onVerified={() => navigate(from, { replace: true })} />
-      )}
+        <button type="submit" className="ui-btn ui-btn-primary auth-submit" disabled={pending}>
+          {pending ? 'Signing in…' : 'Sign in'}
+        </button>
+      </form>
 
-      {method === 'email' ? (
-        <p className="auth-switch">
-          <Link to="/forgot-password">Forgot your password?</Link>
-        </p>
-      ) : null}
+      <p className="auth-switch">
+        <Link to="/forgot-password">Forgot your password?</Link>
+      </p>
     </AuthLayout>
   );
 }

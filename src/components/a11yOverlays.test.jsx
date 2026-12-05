@@ -31,15 +31,27 @@ const expectTabWraps = async (dialogName, firstControl, lastControl) => {
   expect(firstControl).toHaveFocus();
 };
 
+/* CommandPalette navigates with useNavigate, so it needs a router even when the
+   test only reads its markup. Without one the hook throws and the failure looks
+   like an accessibility bug rather than a missing harness. */
+const renderPalette = () =>
+  render(
+    <MemoryRouter>
+      <CommandPalette isOpen onClose={() => {}} onNavigate={() => {}} />
+    </MemoryRouter>
+  );
+
 describe('command palette', () => {
   test('has no detectable axe violations when open', async () => {
-    const { container } = render(<CommandPalette isOpen onClose={() => {}} onNavigate={() => {}} />);
+    const { container } = renderPalette();
     expect((await axe(container)).violations).toEqual([]);
   });
 
   test('puts the keyboard in the search field on open', async () => {
-    render(<CommandPalette isOpen onClose={() => {}} onNavigate={() => {}} />);
-    const input = screen.getByLabelText('Search VELORA');
+    renderPalette();
+    // The dialog and the field inside it share a name, so ask for the field by
+    // role rather than by label text.
+    const input = screen.getByRole('combobox');
     expect(input).toHaveFocus();
     await userEvent.type(input, 'x');
     // Typing only lands in the field if it already had focus.
@@ -47,11 +59,11 @@ describe('command palette', () => {
   });
 
   test('keeps Tab inside the dialog', async () => {
-    render(<CommandPalette isOpen onClose={() => {}} onNavigate={() => {}} />);
-    const dialog = screen.getByRole('dialog', { name: 'VELORA search' });
+    renderPalette();
+    const dialog = screen.getByRole('dialog', { name: /search velora/i });
     await expectTabWraps(
-      'VELORA search',
-      screen.getByLabelText('Search VELORA'),
+      /search velora/i,
+      screen.getByRole('combobox'),
       within(dialog).getAllByRole('option').slice(-1)[0]
     );
   });
