@@ -214,8 +214,10 @@ function quotationSection(dossier, query) {
 }
 
 function teachingSection(dossier) {
+  // Labels only. The paths exist for the UI; a model given a path tends to
+  // read it out, and the reply should name the idea, not a URL.
   const topics = (dossier.relatedTopics || [])
-    .map((topic) => `- ${topic.label} (${topic.path})`)
+    .map((topic) => `- ${topic.label}`)
     .join('\n');
   const moves = (dossier.teachingMoves || []).map((move) => `- ${move}`).join('\n');
   return [
