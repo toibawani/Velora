@@ -84,10 +84,12 @@ Email auth works without any of this; Google is additive.
 
 ### Phone sign-in
 
-The sign-in screen offers **Email** and **Phone**. The phone panel sends a
-six-digit code by SMS and creates the account on first use; the code is also
-the confirmation. It is shown as a working form only when the project reports
-`external.phone: true`, and otherwise says the provider is off.
+Both **Sign in** and **Create account** offer **Email** and **Phone**. The phone
+panel takes a name (on create account), a number and a six-digit code sent by
+SMS; the code confirms the number and creates the account. If the number is
+already registered, the same code signs in instead. It is shown as a working
+form only when the project reports `external.phone: true`, and otherwise says
+the provider is off.
 
 To switch it on:
 

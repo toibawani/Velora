@@ -333,11 +333,12 @@ export function AuthProvider({ children }) {
    * Send a one-time code. Supabase creates the account on first use, which is
    * why the sign-in screen can also be the sign-up screen for a number.
    */
-  const sendPhoneCode = useCallback(async (phone) => {
-    const { error } = await supabase.auth.signInWithOtp({
-      phone,
-      options: { shouldCreateUser: true },
-    });
+  const sendPhoneCode = useCallback(async (phone, displayName) => {
+    const options = { shouldCreateUser: true };
+    // On the create-account screen the name is collected before the code, so it
+    // travels as signup metadata and the profiles trigger can use it.
+    if (displayName) options.data = { display_name: displayName };
+    const { error } = await supabase.auth.signInWithOtp({ phone, options });
     if (error) throw classifyOtp(error);
   }, []);
 
