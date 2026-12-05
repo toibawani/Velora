@@ -130,6 +130,31 @@ export async function pushProgress(events) {
   return rows.length;
 }
 
+/**
+ * One of four product events, no personal data.
+ *
+ * Best effort: an event that fails must never make the action it describes
+ * look failed, so the error is swallowed here and the action is not repeated.
+ * The table is insert-only for the account and has no select policy.
+ */
+export const EVENT_NAMES = [
+  'signup_completed',
+  'first_topic_completed',
+  'topic_completed',
+  'mind_message_sent',
+];
+
+export async function recordEvent(name, topicId) {
+  if (!backendEnabled || !EVENT_NAMES.includes(name)) return;
+  try {
+    const user_id = await currentUserId();
+    await supabase.from('events').insert({ user_id, name, topic_id: topicId || null });
+  } catch {
+    // Analytics is not the product. A failed insert changes nothing a reader can
+    // see, and retrying it is not worth a network call on a lesson close.
+  }
+}
+
 export async function submitExplanation(topicId, body) {
   requireBackend();
   if (!validateTopicId(topicId)) throw new BackendError('invalid', 'Unknown topic.');

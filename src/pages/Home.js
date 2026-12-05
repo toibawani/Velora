@@ -12,6 +12,7 @@ import { CURIOUS_TERMS } from '../data/dictionary';
 import { CLASSIC_GAMES } from '../screens/Games';
 import { PHYSICS_SIMULATIONS } from '../components/PhysicsSimulations';
 import { KEYS, readValue } from '../utils/storage';
+import { FLAGSHIP, isFieldLive } from '../config/flagship';
 import '../styles/home.css';
 
 const TOPICS = LEARN_FIELDS.reduce((total, field) => total + field.topicCount, 0);
@@ -147,18 +148,23 @@ export default function Home() {
       ) : (
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="eyebrow">A reference book</p>
-            <h1 id="hero-title">A reference book you can read slowly.</h1>
-            <p className="hero-sentence">
-              Long lessons, a dictionary that shows its sources, small simulations. It tells you
-              what isn&rsquo;t written yet.
-            </p>
+            <p className="eyebrow">Start here · {FLAGSHIP.kicker}</p>
+            <h1 id="hero-title">{FLAGSHIP.title}</h1>
+            <p className="hero-sentence">{FLAGSHIP.summary}</p>
             <div className="hero-actions">
-              <Link className="ui-btn ui-btn-primary" to="/learn">
-                Start reading
+              <Link className="ui-btn ui-btn-primary" to={FLAGSHIP.topicPath}>
+                Read the long read
+              </Link>
+              <Link className="ui-btn ui-btn-secondary" to={FLAGSHIP.simulationPath}>
+                Run the simulation
               </Link>
             </div>
-
+            <ol className="hero-steps">
+              <li>Read the piece, one level at a time.</li>
+              <li>Run its simulation and change one quantity.</li>
+              <li>Answer one reflection question in your notes.</li>
+              <li>Your place and progress save as you go.</li>
+            </ol>
           </div>
 
           {sample ? (
@@ -189,7 +195,9 @@ export default function Home() {
                 <FieldCover fieldId={field.id} label={field.label} />
                 <span className="field-tile-name">{field.label}</span>
                 <span className="field-tile-count">
-                  {field.writtenCount} written of {field.topicCount}
+                  {isFieldLive(field.id)
+                    ? `${field.writtenCount} written of ${field.topicCount}`
+                    : 'In development'}
                 </span>
               </Link>
             </li>

@@ -1264,6 +1264,23 @@ export const PHYSICS_SIMULATIONS = [
   { id: 'orbit', label: 'Orbital Mechanics', icon: Orbit },
 ];
 
+/**
+ * What each simulation leaves out. A simulation that does not say what it has
+ * simplified teaches the wrong lesson about how physics is done.
+ */
+const SIM_ASSUMPTIONS = {
+  newton:
+    'Assumes no friction or air resistance, constant mass, and a horizontal applied force. The numbers are exact for that model, not for a real object on a real surface.',
+  projectile:
+    'Assumes constant gravity, no air resistance, flat ground and a single point mass. A real projectile at this speed would lose range to drag.',
+  freefall:
+    'Assumes the same drop height and a spherical object; the air case uses a simple quadratic drag model with a fixed drag coefficient.',
+  waves:
+    'Assumes two point sources of equal frequency in a linear medium. Amplitude falls with distance, but no dispersion or reflection is modelled.',
+  orbit:
+    'Assumes two bodies only, with Newtonian gravity and a fixed central mass. Real orbits are perturbed by other bodies and, near a black hole, are not Newtonian at all.',
+};
+
 export default function PhysicsSimulations({ defaultSim = 'newton', onBack }) {
   const [activeTab, setActiveTab] = useState(defaultSim);
 
@@ -1305,6 +1322,10 @@ export default function PhysicsSimulations({ defaultSim = 'newton', onBack }) {
           );
         })}
       </div>
+
+      <p className="sims-assumptions" role="note">
+        <strong>What this model assumes.</strong> {SIM_ASSUMPTIONS[activeTab]}
+      </p>
 
       {/* Render Active Simulation */}
       <div className="sim-active-wrapper">

@@ -1,132 +1,106 @@
 import PropTypes from 'prop-types';
 import React from 'react';
-import { isOptedIn } from '../utils/siteAnalytics';
 import '../styles/Legal.css';
 
 /**
- * Privacy screen.
+ * Privacy.
  *
- * Every sentence here is checked against what the code does. The stored data
- * is localStorage. The only outbound requests are the GoatCounter beacon in
- * utils/siteAnalytics.js, which needs both an explicit opt-in and a configured
- * endpoint, and the progress and explanation calls in src/backend/api.js, which
- * cannot run until someone signs in on purpose. This deployment configures no
- * analytics endpoint, so the beacon cannot fire even when switched on.
+ * Each paragraph names something the code does today. There is no advertising
+ * script, no third-party analytics endpoint configured, and no sale of data.
+ * If that changes, this page changes in the same commit.
  */
-
-Privacy.propTypes = { setScreen: PropTypes.shape({ "setScreen": PropTypes.func }) };
+Privacy.propTypes = { setScreen: PropTypes.func };
 
 function Privacy({ setScreen }) {
-  const optedIn = isOptedIn();
-
   return (
     <div className="legal-screen">
       <nav className="legal-nav">
         <button className="legal-back" onClick={() => setScreen('settings')}>
-          Back to Settings
+          Back
         </button>
       </nav>
 
       <main className="legal-content">
         <div className="legal-inner">
           <h1>Privacy</h1>
-          <p className="legal-date">Last updated: 19 October 2026</p>
+          <p className="legal-date">Last updated: 5 December 2026</p>
 
           <section className="legal-section">
-            <h2>What stays here</h2>
+            <h2>What an account stores</h2>
             <p>
-              Your name, your notes, your saved lessons, your questions, your review schedule, your game
-              results and the minutes recorded against each topic are stored in
-              this browser&apos;s localStorage. They are not uploaded, signed in
-              or signed out. Clearing site data deletes them, and the only copy
-              is the one in Settings, which you make yourself.
+              An account holds your email address (used only to sign in and to send
+              confirmation and password-reset links), a display name you choose, and the
+              progress you record: which topic, which kind of activity, and the calendar
+              day. Mind conversations are stored against your account so they are on every
+              device you sign in from. Nothing else about you is asked for.
+            </p>
+            <p>
+              Your name is not shown to anyone else, and nothing here is used to train a
+              model. The messages you send to a Mind are sent to the model provider to
+              produce a reply and are not used by VELORA for anything else.
             </p>
           </section>
 
           <section className="legal-section">
-            <h2>What is sent, and only after you sign in</h2>
+            <h2>What stays in this browser</h2>
             <p>
-              An account is optional and lives in Settings. Nothing below happens
-              until you ask for a sign-in link and open it. Every lesson, game,
-              simulation and dictionary entry works without an account.
-            </p>
-            <p>Once you are signed in, three things can leave this browser:</p>
-            <ul>
-              <li>
-                progress events, as a topic, a kind and a calendar day: that a
-                topic&apos;s lesson was read, and on which day. No minutes, no
-                scores, no answers, no notes.
-              </li>
-              <li>
-                an explanation you write into the explain-it-back box and then
-                submit. It carries the topic it belongs to, so I can review it
-                before anyone else can read it. Submitting is its own button.
-              </li>
-              <li>
-                the email address you typed to receive the sign-in link. It is
-                the login. It is not used for anything else and there is no
-                newsletter.
-              </li>
-            </ul>
-            <p>
-              Everything else stays in the browser: notes, questions, study
-              minutes, review schedules, game results and the analytics on the
-              Learn screen. Signing out stops the sending immediately; the local
-              copy is untouched.
+              Notes, the next-up list, game results and theme choice are kept in this
+              browser under a key scoped to your account, so two accounts on one machine do
+              not see each other&rsquo;s. Clearing site data removes that copy. The database
+              copy of progress and Mind conversations is unaffected by clearing a browser.
             </p>
           </section>
 
           <section className="legal-section">
-            <h2>The one thing that can leave without an account</h2>
+            <h2>Four events, no personal data</h2>
             <p>
-              External analytics is a single opt-in switch in Settings. It is off by default. A beacon is
-              only sent when that switch is on <strong>and</strong> whoever
-              deployed this build has configured a GoatCounter address. In this
-              deployment the address is blank, so switching it on currently sends
-              nothing at all.
-            </p>
-            <p>When both conditions are met, the app sends:</p>
-            <ul>
-              <li>which screen you opened, by route name</li>
-              <li>which Atlas field or topic you selected, with its title and subject</li>
-              <li>which lesson you started or finished, with its title and subject</li>
-              <li>the id of a game you completed</li>
-              <li>the theme you chose</li>
-              <li>an aggregate count of return visits within seven days</li>
-            </ul>
-            <p>
-              There are no cookies, no fingerprinting, no advertising identifier
-              and no name attached to any of it. The numbers are aggregated by
-              GoatCounter, not by VELORA. Notes and questions are never sent: they
-              stay in this browser. An explanation is sent only when you press
-              submit on one, and only while signed in.
+              The app records four names to understand whether it is useful:
+              account created, first topic finished, a topic finished, and a Mind message
+              sent. An event carries the account id so a rate can be counted once per
+              person, and a topic id where one applies. It does not carry a name, an email
+              address, an IP address, a user agent or the content of a message. Events
+              cascade with the account when it is deleted.
             </p>
           </section>
 
           <section className="legal-section">
-            <h2>What the numbers cannot tell anyone</h2>
-            <p>Even when analytics is on, it cannot show:</p>
-            <ul>
-              <li>who you are, or whether two visits belong to the same person</li>
-              <li>what you read inside a lesson, or which parts you skipped</li>
-              <li>whether you understood a lesson, only that you reached its end</li>
-              <li>anything you typed: a name, a note, a question or an explanation</li>
-              <li>your location, your device model, or anything that could fingerprint you</li>
-              <li>what you do outside this app</li>
-            </ul>
+            <h2>What is not collected</h2>
             <p>
-              It also cannot tell whether you learned anything. Nothing in this
-              app measures understanding, and no score here claims to.
+              No advertising identifier, no fingerprinting, no location, no contact list,
+              no microphone or camera access. There is no third-party analytics service
+              configured in this deployment. There is no newsletter and no marketing email.
             </p>
           </section>
 
           <section className="legal-section">
-            <h2>Control</h2>
+            <h2>Who can read it</h2>
             <p>
-              External analytics is currently <strong>{optedIn ? 'on' : 'off'}</strong>{' '}
-              for this browser. You can change it in Settings. Turning it off
-              stops every beacon immediately. Nothing already sent can be linked
-              back to this device, because nothing identifying was ever sent.
+              Row level security on every table means a signed-in browser can only read
+              rows whose owner is its own verified account. The one server operation that
+              bypasses that rule is account deletion, and it only deletes the account whose
+              token it verified. The project owner can read the database through the
+              Supabase dashboard, as with any hosted service.
+            </p>
+          </section>
+
+          <section className="legal-section">
+            <h2>Deleting it</h2>
+            <p>
+              Me → Account → Delete account removes the user, the profile, the Mind
+              conversations, progress, notes and events by cascade. Deletion is immediate
+              and cannot be undone. If you want a copy first, export what you need before
+              deleting.
+            </p>
+          </section>
+
+          <section className="legal-section">
+            <h2>Contact</h2>
+            <p>
+              Questions about this page go to{' '}
+              <a href="https://github.com/toibawani/Velora/issues">
+                github.com/toibawani/Velora/issues
+              </a>
+              .
             </p>
           </section>
         </div>
