@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import PropTypes from 'prop-types';
 import { ArrowLeft, Search } from 'lucide-react';
-import { MINDS, WOMEN_COLLECTION } from '../minds/roster';
+import { MINDS, PLANNED_MINDS, WOMEN_COLLECTION } from '../minds/roster';
 import { listMindChats } from '../minds/chatStore';
 import { useAuth } from '../auth/AuthContext';
 import '../styles/Minds.css';
@@ -205,6 +205,10 @@ function MindsBrowse({ onOpen, onExit }) {
       <p className="minds-footnote">
         Each Mind is a reconstruction based on their writings and the historical record. Not the
         real person. Only lines from the verified list are quoted; everything else is paraphrase.
+        {' '}
+        {PLANNED_MINDS.length > 0
+          ? `${MINDS.length} are built; ${PLANNED_MINDS.length} more are on the roster, each waiting for a dossier.`
+          : null}
       </p>
     </main>
   );
