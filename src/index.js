@@ -2,8 +2,10 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { installChunkRecovery } from './utils/chunkRecovery';
 import { removeStaleServiceWorkers } from './utils/serviceWorkerCleanup';
-// Fonts live in index.css as @font-face rules over /public/fonts, self-hosted
-// so the CSP stays on 'self' and the build does not fetch from a foundry CDN.
+// Fonts are self-hosted so the CSP stays on 'self' and the build does not
+// fetch from a foundry CDN. Public Sans is the interface face; Newsreader stays
+// the heading and reading face.
+import '@fontsource-variable/public-sans';
 import './index.css';
 import './styles/design-tokens.css';
 import App from './App';

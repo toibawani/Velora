@@ -73,6 +73,23 @@ jobs:
       # the debt is how that debt grew: a test file could add a container
       # query or a conditional expectation and nothing said so.
       - run: npm run lint:all
+      # The dossiers and the roster are data, and a JSON typo is invisible to
+      # TypeScript and to the UI tests. This checks every live Mind against the
+      # schema, the death year and the quote rules.
+      - run: npm run minds:check
+      # Structural only: no provider key is available to a pull request, which
+      # is exactly why the live layer is a manual step. The script says so when
+      # it skips rather than implying voice quality was checked.
+      - run: npm run evals:minds -- --offline
+      # A key compiled into the browser bundle is a key that is already leaked.
+      # The build is the last place it can be caught before it is published.
+      - name: no server secret in the build output
+        run: |
+          found=$(grep -rIl -E 'sk-ant-|service_role' build/ || true)
+          if [ -n "$found" ]; then
+            echo "::error::secret marker found in build output: $found"
+            exit 1
+          fi
   layout:
     name: layout regression (real Chrome, built app)
     runs-on: ubuntu-latest

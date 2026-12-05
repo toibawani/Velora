@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import PropTypes from 'prop-types';
-import { ArrowLeft, Search } from 'lucide-react';
+import { ArrowLeftIcon as ArrowLeft, SearchIcon as Search } from '../components/MindIcons';
 import { MINDS, PLANNED_MINDS, WOMEN_COLLECTION } from '../minds/roster';
 import { listMindChats } from '../minds/chatStore';
 import { useAuth } from '../auth/AuthContext';

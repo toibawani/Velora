@@ -30,8 +30,8 @@ describe('pre-paint theme resolution', () => {
     expect(themeScript).toContain("localStorage.getItem('velora_theme_preference')");
   });
 
-  test('honours all three modes and guards against storage failures', () => {
-    expect(themeScript).toMatch(/stored === 'dark' \|\| stored === 'light' \? stored : 'auto'/);
+  test('honours all three modes, defaults to dark and guards against storage failures', () => {
+    expect(themeScript).toMatch(/stored === 'dark' \|\| stored === 'light' \? stored : 'dark'/);
     expect(themeScript).toContain("prefers-color-scheme: dark");
     expect(themeScript).toContain("setAttribute('data-theme'");
     expect(themeScript).toContain('catch');
