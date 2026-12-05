@@ -65,6 +65,7 @@ const ERROR_TEXT = {
   not_configured: 'Minds is not configured on this deployment yet.',
   unauthorized: 'Sign in to talk with a Mind.',
   unverified: 'Confirm your email address before talking with a Mind.',
+  forbidden_origin: 'This site is not allowed to talk to Minds from that address.',
   bad_request: 'That message could not be read.',
   unknown_mind: 'That Mind does not exist.',
   rate_limited: 'You have sent a lot of messages. Wait a few minutes and try again.',
@@ -126,7 +127,7 @@ async function main(req, res) {
     res.writeHead(405, headers(req, { Allow: 'POST, OPTIONS', 'Content-Type': 'application/json' }));
     return res.end(JSON.stringify({ error: 'Method not allowed' }));
   }
-  if (blockedOrigin(req)) return jsonError(req, res, 403, 'unauthorized');
+  if (blockedOrigin(req)) return jsonError(req, res, 403, 'forbidden_origin');
 
   const { user, reason } = await requireUser(req);
   if (reason === 'not_configured') return jsonError(req, res, 503, 'not_configured');

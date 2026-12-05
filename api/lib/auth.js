@@ -48,7 +48,12 @@ async function requireUser(req) {
   if (error || !data?.user) return { reason: 'invalid' };
 
   const user = data.user;
-  if (!user.email_confirmed_at && !user.confirmed_at) return { reason: 'unverified' };
+  // A phone account has no email at all, so checking only email_confirmed_at
+  // would lock out every reader who signed in with a number.
+  const confirmed = Boolean(
+    user.email_confirmed_at || user.confirmed_at || user.phone_confirmed_at
+  );
+  if (!confirmed) return { reason: 'unverified' };
   return { user };
 }
 
@@ -102,17 +107,32 @@ function rateLimit(req, userId, options = {}) {
 /**
  * Strict CORS.
  *
- * Production origin comes from MINDS_ALLOWED_ORIGIN on the host; localhost:3000
- * is allowed so the CRA dev server works. A request with no Origin header is
+ * Production origin comes from MINDS_ALLOWED_ORIGIN on the host. In
+ * development every loopback origin is allowed, on any port: CRA moves to 3002
+ * the moment 3000 is taken, and a hard-coded :3000 turned that into a 403 that
+ * looked exactly like a signed-out session. A request with no Origin header is
  * same-origin (or a server) and is let through, because browsers always send
  * Origin on a cross-site request and never in a form POST to its own page.
  */
 const LOCAL_ORIGINS = ['http://localhost:3000', 'http://127.0.0.1:3000'];
 
+const isLoopbackOrigin = (origin) => {
+  try {
+    const { protocol, hostname } = new URL(origin);
+    return (
+      (protocol === 'http:' || protocol === 'https:') &&
+      ['localhost', '127.0.0.1', '::1', '[::1]'].includes(hostname)
+    );
+  } catch {
+    return false;
+  }
+};
+
 function allowOrigin(origin) {
   if (!origin) return null;
   const configuredOrigin = process.env.MINDS_ALLOWED_ORIGIN;
   if (configuredOrigin && origin === configuredOrigin) return origin;
+  if (process.env.NODE_ENV !== 'production' && isLoopbackOrigin(origin)) return origin;
   if (LOCAL_ORIGINS.includes(origin)) return origin;
   return null;
 }
