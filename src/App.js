@@ -5,6 +5,7 @@ import AppShell from './components/AppShell';
 import ProtectedRoute from './components/ProtectedRoute';
 import Skeleton from './components/Skeleton';
 import { AuthProvider } from './auth/AuthContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { BASENAME } from './utils/basePath';
 
 const Landing = lazy(() => import('./pages/Landing'));
@@ -61,8 +62,12 @@ const Loading = () => (
 export default function App() {
   return (
     <ErrorBoundary>
-      <AuthProvider>
-        <BrowserRouter basename={BASENAME}>
+      {/* The provider was missing from the tree, so the Appearance control in
+          Settings had nothing to talk to and the OS theme was the only one the
+          app could show. */}
+      <ThemeProvider>
+        <AuthProvider>
+          <BrowserRouter basename={BASENAME}>
           <Suspense fallback={<Loading />}>
             <Routes>
               <Route path="/" element={<Landing />} />
@@ -113,8 +118,9 @@ export default function App() {
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
-        </BrowserRouter>
-      </AuthProvider>
+          </BrowserRouter>
+        </AuthProvider>
+      </ThemeProvider>
     </ErrorBoundary>
   );
 }

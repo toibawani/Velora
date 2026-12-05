@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import PropTypes from 'prop-types';
-import { MagnifyingGlass } from '@phosphor-icons/react';
+import { MagnifyingGlass, Moon, Sun } from '@phosphor-icons/react';
 import { DESTINATIONS } from '../navigation';
 import { useAuth } from '../auth/AuthContext';
 import MobileNav from './MobileNav';
@@ -10,6 +10,7 @@ import SyncBadge from './SyncBadge';
 import AuthControl from './AuthControl';
 import CommandPalette from './CommandPalette';
 import { startAccountSync } from '../backend/accountSync';
+import { useTheme } from '../context/ThemeContext';
 import '../styles/app-shell.css';
 
 function SidebarLink({ item }) {
@@ -36,6 +37,7 @@ const isMac = () =>
  */
 export default function AppShell() {
   const { user } = useAuth();
+  const { resolvedTheme, setTheme } = useTheme();
   const { pathname } = useLocation();
   const mainRef = useRef(null);
   const first = useRef(true);
@@ -123,6 +125,21 @@ export default function AppShell() {
               aria-label="Search Velora"
             >
               <MagnifyingGlass size={20} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="ui-icon-btn"
+              onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
+              aria-label={
+                resolvedTheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
+              }
+              title={resolvedTheme === 'dark' ? 'Light theme' : 'Dark theme'}
+            >
+              {resolvedTheme === 'dark' ? (
+                <Sun size={20} aria-hidden="true" />
+              ) : (
+                <Moon size={20} aria-hidden="true" />
+              )}
             </button>
             <AuthControl />
           </div>
