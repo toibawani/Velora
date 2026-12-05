@@ -40,7 +40,6 @@ import ShadowLearning from '../components/ShadowLearning';
 import SketchbookCard from '../components/SketchbookCard';
 import ExpertMode from '../components/ExpertMode';
 import LearningStories from '../components/LearningStories';
-import InstitutionalMode from '../components/InstitutionalMode';
 import '../styles/Learn.css';
 import LearningAnalytics from '../components/LearningAnalytics';
 import SelfReportedStyle from '../components/SelfReportedStyle';
@@ -699,11 +698,6 @@ function Learn({ setScreen, selectedSubject, setSelectedSubject, initialView = '
 
         <section className="learn-section">
           <SmartRevision selectedSubject={selectedSubject} />
-        </section>
-
-        {/* Institutional & Family Portal */}
-        <section className="learn-section">
-          <InstitutionalMode />
         </section>
 
       </main>
