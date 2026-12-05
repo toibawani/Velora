@@ -42,7 +42,8 @@
     "test:atlas-tap": "node scripts/atlasTapAudit.js",
     "test:levels": "node scripts/levelsVerify.js",
     "test:rls": "node scripts/rlsCheck.js",
-    "minds:check": "node scripts/check-minds.js"
+    "minds:check": "node scripts/check-minds.js",
+    "evals:minds": "node scripts/evals-minds.mjs"
   },
   "jest": {
     "moduleNameMapper": {
