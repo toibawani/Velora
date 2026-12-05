@@ -142,6 +142,15 @@ export function AuthProvider({ children }) {
    * is guarded in case the settings probe failed.
    */
   const [googleEnabled, setGoogleEnabled] = useState(null);
+  /**
+   * Whether the project has phone (SMS one-time code) sign-in switched on.
+   *
+   * A phone form that always fails is worse than one that explains why, so the
+   * screen reads this before it offers to send a code. null means the settings
+   * probe has not answered yet; the form is still usable, because a failed
+   * probe must not hide a working provider.
+   */
+  const [phoneEnabled, setPhoneEnabled] = useState(null);
 
   useEffect(() => {
     if (!backendEnabled) return undefined;
@@ -170,7 +179,10 @@ export function AuthProvider({ children }) {
     })
       .then((response) => (response.ok ? response.json() : null))
       .then((data) => {
-        if (data?.external) setGoogleEnabled(Boolean(data.external.google));
+        if (data?.external) {
+          setGoogleEnabled(Boolean(data.external.google));
+          setPhoneEnabled(Boolean(data.external.phone));
+        }
       })
       .catch(() => {
         // Unknown is not the same as disabled: keep the button and let the
@@ -199,7 +211,9 @@ export function AuthProvider({ children }) {
 
     const authUser = session.user;
     const fallbackName =
-      authUser.user_metadata?.display_name || authUser.email?.split('@')[0] || 'Reader';
+      authUser.user_metadata?.display_name ||
+      authUser.email?.split('@')[0] ||
+      (authUser.phone ? `Reader ${String(authUser.phone).slice(-4)}` : 'Reader');
     let displayName = fallbackName;
 
     if (backendEnabled) {
@@ -222,8 +236,13 @@ export function AuthProvider({ children }) {
     setUser({
       id: authUser.id,
       email: authUser.email || null,
+      phone: authUser.phone || null,
       displayName,
-      emailVerified: Boolean(authUser.email_confirmed_at || authUser.confirmed_at),
+      // A phone account never has an email to confirm; phone_confirmed_at is
+      // the equivalent proof, set by the same verifyOtp call that signs in.
+      emailVerified: Boolean(
+        authUser.email_confirmed_at || authUser.confirmed_at || authUser.phone_confirmed_at
+      ),
     });
     saveProfile(displayName);
   }, []);
@@ -285,6 +304,53 @@ export function AuthProvider({ children }) {
     });
     if (error) throw classify(error);
   }, []);
+
+  /** A code is a password that expires; these are its failure messages. */
+  const classifyOtp = (error) => {
+    if (process.env.NODE_ENV !== 'production' && error) console.error('[auth] otp', error);
+    const status = error?.status;
+    const code = String(error?.code || '');
+    const message = String(error?.message || '');
+    if (status === 429 || /rate limit/i.test(message)) {
+      return new AuthError(AUTH_ERROR.RATE_LIMITED, 'Too many codes. Wait a minute and try again.');
+    }
+    if (/expired/i.test(`${code} ${message}`)) {
+      return new AuthError(AUTH_ERROR.BAD_CREDENTIALS, 'That code expired. Send a new one.');
+    }
+    if (/phone.*(disabled|not enabled)|unsupported provider/i.test(message)) {
+      return new AuthError(
+        AUTH_ERROR.PROVIDER_DISABLED,
+        'Phone sign-in is not enabled for this site yet.'
+      );
+    }
+    if (/invalid|token/i.test(message)) {
+      return new AuthError(AUTH_ERROR.BAD_CREDENTIALS, 'That code is not right.');
+    }
+    return new AuthError(AUTH_ERROR.UNKNOWN, 'That did not work. Try again.');
+  };
+
+  /**
+   * Send a one-time code. Supabase creates the account on first use, which is
+   * why the sign-in screen can also be the sign-up screen for a number.
+   */
+  const sendPhoneCode = useCallback(async (phone) => {
+    const { error } = await supabase.auth.signInWithOtp({
+      phone,
+      options: { shouldCreateUser: true },
+    });
+    if (error) throw classifyOtp(error);
+  }, []);
+
+  const verifyPhoneCode = useCallback(
+    async (phone, token) => {
+      const { data, error } = await supabase.auth.verifyOtp({ phone, token, type: 'sms' });
+      if (error) throw classifyOtp(error);
+      // Hydrate before the caller navigates, or the protected route can see the
+      // old (signed-out) user and bounce straight back to this form.
+      if (data?.session) await hydrate(data.session);
+    },
+    [hydrate]
+  );
 
   const signIn = useCallback(async ({ email, password }) => {
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
@@ -397,11 +463,14 @@ export function AuthProvider({ children }) {
       backendEnabled,
       backendReachable,
       googleEnabled,
+      phoneEnabled,
       projectHost: supabaseProjectHost,
       signUp,
       resendVerification,
       signIn,
       signInWithGoogle,
+      sendPhoneCode,
+      verifyPhoneCode,
       signOut,
       requestPasswordReset,
       updatePassword,
@@ -413,10 +482,13 @@ export function AuthProvider({ children }) {
       ready,
       backendReachable,
       googleEnabled,
+      phoneEnabled,
       signUp,
       resendVerification,
       signIn,
       signInWithGoogle,
+      sendPhoneCode,
+      verifyPhoneCode,
       signOut,
       requestPasswordReset,
       updatePassword,

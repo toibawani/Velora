@@ -25,6 +25,7 @@ export default function Field({
   hint,
   reveal = false,
   inputRef,
+  inputMode,
   disabled = false,
   required = true,
 }) {
@@ -47,6 +48,7 @@ export default function Field({
           onChange={(event) => onChange(event.target.value)}
           onBlur={onBlur}
           autoComplete={autoComplete}
+          inputMode={inputMode}
           aria-invalid={Boolean(error)}
           aria-describedby={describedBy}
           disabled={disabled}
@@ -91,6 +93,7 @@ Field.propTypes = {
   hint: PropTypes.string,
   reveal: PropTypes.bool,
   inputRef: PropTypes.oneOfType([PropTypes.func, PropTypes.shape({ current: PropTypes.any })]),
+  inputMode: PropTypes.string,
   disabled: PropTypes.bool,
   required: PropTypes.bool,
 };

@@ -82,6 +82,27 @@ A signed-in reader who opens `/login` or `/signup` is sent to `/home`.
 
 Email auth works without any of this; Google is additive.
 
+### Phone sign-in
+
+The sign-in screen offers **Email** and **Phone**. The phone panel sends a
+six-digit code by SMS and creates the account on first use; the code is also
+the confirmation. It is shown as a working form only when the project reports
+`external.phone: true`, and otherwise says the provider is off.
+
+To switch it on:
+
+1. Supabase → Authentication → Providers → **Phone** → Enable.
+2. Choose Twilio (or MessageBird/Vonage/Textlocal) and enter the Account SID,
+   Auth Token and either a Message Service SID or a sender number.
+3. Leave phone confirmations on — the code is the confirmation.
+4. On a Twilio trial, add the test number under Verified Caller IDs: trial
+   accounts only text numbers they have verified.
+
+Every code is a paid SMS. Supabase rate-limits sends per hour, and the form
+adds a 60-second resend cooldown. Numbers must be E.164 (`+14155550123`); the
+form rejects anything else before a request leaves the browser. No environment
+variable is involved — the credentials live in Supabase.
+
 ### Confirmation links and phones
 
 The confirmation and reset links are built from the address the app is open
