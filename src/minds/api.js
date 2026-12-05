@@ -33,7 +33,7 @@ const LOCAL_TEXT = {
 };
 
 export async function streamMindReply(
-  { slug, message, history = [], summary = '' },
+  { slug, message, history = [], summary = '', idempotencyKey = '' },
   { onMeta, onDelta, onDone, onError, signal } = {}
 ) {
   let token = '';
@@ -54,6 +54,9 @@ export async function streamMindReply(
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${token}`,
+        // One key per message, reused by a retry. The server dedups per user so
+        // a slow double-click cannot spend two model calls or store two turns.
+        ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {}),
       },
       body: JSON.stringify({
         slug,
@@ -74,7 +77,9 @@ export async function streamMindReply(
     let text =
       status === 401
         ? LOCAL_TEXT.session
-        : status === 429
+        : status === 409
+          ? 'That message is already being answered.'
+          : status === 429
           ? 'You have sent a lot of messages. Wait a few minutes and try again.'
           : status === 503
             ? 'Minds is not available on this deployment yet.'

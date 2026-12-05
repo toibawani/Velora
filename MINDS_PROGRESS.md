@@ -43,12 +43,29 @@ The three flagships are Einstein (scientist), Plato (philosopher) and Woolf
 (writer). Newton and Darwin were already in the roster and were brought up to
 the v2 schema so the shelf stays coherent.
 
+## Cost ceilings and request safety
+
+`MINDS_DAILY_CAP` (default 100) and `MINDS_HOURLY_CAP` (default 20) are checked
+before any model call. They are in-memory and therefore per serverless
+instance, so they are a soft ceiling; a shared store is the honest upgrade and
+needs approval before it is added. Each message also carries an
+`Idempotency-Key`, so a retry or double-click is one call, not two.
+
+Provider calls now have a 15 s first-byte timeout and a 90 s stream deadline,
+retry up to twice with full jitter before the first streamed byte, respect
+`Retry-After`, and never retry after text has started. The tests for all of this
+are in `src/server/minds.test.js`.
+
 ## Evals
 
 `npm run evals:minds -- --offline` runs structural checks with no network:
 schema, cutoff matches the death year, twenty unique openers, sourced quotes,
 no posthumous material in the prompt, and retrieval returning a relevant
 section.
+
+`npm run evals:minds -- --offline` was run on 5 December 2026: five dossiers
+passed schema, cutoff, opener, quote and retrieval checks. The live layer has
+still not been run in this working copy.
 
 `npm run evals:minds -- --live` runs fifteen probes per flagship against the
 configured model. It checks quotation provenance against the verified list,

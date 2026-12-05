@@ -98,6 +98,69 @@ function errorFromEvent(event) {
 }
 
 /**
+ * Timing and retry policy. One place, because a timeout that lives in three
+ * files is a timeout nobody can reason about.
+ *
+ *   FIRST_BYTE_MS  how long the provider may take before it has sent headers.
+ *   TOTAL_MS       the whole stream, once headers arrived.
+ *   MAX_RETRIES    two extra attempts, and only before a byte of text is sent.
+ *
+ * A retry after streaming started would duplicate text at the client, so it is
+ * never done. Only 429, 529, 5xx and network failures retry; every other 4xx is
+ * a request the provider will refuse again just as fast.
+ */
+const FIRST_BYTE_MS = 15000;
+const TOTAL_MS = 90000;
+const MAX_RETRIES = 2;
+const RETRY_BASE_MS = 500;
+
+const RETRYABLE_STATUS = new Set([429, 529, 500, 502, 503, 504]);
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** Full jitter: uniform between 0 and the exponential ceiling. */
+function backoff(attempt, retryAfterHeader) {
+  const retryAfter = Number(retryAfterHeader);
+  if (Number.isFinite(retryAfter) && retryAfter > 0) {
+    return Math.min(retryAfter * 1000, 20000);
+  }
+  const ceiling = RETRY_BASE_MS * 2 ** attempt;
+  return Math.floor(Math.random() * ceiling);
+}
+
+/**
+ * One attempt to open the stream. Resolves with the response, or with a status
+ * when the failure is of a kind that may be retried. The caller decides.
+ */
+async function openStream(request, signal) {
+  const controller = new AbortController();
+  const forward = () => controller.abort();
+  if (signal) {
+    if (signal.aborted) controller.abort();
+    else signal.addEventListener('abort', forward);
+  }
+  const timer = setTimeout(() => controller.abort(), FIRST_BYTE_MS);
+  try {
+    const upstream = await fetch(request.url, {
+      method: 'POST',
+      headers: request.headers,
+      body: JSON.stringify(request.body),
+      signal: controller.signal,
+    });
+    return { upstream, controller, forward };
+  } catch (error) {
+    const timedOut = !signal?.aborted;
+    return {
+      failure: { status: signal?.aborted ? 499 : timedOut ? 504 : 502, retryable: !signal?.aborted },
+      controller,
+      forward,
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
  * Stream a reply. Calls onDelta(text) for each chunk. Resolves with
  * { ok, status } — never with provider error text.
  */
@@ -110,19 +173,43 @@ async function streamChat({ system, messages, maxTokens, signal, onDelta }) {
     stream: true,
   });
 
-  const upstream = await fetch(request.url, {
-    method: 'POST',
-    headers: request.headers,
-    body: JSON.stringify(request.body),
-    signal,
-  });
+  let opened;
+  for (let attempt = 0; ; attempt += 1) {
+    // The endpoint aborted because the reader closed the tab: stop immediately,
+    // without retrying a request nobody is waiting for.
+    if (signal?.aborted) return { ok: false, status: 499 };
 
-  if (!upstream.ok || !upstream.body) {
-    const detail = await upstream.text().catch(() => '');
-    // Server log only; the client gets a sanitized message from the endpoint.
-    console.error('[minds] upstream error', upstream.status, detail.slice(0, 400));
-    return { ok: false, status: upstream.status };
+    opened = await openStream(request, signal);
+
+    if (opened.upstream) {
+      const upstream = opened.upstream;
+      if (upstream.ok && upstream.body) break;
+      const detail = await upstream.text().catch(() => '');
+      console.error('[minds] upstream error', upstream.status, detail.slice(0, 400));
+      const retryable = RETRYABLE_STATUS.has(upstream.status) && attempt < MAX_RETRIES;
+      if (!retryable) {
+        signal?.removeEventListener?.('abort', opened.forward);
+        return { ok: false, status: upstream.status };
+      }
+      const wait = backoff(attempt, upstream.headers?.get?.('retry-after'));
+      signal?.removeEventListener?.('abort', opened.forward);
+      await sleep(wait);
+      continue;
+    }
+
+    const failure = opened.failure;
+    signal?.removeEventListener?.('abort', opened.forward);
+    if (!failure.retryable || attempt >= MAX_RETRIES) {
+      return { ok: false, status: failure.status };
+    }
+    await sleep(backoff(attempt));
   }
+
+  const upstream = opened.upstream;
+  const controller = opened.controller;
+  // From here on the client has (or will get) real text; a retry would duplicate
+  // it, so the only remaining timeout is the overall stream deadline.
+  const total = setTimeout(() => controller.abort(), TOTAL_MS);
 
   const reader = upstream.body.getReader();
   const decoder = new TextDecoder();
@@ -161,6 +248,9 @@ async function streamChat({ system, messages, maxTokens, signal, onDelta }) {
     if (signal?.aborted) return { ok: false, status: 499 };
     console.error('[minds] stream read failed', error?.message || error);
     return { ok: false, status: 502 };
+  } finally {
+    clearTimeout(total);
+    signal?.removeEventListener?.('abort', opened.forward);
   }
 }
 
@@ -174,11 +264,22 @@ async function completeText({ system, messages, maxTokens }) {
     stream: false,
   });
 
-  const upstream = await fetch(request.url, {
-    method: 'POST',
-    headers: request.headers,
-    body: JSON.stringify(request.body),
-  });
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), FIRST_BYTE_MS);
+  let upstream;
+  try {
+    upstream = await fetch(request.url, {
+      method: 'POST',
+      headers: request.headers,
+      body: JSON.stringify(request.body),
+      signal: controller.signal,
+    });
+  } catch (error) {
+    console.error('[minds] summary request failed', error?.message || error);
+    return '';
+  } finally {
+    clearTimeout(timer);
+  }
   if (!upstream.ok) {
     const detail = await upstream.text().catch(() => '');
     console.error('[minds] summary upstream error', upstream.status, detail.slice(0, 300));

@@ -1,6 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
-import { ArrowLeft, ChevronDown, Send, Square, Trash2 } from 'lucide-react';
+import {
+  ArrowLeftIcon as ArrowLeft,
+  ChevronDownIcon as ChevronDown,
+  SendIcon as Send,
+  StopIcon as Square,
+  TrashIcon as Trash2,
+} from '../components/MindIcons';
 import { Link } from 'react-router-dom';
 import { streamMindReply, MindsApiError } from '../minds/api';
 import {
@@ -12,6 +18,7 @@ import {
   MAX_STORED_MESSAGES,
 } from '../minds/chatStore';
 import { useAuth } from '../auth/AuthContext';
+import { recordEvent } from '../backend/api';
 import '../styles/Minds.css';
 
 /**
@@ -441,7 +448,7 @@ function MindChat({ mind, onBack }) {
   }, []);
 
   const run = useCallback(
-    (content, history) => {
+    (content, history, idempotencyKey) => {
       setStreaming(true);
       setStreamError(null);
       setFailed(null);
@@ -451,7 +458,13 @@ function MindChat({ mind, onBack }) {
       let assembled = '';
 
       streamMindReply(
-        { slug: mind.slug, message: content, history, summary: summaryRef.current },
+        {
+          slug: mind.slug,
+          message: content,
+          history,
+          summary: summaryRef.current,
+          idempotencyKey,
+        },
         {
           signal: controller.signal,
           onMeta: (meta) => {
@@ -466,7 +479,10 @@ function MindChat({ mind, onBack }) {
             assembled += delta;
             patchAssistant({ content: assembled });
           },
-          onDone: () => patchAssistant({ pending: false }),
+          onDone: () => {
+            patchAssistant({ pending: false });
+            recordEvent('mind_message_sent');
+          },
           onError: (err) => {
             const message =
               err instanceof MindsApiError ? err.message : 'Something went wrong. Try again.';
@@ -476,8 +492,8 @@ function MindChat({ mind, onBack }) {
             } else {
               patchAssistant({ pending: false, error: true });
             }
-            setStreamError(message);
-            setFailed({ content, history });
+            setStreamError({ message, code: err instanceof MindsApiError ? err.code : '' });
+            setFailed({ content, history, idempotencyKey });
             setStreaming(false);
           },
         }
@@ -510,7 +526,11 @@ function MindChat({ mind, onBack }) {
       const userMsg = { role: 'user', content, ts: Date.now() };
       const assistantMsg = { role: 'assistant', content: '', pending: true, ts: Date.now() };
       setMessages((prev) => [...prev, userMsg, assistantMsg].slice(-MAX_STORED_MESSAGES));
-      run(content, history);
+      const idempotencyKey =
+        typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+          ? crypto.randomUUID()
+          : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      run(content, history, idempotencyKey);
     },
     [input, messages, run, streaming]
   );
@@ -524,7 +544,9 @@ function MindChat({ mind, onBack }) {
       next.push({ role: 'assistant', content: '', pending: true, ts: Date.now() });
       return next;
     });
-    run(failed.content, failed.history);
+    // A retry reuses the original key: the server can drop a duplicate instead
+    // of spending a second model call on the same message.
+    run(failed.content, failed.history, failed.idempotencyKey);
   }, [failed, run, streaming]);
 
   const stop = useCallback(() => {
@@ -568,6 +590,12 @@ function MindChat({ mind, onBack }) {
               {mind.domain ? ` · ${mind.domain}` : ''}
             </p>
             <p className="minds-room-line">{dossier?.epithet || mind.tagline}</p>
+            {/* Permanent, not hidden behind the disclosure: every reply screen
+                says this before the first token arrives. */}
+            <p className="minds-room-recon-label">
+              An AI reconstruction built from their writings — not the real person, and not
+              their words.
+            </p>
           </div>
         </div>
 
@@ -681,12 +709,26 @@ function MindChat({ mind, onBack }) {
 
             {streamError && (
               <div className="minds-stream-error" role="status">
-                <p>{streamError}</p>
-                {failed && (
+                <p>{streamError.message}</p>
+                {streamError.code === 'unverified' ? (
+                  <p>
+                    <Link className="minds-retry" to="/verify-email">
+                      Confirm your email
+                    </Link>
+                  </p>
+                ) : null}
+                {streamError.code === 'unauthorized' ? (
+                  <p>
+                    <Link className="minds-retry" to="/login">
+                      Sign in again
+                    </Link>
+                  </p>
+                ) : null}
+                {failed && streamError.code !== 'unauthorized' ? (
                   <button type="button" className="minds-retry" onClick={retry}>
                     Try again
                   </button>
-                )}
+                ) : null}
               </div>
             )}
             <div ref={listEndRef} />

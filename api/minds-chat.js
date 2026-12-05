@@ -25,8 +25,16 @@ const path = require('path');
 const { pathToFileURL } = require('url');
 const { z } = require('zod');
 const { buildChunks, bm25Search, SECTION_BOOSTS } = require('./lib/retrieval');
-const { requireUser, rateLimit, corsHeaders, blockedOrigin } = require('./lib/auth');
+const {
+  requireUser,
+  rateLimit,
+  costCap,
+  claimIdempotency,
+  corsHeaders,
+  blockedOrigin,
+} = require('./lib/auth');
 const { getConfig } = require('./lib/config');
+const { beginRequest } = require('./lib/log');
 const { streamChat, completeText } = require('./lib/model');
 const {
   buildSystemPrompt,
@@ -63,13 +71,15 @@ const requestSchema = z.object({
 
 const ERROR_TEXT = {
   not_configured: 'Minds is not configured on this deployment yet.',
-  unauthorized: 'Sign in to talk with a Mind.',
+  unauthorized: 'Your session ended. Sign in again to keep talking.',
   unverified: 'Confirm your email address before talking with a Mind.',
-  forbidden_origin: 'This site is not allowed to talk to Minds from that address.',
+  forbidden_origin:
+    'Minds is not configured to accept requests from this address. This is a deployment setting, not a problem with your account.',
   bad_request: 'That message could not be read.',
   unknown_mind: 'That Mind does not exist.',
   rate_limited: 'You have sent a lot of messages. Wait a few minutes and try again.',
   busy: 'The Mind is not answering right now. Try again in a moment.',
+  duplicate: 'That message is already being answered.',
   misconfigured: 'Minds is misconfigured on this deployment.',
   upstream: 'The Mind could not answer just now. Your message was not lost — try again.',
   stream: 'The connection dropped mid-answer. Try again.',
@@ -144,6 +154,16 @@ async function main(req, res) {
     });
   }
 
+  // Daily and hourly ceilings. Checked before a token is spent, and separate
+  // from the burst limiter because they answer a different question: not "is
+  // this too fast" but "has this account had its share today".
+  const cap = costCap(user.id);
+  if (cap.limited) {
+    return jsonError(req, res, 429, 'rate_limited', {
+      'Retry-After': String(cap.retryAfter),
+    });
+  }
+
   let body = req.body;
   if (typeof body === 'string') {
     try {
@@ -155,6 +175,14 @@ async function main(req, res) {
   const parsed = requestSchema.safeParse(body);
   if (!parsed.success) return jsonError(req, res, 400, 'bad_request');
   const { slug, message, history, summary } = parsed.data;
+
+  const idempotencyKey = String(req.headers['idempotency-key'] || '').trim();
+  if (idempotencyKey && !/^[\w:.-]{8,128}$/.test(idempotencyKey)) {
+    return jsonError(req, res, 400, 'bad_request');
+  }
+  if (!claimIdempotency(user.id, idempotencyKey)) {
+    return jsonError(req, res, 409, 'duplicate');
+  }
 
   const roster = await loadRoster();
   const mind = roster.find((entry) => entry.slug === slug);
@@ -190,8 +218,19 @@ async function main(req, res) {
     'Content-Type': 'text/event-stream; charset=utf-8',
     'Cache-Control': 'no-cache, no-transform',
     Connection: 'keep-alive',
+    // nginx and some serverless proxies buffer a response until it is large
+    // enough or finished; this header and the comment heartbeats below are
+    // what keep a slow first token from looking like a dead connection.
     'X-Accel-Buffering': 'no',
   }));
+
+  // A comment line is valid SSE and is ignored by EventSource. One every 15s
+  // keeps proxies and mobile networks from closing an idle stream while the
+  // model is still thinking.
+  const heartbeat = setInterval(() => {
+    if (!res.writableEnded) res.write(': keep-alive\n\n');
+  }, 15000);
+  if (typeof heartbeat.unref === 'function') heartbeat.unref();
 
   send(res, {
     type: 'meta',
@@ -207,13 +246,18 @@ async function main(req, res) {
   req.on('close', abort);
   req.on('aborted', abort);
 
-  const result = await streamChat({
-    system,
-    messages,
-    maxTokens: config.maxOutputTokens,
-    signal: controller.signal,
-    onDelta: (text) => send(res, { type: 'delta', text }),
-  });
+  let result;
+  try {
+    result = await streamChat({
+      system,
+      messages,
+      maxTokens: config.maxOutputTokens,
+      signal: controller.signal,
+      onDelta: (text) => send(res, { type: 'delta', text }),
+    });
+  } finally {
+    clearInterval(heartbeat);
+  }
 
   if (result.ok) {
     send(res, { type: 'done' });
@@ -228,10 +272,14 @@ async function main(req, res) {
 }
 
 module.exports = async function handler(req, res) {
+  const request = beginRequest(req, '/api/minds-chat');
+  res.setHeader('X-Request-Id', request.id);
   try {
     await main(req, res);
+    request.done(res.statusCode || 200);
   } catch (error) {
     console.error('[minds] unhandled', error?.message || error);
+    request.fail(error);
     if (!res.headersSent) {
       jsonError(req, res, 500, 'upstream');
     } else if (!res.writableEnded) {

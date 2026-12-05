@@ -19,6 +19,7 @@
 
 const { createClient } = require('@supabase/supabase-js');
 const { requireUser, corsHeaders, blockedOrigin } = require('./lib/auth');
+const { beginRequest } = require('./lib/log');
 
 const json = (res, status, body, extra = {}) => {
   res.writeHead(status, {
@@ -32,6 +33,10 @@ const json = (res, status, body, extra = {}) => {
 };
 
 module.exports = async function handler(req, res) {
+  const request = beginRequest(req, '/api/delete-account');
+  res.setHeader('X-Request-Id', request.id);
+  res.on('finish', () => request.done(res.statusCode || 200));
+
   if (req.method === 'OPTIONS') {
     res.writeHead(204, corsHeaders(req));
     return res.end();
