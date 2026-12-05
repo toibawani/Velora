@@ -62,6 +62,8 @@ export default function SignUp() {
       const messages = {
         [AUTH_ERROR.RATE_LIMITED]: 'Too many attempts. Wait a minute and try again.',
         [AUTH_ERROR.NETWORK]: 'Could not reach the sign-in service. Try again.',
+        [AUTH_ERROR.PROVIDER_DISABLED]:
+          'Google sign-in is not enabled for this site. Use your email and password.',
       };
       setFormError(messages[error?.code] || 'That account could not be created. Try again.');
     } finally {

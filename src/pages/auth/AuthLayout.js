@@ -14,7 +14,7 @@ import '../../styles/Auth.css';
  * page under the reader's hands.
  */
 export default function AuthLayout({ title, description, children, footer, onGoogle }) {
-  const { backendReachable, projectHost } = useAuth();
+  const { backendReachable, projectHost, googleEnabled } = useAuth();
 
   return (
     <main className="auth-page">
@@ -32,7 +32,12 @@ export default function AuthLayout({ title, description, children, footer, onGoo
           </p>
         ) : null}
         {children}
-        {onGoogle ? (
+        {onGoogle && googleEnabled === false ? (
+          <p className="auth-note" role="status">
+            Google sign-in is not enabled for this site. Use your email and password.
+          </p>
+        ) : null}
+        {onGoogle && googleEnabled !== false ? (
           <>
             <div className="auth-divide" aria-hidden="true">
               or

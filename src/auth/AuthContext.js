@@ -32,6 +32,7 @@ export const AUTH_ERROR = {
   UNVERIFIED: 'unverified',
   RATE_LIMITED: 'rate_limited',
   NETWORK: 'network',
+  PROVIDER_DISABLED: 'provider_disabled',
   UNKNOWN: 'unknown',
 };
 
@@ -103,6 +104,16 @@ export function AuthProvider({ children }) {
    * signed in and offline must not be locked out of their own notes.
    */
   const [backendReachable, setBackendReachable] = useState(null);
+  /**
+   * Whether the project has Google OAuth switched on.
+   *
+   * null until the settings call answers. This matters because signInWithOAuth
+   * leaves the app as a full-page redirect: if the provider is disabled, the
+   * reader is dropped on a raw Supabase JSON error with no way back. The
+   * button is hidden when the answer is a definite no, and the provider call
+   * is guarded in case the settings probe failed.
+   */
+  const [googleEnabled, setGoogleEnabled] = useState(null);
 
   useEffect(() => {
     if (!backendEnabled) return undefined;
@@ -114,6 +125,29 @@ export function AuthProvider({ children }) {
     })
       .then((response) => setBackendReachable(response.ok))
       .catch(() => setBackendReachable(false))
+      .finally(() => clearTimeout(timer));
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!backendEnabled) return undefined;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+    fetch(`${process.env.REACT_APP_SUPABASE_URL}/auth/v1/settings`, {
+      signal: controller.signal,
+      headers: { apikey: process.env.REACT_APP_SUPABASE_ANON_KEY },
+    })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        if (data?.external) setGoogleEnabled(Boolean(data.external.google));
+      })
+      .catch(() => {
+        // Unknown is not the same as disabled: keep the button and let the
+        // provider answer. The guard below still catches a definite no.
+      })
       .finally(() => clearTimeout(timer));
     return () => {
       clearTimeout(timer);
@@ -233,6 +267,12 @@ export function AuthProvider({ children }) {
   }, []);
 
   const signInWithGoogle = useCallback(async (next) => {
+    if (googleEnabled === false) {
+      throw new AuthError(
+        AUTH_ERROR.PROVIDER_DISABLED,
+        'Google sign-in is not enabled for this project. Use your email and password.'
+      );
+    }
     const redirect = next && next.startsWith('/') && !next.startsWith('//') ? next : '/home';
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
@@ -243,7 +283,7 @@ export function AuthProvider({ children }) {
     });
     if (error) throw classify(error);
     return redirect;
-  }, []);
+  }, [googleEnabled]);
 
   const signOut = useCallback(async () => {
     if (backendEnabled) {
@@ -328,6 +368,7 @@ export function AuthProvider({ children }) {
       ready,
       backendEnabled,
       backendReachable,
+      googleEnabled,
       projectHost: supabaseProjectHost,
       signUp,
       resendVerification,
@@ -343,6 +384,7 @@ export function AuthProvider({ children }) {
       user,
       ready,
       backendReachable,
+      googleEnabled,
       signUp,
       resendVerification,
       signIn,

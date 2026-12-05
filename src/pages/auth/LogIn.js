@@ -75,6 +75,8 @@ export default function LogIn() {
           ? 'Too many attempts. Wait a minute and try again.'
           : error?.code === AUTH_ERROR.NETWORK
           ? 'Could not reach the sign-in service. Try again.'
+          : error?.code === AUTH_ERROR.PROVIDER_DISABLED
+          ? 'Google sign-in is not enabled for this site. Use your email and password.'
           : 'Email or password is wrong.'
       );
     } finally {
