@@ -82,6 +82,35 @@ A signed-in reader who opens `/login` or `/signup` is sent to `/home`.
 
 Email auth works without any of this; Google is additive.
 
+### When Google sign-in lands on a JSON error
+
+If **Continue with Google** leaves the app and shows a page containing:
+
+```json
+{"code":400,"error_code":"validation_failed","msg":"Unsupported provider: provider is not enabled"}
+```
+
+the project has the Google provider switched off. The message comes from
+Supabase, not from Velora: `signInWithOAuth` is a full-page redirect, so the app
+never gets a chance to catch the error. Check it directly:
+
+```bash
+curl -s "$REACT_APP_SUPABASE_URL/auth/v1/settings" \
+  -H "apikey: $REACT_APP_SUPABASE_ANON_KEY" | grep -o '"google":[a-z]*'
+```
+
+`"google":false` confirms it. Turn it on with the five steps above; the client
+id and secret must both be present before the provider can be enabled. Until
+then, create the account with email and password — that provider is on by
+default. The app now hides the Google button when the settings call reports the
+provider is off, and refuses the redirect if the button is reached anyway, so
+the raw JSON page should no longer be reachable from this UI.
+
+A `401 {"message":"Invalid API key"}` from that same URL is a different
+problem: the anon key in `.env` does not belong to the project in
+`REACT_APP_SUPABASE_URL`. Copy the key from Project Settings → API in the same
+project, restart `npm run dev`, and check that the two values agree.
+
 ## Behaviour you should know
 
 - **No backend configured.** With either `REACT_APP_` variable unset the app
