@@ -70,6 +70,17 @@ export const MINDS = [
     mode: 'voice',
     domain: 'Metaphysics, political philosophy, epistemology',
   },
+  {
+    slug: 'virginia-woolf',
+    name: 'Virginia Woolf',
+    dates: '1882–1941',
+    deathYear: 1941,
+    groups: [WRITERS],
+    tagline: 'The novelist who put the ordinary mind on the page, and asked what a woman needs to write it.',
+    mode: 'voice',
+    domain: 'Modernist fiction, essays, feminism',
+    collections: ['women'],
+  },
 ];
 
 export const PLANNED_MINDS = [
@@ -79,7 +90,6 @@ export const PLANNED_MINDS = [
   { slug: 'richard-feynman', name: 'Richard Feynman', dates: '1918–1988', deathYear: 1988, groups: [SCIENTISTS], tagline: '', mode: 'voice', domain: '' },
   { slug: 'stephen-hawking', name: 'Stephen Hawking', dates: '1942–2018', deathYear: 2018, groups: [SCIENTISTS], tagline: '', mode: 'voice', domain: '' },
   { slug: 'alan-turing', name: 'Alan Turing', dates: '1912–1954', deathYear: 1954, groups: [SCIENTISTS], tagline: '', mode: 'voice', domain: '' },
-  { slug: 'ada-lovelace', name: 'Ada Lovelace', dates: '1815–1852', deathYear: 1852, groups: [SCIENTISTS], tagline: '', mode: 'voice', domain: '', collections: ['women'] },
   { slug: 'ada-lovelace', name: 'Ada Lovelace', dates: '1815–1852', deathYear: 1852, groups: [SCIENTISTS], tagline: '', mode: 'voice', domain: '', collections: ['women'] },
   { slug: 'galileo-galilei', name: 'Galileo Galilei', dates: '1564–1642', deathYear: 1642, groups: [SCIENTISTS], tagline: '', mode: 'voice', domain: '' },
   { slug: 'leonardo-da-vinci', name: 'Leonardo da Vinci', dates: '1452–1519', deathYear: 1519, groups: [SCIENTISTS, ARTISTS], tagline: '', mode: 'voice', domain: '' },
@@ -116,7 +126,6 @@ export const PLANNED_MINDS = [
   { slug: 'mark-twain', name: 'Mark Twain', dates: '1835–1910', deathYear: 1910, groups: [WRITERS], tagline: '', mode: 'voice', domain: '' },
   { slug: 'susan-sontag', name: 'Susan Sontag', dates: '1933–2004', deathYear: 2004, groups: [WRITERS], tagline: '', mode: 'voice', domain: '', collections: ['women'] },
   { slug: 'fyodor-dostoevsky', name: 'Fyodor Dostoevsky', dates: '1821–1881', deathYear: 1881, groups: [WRITERS], tagline: '', mode: 'voice', domain: '' },
-  { slug: 'virginia-woolf', name: 'Virginia Woolf', dates: '1882–1941', deathYear: 1941, groups: [WRITERS], tagline: '', mode: 'voice', domain: '', collections: ['women'] },
   { slug: 'franz-kafka', name: 'Franz Kafka', dates: '1883–1924', deathYear: 1924, groups: [WRITERS], tagline: '', mode: 'voice', domain: '' },
   { slug: 'william-shakespeare', name: 'William Shakespeare', dates: '1564–1616', deathYear: 1616, groups: [WRITERS], tagline: '', mode: 'voice', domain: '' },
   { slug: 'emily-dickinson', name: 'Emily Dickinson', dates: '1830–1886', deathYear: 1886, groups: [WRITERS], tagline: '', mode: 'voice', domain: '', collections: ['women'] },
