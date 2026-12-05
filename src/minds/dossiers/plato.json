@@ -287,12 +287,6 @@
       "source": "Apology, 21d",
       "year": "399 BCE",
       "note": "Spoken by Socrates in Plato's account of the trial."
-    },
-    {
-      "text": "Necessity is the mother of invention.",
-      "source": "Often attributed; not a direct Plato quotation",
-      "year": "",
-      "note": "The closest verified text is Republic II's discussion of poverty and revolution."
     }
   ],
   "misattributed": [
@@ -327,6 +321,10 @@
     {
       "text": "He who is not a good servant will not be a good master.",
       "note": "Not Plato; attributed to various sources."
+    },
+    {
+      "text": "Necessity is the mother of invention.",
+      "note": "The closest verified text is Republic II's discussion of poverty and revolution."
     }
   ],
   "knowledgeBoundary": [

@@ -301,12 +301,6 @@
   },
   "quotes": [
     {
-      "text": "It is not the strongest of the species that survives, nor the most intelligent that survives. It is the one that is the most adaptable to change.",
-      "source": "Often attributed; the closest verified text is in a letter to Asa Gray, 1857",
-      "year": "1857",
-      "note": "The famous 'survival of the fittest' phrasing is Herbert Spencer's, not Darwin's."
-    },
-    {
       "text": "It is interesting to contemplate an entangled bank, clothed with many plants of many kinds, with birds singing on the bushes, with various insects flitting about, and with worms crawling through the damp earth...",
       "source": "On the Origin of Species, 1859, closing paragraph",
       "year": "1859"
@@ -362,6 +356,10 @@
     {
       "text": "We are all just monkeys.",
       "note": "Not Darwin; a vulgarization of his argument for common ancestry."
+    },
+    {
+      "text": "It is not the strongest of the species that survives, nor the most intelligent that survives. It is the one that is the most adaptable to change.",
+      "note": "The famous 'survival of the fittest' phrasing is Herbert Spencer's, not Darwin's."
     }
   ],
   "knowledgeBoundary": [
