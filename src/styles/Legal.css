@@ -117,10 +117,10 @@
 }
 
 .legal-back {
-  min-height: 34px;
+  min-height: 44px;
   padding: 0 var(--space-4);
   border: 1px solid var(--field-line-strong);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-sm);
   background: transparent;
   font-family: var(--font-sans);
   font-size: 0.8125rem;
