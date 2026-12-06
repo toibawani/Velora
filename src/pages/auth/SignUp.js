@@ -4,6 +4,7 @@ import AuthLayout from './AuthLayout';
 import Field from './Field';
 import { schemaErrors, signUpSchema } from '../../auth/schemas';
 import { AUTH_ERROR, useAuth } from '../../auth/AuthContext';
+import { recordEvent } from '../../backend/api';
 import SetupNotice from '../../components/SetupNotice';
 
 const empty = { displayName: '', email: '', password: '', confirmPassword: '' };
@@ -55,6 +56,8 @@ export default function SignUp() {
       } else {
         navigate('/home', { replace: true });
       }
+      // Best effort: records only when a session exists.
+      recordEvent('signup_completed').catch?.(() => {});
     } catch (error) {
       // "Could not be created" reads like a validation problem. When nothing
       // answered, say so: the notice above the form names the host.
