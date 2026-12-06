@@ -44,7 +44,19 @@ async function requireUser(req) {
   const token = bearer(req);
   if (!token) return { reason: 'missing' };
 
-  const { data, error } = await supabase.auth.getUser(token);
+  // A stalled Supabase call must not hold the request open. Fail closed after
+  // 5s rather than letting the caller hang.
+  let result;
+  try {
+    result = await Promise.race([
+      supabase.auth.getUser(token),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 5000)),
+    ]);
+  } catch (e) {
+    if (String(e?.message) === 'timeout') return { reason: 'timeout' };
+    return { reason: 'invalid' };
+  }
+  const { data, error } = result || {};
   if (error || !data?.user) return { reason: 'invalid' };
 
   const user = data.user;

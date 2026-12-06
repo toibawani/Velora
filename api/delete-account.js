@@ -53,7 +53,7 @@ module.exports = async function handler(req, res) {
   // Who first, then what: a caller is told it is not signed in before it is
   // told anything about how this deployment is configured.
   const { user, reason } = await requireUser(req);
-  if (reason === 'not_configured') {
+  if (reason === 'not_configured' || reason === 'timeout') {
     return json(res, 503, { error: 'Account deletion is not configured on this deployment.' });
   }
   if (!user) {

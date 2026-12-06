@@ -81,6 +81,7 @@ const ERROR_TEXT = {
   busy: 'The Mind is not answering right now. Try again in a moment.',
   duplicate: 'That message is already being answered.',
   misconfigured: 'Minds is misconfigured on this deployment.',
+  timeout: 'The sign-in service took too long to answer. Try again.',
   upstream: 'The Mind could not answer just now. Your message was not lost — try again.',
   stream: 'The connection dropped mid-answer. Try again.',
 };
@@ -141,6 +142,7 @@ async function main(req, res) {
 
   const { user, reason } = await requireUser(req);
   if (reason === 'not_configured') return jsonError(req, res, 503, 'not_configured');
+  if (reason === 'timeout') return jsonError(req, res, 503, 'timeout');
   if (reason === 'unverified') return jsonError(req, res, 403, 'unverified');
   if (!user) return jsonError(req, res, 401, 'unauthorized');
 
