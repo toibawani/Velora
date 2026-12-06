@@ -1,6 +1,21 @@
 import { backendEnabled, supabase } from './supabaseClient';
 
 const logged = new Set();
+const missingTables = new Set();
+
+/** True once this session has seen the table missing; callers skip the request. */
+export function tableMissing(name) {
+  return missingTables.has(name);
+}
+
+export function markTableMissing(name) {
+  missingTables.add(name);
+}
+
+export function _resetSyncCache() {
+  logged.clear();
+  missingTables.clear();
+}
 
 export function logOnce(key, message) {
   if (logged.has(key)) return;
@@ -22,6 +37,7 @@ export function isMissingTableError(err) {
 const handleErr = (table, err) => {
   if (!err) return false;
   if (isMissingTableError(err)) {
+    markTableMissing(table);
     logOnce(`missing:${table}`, `[dataSync] ${table} table unavailable; using local cache.`);
     return true;
   }
@@ -32,6 +48,7 @@ const handleErr = (table, err) => {
 // ---- Notes ----
 export async function pushNote(userId, note) {
   if (!backendEnabled || !supabase || !userId || !note) return;
+  if (tableMissing('topic_notes')) return;
   try {
     const { error } = await supabase.from('topic_notes').upsert({
       id: note.id.startsWith('note-') ? undefined : note.id,
@@ -49,6 +66,7 @@ export async function pushNote(userId, note) {
 
 export async function deleteNote(userId, id) {
   if (!backendEnabled || !supabase || !userId || !id) return;
+  if (tableMissing('topic_notes')) return;
   try {
     const { error } = await supabase.from('topic_notes').delete().eq('id', id).eq('user_id', userId);
     if (error) handleErr('topic_notes', error);
@@ -59,6 +77,7 @@ export async function deleteNote(userId, id) {
 
 export async function pullNotes(userId) {
   if (!backendEnabled || !supabase || !userId) return null;
+  if (tableMissing('topic_notes')) return null;
   try {
     const { data, error } = await supabase
       .from('topic_notes')
@@ -82,6 +101,7 @@ export async function pullNotes(userId) {
 // ---- Next up ----
 export async function pushTask(userId, task) {
   if (!backendEnabled || !supabase || !userId || !task) return;
+  if (tableMissing('next_up')) return;
   try {
     const { error } = await supabase.from('next_up').upsert({
       id: task.id && !task.id.startsWith('t-') ? task.id : undefined,
@@ -99,6 +119,7 @@ export async function pushTask(userId, task) {
 
 export async function deleteTask(userId, id) {
   if (!backendEnabled || !supabase || !userId || !id) return;
+  if (tableMissing('next_up')) return;
   try {
     const { error } = await supabase.from('next_up').delete().eq('id', id).eq('user_id', userId);
     if (error) handleErr('next_up', error);
@@ -109,6 +130,7 @@ export async function deleteTask(userId, id) {
 
 export async function pullTasks(userId) {
   if (!backendEnabled || !supabase || !userId) return null;
+  if (tableMissing('next_up')) return null;
   try {
     const { data, error } = await supabase
       .from('next_up')
@@ -133,6 +155,7 @@ export async function pullTasks(userId) {
 // ---- Game results ----
 export async function pushGameResult(userId, gameId, record) {
   if (!backendEnabled || !supabase || !userId || !gameId || !record) return;
+  if (tableMissing('game_results')) return;
   try {
     const { error } = await supabase.from('game_results').insert({
       user_id: userId,
@@ -148,6 +171,7 @@ export async function pushGameResult(userId, gameId, record) {
 
 export async function pullGameResults(userId) {
   if (!backendEnabled || !supabase || !userId) return null;
+  if (tableMissing('game_results')) return null;
   try {
     const { data, error } = await supabase
       .from('game_results')

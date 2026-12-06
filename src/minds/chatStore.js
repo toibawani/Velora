@@ -1,6 +1,6 @@
 import { backendEnabled, supabase } from '../backend/supabaseClient';
 import { chatMessageSchema } from '../auth/schemas';
-import { isMissingTableError, logOnce } from '../backend/dataSync';
+import { isMissingTableError, logOnce, markTableMissing, tableMissing } from '../backend/dataSync';
 
 /**
  * One conversation per account per Mind, in mind_chats — with a local cache
@@ -81,6 +81,7 @@ function writeLocal(slug, messages) {
 
 export async function loadMindChat(slug, userId) {
   if (!backendEnabled || !userId) return readLocal(slug);
+  if (tableMissing('mind_chats')) return readLocal(slug);
 
   const { data, error } = await supabase
     .from('mind_chats')
@@ -90,6 +91,7 @@ export async function loadMindChat(slug, userId) {
 
   if (error) {
     if (isMissingTableError(error)) {
+      markTableMissing('mind_chats');
       logOnce('mind_chats', '[minds] mind_chats table unavailable; history disabled.');
       return readLocal(slug);
     }
@@ -112,7 +114,7 @@ export async function saveMindChat(slug, userId, messages) {
   // survives a failed write.
   writeLocal(slug, messages);
 
-  if (!backendEnabled || !userId) return;
+  if (!backendEnabled || !userId || tableMissing('mind_chats')) return;
 
   const { error } = await supabase.from('mind_chats').upsert(
     {
@@ -125,6 +127,7 @@ export async function saveMindChat(slug, userId, messages) {
   );
   if (error) {
     if (isMissingTableError(error)) {
+      markTableMissing('mind_chats');
       logOnce('mind_chats', '[minds] mind_chats table unavailable; history disabled.');
     } else if (process.env.NODE_ENV !== 'production') {
       console.error('[minds] save failed', error);
@@ -140,10 +143,11 @@ export async function clearMindChat(slug, userId) {
       // Nothing to do.
     }
   }
-  if (!backendEnabled || !userId) return;
+  if (!backendEnabled || !userId || tableMissing('mind_chats')) return;
   const { error } = await supabase.from('mind_chats').delete().eq('mind_slug', slug);
   if (error) {
     if (isMissingTableError(error)) {
+      markTableMissing('mind_chats');
       logOnce('mind_chats', '[minds] mind_chats table unavailable; history disabled.');
     } else if (process.env.NODE_ENV !== 'production') {
       console.error('[minds] clear failed', error);
@@ -168,7 +172,7 @@ export async function listMindChats(userId) {
     return { slug, messages, updatedAt: last?.ts || 0 };
   });
 
-  if (!backendEnabled || !userId) {
+  if (!backendEnabled || !userId || tableMissing('mind_chats')) {
     return localEntries.sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 6);
   }
 
@@ -180,6 +184,7 @@ export async function listMindChats(userId) {
 
   if (error) {
     if (isMissingTableError(error)) {
+      markTableMissing('mind_chats');
       logOnce('mind_chats', '[minds] mind_chats table unavailable; history disabled.');
     }
     return localEntries.sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 6);
