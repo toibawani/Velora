@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import { MagnifyingGlass, Moon, Sun } from '@phosphor-icons/react';
 import { DESTINATIONS } from '../navigation';
@@ -98,6 +98,10 @@ export default function AppShell() {
           ))}
         </nav>
         <div className="ui-sidebar-foot">
+          <Link to="/practice" className="ui-foot-link">Practice</Link>
+          <Link to="/me/progress" className="ui-foot-link">Progress</Link>
+          <Link to="/me/notes" className="ui-foot-link">Notes</Link>
+          <Link to="/me/settings" className="ui-foot-link">Settings</Link>
           <SyncBadge />
         </div>
       </aside>

@@ -7,7 +7,7 @@ import CommandPalette from './CommandPalette';
 import KeyboardHelp from './KeyboardHelp';
 import MobileNav from './MobileNav';
 import UniverseBuilder from './UniverseBuilder';
-import { SCREENS } from '../navigation';
+import { MOBILE_DESTINATIONS } from '../navigation';
 
 /*
  * A modal the keyboard cannot leave is a trap the user can only escape by
@@ -93,8 +93,8 @@ describe('mobile bottom bar', () => {
       </MemoryRouter>
     );
     const bar = screen.getByRole('navigation', { name: /mobile navigation/i });
-    expect(within(bar).getAllByRole('link')).toHaveLength(SCREENS.length);
-    SCREENS.forEach((screen) => {
+    expect(within(bar).getAllByRole('link')).toHaveLength(MOBILE_DESTINATIONS.length);
+    MOBILE_DESTINATIONS.forEach((screen) => {
       expect(within(bar).getByRole('link', { name: new RegExp(`^${screen.label}$`, 'i') })).toBeVisible();
     });
     expect((await axe(container)).violations).toEqual([]);
