@@ -38,5 +38,4 @@ walk.js
 # artefacts written by the layout audit when a check fails (CI uploads them)
 audit-artifacts/
 
-# visual review output
-docs/screenshots/
+
