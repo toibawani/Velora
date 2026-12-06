@@ -58,11 +58,11 @@ const main = async () => {
   const BASE = basePath();
 
   await page.goto(`${url}${BASE}/learn`, { waitUntil: 'domcontentloaded' });
-  await page.waitForSelector('.ui-tile', { timeout: 20000 });
+  await page.waitForSelector('.learn-index-row, .ui-tile', { timeout: 20000 });
   const fields = await page.evaluate(() =>
-    [...document.querySelectorAll('.ui-tile')].map((tile) => ({
+    [...document.querySelectorAll('.learn-index-row, .ui-tile')].map((tile) => ({
       href: tile.getAttribute('href'),
-      claim: tile.innerText.match(/(\d+)\s+topics?\s+written/i)?.[1] || null,
+      claim: tile.getAttribute('data-written-count') || tile.innerText.match(/(\d+)\s+topics?\s+written/i)?.[1] || null,
     }))
   );
 

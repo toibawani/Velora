@@ -61,9 +61,9 @@ const main = async () => {
   const BASE = basePath();
 
   await page.goto(`${url}${BASE}/learn`, { waitUntil: 'domcontentloaded' });
-  await page.waitForSelector('.ui-tile', { timeout: 20000 });
+  await page.waitForSelector('.learn-index-row, .ui-tile', { timeout: 20000 });
   const fields = await page.evaluate(() =>
-    [...document.querySelectorAll('.ui-tile')].map((tile) => tile.getAttribute('href')).filter(Boolean)
+    [...document.querySelectorAll('.learn-index-row, .ui-tile')].map((tile) => tile.getAttribute('href')).filter(Boolean)
   );
   if (fields.length !== 6) failures.push({ reason: `expected 6 fields, found ${fields.length}` });
 

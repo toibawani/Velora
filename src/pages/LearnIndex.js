@@ -81,7 +81,13 @@ export default function LearnIndex() {
           <ul className="learn-index-list">
             {LEARN_FIELDS.map((field, index) => (
               <li key={field.id}>
-                <Link to={`/learn/${field.id}`} className="learn-index-row">
+                <Link
+                  to={`/learn/${field.id}`}
+                  className="learn-index-row"
+                  data-field-id={field.id}
+                  data-written-count={field.writtenCount}
+                  data-topic-count={field.topicCount}
+                >
                   <span className="learn-index-num">{String(index + 1).padStart(2, '0')}</span>
                   <span className="learn-index-body">
                     <span className="learn-index-name">{field.label}</span>
