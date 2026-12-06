@@ -812,6 +812,7 @@
 .puzzle-deck-select,
 .quiz-deck-select {
   max-width: 100%;
+  min-height: 44px;
 }
 
 .puzzle-deck-count,

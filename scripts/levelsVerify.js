@@ -9,6 +9,7 @@ const path = require('path');
 const http = require('http');
 
 const puppeteer = require('puppeteer-core');
+const { installFixture } = require('./lib/fixtureBackend');
 
 const ROOT = path.join(__dirname, '..', 'build');
 const PORT = Number(process.env.PORT || 4179);
@@ -55,6 +56,7 @@ const main = async () => {
   const url = `http://127.0.0.1:${server.address().port}`;
   const browser = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--no-sandbox'] });
   const page = await browser.newPage();
+  if (process.env.VELORA_FIXTURE === '1') await installFixture(page, { mode: process.env.VELORA_FIXTURE_MODE || 'signed-in' });
   await page.setViewport({ width: 1440, height: 900 });
   const errors = [];
   page.on('pageerror', (err) => errors.push(String(err.message || err)));

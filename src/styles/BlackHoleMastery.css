@@ -132,7 +132,7 @@
   min-height: 44px;
   padding: 0 var(--space-4) !important;
   border: 1px solid var(--border-default) !important;
-  border-radius: var(--radius-full) !important;
+  border-radius: 4px !important;
   background: var(--bg-elevated) !important;
   color: var(--text-primary) !important;
   font-family: var(--font-sans) !important;
@@ -513,7 +513,7 @@
   min-height: 44px;
   padding: 0 var(--space-4) !important;
   border: 1px solid var(--border-default) !important;
-  border-radius: var(--radius-full) !important;
+  border-radius: 4px !important;
   background: var(--bg-elevated) !important;
   color: var(--text-primary) !important;
   font-family: var(--font-sans) !important;
@@ -532,7 +532,7 @@
   min-height: 44px;
   padding: 0 var(--space-4) !important;
   border: 1px dashed var(--border-default) !important;
-  border-radius: var(--radius-full) !important;
+  border-radius: 4px !important;
   background: transparent !important;
   color: var(--text-secondary) !important;
   font-family: var(--font-sans) !important;

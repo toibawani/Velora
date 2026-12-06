@@ -57,10 +57,10 @@ jobs:
       - run: CI=true npx react-scripts test --watchAll=false --coverage
       - run: npm run build
         env:
-          # Public by design, and empty when the secrets are unset: the build
-          # then produces the signed-out app with no network path at all.
-          REACT_APP_SUPABASE_URL: ${{ secrets.REACT_APP_SUPABASE_URL }}
-          REACT_APP_SUPABASE_ANON_KEY: ${{ secrets.REACT_APP_SUPABASE_ANON_KEY }}
+          # Dummy, public values: the browser audits intercept this origin.
+          # Nothing here is a secret and this build is never uploaded.
+          REACT_APP_SUPABASE_URL: https://ci-fixture.supabase.co
+          REACT_APP_SUPABASE_ANON_KEY: ci-fixture-anon-key
       # Token contrast is a pure-node gate, so it belongs with the no-browser
       # checks. It reads the real values out of design-tokens.css, composites
       # translucent roles over the ground they sit on, and fails on anything
@@ -93,6 +93,13 @@ jobs:
   layout:
     name: layout regression (real Chrome, built app)
     runs-on: ubuntu-latest
+    # No repository secrets and no account: the app is built against a dummy
+    # Supabase origin, and scripts/lib/fixtureBackend.js answers that origin in
+    # the browser. The build output lives only in this job.
+    env:
+      VELORA_FIXTURE: '1'
+      REACT_APP_SUPABASE_URL: https://ci-fixture.supabase.co
+      REACT_APP_SUPABASE_ANON_KEY: ci-fixture-anon-key
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -102,10 +109,10 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          # Public by design, and empty when the secrets are unset: the build
-          # then produces the signed-out app with no network path at all.
-          REACT_APP_SUPABASE_URL: ${{ secrets.REACT_APP_SUPABASE_URL }}
-          REACT_APP_SUPABASE_ANON_KEY: ${{ secrets.REACT_APP_SUPABASE_ANON_KEY }}
+          # Dummy, public values: the browser audits intercept this origin.
+          # Nothing here is a secret and this build is never uploaded.
+          REACT_APP_SUPABASE_URL: https://ci-fixture.supabase.co
+          REACT_APP_SUPABASE_ANON_KEY: ci-fixture-anon-key
       # Every audit below drives real Chrome. If the runner image ever stops
       # shipping it, fail here with a clear message naming where it looked,
       # rather than four jobs later with "No Chrome found".
@@ -113,7 +120,8 @@ jobs:
         run: node scripts/chrome.js
       # jsdom has no layout engine, so element-geometry regressions are invisible
       # to Jest. This drives the built output in real Chrome at 1440 and 375,
-      # signs in through the real form and walks every screen.
+      # with a fixture session installed before the app loads, and walks every
+      # screen.
       - run: npm run test:layout
       - uses: actions/upload-artifact@v4
         if: failure()
@@ -138,6 +146,10 @@ jobs:
   atlas:
     name: atlas coverage (real Chrome, built app)
     runs-on: ubuntu-latest
+    env:
+      VELORA_FIXTURE: '1'
+      REACT_APP_SUPABASE_URL: https://ci-fixture.supabase.co
+      REACT_APP_SUPABASE_ANON_KEY: ci-fixture-anon-key
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -147,10 +159,10 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          # Public by design, and empty when the secrets are unset: the build
-          # then produces the signed-out app with no network path at all.
-          REACT_APP_SUPABASE_URL: ${{ secrets.REACT_APP_SUPABASE_URL }}
-          REACT_APP_SUPABASE_ANON_KEY: ${{ secrets.REACT_APP_SUPABASE_ANON_KEY }}
+          # Dummy, public values: the browser audits intercept this origin.
+          # Nothing here is a secret and this build is never uploaded.
+          REACT_APP_SUPABASE_URL: https://ci-fixture.supabase.co
+          REACT_APP_SUPABASE_ANON_KEY: ci-fixture-anon-key
       # Same reason as the layout job: this one is about the browser, not the app.
       - name: locate a browser
         run: node scripts/chrome.js

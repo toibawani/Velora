@@ -268,7 +268,7 @@
 .ui-chip {
   font-family: var(--font-sans);
   font-size: 0.8125rem;
-  min-height: 32px;
+  min-height: 44px;
   padding: 0 var(--space-3);
   border: 1px solid var(--border-default);
   border-radius: 4px;
@@ -481,8 +481,8 @@ button.ui-row:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border: 1px solid var(--border-default);
   border-radius: 4px;
   background: transparent;
@@ -492,12 +492,14 @@ button.ui-row:hover {
 
 .ui-inline-form {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
   margin: var(--space-6) 0 var(--space-8);
   max-width: 560px;
 }
 .ui-inline-form input {
-  flex: 1;
+  flex: 1 1 12rem;
+  min-width: 0;
   min-height: 44px;
   padding: 0 var(--space-3);
   border: 1px solid var(--border-default);
@@ -506,6 +508,9 @@ button.ui-row:hover {
   color: var(--text-primary);
   font-family: var(--font-sans);
   font-size: 1rem;
+}
+.ui-inline-form .ui-btn {
+  flex: 0 0 auto;
 }
 
 /* ------------------------------------------------------------------ stats --- */
@@ -605,6 +610,7 @@ button.ui-row:hover {
 .ui-prevnext-link {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   gap: var(--space-2);
   color: var(--text-primary);
   text-decoration: none;
@@ -870,6 +876,8 @@ button.ui-row:hover {
 
 .ui-topbar-wordmark {
   display: none;
+  min-height: 44px;
+  align-items: center;
   font-family: var(--font-display);
   font-weight: 500;
   font-size: var(--text-20);
@@ -948,8 +956,8 @@ button.ui-row:hover {
 }
 
 .ui-avatar {
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
   border: 0;
   background: var(--tint-sand);
@@ -1060,7 +1068,7 @@ button.ui-row:hover {
   }
 
   .ui-topbar-wordmark {
-    display: inline-block;
+    display: inline-flex;
   }
 
   .ui-search-trigger {
@@ -1152,4 +1160,34 @@ button.ui-row:hover {
   .learn-index-meta {
     grid-column: 2;
   }
+}
+
+
+/* Theme control: three segments, each a full tap target. */
+.theme-toggle {
+  display: inline-flex;
+  gap: var(--space-1);
+  padding: 2px;
+  border: 1px solid var(--border-default);
+  border-radius: 4px;
+}
+.theme-toggle-segment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+.theme-toggle-segment[aria-pressed='true'] {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
 }

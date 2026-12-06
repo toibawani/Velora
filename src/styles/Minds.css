@@ -27,8 +27,9 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 44px;
   margin: 0 0 20px;
-  padding: 4px 0;
+  padding: 0;
   border: 0;
   background: none;
   color: var(--ink-2);
@@ -110,6 +111,7 @@
 }
 .minds-search input {
   flex: 1;
+  min-height: 44px;
   border: 0;
   background: none;
   outline: none;
@@ -133,7 +135,9 @@
 .minds-tab {
   flex: 0 0 auto;
   white-space: nowrap;
-  padding: 10px 0;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 6px;
   margin-bottom: -1px;
   border: 0;
   border-bottom: 2px solid transparent;
@@ -399,8 +403,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
   background: none;
@@ -619,7 +623,8 @@
   align-items: center;
   gap: 6px;
   width: 100%;
-  padding: 12px 0;
+  min-height: 44px;
+  padding: 0;
   border: 0;
   background: none;
   font-family: var(--font-sans);
@@ -766,9 +771,11 @@
 }
 
 .minds-starter-more {
-  display: inline-block;
-  margin-top: 14px;
-  padding: 4px 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 0;
   border: 0;
   background: none;
   font-family: var(--font-sans);

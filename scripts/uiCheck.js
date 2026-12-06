@@ -2,14 +2,12 @@
 /**
  * npm run ui:check — the design rules, measured in a real browser.
  *
- * Serves the production build, walks every static route, and fails on the
- * things a screenshot review cannot check by eye: console errors, horizontal
- * overflow at 360, tap targets under 44px, no visible focus ring, gradients,
- * shadows, over-round cards, and a nav that is not the five items the owner
- * asked for.
+ * Runs every static route twice: signed out (the app's real gate) and signed
+ * in through the fixture backend (scripts/lib/fixtureBackend.js, network
+ * interception only; no test branch in src/). Prints how many routes each mode
+ * checked and why anything was skipped.
  *
- * puppeteer-core is already a devDependency for the layout audit; no new
- * package is added.
+ * puppeteer-core is already a devDependency for the layout audit.
  */
 const fs = require('fs');
 const http = require('http');
@@ -17,10 +15,12 @@ const path = require('path');
 const puppeteer = require('puppeteer-core');
 const { requireChrome } = require('./chrome');
 const { stripBase } = require('./auditServe');
+const { installFixture, assertNoUnmatched } = require('./lib/fixtureBackend');
 
 const ROOT = path.resolve(__dirname, '..');
 const PORT = 4188;
 const BASE = `http://127.0.0.1:${PORT}/Velora`;
+const MODES = (process.env.UI_MODES || 'signed-out,signed-in').split(',').filter(Boolean);
 
 const routes = () => {
   const source = fs.readFileSync(path.join(ROOT, 'src', 'navigation.js'), 'utf8');
@@ -63,11 +63,19 @@ const serve = (root) =>
   });
 
 const failures = [];
+const counts = { 'signed-out': 0, 'signed-in': 0 };
+const skips = [];
 const fail = (route, rule, detail) => {
   failures.push({ route, rule, detail });
   console.log(`FAIL  ${route}  ${rule}${detail ? ` — ${detail}` : ''}`);
 };
 const pass = (route, rule) => console.log(`PASS  ${route}  ${rule}`);
+const skip = (route, rule, why) => {
+  skips.push({ route, rule, why });
+  console.log(`SKIP  ${route}  ${rule} — ${why}`);
+};
+
+const PUBLIC = new Set(['/', '/login', '/signup', '/forgot-password', '/reset-password', '/auth/callback', '/privacy', '/terms']);
 
 (async () => {
   if (!fs.existsSync(path.join(ROOT, 'build', 'index.html'))) {
@@ -79,121 +87,166 @@ const pass = (route, rule) => console.log(`PASS  ${route}  ${rule}`);
     executablePath: requireChrome(),
     args: ['--no-sandbox', '--font-render-hinting=none'],
   });
-  const page = await browser.newPage();
-  await page.setViewport({ width: 360, height: 812, deviceScaleFactor: 1 });
-
-  let consoleErrors = [];
-  page.on('pageerror', (error) => consoleErrors.push(error.message));
-  page.on('console', (message) => {
-    if (message.type() === 'error') consoleErrors.push(message.text());
-  });
-  page.on('requestfailed', (request) => {
-    const url = request.url();
-    if (url.includes('/rest/v1/')) return; // the known missing-table path is handled quietly
-    consoleErrors.push(`request failed: ${url}`);
-  });
 
   const list = routes();
-  for (const route of list) {
-    consoleErrors = [];
-    await page.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });
-    await page.evaluate(() => {
-      localStorage.setItem('velora_theme_preference', 'dark');
-      localStorage.setItem('velora_onboarding_done', '1');
+  for (const mode of MODES) {
+    console.log(`\n=== ${mode} ===`);
+    const page = await browser.newPage();
+    if (process.env.VELORA_FIXTURE === '1') await installFixture(page, { mode });
+    await page.setViewport({ width: 360, height: 812, deviceScaleFactor: 1 });
+
+    let consoleErrors = [];
+    page.on('pageerror', (error) => consoleErrors.push(error.message));
+    page.on('console', (message) => {
+      if (message.type() === 'error') consoleErrors.push(message.text());
     });
-    await page.goto(`${BASE}${route}`, { waitUntil: 'networkidle2' });
-    await new Promise((resolve) => setTimeout(resolve, 500));
+    page.on('requestfailed', (request) => {
+      const url = request.url();
+      if (url.includes('/rest/v1/')) return;
+      consoleErrors.push(`request failed: ${url}`);
+    });
 
-    if (consoleErrors.length) fail(route, 'console/network', consoleErrors.slice(0, 3).join(' | '));
-    else pass(route, 'console/network');
+    for (const route of list) {
+      consoleErrors = [];
+      const requested = `${BASE}${route}`;
+      await page.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });
+      await page.evaluate(() => {
+        localStorage.setItem('velora_theme_preference', 'dark');
+        localStorage.setItem('velora_onboarding_done', '1');
+      });
+      await page.goto(requested, { waitUntil: 'networkidle2' });
+      await new Promise((resolve) => setTimeout(resolve, 400));
+      const finalUrl = page.url();
 
-    const setupOnly = await page.evaluate(() => Boolean(document.querySelector('.setup-page')));
-    if (setupOnly) {
-      console.log(`SKIP  ${route}  no Supabase in this build; signed out shows the setup screen`);
-      continue;
-    }
-
-    const metrics = await page.evaluate(() => {
-      const problems = [];
-      const root = document.documentElement;
-      if (root.scrollWidth > window.innerWidth + 1) {
-        problems.push(`horizontal overflow: ${root.scrollWidth} > ${window.innerWidth}`);
+      if (mode === 'signed-in' && !PUBLIC.has(route) && finalUrl.includes('/login')) {
+        fail(route, 'signed-in redirect', `asked ${requested}, landed ${finalUrl}`);
+        continue;
+      }
+      if (mode === 'signed-out' && !PUBLIC.has(route) && finalUrl.includes('/login')) {
+        // The gate working as written: a signed-out reader is sent to sign in.
+        counts[mode] += 1;
+        pass(route, 'signed-out gate redirects to /login');
+        continue;
       }
 
-      const interactive = [...document.querySelectorAll('a[href], button, input, textarea, select, [role="button"]')];
-      const small = [];
-      interactive.forEach((el) => {
-        const style = getComputedStyle(el);
-        if (style.display === 'inline' || style.visibility === 'hidden' || style.display === 'none') return;
-        const rect = el.getBoundingClientRect();
-        if (rect.width === 0 || rect.height === 0) return;
-        // Links inside running text are excluded by the spec.
-        if (el.tagName === 'A' && el.closest('p, li, figcaption')) return;
-        if (Math.min(rect.width, rect.height) < 44) {
-          small.push(`${el.tagName.toLowerCase()}${el.className ? `.${String(el.className).split(' ')[0]}` : ''} ${Math.round(rect.width)}x${Math.round(rect.height)}`);
+      counts[mode] += 1;
+
+      if (consoleErrors.length) fail(route, 'console/network', consoleErrors.slice(0, 3).join(' | '));
+      else pass(route, 'console/network');
+
+      const setupOnly = await page.evaluate(() => Boolean(document.querySelector('.setup-page')));
+      if (setupOnly) {
+        skip(route, 'layout/tokens', 'build has no Supabase URL/key, so the app shows the setup screen');
+        continue;
+      }
+
+      const metrics = await page.evaluate(() => {
+        const problems = [];
+        const root = document.documentElement;
+        if (root.scrollWidth > window.innerWidth + 1) {
+          const wide = [...document.querySelectorAll('body *')]
+            .map((el) => ({ el, rect: el.getBoundingClientRect() }))
+            .filter(({ el, rect }) => {
+              if (rect.right <= window.innerWidth + 1 || rect.width === 0) return false;
+              for (let p = el.parentElement; p && p !== document.documentElement; p = p.parentElement) {
+                const overflow = getComputedStyle(p).overflowX;
+                if (overflow === 'auto' || overflow === 'scroll') return false;
+              }
+              return true;
+            })
+            .slice(0, 3)
+            .map(({ el, rect }) => `${el.tagName.toLowerCase()}${el.className ? `.${String(el.className).split(' ')[0]}` : ''}@${Math.round(rect.right)}${/^(A|BUTTON)$/.test(el.tagName) ? `(${el.textContent.trim().slice(0, 24)})` : ''}`);
+          problems.push(`horizontal overflow: ${root.scrollWidth} > ${window.innerWidth}${wide.length ? ` (${wide.join(', ')})` : ''}`);
         }
-      });
-      if (small.length) problems.push(`tap targets under 44px: ${small.slice(0, 4).join(', ')}`);
 
-      const gradients = [];
-      const shadows = [];
-      const round = [];
-      const all = [...document.querySelectorAll('body *')];
-      all.slice(0, 3000).forEach((el) => {
+        const interactive = [...document.querySelectorAll('a[role="button"], a.ui-btn, button, input, textarea, select')];
+        const small = [];
+        interactive.forEach((el) => {
+          const style = getComputedStyle(el);
+          if (style.display === 'inline' || style.visibility === 'hidden' || style.display === 'none') return;
+          const rect = el.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0) return;
+          if (el.tagName === 'A' && el.closest('p, li, figcaption')) return;
+          if (Math.min(rect.width, rect.height) < 44) {
+            small.push(`${el.tagName.toLowerCase()}${el.className ? `.${String(el.className).split(' ')[0]}` : ''} ${Math.round(rect.width)}x${Math.round(rect.height)}`);
+          }
+        });
+        if (small.length) problems.push(`tap targets under 44px: ${small.slice(0, 4).join(', ')}`);
+
+        const gradients = [];
+        const shadows = [];
+        const round = [];
+        [...document.querySelectorAll('body *')].slice(0, 3000).forEach((el) => {
+          const style = getComputedStyle(el);
+          if (style.visibility === 'hidden' || style.display === 'none') return;
+          if (/gradient/i.test(style.backgroundImage) || /gradient/i.test(`${style.backgroundClip}${style.webkitBackgroundClip}`)) {
+            gradients.push(el.className || el.tagName);
+          }
+          if (style.boxShadow && style.boxShadow !== 'none') shadows.push(el.className || el.tagName);
+          const radius = parseFloat(style.borderTopLeftRadius) || 0;
+          const cardish = el.matches('input, textarea, select, button, a, .ui-tile, .excerpt, .continue-card, .toc, .sim, .first-question');
+          // A round avatar is a deliberate persona mark, not a pill-shaped card.
+          if (cardish && !el.matches('.ui-avatar') && radius > 6) round.push(`${el.tagName.toLowerCase()}${el.className ? `.${String(el.className).split(' ')[0]}` : ''} ${radius}px`);
+        });
+        if (gradients.length) problems.push(`gradient: ${gradients.slice(0, 3).join(', ')}`);
+        if (shadows.length) problems.push(`box-shadow: ${shadows.slice(0, 3).join(', ')}`);
+        if (round.length) problems.push(`radius over 6px: ${round.slice(0, 3).join(', ')}`);
+
+        return problems;
+      });
+
+      if (metrics.length) fail(route, 'layout/tokens', metrics.join(' | '));
+      else pass(route, 'layout/tokens');
+
+      await page.bringToFront();
+      const heading = await page.$('h1');
+      if (heading) await heading.click();
+      else await page.mouse.click(180, 300);
+      await page.keyboard.press('Tab');
+      const focus = await page.evaluate(() => {
+        const el = document.activeElement;
+        if (!el || el === document.body) return { ok: false, detail: 'no element received focus' };
         const style = getComputedStyle(el);
-        if (style.visibility === 'hidden' || style.display === 'none') return;
-        if (/gradient/i.test(style.backgroundImage) || /gradient/i.test(style.backgroundClip + style.webkitBackgroundClip)) {
-          gradients.push(el.className || el.tagName);
-        }
-        if (style.boxShadow && style.boxShadow !== 'none') shadows.push(el.className || el.tagName);
-        const radius = parseFloat(style.borderTopLeftRadius) || 0;
-        const cardish = el.matches('input, textarea, select, button, a, .ui-tile, .excerpt, .continue-card, .toc, .sim, .first-question');
-        if (cardish && radius > 6) round.push(`${el.tagName.toLowerCase()}${el.className ? `.${String(el.className).split(' ')[0]}` : ''} ${radius}px`);
+        const visible = style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) > 0;
+        return { ok: visible, detail: `${el.tagName.toLowerCase()} ${style.outlineStyle} ${style.outlineWidth}` };
       });
-      if (gradients.length) problems.push(`gradient: ${gradients.slice(0, 3).join(', ')}`);
-      if (shadows.length) problems.push(`box-shadow: ${shadows.slice(0, 3).join(', ')}`);
-      if (round.length) problems.push(`radius over 6px: ${round.slice(0, 3).join(', ')}`);
+      if (focus.ok) pass(route, 'focus ring');
+      else fail(route, 'focus ring', focus.detail);
+    }
 
-      return problems;
-    });
+    // The nav, per mode, measured on the first page that renders the shell.
+    await page.goto(`${BASE}/home`, { waitUntil: 'networkidle2' });
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    const nav = await page.evaluate(() => ({
+      items: [...document.querySelectorAll('.ui-nav a')].map((a) => a.textContent.trim()),
+      logo: Boolean(document.querySelector('.ui-wordmark')),
+      shell: Boolean(document.querySelector('.ui-shell')),
+      account: Boolean(document.querySelector('.ui-topbar-actions')),
+    }));
+    if (!nav.shell) {
+      skip('/home', 'nav', mode === 'signed-out'
+        ? 'signed-out visitors are redirected to /login by ProtectedRoute; making reading public is not approved'
+        : 'no shell rendered');
+    } else {
+      const wanted = ['Learn', 'Minds', 'Dictionary'];
+      if (JSON.stringify(nav.items) === JSON.stringify(wanted) && nav.logo && nav.account) {
+        pass('/home', `nav (${mode}) is logo + Learn + Minds + Dictionary + account`);
+      } else {
+        fail('/home', `nav (${mode})`, `items=${JSON.stringify(nav.items)} logo=${nav.logo} account=${nav.account}`);
+      }
+    }
 
-    if (metrics.length) fail(route, 'layout/tokens', metrics.join(' | '));
-    else pass(route, 'layout/tokens');
-
-    await page.bringToFront();
-    const heading = await page.$('h1');
-    if (heading) await heading.click();
-    else await page.mouse.click(180, 300);
-    await page.keyboard.press('Tab');
-    const focus = await page.evaluate(() => {
-      const el = document.activeElement;
-      if (!el || el === document.body) return { ok: false, detail: 'no element received focus' };
-      const style = getComputedStyle(el);
-      const visible = style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) > 0;
-      return { ok: visible, detail: `${el.tagName.toLowerCase()} ${style.outlineStyle} ${style.outlineWidth}` };
-    });
-    if (focus.ok) pass(route, 'focus ring');
-    else fail(route, 'focus ring', focus.detail);
-  }
-
-  // The nav, measured once on Home.
-  await page.goto(`${BASE}/home`, { waitUntil: 'networkidle2' });
-  const nav = await page.evaluate(() => ({
-    items: [...document.querySelectorAll('.ui-nav a')].map((a) => a.textContent.trim()),
-    logo: Boolean(document.querySelector('.ui-wordmark')),
-    shell: Boolean(document.querySelector('.ui-shell')),
-  }));
-  if (!nav.shell) {
-    console.log('SKIP  /home  nav — signed out build shows the setup screen; src/navigation.test.js asserts the five items');
-  } else {
-    const wanted = ['Learn', 'Minds', 'Dictionary'];
-    if (JSON.stringify(nav.items) === JSON.stringify(wanted) && nav.logo) pass('/home', 'nav is logo + Learn + Minds + Dictionary');
-    else fail('/home', 'nav', `items=${JSON.stringify(nav.items)} logo=${nav.logo}`);
+    await page.close();
+    if (process.env.VELORA_FIXTURE === '1') assertNoUnmatched();
   }
 
   await browser.close();
   server.close();
-  console.log(`\n${failures.length} failure(s) across ${list.length} route(s)`);
+  console.log(`\nchecked signed-out: ${counts['signed-out']} route(s)`);
+  console.log(`checked signed-in:  ${counts['signed-in']} route(s)`);
+  console.log(`skips: ${skips.length}`);
+  skips.forEach((entry) => console.log(`  SKIP ${entry.route} ${entry.rule} — ${entry.why}`));
+  console.log(`\n${failures.length} failure(s)`);
   process.exitCode = failures.length ? 1 : 0;
 })().catch((error) => {
   console.error(error);

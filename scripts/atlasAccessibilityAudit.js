@@ -10,6 +10,7 @@ const path = require('path');
 const http = require('http');
 
 const puppeteer = require('puppeteer-core');
+const { installFixture, assertNoUnmatched } = require('./lib/fixtureBackend');
 
 const ROOT = path.join(__dirname, '..', 'build');
 const PORT = Number(process.env.PORT || 4176);
@@ -58,17 +59,18 @@ const main = async () => {
 
   for (const width of [1440, 375]) {
     const page = await browser.newPage();
+  if (process.env.VELORA_FIXTURE === '1') await installFixture(page, { mode: process.env.VELORA_FIXTURE_MODE || 'signed-in' });
     await page.setViewport({ width, height: 900 });
     const errors = [];
     page.on('pageerror', (err) => errors.push(String(err.message || err)));
     await page.goto(`${url}${BASE}/learn`, { waitUntil: 'domcontentloaded' });
-    await page.waitForSelector('.ui-tile', { timeout: 20000 });
+    await page.waitForSelector('.learn-index-row, .ui-tile', { timeout: 20000 });
 
     const report = await page.evaluate(() => {
       const input = document.querySelector('#learn-search');
       const label = input ? document.querySelector(`label[for="${input.id}"]`) : null;
       const labelRect = label ? label.getBoundingClientRect() : null;
-      const tiles = [...document.querySelectorAll('.ui-tile')];
+      const tiles = [...document.querySelectorAll('.learn-index-row, .ui-tile')];
       return {
         input: Boolean(input),
         labelText: label ? label.textContent.trim() : null,
