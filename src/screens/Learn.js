@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, Suspense, lazy } from 'react';
 import {
   Atom,
   Brain,
@@ -30,7 +30,7 @@ import HistoryDeepRead from '../components/HistoryDeepRead';
 import ComputerScienceDeepRead from '../components/ComputerScienceDeepRead';
 import RelativityLab from '../components/RelativityLab';
 import PhysicsSimulations from '../components/PhysicsSimulations';
-import FlowStateGame from '../components/FlowStateGame';
+import { isFeatureEnabled } from '../config/features';
 import AIWhiteboard from '../components/AIWhiteboard';
 import CreatorStudio from '../components/CreatorStudio';
 import SensoryRooms from '../components/SensoryRooms';
@@ -43,13 +43,20 @@ import LearningStories from '../components/LearningStories';
 import '../styles/Learn.css';
 import LearningAnalytics from '../components/LearningAnalytics';
 import SelfReportedStyle from '../components/SelfReportedStyle';
-import SmartRevision from '../components/SmartRevision';
+
 import EmptyState from '../components/EmptyState';
 import { trackEvent } from '../utils/analytics';
 import { measurePerformance } from '../utils/performance';
 import LessonReader from '../components/LessonReader';
 import { CURRICULUM, getTopic } from '../data/curriculum';
 import { getAnalyticsData } from '../utils/analyticsStorage';
+
+const FlowStateGame = isFeatureEnabled('flowStateGame')
+  ? lazy(() => import('../components/FlowStateGame'))
+  : null;
+const SmartRevision = isFeatureEnabled('smartRevision')
+  ? lazy(() => import('../components/SmartRevision'))
+  : null;
 
 /**
  * Learn - subject overview, topic list, and deep-read reader. Handles
@@ -196,15 +203,17 @@ function Learn({ setScreen, selectedSubject, setSelectedSubject, initialView = '
   }
 
   // View: Flow State Game
-  if (currentView === 'playing-game') {
+  if (currentView === 'playing-game' && isFeatureEnabled('flowStateGame') && FlowStateGame) {
     return (
-      <FlowStateGame
-        gameName={activeGame.name}
-        gameType={activeGame.type}
-        difficulty={activeGame.difficulty}
-        duration={activeGame.duration}
-        onBack={handleBack}
-      />
+      <Suspense fallback={null}>
+        <FlowStateGame
+          gameName={activeGame.name}
+          gameType={activeGame.type}
+          difficulty={activeGame.difficulty}
+          duration={activeGame.duration}
+          onBack={handleBack}
+        />
+      </Suspense>
     );
   }
 
@@ -696,9 +705,13 @@ function Learn({ setScreen, selectedSubject, setSelectedSubject, initialView = '
           <LearningAnalytics selectedSubject={selectedSubject} />
         </section>
 
-        <section className="learn-section">
-          <SmartRevision selectedSubject={selectedSubject} />
-        </section>
+        {isFeatureEnabled('smartRevision') && SmartRevision && (
+          <section className="learn-section">
+            <Suspense fallback={null}>
+              <SmartRevision selectedSubject={selectedSubject} />
+            </Suspense>
+          </section>
+        )}
 
       </main>
     </div>

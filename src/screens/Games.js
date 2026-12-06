@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef, Suspense, lazy } from 'react';
 import { Target, Type, Link2, FileText, Puzzle, Orbit, Clock, ArrowRight, Brain, Zap } from '../components/icons';
-import FlowStateGame from '../components/FlowStateGame';
+import { isFeatureEnabled } from '../config/features';
 import ConceptScrabble from '../games/ConceptScrabble';
 import QuantumQuiz from '../games/QuantumQuiz';
 import DefinitionDuel from '../games/DefinitionDuel';
@@ -30,6 +30,10 @@ import {
   playedWhen,
 } from '../utils/gameResults';
 import '../styles/Games.css';
+
+const FlowStateGame = isFeatureEnabled('flowStateGame')
+  ? lazy(() => import('../components/FlowStateGame'))
+  : null;
 
 // Names, colours and time limits are taken from what these games actually
 // do. The durations used to be invented: Definition Duel is a 60 second
@@ -282,15 +286,17 @@ function GameHub({ setScreen, initialTab = 'classic', initialGame = null, onGame
       return <RelativityLab onBack={() => setSelectedGame(null)} />;
     }
 
-    if (useFlowMode) {
+    if (isFeatureEnabled('flowStateGame') && useFlowMode && FlowStateGame) {
       return (
-        <FlowStateGame
-          gameName={activeGameConfig.name}
-          gameType={activeGameConfig.type}
-          difficulty={activeGameConfig.difficulty}
-          duration={parseInt(activeGameConfig.fixedLength, 10) || 10}
-          onBack={() => setSelectedGame(null)}
-        />
+        <Suspense fallback={null}>
+          <FlowStateGame
+            gameName={activeGameConfig.name}
+            gameType={activeGameConfig.type}
+            difficulty={activeGameConfig.difficulty}
+            duration={parseInt(activeGameConfig.fixedLength, 10) || 10}
+            onBack={() => setSelectedGame(null)}
+          />
+        </Suspense>
       );
     }
 
@@ -303,7 +309,15 @@ function GameHub({ setScreen, initialTab = 'classic', initialGame = null, onGame
       relativity: <RelativityLab onBack={() => setSelectedGame(null)} />,
     };
 
-    return gameMap[selectedGame] || <FlowStateGame gameName={activeGameConfig.name} onBack={() => setSelectedGame(null)} />;
+    if (gameMap[selectedGame]) return gameMap[selectedGame];
+    if (isFeatureEnabled('flowStateGame') && FlowStateGame) {
+      return (
+        <Suspense fallback={null}>
+          <FlowStateGame gameName={activeGameConfig.name} onBack={() => setSelectedGame(null)} />
+        </Suspense>
+      );
+    }
+    return null;
   }
 
   return (
@@ -346,7 +360,7 @@ function GameHub({ setScreen, initialTab = 'classic', initialGame = null, onGame
           {TOTAL_GAMES} games and {TOTAL_SIMULATIONS} simulations, holding {TOTAL_PROMPTS}{' '}
           questions, chains, terms and puzzles between them. Counted from the lists on this screen.
         </p>
-        {hubTab === 'classic' && (
+        {isFeatureEnabled('flowStateGame') && hubTab === 'classic' && (
           <div className="flow-mode-switch">
             <label className="mode-switch-label">
               <input
