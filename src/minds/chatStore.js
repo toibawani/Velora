@@ -1,5 +1,6 @@
 import { backendEnabled, supabase } from '../backend/supabaseClient';
 import { chatMessageSchema } from '../auth/schemas';
+import { isMissingTableError, logOnce } from '../backend/dataSync';
 
 /**
  * One conversation per account per Mind, in mind_chats — with a local cache
@@ -88,6 +89,10 @@ export async function loadMindChat(slug, userId) {
     .maybeSingle();
 
   if (error) {
+    if (isMissingTableError(error)) {
+      logOnce('mind_chats', '[minds] mind_chats table unavailable; history disabled.');
+      return readLocal(slug);
+    }
     if (process.env.NODE_ENV !== 'production') console.error('[minds] load failed', error);
     // A local copy is better than an empty page when the network is down.
     const local = readLocal(slug);
@@ -118,8 +123,12 @@ export async function saveMindChat(slug, userId, messages) {
     },
     { onConflict: 'user_id,mind_slug' }
   );
-  if (error && process.env.NODE_ENV !== 'production') {
-    console.error('[minds] save failed', error);
+  if (error) {
+    if (isMissingTableError(error)) {
+      logOnce('mind_chats', '[minds] mind_chats table unavailable; history disabled.');
+    } else if (process.env.NODE_ENV !== 'production') {
+      console.error('[minds] save failed', error);
+    }
   }
 }
 
@@ -133,8 +142,12 @@ export async function clearMindChat(slug, userId) {
   }
   if (!backendEnabled || !userId) return;
   const { error } = await supabase.from('mind_chats').delete().eq('mind_slug', slug);
-  if (error && process.env.NODE_ENV !== 'production') {
-    console.error('[minds] clear failed', error);
+  if (error) {
+    if (isMissingTableError(error)) {
+      logOnce('mind_chats', '[minds] mind_chats table unavailable; history disabled.');
+    } else if (process.env.NODE_ENV !== 'production') {
+      console.error('[minds] clear failed', error);
+    }
   }
 }
 
@@ -166,6 +179,9 @@ export async function listMindChats(userId) {
     .limit(6);
 
   if (error) {
+    if (isMissingTableError(error)) {
+      logOnce('mind_chats', '[minds] mind_chats table unavailable; history disabled.');
+    }
     return localEntries.sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 6);
   }
 

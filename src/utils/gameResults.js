@@ -22,6 +22,8 @@
  * one. It is a record of what happened, which is the only thing a score is.
  */
 import { KEYS, readValue, writeValue } from './storage';
+import { backendEnabled, supabase } from '../backend/supabaseClient';
+import { pushGameResult as pushGameResultRemote } from '../backend/dataSync';
 
 /** The shape stored under KEYS.GAME_RESULTS: game id to one record. */
 export const EMPTY_RESULTS = {};
@@ -136,6 +138,12 @@ export function recordGameResult(gameId, { score, max } = {}) {
 
   const next = { ...results, [gameId]: record };
   writeValue(KEYS.GAME_RESULTS, next);
+  if (backendEnabled && supabase) {
+    supabase.auth.getSession().then(({ data }) => {
+      const uid = data?.session?.user?.id;
+      if (uid) pushGameResultRemote(uid, gameId, record).catch(() => {});
+    }).catch(() => {});
+  }
   return record;
 }
 

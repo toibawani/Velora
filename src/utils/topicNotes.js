@@ -7,6 +7,8 @@
  * never overwrite each other.
  */
 import { KEYS, readValue, writeValue } from './storage';
+import { backendEnabled, supabase } from '../backend/supabaseClient';
+import { pushNote as pushNoteRemote, deleteNote as deleteNoteRemote } from '../backend/dataSync';
 
 export const NOTE_MAX = 10000;
 
@@ -37,11 +39,23 @@ export const addNote = ({ topicId, topicTitle, body }) => {
   };
   const next = [note, ...getNotes()];
   writeValue(KEYS.TOPIC_NOTES, next);
+  if (backendEnabled && supabase) {
+    supabase.auth.getSession().then(({ data }) => {
+      const uid = data?.session?.user?.id;
+      if (uid) pushNoteRemote(uid, note).catch(() => {});
+    }).catch(() => {});
+  }
   return next;
 };
 
 export const removeNote = (id) => {
   const next = getNotes().filter((note) => note.id !== id);
   writeValue(KEYS.TOPIC_NOTES, next);
+  if (backendEnabled && supabase) {
+    supabase.auth.getSession().then(({ data }) => {
+      const uid = data?.session?.user?.id;
+      if (uid) deleteNoteRemote(uid, id).catch(() => {});
+    }).catch(() => {});
+  }
   return next;
 };

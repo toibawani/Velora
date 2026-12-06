@@ -67,6 +67,8 @@ export const KEYS = {
   // Concept Scrabble had never been finished was to open it and look. Stored as
   // { <gameId>: { best, max, plays, at } }.
   GAME_RESULTS: 'velora_game_results',
+  FIRST_TOPIC_QUESTION_PENDING: 'velora_first_topic_question_pending',
+  FIRST_TOPIC_FEEDBACK: 'velora_first_topic_feedback',
   // The account sync outbox. A write that could not reach the server is kept
   // here, with its table and payload, until a retry succeeds.
   SYNC_OUTBOX: 'velora_sync_outbox',
