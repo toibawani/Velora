@@ -60,6 +60,25 @@ Server (never in the client bundle):
   optionally `MINDS_ALLOWED_ORIGIN`.
 - Local: `/Users/apple/velora/.env` (gitignored).
 
+## Checking what you are looking at
+
+```bash
+npm run doctor     # branch/sha, ports, the served bundle, tables, missing keys
+npm run ui:check   # design rules on every route, signed out and signed in
+npm run shots      # the 21 screenshots plus docs/screenshots/MANIFEST.md
+```
+
+`doctor` prints PASS, WARN or FAIL and exits non-zero only on FAIL. A missing
+`ANTHROPIC_API_KEY` is a WARN: Minds is off, everything else works.
+
+`ui:check` and the browser audits sign in through
+`scripts/lib/fixtureBackend.js`, which intercepts a dummy Supabase origin. No
+test-only branch exists in `src/`, and `src/fixtureIsolation.test.js` fails if
+one appears.
+
+`/dev/reset` clears this browser's `velora_*` keys. It exists only in
+development and is absent from the production build.
+
 ## Folder map
 
 - `src/` — React app (pages, screens, components, styles, data).
@@ -67,9 +86,13 @@ Server (never in the client bundle):
 - `src/backend/` — Supabase client, sync, auth helpers.
 - `src/minds/` — Minds roster, dossiers, chat store.
 - `supabase/migrations/` — SQL migrations (apply manually, see docs).
-- `docs/` — audit, architecture, runbook, metrics, auth, screenshots.
+- `docs/` — owner steps, merge plan, design critique, architecture, screenshots.
+- `scripts/` — audits, the browser fixture, `doctor`, and `shots.js`.
 
 ## Screenshots
+
+The full set and the URL each image actually rendered are in
+[`docs/screenshots/MANIFEST.md`](docs/screenshots/MANIFEST.md).
 
 ![Home, dark, 1280px](docs/screenshots/after-home-1280-dark.png)
 

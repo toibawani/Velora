@@ -2,8 +2,10 @@
 /**
  * npm run doctor — prove the app you are looking at is the code you committed.
  *
- * Prints PASS/FAIL for each check, and for every FAIL prints the single command
- * or action that fixes it. It never kills, restarts or writes anything.
+ * Prints PASS, WARN or FAIL for each check. A WARN is a missing optional
+ * capability (Minds has no key); a FAIL is something broken. For every WARN and
+ * FAIL it prints the single command or action that fixes it. It never kills,
+ * restarts or writes anything.
  *
  * Node built-ins only, so it runs before `npm install` if it has to.
  */
@@ -19,6 +21,13 @@ const record = (ok, label, detail, action) => {
   results.push({ ok, label, detail, action });
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${label}${detail ? ` — ${detail}` : ''}`);
   if (!ok && action) console.log(`      fix: ${action}`);
+};
+
+/** Optional capability missing: not broken, but the feature is off. */
+const warn = (label, detail, action) => {
+  results.push({ ok: true, state: 'warn', label, detail, action });
+  console.log(`WARN  ${label}${detail ? ` — ${detail}` : ''}`);
+  if (action) console.log(`      fix: ${action}`);
 };
 
 const sh = (command) => {
@@ -132,7 +141,15 @@ const tablesInMigrations = () => {
 
   const localEnv = readEnv();
   const hasAnthropic = Boolean(localEnv.ANTHROPIC_API_KEY || process.env.ANTHROPIC_API_KEY);
-  record(true, 'ANTHROPIC_API_KEY in .env', hasAnthropic ? 'present' : 'absent', hasAnthropic ? null : 'add ANTHROPIC_API_KEY to .env (never commit it) to enable Minds');
+  if (hasAnthropic) {
+    record(true, 'ANTHROPIC_API_KEY in .env', 'present');
+  } else {
+    warn(
+      'ANTHROPIC_API_KEY in .env',
+      'absent, so Minds replies are disabled',
+      'add ANTHROPIC_API_KEY to .env (never commit it) and restart npm run dev'
+    );
+  }
 
   const url = (localEnv.SUPABASE_URL || localEnv.REACT_APP_SUPABASE_URL || '').replace(/\/$/, '');
   const anon = localEnv.SUPABASE_ANON_KEY || localEnv.REACT_APP_SUPABASE_ANON_KEY || '';
@@ -153,8 +170,10 @@ const tablesInMigrations = () => {
     }
   }
 
-  const failed = results.filter((entry) => !entry.ok);
-  console.log(`\n${results.length - failed.length} passed, ${failed.length} failed`);
+  const failed = results.filter((entry) => entry.ok === false);
+  const warned = results.filter((entry) => entry.state === 'warn');
+  const passed = results.length - failed.length - warned.length;
+  console.log(`\n${passed} passed, ${warned.length} warned, ${failed.length} failed`);
   process.exitCode = failed.length ? 1 : 0;
 })().catch((error) => {
   console.error(error);
