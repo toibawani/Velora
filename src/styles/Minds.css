@@ -947,3 +947,24 @@
   .minds-composer-note { display: none; }
 }
 
+
+/* One line for a returning reader, above the index. */
+.minds-continue {
+  margin: 0 0 24px;
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  color: var(--ink-2);
+}
+.minds-continue-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-primary);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

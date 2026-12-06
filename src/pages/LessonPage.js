@@ -197,42 +197,46 @@ export default function LessonPage() {
           </button>
         </PageHeader>
 
-        <div className="ui-lesson-body">
-          {lesson.story ? <p className="ui-lesson-lead">{plain(lesson.story)}</p> : null}
-          {lesson.sections.map((section) => (
-            <section key={section.heading}>
-              <h2>{section.heading}</h2>
-              <p>{plain(section.body)}</p>
-            </section>
-          ))}
+        <div className="ui-lesson-grid">
+          <div className="ui-lesson-body">
+            {lesson.story ? <p className="ui-lesson-lead">{plain(lesson.story)}</p> : null}
+            {lesson.sections.map((section) => (
+              <section key={section.heading}>
+                <h2>{section.heading}</h2>
+                <p>{plain(section.body)}</p>
+              </section>
+            ))}
 
-          <div ref={sentinel} />
+            <div ref={sentinel} />
+          </div>
 
-          {lesson.uncertainty ? (
-            <section className="ui-lesson-note">
-              <h2>What is not settled</h2>
-              <p>{plain(lesson.uncertainty)}</p>
-            </section>
-          ) : null}
+          <aside className="ui-lesson-aside">
+            {lesson.uncertainty ? (
+              <section className="ui-lesson-note">
+                <h2>What is not settled</h2>
+                <p>{plain(lesson.uncertainty)}</p>
+              </section>
+            ) : null}
 
-          {Array.isArray(lesson.sources) && lesson.sources.length > 0 ? (
-            <section className="ui-lesson-sources">
-              <h2>Sources</h2>
-              <ul>
-                {lesson.sources.map((source) => (
-                  <li key={source.url || source.label}>
-                    {source.url ? (
-                      <a href={source.url} target="_blank" rel="noreferrer noopener">
-                        {source.label}
-                      </a>
-                    ) : (
-                      source.label
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
+            {Array.isArray(lesson.sources) && lesson.sources.length > 0 ? (
+              <section className="ui-lesson-sources">
+                <h2>Sources</h2>
+                <ul>
+                  {lesson.sources.map((source) => (
+                    <li key={source.url || source.label}>
+                      {source.url ? (
+                        <a href={source.url} target="_blank" rel="noreferrer noopener">
+                          {source.label}
+                        </a>
+                      ) : (
+                        source.label
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+          </aside>
         </div>
 
         <nav className="ui-prevnext" aria-label="Topics">

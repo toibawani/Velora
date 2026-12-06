@@ -547,9 +547,30 @@ button.ui-row:hover {
 .ui-reading {
   max-width: 1060px;
   display: grid;
-  grid-template-columns: minmax(0, 720px);
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-8);
   justify-content: center;
+}
+
+/* The body and its evidence. Below 1100px the note and sources follow the
+   text; above it they sit in a sticky column beside a 62–72ch measure. */
+.ui-lesson-grid {
+  display: grid;
+  gap: var(--space-8);
+}
+@media (min-width: 1100px) {
+  .ui-lesson-grid {
+    grid-template-columns: minmax(0, 68ch) 18rem;
+    gap: 4rem;
+    align-items: start;
+  }
+  .ui-lesson-aside {
+    position: sticky;
+    top: 96px;
+  }
+  .ui-lesson-aside .ui-lesson-note {
+    margin-top: 0;
+  }
 }
 .ui-reading.has-notes {
   grid-template-columns: minmax(0, 720px) 320px;

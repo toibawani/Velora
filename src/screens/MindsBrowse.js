@@ -37,25 +37,6 @@ const initials = (name) =>
     .join('')
     .toUpperCase();
 
-const previewOf = (messages) => {
-  const last = [...messages].reverse().find((message) => message.content);
-  if (!last) return '';
-  const prefix = last.role === 'user' ? 'You: ' : '';
-  const text = `${prefix}${last.content}`.replace(/\s+/g, ' ').trim();
-  return text.length > 96 ? `${text.slice(0, 96)}…` : text;
-};
-
-const whenOf = (ts) => {
-  if (!ts) return '';
-  const date = new Date(ts);
-  const today = new Date();
-  if (date.toDateString() === today.toDateString()) return 'Today';
-  const yesterday = new Date(today);
-  yesterday.setDate(today.getDate() - 1);
-  if (date.toDateString() === yesterday.toDateString()) return 'Yesterday';
-  return date.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
-};
-
 function MindCard({ mind, onOpen }) {
   return (
     <button type="button" className="minds-card" onClick={() => onOpen(mind.slug)}>
@@ -124,6 +105,8 @@ function MindsBrowse({ onOpen, onExit }) {
     });
   }, [group, query]);
 
+  const continuation = recent[0] && visible[0]?.slug !== recent[0].slug ? recent[0] : null;
+
   const groupLabel = (g) =>
     g === 'women' ? 'Women Who Changed History' : g === 'all' ? 'Everyone' : g;
 
@@ -142,26 +125,14 @@ function MindsBrowse({ onOpen, onExit }) {
         </p>
       </header>
 
-      {recent.length > 0 && (
-        <section className="minds-recent" aria-label="Your recent conversations">
-          <h2 className="minds-section-title">Pick up where you left off</h2>
-          <ul>
-            {recent.map((entry) => (
-              <li key={entry.slug}>
-                <button
-                  type="button"
-                  className="minds-recent-row"
-                  onClick={() => onOpen(entry.slug)}
-                >
-                  <span className="minds-recent-name">{entry.mind.name}</span>
-                  <span className="minds-recent-when">{whenOf(entry.updatedAt)}</span>
-                  <span className="minds-recent-preview">{previewOf(entry.messages)}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      {continuation ? (
+        <p className="minds-continue">
+          Continue with{' '}
+          <button type="button" className="minds-continue-link" onClick={() => onOpen(continuation.slug)}>
+            {continuation.mind.name}
+          </button>
+        </p>
+      ) : null}
 
       <div className="minds-controls">
         <div className="minds-search">

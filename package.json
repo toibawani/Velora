@@ -46,7 +46,8 @@
     "evals:minds": "node scripts/evals-minds.mjs",
     "doctor": "node scripts/doctor.js",
     "ui:check": "npm run test:ui",
-    "test:ui": "node scripts/uiCheck.js"
+    "test:ui": "node scripts/uiCheck.js",
+    "shots": "node scripts/shots.js"
   },
   "jest": {
     "moduleNameMapper": {

@@ -7,11 +7,11 @@ import { useAuth } from '../auth/AuthContext';
 import { getLastLesson, getLessonProgress } from '../utils/resumePath';
 import { getNotes } from '../utils/topicNotes';
 import { ALL_TOPICS, LEARN_FIELDS, routeForLesson, suggestedTopic } from '../data/learnTree';
-import { getTopic } from '../data/curriculum';
 import { CURIOUS_TERMS } from '../data/dictionary';
 import { PHYSICS_SIMULATIONS } from '../components/PhysicsSimulations';
 import { KEYS, readValue } from '../utils/storage';
 import { FLAGSHIP, isFieldLive } from '../config/flagship';
+import { BLACK_HOLE_LEVELS } from '../data/blackholes';
 import FirstTopicQuestion from '../components/FirstTopicQuestion';
 import { isFirstTopicQuestionPending } from '../utils/firstTopicQuestion';
 import '../styles/home.css';
@@ -33,20 +33,15 @@ const fieldForRoute = (to) => {
   return hit ? hit.field : LEARN_FIELDS[0];
 };
 
-/** The first written lesson, used for the reading sample on the front page. */
-const sampleLesson = () => {
-  const hit = ALL_TOPICS.find(
-    (item) => item.topic.status === 'written' && item.topic.resolution.kind === 'lesson'
-  );
-  if (!hit) return null;
-  const lesson = getTopic(hit.topic.resolution.subject, hit.topic.resolution.topicId);
-  if (!lesson) return null;
-  const source = [lesson.story, lesson.sections[0]?.body].filter(Boolean).join(' ');
-  const cut = source.length > 330 ? `${source.slice(0, 330).replace(/\s+\S*$/, '')}…` : source;
-  return { title: lesson.title, text: cut, to: `/learn/${hit.field.id}/${hit.discipline.id}/${hit.topic.slug}` };
+/** An excerpt from the flagship itself, not a different lesson. */
+const flagshipExcerpt = () => {
+  const level = BLACK_HOLE_LEVELS[0];
+  if (!level) return null;
+  return { title: `${level.number}. ${level.title}`, text: level.intro, to: FLAGSHIP.topicPath };
 };
 
-const simulation = PHYSICS_SIMULATIONS[0] || null;
+const simulation =
+  PHYSICS_SIMULATIONS.find((item) => FLAGSHIP.simulationPath.endsWith(`sim-${item.id}`)) || null;
 const liveFields = LEARN_FIELDS.filter((field) => isFieldLive(field.id));
 const developmentFields = LEARN_FIELDS.filter((field) => !isFieldLive(field.id));
 
@@ -67,7 +62,7 @@ export default function Home() {
   const events = progressEvents();
   const returning = Boolean(last) || events.length > 0 || getNotes().length > 0;
   const word = dayWord();
-  const sample = sampleLesson();
+  const sample = flagshipExcerpt();
 
   const resume = last ? routeForLesson(last.subject, last.topicId) : null;
   const percent = last ? getLessonProgress(last.subject, last.topicId) || 0 : 0;
