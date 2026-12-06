@@ -43,7 +43,10 @@
     "test:levels": "node scripts/levelsVerify.js",
     "test:rls": "node scripts/rlsCheck.js",
     "minds:check": "node scripts/check-minds.js",
-    "evals:minds": "node scripts/evals-minds.mjs"
+    "evals:minds": "node scripts/evals-minds.mjs",
+    "doctor": "node scripts/doctor.js",
+    "ui:check": "npm run test:ui",
+    "test:ui": "node scripts/uiCheck.js"
   },
   "jest": {
     "moduleNameMapper": {
@@ -76,5 +79,9 @@
     "http-proxy-middleware": "^2.0.12",
     "jest-axe": "^11.0.0",
     "puppeteer-core": "^23.11.1"
+  },
+  "engines": {
+    "node": ">=24",
+    "npm": ">=11"
   }
 }

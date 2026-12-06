@@ -44,7 +44,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
       # The lockfile needs npm 10. Printing the version first means a lockfile
       # failure names the toolchain instead of sending the next person to read
@@ -97,7 +97,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
       - run: npm ci
       - run: npm run build
@@ -121,6 +121,7 @@ jobs:
           name: audit-artifacts-layout
           path: audit-artifacts/
           if-no-files-found: warn
+      - run: npm run test:ui
       - run: npm run test:naming
       # The game audit plays every game in the built app in real Chrome and fails
       # if one cannot be reached or the page logs an error.
@@ -141,7 +142,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
       - run: npm ci
       - run: npm run build
