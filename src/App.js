@@ -118,6 +118,11 @@ export default function App() {
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
+          {process.env.NODE_ENV === 'development' && (process.env.REACT_APP_BUILD_SHA || process.env.REACT_APP_BUILD_BRANCH) && (
+            <footer className="velora-dev-stamp" style={{ position: 'fixed', bottom: 4, right: 8, fontSize: 11, color: 'var(--text-tertiary)', opacity: 0.7, pointerEvents: 'none' }}>
+              dev build {process.env.REACT_APP_BUILD_SHA} on {process.env.REACT_APP_BUILD_BRANCH}
+            </footer>
+          )}
           </BrowserRouter>
         </AuthProvider>
       </ThemeProvider>
