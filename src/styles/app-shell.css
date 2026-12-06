@@ -1075,3 +1075,81 @@ button.ui-row:hover {
     padding: 0 16px;
   }
 }
+
+.ui-foot-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+.ui-foot-link:hover,
+.ui-foot-link:focus-visible {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Learn level 1: a table of contents, not a shelf of tinted cards. */
+.learn-index-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.learn-index-list li {
+  border-bottom: 1px solid var(--line);
+}
+.learn-index-row {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 16px;
+  padding: 20px 0;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.learn-index-num {
+  font-family: var(--font-display, var(--font-sans));
+  font-size: 1rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.learn-index-body {
+  display: grid;
+  gap: 4px;
+}
+.learn-index-name {
+  font-family: var(--font-display, var(--font-sans));
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+.learn-index-note {
+  max-width: 62ch;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+.learn-index-meta {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.learn-index-row:hover .learn-index-name,
+.learn-index-row:focus-visible .learn-index-name {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 640px) {
+  .learn-index-row {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: 12px;
+  }
+  .learn-index-meta {
+    grid-column: 2;
+  }
+}

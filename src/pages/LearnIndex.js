@@ -77,16 +77,25 @@ export default function LearnIndex() {
           )}
         </section>
       ) : (
-        <section aria-label="Fields" className="ui-tiles">
-          {LEARN_FIELDS.map((field) => (
-            <Link key={field.id} to={`/learn/${field.id}`} className={`ui-tile ui-tile-${field.id}`}>
-              <span className="ui-tile-title">{field.label}</span>
-              <span className="ui-tile-note">{field.description}</span>
-              <span className="ui-tile-meta">
-                {field.writtenCount} {field.writtenCount === 1 ? 'topic' : 'topics'} written
-              </span>
-            </Link>
-          ))}
+        <section aria-label="Fields" className="learn-index">
+          <ul className="learn-index-list">
+            {LEARN_FIELDS.map((field, index) => (
+              <li key={field.id}>
+                <Link to={`/learn/${field.id}`} className="learn-index-row">
+                  <span className="learn-index-num">{String(index + 1).padStart(2, '0')}</span>
+                  <span className="learn-index-body">
+                    <span className="learn-index-name">{field.label}</span>
+                    <span className="learn-index-note">{field.description}</span>
+                  </span>
+                  <span className="learn-index-meta">
+                    {field.writtenCount > 0
+                      ? `${field.writtenCount} written of ${field.topicCount}`
+                      : 'In development'}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
     </div>
