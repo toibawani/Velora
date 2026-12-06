@@ -50,6 +50,16 @@ Server (never in the client bundle):
 - `ANTHROPIC_API_KEY`
 - `MINDS_ALLOWED_ORIGIN` (optional)
 
+## Where env vars go
+
+- GitHub Pages build: GitHub repository secrets (Settings → Secrets and
+  variables → Actions) for `REACT_APP_SUPABASE_URL` and
+  `REACT_APP_SUPABASE_ANON_KEY`.
+- Vercel API: the Vercel project's Environment Variables for `SUPABASE_URL`,
+  `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `ANTHROPIC_API_KEY` and
+  optionally `MINDS_ALLOWED_ORIGIN`.
+- Local: `/Users/apple/velora/.env` (gitignored).
+
 ## Folder map
 
 - `src/` — React app (pages, screens, components, styles, data).
@@ -61,13 +71,13 @@ Server (never in the client bundle):
 
 ## Screenshots
 
-![Home, dark, 1280px](docs/screenshots/home-1280.png)
+![Home, dark, 1280px](docs/screenshots/after-home-1280-dark.png)
 
-![Home, light, 1280px](docs/screenshots/home-light-1280.png)
+![Home, light, 1280px](docs/screenshots/after-home-1280-light.png)
 
-![Home, dark, 360px](docs/screenshots/home-360.png)
+![Home, dark, 360px](docs/screenshots/after-home-360-dark.png)
 
-![Topic page, dark, 1280px](docs/screenshots/topic-1280.png)
+![Topic page, dark, 1280px](docs/screenshots/after-topic-1280-dark.png)
 
 ## License
 
