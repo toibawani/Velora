@@ -145,3 +145,37 @@ pretended.
   automated layout checks (`npm run ui:check`), but no one looked at them.
 - Light-theme topic and 360 duplicates of the secondary screens were dropped to
   stay under the 24-image cap, as the brief allows.
+
+## Round 3 — every image in `docs/screenshots/MANIFEST.md`
+
+Each line is what I saw in that file, not what it was meant to show. The manifest records the URL and h1 the browser actually rendered.
+
+- `after-home-1280-dark.png` — flagship title, level-0 excerpt and the orbital simulation under a hairline; no card around the prose, no card around the panel.
+- `after-home-1280-light.png` — same structure in light; the simulation canvas is the only bordered box, as specified.
+- `after-home-360-dark.png` — one column, excerpt above the simulation, both still open on the page; the top bar keeps search, theme and account at 44px.
+- `after-learn-1280-dark.png` — numbered typographic index; Science/Philosophy/History carry real counts, the other three read "In development".
+- `after-learn-science-1280-dark.png` — six discipline tiles with motifs; still tile-like, which is the weakest surface in the atlas.
+- `after-learn-physics-1280-dark.png` — module rail with rings and dotted unwritten topics; the rail's small type is hard to scan at 1280.
+- `after-topic-1280-dark.png` — the deep read: rail left, level body right; the page h1 appears twice (breadcrumb header and the read's own title).
+- `after-topic-1280-light.png` — light version of the same; the active rail row still uses a left stripe, against the stated no-stripe rule.
+- `after-topic-360-dark.png` — after the header fix the title no longer breaks one word per line; the disclosure, level title and body read in order.
+- `after-minds-1280-dark.png` — typographic index, no duplicate "pick up" block; the tab strip overflows with no visible scroll affordance.
+- `after-minds-360-dark.png` — one column, tabs cut at the right edge ("Ph…"); it scrolls, but nothing says so.
+- `after-mind-einstein-1280-dark.png` — the chat opens scrolled past its own header, so the first thing visible is mid-answer; proof the h1 exists, not that it is on screen.
+- `after-dictionary-1280-dark.png` — A–Z chips at 44px, entries as list rows; chips are the only control-heavy part of the page.
+- `after-dictionary-momentum-1280-dark.png` — entry reads well: definition, "In use", one source; the active sidebar row is the same left stripe.
+- `after-signup-1280-dark.png` — left-aligned column at the logo edge, 26rem, labels above inputs, no card or shadow.
+- `after-signin-1280-dark.png` — same frame as sign-up, one button, human copy; the two pages no longer move under the reader.
+- `after-settings-1280-dark.png` — three short sections, theme control now 44px per segment; plenty of empty space below, which is honest for the amount that is settable.
+- `after-privacy-1280-dark.png` — numbered sections at the page gutter after the fix; still the most template-like page in the product.
+- `after-terms-1280-dark.png` — same frame as privacy; "Back" sits alone above the fold and the page has no footer.
+- `after-signup-360-dark.png` — one full-width column, all controls reachable, no horizontal scroll.
+
+## Still weak after round 3
+
+- The active navigation row (sidebar, dictionary, deep-read rail) is a left border stripe. The rule says no stripe cards; these are nav states, but the shape is the same.
+- `/deep/black-holes` renders its title twice: once in the page header and once inside the read.
+- The Mind chat restore scrolls the header out of view on a fresh open.
+- Discipline tiles on a field page are still boxes; the rest of Learn is typographic.
+- Legal pages are structurally consistent now but still read as a template: numbered headings over paragraphs, no cross-links.
+- The Minds tab strip clips rather than wrapping or showing a fade.

@@ -287,8 +287,9 @@
 }
 
 .bhm-level-title:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 4px;
+  /* Focused by script after a level change, not by Tab; a box around the
+     heading reads as a selected card, so keep the heading quiet. */
+  outline: none;
 }
 
 .bhm-level-intro {
@@ -550,7 +551,14 @@
 
 @media (max-width: 900px) {
   .bhm-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
     padding: var(--space-6) var(--space-5) var(--space-4);
+  }
+
+  .bhm-header-title {
+    width: 100%;
   }
 
   .bhm-body {
