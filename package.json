@@ -53,7 +53,9 @@
     "db:rls": "node supabase/test/rls-matrix.mjs",
     "db:audit": "node supabase/test/audit.mjs",
     "db:all": "npm run db:audit && npm run db:test && npm run db:verify && npm run db:rls",
-    "test:axe": "node scripts/axeCheck.js"
+    "test:axe": "node scripts/axeCheck.js",
+    "budget": "node scripts/budgetCheck.js",
+    "lh": "node scripts/lighthouse.js"
   },
   "jest": {
     "moduleNameMapper": {
@@ -87,6 +89,7 @@
     "axe-core": "^4.10.2",
     "http-proxy-middleware": "^2.0.12",
     "jest-axe": "^11.0.0",
+    "lighthouse": "^12.2.1",
     "puppeteer-core": "^23.11.1"
   },
   "engines": {

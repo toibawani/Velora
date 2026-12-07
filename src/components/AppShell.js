@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import { MagnifyingGlass, Moon, Sun } from '@phosphor-icons/react';
@@ -8,10 +8,15 @@ import MobileNav from './MobileNav';
 import MergePrompt from './MergePrompt';
 import SyncBadge from './SyncBadge';
 import AuthControl from './AuthControl';
-import CommandPalette from './CommandPalette';
 import { startAccountSync } from '../backend/accountSync';
 import { useTheme } from '../context/ThemeContext';
 import '../styles/app-shell.css';
+
+/* The palette searches every topic and every dictionary term, so importing it
+ * at startup put the whole corpus in the main bundle: 1.4 MB parsed before the
+ * first paint, for a panel most visits never open. It loads on the first Cmd+K
+ * instead, and the corpus moves to its own chunk. */
+const CommandPalette = lazy(() => import('./CommandPalette'));
 
 function SidebarLink({ item }) {
   const Icon = item.icon;
@@ -156,7 +161,11 @@ export default function AppShell() {
 
       <MobileNav />
       <MergePrompt />
-      <CommandPalette isOpen={paletteOpen} onClose={() => setPaletteOpen(false)} />
+      {paletteOpen ? (
+        <Suspense fallback={null}>
+          <CommandPalette isOpen onClose={() => setPaletteOpen(false)} />
+        </Suspense>
+      ) : null}
     </div>
   );
 }

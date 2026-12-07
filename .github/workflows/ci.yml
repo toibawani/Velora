@@ -68,6 +68,10 @@ jobs:
       # text on accent, muted metadata). A palette edit that drops a token below
       # AA now fails here rather than shipping cream-on-cream.
       - run: node scripts/checkContrast.js
+      # The bundle may not grow past perf-budget.json. Deterministic: it adds up
+      # the bytes this build wrote, where a Lighthouse score would move with the
+      # runner's CPU.
+      - run: npm run budget
       # Every file, tests included. This ran over app source only until the
       # 135 violations in the test files were paid off, and a lint that skips
       # the debt is how that debt grew: a test file could add a container

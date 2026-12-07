@@ -1,0 +1,15 @@
+{
+  "_comment": "Measured from npm run build after the palette was lazy-loaded. More than 5% over any number is a deliberate edit here.",
+  "mainChunkBytes": 855931,
+  "javascriptBytes": 2405687,
+  "cssBytes": 166643,
+  "lighthouse": {
+    "_comment": "Recorded, not gated: a shared CI runner is not a phone.",
+    "route": "/",
+    "formFactor": "mobile",
+    "performance": 69,
+    "largestContentfulPaintMs": 6729,
+    "totalBlockingTimeMs": 32,
+    "cumulativeLayoutShift": 0
+  }
+}
