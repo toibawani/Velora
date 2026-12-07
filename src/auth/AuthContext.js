@@ -343,8 +343,16 @@ export function AuthProvider({ children }) {
   }, []);
 
   const updatePassword = useCallback(
-    async (password) => {
+    async (currentPassword, password) => {
       if (!user) throw new AuthError(AUTH_ERROR.UNKNOWN, 'Open the link from your email first.');
+      // Verify the current password before changing it.
+      const { error: verifyError } = await supabase.auth.signInWithPassword({
+        email: user.email,
+        password: currentPassword,
+      });
+      if (verifyError) {
+        throw new AuthError(AUTH_ERROR.UNKNOWN, 'Current password is wrong.');
+      }
       const { error } = await supabase.auth.updateUser({ password });
       if (error) {
         throw new AuthError(AUTH_ERROR.UNKNOWN, 'That password could not be saved. Try again.');
@@ -354,8 +362,16 @@ export function AuthProvider({ children }) {
   );
 
   const updateEmail = useCallback(
-    async (email) => {
+    async (email, currentPassword) => {
       if (!user) throw new AuthError(AUTH_ERROR.UNKNOWN, 'Sign in first.');
+      // Verify the current password before changing the email.
+      const { error: verifyError } = await supabase.auth.signInWithPassword({
+        email: user.email,
+        password: currentPassword,
+      });
+      if (verifyError) {
+        throw new AuthError(AUTH_ERROR.UNKNOWN, 'Current password is wrong.');
+      }
       const { error } = await supabase.auth.updateUser({ email });
       if (error) {
         throw new AuthError(AUTH_ERROR.UNKNOWN, 'That email could not be saved. Try again.');

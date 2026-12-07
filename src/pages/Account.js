@@ -18,6 +18,7 @@ export default function Account() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [passwordMessage, setPasswordMessage] = useState(null);
+  const [currentPassword, setCurrentPassword] = useState('');
   const [confirmEmail, setConfirmEmail] = useState('');
   const [email, setEmail] = useState(user?.email || '');
   const [emailMessage, setEmailMessage] = useState(null);
@@ -55,16 +56,18 @@ export default function Account() {
     if (message) return;
     setBusy('password');
     try {
-      await updatePassword(password);
+      await updatePassword(password, currentPassword);
       setPassword('');
       setConfirmPassword('');
       setSaved('Your password is changed.');
     } catch (error) {
-      setPasswordMessage('That password could not be saved. Try again.');
+      setPasswordMessage(error.code === 'current_password_wrong' ? 'Current password is wrong.' : 'That password could not be saved. Try again.');
     } finally {
       setBusy(null);
     }
   };
+
+  const [currentPassword, setCurrentPassword] = useState('');
 
   const saveEmail = async (event) => {
     event.preventDefault();
@@ -74,11 +77,11 @@ export default function Account() {
     setEmailMessage(message);
     if (message) return;
     try {
-      await updateEmail(email.trim());
+      await updateEmail(email.trim(), currentPassword);
       setEmail('');
       setSaved('Your email is changing. Check your inbox for a verification link.');
     } catch (error) {
-      setEmailMessage('That email could not be changed. Try again.');
+      setEmailMessage(error.code === 'current_password_wrong' ? 'Current password is wrong.' : 'That email could not be changed. Try again.');
     } finally {
       setEmailBusy(null);
     }
@@ -166,6 +169,23 @@ export default function Account() {
           Password
         </h2>
         <form className="ui-inline-form" onSubmit={savePassword} noValidate>
+          <label className="sr-only" htmlFor="account-current-password">
+            Current password
+          </label>
+          <input
+            id="account-current-password"
+            type="password"
+            autoComplete="current-password"
+            value={currentPassword}
+            onChange={(event) => {
+              setCurrentPassword(event.target.value);
+              setPasswordMessage(null);
+            }}
+            placeholder="Current password"
+            aria-invalid={Boolean(passwordMessage)}
+            aria-describedby={passwordMessage ? 'account-password-error' : 'account-password-hint'}
+            disabled={busy === 'password'}
+          />
           <label className="sr-only" htmlFor="account-password">
             New password
           </label>
