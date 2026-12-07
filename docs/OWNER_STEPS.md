@@ -221,3 +221,13 @@ There is no Sites configuration in this repository. The real hosts are:
 Locally both sets live in `/Users/apple/velora/.env`, which is gitignored.
 Never put a server key in a `REACT_APP_` variable: CRA compiles that prefix into
 the browser bundle.
+
+Server keys (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`,
+`ANTHROPIC_API_KEY`) are **never** compiled into the client bundle. They must
+only be set on the server (Vercel environment variables or local `.env`).
+
+**CI check**: grep the built `dist/` folder for `sk-ant` or `service_role`; if
+found, the build fails. This prevents accidental leakage of server keys.
+
+`SUPABASE_SERVICE_ROLE_KEY` is only needed if account deletion is enabled
+(`api/delete-account.js` uses it to delete the auth user).

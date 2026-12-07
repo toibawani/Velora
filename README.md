@@ -23,8 +23,6 @@ school or exam product.
 - The Minds daily allowance is counted in Postgres and shown in the Mind page,
   but the hosted database does not have the table yet, so until you apply
   `apply_all.sql` every request refuses with a 503 instead of running unmetered.
-- `api/minds-chat` is a Vercel function; the same handler has no Supabase Edge
-  Function wrapper yet, so it only runs on a host that can run `api/*.js`.
 - Mobile LCP is 5.4 s, not the 2.5 s that was the goal: this is a client-rendered
   SPA, and the largest element cannot paint before its JavaScript has run.
   `docs/PERFORMANCE.md` has the measurements and the three ways out.
@@ -67,6 +65,8 @@ Server (never in the client bundle):
   `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `ANTHROPIC_API_KEY` and
   optionally `MINDS_ALLOWED_ORIGIN`.
 - Local: `/Users/apple/velora/.env` (gitignored).
+- Server keys (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `ANTHROPIC_API_KEY`) are **never** compiled into the client bundle. They must only be set on the server (Vercel environment variables or local `.env`).
+- **CI check**: grep the built `dist/` folder for `sk-ant` or `service_role`; if found, the build fails. This prevents accidental leakage of server keys.
 
 ## Checking what you are looking at
 
