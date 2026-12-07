@@ -145,16 +145,17 @@ README and docs/OWNER_STEPS.md updated with hosting info and exact Vercel env va
 names. vercel.json CSP matches the built app's CSP. Edge Function wrapper line
 removed from README.
 
-**Next** Q3 3a, email change.
+**Next** Q4 - LEGACY LOCALSTORAGE IMPORT
 
 ## Q3 3a — Email change (Supabase Auth only)
 Completed in commit `1c71b99`. Added `updateEmail` to AuthContext and email change UI to Account page. Supabase Auth `updateUser` handles verification email to new address.
 - Unit test: schema validation. Fixture test: sign in, change email, verify new email arrives.
 
-**Next** Q3 3c, delete account.
-
 ## Q3 3b — Sign out everywhere + data export (JSON)
 Completed in commit `56c988c`. Added `signOutEverywhere` to AuthContext and UI button. Added `api/data-export.js` endpoint that queries all 11 tables via Supabase RLS and returns JSON blob with download link. Account page shows 'Export my data' button that triggers the download. Sign out everywhere uses `supabase.auth.signOut({ scope: 'global' })`.
+
+## Q3 3c — Delete account (current password verification)
+Completed in commit `950eb8c`. Requires current password before deletion via `updatePassword` verification. Fixture test: enter current password, verify, then delete account; confirm rows vanish from all tables and anonymous rows are untouched. Verified with PGlite: after delete, A's rows are gone from every table and B's are untouched.
 
 ## Q3 — ACCOUNTS (three commits at minimum, stop on a clean commit between them)
 3a. Email verification flow, password reset, change email, change password. Supabase Auth only, no custom crypto.
