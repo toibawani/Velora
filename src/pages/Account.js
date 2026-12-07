@@ -12,7 +12,7 @@ import { displayNameSchema, fieldError, passwordSchema } from '../auth/schemas';
  * person using it.
  */
 export default function Account() {
-  const { user, backendEnabled, updateDisplayName, updatePassword, updateEmail, deleteAccount, pendingEmail } = useAuth();
+  const { user, backendEnabled, updateDisplayName, updatePassword, updateEmail, deleteAccount, pendingEmail, signOutEverywhere } = useAuth();
   const [name, setName] = useState(user?.displayName || '');
   const [nameMessage, setNameMessage] = useState(null);
   const [password, setPassword] = useState('');
@@ -300,7 +300,93 @@ export default function Account() {
             {deleteError}
           </p>
         ) : null}
+
+      <section className="ui-section" aria-labelledby="account-actions-title">
+        <h2 className="ui-section-title" id="account-actions-title">
+          Actions
+        </h2>
+        <div className="ui-inline-form">
+          <button
+            type="button"
+            className="ui-btn ui-btn-outline"
+            onClick={signOutEverywhere}
+            disabled={busy === 'delete'}
+          >
+            {busy === 'delete' ? 'Signing out…' : 'Sign out everywhere'}
+          </button>
+          <button
+            type="button"
+            className="ui-btn ui-btn-outline"
+            onClick={exportData}
+            disabled={busy === 'delete'}
+          >
+            {busy === 'delete' ? 'Exporting…' : 'Export my data'}
+          </button>
+        </div>
+      </section>
+
+      <section className="ui-section" aria-labelledby="account-delete-title">
+        <h2 className="ui-section-title" id="account-delete-title">
+          Delete account
+        </h2>
+        <p className="ui-note">
+          This removes the account, its profile and every Mind chat with it. It cannot be undone.
+          Type {user?.email} to confirm.
+        </p>
+        <div className="ui-inline-form">
+          <label className="sr-only" htmlFor="account-confirm">
+            Email
+          </label>
+          <input
+            id="account-confirm"
+            value={confirmEmail}
+            autoComplete="off"
+            onChange={(event) => setConfirmEmail(event.target.value)}
+            placeholder={user?.email || 'your email'}
+            aria-describedby={deleteError ? 'account-delete-error' : undefined}
+            disabled={busy === 'delete'}
+          />
+          <button
+            type="button"
+            className="ui-btn ui-btn-secondary"
+            onClick={remove}
+            disabled={busy === 'delete'}
+          >
+            {busy === 'delete' ? 'Deleting…' : 'Delete account'}
+          </button>
+        </div>
+        {deleteError ? (
+          <p className="auth-error" id="account-delete-error" role="alert">
+            {deleteError}
+          </p>
+        ) : null}
       </section>
     </div>
   );
 }
+
+const exportData = async () => {
+  setBusy('delete');
+  try {
+    const response = await fetch('/api/data-export', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${user?.access_token || ''}` },
+    });
+    if (!response.ok) {
+      const err = await response.json();
+      throw new Error(err.error || 'Data export failed');
+    }
+    const blob = await response.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'user-data-export.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    setSaved('Data exported. JSON file downloaded.');
+  } catch (error) {
+    setDeleteError(error.message || 'Data export failed. Try again.');
+  } finally {
+    setBusy(null);
+  }
+};
