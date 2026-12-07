@@ -53,3 +53,67 @@ profiles, progress_events, reports, streak_days, topic_notes
 ever disagree, or if a create is unguarded, or if the bundle can delete a row.
 
 **Next** Q1, performance.
+
+## Q1 — performance
+
+**Commits** `76cabf6`, `7698f77`.
+
+**Proof**
+
+```
+$ npx source-map-explorer build/static/js/main.*.js --json
+ 279.6 KB  @phosphor-icons/react
+ 176.0 KB  react-dom
+ 110.5 KB  @supabase/auth-js
+  55.1 KB  zod
+  35.1 KB  @supabase/realtime-js
+```
+
+```
+$ npm run harness  (npm run lh)
+route      | perf | a11y | best | LCP ms | CLS | TBT ms
+/          |   75 |  100 |  100 |   5408 |   0 |      0
+/login     |   72 |  100 |  100 |   6259 |   0 |     40
+/privacy   |   70 |  100 |  100 |   9184 |   0 |     40
+```
+
+Started at 60 / 9 871 ms with a 1 408 KB startup bundle; now 75 / 5 408 ms at
+587 KB. The 90+ / 2.5 s target is **not met**, and `docs/PERFORMANCE.md` says why
+in the app's own terms (a client-rendered SPA cannot paint its largest element
+before its JavaScript has run) and lists the three ways out. The byte budget is
+set at the measured value and `npm run budget` runs in CI.
+
+**Next** Q2.
+
+## Q2 — Minds quota
+
+**Commit** `44e30ba`.
+
+**Proof**
+
+```
+$ npm run db:all
+PASS: three runs of apply_all.sql, no error, no schema change after the first run, no row lost
+12 expected tables, 0 failure(s)
+104 passed, 0 failed, 104 checks
+```
+
+The four checks that matter, from the matrix:
+
+```
+minds_quota | A inserts a quota row directly        | rejected | permission denied for table minds_quota
+minds_quota | A resets its own counter              | rejected | permission denied for table minds_quota
+minds_quota | two parallel calls at limit - 1       | ok       | 1 of 2 counted
+minds_quota | the next call after the limit         | ok       | used 40 of 40, consumed false
+```
+
+```
+$ CI=true npx react-scripts test --watchAll=false --testPathPattern=quota
+Tests:       8 passed, 8 total
+```
+
+Not done: the Supabase Edge Function wrapper, and a browser test that watches
+the counter tick — `Q3` and `Q7` own those. Not deployed, and no live model call
+was made: `ANTHROPIC_API_KEY` is still absent.
+
+**Next** Q3, accounts.
