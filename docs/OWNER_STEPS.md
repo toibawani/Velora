@@ -98,11 +98,10 @@ topic_notes     | present | true
 | `streak_days` | the streak recorder | its owner |
 | `feedback` | the first-topic question | nobody through the browser (insert only) |
 
-There is no twelfth table in this repository. `supabase/migrations/0001_accounts.sql`
-is an older draft that names four more (`notes`, `questions`, `study_sessions`,
-`topic_progress`); it is not part of `apply_all.sql` and is not applied. If you
-expected twelve, the missing one is one of those four draft names, and adding it
-would mean adding the code that uses it.
+There is no twelfth table. The old draft `0001_accounts.sql` that named four
+more (`notes`, `questions`, `study_sessions`, `topic_progress`) has been deleted:
+there is one list now, `apply_all.sql`, and `src/supabaseBundle.test.js` fails if
+it ever disagrees with `supabase/migrations/`.
 
 7. In the terminal, from the repository root:
 
