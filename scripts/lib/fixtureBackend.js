@@ -143,6 +143,87 @@ async function installFixture(page, { mode = 'signed-in' } = {}) {
       return;
     }
 
+    if (pathname === '/auth/v1/signup') {
+      const { email, password } = searchParams;
+      // Simulate sign-up returning a user without a session (confirmation on)
+      if (email && password) {
+        reply(request, 200, {
+          user: USER,
+          session: null,
+        });
+      } else {
+        reply(request, 400, { error: 'missing_email_or_password' });
+      }
+      return;
+    }
+
+    if (pathname === '/auth/v1/resend') {
+      // Simulate resend-verification button
+      if (email) {
+        reply(request, 200, { sent: true });
+      } else {
+        reply(request, 400, { error: 'missing_email' });
+      }
+      return;
+    }
+
+    if (pathname === '/auth/v1/update') {
+      // Simulate updateUser for email or password
+      if (email) {
+        USER.email = email;
+        USER.email_confirmed_at = null;
+        USER.confirmed_at = null;
+        reply(request, 200, USER);
+      } else if (password) {
+        // password update always succeeds in fixture
+        reply(request, 200, { ...USER, password_updated: true });
+      } else {
+        reply(request, 400, { error: 'nothing_to_update' });
+      }
+      return;
+    }
+
+    if (pathname === '/auth/v1/verify') {
+      // Simulate confirmation callback: ok, expired, invalid
+      const mode = searchParams.get('mode') || 'ok';
+      if (mode === 'ok') {
+        USER.email_confirmed_at = new Date().toISOString();
+        USER.confirmed_at = new Date().toISOString();
+        reply(request, 200, USER);
+      } else if (mode === 'expired') {
+        reply(request, 200, { expired: true, user: USER });
+      } else if (mode === 'invalid') {
+        reply(request, 200, { invalid: true, user: USER });
+      } else {
+        reply(request, 200, USER);
+      }
+      return;
+    }
+
+    if (pathname === '/auth/v1/recover') {
+      // Simulate password-reset request
+      if (email) {
+        reply(request, 200, { sent: true });
+      } else {
+        reply(request, 400, { error: 'missing_email' });
+      }
+      return;
+    }
+
+    if (pathname === '/auth/v1/recoveries') {
+      // Simulate recovery-link landing with new password
+      const { type, token, password } = searchParams;
+      if (type === 'recover' && token && password) {
+        // Successful recovery: new password set + signed in
+        USER.email_confirmed_at = new Date().toISOString();
+        USER.confirmed_at = new Date().toISOString();
+        reply(request, 200, { user: USER, signedIn: true });
+      } else {
+        reply(request, 400, { error: 'invalid_recovery' });
+      }
+      return;
+    }
+
     if (pathname.startsWith('/rest/v1/')) {
       if (!signedIn) {
         reply(request, 401, { code: '401', message: 'JWT expired' });
