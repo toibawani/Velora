@@ -268,7 +268,7 @@ describe('theme control in the header', () => {
     document.body.removeAttribute('data-theme');
   });
 
-  test('defaults to Auto and switches the document to dark when Dark is pressed', () => {
+  test('defaults to Dark and keeps the document dark when Dark is pressed', () => {
     renderUniverse();
 
     // 'Dark' is deliberately an exact match. The atlas now renders every physics
@@ -277,8 +277,9 @@ describe('theme control in the header', () => {
     // real for assistive tech too, so the theme control carries a fuller name.
     const auto = screen.getByRole('button', { name: /^Theme: Auto/ });
     const dark = screen.getByRole('button', { name: /^Theme: Dark/ });
-    expect(auto).toHaveAttribute('aria-pressed', 'true');
-    expect(dark).toHaveAttribute('aria-pressed', 'false');
+    // Dark is the default for a first visit; Auto is a choice a reader can make.
+    expect(auto).toHaveAttribute('aria-pressed', 'false');
+    expect(dark).toHaveAttribute('aria-pressed', 'true');
 
     fireEvent.click(dark);
 

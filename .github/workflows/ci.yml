@@ -44,7 +44,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
       # The lockfile needs npm 10. Printing the version first means a lockfile
       # failure names the toolchain instead of sending the next person to read
@@ -57,10 +57,10 @@ jobs:
       - run: CI=true npx react-scripts test --watchAll=false --coverage
       - run: npm run build
         env:
-          # Public by design, and empty when the secrets are unset: the build
-          # then produces the signed-out app with no network path at all.
-          REACT_APP_SUPABASE_URL: ${{ secrets.REACT_APP_SUPABASE_URL }}
-          REACT_APP_SUPABASE_ANON_KEY: ${{ secrets.REACT_APP_SUPABASE_ANON_KEY }}
+          # Dummy, public values: the browser audits intercept this origin.
+          # Nothing here is a secret and this build is never uploaded.
+          REACT_APP_SUPABASE_URL: https://ci-fixture.supabase.co
+          REACT_APP_SUPABASE_ANON_KEY: ci-fixture-anon-key
       # Token contrast is a pure-node gate, so it belongs with the no-browser
       # checks. It reads the real values out of design-tokens.css, composites
       # translucent roles over the ground they sit on, and fails on anything
@@ -68,27 +68,55 @@ jobs:
       # text on accent, muted metadata). A palette edit that drops a token below
       # AA now fails here rather than shipping cream-on-cream.
       - run: node scripts/checkContrast.js
+      # The bundle may not grow past perf-budget.json. Deterministic: it adds up
+      # the bytes this build wrote, where a Lighthouse score would move with the
+      # runner's CPU.
+      - run: npm run budget
       # Every file, tests included. This ran over app source only until the
       # 135 violations in the test files were paid off, and a lint that skips
       # the debt is how that debt grew: a test file could add a container
       # query or a conditional expectation and nothing said so.
       - run: npm run lint:all
+      # The dossiers and the roster are data, and a JSON typo is invisible to
+      # TypeScript and to the UI tests. This checks every live Mind against the
+      # schema, the death year and the quote rules.
+      - run: npm run minds:check
+      # Structural only: no provider key is available to a pull request, which
+      # is exactly why the live layer is a manual step. The script says so when
+      # it skips rather than implying voice quality was checked.
+      - run: npm run evals:minds -- --offline
+      # A key compiled into the browser bundle is a key that is already leaked.
+      # The build is the last place it can be caught before it is published.
+      - name: no server secret in the build output
+        run: |
+          found=$(grep -rIl -E 'sk-ant-|service_role' build/ || true)
+          if [ -n "$found" ]; then
+            echo "::error::secret marker found in build output: $found"
+            exit 1
+          fi
   layout:
     name: layout regression (real Chrome, built app)
     runs-on: ubuntu-latest
+    # No repository secrets and no account: the app is built against a dummy
+    # Supabase origin, and scripts/lib/fixtureBackend.js answers that origin in
+    # the browser. The build output lives only in this job.
+    env:
+      VELORA_FIXTURE: '1'
+      REACT_APP_SUPABASE_URL: https://ci-fixture.supabase.co
+      REACT_APP_SUPABASE_ANON_KEY: ci-fixture-anon-key
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
       - run: npm ci
       - run: npm run build
         env:
-          # Public by design, and empty when the secrets are unset: the build
-          # then produces the signed-out app with no network path at all.
-          REACT_APP_SUPABASE_URL: ${{ secrets.REACT_APP_SUPABASE_URL }}
-          REACT_APP_SUPABASE_ANON_KEY: ${{ secrets.REACT_APP_SUPABASE_ANON_KEY }}
+          # Dummy, public values: the browser audits intercept this origin.
+          # Nothing here is a secret and this build is never uploaded.
+          REACT_APP_SUPABASE_URL: https://ci-fixture.supabase.co
+          REACT_APP_SUPABASE_ANON_KEY: ci-fixture-anon-key
       # Every audit below drives real Chrome. If the runner image ever stops
       # shipping it, fail here with a clear message naming where it looked,
       # rather than four jobs later with "No Chrome found".
@@ -96,7 +124,8 @@ jobs:
         run: node scripts/chrome.js
       # jsdom has no layout engine, so element-geometry regressions are invisible
       # to Jest. This drives the built output in real Chrome at 1440 and 375,
-      # signs in through the real form and walks every screen.
+      # with a fixture session installed before the app loads, and walks every
+      # screen.
       - run: npm run test:layout
       - uses: actions/upload-artifact@v4
         if: failure()
@@ -104,6 +133,7 @@ jobs:
           name: audit-artifacts-layout
           path: audit-artifacts/
           if-no-files-found: warn
+      - run: npm run test:ui
       - run: npm run test:naming
       # The game audit plays every game in the built app in real Chrome and fails
       # if one cannot be reached or the page logs an error.
@@ -116,23 +146,32 @@ jobs:
       # The same argument applies to the atlas: the hidden search label and the
       # index-not-a-pill regressions are both invisible to Jest.
       - run: npm run test:a11y
+      # axe-core at WCAG 2.2 AA across every route, both modes, both themes.
+      # The contrast gate is a pure-node check on the tokens; this one measures
+      # what the browser actually paints, including states the tokens do not
+      # describe.
+      - run: npm run test:axe
 
   atlas:
     name: atlas coverage (real Chrome, built app)
     runs-on: ubuntu-latest
+    env:
+      VELORA_FIXTURE: '1'
+      REACT_APP_SUPABASE_URL: https://ci-fixture.supabase.co
+      REACT_APP_SUPABASE_ANON_KEY: ci-fixture-anon-key
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
       - run: npm ci
       - run: npm run build
         env:
-          # Public by design, and empty when the secrets are unset: the build
-          # then produces the signed-out app with no network path at all.
-          REACT_APP_SUPABASE_URL: ${{ secrets.REACT_APP_SUPABASE_URL }}
-          REACT_APP_SUPABASE_ANON_KEY: ${{ secrets.REACT_APP_SUPABASE_ANON_KEY }}
+          # Dummy, public values: the browser audits intercept this origin.
+          # Nothing here is a secret and this build is never uploaded.
+          REACT_APP_SUPABASE_URL: https://ci-fixture.supabase.co
+          REACT_APP_SUPABASE_ANON_KEY: ci-fixture-anon-key
       # Same reason as the layout job: this one is about the browser, not the app.
       - name: locate a browser
         run: node scripts/chrome.js

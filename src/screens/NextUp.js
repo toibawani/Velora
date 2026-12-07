@@ -1,6 +1,12 @@
 import PropTypes from 'prop-types';
 import React, { useEffect, useRef, useState } from 'react';
-import { AlertTriangle, BookOpen, Check, ListTodo, Pencil, Trash2, Undo2 } from '../components/icons';
+import { ArrowUUpLeft as Undo2 } from '@phosphor-icons/react/dist/csr/ArrowUUpLeft';
+import { BookOpen } from '@phosphor-icons/react/dist/csr/BookOpen';
+import { Check } from '@phosphor-icons/react/dist/csr/Check';
+import { ListChecks as ListTodo } from '@phosphor-icons/react/dist/csr/ListChecks';
+import { Pencil } from '@phosphor-icons/react/dist/csr/Pencil';
+import { Trash as Trash2 } from '@phosphor-icons/react/dist/csr/Trash';
+import { Warning as AlertTriangle } from '@phosphor-icons/react/dist/csr/Warning';
 import { CURRICULUM } from '../data/curriculum';
 import {
   MAX_LENGTH,

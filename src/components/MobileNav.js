@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { DESTINATIONS } from '../navigation';
+import { MOBILE_DESTINATIONS } from '../navigation';
 
 /**
  * The five destinations at the bottom of a phone screen.
@@ -12,7 +12,7 @@ import { DESTINATIONS } from '../navigation';
 export default function MobileNav() {
   return (
     <nav className="ui-bottom" aria-label="Mobile Navigation">
-      {DESTINATIONS.map((item) => {
+      {MOBILE_DESTINATIONS.map((item) => {
         const Icon = item.icon;
         return (
           <NavLink

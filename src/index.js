@@ -2,16 +2,23 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { installChunkRecovery } from './utils/chunkRecovery';
 import { removeStaleServiceWorkers } from './utils/serviceWorkerCleanup';
-// Fonts live in index.css as @font-face rules over /public/fonts, self-hosted
-// so the CSP stays on 'self' and the build does not fetch from a foundry CDN.
+// Fonts are self-hosted so the CSP stays on 'self' and the build does not
+// fetch from a foundry CDN. Public Sans is the interface face; Newsreader stays
+// the heading and reading face.
+import '@fontsource-variable/public-sans';
 import './index.css';
 import './styles/design-tokens.css';
 import App from './App';
+import { applyTextSize, getTextSize } from './utils/textSize';
 import './styles/global-compat.css';
 
 // A tab open across a deploy asks for a chunk that no longer exists. This
 // repairs it once instead of leaving a blank page.
 installChunkRecovery();
+
+// Reading size is applied before the first paint, so a reload at "Largest" does
+// not flash at "Default" and then resize the page under the reader.
+applyTextSize(getTextSize());
 
 // A service worker left over from an older build answers from its own cache,
 // which makes the app look stale no matter what the server sends.

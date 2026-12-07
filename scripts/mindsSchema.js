@@ -3,9 +3,14 @@
  *
  * A dossier is the entire research base a Mind reasons from. Every section is
  * required: the check script fails on anything missing, on a quote without a
- * real source, and on a living person. Legacy is deliberately part of the
+ * real source, and on a living person. `legacy` is deliberately part of the
  * dossier but is never shown to the Mind in chat — it is for the Their World
- * page only (enforced in the system prompt, not here).
+ * page only (enforced in retrieval, not here).
+ *
+ * v2 added what separates a voice from a Wikipedia summary: diction, sentence
+ * rhythm, humour, argument style, verbal habits, the things they would
+ * interrupt you to say, a cadence demonstration, blind spots, a knowledge
+ * cutoff, twenty openers, and the Velora topics the Mind can connect to.
  */
 const { z } = require('zod');
 
@@ -21,7 +26,22 @@ const timelineEntry = z.object({
 const workEntry = z.object({
   title: nonEmpty,
   year: nonEmpty,
-  kind: z.enum(['book', 'paper', 'speech', 'artwork', 'composition', 'letter', 'treatise', 'essay', 'dialogue', 'other']).default('other'),
+  kind: z
+    .enum([
+      'book',
+      'paper',
+      'speech',
+      'artwork',
+      'composition',
+      'letter',
+      'treatise',
+      'essay',
+      'dialogue',
+      'novel',
+      'poem',
+      'other',
+    ])
+    .default('other'),
   note: nonEmpty,
 });
 
@@ -41,6 +61,11 @@ const controversyEntry = z.object({
   body: nonEmpty,
 });
 
+const blindSpotEntry = z.object({
+  topic: nonEmpty,
+  note: nonEmpty,
+});
+
 const quoteEntry = z.object({
   text: nonEmpty,
   source: nonEmpty, // work + year, letter, speech — a real citation, not "widely attributed"
@@ -58,15 +83,23 @@ const boundaryEntry = z.object({
   note: nonEmpty,
 });
 
-const sourceEntry = z.object({
-  title: nonEmpty,
-  book: z.boolean().optional(), // true when it is a book rather than a URL
-  url: z.string().url().optional(),
-}).refine((s) => s.url || s.book, { message: 'source needs a url or book: true' });
+const sourceEntry = z
+  .object({
+    title: nonEmpty,
+    book: z.boolean().optional(), // true when it is a book rather than a URL
+    url: z.string().url().optional(),
+  })
+  .refine((s) => s.url || s.book, { message: 'source needs a url or book: true' });
 
 const voiceSchema = z.object({
   register: nonEmpty,
-  observations: stringList, // how they actually talk — observations, not invented speech
+  diction: nonEmpty,
+  sentenceRhythm: nonEmpty,
+  humour: nonEmpty,
+  argumentStyle: nonEmpty,
+  verbalHabits: z.array(nonEmpty).min(3), // observed on the record, not scripted
+  wouldInterrupt: z.array(nonEmpty).min(3),
+  cadence: nonEmpty, // a style demonstration; never presented as a quotation
   neverSays: optionalStringList,
   dislikes: optionalStringList,
 });
@@ -82,10 +115,16 @@ const identitySchema = z.object({
   deathCircumstances: nonEmpty,
 });
 
+const relatedTopic = z.object({
+  label: nonEmpty,
+  path: z.string().startsWith('/'),
+});
+
 const mindsDossierSchema = z.object({
   slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
   name: nonEmpty,
   verified: z.boolean(), // false = written from memory, needs fact-checking
+  epithet: nonEmpty, // one line: who they were, not what they are famous for
   identity: identitySchema,
   timeline: z.array(timelineEntry).min(5),
   works: z.array(workEntry).min(1),
@@ -97,9 +136,17 @@ const mindsDossierSchema = z.object({
   voice: voiceSchema,
   quotes: z.array(quoteEntry).default([]),
   misattributed: z.array(misattributedEntry).default([]),
+  knowledgeCutoff: z.object({
+    year: z.union([z.number(), z.string()]),
+    note: nonEmpty,
+  }),
   knowledgeBoundary: z.array(boundaryEntry).min(1),
+  blindSpots: z.array(blindSpotEntry).min(1),
+  teachingMoves: optionalStringList,
+  openers: z.array(nonEmpty).min(20),
+  relatedTopics: z.array(relatedTopic).min(2),
   legacy: nonEmpty, // Their World only — never injected into the chat prompt
-  starters: z.array(nonEmpty).min(4),
+  starters: z.array(nonEmpty).min(4).optional(), // superseded by openers
   sources: z.array(sourceEntry).min(1),
 });
 

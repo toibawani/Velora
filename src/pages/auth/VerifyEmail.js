@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import AuthLayout from './AuthLayout';
-import { AUTH_ERROR, useAuth } from '../../auth/AuthContext';
+import { AUTH_ERROR, authOrigin, useAuth } from '../../auth/AuthContext';
 import SetupNotice from '../../components/SetupNotice';
 
 const COOLDOWN_SECONDS = 60;
@@ -26,6 +26,20 @@ export default function VerifyEmail() {
   const [error, setError] = useState(null);
   const [secondsLeft, setSecondsLeft] = useState(0);
   const timerRef = useRef(null);
+
+  // The confirmation link is built from this origin, so this is the address a
+  // reader will see in their email. A loopback address only exists on the
+  // machine running the app; saying so here prevents the phone dead end.
+  const linkOrigin = authOrigin();
+  let linkHost = '';
+  let loopback = false;
+  try {
+    const parsed = new URL(linkOrigin);
+    linkHost = parsed.host;
+    loopback = ['localhost', '127.0.0.1', '::1', '[::1]'].includes(parsed.hostname);
+  } catch {
+    // No usable origin (server render, malformed config): say nothing extra.
+  }
 
   useEffect(() => {
     if (secondsLeft <= 0) return undefined;
@@ -82,6 +96,15 @@ export default function VerifyEmail() {
           Open it on this device. Confirming the address is what lets you in — until then the app
           stays closed.
         </p>
+
+        {loopback ? (
+          <p className="auth-note">
+            The link points to <code>{linkHost}</code>, an address that exists only on the computer
+            running the app. Opening the email on a phone will say the site cannot be reached.
+            Open it on that computer, or set a reachable app address as described in
+            <code>docs/AUTH.md</code>.
+          </p>
+        ) : null}
 
         {status ? <p className="auth-note">{status}</p> : null}
         {error ? (

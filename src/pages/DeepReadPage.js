@@ -42,7 +42,9 @@ export default function DeepReadPage() {
   const { Component } = read;
   return (
     <div className="ui-page ui-full" data-reader="deep-read">
-      <PageHeader trail={[{ label: 'Learn', to: '/learn' }, { label: read.title }]} title={read.title} />
+      {/* The reader renders the H1 itself, under its eyebrow, so the page header
+        * is the breadcrumb only. Passing the title here printed it twice. */}
+      <PageHeader trail={[{ label: 'Learn', to: '/learn' }, { label: read.title }]} />
       <Component onBack={() => navigate(-1)} initialLevelId={params.get('level') || undefined} />
     </div>
   );

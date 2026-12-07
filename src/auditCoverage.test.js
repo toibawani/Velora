@@ -40,7 +40,10 @@ const ci = read('.github', 'workflows', 'ci.yml');
 const auditScripts = fs
   .readdirSync(path.join(ROOT, 'scripts'))
   .filter((file) => {
-    if (!file.endsWith('.js') || file === 'chrome.js') return false;
+    // chrome.js finds a browser; shots.js takes screenshots for a human to look
+    // at. Neither makes a pass/fail claim, so neither belongs in a gate that
+    // asks every entry to be able to exit non-zero on its own findings.
+    if (!file.endsWith('.js') || file === 'chrome.js' || file === 'shots.js') return false;
     const source = fs.readFileSync(path.join(ROOT, 'scripts', file), 'utf8');
     return /puppeteer/.test(source) && /build/.test(source);
   })

@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import React, { useRef } from 'react';
-import { X, Command } from './icons';
+import { Command } from '@phosphor-icons/react/dist/csr/Command';
+import { X } from '@phosphor-icons/react/dist/csr/X';
 import '../styles/KeyboardHelp.css';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 

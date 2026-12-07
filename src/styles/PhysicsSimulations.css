@@ -62,6 +62,20 @@
 }
 
 /* Tab rail */
+.sims-assumptions {
+  max-width: var(--measure);
+  margin: 20px 0 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  line-height: var(--leading-relaxed);
+  color: var(--ink-2);
+}
+
+.sims-assumptions strong {
+  color: var(--ink);
+  font-weight: var(--weight-semibold);
+}
+
 .sims-tab-rail {
   display: flex;
   gap: var(--space-2);

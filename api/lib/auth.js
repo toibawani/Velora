@@ -44,11 +44,26 @@ async function requireUser(req) {
   const token = bearer(req);
   if (!token) return { reason: 'missing' };
 
-  const { data, error } = await supabase.auth.getUser(token);
+  // A stalled Supabase call must not hold the request open. Fail closed after
+  // 5s rather than letting the caller hang.
+  let result;
+  try {
+    result = await Promise.race([
+      supabase.auth.getUser(token),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 5000)),
+    ]);
+  } catch (e) {
+    if (String(e?.message) === 'timeout') return { reason: 'timeout' };
+    return { reason: 'invalid' };
+  }
+  const { data, error } = result || {};
   if (error || !data?.user) return { reason: 'invalid' };
 
   const user = data.user;
-  if (!user.email_confirmed_at && !user.confirmed_at) return { reason: 'unverified' };
+  // Phone sign-in is not supported, so an email confirmation is the only proof
+  // of ownership this endpoint accepts.
+  const confirmed = Boolean(user.email_confirmed_at || user.confirmed_at);
+  if (!confirmed) return { reason: 'unverified' };
   return { user };
 }
 
@@ -98,21 +113,122 @@ function rateLimit(req, userId, options = {}) {
   return { limited: false, retryAfter: 0, scope: null };
 }
 
+/* ------------------------------------------------------------- daily caps --- */
+/**
+ * Two ceilings per account, separate from the burst limit above.
+ *
+ * MINDS_HOURLY_CAP (default 20) and MINDS_DAILY_CAP (default 100) exist so a
+ * launch cannot spend the owner's model credit indefinitely. They are
+ * env-configurable on purpose: the number is a business decision, not a
+ * constant.
+ *
+ * These are in-memory, which means per serverless instance. An account that
+ * lands on three instances gets up to three times the ceiling, and a restart
+ * forgets today's count. This is a soft ceiling, not an accounting system. The
+ * smallest honest fix for a shared one is Redis (Upstash); it is not added
+ * here because it is a new paid service and the owner has not approved it.
+ */
+const caps = new Map();
+const MAX_CAP_ENTRIES = 20000;
+
+const positiveInt = (value, fallback) => {
+  const n = Number(value);
+  if (!Number.isFinite(n) || n <= 0) return fallback;
+  return Math.floor(n);
+};
+
+function capHit(userId, name, max, windowMs) {
+  const now = Date.now();
+  const key = `${name}:${userId}`;
+  let entry = caps.get(key);
+  if (!entry || now >= entry.reset) {
+    entry = { count: 0, reset: now + windowMs };
+    caps.set(key, entry);
+  }
+  entry.count += 1;
+  if (caps.size > MAX_CAP_ENTRIES) caps.clear();
+  return {
+    limited: entry.count > max,
+    retryAfter: Math.max(1, Math.ceil((entry.reset - now) / 1000)),
+    scope: name,
+  };
+}
+
+/**
+ * { limited, retryAfter, scope } for the daily and hourly ceilings.
+ * Checked before the model is called, never after.
+ */
+function costCap(userId) {
+  const daily = positiveInt(process.env.MINDS_DAILY_CAP, 100);
+  const hourly = positiveInt(process.env.MINDS_HOURLY_CAP, 20);
+  const hour = capHit(userId, 'hour', hourly, 60 * 60 * 1000);
+  if (hour.limited) return hour;
+  const day = capHit(userId, 'day', daily, 24 * 60 * 60 * 1000);
+  if (day.limited) return day;
+  return { limited: false, retryAfter: 0, scope: null };
+}
+
+/* ----------------------------------------------------------- idempotency --- */
+/**
+ * One key per message, scoped to the account that sent it.
+ *
+ * The client generates the key and reuses it when it retries, so a network
+ * retry or a double-click is one model call and one stored turn, not two.
+ * Like the caps above this is in-memory: on serverless it only dedups within an
+ * instance. A shared store is the upgrade path, and the client still holds the
+ * key so nothing about the contract changes when that lands.
+ */
+const idempotencyKeys = new Map();
+const IDEMPOTENCY_TTL_MS = 10 * 60 * 1000;
+const MAX_IDEMPOTENCY_KEYS = 10000;
+
+/** True when this key has not been claimed by this user in the last 10 minutes. */
+function claimIdempotency(userId, key) {
+  if (!key) return true;
+  const now = Date.now();
+  const scoped = `${userId}:${key}`;
+  const seen = idempotencyKeys.get(scoped);
+  if (seen && now - seen < IDEMPOTENCY_TTL_MS) return false;
+  idempotencyKeys.set(scoped, now);
+  if (idempotencyKeys.size > MAX_IDEMPOTENCY_KEYS) {
+    for (const [entryKey, at] of idempotencyKeys) {
+      if (now - at >= IDEMPOTENCY_TTL_MS) idempotencyKeys.delete(entryKey);
+    }
+    if (idempotencyKeys.size > MAX_IDEMPOTENCY_KEYS) idempotencyKeys.clear();
+  }
+  return true;
+}
+
 /* ------------------------------------------------------------------- cors --- */
 /**
  * Strict CORS.
  *
- * Production origin comes from MINDS_ALLOWED_ORIGIN on the host; localhost:3000
- * is allowed so the CRA dev server works. A request with no Origin header is
+ * Production origin comes from MINDS_ALLOWED_ORIGIN on the host. In
+ * development every loopback origin is allowed, on any port: CRA moves to 3002
+ * the moment 3000 is taken, and a hard-coded :3000 turned that into a 403 that
+ * looked exactly like a signed-out session. A request with no Origin header is
  * same-origin (or a server) and is let through, because browsers always send
  * Origin on a cross-site request and never in a form POST to its own page.
  */
 const LOCAL_ORIGINS = ['http://localhost:3000', 'http://127.0.0.1:3000'];
 
+const isLoopbackOrigin = (origin) => {
+  try {
+    const { protocol, hostname } = new URL(origin);
+    return (
+      (protocol === 'http:' || protocol === 'https:') &&
+      ['localhost', '127.0.0.1', '::1', '[::1]'].includes(hostname)
+    );
+  } catch {
+    return false;
+  }
+};
+
 function allowOrigin(origin) {
   if (!origin) return null;
   const configuredOrigin = process.env.MINDS_ALLOWED_ORIGIN;
   if (configuredOrigin && origin === configuredOrigin) return origin;
+  if (process.env.NODE_ENV !== 'production' && isLoopbackOrigin(origin)) return origin;
   if (LOCAL_ORIGINS.includes(origin)) return origin;
   return null;
 }
@@ -136,4 +252,14 @@ function blockedOrigin(req) {
   return Boolean(origin) && !allowOrigin(origin);
 }
 
-module.exports = { requireUser, rateLimit, clientIp, corsHeaders, blockedOrigin, configured };
+module.exports = {
+  bearer,
+  requireUser,
+  rateLimit,
+  costCap,
+  claimIdempotency,
+  clientIp,
+  corsHeaders,
+  blockedOrigin,
+  configured,
+};

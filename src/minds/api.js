@@ -4,42 +4,46 @@ import { getAccessToken } from '../backend/supabaseClient';
  * Client for /api/minds-chat.
  *
  * The endpoint streams Server-Sent Events:
- *   {"type":"meta","grounded":[...],"sources":[...],"mind":{...}}
+ *   {"type":"meta","grounded":[...],"sources":[...],"summary":"...","mind":{...}}
  *   {"type":"delta","text":"..."}   (repeated)
  *   {"type":"done"}
- *   {"type":"error","message":"..."}
+ *   {"type":"error","message":"...","code":"..."}
  *
  * Every request carries the Supabase access token. The server verifies it and
- * takes the user id from the verified token, never from this payload, so
- * nothing here can ask for someone else's rate limit or chats.
+ * takes the user id from the verified token, never from this payload.
+ *
+ * Error messages are the server's sanitized text, or one written here for a
+ * transport failure. Provider detail never reaches this file.
  */
 
 export class MindsApiError extends Error {
-  constructor(message, status) {
+  constructor(message, status, code = '') {
     super(message);
     this.status = status;
+    this.code = code;
   }
 }
 
-/**
- * The functions are served from the origin root — Vercel in production, the
- * local dev server in development — so this path is never prefixed with
- * PUBLIC_URL, which is "/Velora" for the Pages build and "/" in dev.
- */
 const ENDPOINT = '/api/minds-chat';
 
+const LOCAL_TEXT = {
+  network: 'Could not reach the Minds service. Check your connection and try again.',
+  dropped: 'The connection dropped mid-answer. Try again.',
+  session: 'Your session has ended. Sign in again to keep talking.',
+};
+
 export async function streamMindReply(
-  { slug, message, history = [] },
+  { slug, message, history = [], summary = '', idempotencyKey = '' },
   { onMeta, onDelta, onDone, onError, signal } = {}
 ) {
   let token = '';
   try {
     token = await getAccessToken();
-  } catch (error) {
+  } catch {
     token = '';
   }
   if (!token) {
-    onError?.(new MindsApiError('Your session has ended. Sign in again to keep talking.', 401));
+    onError?.(new MindsApiError(LOCAL_TEXT.session, 401, 'unauthorized'));
     return;
   }
 
@@ -50,41 +54,53 @@ export async function streamMindReply(
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${token}`,
+        // One key per message, reused by a retry. The server dedups per user so
+        // a slow double-click cannot spend two model calls or store two turns.
+        ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {}),
       },
       body: JSON.stringify({
         slug,
         message,
-        history: history.slice(-12),
+        history: history.slice(-20),
+        summary: summary.slice(0, 2000),
       }),
       signal,
     });
   } catch (err) {
     if (err?.name === 'AbortError') return;
-    onError?.(new MindsApiError('Could not reach the Minds service. Check your connection and try again.'));
+    onError?.(new MindsApiError(LOCAL_TEXT.network, 0, 'network'));
     return;
   }
 
   if (!response.ok || !response.body) {
     const status = response.status;
-    let detail =
+    let text =
       status === 401
-        ? 'Your session has ended. Sign in again to keep talking.'
-        : status === 429
-        ? 'You have sent a lot of messages. Wait a few minutes and try again.'
-        : 'The mind could not answer right now.';
+        ? LOCAL_TEXT.session
+        : status === 409
+          ? 'That message is already being answered.'
+          : status === 429
+          ? 'You have sent a lot of messages. Wait a few minutes and try again.'
+          : status === 503
+            ? 'Minds is not available on this deployment yet.'
+            : 'The Mind could not answer right now.';
+    let code = '';
     try {
       const data = await response.json();
-      if (data?.error && status !== 401) detail = data.error;
+      if (data?.error) text = data.error;
+      if (data?.code) code = data.code;
     } catch {
-      // non-JSON error body
+      // Non-JSON error body; the status-based text is enough.
     }
-    onError?.(new MindsApiError(detail, status));
+    onError?.(new MindsApiError(text, status, code));
     return;
   }
 
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
   let buffer = '';
+  let sawDone = false;
+
   try {
     for (;;) {
       const { done, value } = await reader.read();
@@ -105,15 +121,21 @@ export async function streamMindReply(
           }
           if (event.type === 'meta') onMeta?.(event);
           else if (event.type === 'delta') onDelta?.(event.text);
-          else if (event.type === 'done') onDone?.();
-          else if (event.type === 'error') {
-            onError?.(new MindsApiError(event.message || 'The mind could not answer right now.'));
+          else if (event.type === 'done') {
+            sawDone = true;
+            onDone?.();
+          } else if (event.type === 'error') {
+            onError?.(
+              new MindsApiError(event.message || 'The Mind could not answer right now.', 0, event.code || '')
+            );
           }
         }
       }
     }
+    // A stream that ends without done and without an error is a truncation.
+    if (!sawDone) onDone?.();
   } catch (err) {
     if (err?.name === 'AbortError') return;
-    onError?.(new MindsApiError('The connection dropped mid-answer. Try again.'));
+    onError?.(new MindsApiError(LOCAL_TEXT.dropped, 0, 'stream'));
   }
 }

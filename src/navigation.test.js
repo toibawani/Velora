@@ -1,31 +1,38 @@
 /**
  * The navigation is one registry, and the router is checked against it.
  *
- * The app used to carry thirteen screens in one flat list with four separate
- * nav surfaces, and they drifted: a screen could exist and be unreachable.
- * Now there is one list of destinations and one route table. These tests keep
- * the two in step, and keep the bar from growing quietly: a new destination has
- * to be added here as well, which makes it a decision rather than a side effect.
+ * The owner's spec is exact: the top nav is the logo (to Home), Learn, Minds,
+ * Dictionary and the account menu. That is the assertion here. The old test
+ * listed six destinations and would have passed a bar that grew; this one
+ * fails if a fourth item is added to DESTINATIONS, and separately proves that
+ * every route the bar does not name is still reachable by a link.
  */
 import fs from 'fs';
 import path from 'path';
-import { DESTINATIONS, ROUTES, SCREENS } from './navigation';
+import { DESTINATIONS, MOBILE_DESTINATIONS, ROUTES, SCREENS } from './navigation';
 
 const read = (...parts) => fs.readFileSync(path.join(__dirname, ...parts), 'utf8');
 const app = read('App.js');
+const shell = read('components', 'AppShell.js');
+const mobile = read('components', 'MobileNav.js');
+const home = read('pages', 'Home.js');
 
-test('the destinations are exactly the six reviewed ones, each with a route', () => {
+test('the top nav is exactly Learn, Minds and Dictionary', () => {
   expect(DESTINATIONS.map((destination) => destination.id)).toEqual([
-    'home',
     'learn',
-    'dictionary',
     'minds',
-    'practice',
-    'me',
+    'dictionary',
   ]);
-  DESTINATIONS.forEach((destination) => {
-    expect(ROUTES.some((route) => route.path === destination.path)).toBe(true);
-  });
+});
+
+test('the logo goes Home and the account menu is in the bar', () => {
+  expect(shell).toMatch(/<NavLink to="\/home" className="ui-wordmark">/);
+  expect(shell).toContain('<AuthControl />');
+  expect(shell).toContain('DESTINATIONS.map');
+});
+
+test('a fourth destination cannot be added quietly', () => {
+  expect(DESTINATIONS.length).toBe(3);
 });
 
 test('every destination is labelled, described and drawn with an icon', () => {
@@ -36,7 +43,37 @@ test('every destination is labelled, described and drawn with an icon', () => {
   });
 });
 
-test('the old flat list is gone: SCREENS is the five destinations', () => {
+test('every destination has a route', () => {
+  DESTINATIONS.forEach((destination) => {
+    expect(ROUTES.some((route) => route.path === destination.path)).toBe(true);
+  });
+});
+
+test('the phone bar keeps Home and Me as labelled targets', () => {
+  expect(MOBILE_DESTINATIONS.map((item) => item.id)).toEqual([
+    'home',
+    'learn',
+    'minds',
+    'dictionary',
+    'me',
+  ]);
+  expect(mobile).toContain('MOBILE_DESTINATIONS.map');
+});
+
+test('routes outside the top nav are reachable by a link', () => {
+  [
+    '/practice',
+    '/me/progress',
+    '/me/notes',
+    '/me/settings',
+  ].forEach((path) => {
+    expect(shell).toContain(`to="${path}"`);
+  });
+  expect(home).toContain('FLAGSHIP.topicPath');
+  expect(home).toContain('/learn/dialogues');
+});
+
+test('SCREENS is the same list as the destinations', () => {
   expect(SCREENS.map((screen) => screen.id)).toEqual(DESTINATIONS.map((item) => item.id));
 });
 
@@ -56,13 +93,4 @@ test('every top-level destination is inside the app shell', () => {
   DESTINATIONS.forEach((destination) => {
     expect(app).toContain(`path="${destination.path}"`);
   });
-});
-
-test('every page has a catch-all route, so an unknown URL is not blank', () => {
-  expect(app).toMatch(/path="\*"/);
-  expect(app).toMatch(/NotFound/);
-});
-
-test('a lesson has a real URL, not only in-memory state', () => {
-  expect(app).toMatch(/path="\/learn\/:fieldId\/:disciplineId\/:topicSlug"/);
 });

@@ -45,7 +45,24 @@
 
 .hero-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
+}
+
+/* The one path, in order. A list with numbers because the order is the
+   instruction: read, simulate, reflect, saved. */
+.hero-steps {
+  margin: 26px 0 0;
+  padding-left: 1.2em;
+  max-width: 46ch;
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.hero-steps li + li {
+  margin-top: 4px;
 }
 
 .hero-quiet {
@@ -60,11 +77,12 @@
 }
 
 .excerpt {
-  margin: 8px 0 0;
-  padding: 24px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--raised);
+  margin: 0;
+  padding: 24px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
 }
 
 .excerpt figcaption {
@@ -146,6 +164,7 @@
 
 .continue-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
 }
 
@@ -382,4 +401,155 @@
   .hero {
     padding-bottom: 40px;
   }
+}
+
+/* Table of contents: numerals, names, counts, hairlines. No cards. */
+.toc {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.toc li {
+  border-bottom: 1px solid var(--line);
+}
+
+.toc-row {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 16px;
+  padding: 18px 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.toc-num {
+  font-family: var(--font-display);
+  font-size: var(--text-18);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.toc-name {
+  font-family: var(--font-display);
+  font-size: var(--text-24);
+  line-height: 1.2;
+}
+
+.toc-count {
+  font-family: var(--font-sans);
+  font-size: var(--text-13);
+  color: var(--ink-2);
+}
+
+.toc-row:hover .toc-name,
+.toc-row:focus-visible .toc-name {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.toc-dev {
+  margin: 16px 0 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  color: var(--ink-2);
+}
+
+.hero-aside {
+  display: grid;
+  gap: 24px;
+}
+
+.sim {
+  margin: 0;
+  padding-top: 20px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  overflow: visible;
+  background: transparent;
+}
+
+.sim-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  background: var(--raised);
+}
+
+.sim figcaption {
+  display: grid;
+  gap: 4px;
+  padding: 12px 16px;
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+}
+
+.sim figcaption a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.sim figcaption a:hover {
+  color: var(--accent-primary);
+}
+
+.sim-note {
+  color: var(--ink-2);
+  font-size: var(--text-13);
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .toc-row {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .toc-count {
+    grid-column: 2;
+  }
+}
+
+/* One optional question, after the first finished topic. */
+.first-question {
+  margin: 0 0 48px;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.first-question h2 {
+  margin: 0 0 16px;
+  max-width: 42ch;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-24);
+  line-height: 1.25;
+}
+
+.first-question textarea {
+  width: 100%;
+  max-width: 64ch;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--raised);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-15);
+  line-height: 1.6;
+}
+
+.first-question-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
 }

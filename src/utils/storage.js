@@ -24,6 +24,7 @@ export const SESSION_KEYS = {
 
 export const KEYS = {
   THEME: 'velora_theme_preference',
+  TEXT_SIZE: 'velora_text_size',
   PREFERENCES: 'velora_preferences',
   ONBOARDING_DONE: 'velora_onboarding_done',
   ONBOARDING_PREFERENCES: 'velora_onboarding_preferences',
@@ -67,6 +68,8 @@ export const KEYS = {
   // Concept Scrabble had never been finished was to open it and look. Stored as
   // { <gameId>: { best, max, plays, at } }.
   GAME_RESULTS: 'velora_game_results',
+  FIRST_TOPIC_QUESTION_PENDING: 'velora_first_topic_question_pending',
+  FIRST_TOPIC_FEEDBACK: 'velora_first_topic_feedback',
   // The account sync outbox. A write that could not reach the server is kept
   // here, with its table and payload, until a retry succeeds.
   SYNC_OUTBOX: 'velora_sync_outbox',
@@ -143,6 +146,7 @@ export const EXPLANATION_BOARD = (term) => `${KEYS.EXPLANATION_BOARD_PREFIX}${te
  */
 const KEY_LABELS = {
   [KEYS.THEME]: 'Chosen theme',
+  [KEYS.TEXT_SIZE]: 'Reading size',
   [KEYS.PREFERENCES]: 'Preferences',
   [KEYS.ONBOARDING_DONE]: 'Setup completed',
   [KEYS.ONBOARDING_PREFERENCES]: 'Setup answers',

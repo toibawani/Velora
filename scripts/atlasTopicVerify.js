@@ -10,6 +10,7 @@ const path = require('path');
 const http = require('http');
 
 const puppeteer = require('puppeteer-core');
+const { installFixture } = require('./lib/fixtureBackend');
 
 const ROOT = path.join(__dirname, '..', 'build');
 const PORT = Number(process.env.PORT || 4177);
@@ -54,6 +55,7 @@ const main = async () => {
   const url = `http://127.0.0.1:${server.address().port}`;
   const browser = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--no-sandbox'] });
   const page = await browser.newPage();
+  if (process.env.VELORA_FIXTURE === '1') await installFixture(page, { mode: process.env.VELORA_FIXTURE_MODE || 'signed-in' });
   await page.setViewport({ width: 1440, height: 900 });
   const errors = [];
   page.on('pageerror', (err) => errors.push(String(err.message || err)));
@@ -61,32 +63,36 @@ const main = async () => {
   const BASE = basePath();
 
   await page.goto(`${url}${BASE}/learn`, { waitUntil: 'domcontentloaded' });
-  await page.waitForSelector('.ui-tile', { timeout: 20000 });
+  await page.waitForSelector('.learn-index-row, .ui-tile', { timeout: 20000 });
   const fields = await page.evaluate(() =>
-    [...document.querySelectorAll('.ui-tile')].map((tile) => tile.getAttribute('href')).filter(Boolean)
+    [...document.querySelectorAll('.learn-index-row, .ui-tile')].map((tile) => tile.getAttribute('href')).filter(Boolean)
   );
   if (fields.length !== 6) failures.push({ reason: `expected 6 fields, found ${fields.length}` });
 
   for (const fieldPath of fields) {
     await page.goto(`${url}${fieldPath}`, { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('main h1', { timeout: 20000 }).catch(() => {});
-    await page.waitForSelector('.ui-list a.ui-row, .ui-empty-note', { timeout: 20000 }).catch(() => {});
+    await page.waitForSelector('.topic-rows a.topic-row, .ui-empty-note', { timeout: 20000 }).catch(() => {});
     const fieldTitle = await page.$eval('main h1', (h1) => h1.textContent.trim()).catch(() => null);
     const disciplines = await page.evaluate(() =>
-      [...document.querySelectorAll('.ui-list a.ui-row')].map((row) => ({
+      [...document.querySelectorAll('.discipline-tiles a.discipline-tile')].map((row) => ({
         href: row.getAttribute('href'),
         text: row.innerText.replace(/\n+/g, ' | ').trim(),
       }))
     );
+    // A field with one discipline redirects straight to it; measure that page.
+    if (disciplines.length === 0 && (await page.$('.topic-rows a.topic-row'))) {
+      disciplines.push({ href: new URL(page.url()).pathname, text: fieldTitle || fieldPath });
+    }
     if (!fieldTitle) failures.push({ field: fieldPath, reason: 'no h1 on field page' });
     if (disciplines.length === 0) failures.push({ field: fieldPath, reason: 'no disciplines listed' });
 
     for (const discipline of disciplines) {
       await page.goto(`${url}${discipline.href}`, { waitUntil: 'domcontentloaded' });
       await page.waitForSelector('main h1', { timeout: 20000 }).catch(() => {});
-      await page.waitForSelector('.ui-list a.ui-row, .ui-empty-note, .ui-details', { timeout: 20000 }).catch(() => {});
+      await page.waitForSelector('.topic-rows a.topic-row, .ui-empty-note, .ui-details', { timeout: 20000 }).catch(() => {});
       const report = await page.evaluate(() => {
-        const written = [...document.querySelectorAll('.ui-list a.ui-row')];
+        const written = [...document.querySelectorAll('.topic-rows a.topic-row')];
         const details = [...document.querySelectorAll('details')];
         return {
           title: document.querySelector('main h1')?.textContent.trim() || null,

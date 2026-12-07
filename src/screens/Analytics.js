@@ -1,6 +1,8 @@
 import PropTypes from 'prop-types';
 import React, { useState, useEffect } from 'react';
-import { Shield, Lightbulb, Target } from '../components/icons';
+import { Lightbulb } from '@phosphor-icons/react/dist/csr/Lightbulb';
+import { Shield } from '@phosphor-icons/react/dist/csr/Shield';
+import { Target } from '@phosphor-icons/react/dist/csr/Target';
 import { getAnalyticsData } from '../utils/analyticsStorage';
 import { trackEvent } from '../utils/analytics';
 import '../styles/Analytics.css';

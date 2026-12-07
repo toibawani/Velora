@@ -5,7 +5,9 @@ import AppShell from './components/AppShell';
 import ProtectedRoute from './components/ProtectedRoute';
 import Skeleton from './components/Skeleton';
 import { AuthProvider } from './auth/AuthContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { BASENAME } from './utils/basePath';
+import { KEY_PREFIX } from './utils/storage';
 
 const Landing = lazy(() => import('./pages/Landing'));
 const LogIn = lazy(() => import('./pages/auth/LogIn'));
@@ -58,11 +60,55 @@ const Loading = () => (
  * /login and /signup redirect a signed-in reader into the app; that check lives
  * in the pages themselves, where the session is known.
  */
+/**
+ * Development-only reset. Clears every key VELORA owns in both storages and
+ * reports what it removed, so "why am I seeing the old thing" has an answer in
+ * one click. Terser drops this in a production build because the only use sits
+ * behind `process.env.NODE_ENV === 'development'`.
+ */
+function DevResetPage() {
+  const [cleared, setCleared] = React.useState([]);
+  React.useEffect(() => {
+    const removed = [];
+    [window.localStorage, window.sessionStorage].forEach((store) => {
+      if (!store) return;
+      for (let index = store.length - 1; index >= 0; index -= 1) {
+        const key = store.key(index);
+        if (key && key.startsWith(KEY_PREFIX)) {
+          store.removeItem(key);
+          removed.push(key);
+        }
+      }
+    });
+    setCleared(removed.sort());
+  }, []);
+  return (
+    <div className="ui-page" style={{ maxWidth: 720 }}>
+      <h1>Local data reset</h1>
+      <p>Cleared {cleared.length} key{cleared.length === 1 ? '' : 's'} from localStorage and sessionStorage.</p>
+      {cleared.length > 0 ? (
+        <ul>
+          {cleared.map((key) => (
+            <li key={key}><code>{key}</code></li>
+          ))}
+        </ul>
+      ) : (
+        <p>Nothing was stored under a VELORA key.</p>
+      )}
+      <p><a href="/home">Go Home</a></p>
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <ErrorBoundary>
-      <AuthProvider>
-        <BrowserRouter basename={BASENAME}>
+      {/* The provider was missing from the tree, so the Appearance control in
+          Settings had nothing to talk to and the OS theme was the only one the
+          app could show. */}
+      <ThemeProvider>
+        <AuthProvider>
+          <BrowserRouter basename={BASENAME}>
           <Suspense fallback={<Loading />}>
             <Routes>
               <Route path="/" element={<Landing />} />
@@ -72,6 +118,9 @@ export default function App() {
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/verify-email" element={<VerifyEmail />} />
               <Route path="/auth/callback" element={<AuthCallback />} />
+              {process.env.NODE_ENV === 'development' && (
+                <Route path="/dev/reset" element={<DevResetPage />} />
+              )}
               <Route path="/privacy" element={<PrivacyPage />} />
               <Route path="/terms" element={<TermsPage />} />
 
@@ -113,8 +162,14 @@ export default function App() {
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
-        </BrowserRouter>
-      </AuthProvider>
+          {process.env.NODE_ENV === 'development' && (process.env.REACT_APP_BUILD_SHA || process.env.REACT_APP_BUILD_BRANCH) && (
+            <footer className="velora-dev-stamp" style={{ position: 'fixed', bottom: 4, right: 8, fontSize: 11, color: 'var(--text-tertiary)', opacity: 0.7, pointerEvents: 'none' }}>
+              dev build {process.env.REACT_APP_BUILD_SHA} on {process.env.REACT_APP_BUILD_BRANCH}
+            </footer>
+          )}
+          </BrowserRouter>
+        </AuthProvider>
+      </ThemeProvider>
     </ErrorBoundary>
   );
 }

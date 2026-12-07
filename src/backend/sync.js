@@ -2,7 +2,7 @@ import { CURRICULUM } from '../data/curriculum';
 import { KEYS, FAILURE, readValue, writeValue } from '../utils/storage';
 import { getAnalytics } from '../utils/analytics';
 import { backendEnabled } from './supabaseClient';
-import { getSessionUser, fetchProgress, onAuthChange, pushProgress } from './api';
+import { getSessionUser, fetchProgress, onAuthChange, pushProgress, recordEvent } from './api';
 import { dedupe, mergeEvents, missingOnServer } from './merge';
 
 /**
@@ -141,11 +141,23 @@ export const recordProgressEvent = ({ subject, topicId, kind = 'lesson_read', da
   const eventDay = day || localDay();
   if (!id || !eventDay) return false;
 
-  const next = dedupe([...readLocalEvents(), { topic_id: id, kind, day: eventDay }]);
+  const before = readLocalEvents();
+  const next = dedupe([...before, { topic_id: id, kind, day: eventDay }]);
   const result = writeLocalEvents(next);
   if (result !== FAILURE.NONE) return false;
 
   if (backendEnabled && state.signedIn) {
+    // One event per first finish, then one per finish. `recordEvent` is best
+    // effort and carries no name, email or message text.
+    const isFirst = before.length === 0;
+    recordEvent(isFirst ? 'first_topic_completed' : 'topic_completed', id);
+    if (isFirst) {
+      try {
+        window.localStorage.setItem(KEYS.FIRST_TOPIC_QUESTION_PENDING, '1');
+      } catch {
+        // Storage may be blocked; the question simply will not appear.
+      }
+    }
     // A push is a copy, so it is allowed to be slow and is never awaited by the
     // reader. The retry ladder picks it up if it fails.
     syncNow().then(maybeRetry).catch(() => {});

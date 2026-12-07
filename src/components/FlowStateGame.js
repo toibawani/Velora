@@ -1,21 +1,19 @@
 import PropTypes from 'prop-types';
 import React, { useState, useEffect, useRef } from 'react';
-import {
-  Target,
-  Type,
-  Link2,
-  FileText,
-  Clock,
-  CheckCircle2,
-  Share2,
-  ArrowRight,
-  ArrowLeft,
-  ChevronUp,
-  ChevronDown,
-  Star,
-  Sparkle,
-  Check
-} from './icons';
+import { ArrowLeft } from '@phosphor-icons/react/dist/csr/ArrowLeft';
+import { ArrowRight } from '@phosphor-icons/react/dist/csr/ArrowRight';
+import { CaretDown as ChevronDown } from '@phosphor-icons/react/dist/csr/CaretDown';
+import { CaretUp as ChevronUp } from '@phosphor-icons/react/dist/csr/CaretUp';
+import { Check } from '@phosphor-icons/react/dist/csr/Check';
+import { CheckCircle as CheckCircle2 } from '@phosphor-icons/react/dist/csr/CheckCircle';
+import { Clock } from '@phosphor-icons/react/dist/csr/Clock';
+import { FileText } from '@phosphor-icons/react/dist/csr/FileText';
+import { Link as Link2 } from '@phosphor-icons/react/dist/csr/Link';
+import { ShareNetwork as Share2 } from '@phosphor-icons/react/dist/csr/ShareNetwork';
+import { Sparkle } from '@phosphor-icons/react/dist/csr/Sparkle';
+import { Star } from '@phosphor-icons/react/dist/csr/Star';
+import { Target } from '@phosphor-icons/react/dist/csr/Target';
+import { TextT as Type } from '@phosphor-icons/react/dist/csr/TextT';
 import ShareAchievementModal from './ShareAchievementModal';
 
 /**
@@ -192,7 +190,7 @@ function FlowStateGame({ gameName = 'Quantum Concepts Quiz', gameType = 'quiz', 
           >
             <header className="flow-nav-header">
               <button className="flow-back-btn" onClick={onBack} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                <ArrowLeft size={14} strokeWidth={1.5} />
+                <ArrowLeft size={14} />
                 <span>Back to Lessons</span>
               </button>
               <span className="flow-mode-badge">Flow State Experience</span>
@@ -202,10 +200,10 @@ function FlowStateGame({ gameName = 'Quantum Concepts Quiz', gameType = 'quiz', 
             <main className="flow-start-wrapper">
               <div className="flow-start-card">
                 <div className="flow-icon-hero" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  {gameType === 'quiz' && <Target size={32} strokeWidth={1.5} color="var(--color-accent)" />}
-                  {gameType === 'scrabble' && <Type size={32} strokeWidth={1.5} color="var(--color-accent)" />}
-                  {gameType === 'chain' && <Link2 size={32} strokeWidth={1.5} color="var(--color-accent)" />}
-                  {gameType === 'duel' && <FileText size={32} strokeWidth={1.5} color="var(--color-accent)" />}
+                  {gameType === 'quiz' && <Target size={32} color="var(--color-accent)" />}
+                  {gameType === 'scrabble' && <Type size={32} color="var(--color-accent)" />}
+                  {gameType === 'chain' && <Link2 size={32} color="var(--color-accent)" />}
+                  {gameType === 'duel' && <FileText size={32} color="var(--color-accent)" />}
                 </div>
 
                 <h1 className="flow-main-title">{gameName}</h1>
@@ -239,7 +237,7 @@ function FlowStateGame({ gameName = 'Quantum Concepts Quiz', gameType = 'quiz', 
                   style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
                 >
                   <span>Begin Flow Session</span>
-                  <ArrowRight size={15} strokeWidth={1.5} />
+                  <ArrowRight size={15} />
                 </button>
               </div>
             </main>
@@ -254,7 +252,7 @@ function FlowStateGame({ gameName = 'Quantum Concepts Quiz', gameType = 'quiz', 
           >
             <header className="flow-playing-header">
               <div className="flow-timer-pill" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                <Clock size={14} strokeWidth={1.5} color="var(--color-accent)" />
+                <Clock size={14} color="var(--color-accent)" />
                 <span className="timer-digits">{formatTime(timeLeft)} remaining</span>
               </div>
               <h2 className="flow-header-title">{gameName}</h2>
@@ -365,14 +363,14 @@ function FlowStateGame({ gameName = 'Quantum Concepts Quiz', gameType = 'quiz', 
                               disabled={index === 0}
                               onClick={() => moveChainItem(index, -1)}
                             >
-                              <ChevronUp size={14} strokeWidth={1.5} />
+                              <ChevronUp size={14} />
                             </button>
                             <button
                               className="chain-arrow-btn"
                               disabled={index === chainUserOrder.length - 1}
                               onClick={() => moveChainItem(index, 1)}
                             >
-                              <ChevronDown size={14} strokeWidth={1.5} />
+                              <ChevronDown size={14} />
                             </button>
                           </div>
                         </div>
@@ -448,7 +446,7 @@ function FlowStateGame({ gameName = 'Quantum Concepts Quiz', gameType = 'quiz', 
           >
             <header className="flow-nav-header">
               <button className="flow-back-btn" onClick={onBack} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                <ArrowLeft size={14} strokeWidth={1.5} />
+                <ArrowLeft size={14} />
                 <span>Return to Hub</span>
               </button>
               <span className="flow-mode-badge">Session Synthesis</span>
@@ -458,7 +456,7 @@ function FlowStateGame({ gameName = 'Quantum Concepts Quiz', gameType = 'quiz', 
             <main className="flow-complete-wrapper">
               <div className="flow-complete-card">
                 <div className="completion-badge-circle" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <CheckCircle2 size={24} strokeWidth={1.5} color="var(--color-accent)" />
+                  <CheckCircle2 size={24} color="var(--color-accent)" />
                 </div>
                 <h1 className="complete-heading">Flow Session Complete</h1>
                 <p className="complete-sub">
@@ -541,7 +539,7 @@ function FlowStateGame({ gameName = 'Quantum Concepts Quiz', gameType = 'quiz', 
                       marginRight: '12px'
                     }}
                   >
-                    <Share2 size={15} strokeWidth={1.5} />
+                    <Share2 size={15} />
                     <span>Share Milestone</span>
                   </button>
                   <button
@@ -550,7 +548,7 @@ function FlowStateGame({ gameName = 'Quantum Concepts Quiz', gameType = 'quiz', 
                     style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
                   >
                     <span>Continue Pathway</span>
-                    <ArrowRight size={15} strokeWidth={1.5} />
+                    <ArrowRight size={15} />
                   </button>
                 </div>
               </div>

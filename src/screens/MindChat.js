@@ -1,21 +1,38 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
-import { ArrowLeft, Send, Trash2 } from 'lucide-react';
+import {
+  ArrowLeftIcon as ArrowLeft,
+  ChevronDownIcon as ChevronDown,
+  SendIcon as Send,
+  StopIcon as Square,
+  TrashIcon as Trash2,
+} from '../components/MindIcons';
+import { Link } from 'react-router-dom';
 import { streamMindReply, MindsApiError } from '../minds/api';
-import { loadMindChat, saveMindChat, clearMindChat, MAX_STORED_MESSAGES } from '../minds/chatStore';
+import {
+  loadMindChat,
+  saveMindChat,
+  clearMindChat,
+  loadSummary,
+  saveSummary,
+  MAX_STORED_MESSAGES,
+} from '../minds/chatStore';
 import { useAuth } from '../auth/AuthContext';
+import { backendEnabled, supabase } from '../backend/supabaseClient';
+import { recordEvent } from '../backend/api';
 import '../styles/Minds.css';
 
 /**
  * One Mind: the chat surface and the Their World reading tab.
  *
- * The dossier JSON is lazy-loaded per slug — it powers the starter questions,
- * the Their World tab, and nothing else on this screen. The conversation is
- * stored per account in mind_chats (see minds/chatStore.js), so it follows the
- * reader to another device and stays invisible to anyone else on this one.
+ * The dossier JSON is lazy-loaded per slug. It powers the openers, the header
+ * line, the reconstruction note and Their World — and nothing is sent from it
+ * to the browser beyond what a reader needs to see. The system prompt, the
+ * retrieved chunks and the model are server-side only.
  *
- * Only the last twelve turns are sent to the model; the whole conversation up
- * to 200 messages stays in the row.
+ * The conversation is stored per account in mind_chats, with a local copy as a
+ * cache (minds/chatStore.js). The endpoint gets the last twenty messages plus a
+ * rolling summary of anything older.
  */
 
 const dossierCache = new Map();
@@ -29,13 +46,26 @@ function loadDossier(slug) {
   return dossierCache.get(slug);
 }
 
-function Disclaimer() {
-  return (
-    <p className="minds-disclaimer">
-      A reconstruction based on their writings and the historical record. Not the real person.
-    </p>
-  );
-}
+const initials = (name) =>
+  String(name || '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join('')
+    .toUpperCase();
+
+const relativeDay = (ts) => {
+  if (!ts) return '';
+  const then = new Date(ts);
+  const today = new Date();
+  const sameDay = then.toDateString() === today.toDateString();
+  if (sameDay) return 'Today';
+  const yesterday = new Date(today);
+  yesterday.setDate(today.getDate() - 1);
+  if (then.toDateString() === yesterday.toDateString()) return 'Yesterday';
+  return then.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+};
 
 function MessageBody({ content }) {
   const paragraphs = useMemo(
@@ -76,9 +106,112 @@ GroundedLine.propTypes = {
   sources: PropTypes.arrayOf(PropTypes.string),
 };
 
+/**
+ * The small label that expands. A reader is entitled to know how the thing in
+ * front of them was made before they spend an hour with it, so this states the
+ * method, the cutoff, the quotation rule and the actual sources in the dossier
+ * — not a badge that says "AI".
+ */
+function Reconstruction({ dossier, mind, open, onToggle }) {
+  return (
+    <section className="minds-recon">
+      <button
+        type="button"
+        className="minds-recon-toggle"
+        aria-expanded={open}
+        onClick={onToggle}
+      >
+        <span>Historical reconstruction</span>
+        <ChevronDown size={14} strokeWidth={1.5} aria-hidden="true" className={open ? 'is-open' : ''} />
+      </button>
+      {open && (
+        <div className="minds-recon-body">
+          <p>
+            This is not {mind.name} and not a recording. It is a voice built from a dossier of
+            their own writings, letters, lectures and the historical record, read by a language
+            model through the rules below.
+          </p>
+          <ul>
+            <li>
+              <strong>Quotation.</strong> Only lines in the verified list may be put in quotation
+              marks, each with its source. Everything else is paraphrase in their manner.
+            </li>
+            <li>
+              <strong>Knowledge.</strong> Their world ends at their death
+              {dossier?.knowledgeCutoff?.year ? ` (${Math.abs(Number(dossier.knowledgeCutoff.year))}${Number(dossier.knowledgeCutoff.year) < 0 ? ' BCE' : ''})` : ''}.
+              Asked about anything later, the Mind is meant to react as they would and say what it
+              cannot know.
+            </li>
+            <li>
+              <strong>The flaws stay in.</strong> The dossier records what they got wrong and the
+              views we now find indefensible, so the reconstruction can answer for them rather than
+              edit them out.
+            </li>
+            <li>
+              <strong>Limits.</strong> It can still be mistaken. Where the dossier is silent, it is
+              instructed to mark inference as inference.
+            </li>
+          </ul>
+          {dossier?.sources?.length ? (
+            <div className="minds-recon-sources">
+              <p>Sources in this dossier</p>
+              <ul>
+                {dossier.sources.map((source, i) => (
+                  <li key={i}>
+                    {source.url ? (
+                      <a href={source.url} target="_blank" rel="noreferrer">
+                        {source.title}
+                      </a>
+                    ) : (
+                      source.title
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          {dossier?.relatedTopics?.length ? (
+            <div className="minds-recon-links">
+              <p>In the library</p>
+              <ul>
+                {dossier.relatedTopics.map((topic) => (
+                  <li key={topic.path}>
+                    <Link to={topic.path}>{topic.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </div>
+      )}
+    </section>
+  );
+}
+
+Reconstruction.propTypes = {
+  dossier: PropTypes.object,
+  mind: PropTypes.object.isRequired,
+  open: PropTypes.bool.isRequired,
+  onToggle: PropTypes.func.isRequired,
+};
+
 function TheirWorld({ dossier }) {
   if (!dossier) return <p className="minds-loading">Loading the dossier…</p>;
-  const { identity, timeline, works, ideas, method, relationships, context, controversies, knowledgeBoundary, legacy, sources, verified } = dossier;
+  const {
+    identity,
+    timeline,
+    works,
+    ideas,
+    method,
+    relationships,
+    context,
+    controversies,
+    blindSpots,
+    knowledgeBoundary,
+    legacy,
+    sources,
+    verified,
+  } = dossier;
   return (
     <div className="minds-world">
       <p className="minds-world-note">
@@ -89,7 +222,9 @@ function TheirWorld({ dossier }) {
 
       <section>
         <h3>Identity</h3>
-        <p>{identity.fullName} — born {identity.born}, died {identity.died}.</p>
+        <p>
+          {identity.fullName} — born {identity.born}, died {identity.died}.
+        </p>
         <p>Places: {identity.places.join(', ')}.</p>
         {identity.languages?.length ? <p>Languages: {identity.languages.join(', ')}.</p> : null}
         <p>Family: {identity.family}</p>
@@ -101,7 +236,9 @@ function TheirWorld({ dossier }) {
         <h3>Timeline</h3>
         <ol className="minds-timeline">
           {timeline.map((t, i) => (
-            <li key={i}><strong>{t.year}</strong> — {t.event}</li>
+            <li key={i}>
+              <strong>{t.year}</strong> — {t.event}
+            </li>
           ))}
         </ol>
       </section>
@@ -110,7 +247,9 @@ function TheirWorld({ dossier }) {
         <h3>Works</h3>
         <ul className="minds-works">
           {works.map((w, i) => (
-            <li key={i}><strong>{w.title}</strong> ({w.year}) — {w.note}</li>
+            <li key={i}>
+              <strong>{w.title}</strong> ({w.year}) — {w.note}
+            </li>
           ))}
         </ul>
       </section>
@@ -130,12 +269,14 @@ function TheirWorld({ dossier }) {
         <p>{method}</p>
       </section>
 
-      {relationships.length ? (
+      {relationships?.length ? (
         <section>
           <h3>Relationships and rivalries</h3>
           <ul>
             {relationships.map((r, i) => (
-              <li key={i}><strong>{r.name}</strong> ({r.relation}) — {r.note}</li>
+              <li key={i}>
+                <strong>{r.name}</strong> ({r.relation}) — {r.note}
+              </li>
             ))}
           </ul>
         </section>
@@ -156,11 +297,26 @@ function TheirWorld({ dossier }) {
         ))}
       </section>
 
+      {blindSpots?.length ? (
+        <section>
+          <h3>Blind spots</h3>
+          <ul>
+            {blindSpots.map((spot, i) => (
+              <li key={i}>
+                <strong>{spot.topic}:</strong> {spot.note}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
       <section>
         <h3>What they could not know</h3>
         <ul>
           {knowledgeBoundary.map((b, i) => (
-            <li key={i}><strong>{b.topic}:</strong> {b.note}</li>
+            <li key={i}>
+              <strong>{b.topic}:</strong> {b.note}
+            </li>
           ))}
         </ul>
       </section>
@@ -168,15 +324,25 @@ function TheirWorld({ dossier }) {
       <section className="minds-legacy">
         <h3>After their death</h3>
         <p>{legacy}</p>
-        <p className="minds-world-note">For readers only — the Mind in chat does not know any of this.</p>
+        <p className="minds-world-note">
+          For readers only — the Mind in chat does not know any of this.
+        </p>
       </section>
 
-      {sources.length ? (
+      {sources?.length ? (
         <section>
           <h3>Sources</h3>
           <ul>
             {sources.map((s, i) => (
-              <li key={i}>{s.url ? <a href={s.url} target="_blank" rel="noreferrer">{s.title}</a> : s.title}</li>
+              <li key={i}>
+                {s.url ? (
+                  <a href={s.url} target="_blank" rel="noreferrer">
+                    {s.title}
+                  </a>
+                ) : (
+                  s.title
+                )}
+              </li>
             ))}
           </ul>
         </section>
@@ -192,21 +358,59 @@ function MindChat({ mind, onBack }) {
   const [tab, setTab] = useState('talk');
   const [dossier, setDossier] = useState(null);
   const [dossierError, setDossierError] = useState(false);
+  const [reconOpen, setReconOpen] = useState(false);
   const [messages, setMessages] = useState([]);
   const [historyState, setHistoryState] = useState('loading'); // loading | ready | failed
   const [input, setInput] = useState('');
   const [streaming, setStreaming] = useState(false);
+  /* Used of the daily allowance, read from Postgres. It is shown, not guessed:
+   * the server decides, and a refused message says when the count resets. */
+  const [quota, setQuota] = useState(null);
+
+  useEffect(() => {
+    if (!backendEnabled) return undefined;
+    let alive = true;
+    (async () => {
+      try {
+        const { data, error } = await supabase.rpc('minds_quota_state');
+        if (!alive || error || !Array.isArray(data) || !data[0]) return;
+        setQuota({ used: data[0].used, limit: data[0].daily_limit });
+      } catch {
+        // No quota line is better than a wrong one; the send still fails loudly
+        // if the counter cannot be read.
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, []);
   const [streamError, setStreamError] = useState(null);
+  const [failed, setFailed] = useState(null);
+  const [summary, setSummary] = useState('');
+  const [showAllOpeners, setShowAllOpeners] = useState(false);
+
   const abortRef = useRef(null);
-  const listEndRef = useRef(null);
+  const threadRef = useRef(null);
+  const restoredRef = useRef(false);
   const loadedRef = useRef(false);
+  const summaryRef = useRef('');
+
+  useEffect(() => {
+    summaryRef.current = summary;
+  }, [summary]);
 
   useEffect(() => {
     let alive = true;
     loadDossier(mind.slug)
-      .then((d) => { if (alive) setDossier(d); })
-      .catch(() => { if (alive) setDossierError(true); });
-    return () => { alive = false; };
+      .then((d) => {
+        if (alive) setDossier(d);
+      })
+      .catch(() => {
+        if (alive) setDossierError(true);
+      });
+    return () => {
+      alive = false;
+    };
   }, [mind.slug]);
 
   // Load this account's conversation for this Mind once, when it opens.
@@ -216,7 +420,11 @@ function MindChat({ mind, onBack }) {
     setHistoryState('loading');
     setMessages([]);
     setStreamError(null);
-    loadMindChat(mind.slug)
+    setFailed(null);
+    setShowAllOpeners(false);
+    setSummary(loadSummary(mind.slug));
+
+    loadMindChat(mind.slug, user?.id)
       .then((saved) => {
         if (!alive) return;
         setMessages(saved);
@@ -228,109 +436,228 @@ function MindChat({ mind, onBack }) {
         setHistoryState('failed');
         loadedRef.current = true;
       });
-    return () => { alive = false; };
+    return () => {
+      alive = false;
+    };
   }, [mind.slug, user?.id]);
 
   // Save after the answer settles: never mid-stream, never the placeholder.
   useEffect(() => {
-    if (!loadedRef.current || !user?.id) return undefined;
+    if (!loadedRef.current) return undefined;
     const settled = messages.filter((message) => !message.pending && message.content);
     if (settled.length === 0) return undefined;
     const timer = window.setTimeout(() => {
-      saveMindChat(mind.slug, user.id, messages);
-    }, 500);
+      saveMindChat(mind.slug, user?.id, messages);
+    }, 600);
     return () => window.clearTimeout(timer);
   }, [messages, mind.slug, user?.id]);
 
+  /* Scroll the conversation, not the document: scrollIntoView moved the whole
+   * page, so restoring a saved chat put the reader at the last message with the
+   * Mind's name and the back link already off screen. The thread is now its own
+   * scroll area and the header stays where it is. The first jump after a restore
+   * is instant; later messages animate. */
   useEffect(() => {
-    listEndRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'end' });
-  }, [messages]);
+    const thread = threadRef.current;
+    if (!thread) return;
+    thread.scrollTo({
+      top: thread.scrollHeight,
+      behavior: restoredRef.current ? 'smooth' : 'auto',
+    });
+    restoredRef.current = true;
+  }, [messages, historyState]);
 
-  const starters = dossier?.starters || [];
+  const openers = dossier?.openers || dossier?.starters || [];
+  const visibleOpeners = showAllOpeners ? openers : openers.slice(0, 6);
 
-  const send = useCallback(
-    (text) => {
-      const content = (text ?? input).trim();
-      if (!content || streaming) return;
-      setInput('');
-      setStreamError(null);
+  const patchAssistant = useCallback((patch) => {
+    setMessages((prev) => {
+      const next = [...prev];
+      const last = next[next.length - 1];
+      if (last?.role === 'assistant' && last.pending) {
+        next[next.length - 1] = { ...last, ...patch };
+      }
+      return next;
+    });
+  }, []);
 
-      const historyForApi = messages
-        .filter((m) => !m.pending && m.content)
-        .map((m) => ({ role: m.role, content: m.content }));
-
-      const userMsg = { role: 'user', content, ts: Date.now() };
-      const assistantMsg = { role: 'assistant', content: '', pending: true, ts: Date.now() };
-      setMessages((prev) => [...prev, userMsg, assistantMsg].slice(-MAX_STORED_MESSAGES));
+  const run = useCallback(
+    (content, history, idempotencyKey) => {
       setStreaming(true);
+      setStreamError(null);
+      setFailed(null);
 
       const controller = new AbortController();
       abortRef.current = controller;
-
-      const patchAssistant = (patch) => {
-        setMessages((prev) => {
-          const next = [...prev];
-          const last = next[next.length - 1];
-          if (last?.role === 'assistant' && last.pending) {
-            next[next.length - 1] = { ...last, ...patch };
-          }
-          return next;
-        });
-      };
-
       let assembled = '';
+
       streamMindReply(
-        { slug: mind.slug, message: content, history: historyForApi },
+        {
+          slug: mind.slug,
+          message: content,
+          history,
+          summary: summaryRef.current,
+          idempotencyKey,
+        },
         {
           signal: controller.signal,
-          onMeta: (meta) => patchAssistant({ grounded: meta.grounded, sources: meta.sources }),
+          onMeta: (meta) => {
+            if (meta.summary) {
+              setSummary(meta.summary);
+              summaryRef.current = meta.summary;
+              saveSummary(mind.slug, meta.summary);
+            }
+            patchAssistant({ grounded: meta.grounded, sources: meta.sources });
+          },
           onDelta: (delta) => {
             assembled += delta;
             patchAssistant({ content: assembled });
           },
-          onDone: () => patchAssistant({ pending: false }),
+          onDone: () => {
+            patchAssistant({ pending: false });
+            recordEvent('mind_message_sent');
+          },
           onError: (err) => {
-            patchAssistant({ pending: false, error: true });
-            setStreamError(err instanceof MindsApiError ? err.message : 'Something went wrong.');
+            const message =
+              err instanceof MindsApiError ? err.message : 'Something went wrong. Try again.';
+            if (assembled) {
+              // Keep the partial answer rather than throwing it away.
+              patchAssistant({ content: assembled, pending: false, truncated: true });
+            } else {
+              patchAssistant({ pending: false, error: true });
+            }
+            setStreamError({ message, code: err instanceof MindsApiError ? err.code : '' });
+            setFailed({ content, history, idempotencyKey });
             setStreaming(false);
           },
         }
       ).finally(() => {
         setStreaming(false);
         abortRef.current = null;
+        setMessages((prev) => {
+          const next = [...prev];
+          const last = next[next.length - 1];
+          if (last?.role === 'assistant' && last.pending) {
+            next[next.length - 1] = { ...last, pending: false };
+          }
+          return next;
+        });
       });
     },
-    [input, messages, mind.slug, streaming]
+    [mind.slug, patchAssistant]
   );
+
+  const send = useCallback(
+    (text) => {
+      const content = (text ?? input).trim();
+      if (!content || streaming) return;
+      setInput('');
+
+      const history = messages
+        .filter((m) => !m.pending && m.content && !m.error)
+        .map((m) => ({ role: m.role, content: m.content }));
+
+      const userMsg = { role: 'user', content, ts: Date.now() };
+      const assistantMsg = { role: 'assistant', content: '', pending: true, ts: Date.now() };
+      setMessages((prev) => [...prev, userMsg, assistantMsg].slice(-MAX_STORED_MESSAGES));
+      const idempotencyKey =
+        typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+          ? crypto.randomUUID()
+          : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      run(content, history, idempotencyKey);
+    },
+    [input, messages, run, streaming]
+  );
+
+  const retry = useCallback(() => {
+    if (!failed || streaming) return;
+    setMessages((prev) => {
+      const next = [...prev];
+      const last = next[next.length - 1];
+      if (last?.role === 'assistant' && (last.error || last.truncated)) next.pop();
+      next.push({ role: 'assistant', content: '', pending: true, ts: Date.now() });
+      return next;
+    });
+    // A retry reuses the original key: the server can drop a duplicate instead
+    // of spending a second model call on the same message.
+    run(failed.content, failed.history, failed.idempotencyKey);
+  }, [failed, run, streaming]);
+
+  const stop = useCallback(() => {
+    abortRef.current?.abort();
+    setStreaming(false);
+  }, []);
 
   const clearChat = () => {
     if (streaming) abortRef.current?.abort();
-    clearMindChat(mind.slug);
+    clearMindChat(mind.slug, user?.id);
+    saveSummary(mind.slug, '');
+    setSummary('');
+    summaryRef.current = '';
     setMessages([]);
     setStreamError(null);
+    setFailed(null);
+  };
+
+  const onComposerKeyDown = (event) => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault();
+      send();
+    }
   };
 
   return (
     <main className="minds-page minds-room">
-      <header className="minds-header">
+      <header className="minds-room-head">
         <button type="button" className="minds-back" onClick={onBack}>
           <ArrowLeft size={16} strokeWidth={1.5} aria-hidden="true" /> All minds
         </button>
-        <div className="minds-room-title">
-          <h1>{mind.name}</h1>
-          <p className="minds-room-sub">
-            {mind.dates}
-            {mind.domain ? ` · ${mind.domain}` : ''} · {mind.groups.join(' · ')}
-          </p>
+
+        <div className="minds-room-id">
+          <span className="minds-monogram" aria-hidden="true">
+            {initials(mind.name)}
+          </span>
+          <div className="minds-room-meta">
+            <h1>{mind.name}</h1>
+            <p className="minds-room-sub">
+              {mind.dates}
+              {mind.domain ? ` · ${mind.domain}` : ''}
+            </p>
+            <p className="minds-room-line">{dossier?.epithet || mind.tagline}</p>
+            {/* Permanent, not hidden behind the disclosure: every reply screen
+                says this before the first token arrives. */}
+            <p className="minds-room-recon-label">
+              An AI reconstruction built from their writings — not the real person, and not
+              their words.
+            </p>
+          </div>
         </div>
-        <Disclaimer />
+
+        <Reconstruction
+          dossier={dossier}
+          mind={mind}
+          open={reconOpen}
+          onToggle={() => setReconOpen((o) => !o)}
+        />
       </header>
 
       <div className="minds-tabs minds-room-tabs" role="tablist">
-        <button type="button" role="tab" aria-selected={tab === 'talk'} className={`minds-tab ${tab === 'talk' ? 'is-active' : ''}`} onClick={() => setTab('talk')}>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === 'talk'}
+          className={`minds-tab ${tab === 'talk' ? 'is-active' : ''}`}
+          onClick={() => setTab('talk')}
+        >
           Talk
         </button>
-        <button type="button" role="tab" aria-selected={tab === 'world'} className={`minds-tab ${tab === 'world' ? 'is-active' : ''}`} onClick={() => setTab('world')}>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === 'world'}
+          className={`minds-tab ${tab === 'world' ? 'is-active' : ''}`}
+          onClick={() => setTab('world')}
+        >
           Their World
         </button>
       </div>
@@ -343,7 +670,12 @@ function MindChat({ mind, onBack }) {
         )
       ) : (
         <>
-          <section className="minds-thread" aria-label={`Conversation with ${mind.name}`} aria-live="polite">
+          <section
+            ref={threadRef}
+            className="minds-thread"
+            aria-label={`Conversation with ${mind.name}`}
+            aria-live="polite"
+          >
             {historyState === 'loading' && (
               <p className="minds-loading">Loading your conversation…</p>
             )}
@@ -353,29 +685,87 @@ function MindChat({ mind, onBack }) {
                 they may not be kept.
               </p>
             )}
+
             {historyState === 'ready' && messages.length === 0 && (
               <div className="minds-starters">
-                <p>Where do you want to start?</p>
-                {starters.map((s) => (
+                <p className="minds-starters-kicker">Begin anywhere</p>
+                <p className="minds-starters-lead">
+                  {dossier?.epithet
+                    ? dossier.epithet
+                    : `Ask ${mind.name} something they would have had an opinion about.`}
+                </p>
+                {visibleOpeners.map((s) => (
                   <button key={s} type="button" className="minds-starter" onClick={() => send(s)}>
                     {s}
                   </button>
                 ))}
-                {!dossier && !dossierError && <p className="minds-loading">Loading starter questions…</p>}
+                {openers.length > 6 && (
+                  <button
+                    type="button"
+                    className="minds-starter-more"
+                    onClick={() => setShowAllOpeners((v) => !v)}
+                  >
+                    {showAllOpeners
+                      ? 'Show fewer'
+                      : `All ${openers.length} questions`}
+                  </button>
+                )}
+                {!dossier && !dossierError && (
+                  <p className="minds-loading">Loading questions…</p>
+                )}
               </div>
             )}
+
             {messages.map((m, i) => (
               <article key={i} className={`minds-bubble minds-bubble--${m.role}`}>
-                <p className="minds-bubble-who">{m.role === 'user' ? 'You' : mind.name}</p>
-                {m.content ? <MessageBody content={m.content} /> : m.pending ? <p className="minds-typing">…</p> : null}
+                <p className="minds-bubble-who">
+                  {m.role === 'user' ? 'You' : mind.name}
+                  {m.ts ? <span className="minds-bubble-time"> · {relativeDay(m.ts)}</span> : null}
+                </p>
+                {m.content ? (
+                  <MessageBody content={m.content} />
+                ) : m.pending ? (
+                  <p className="minds-typing">
+                    <span className="minds-typing-dot" />
+                    <span className="minds-typing-dot" />
+                    <span className="minds-typing-dot" />
+                    <span className="minds-typing-label">{mind.name.split(' ')[0]} is thinking</span>
+                  </p>
+                ) : null}
+                {m.truncated && <p className="minds-msg-note">Stopped before the end.</p>}
                 {m.role === 'assistant' && !m.pending && (m.grounded || m.sources) && (
                   <GroundedLine grounded={m.grounded} sources={m.sources} />
                 )}
-                {m.role === 'assistant' && m.error && <p className="minds-msg-error">No answer came back.</p>}
+                {m.role === 'assistant' && m.error && (
+                  <p className="minds-msg-error">No answer came back.</p>
+                )}
               </article>
             ))}
-            {streamError && <p className="minds-stream-error">{streamError}</p>}
-            <div ref={listEndRef} />
+
+            {streamError && (
+              <div className="minds-stream-error" role="status">
+                <p>{streamError.message}</p>
+                {streamError.code === 'unverified' ? (
+                  <p>
+                    <Link className="minds-retry" to="/verify-email">
+                      Confirm your email
+                    </Link>
+                  </p>
+                ) : null}
+                {streamError.code === 'unauthorized' ? (
+                  <p>
+                    <Link className="minds-retry" to="/login">
+                      Sign in again
+                    </Link>
+                  </p>
+                ) : null}
+                {failed && streamError.code !== 'unauthorized' ? (
+                  <button type="button" className="minds-retry" onClick={retry}>
+                    Try again
+                  </button>
+                ) : null}
+              </div>
+            )}
           </section>
 
           <form
@@ -385,24 +775,55 @@ function MindChat({ mind, onBack }) {
               send();
             }}
           >
-            <input
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder={mind.mode === 'text' ? 'Ask about their teachings and the historical record…' : `Ask ${mind.name.split(' ')[0]} something…`}
-              aria-label="Message"
-              maxLength={4000}
-              disabled={streaming}
-            />
-            <button type="submit" className="minds-send" disabled={streaming || !input.trim()} aria-label="Send">
-              <Send size={16} strokeWidth={1.5} aria-hidden="true" />
-            </button>
-            {messages.length > 0 && (
-              <button type="button" className="minds-clear" onClick={clearChat} aria-label="Clear conversation">
+            <label className="minds-composer-field">
+              <span className="minds-visually-hidden">Message {mind.name}</span>
+              <textarea
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={onComposerKeyDown}
+                placeholder={
+                  messages.length
+                    ? 'Push back, ask for an example, or change the subject…'
+                    : `Ask ${mind.name.split(' ')[0]} something…`
+                }
+                rows={1}
+                maxLength={2500}
+                disabled={streaming}
+              />
+            </label>
+            {streaming ? (
+              <button type="button" className="minds-stop" onClick={stop} aria-label="Stop the reply">
+                <Square size={14} strokeWidth={1.8} aria-hidden="true" />
+              </button>
+            ) : (
+              <button
+                type="submit"
+                className="minds-send"
+                disabled={!input.trim()}
+                aria-label="Send"
+              >
+                <Send size={16} strokeWidth={1.5} aria-hidden="true" />
+              </button>
+            )}
+            {messages.length > 0 && !streaming && (
+              <button
+                type="button"
+                className="minds-clear"
+                onClick={clearChat}
+                aria-label="Clear conversation"
+              >
                 <Trash2 size={15} strokeWidth={1.5} aria-hidden="true" />
               </button>
             )}
           </form>
+          {quota ? (
+            <p className="minds-quota" aria-live="polite">
+              {Math.max(0, quota.limit - quota.used)} of {quota.limit} messages left today
+            </p>
+          ) : null}
+          <p className="minds-composer-note">
+            Enter to send · Shift + Enter for a new line
+          </p>
         </>
       )}
     </main>

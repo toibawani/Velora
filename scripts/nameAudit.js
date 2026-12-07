@@ -10,6 +10,7 @@ const path = require('path');
 const http = require('http');
 
 const puppeteer = require('puppeteer-core');
+const { installFixture } = require('./lib/fixtureBackend');
 
 const { stripBase, basePath } = require('./auditServe');
 const { requireChrome } = require('./chrome');
@@ -131,6 +132,7 @@ const main = async () => {
   const failures = [];
   for (const width of [1440, 375]) {
     const page = await browser.newPage();
+  if (process.env.VELORA_FIXTURE === '1') await installFixture(page, { mode: process.env.VELORA_FIXTURE_MODE || 'signed-in' });
     await page.setViewport({ width, height: 900 });
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     await page.evaluate((seed) => {

@@ -60,10 +60,15 @@ A signed-in reader who opens `/login` or `/signup` is sent to `/home`.
 3. **Run the migration**: paste `supabase/migrations/001_accounts.sql` into the
    SQL editor and run it.
 4. **URL Configuration** (Authentication → URL Configuration):
-   - Site URL `http://localhost:3000`
-   - Redirect URLs `http://localhost:3000/auth/callback` and
+   - Site URL `http://127.0.0.1:3000` (the address `npm run dev` prints)
+   - Redirect URLs: `http://127.0.0.1:3000/auth/callback`,
+     `http://127.0.0.1:3000/reset-password`, `http://localhost:3000/auth/callback`,
      `http://localhost:3000/reset-password`
-   - Add the same two paths on your production origin when you deploy.
+   - Add the same two paths on the production domain when you deploy, e.g.
+     `https://your.domain/auth/callback` and `https://your.domain/reset-password`.
+   - `localhost` and `127.0.0.1` are different origins to Supabase and to the
+     browser, so both must be listed. A `redirect_to` that is not on this list is
+     silently replaced by the Site URL.
 5. **Providers** (Authentication → Providers): Email on, Confirm email on.
    Google optional — see below.
 6. Start the app and the API together: `npm run dev` (app on :3000, functions
@@ -73,14 +78,82 @@ A signed-in reader who opens `/login` or `/signup` is sent to `/home`.
 
 1. Google Cloud Console → APIs & Services → Credentials → Create credentials →
    OAuth client ID → Web application.
-2. Authorized JavaScript origin: `http://localhost:3000`.
+2. Authorized JavaScript origins: `http://127.0.0.1:3000` and
+   `http://localhost:3000`.
 3. Authorized redirect URI: `https://<project-ref>.supabase.co/auth/v1/callback`
    (the Supabase callback, not the app).
 4. Paste the client id and secret into Supabase → Authentication → Providers →
    Google and enable it.
-5. Add `http://localhost:3000/auth/callback` to the Supabase redirect list.
+5. Add both `http://127.0.0.1:3000/auth/callback` and
+   `http://localhost:3000/auth/callback` to the Supabase redirect list.
 
-Email auth works without any of this; Google is additive.
+The app reads `/auth/v1/settings` and renders **Continue with Google** only
+when the project reports `external.google: true`. While the provider is off
+there is no button and no notice: a disabled provider is our configuration,
+not a problem the reader has to solve. Email auth works without any of this.
+
+### Phone sign-in
+
+Phone sign-in is not supported: there is no Phone tab, no SMS provider, and no
+phone-only code path in the client or the API.
+
+### Confirmation links and phones
+
+The confirmation and reset links are built from the address the app is open
+on, unless `REACT_APP_APP_ORIGIN` is set. That default is right on a deployed
+site and wrong on a phone: `http://localhost:3000/...` and
+`http://127.0.0.1:3000/...` point at the phone itself, so tapping the link in a
+mail app gives **“site can’t be reached”**. The app cannot catch this — the
+browser never reaches a server.
+
+- **Same computer:** open the email on the machine running `npm run dev`, or
+  paste the link into a browser there. The server must still be running.
+- **Phone on the same Wi-Fi:** set
+  `REACT_APP_APP_ORIGIN=http://<computer-lan-ip>:3000`, start the dev server
+  with `HOST=0.0.0.0` (macOS may ask about incoming connections), add both that
+  origin and `http://<computer-lan-ip>:3000/auth/callback` to Supabase →
+  Authentication → URL Configuration, then open the app at that address.
+- **Deployed:** set `REACT_APP_APP_ORIGIN=https://your.domain`, make it the
+  Supabase Site URL, and add `https://your.domain/auth/callback` to the
+  redirect allow list.
+
+A `redirect_to` that is not on the allow list is silently replaced by the Site
+URL, which is another way a link ends up at a host you did not expect. The
+verify-email page now names the host the link will use and warns when it is a
+loopback address.
+
+For local testing only, turning off Authentication → Providers → Email →
+**Confirm email** makes a new signup sign in immediately, with no link to
+open. Turn it back on before testing the verification gate.
+
+### When Google sign-in lands on a JSON error
+
+If **Continue with Google** leaves the app and shows a page containing:
+
+```json
+{"code":400,"error_code":"validation_failed","msg":"Unsupported provider: provider is not enabled"}
+```
+
+the project has the Google provider switched off. The message comes from
+Supabase, not from Velora: `signInWithOAuth` is a full-page redirect, so the app
+never gets a chance to catch the error. Check it directly:
+
+```bash
+curl -s "$REACT_APP_SUPABASE_URL/auth/v1/settings" \
+  -H "apikey: $REACT_APP_SUPABASE_ANON_KEY" | grep -o '"google":[a-z]*'
+```
+
+`"google":false` confirms it. Turn it on with the five steps above; the client
+id and secret must both be present before the provider can be enabled. Until
+then, create the account with email and password — that provider is on by
+default. The app renders the Google button only when the settings call reports the
+provider is on, and refuses the redirect if the button is reached anyway, so
+the raw JSON page is not reachable from this UI.
+
+A `401 {"message":"Invalid API key"}` from that same URL is a different
+problem: the anon key in `.env` does not belong to the project in
+`REACT_APP_SUPABASE_URL`. Copy the key from Project Settings → API in the same
+project, restart `npm run dev`, and check that the two values agree.
 
 ## Behaviour you should know
 

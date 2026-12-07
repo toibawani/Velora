@@ -5,39 +5,19 @@
  * the audits all read from here, so a destination cannot exist in one surface
  * and be missing from another.
  *
- * Five destinations, and no more. Every other page is reached by drilling into
- * one of them, which is what keeps the bar at five items at 375px.
+ * The top nav is exactly the logo (which goes Home), Learn, Minds, Dictionary
+ * and the account menu. Everything else is reached by a link inside one of
+ * those surfaces, so the bar cannot grow a sixth item by accident.
  */
-import {
-  House,
-  Books,
-  BookOpenText,
-  Brain,
-  PuzzlePiece,
-  UserCircle,
-} from '@phosphor-icons/react';
+import { Books, BookOpenText, Brain, House, UserCircle } from '@phosphor-icons/react';
 
 export const DESTINATIONS = [
-  {
-    id: 'home',
-    label: 'Home',
-    path: '/home',
-    icon: House,
-    description: 'Where you left off, one suggested topic, and your recent notes',
-  },
   {
     id: 'learn',
     label: 'Learn',
     path: '/learn',
     icon: Books,
     description: 'The library: six fields, their disciplines, and what is written',
-  },
-  {
-    id: 'dictionary',
-    label: 'Dictionary',
-    path: '/dictionary',
-    icon: BookOpenText,
-    description: 'Terms looked up, with what they actually mean',
   },
   {
     id: 'minds',
@@ -47,18 +27,34 @@ export const DESTINATIONS = [
     description: 'Talk with reconstructed historical thinkers, grounded in their writings',
   },
   {
-    id: 'practice',
-    label: 'Practice',
-    path: '/practice',
-    icon: PuzzlePiece,
-    description: 'Games and simulations built over what you have read',
+    id: 'dictionary',
+    label: 'Dictionary',
+    path: '/dictionary',
+    icon: BookOpenText,
+    description: 'Terms looked up, with what they actually mean',
   },
+];
+
+/**
+ * The phone bar keeps Home and Me as tap targets even though they are not in
+ * the desktop top nav: a phone has no logo row to fall back on, and an account
+ * menu hidden behind a text link is a worse target than a labelled tap.
+ */
+export const MOBILE_DESTINATIONS = [
+  {
+    id: 'home',
+    label: 'Home',
+    path: '/home',
+    icon: House,
+    description: 'Where you left off',
+  },
+  ...DESTINATIONS,
   {
     id: 'me',
     label: 'Me',
     path: '/me',
     icon: UserCircle,
-    description: 'Progress, notes, next up, settings and your account',
+    description: 'Progress, notes, next up and settings',
   },
 ];
 

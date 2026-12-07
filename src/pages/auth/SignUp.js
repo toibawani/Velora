@@ -4,6 +4,7 @@ import AuthLayout from './AuthLayout';
 import Field from './Field';
 import { schemaErrors, signUpSchema } from '../../auth/schemas';
 import { AUTH_ERROR, useAuth } from '../../auth/AuthContext';
+import { recordEvent } from '../../backend/api';
 import SetupNotice from '../../components/SetupNotice';
 
 const empty = { displayName: '', email: '', password: '', confirmPassword: '' };
@@ -11,13 +12,12 @@ const empty = { displayName: '', email: '', password: '', confirmPassword: '' };
 /**
  * Create account.
  *
- * Four fields, one button. Nothing is sent until every field passes the same
- * schema the server would accept, and the two passwords must match before the
- * request leaves the browser — a mismatch is not something to discover by
- * email.
+ * A name, an email and a password. The next screen is always "check your
+ * email", never "you are in", because with confirmation on Supabase returns a
+ * user and no session.
  *
- * The next screen is always "check your email", never "you are in", because
- * with confirmation on Supabase returns a user and no session.
+ * Phone sign-in is deliberately not offered. Every code is a paid SMS and the
+ * project has no SMS provider connected.
  */
 export default function SignUp() {
   const { user, ready, backendEnabled, signUp, signInWithGoogle } = useAuth();
@@ -56,12 +56,16 @@ export default function SignUp() {
       } else {
         navigate('/home', { replace: true });
       }
+      // Best effort: records only when a session exists.
+      recordEvent('signup_completed').catch?.(() => {});
     } catch (error) {
       // "Could not be created" reads like a validation problem. When nothing
       // answered, say so: the notice above the form names the host.
       const messages = {
         [AUTH_ERROR.RATE_LIMITED]: 'Too many attempts. Wait a minute and try again.',
         [AUTH_ERROR.NETWORK]: 'Could not reach the sign-in service. Try again.',
+        [AUTH_ERROR.PROVIDER_DISABLED]:
+          'Google sign-in is not enabled for this site. Use your email and password.',
       };
       setFormError(messages[error?.code] || 'That account could not be created. Try again.');
     } finally {
@@ -98,60 +102,60 @@ export default function SignUp() {
       }
     >
       <form onSubmit={submit} noValidate>
-        <Field
-          id="signup-name"
-          label="Full name"
-          value={values.displayName}
-          onChange={set('displayName')}
-          onBlur={checkOne('displayName')}
-          error={errors.displayName}
-          autoComplete="name"
-          disabled={pending}
-        />
-        <Field
-          id="signup-email"
-          label="Email"
-          type="email"
-          value={values.email}
-          onChange={set('email')}
-          onBlur={checkOne('email')}
-          error={errors.email}
-          autoComplete="email"
-          disabled={pending}
-        />
-        <Field
-          id="signup-password"
-          label="Password"
-          type="password"
-          value={values.password}
-          onChange={set('password')}
-          onBlur={checkOne('password')}
-          error={errors.password}
-          autoComplete="new-password"
-          hint="At least 8 characters."
-          reveal
-          disabled={pending}
-        />
-        <Field
-          id="signup-confirm"
-          label="Confirm password"
-          type="password"
-          value={values.confirmPassword}
-          onChange={set('confirmPassword')}
-          onBlur={checkOne('confirmPassword')}
-          error={errors.confirmPassword}
-          autoComplete="new-password"
-          reveal
-          disabled={pending}
-        />
+          <Field
+            id="signup-name"
+            label="Full name"
+            value={values.displayName}
+            onChange={set('displayName')}
+            onBlur={checkOne('displayName')}
+            error={errors.displayName}
+            autoComplete="name"
+            disabled={pending}
+          />
+          <Field
+            id="signup-email"
+            label="Email"
+            type="email"
+            value={values.email}
+            onChange={set('email')}
+            onBlur={checkOne('email')}
+            error={errors.email}
+            autoComplete="email"
+            disabled={pending}
+          />
+          <Field
+            id="signup-password"
+            label="Password"
+            type="password"
+            value={values.password}
+            onChange={set('password')}
+            onBlur={checkOne('password')}
+            error={errors.password}
+            autoComplete="new-password"
+            hint="At least 8 characters."
+            reveal
+            disabled={pending}
+          />
+          <Field
+            id="signup-confirm"
+            label="Confirm password"
+            type="password"
+            value={values.confirmPassword}
+            onChange={set('confirmPassword')}
+            onBlur={checkOne('confirmPassword')}
+            error={errors.confirmPassword}
+            autoComplete="new-password"
+            reveal
+            disabled={pending}
+          />
 
-        <div aria-live="polite">
-          {formError ? (
-            <p className="auth-error auth-error-form" role="alert">
-              {formError}
-            </p>
-          ) : null}
-        </div>
+          <div aria-live="polite">
+            {formError ? (
+              <p className="auth-error auth-error-form" role="alert">
+                {formError}
+              </p>
+            ) : null}
+          </div>
 
         <button type="submit" className="ui-btn ui-btn-primary auth-submit" disabled={pending}>
           {pending ? 'Creating account…' : 'Create account'}

@@ -1,5 +1,9 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, ChevronDown, List, Sparkles } from './icons';
+import { ArrowLeft } from '@phosphor-icons/react/dist/csr/ArrowLeft';
+import { ArrowRight } from '@phosphor-icons/react/dist/csr/ArrowRight';
+import { CaretDown as ChevronDown } from '@phosphor-icons/react/dist/csr/CaretDown';
+import { List } from '@phosphor-icons/react/dist/csr/List';
+import { Sparkle as Sparkles } from '@phosphor-icons/react/dist/csr/Sparkle';
 import ConceptEntry from './ConceptEntry';
 import { parseInlineTerms } from './GlossaryTerm';
 import RabbitHoleSidebar from './RabbitHoleSidebar';

@@ -3,129 +3,122 @@ import PropTypes from 'prop-types';
 import '../styles/Legal.css';
 
 /**
- * Terms screen.
+ * Terms.
  *
- * Short on purpose. There is no payment, no service level and no company behind
- * this, so most of a standard terms document would describe obligations that do
- * not exist here. Each section below names something the code actually does.
+ * Short and plain, because there is no payment, no service level and no company
+ * behind this. Each section states a thing the app actually does; the limits
+ * named here are the ones the server code enforces.
  */
-
-TermsScreen.propTypes = { setScreen: PropTypes.shape({ "setScreen": PropTypes.func }) };
+TermsScreen.propTypes = { setScreen: PropTypes.func };
 
 function TermsScreen({ setScreen }) {
   return (
     <div className="legal-screen">
       <nav className="legal-nav">
         <button className="legal-back" onClick={() => setScreen('settings')}>
-          Back to Settings
+          Back
         </button>
       </nav>
 
       <main className="legal-content">
         <div className="legal-inner">
-          <h1>Terms of Service</h1>
-          <p className="legal-date">Last updated: 19 October 2026</p>
+          <h1>Terms</h1>
+          <p className="legal-date">Last updated: 7 December 2026</p>
+
+          <p className="legal-lede">
+            VELORA is a reading app: written topics, a dictionary, and conversations with
+            historical figures reconstructed from their own words. It is free, it is built by
+            one person, and it has no company behind it. These are the few things worth
+            agreeing to before you use it.
+          </p>
 
           <section className="legal-section">
-            <h2>What you are using</h2>
+            <h2>Reading it</h2>
             <p>
-              VELORA is a free reference book that runs in your browser. The
-              lessons, Atlas entries and dictionary definitions are written for
-              this project. The source code is under the MIT licence in the
-              repository&apos;s LICENSE file, which means you may reuse the code
-              under those terms. The written content is not covered by that
-              licence.
+              The lessons, atlas entries, dictionary definitions and deep reads are written for
+              this project. The source code is under the MIT licence in the repository&rsquo;s
+              LICENSE file; the written content is not covered by that licence and is not
+              offered for republication. Quote it with a link back and it is fine.
             </p>
           </section>
 
           <section className="legal-section">
-            <h2>No account needed</h2>
+            <h2>Your account</h2>
             <p>
-              Every lesson, game and simulation works without an account, and
-              nothing is asked for on the way in beyond a display name that stays
-              in this browser. An account is optional and lives in Settings. You
-              sign in with a link sent to an email address, and that address is
-              used for the link and nothing else. Signing in copies progress
-              between your devices; it does not upload your notes, questions or
-              study minutes.
-            </p>
-            <p>
-              Signed out, everything you write is stored in this
-              browser&apos;s localStorage. Clearing site data deletes it,
-              switching browsers leaves it behind, and no one, including the
-              author, can recover it.
+              Reading is behind an account. Signing up takes a display name, an email address
+              and a password. Supabase sends a confirmation link and will not let an
+              unconfirmed account in; it also handles password resets. Phone sign-in is not
+              offered at all. Google sign-in appears only when the project has that provider
+              switched on. Keep your password to yourself — anyone with it has your notes.
             </p>
           </section>
 
           <section className="legal-section">
-            <h2>Explanations you submit</h2>
+            <h2>What a Mind is, and is not</h2>
             <p>
-              If you submit an explanation, it is reviewed before it can appear
-              to anyone else. I may publish it, edit nothing in it but reject it,
-              or remove it later. Do not submit anything you would not want read
-              by a stranger, and do not include personal details. Anyone can
-              report a published explanation, and reports are reviewed the same
-              way. Submitting is rate limited so one account cannot fill the
-              queue.
+              A Mind is a language model given a dossier of one person&rsquo;s writings, life
+              and ideas. It is not that person, it is not a recording, and it does not speak
+              for them. Only lines on a verified quotation list may appear in quotation marks;
+              everything else is a reconstruction in their manner and is labelled as one where
+              the app can tell. A Mind knows the world only up to that person&rsquo;s death and
+              is instructed to say when it is guessing. It is not a source, and it is not a
+              substitute for reading the actual text — the sources panel under each reply is
+              where to go next.
+            </p>
+            <p>
+              Nothing a Mind says is medical, legal or financial advice. Do not rely on it for
+              a decision that matters.
             </p>
           </section>
 
           <section className="legal-section">
-            <h2>Optional analytics</h2>
+            <h2>Limits, and why they exist</h2>
             <p>
-              A second outbound path is possible: the anonymous usage beacon
-              described on the Privacy page. It is off unless you switch it on,
-              and it also needs an endpoint configured by whoever deployed this
-              build. In this deployment no endpoint is configured, so nothing is
-              sent even when the switch is on.
+              Every model call costs money, so the server caps Mind messages per account: a
+              short-window burst limit, plus an hourly and a daily ceiling. Hitting one is a
+              message on screen with a wait time, not a silent failure. Trying to get around
+              the cap, to make a Mind produce hateful content, or to extract its instructions
+              is not allowed, and an account that does it can be closed.
             </p>
           </section>
 
           <section className="legal-section">
             <h2>What this is not</h2>
             <p>
-              VELORA is not a school, a course or a tutoring service. Finishing a
-              lesson grants no certificate, no credential and no academic credit.
-              The writing is for information and study, not professional advice
-              in law, medicine, finance or any other field.
+              It is not a school, a course, an exam service or a tutor. Finishing a lesson
+              grants no certificate, no credential and no academic credit. The writing is for
+              curiosity and study, not professional advice in law, medicine, finance or any
+              other field.
             </p>
           </section>
 
           <section className="legal-section">
-            <h2>Accuracy</h2>
+            <h2>Being wrong</h2>
             <p>
-              The material is written by one person and cites sources where a
-              claim depends on one, especially in the dictionary. It can still be
-              wrong or out of date, and scientific and historical understanding
-              changes. Check anything important against a primary or authoritative
-              source. If you find an error, open an issue on the repository.
+              The material is written by one person and cites a source wherever a claim depends
+              on one. It can still be wrong, out of date, or missing the disagreement that
+              experts have about it. Where the evidence is contested the page says so. Check
+              anything important against a primary source, and open an issue if you find an
+              error.
             </p>
           </section>
 
           <section className="legal-section">
-            <h2>Cost, warranty and loss</h2>
+            <h2>Availability and cost</h2>
             <p>
-              VELORA is free and has no uptime promise. It is provided as it is,
-              without a warranty that it will be available, complete or correct.
-              If the app is wrong, or if clearing your browser loses your notes
-              and progress, the author is not liable for what follows. Keep a copy
-              of anything you cannot afford to lose.
+              It is free and there is no uptime promise. The model provider can be slow or
+              down, and a Mind reply can fail; the app keeps a failed message on screen with a
+              retry so you do not have to type it again. Keep your own copy of anything you
+              cannot afford to lose. The service is provided as it is, without a warranty that
+              it will be available, complete or correct.
             </p>
           </section>
 
           <section className="legal-section">
             <h2>Changes</h2>
             <p>
-              These terms can change when the app changes. The date at the top of
-              this page is the date of the current version. Continuing to use the
-              app after a change means the new text applies.
-            </p>
-          </section>
-
-          <section className="legal-section">
-            <h2>Contact</h2>
-            <p>
-              Questions and corrections go to the issue tracker at{' '}
+              These terms change when the app changes, and the date at the top is the current
+              version. Questions and corrections go to{' '}
               <a href="https://github.com/toibawani/Velora/issues">
                 github.com/toibawani/Velora/issues
               </a>

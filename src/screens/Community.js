@@ -1,6 +1,9 @@
 import PropTypes from 'prop-types';
 import React, { useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, ArrowRight, BookOpen, Trash2 } from '../components/icons';
+import { ArrowRight } from '@phosphor-icons/react/dist/csr/ArrowRight';
+import { BookOpen } from '@phosphor-icons/react/dist/csr/BookOpen';
+import { Trash as Trash2 } from '@phosphor-icons/react/dist/csr/Trash';
+import { Warning as AlertTriangle } from '@phosphor-icons/react/dist/csr/Warning';
 import { CURRICULUM } from '../data/curriculum';
 import { trackEvent } from '../utils/analytics';
 import {

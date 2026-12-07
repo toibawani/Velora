@@ -32,6 +32,7 @@ export const AUTH_ERROR = {
   UNVERIFIED: 'unverified',
   RATE_LIMITED: 'rate_limited',
   NETWORK: 'network',
+  PROVIDER_DISABLED: 'provider_disabled',
   UNKNOWN: 'unknown',
 };
 
@@ -44,6 +45,33 @@ export class AuthError extends Error {
 }
 
 /**
+ * The origin an email link should return to.
+ *
+ * By default this is wherever the app is open. That is right on a deployed
+ * site and wrong the moment somebody reads email on a phone: a link built from
+ * `localhost` or `127.0.0.1` points at the phone itself, and the browser says
+ * the site cannot be reached. REACT_APP_APP_ORIGIN lets a deployment or a
+ * LAN test pin the address to something every device can resolve. It is
+ * scheme + host (+ port) only; the path is added per link.
+ */
+export const authOrigin = () => {
+  const configured = String(process.env.REACT_APP_APP_ORIGIN || '')
+    .trim()
+    .replace(/\/+$/, '');
+  if (configured) {
+    try {
+      const url = new URL(configured);
+      if (url.protocol === 'http:' || url.protocol === 'https:') return url.origin;
+    } catch {
+      // A malformed value is a configuration mistake, not a reason to break
+      // every sign-in; fall back to the address the app is on.
+    }
+  }
+  if (typeof window === 'undefined') return '';
+  return window.location.origin;
+};
+
+/**
  * An absolute link for an email to come back to.
  *
  * Built from BASENAME rather than PUBLIC_URL: in development PUBLIC_URL is
@@ -51,8 +79,9 @@ export class AuthError extends Error {
  * double slash, which Supabase will not match against the redirect allow list.
  */
 const absoluteUrl = (path) => {
-  if (typeof window === 'undefined') return undefined;
-  return `${window.location.origin}${BASENAME === '/' ? '' : BASENAME}${path}`;
+  const origin = authOrigin();
+  if (!origin) return undefined;
+  return `${origin}${BASENAME === '/' ? '' : BASENAME}${path}`;
 };
 
 /**
@@ -103,7 +132,21 @@ export function AuthProvider({ children }) {
    * signed in and offline must not be locked out of their own notes.
    */
   const [backendReachable, setBackendReachable] = useState(null);
-
+  /**
+   * Whether the project has Google OAuth switched on.
+   *
+   * null until the settings call answers. This matters because signInWithOAuth
+   * leaves the app as a full-page redirect: if the provider is disabled, the
+   * reader is dropped on a raw Supabase JSON error with no way back. The
+   * button is hidden when the answer is a definite no, and the provider call
+   * is guarded in case the settings probe failed.
+   */
+  const [googleEnabled, setGoogleEnabled] = useState(null);
+  /**
+   * Pending email change: the user requested a new email but hasn't confirmed
+   * it yet. Until confirmation, the current email stays active.
+   */
+  const [pendingEmail, setPendingEmail] = useState(null);
   useEffect(() => {
     if (!backendEnabled) return undefined;
     const controller = new AbortController();
@@ -114,6 +157,31 @@ export function AuthProvider({ children }) {
     })
       .then((response) => setBackendReachable(response.ok))
       .catch(() => setBackendReachable(false))
+      .finally(() => clearTimeout(timer));
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!backendEnabled) return undefined;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+    fetch(`${process.env.REACT_APP_SUPABASE_URL}/auth/v1/settings`, {
+      signal: controller.signal,
+      headers: { apikey: process.env.REACT_APP_SUPABASE_ANON_KEY },
+    })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        if (data?.external) {
+          setGoogleEnabled(Boolean(data.external.google));
+        }
+      })
+      .catch(() => {
+        // Unknown is not the same as disabled: keep the button and let the
+        // provider answer. The guard below still catches a definite no.
+      })
       .finally(() => clearTimeout(timer));
     return () => {
       clearTimeout(timer);
@@ -157,11 +225,16 @@ export function AuthProvider({ children }) {
 
     // Scope every local key to this account before any screen reads one.
     setStorageNamespace(authUser.id);
+    // If there's a pending email change, use the new email once confirmed,
+    // otherwise use the confirmed email from Supabase.
+    const effectiveEmail = pendingEmail || authUser.email;
     setUser({
       id: authUser.id,
-      email: authUser.email || null,
+      email: effectiveEmail || null,
       displayName,
-      emailVerified: Boolean(authUser.email_confirmed_at || authUser.confirmed_at),
+      // Phone accounts are not supported, so an email confirmation is the only
+      // proof of ownership this app accepts.
+      emailVerified: Boolean(pendingEmail ? pendingEmail.email_confirmed_at || pendingEmail.confirmed_at : authUser.email_confirmed_at || authUser.confirmed_at),
     });
     saveProfile(displayName);
   }, []);
@@ -233,6 +306,12 @@ export function AuthProvider({ children }) {
   }, []);
 
   const signInWithGoogle = useCallback(async (next) => {
+    if (googleEnabled === false) {
+      throw new AuthError(
+        AUTH_ERROR.PROVIDER_DISABLED,
+        'Google sign-in is not enabled for this project. Use your email and password.'
+      );
+    }
     const redirect = next && next.startsWith('/') && !next.startsWith('//') ? next : '/home';
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
@@ -243,12 +322,25 @@ export function AuthProvider({ children }) {
     });
     if (error) throw classify(error);
     return redirect;
-  }, []);
+  }, [googleEnabled]);
 
-  const signOut = useCallback(async () => {
+  const signOut = useCallback(async (options) => {
     if (backendEnabled) {
-      const { error } = await supabase.auth.signOut();
-      if (error) throw new AuthError(AUTH_ERROR.UNKNOWN, 'Could not sign out. Try again.');
+      const { error } = await supabase.auth.signOut(options);
+      if (error) {
+        if (error.code === 'invalid_grant') throw new AuthError(AUTH_ERROR.UNKNOWN, 'Session expired. Sign in again.');
+        throw new AuthError(AUTH_ERROR.UNKNOWN, 'Could not sign out. Try again.');
+      }
+    }
+    setStorageNamespace(null);
+    setUser(null);
+  }, []);
+  // signOut everywhere: supabase.auth.signOut({ scope: 'global' }) signs out
+  // from all sessions. Pass { scope: 'global' } to sign out everywhere.
+  const signOutEverywhere = useCallback(async () => {
+    if (backendEnabled) {
+      const { error } = await supabase.auth.signOut({ scope: 'global' });
+      if (error) throw new AuthError(AUTH_ERROR.UNKNOWN, 'Could not sign out everywhere. Try again.');
     }
     setStorageNamespace(null);
     setUser(null);
@@ -264,12 +356,43 @@ export function AuthProvider({ children }) {
   }, []);
 
   const updatePassword = useCallback(
-    async (password) => {
+    async (currentPassword, password) => {
       if (!user) throw new AuthError(AUTH_ERROR.UNKNOWN, 'Open the link from your email first.');
+      // Verify the current password before changing it.
+      const { error: verifyError } = await supabase.auth.signInWithPassword({
+        email: user.email,
+        password: currentPassword,
+      });
+      if (verifyError) {
+        throw new AuthError(AUTH_ERROR.UNKNOWN, 'Current password is wrong.');
+      }
       const { error } = await supabase.auth.updateUser({ password });
       if (error) {
         throw new AuthError(AUTH_ERROR.UNKNOWN, 'That password could not be saved. Try again.');
       }
+    },
+    [user]
+  );
+
+  const updateEmail = useCallback(
+    async (email, currentPassword) => {
+      if (!user) throw new AuthError(AUTH_ERROR.UNKNOWN, 'Sign in first.');
+      // Verify the current password before changing the email.
+      const { error: verifyError } = await supabase.auth.signInWithPassword({
+        email: user.email,
+        password: currentPassword,
+      });
+      if (verifyError) {
+        throw new AuthError(AUTH_ERROR.UNKNOWN, 'Current password is wrong.');
+      }
+      const { error } = await supabase.auth.updateUser({ email });
+      if (error) {
+        throw new AuthError(AUTH_ERROR.UNKNOWN, 'That email could not be saved. Try again.');
+      }
+      // Supabase sends a verification email to the new address; the old
+      // session stays alive until the user confirms the new email.
+      // Until confirmation, the current email stays active.
+      setPendingEmail(email);
     },
     [user]
   );
@@ -328,29 +451,35 @@ export function AuthProvider({ children }) {
       ready,
       backendEnabled,
       backendReachable,
+      googleEnabled,
       projectHost: supabaseProjectHost,
       signUp,
       resendVerification,
       signIn,
       signInWithGoogle,
       signOut,
+      signOutEverywhere,
       requestPasswordReset,
       updatePassword,
       updateDisplayName,
+      updateEmail,
       deleteAccount,
     }),
     [
       user,
       ready,
       backendReachable,
+      googleEnabled,
       signUp,
       resendVerification,
       signIn,
       signInWithGoogle,
       signOut,
+      signOutEverywhere,
       requestPasswordReset,
       updatePassword,
       updateDisplayName,
+      updateEmail,
       deleteAccount,
     ]
   );

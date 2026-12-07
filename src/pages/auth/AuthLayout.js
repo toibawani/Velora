@@ -14,7 +14,7 @@ import '../../styles/Auth.css';
  * page under the reader's hands.
  */
 export default function AuthLayout({ title, description, children, footer, onGoogle }) {
-  const { backendReachable, projectHost } = useAuth();
+  const { backendReachable, projectHost, googleEnabled } = useAuth();
 
   return (
     <main className="auth-page">
@@ -32,7 +32,10 @@ export default function AuthLayout({ title, description, children, footer, onGoo
           </p>
         ) : null}
         {children}
-        {onGoogle ? (
+        {/* Only a provider that is definitely on gets a button. When the
+            project reports it off there is no button and no notice: a disabled
+            provider is our configuration, not something a reader must solve. */}
+        {onGoogle && googleEnabled === true ? (
           <>
             <div className="auth-divide" aria-hidden="true">
               or

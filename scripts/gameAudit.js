@@ -10,6 +10,7 @@ const path = require('path');
 const http = require('http');
 
 const puppeteer = require('puppeteer-core');
+const { installFixture } = require('./lib/fixtureBackend');
 
 const { stripBase, basePath } = require('./auditServe');
 const { requireChrome } = require('./chrome');
@@ -68,6 +69,7 @@ const main = async () => {
 
   // The index must list every game and simulation, or the route is orphaned.
   const index = await browser.newPage();
+  if (process.env.VELORA_FIXTURE === '1') await installFixture(index, { mode: process.env.VELORA_FIXTURE_MODE || 'signed-in' });
   await index.goto(`${url}${BASE}/practice`, { waitUntil: 'domcontentloaded' });
   await index.waitForSelector('main h1', { timeout: 20000 });
   const links = (await index.evaluate(() =>
@@ -86,6 +88,7 @@ const main = async () => {
     ...SIMULATIONS.map((sim) => [`sim-${sim}`, `/practice/games/sim-${sim}`]),
   ]) {
     const page = await browser.newPage();
+  if (process.env.VELORA_FIXTURE === '1') await installFixture(page, { mode: process.env.VELORA_FIXTURE_MODE || 'signed-in' });
     await page.setViewport({ width: 1280, height: 900 });
     const errors = [];
     page.on('pageerror', (err) => errors.push(String(err.message || err)));

@@ -7,7 +7,9 @@ import { AUTH_ERROR, safeReturnPath, useAuth } from '../../auth/AuthContext';
 import SetupNotice from '../../components/SetupNotice';
 
 /**
- * Sign in.
+ * Sign in with an email and a password. Phone sign-in is not supported: the
+ * project has no SMS provider, and a tab that can never send a code is a dead
+ * end rather than a choice.
  *
  * A wrong password and an address with no account produce the same sentence, on
  * purpose: a login form that says "no such user" is a free directory of who has
@@ -25,6 +27,7 @@ export default function LogIn() {
   const navigate = useNavigate();
   const location = useLocation();
   const from = safeReturnPath(location.state?.from);
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState({});
@@ -75,6 +78,8 @@ export default function LogIn() {
           ? 'Too many attempts. Wait a minute and try again.'
           : error?.code === AUTH_ERROR.NETWORK
           ? 'Could not reach the sign-in service. Try again.'
+          : error?.code === AUTH_ERROR.PROVIDER_DISABLED
+          ? 'Google sign-in is not enabled for this site. Use your email and password.'
           : 'Email or password is wrong.'
       );
     } finally {
@@ -94,35 +99,35 @@ export default function LogIn() {
       }
     >
       <form onSubmit={submit} noValidate>
-        <Field
-          id="login-email"
-          label="Email"
-          type="email"
-          value={email}
-          onChange={setEmail}
-          error={errors.email}
-          autoComplete="email"
-          disabled={pending}
-        />
-        <Field
-          id="login-password"
-          label="Password"
-          type="password"
-          value={password}
-          onChange={setPassword}
-          error={errors.password}
-          autoComplete="current-password"
-          reveal
-          disabled={pending}
-        />
+          <Field
+            id="login-email"
+            label="Email"
+            type="email"
+            value={email}
+            onChange={setEmail}
+            error={errors.email}
+            autoComplete="email"
+            disabled={pending}
+          />
+          <Field
+            id="login-password"
+            label="Password"
+            type="password"
+            value={password}
+            onChange={setPassword}
+            error={errors.password}
+            autoComplete="current-password"
+            reveal
+            disabled={pending}
+          />
 
-        <div aria-live="polite">
-          {formError ? (
-            <p className="auth-error auth-error-form" role="alert">
-              {formError}
-            </p>
-          ) : null}
-        </div>
+          <div aria-live="polite">
+            {formError ? (
+              <p className="auth-error auth-error-form" role="alert">
+                {formError}
+              </p>
+            ) : null}
+          </div>
 
         <button type="submit" className="ui-btn ui-btn-primary auth-submit" disabled={pending}>
           {pending ? 'Signing in…' : 'Sign in'}

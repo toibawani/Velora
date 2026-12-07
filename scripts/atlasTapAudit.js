@@ -9,6 +9,7 @@ const path = require('path');
 const http = require('http');
 
 const puppeteer = require('puppeteer-core');
+const { installFixture } = require('./lib/fixtureBackend');
 
 const ROOT = path.join(__dirname, '..', 'build');
 const PORT = Number(process.env.PORT || 4178);
@@ -53,41 +54,47 @@ const main = async () => {
   const url = `http://127.0.0.1:${server.address().port}`;
   const browser = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--no-sandbox'] });
   const page = await browser.newPage();
+  if (process.env.VELORA_FIXTURE === '1') await installFixture(page, { mode: process.env.VELORA_FIXTURE_MODE || 'signed-in' });
   await page.setViewport({ width: 1440, height: 900 });
   const failures = [];
   const BASE = basePath();
 
   await page.goto(`${url}${BASE}/learn`, { waitUntil: 'domcontentloaded' });
-  await page.waitForSelector('.ui-tile', { timeout: 20000 });
+  await page.waitForSelector('.learn-index-row, .ui-tile', { timeout: 20000 });
   const fields = await page.evaluate(() =>
-    [...document.querySelectorAll('.ui-tile')].map((tile) => ({
+    [...document.querySelectorAll('.learn-index-row, .ui-tile')].map((tile) => ({
       href: tile.getAttribute('href'),
-      claim: tile.innerText.match(/(\d+)\s+topics?\s+written/i)?.[1] || null,
+      claim: tile.getAttribute('data-written-count') || tile.innerText.match(/(\d+)\s+topics?\s+written/i)?.[1] || null,
     }))
   );
 
   for (const field of fields) {
     await page.goto(`${url}${field.href}`, { waitUntil: 'domcontentloaded' });
-    await page.waitForSelector('.ui-list a.ui-row', { timeout: 20000 });
+    await page.waitForSelector('.discipline-tiles a.discipline-tile, .topic-rows a.topic-row', { timeout: 20000 });
     const disciplines = await page.evaluate(() =>
-      [...document.querySelectorAll('.ui-list a.ui-row')].map((row) => ({
+      [...document.querySelectorAll('.discipline-tiles a.discipline-tile')].map((row) => ({
         href: row.getAttribute('href'),
         text: row.innerText.replace(/\n+/g, ' | ').trim(),
       }))
     );
+    if (disciplines.length === 0) {
+      // One-discipline field: the redirect landed on the discipline itself.
+      const title = await page.$eval('main h1', (h1) => h1.textContent.trim()).catch(() => null);
+      disciplines.push({ href: new URL(page.url()).pathname, text: title || field.href });
+    }
 
     for (const discipline of disciplines) {
       await page.goto(`${url}${discipline.href}`, { waitUntil: 'domcontentloaded' });
       await page.waitForSelector('main h1', { timeout: 20000 });
       const check = await page.evaluate(() => {
-        const written = [...document.querySelectorAll('.ui-list a.ui-row')];
-        const unwritten = [...document.querySelectorAll('details .ui-row')];
+        const written = [...document.querySelectorAll('.topic-rows a.topic-row')];
+        const unwritten = [...document.querySelectorAll('details .topic-row')];
         return {
           written: written.length,
           unwritten: unwritten.length,
           firstHref: written[0]?.getAttribute('href') || null,
           firstText: written[0]?.innerText.replace(/\n+/g, ' | ') || null,
-          moreThanSeven: written.length > 7 && document.querySelectorAll('.ui-section').length === 0,
+          moreThanSeven: written.length > 7 && document.querySelectorAll('.outline-module').length === 0,
           overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
         };
       });

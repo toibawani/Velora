@@ -1,6 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
-import { ArrowLeft, Send, Sparkles, Trash2 } from '../components/icons';
+import { ArrowLeft } from '@phosphor-icons/react/dist/csr/ArrowLeft';
+import { PaperPlaneTilt as Send } from '@phosphor-icons/react/dist/csr/PaperPlaneTilt';
+import { Sparkle as Sparkles } from '@phosphor-icons/react/dist/csr/Sparkle';
+import { Trash as Trash2 } from '@phosphor-icons/react/dist/csr/Trash';
 import { BOTS, BOT_LIST, generateBotResponse } from '../data/conversationBots';
 import {
   getBotConversation,

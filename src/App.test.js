@@ -39,12 +39,14 @@ test('the shell offers exactly the destinations in the registry', async () => {
   });
 });
 
-test('the front page opens for a new reader, with one way in', async () => {
+test('the front page opens on the one field with completed content', async () => {
   renderAt('/home');
-  expect(
-    await screen.findByRole('heading', { name: 'A reference book you can read slowly.', level: 1 })
-  ).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'Start reading' })).toBeInTheDocument();
+  // The home screen leads with the flagship path, not with a shelf of fields
+  // that are still titles. This assertion follows the config constant so
+  // changing the flagship changes the test rather than breaking it silently.
+  expect(await screen.findByRole('heading', { name: 'Black holes', level: 1 })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Read the long read' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Run the simulation' })).toBeInTheDocument();
 });
 
 test('Learn lists the six real fields from the data', async () => {

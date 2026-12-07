@@ -4,28 +4,6 @@ import FieldCover from '../components/covers/FieldCover';
 import { findField } from '../data/learnTree';
 import '../styles/Learn.css';
 
-/** A small motif per discipline, so a field page has rhythm without decoration. */
-const Motif = ({ index }) => (
-  <svg viewBox="0 0 120 80" className="discipline-motif" aria-hidden="true">
-    {index % 3 === 0 ? (
-      <>
-        {[12, 22, 32].map((r) => (
-          <circle key={r} cx="60" cy="40" r={r} fill="none" stroke="var(--line-strong)" />
-        ))}
-      </>
-    ) : index % 3 === 1 ? (
-      <>
-        <path d="M14 60 44 24l24 20 26-30" fill="none" stroke="var(--line-strong)" strokeWidth="1.2" />
-        <circle cx="94" cy="14" r="3" fill="var(--ink-2)" />
-      </>
-    ) : (
-      <>
-        <path d="M14 26h92M14 40h92M14 54h92" stroke="var(--line-strong)" />
-      </>
-    )}
-  </svg>
-);
-
 export default function LearnField() {
   const { fieldId } = useParams();
   const field = findField(fieldId);
@@ -58,11 +36,10 @@ export default function LearnField() {
       </header>
 
       <h2 className="section-label">Disciplines</h2>
-      <ul className="discipline-tiles">
-        {field.disciplines.map((discipline, index) => (
+      <ul className="discipline-list">
+        {field.disciplines.map((discipline) => (
           <li key={discipline.id}>
-            <Link to={`/learn/${field.id}/${discipline.id}`} className="discipline-tile">
-              <Motif index={index} />
+            <Link to={`/learn/${field.id}/${discipline.id}`} className="discipline-row">
               <span className="discipline-name">{discipline.name}</span>
               <span className="discipline-note">{discipline.description}</span>
               <span className="discipline-count">

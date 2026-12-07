@@ -1,6 +1,12 @@
 import PropTypes from 'prop-types';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { Globe, Sun, Sparkles, Orbit, Clapperboard, CircleDot, Atom } from './icons';
+import { Atom } from '@phosphor-icons/react/dist/csr/Atom';
+import { CircleDashed as CircleDot } from '@phosphor-icons/react/dist/csr/CircleDashed';
+import { FilmSlate as Clapperboard } from '@phosphor-icons/react/dist/csr/FilmSlate';
+import { Globe } from '@phosphor-icons/react/dist/csr/Globe';
+import { Planet as Orbit } from '@phosphor-icons/react/dist/csr/Planet';
+import { Sparkle as Sparkles } from '@phosphor-icons/react/dist/csr/Sparkle';
+import { Sun } from '@phosphor-icons/react/dist/csr/Sun';
 
 /**
  * RelativityLab - interactive general-relativity playground: mass, proximity

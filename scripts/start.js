@@ -23,16 +23,28 @@ const http = require('http');
 // Some shells export PORT=0 (or an empty PORT) to mean "pick one for me".
 // React Scripts treats that as 3000, so this has to as well, or the readiness
 // check watches a port nothing is listening on and the banner never appears.
+const { execSync } = require('child_process');
 const requestedPort = Number(process.env.PORT);
 const PORT = Number.isInteger(requestedPort) && requestedPort > 0 ? requestedPort : 3000;
 const HOST = '127.0.0.1';
 const OPEN_URL = `http://localhost:${PORT}/`;
+
+let buildSha = 'unknown';
+let buildBranch = 'unknown';
+try {
+  buildSha = execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim();
+  buildBranch = execSync('git rev-parse --abbrev-ref HEAD', { encoding: 'utf8' }).trim();
+} catch {
+  // Not a git checkout; leave the placeholders.
+}
 const GIVE_UP_AFTER_MS = 120000;
 
 const env = {
   ...process.env,
   PORT: String(PORT),
   PUBLIC_URL: '/',
+  REACT_APP_BUILD_SHA: buildSha,
+  REACT_APP_BUILD_BRANCH: buildBranch,
   // Loopback only: the preview is on this computer, and binding every
   // interface makes macOS raise a firewall prompt for a local dev server.
   HOST: process.env.HOST || HOST,
@@ -73,7 +85,7 @@ const attempt = () => {
       if (announced) return;
       announced = true;
       // eslint-disable-next-line no-console
-      console.log(`\n  Velora is running.\n  Open ${OPEN_URL}\n`);
+      console.log(`\n  Velora is running.\n  Open ${OPEN_URL}\n  Branch: ${buildBranch}  Commit: ${buildSha}\n`);
       return;
     }
     again();

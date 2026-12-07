@@ -1,50 +1,27 @@
+#!/usr/bin/env node
 /**
- * Screenshot the running app for visual review.
+ * npm run shots — the screenshot set in docs/screenshots/, with proof.
  *
- * Captures every route the redesign touches in light and dark, at 1440 and
- * 375, into docs/screenshots/ (gitignored). jsdom cannot answer "does this
- * look right", so this is the only way to check spacing, type and the covers.
- *
- * Usage: node scripts/shots.js [--url http://127.0.0.1:3005/Velora]
+ * Every image is written by a real browser against the built app, and every row
+ * in MANIFEST.md records the URL asked for, the URL that actually rendered, the
+ * h1, the viewport, the auth mode and the commit. A redirect to the login or
+ * setup screen fails the run, so a plausible-looking image cannot stand in for
+ * the screen it claims to be.
  */
 const fs = require('fs');
 const http = require('http');
 const path = require('path');
+const { execSync } = require('child_process');
 const puppeteer = require('puppeteer-core');
 const { requireChrome } = require('./chrome');
 const { stripBase } = require('./auditServe');
+const { installFixture } = require('./lib/fixtureBackend');
 
-const arg = (name, fallback) => {
-  const i = process.argv.indexOf(name);
-  return i === -1 ? fallback : process.argv[i + 1];
-};
-
-const PORT = Number(arg('--port', 4174));
-const BASE = arg('--url', `http://127.0.0.1:${PORT}`).replace(/\/$/, '');
-const OUT = path.resolve(arg('--out', path.join('docs', 'screenshots')));
-const ONLY = arg('--only', '');
-
-const ROUTES = [
-  ['front', '/'],
-  ['learn', '/learn'],
-  ['field', '/learn/science'],
-  ['discipline', '/learn/science/physics'],
-  ['lesson', '/learn/science/physics/motion'],
-  ['dictionary', '/dictionary'],
-  ['entry', '/dictionary/momentum'],
-  ['practice', '/practice'],
-  ['game', '/practice/games/quiz'],
-  ['me', '/me'],
-  ['progress', '/me/progress'],
-  ['signin', '/?auth=signin'],
-  ['terms', '/terms'],
-];
-
-const THEME_KEY = 'velora_theme_preference';
-const THEMES = ['light', 'dark'];
-const WIDTHS = [1440, 375];
-
-const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const ROOT = path.resolve(__dirname, '..');
+const OUT = path.join(ROOT, 'docs', 'screenshots');
+const PORT = 4189;
+const BASE = `http://127.0.0.1:${PORT}/Velora`;
+const SHA = process.env.VELORA_SHA || execSync('git rev-parse --short HEAD', { cwd: ROOT }).toString().trim();
 
 const MIME = {
   '.html': 'text/html',
@@ -57,7 +34,6 @@ const MIME = {
   '.ico': 'image/x-icon',
 };
 
-/** Serve the production build the same way the audits do. */
 const serve = (root) =>
   new Promise((resolve) => {
     const server = http.createServer((req, res) => {
@@ -73,53 +49,179 @@ const serve = (root) =>
       res.writeHead(200, { 'Content-Type': MIME[path.extname(filePath)] || 'application/octet-stream' });
       res.end(fs.readFileSync(filePath));
     });
-    server.listen(PORT, () => resolve(server));
+    server.listen(PORT, '127.0.0.1', () => resolve(server));
   });
 
+const SHOTS = [
+  { name: 'home', route: '/home' },
+  { name: 'learn', route: '/learn' },
+  { name: 'learn-science', route: '/learn/science' },
+  { name: 'learn-physics', route: '/learn/science/physics' },
+  { name: 'topic', route: '/deep/black-holes' },
+  { name: 'minds', route: '/minds' },
+  { name: 'mind-einstein', route: '/minds/einstein' },
+  { name: 'dictionary', route: '/dictionary' },
+  { name: 'dictionary-momentum', route: '/dictionary/momentum' },
+  { name: 'signup', route: '/signup', auth: 'signed-out', allowAuthScreen: true },
+  { name: 'signin', route: '/login', auth: 'signed-out', allowAuthScreen: true },
+  { name: 'settings', route: '/me/settings' },
+  { name: 'privacy', route: '/privacy' },
+  { name: 'terms', route: '/terms' },
+];
+
+const THUMB = [
+  { name: 'home', route: '/home' },
+  { name: 'learn', route: '/learn' },
+  { name: 'topic', route: '/deep/black-holes' },
+  { name: 'minds', route: '/minds' },
+  { name: 'signup', route: '/signup', auth: 'signed-out', allowAuthScreen: true },
+];
+
+const LIGHT = [
+  { name: 'home', route: '/home' },
+  { name: 'topic', route: '/deep/black-holes' },
+];
+
+const jobs = [
+  ...SHOTS.map((shot) => ({ ...shot, width: 1280, height: 900, theme: 'dark' })),
+  ...THUMB.map((shot) => ({ ...shot, width: 360, height: 800, theme: 'dark', mobile: true })),
+  ...LIGHT.map((shot) => ({ ...shot, width: 1280, height: 900, theme: 'light' })),
+];
+
+const SETUP = /Accounts aren.t set up|Accounts are not configured/i;
+
 (async () => {
+  if (!fs.existsSync(path.join(ROOT, 'build', 'index.html'))) {
+    console.error('No build/ — run npm run build first.');
+    process.exit(1);
+  }
   fs.mkdirSync(OUT, { recursive: true });
-  const server = await serve(path.resolve('build'));
+  const server = await serve(path.join(ROOT, 'build'));
   const browser = await puppeteer.launch({
     executablePath: requireChrome(),
     args: ['--no-sandbox', '--font-render-hinting=none'],
   });
 
-  const page = await browser.newPage();
-  page.on('pageerror', (error) => console.error('pageerror:', error.message));
+  const rows = [];
+  const failures = [];
+  let geo = null;
 
-  let count = 0;
-  for (const [name, route] of ROUTES) {
-    if (ONLY && !ONLY.split(',').includes(name)) continue;
-    for (const theme of THEMES) {
-      for (const width of WIDTHS) {
-        await page.setViewport({ width, height: width === 375 ? 812 : 900, deviceScaleFactor: 1 });
-        await page.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });
-        await page.evaluate(
-          (key, value) => {
-            localStorage.setItem(key, value);
-            localStorage.setItem('velora_onboarding_done', '1');
-          },
-          THEME_KEY,
-          theme
-        );
-        await page.goto(`${BASE}${route}`, { waitUntil: 'networkidle2' });
-        await wait(600);
-        // A first-run tour or a modal must not be what the review sees.
-        await page.evaluate(() => {
-          const tour = document.querySelector('.onboarding-overlay, .tour-overlay');
-          if (tour) tour.remove();
-        });
-        const file = path.join(OUT, `${name}-${theme}-${width}.png`);
-        await page.screenshot({ path: file, fullPage: true });
-        count += 1;
-        console.log(path.relative(process.cwd(), file));
+  for (const job of jobs) {
+    const mode = job.auth || 'signed-in';
+    const file = `after-${job.name}-${job.width}-${job.theme}.png`;
+    const page = await browser.newPage();
+    await page.evaluateOnNewDocument(
+      (theme, appSeed) => {
+        try {
+          localStorage.setItem('velora_theme_preference', theme);
+          for (const [key, value] of Object.entries(appSeed)) localStorage.setItem(key, value);
+        } catch {
+          // The run fails on the setup screen if storage is unavailable.
+        }
+      },
+      job.theme,
+      {
+        velora_onboarding_done: 'true',
+        velora_local_profile: JSON.stringify({ name: 'Ada Lovelace', createdAt: '2026-01-01T00:00:00.000Z' }),
       }
+    );
+    await installFixture(page, { mode });
+    await page.setViewport({
+      width: job.width,
+      height: job.height,
+      deviceScaleFactor: job.mobile ? 2 : 1,
+      isMobile: Boolean(job.mobile),
+      hasTouch: Boolean(job.mobile),
+    });
+    const requested = `${BASE}${job.route}`;
+    await page.goto(requested, { waitUntil: 'networkidle2' });
+    await new Promise((resolve) => setTimeout(resolve, 500));
+
+    const info = await page.evaluate(() => {
+      const h1 = document.querySelector('main h1, h1');
+      return {
+        finalUrl: window.location.href,
+        h1: h1 ? h1.textContent.trim() : '',
+        setup: Boolean(document.querySelector('.setup-page')),
+        innerWidth: window.innerWidth,
+        clientWidth: document.documentElement.clientWidth,
+        scrollWidth: document.documentElement.scrollWidth,
+        visualWidth: window.visualViewport ? window.visualViewport.width : null,
+        viewportMeta: document.querySelector('meta[name="viewport"]')?.getAttribute('content') || null,
+      };
+    });
+
+    if (job.mobile) geo = { ...info, requested, file, pixelWidth: job.width * 2 };
+
+    if (info.setup || SETUP.test(info.h1)) {
+      failures.push(`${file}: shows the setup screen (h1=${info.h1})`);
     }
+    if (info.finalUrl !== requested) {
+      failures.push(`${file}: asked ${requested}, landed ${info.finalUrl}`);
+    }
+    if (!info.h1) failures.push(`${file}: no h1`);
+    if (!job.allowAuthScreen && /^(Sign in|Create an account)/i.test(info.h1) && !/signup|login/.test(job.route)) {
+      failures.push(`${file}: rendered the sign-in screen`);
+    }
+
+    const filePath = path.join(OUT, file);
+    await page.screenshot({ path: filePath, fullPage: false });
+    const bytes = fs.statSync(filePath).size;
+    if (bytes > 300 * 1024) failures.push(`${file}: ${bytes} bytes, over the 300 KB limit`);
+
+    rows.push({
+      file,
+      requested,
+      finalUrl: info.finalUrl,
+      h1: info.h1,
+      viewport: `${job.width}x${job.height}${job.mobile ? ' @2x' : ''}`,
+      auth: mode,
+      theme: job.theme,
+      bytes,
+      sha: SHA,
+    });
+    console.log(`${file.padEnd(42)} ${Math.round(bytes / 1024)} KB  h1=${info.h1}`);
+    await page.close();
   }
 
   await browser.close();
   server.close();
-  console.log(`\n${count} screenshots in ${path.relative(process.cwd(), OUT)}`);
+
+  const manifest = [
+    '# Screenshot manifest',
+    '',
+    `Commit ${SHA}. Every image comes from the built app with the fixture backend (scripts/lib/fixtureBackend.js) installed.`,
+    'The run fails if a route lands somewhere else or shows the setup screen.',
+    '',
+    '| File | Asked for | Final URL | h1 | Viewport | Auth | Theme | Bytes |',
+    '| --- | --- | --- | --- | --- | --- | --- | --- |',
+    ...rows.map(
+      (row) =>
+        `| ${row.file} | ${row.requested} | ${row.finalUrl} | ${row.h1.replace(/\|/g, '\\|')} | ${row.viewport} | ${row.auth} | ${row.theme} | ${row.bytes} |`
+    ),
+    '',
+    '## 360px measurement',
+    '',
+    geo
+      ? [
+          `- window.innerWidth: ${geo.innerWidth}`,
+          `- documentElement.clientWidth: ${geo.clientWidth}`,
+          `- documentElement.scrollWidth: ${geo.scrollWidth}`,
+          `- visualViewport.width: ${geo.visualWidth}`,
+          `- meta viewport: ${geo.viewportMeta}`,
+          `- PNG width: ${geo.pixelWidth}px (÷2 = ${geo.pixelWidth / 2})`,
+        ].join('\n')
+      : '- not measured',
+    '',
+  ].join('\n');
+  fs.writeFileSync(path.join(OUT, 'MANIFEST.md'), manifest);
+
+  if (failures.length) {
+    console.error('\nFAILURES:');
+    failures.forEach((failure) => console.error(`- ${failure}`));
+    process.exit(1);
+  }
+  console.log(`\n${rows.length} screenshots written; manifest at docs/screenshots/MANIFEST.md`);
 })().catch((error) => {
   console.error(error);
   process.exit(1);

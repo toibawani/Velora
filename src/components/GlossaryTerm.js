@@ -3,7 +3,7 @@
  * Terms are looked up from subject glossary data (blackholes, philosophy, history).
  */
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { BookOpen } from './icons';
+import { BookOpen } from '@phosphor-icons/react/dist/csr/BookOpen';
 import { lookupTerm as lookupPhysicsTerm } from '../data/blackholes/glossary';
 import { lookupTerm as lookupPhilosophyTerm } from '../data/philosophy/glossary';
 import { lookupTerm as lookupHistoryTerm } from '../data/history/glossary';

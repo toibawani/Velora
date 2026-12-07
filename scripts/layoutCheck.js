@@ -17,6 +17,7 @@ const path = require('path');
 const http = require('http');
 
 const puppeteer = require('puppeteer-core');
+const { installFixture } = require('./lib/fixtureBackend');
 
 const WIDTHS = (process.env.LAYOUT_WIDTHS || '1440,375').split(',').map(Number);
 const PORT = Number(process.env.PORT || 4173);
@@ -140,7 +141,7 @@ const openLesson = async (page, lesson) => {
   await page.goto(`${page.__base}/learn/${lesson.field}/${lesson.discipline}`, { waitUntil: 'domcontentloaded' });
   await settle(page);
   const opened = await page.evaluate(() => {
-    const link = document.querySelector('.ui-list a.ui-row');
+    const link = document.querySelector('.topic-rows a.topic-row');
     if (!link) return false;
     link.click();
     return true;
@@ -173,11 +174,15 @@ const main = async () => {
 
   for (const width of WIDTHS) {
     const page = await browser.newPage();
+  if (process.env.VELORA_FIXTURE === '1') await installFixture(page, { mode: process.env.VELORA_FIXTURE_MODE || 'signed-in' });
     page.__base = `${url}${BASE}`;
     await page.setViewport({ width, height: 900 });
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     await page.evaluate((seed) => {
-      localStorage.clear();
+      // Keep the fixture's Supabase session; clear only the app's own keys.
+      Object.keys(localStorage)
+        .filter((key) => key.startsWith('velora_'))
+        .forEach((key) => localStorage.removeItem(key));
       for (const [key, value] of Object.entries(seed)) localStorage.setItem(key, value);
     }, SEED);
 

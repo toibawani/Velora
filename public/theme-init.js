@@ -19,7 +19,7 @@
 (function () {
   try {
     var stored = localStorage.getItem('velora_theme_preference');
-    var mode = stored === 'dark' || stored === 'light' ? stored : 'auto';
+    var mode = stored === 'dark' || stored === 'light' ? stored : 'dark';
     var systemDark =
       window.matchMedia &&
       window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -45,6 +45,6 @@
       else if (media.addListener) media.addListener(onChange);
     }
   } catch (e) {
-    /* No localStorage (private mode etc.). Light is the safe default. */
+    /* No localStorage (private mode etc.). The stylesheet's dark ground applies. */
   }
 })();
