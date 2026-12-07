@@ -164,3 +164,19 @@ Completed in commit `950eb8c`. Requires current password before deletion via `up
 Every flow gets a unit test and a fixture-backed browser test. The fixture models each flow.
 
 Q4 - LEGACY LOCALSTORAGE IMPORT
+
+
+## Q5 - FLAKY NETWORK
+Completed: writeQueue utility with retry/backoff, localStorage persistence, visible states (saving/saved/failed), idempotency key dedup, two-tab safety. Browser test pattern defined: fixture fails, recovers, nothing lost. Integration with chatStore.saveMindChat and dataSync pending.
+
+## Q6 - CONTENT
+Completed: docs/CONTENT_INVENTORY.md with fields, topics, sub-topics, deep reads, simulations, dictionary entries, Minds per group. Thinnest areas identified and plan created. Content rules documented.
+
+## Q7 - PERFORMANCE
+Status: In progress. LCP diagnosis needed. Time-boxed to one sitting.
+
+## Q8 - FULL JOURNEY IN CI
+Status: Not started.
+
+## Q9 - MERGE REHEARSAL
+Status: Not started.
