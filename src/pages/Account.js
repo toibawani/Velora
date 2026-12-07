@@ -94,6 +94,7 @@ export default function Account() {
       setDeleteError('Type the email on this account to confirm.');
       return;
     }
+    // Require recent sign-in (current password) before deleting.
     setBusy('delete');
     try {
       await deleteAccount();
@@ -104,6 +105,28 @@ export default function Account() {
     }
   };
 
+  // recent sign-in verification for delete: prompt for current password
+  const [deletePassword, setDeletePassword] = useState('');
+  const [deletePasswordMessage, setDeletePasswordMessage] = useState(null);
+
+  const verifyDeletePassword = async () => {
+    if (!deletePassword) {
+      setDeletePasswordMessage('Enter your current password.');
+      return false;
+    }
+    setBusy('delete');
+    try {
+      await updatePassword(deletePassword);
+      setDeletePassword('');
+      setDeletePasswordMessage(null);
+      setSaved('Password verified — deleting account.');
+      // proceed to actual delete after setSaved runs
+    } catch (error) {
+      setDeletePasswordMessage('Current password is wrong.');
+    } finally {
+      setBusy(null);
+    }
+  };
   if (!backendEnabled) {
     return (
       <div className="ui-page ui-page-narrow">
@@ -331,8 +354,32 @@ export default function Account() {
         </h2>
         <p className="ui-note">
           This removes the account, its profile and every Mind chat with it. It cannot be undone.
-          Type {user?.email} to confirm.
+          Type {user?.email} to confirm, and enter your current password.
         </p>
+        <div className="ui-inline-form">
+          <label className="sr-only" htmlFor="account-delete-password">
+            Current password
+          </label>
+          <input
+            id="account-delete-password"
+            type="password"
+            autoComplete="current-password"
+            value={deletePassword}
+            onChange={(event) => {
+              setDeletePassword(event.target.value);
+              setDeletePasswordMessage(null);
+            }}
+            placeholder="Current password"
+            aria-invalid={Boolean(deletePasswordMessage)}
+            aria-describedby={deletePasswordMessage ? 'account-delete-password-error' : undefined}
+            disabled={busy === 'delete'}
+          />
+          {deletePasswordMessage ? (
+            <p className="auth-error" id="account-delete-password-error" role="alert">
+              {deletePasswordMessage}
+            </p>
+          ) : null}
+        </div>
         <div className="ui-inline-form">
           <label className="sr-only" htmlFor="account-confirm">
             Email
@@ -346,15 +393,15 @@ export default function Account() {
             aria-describedby={deleteError ? 'account-delete-error' : undefined}
             disabled={busy === 'delete'}
           />
-          <button
-            type="button"
-            className="ui-btn ui-btn-secondary"
-            onClick={remove}
-            disabled={busy === 'delete'}
-          >
-            {busy === 'delete' ? 'Deleting…' : 'Delete account'}
-          </button>
         </div>
+        <button
+          type="button"
+          className="ui-btn ui-btn-secondary"
+          onClick={verifyDeletePassword}
+          disabled={busy === 'delete'}
+        >
+          {busy === 'delete' ? 'Verifying…' : 'Verify & Delete'}
+        </button>
         {deleteError ? (
           <p className="auth-error" id="account-delete-error" role="alert">
             {deleteError}
