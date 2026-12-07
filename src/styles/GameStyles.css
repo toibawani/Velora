@@ -430,7 +430,7 @@
 .category-badge {
   display: inline-block;
   background: var(--bg-tertiary);
-  color: var(--accent-primary);
+  color: var(--accent-text);
   border: 1px solid var(--border-default);
   padding: 4px var(--space-3);
   border-radius: var(--radius-xs);

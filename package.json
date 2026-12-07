@@ -52,7 +52,8 @@
     "db:verify": "node supabase/test/verify.mjs",
     "db:rls": "node supabase/test/rls-matrix.mjs",
     "db:audit": "node supabase/test/audit.mjs",
-    "db:all": "npm run db:audit && npm run db:test && npm run db:verify && npm run db:rls"
+    "db:all": "npm run db:audit && npm run db:test && npm run db:verify && npm run db:rls",
+    "test:axe": "node scripts/axeCheck.js"
   },
   "jest": {
     "moduleNameMapper": {
@@ -83,6 +84,7 @@
   "devDependencies": {
     "@electric-sql/pglite": "^0.3.14",
     "@types/jest": "^27.5.2",
+    "axe-core": "^4.10.2",
     "http-proxy-middleware": "^2.0.12",
     "jest-axe": "^11.0.0",
     "puppeteer-core": "^23.11.1"
