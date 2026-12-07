@@ -345,6 +345,20 @@ export function AuthProvider({ children }) {
     [user]
   );
 
+  const updateEmail = useCallback(
+    async (email) => {
+      if (!user) throw new AuthError(AUTH_ERROR.UNKNOWN, 'Sign in first.');
+      const { error } = await supabase.auth.updateUser({ email });
+      if (error) {
+        throw new AuthError(AUTH_ERROR.UNKNOWN, 'That email could not be saved. Try again.');
+      }
+      // Supabase sends a verification email to the new address; the old
+      // session stays alive until the user confirms the new email.
+      setUser((current) => (current ? { ...current, email: email } : current));
+    },
+    [user]
+  );
+
   const updateDisplayName = useCallback(
     async (displayName) => {
       if (!user) throw new AuthError(AUTH_ERROR.UNKNOWN, 'Sign in first.');
@@ -409,6 +423,7 @@ export function AuthProvider({ children }) {
       requestPasswordReset,
       updatePassword,
       updateDisplayName,
+      updateEmail,
       deleteAccount,
     }),
     [
@@ -424,6 +439,7 @@ export function AuthProvider({ children }) {
       requestPasswordReset,
       updatePassword,
       updateDisplayName,
+      updateEmail,
       deleteAccount,
     ]
   );

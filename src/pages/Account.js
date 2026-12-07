@@ -12,13 +12,16 @@ import { displayNameSchema, fieldError, passwordSchema } from '../auth/schemas';
  * person using it.
  */
 export default function Account() {
-  const { user, backendEnabled, updateDisplayName, updatePassword, deleteAccount } = useAuth();
+  const { user, backendEnabled, updateDisplayName, updatePassword, updateEmail, deleteAccount } = useAuth();
   const [name, setName] = useState(user?.displayName || '');
   const [nameMessage, setNameMessage] = useState(null);
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [passwordMessage, setPasswordMessage] = useState(null);
   const [confirmEmail, setConfirmEmail] = useState('');
+  const [email, setEmail] = useState(user?.email || '');
+  const [emailMessage, setEmailMessage] = useState(null);
+  const [emailBusy, setEmailBusy] = useState(null);
   const [deleteError, setDeleteError] = useState(null);
   const [busy, setBusy] = useState(null);
   const [saved, setSaved] = useState(null);
@@ -60,6 +63,24 @@ export default function Account() {
       setPasswordMessage('That password could not be saved. Try again.');
     } finally {
       setBusy(null);
+    }
+  };
+
+  const saveEmail = async (event) => {
+    event.preventDefault();
+    setSaved(null);
+    setEmailBusy('email');
+    const message = fieldError(emailSchema, email);
+    setEmailMessage(message);
+    if (message) return;
+    try {
+      await updateEmail(email.trim());
+      setEmail('');
+      setSaved('Your email is changing. Check your inbox for a verification link.');
+    } catch (error) {
+      setEmailMessage('That email could not be changed. Try again.');
+    } finally {
+      setEmailBusy(null);
     }
   };
 
@@ -188,6 +209,38 @@ export default function Account() {
         {passwordMessage ? (
           <p className="auth-error" id="account-password-error" role="alert">
             {passwordMessage}
+          </p>
+        ) : null}
+      </section>
+
+      <section className="ui-section" aria-labelledby="account-email-title">
+        <h2 className="ui-section-title" id="account-email-title">
+          Email
+        </h2>
+        <p className="ui-note">The email address associated with this account.</p>
+        <form className="ui-inline-form" onSubmit={saveEmail} noValidate>
+          <label className="sr-only" htmlFor="account-email">
+            New email
+          </label>
+          <input
+            id="account-email"
+            value={email}
+            autoComplete="email"
+            onChange={(event) => {
+              setEmail(event.target.value);
+              setEmailMessage(null);
+            }}
+            aria-invalid={Boolean(emailMessage)}
+            aria-describedby={emailMessage ? 'account-email-error' : undefined}
+            disabled={emailBusy === 'email'}
+          />
+          <button type="submit" className="ui-btn ui-btn-secondary" disabled={emailBusy === 'email'}>
+            {emailBusy === 'email' ? 'Saving…' : 'Change email'}
+          </button>
+        </form>
+        {emailMessage ? (
+          <p className="auth-error" id="account-email-error" role="alert">
+            {emailMessage}
           </p>
         ) : null}
       </section>
