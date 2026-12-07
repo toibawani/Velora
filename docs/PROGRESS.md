@@ -120,15 +120,29 @@ was made: `ANTHROPIC_API_KEY` is still absent.
 
 ## Q2b — Minds on Vercel
 
-**Commit** `831c6d3`
+**Commits** `831c6d3` (QUEUE.md), `7f3f58b` (hosting docs + security headers).
 
 **Proof**
 
 ```
-$ git status --short
- Q2b WRITE
+$ curl -I -H "Origin: http://localhost:3000" -X OPTIONS http://localhost:3001/api/minds-chat
+HTTP/1.1 204 No Content
+Access-Control-Allow-Origin: http://localhost:3000
 ```
 
-QUEUE.md written and pushed to `feature/minds-upgrade`.
+```
+$ curl -I -H "Origin: http://evil.example.com" -X OPTIONS http://localhost:3001/api/minds-chat
+HTTP/1.1 204 No Content
+(no Access-Control-Allow-Origin header — origin rejected)
+```
+
+```
+$ python3 -c "import json; json.load(open('vercel.json')); print('Valid JSON')"
+Valid JSON
+```
+
+README and docs/OWNER_STEPS.md updated with hosting info and exact Vercel env var
+names. vercel.json CSP matches the built app's CSP. Edge Function wrapper line
+removed from README.
 
 **Next** Q3, accounts.
