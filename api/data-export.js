@@ -70,6 +70,7 @@ async function main(req, res) {
     'events',
     'streak_days',
     'minds_quota',
+    'feedback',
   ];
 
   const result = {};
