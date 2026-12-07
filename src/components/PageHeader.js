@@ -27,7 +27,7 @@ export default function PageHeader({ trail = [], title, description, children })
           )}
         </nav>
       ) : null}
-      <h1>{title}</h1>
+      {title ? <h1>{title}</h1> : null}
       {description ? <p className="ui-page-note">{description}</p> : null}
       {children}
     </header>
@@ -36,7 +36,9 @@ export default function PageHeader({ trail = [], title, description, children })
 
 PageHeader.propTypes = {
   trail: PropTypes.arrayOf(PropTypes.shape({ label: PropTypes.string, to: PropTypes.string })),
-  title: PropTypes.string.isRequired,
+  /* Optional: a page whose reader renders its own heading (the deep reads) uses
+   * the header for its breadcrumb only, so the title appears once. */
+  title: PropTypes.string,
   description: PropTypes.string,
   children: PropTypes.node,
 };
