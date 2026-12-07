@@ -52,7 +52,7 @@ profiles, progress_events, reports, streak_days, topic_notes
 `src/supabaseBundle.test.js` fails if `apply_all.sql` and `supabase/migrations/`
 ever disagree, or if a create is unguarded, or if the bundle can delete a row.
 
-**Next** Q1, performance.
+**Next** Q2, Minds quota.
 
 ## Q1 — performance
 
@@ -115,5 +115,20 @@ Tests:       8 passed, 8 total
 Not done: the Supabase Edge Function wrapper, and a browser test that watches
 the counter tick — `Q3` and `Q7` own those. Not deployed, and no live model call
 was made: `ANTHROPIC_API_KEY` is still absent.
+
+**Next** Q2b, Minds on Vercel.
+
+## Q2b — Minds on Vercel
+
+**Commit** `831c6d3`
+
+**Proof**
+
+```
+$ git status --short
+ Q2b WRITE
+```
+
+QUEUE.md written and pushed to `feature/minds-upgrade`.
 
 **Next** Q3, accounts.
