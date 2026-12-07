@@ -1042,22 +1042,13 @@ button.ui-row:hover {
   color: var(--ink);
 }
 
+/* Where you are is carried by weight and a slightly raised ground, not by a
+ * stripe: the stripe was a second accent mark next to the word that already
+ * says where you are. */
 .ui-nav-link.is-active {
   background: var(--raised-2);
   color: var(--ink);
-  font-weight: 500;
-}
-
-.ui-nav-link.is-active::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 2px;
-  height: 18px;
-  border-radius: 2px;
-  background: var(--accent-primary);
+  font-weight: 600;
 }
 
 .ui-sidebar {
