@@ -368,7 +368,8 @@ function MindChat({ mind, onBack }) {
   const [showAllOpeners, setShowAllOpeners] = useState(false);
 
   const abortRef = useRef(null);
-  const listEndRef = useRef(null);
+  const threadRef = useRef(null);
+  const restoredRef = useRef(false);
   const loadedRef = useRef(false);
   const summaryRef = useRef('');
 
@@ -429,9 +430,20 @@ function MindChat({ mind, onBack }) {
     return () => window.clearTimeout(timer);
   }, [messages, mind.slug, user?.id]);
 
+  /* Scroll the conversation, not the document: scrollIntoView moved the whole
+   * page, so restoring a saved chat put the reader at the last message with the
+   * Mind's name and the back link already off screen. The thread is now its own
+   * scroll area and the header stays where it is. The first jump after a restore
+   * is instant; later messages animate. */
   useEffect(() => {
-    listEndRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'end' });
-  }, [messages]);
+    const thread = threadRef.current;
+    if (!thread) return;
+    thread.scrollTo({
+      top: thread.scrollHeight,
+      behavior: restoredRef.current ? 'smooth' : 'auto',
+    });
+    restoredRef.current = true;
+  }, [messages, historyState]);
 
   const openers = dossier?.openers || dossier?.starters || [];
   const visibleOpeners = showAllOpeners ? openers : openers.slice(0, 6);
@@ -637,6 +649,7 @@ function MindChat({ mind, onBack }) {
       ) : (
         <>
           <section
+            ref={threadRef}
             className="minds-thread"
             aria-label={`Conversation with ${mind.name}`}
             aria-live="polite"
@@ -731,7 +744,6 @@ function MindChat({ mind, onBack }) {
                 ) : null}
               </div>
             )}
-            <div ref={listEndRef} />
           </section>
 
           <form

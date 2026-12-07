@@ -121,16 +121,18 @@
 }
 .minds-search input::placeholder { color: var(--ink-2); }
 
+/* Nine group names do not fit beside the list at any width this column gets, and
+ * a nowrap strip cut the last one mid-word with no sign that the rest existed.
+ * They wrap: every group is visible, none is truncated, and the tab that is on
+ * still carries the 2px underline. */
 .minds-tabs {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   gap: 0 20px;
   margin: 20px 0 0;
   border-bottom: 1px solid var(--line);
-  overflow-x: auto;
-  scrollbar-width: none;
+  overflow-x: visible;
 }
-.minds-tabs::-webkit-scrollbar { display: none; }
 
 .minds-tab {
   flex: 0 0 auto;
@@ -156,6 +158,16 @@
 .minds-tab:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .minds-tabs {
+    gap: 0 16px;
+  }
+  .minds-tab {
+    padding: 0 2px;
+    margin-bottom: 0;
+  }
 }
 
 /* ------------------------------------------------------------------- list --- */
@@ -293,6 +305,12 @@
   flex-direction: column;
   gap: 24px;
   padding: 8px 0 24px;
+  /* Its own scroll area, so restoring a saved conversation does not scroll the
+   * page past the Mind's name and the back link. */
+  max-height: min(62vh, 680px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
 }
 
 .minds-bubble {
