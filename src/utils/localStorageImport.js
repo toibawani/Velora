@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { backendEnabled, supabase } from '../backend/supabaseClient';
+import { KEYS } from './storage';
 
 /**
  * Client-side import of legacy localStorage data.
@@ -208,7 +209,7 @@ export async function importLocalStorageData(userId) {
 
   // Next up tasks
   try {
-    const raw = parseKey('velora_next_up');
+    const raw = parseKey(KEYS.TASKS);
     if (raw) {
       const parsed = nextUpSchema.safeParse(raw);
       if (parsed.success) {
@@ -234,7 +235,7 @@ export async function importLocalStorageData(userId) {
 
   // Game results
   try {
-    const raw = parseKey('velora_game_results');
+    const raw = parseKey(KEYS.GAME_RESULTS);
     if (raw) {
       const parsed = gameResultsSchema.safeParse(raw);
       if (parsed.success) {
@@ -259,7 +260,7 @@ export async function importLocalStorageData(userId) {
 
   // Progress events
   try {
-    const raw = parseKey('velora_progress_events');
+    const raw = parseKey(KEYS.PROGRESS_EVENTS);
     if (raw) {
       const parsed = progressEventsSchema.safeParse(raw);
       if (parsed.success) {
@@ -283,9 +284,9 @@ export async function importLocalStorageData(userId) {
     imported.errors.push(`Progress events import failed: ${e.message}`);
   }
 
-  // Topic notes (velora_topic_notes)
+  // Topic notes (KEYS.TOPIC_NOTES)
   try {
-    const raw = parseKey('velora_topic_notes');
+    const raw = parseKey(KEYS.TOPIC_NOTES);
     if (raw) {
       const parsed = topicNotesSchema.safeParse(raw);
       if (parsed.success) {

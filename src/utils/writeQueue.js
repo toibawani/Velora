@@ -12,7 +12,8 @@
  *   // q.retry() -> retry failed writes
  */
 
-const STORAGE_KEY = 'velora_write_queue';
+import { KEYS } from './storage';
+const STORAGE_KEY = KEYS.WRITE_QUEUE;
 
 const DEFAULT_MAX_RETRIES = 5;
 const DEFAULT_BASE_DELAY_MS = 1000;

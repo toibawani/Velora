@@ -92,6 +92,8 @@ export const KEYS = {
   // Registered here like every other key, even though it is session-scoped and
   // written by a module that runs before React mounts.
   CHUNK_RECOVERY: 'velora_chunk_recovery_at',
+  // Write queue for flaky networks. Pending writes kept here until confirmed.
+  WRITE_QUEUE: 'velora_write_queue',
 };
 
 /**
@@ -173,6 +175,7 @@ const KEY_LABELS = {
   [KEYS.SYNC_OUTBOX]: 'Waiting to sync',
   [KEYS.SYNC_MERGED]: 'Accounts merged with this device',
   [KEYS.CHUNK_RECOVERY]: 'Last page refresh after an update',
+  [KEYS.WRITE_QUEUE]: 'Pending writes',
 };
 
 /**
