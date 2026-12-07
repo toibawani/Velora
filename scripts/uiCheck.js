@@ -122,10 +122,21 @@ const PUBLIC = new Set(['/', '/login', '/signup', '/forgot-password', '/reset-pa
         fail(route, 'signed-in redirect', `asked ${requested}, landed ${finalUrl}`);
         continue;
       }
-      if (mode === 'signed-out' && !PUBLIC.has(route) && finalUrl.includes('/login')) {
-        // The gate working as written: a signed-out reader is sent to sign in.
+      if (mode === 'signed-out' && !PUBLIC.has(route)) {
         counts[mode] += 1;
-        pass(route, 'signed-out gate redirects to /login');
+        if (!finalUrl.includes('/login')) {
+          fail(route, 'signed-out gate', `asked ${requested}, landed ${finalUrl} instead of /login`);
+          continue;
+        }
+        /* React Router keeps navigate state in history.state.usr, so the page
+         * that was asked for can be read without trusting the URL. */
+        const state = await page.evaluate(() => window.history.state);
+        const from = state && state.usr ? state.usr.from : null;
+        if (from === route) {
+          pass(route, 'signed-out gate redirects to /login and keeps the return path');
+        } else {
+          fail(route, 'signed-out gate keeps the return path', `asked ${route}, /login got from=${JSON.stringify(from)}`);
+        }
         continue;
       }
 
@@ -136,7 +147,12 @@ const PUBLIC = new Set(['/', '/login', '/signup', '/forgot-password', '/reset-pa
 
       const setupOnly = await page.evaluate(() => Boolean(document.querySelector('.setup-page')));
       if (setupOnly) {
-        skip(route, 'layout/tokens', 'build has no Supabase URL/key, so the app shows the setup screen');
+        /* Not a skip: this audit can only judge a build that has a Supabase
+         * origin. The fixture build supplies one. */
+        fail(route, 'layout/tokens',
+          'the build has no Supabase URL/key, so every page shows the setup screen. '
+          + 'Rebuild with REACT_APP_SUPABASE_URL=https://ci-fixture.supabase.co '
+          + 'REACT_APP_SUPABASE_ANON_KEY=ci-fixture-anon-key npm run build');
         continue;
       }
 
@@ -214,25 +230,45 @@ const PUBLIC = new Set(['/', '/login', '/signup', '/forgot-password', '/reset-pa
       else fail(route, 'focus ring', focus.detail);
     }
 
-    // The nav, per mode, measured on the first page that renders the shell.
-    await page.goto(`${BASE}/home`, { waitUntil: 'networkidle2' });
-    await new Promise((resolve) => setTimeout(resolve, 300));
-    const nav = await page.evaluate(() => ({
-      items: [...document.querySelectorAll('.ui-nav a')].map((a) => a.textContent.trim()),
-      logo: Boolean(document.querySelector('.ui-wordmark')),
-      shell: Boolean(document.querySelector('.ui-shell')),
-      account: Boolean(document.querySelector('.ui-topbar-actions')),
-    }));
-    if (!nav.shell) {
-      skip('/home', 'nav', mode === 'signed-out'
-        ? 'signed-out visitors are redirected to /login by ProtectedRoute; making reading public is not approved'
-        : 'no shell rendered');
+    /* Chrome, per mode. A signed-out visitor never sees the app shell, so the
+     * assertion is what is actually true: /login and /signup carry their own
+     * frame, no app nav, and their own heading. */
+    if (mode === 'signed-out') {
+      for (const [route, wantedTitle] of [['/login', 'Sign in'], ['/signup', 'Create account']]) {
+        await page.goto(`${BASE}${route}`, { waitUntil: 'networkidle2' });
+        await new Promise((resolve) => setTimeout(resolve, 250));
+        const chrome = await page.evaluate(() => ({
+          page: Boolean(document.querySelector('.auth-page')),
+          wordmark: Boolean(document.querySelector('.auth-wordmark')),
+          title: (document.querySelector('.auth-title') || {}).textContent || '',
+          form: Boolean(document.querySelector('form')),
+          nav: Boolean(document.querySelector('.ui-nav')),
+          topbar: Boolean(document.querySelector('.ui-topbar')),
+        }));
+        const right = chrome.page && chrome.wordmark && chrome.form && !chrome.nav && !chrome.topbar;
+        if (right && chrome.title.trim() === wantedTitle) {
+          pass(route, `auth chrome: wordmark + "${chrome.title.trim()}" + form, no app nav`);
+        } else {
+          fail(route, 'auth chrome',
+            `page=${chrome.page} wordmark=${chrome.wordmark} form=${chrome.form} nav=${chrome.nav} `
+            + `topbar=${chrome.topbar} title=${JSON.stringify(chrome.title.trim())} wanted=${JSON.stringify(wantedTitle)}`);
+        }
+      }
     } else {
+      await page.goto(`${BASE}/home`, { waitUntil: 'networkidle2' });
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      const nav = await page.evaluate(() => ({
+        items: [...document.querySelectorAll('.ui-nav a')].map((a) => a.textContent.trim()),
+        logo: Boolean(document.querySelector('.ui-wordmark')),
+        shell: Boolean(document.querySelector('.ui-shell')),
+        account: Boolean(document.querySelector('.ui-topbar-actions')),
+      }));
       const wanted = ['Learn', 'Minds', 'Dictionary'];
-      if (JSON.stringify(nav.items) === JSON.stringify(wanted) && nav.logo && nav.account) {
-        pass('/home', `nav (${mode}) is logo + Learn + Minds + Dictionary + account`);
+      if (nav.shell && JSON.stringify(nav.items) === JSON.stringify(wanted) && nav.logo && nav.account) {
+        pass('/home', 'nav (signed-in) is logo + Learn + Minds + Dictionary + account');
       } else {
-        fail('/home', `nav (${mode})`, `items=${JSON.stringify(nav.items)} logo=${nav.logo} account=${nav.account}`);
+        fail('/home', 'nav (signed-in)',
+          `shell=${nav.shell} items=${JSON.stringify(nav.items)} logo=${nav.logo} account=${nav.account}`);
       }
     }
 
