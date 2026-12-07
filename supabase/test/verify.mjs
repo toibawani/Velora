@@ -20,6 +20,7 @@ export const EXPECTED_TABLES = [
   'feedback',
   'game_results',
   'mind_chats',
+  'minds_quota',
   'next_up',
   'profiles',
   'progress_events',

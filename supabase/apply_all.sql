@@ -475,3 +475,90 @@ drop policy if exists feedback_insert_own on public.feedback;
 create policy feedback_insert_own on public.feedback
   for insert to authenticated
   with check ((select auth.uid()) = user_id);
+
+-- ------------------------------------------------------------ minds quota ---
+-- One row per account per UTC day, counting Minds messages. Written only by
+-- consume_minds_message(), which reads the caller from auth.uid(); no client has
+-- an insert, update or delete policy. The limit lives in minds_daily_limit() and
+-- nowhere else. See migrations/20261207_004_minds_quota.sql.
+create table if not exists public.minds_quota (
+  user_id uuid not null references auth.users (id) on delete cascade,
+  day date not null default ((now() at time zone 'utc')::date),
+  used integer not null default 0 check (used >= 0),
+  primary key (user_id, day)
+);
+
+alter table public.minds_quota enable row level security;
+
+drop policy if exists minds_quota_select_own on public.minds_quota;
+create policy minds_quota_select_own on public.minds_quota
+  for select to authenticated
+  using ((select auth.uid()) = user_id);
+
+revoke insert, update, delete on public.minds_quota from anon, authenticated;
+
+create or replace function public.minds_daily_limit()
+returns integer
+language sql
+immutable
+as $$ select 40::integer $$;
+
+create or replace function public.consume_minds_message()
+returns table (consumed boolean, used integer, daily_limit integer, reset_at timestamptz)
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  caller uuid := auth.uid();
+  limit_today integer := public.minds_daily_limit();
+  today date := (now() at time zone 'utc')::date;
+  counted integer;
+begin
+  if caller is null then
+    raise exception 'not authenticated' using errcode = '42501';
+  end if;
+
+  insert into public.minds_quota as q (user_id, day, used)
+  values (caller, today, 1)
+  on conflict (user_id, day) do update
+    set used = q.used + 1
+    where q.used < limit_today
+  returning q.used into counted;
+
+  if counted is null then
+    select q.used into counted
+      from public.minds_quota q
+     where q.user_id = caller and q.day = today;
+    return query
+      select false, coalesce(counted, limit_today), limit_today,
+             ((today + 1)::timestamp at time zone 'utc');
+  else
+    return query
+      select true, counted, limit_today,
+             ((today + 1)::timestamp at time zone 'utc');
+  end if;
+end;
+$$;
+
+create or replace function public.minds_quota_state()
+returns table (used integer, daily_limit integer, reset_at timestamptz)
+language sql
+security definer
+set search_path = ''
+as $$
+  select coalesce(q.used, 0),
+         public.minds_daily_limit(),
+         (((now() at time zone 'utc')::date + 1)::timestamp at time zone 'utc')
+    from (select auth.uid() as uid) caller
+    left join public.minds_quota q
+      on q.user_id = caller.uid
+     and q.day = (now() at time zone 'utc')::date
+$$;
+
+revoke all on function public.consume_minds_message() from public, anon;
+revoke all on function public.minds_quota_state() from public, anon;
+revoke all on function public.minds_daily_limit() from public, anon;
+grant execute on function public.consume_minds_message() to authenticated;
+grant execute on function public.minds_quota_state() to authenticated;
+grant execute on function public.minds_daily_limit() to authenticated;

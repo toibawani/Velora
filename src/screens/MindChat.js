@@ -18,6 +18,7 @@ import {
   MAX_STORED_MESSAGES,
 } from '../minds/chatStore';
 import { useAuth } from '../auth/AuthContext';
+import { backendEnabled, supabase } from '../backend/supabaseClient';
 import { recordEvent } from '../backend/api';
 import '../styles/Minds.css';
 
@@ -362,6 +363,27 @@ function MindChat({ mind, onBack }) {
   const [historyState, setHistoryState] = useState('loading'); // loading | ready | failed
   const [input, setInput] = useState('');
   const [streaming, setStreaming] = useState(false);
+  /* Used of the daily allowance, read from Postgres. It is shown, not guessed:
+   * the server decides, and a refused message says when the count resets. */
+  const [quota, setQuota] = useState(null);
+
+  useEffect(() => {
+    if (!backendEnabled) return undefined;
+    let alive = true;
+    (async () => {
+      try {
+        const { data, error } = await supabase.rpc('minds_quota_state');
+        if (!alive || error || !Array.isArray(data) || !data[0]) return;
+        setQuota({ used: data[0].used, limit: data[0].daily_limit });
+      } catch {
+        // No quota line is better than a wrong one; the send still fails loudly
+        // if the counter cannot be read.
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, []);
   const [streamError, setStreamError] = useState(null);
   const [failed, setFailed] = useState(null);
   const [summary, setSummary] = useState('');
@@ -794,6 +816,11 @@ function MindChat({ mind, onBack }) {
               </button>
             )}
           </form>
+          {quota ? (
+            <p className="minds-quota" aria-live="polite">
+              {Math.max(0, quota.limit - quota.used)} of {quota.limit} messages left today
+            </p>
+          ) : null}
           <p className="minds-composer-note">
             Enter to send · Shift + Enter for a new line
           </p>

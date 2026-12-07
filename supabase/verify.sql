@@ -31,7 +31,7 @@ with expected(name) as (
   values
     ('profiles'), ('progress_events'), ('explanations'), ('reports'),
     ('mind_chats'), ('topic_notes'), ('next_up'), ('game_results'),
-    ('events'), ('streak_days'), ('feedback')
+    ('events'), ('streak_days'), ('feedback'), ('minds_quota')
 )
 select expected.name,
        case when t.tablename is null then 'MISSING' else 'present' end as status,

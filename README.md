@@ -20,6 +20,14 @@ school or exam product.
 - Streak tracker, personalised dashboard, smart revision and flow-state game mode
   are behind default-off flags.
 - Google sign-in and SMS are not enabled.
+- The Minds daily allowance is counted in Postgres and shown in the Mind page,
+  but the hosted database does not have the table yet, so until you apply
+  `apply_all.sql` every request refuses with a 503 instead of running unmetered.
+- `api/minds-chat` is a Vercel function; the same handler has no Supabase Edge
+  Function wrapper yet, so it only runs on a host that can run `api/*.js`.
+- Mobile LCP is 5.4 s, not the 2.5 s that was the goal: this is a client-rendered
+  SPA, and the largest element cannot paint before its JavaScript has run.
+  `docs/PERFORMANCE.md` has the measurements and the three ways out.
 
 ## Run it locally
 

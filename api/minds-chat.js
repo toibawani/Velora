@@ -26,6 +26,7 @@ const { pathToFileURL } = require('url');
 const { z } = require('zod');
 const { buildChunks, bm25Search, SECTION_BOOSTS } = require('./lib/retrieval');
 const {
+  bearer,
   requireUser,
   rateLimit,
   costCap,
@@ -34,6 +35,7 @@ const {
   blockedOrigin,
 } = require('./lib/auth');
 const { getConfig } = require('./lib/config');
+const { consumeQuota } = require('./lib/quota');
 const { beginRequest } = require('./lib/log');
 const { streamChat, completeText } = require('./lib/model');
 const {
@@ -78,6 +80,7 @@ const ERROR_TEXT = {
   bad_request: 'That message could not be read.',
   unknown_mind: 'That Mind does not exist.',
   rate_limited: 'You have sent a lot of messages. Wait a few minutes and try again.',
+  quota_exhausted: 'You have used today\'s messages. The count resets at midnight UTC.',
   busy: 'The Mind is not answering right now. Try again in a moment.',
   duplicate: 'That message is already being answered.',
   misconfigured: 'Minds is misconfigured on this deployment.',
@@ -184,6 +187,29 @@ async function main(req, res) {
   }
   if (!claimIdempotency(user.id, idempotencyKey)) {
     return jsonError(req, res, 409, 'duplicate');
+  }
+
+  // Spend one of today's messages, in Postgres, before a token is spent. The
+  // function takes the account from the caller's own token, so this cannot be
+  // asked for on someone else's behalf, and two tabs cannot both pass at the
+  // last message.
+  let quota = null;
+  try {
+    quota = await consumeQuota({
+      baseUrl: process.env.SUPABASE_URL,
+      anonKey: process.env.SUPABASE_ANON_KEY,
+      token: bearer(req),
+    });
+  } catch (error) {
+    if (error?.name === 'AbortError') return undefined;
+    // No silent pass: an unreachable counter is a refusal, not a free message.
+    const code = error?.code === 'not_configured' ? 'misconfigured' : 'busy';
+    return jsonError(req, res, 503, code);
+  }
+  if (!quota.allowed) {
+    return jsonError(req, res, 429, 'quota_exhausted', {
+      'Retry-After': String(Math.max(1, Math.ceil((Date.parse(quota.resetAt) - Date.now()) / 1000))),
+    });
   }
 
   const roster = await loadRoster();

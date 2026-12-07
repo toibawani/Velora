@@ -82,7 +82,7 @@ topic_notes     | present | true
 
 ### The tables this project has
 
-**Eleven**, not twelve:
+**Twelve**, and here is every one:
 
 | table | who writes it | who can read it |
 | --- | --- | --- |
@@ -97,11 +97,29 @@ topic_notes     | present | true
 | `events` | four product events | nobody through the browser (insert only) |
 | `streak_days` | the streak recorder | its owner |
 | `feedback` | the first-topic question | nobody through the browser (insert only) |
+| `minds_quota` | `consume_minds_message()`, never a browser | its owner, count only |
 
-There is no twelfth table. The old draft `0001_accounts.sql` that named four
-more (`notes`, `questions`, `study_sessions`, `topic_progress`) has been deleted:
+The old draft `0001_accounts.sql` that named four tables the app never used
+(`notes`, `questions`, `study_sessions`, `topic_progress`) has been deleted:
 there is one list now, `apply_all.sql`, and `src/supabaseBundle.test.js` fails if
 it ever disagrees with `supabase/migrations/`.
+
+### Changing the daily Minds allowance
+
+The number is in one place, `public.minds_daily_limit()` in `apply_all.sql`
+(40 today). The function that spends a message, the function the Mind page reads
+and the UI all call it, so changing it is one statement:
+
+```sql
+create or replace function public.minds_daily_limit()
+returns integer language sql immutable as $$ select 40::integer $$;
+```
+
+No secret is involved: `/api/minds-chat` calls `consume_minds_message()` with the
+caller's own access token, and the function takes the account from `auth.uid()`.
+There is no service_role key in the request path. If the counter cannot be read,
+the endpoint refuses the message with a 503 rather than letting it through
+unmetered.
 
 7. In the terminal, from the repository root:
 

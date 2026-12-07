@@ -253,6 +253,7 @@ function blockedOrigin(req) {
 }
 
 module.exports = {
+  bearer,
   requireUser,
   rateLimit,
   costCap,

@@ -290,6 +290,91 @@ const main = async () => {
       `${anonApproved.rows.length} row(s)`);
   }
 
+  /* minds_quota: no client may write it at all. The only write path is
+   * consume_minds_message(), which takes the caller from auth.uid(). */
+  {
+    const table = 'minds_quota';
+
+    const aInsert = await settle(insertAs(db, 'authenticated', USER_A, table,
+      { user_id: USER_A, day: today, used: 1 }));
+    check(table, 'A inserts a quota row directly', 'rejected', aInsert.ok ? 'accepted' : 'rejected',
+      aInsert.ok ? '' : aInsert.error.slice(0, 60));
+
+    const forged = await settle(insertAs(db, 'authenticated', USER_A, table,
+      { user_id: USER_B, day: today, used: 0 }));
+    check(table, 'A inserts a row with B user_id', 'rejected', forged.ok ? 'accepted' : 'rejected',
+      forged.ok ? '' : forged.error.slice(0, 60));
+
+    /* Postgres seeds a row for each learner so the read tests have something to
+     * hide. This is the test harness, not a client. */
+    await db.query(
+      `insert into public.minds_quota (user_id, day, used) values ($1, $2, 3), ($3, $2, 7)`,
+      [USER_A, today, USER_B],
+    );
+
+    const aRead = await asRole(db, 'authenticated', USER_A, () =>
+      db.query(`select user_id, used from public.${table}`));
+    check(table, 'A reads only its own row', 'ok',
+      aRead.rows.length === 1 && aRead.rows[0].user_id === USER_A ? 'ok' : 'leaked',
+      `${aRead.rows.length} row(s)`);
+
+    const aUpdate = await settle(asRole(db, 'authenticated', USER_A, () =>
+      db.query(`update public.${table} set used = 0`)));
+    check(table, 'A resets its own counter', 'rejected',
+      !aUpdate.ok || aUpdate.affected === 0 ? 'rejected' : 'accepted',
+      aUpdate.ok ? `${aUpdate.affected} row(s)` : aUpdate.error.slice(0, 45));
+
+    const aDelete = await settle(asRole(db, 'authenticated', USER_A, () =>
+      db.query(`delete from public.${table}`)));
+    check(table, 'A deletes its row', 'rejected',
+      !aDelete.ok || aDelete.affected === 0 ? 'rejected' : 'accepted',
+      aDelete.ok ? `${aDelete.affected} row(s)` : aDelete.error.slice(0, 45));
+
+    const anonRead = await settle(asRole(db, 'anon', '', () =>
+      db.query(`select user_id from public.${table}`)));
+    check(table, 'anon reads', 'ok',
+      anonRead.ok && anonRead.rows.length === 0 ? 'ok' : 'leaked',
+      `${anonRead.rows ? anonRead.rows.length : 'error'} row(s)`);
+
+    const anonConsume = await settle(asRole(db, 'anon', '', () =>
+      db.query('select * from public.consume_minds_message()')));
+    check(table, 'anon consumes a message', 'rejected', anonConsume.ok ? 'accepted' : 'rejected',
+      anonConsume.ok ? '' : anonConsume.error.slice(0, 45));
+
+    /* The function counts for the caller, not for whoever the row names. */
+    const first = await asRole(db, 'authenticated', USER_A, () =>
+      db.query('select * from public.consume_minds_message()'));
+    check(table, 'A consumes: counted from its own row', 'ok',
+      first.rows[0].consumed === true && first.rows[0].used === 4 ? 'ok' : 'wrong',
+      `used ${first.rows[0].used} after a row of 3`);
+
+    const state = await asRole(db, 'authenticated', USER_A, () =>
+      db.query('select * from public.minds_quota_state()'));
+    check(table, 'A reads its state', 'ok',
+      state.rows[0].used === 4 && state.rows[0].daily_limit > 0 ? 'ok' : 'wrong',
+      `${state.rows[0].used} of ${state.rows[0].daily_limit}`);
+  }
+
+  /* Concurrent consumption at the edge: only one of two may pass. */
+  {
+    const table = 'minds_quota';
+    await db.query(`update public.minds_quota set used = public.minds_daily_limit() - 1 where user_id = $1`,
+      [USER_A]);
+    const both = await Promise.all([
+      asRole(db, 'authenticated', USER_A, () => db.query('select * from public.consume_minds_message()')),
+      asRole(db, 'authenticated', USER_A, () => db.query('select * from public.consume_minds_message()')),
+    ]).then((rows) => rows.map((r) => r.rows[0].consumed)).catch(() => ['error']);
+    check(table, 'two parallel calls at limit - 1', 'ok',
+      both.filter(Boolean).length === 1 ? 'ok' : 'both passed',
+      `${both.filter(Boolean).length} of 2 counted`);
+
+    const after = await asRole(db, 'authenticated', USER_A, () =>
+      db.query('select * from public.consume_minds_message()'));
+    check(table, 'the next call after the limit', 'ok',
+      after.rows[0].consumed === false && after.rows[0].used === after.rows[0].daily_limit ? 'ok' : 'wrong',
+      `used ${after.rows[0].used} of ${after.rows[0].daily_limit}, consumed ${after.rows[0].consumed}`);
+  }
+
   const failed = results.filter((row) => !row.passed);
   console.log(renderTable(
     ['table', 'check', 'expected', 'observed', 'result'],

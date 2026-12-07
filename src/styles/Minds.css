@@ -939,6 +939,13 @@
   outline-offset: 2px;
 }
 
+.minds-quota {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted, #6f6a63);
+  text-align: right;
+}
+
 .minds-composer-note {
   margin: 8px 0 0;
   font-family: var(--font-sans);
@@ -962,7 +969,14 @@
     font-size: var(--text-18);
   }
   .minds-starters-lead { font-size: var(--text-18); }
-  .minds-composer-note { display: none; }
+  .minds-quota {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted, #6f6a63);
+  text-align: right;
+}
+
+.minds-composer-note { display: none; }
 }
 
 
