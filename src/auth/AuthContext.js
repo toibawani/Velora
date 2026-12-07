@@ -324,10 +324,23 @@ export function AuthProvider({ children }) {
     return redirect;
   }, [googleEnabled]);
 
-  const signOut = useCallback(async () => {
+  const signOut = useCallback(async (options) => {
     if (backendEnabled) {
-      const { error } = await supabase.auth.signOut();
-      if (error) throw new AuthError(AUTH_ERROR.UNKNOWN, 'Could not sign out. Try again.');
+      const { error } = await supabase.auth.signOut(options);
+      if (error) {
+        if (error.code === 'invalid_grant') throw new AuthError(AUTH_ERROR.UNKNOWN, 'Session expired. Sign in again.');
+        throw new AuthError(AUTH_ERROR.UNKNOWN, 'Could not sign out. Try again.');
+      }
+    }
+    setStorageNamespace(null);
+    setUser(null);
+  }, []);
+  // signOut everywhere: supabase.auth.signOut({ scope: 'global' }) signs out
+  // from all sessions. Pass { scope: 'global' } to sign out everywhere.
+  const signOutEverywhere = useCallback(async () => {
+    if (backendEnabled) {
+      const { error } = await supabase.auth.signOut({ scope: 'global' });
+      if (error) throw new AuthError(AUTH_ERROR.UNKNOWN, 'Could not sign out everywhere. Try again.');
     }
     setStorageNamespace(null);
     setUser(null);
@@ -445,6 +458,7 @@ export function AuthProvider({ children }) {
       signIn,
       signInWithGoogle,
       signOut,
+      signOutEverywhere,
       requestPasswordReset,
       updatePassword,
       updateDisplayName,
@@ -461,6 +475,7 @@ export function AuthProvider({ children }) {
       signIn,
       signInWithGoogle,
       signOut,
+      signOutEverywhere,
       requestPasswordReset,
       updatePassword,
       updateDisplayName,
