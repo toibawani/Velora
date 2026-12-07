@@ -5,9 +5,11 @@ import '../styles/Legal.css';
 /**
  * Privacy.
  *
- * Each paragraph names something the code does today. There is no advertising
- * script, no third-party analytics endpoint configured, and no sale of data.
- * If that changes, this page changes in the same commit.
+ * Written as sentences about this deployment rather than as a policy template:
+ * every paragraph names the service that holds the data and the table it lands
+ * in. If the code changes, this page changes in the same commit — the paragraph
+ * about Anthropic, for example, is only true while the model call runs in
+ * api/minds-chat.js and not in the browser.
  */
 Privacy.propTypes = { setScreen: PropTypes.func };
 
@@ -23,84 +25,109 @@ function Privacy({ setScreen }) {
       <main className="legal-content">
         <div className="legal-inner">
           <h1>Privacy</h1>
-          <p className="legal-date">Last updated: 5 December 2026</p>
+          <p className="legal-date">Last updated: 7 December 2026</p>
+
+          <p className="legal-lede">
+            Three companies are involved when you use VELORA, and each holds a different
+            piece of it. Supabase holds your account and everything you write. Anthropic
+            reads the messages you send to a Mind, at the moment you send them. Vercel runs
+            the small server function that talks to Anthropic and keeps the API key off your
+            screen. Nothing else is connected.
+          </p>
 
           <section className="legal-section">
-            <h2>What an account stores</h2>
+            <h2>What Supabase holds</h2>
             <p>
-              An account holds your email address (used only to sign in and to send
-              confirmation and password-reset links), a display name you choose, and the
-              progress you record: which topic, which kind of activity, and the calendar
-              day. Mind conversations are stored against your account so they are on every
-              device you sign in from. Nothing else about you is asked for.
+              Supabase runs the database and the sign-in service. Its auth service stores
+              your email address and a password hash — not the password itself; VELORA never
+              sees either one. Your display name sits in a <code>profiles</code> row. What you
+              do sits in rows that all carry your account id: <code>progress_events</code> for
+              topics finished, <code>topic_notes</code> for notes, <code>next_up</code> for the
+              reading list, <code>game_results</code> for scores, <code>streak_days</code> for
+              the days you showed up, <code>mind_chats</code> for conversations with a Mind,
+              and <code>explanations</code> for anything you write in “Explain it back”.
             </p>
             <p>
-              Your name is not shown to anyone else, and nothing here is used to train a
-              model. The messages you send to a Mind are sent to the model provider to
-              produce a reply and are not used by VELORA for anything else.
+              Two more tables are write-only from your browser: <code>events</code>, four
+              named product events (account created, first topic finished, a topic finished, a
+              Mind message sent), and <code>feedback</code>, the optional answer after your
+              first finished topic. Both carry your account id and nothing else about you — no
+              name, no email, no address, no browser string. You cannot read either table back,
+              and neither is used for advertising.
+            </p>
+            <p>
+              Every table has row level security switched on, and every policy compares the
+              row&rsquo;s owner with the id inside your verified sign-in token. A signed-in
+              browser can therefore read only its own rows. The project owner can open the
+              database in the Supabase dashboard, as with any hosted database; that access is
+              not something the app can take away.
             </p>
           </section>
 
           <section className="legal-section">
-            <h2>What stays in this browser</h2>
+            <h2>What goes to Anthropic</h2>
             <p>
-              Notes, the next-up list, game results and theme choice are kept in this
-              browser under a key scoped to your account, so two accounts on one machine do
-              not see each other&rsquo;s. Clearing site data removes that copy. The database
-              copy of progress and Mind conversations is unaffected by clearing a browser.
+              When you send a message to a Mind, the browser posts it to the VELORA server
+              function on Vercel, not to Anthropic directly. That function holds the API key,
+              adds the Mind&rsquo;s instructions, and forwards the conversation to
+              Anthropic&rsquo;s model so it can write a reply. What leaves this app is the text
+              you typed, the recent turns of that conversation, and the dossier instructions
+              for that Mind. Not your email, not your name, not your progress.
+            </p>
+            <p>
+              The reply comes back through the same function and is saved in your
+              <code> mind_chats</code> row so it is there next time. VELORA does not train a
+              model on your messages and does not keep a second copy of them anywhere. The
+              parts of a reply that cite a source come from a quotation list held in this
+              repository, not from a search Anthropic performs.
             </p>
           </section>
 
           <section className="legal-section">
-            <h2>Four events, no personal data</h2>
+            <h2>What stays on your device</h2>
             <p>
-              The app records four names to understand whether it is useful:
-              account created, first topic finished, a topic finished, and a Mind message
-              sent. An event carries the account id so a rate can be counted once per
-              person, and a topic id where one applies. It does not carry a name, an email
-              address, an IP address, a user agent or the content of a message. Events
-              cascade with the account when it is deleted.
+              A local copy of your progress, notes, reading list, game results, streak, theme
+              and the last page you were reading is kept in this browser&rsquo;s storage, under
+              a key scoped to your account so two people on one machine do not see each
+              other&rsquo;s work. That copy is what makes the app usable offline and instant on
+              load. Signing out and clearing site data removes it; the database copy stays, and
+              signing in again restores it.
             </p>
           </section>
 
           <section className="legal-section">
             <h2>What is not collected</h2>
             <p>
-              No advertising identifier, no fingerprinting, no location, no contact list,
-              no microphone or camera access. There is no third-party analytics service
-              configured in this deployment. There is no newsletter and no marketing email.
+              No advertising identifier, no fingerprinting, no location, no contact list, no
+              camera or microphone. There is no third-party analytics script in this
+              deployment, no newsletter and no marketing email. The four product events above
+              are rows in your own database, not a feed to anyone else.
             </p>
           </section>
 
           <section className="legal-section">
-            <h2>Who can read it</h2>
+            <h2>Deleting your account</h2>
             <p>
-              Row level security on every table means a signed-in browser can only read
-              rows whose owner is its own verified account. The one server operation that
-              bypasses that rule is account deletion, and it only deletes the account whose
-              token it verified. The project owner can read the database through the
-              Supabase dashboard, as with any hosted service.
+              Me → Account → Delete account asks Supabase to remove the user. Because every
+              table references that user with <code>on delete cascade</code>, the profile,
+              progress, notes, reading list, scores, streak, Mind conversations, explanations,
+              reports, events and feedback go with it. Deletion is immediate and cannot be
+              undone, and the app has no copy to restore.
+            </p>
+            <p>
+              If you want to keep anything, copy it before you delete: the app sends no
+              confirmation email with your data and keeps no archive of it afterwards.
             </p>
           </section>
 
           <section className="legal-section">
-            <h2>Deleting it</h2>
+            <h2>Questions</h2>
             <p>
-              Me → Account → Delete account removes the user, the profile, the Mind
-              conversations, progress, notes and events by cascade. Deletion is immediate
-              and cannot be undone. If you want a copy first, export what you need before
-              deleting.
-            </p>
-          </section>
-
-          <section className="legal-section">
-            <h2>Contact</h2>
-            <p>
-              Questions about this page go to{' '}
+              Corrections and questions go to{' '}
               <a href="https://github.com/toibawani/Velora/issues">
                 github.com/toibawani/Velora/issues
               </a>
-              .
+              , where the conversation is public.
             </p>
           </section>
         </div>

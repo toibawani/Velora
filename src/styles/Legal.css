@@ -53,6 +53,17 @@
   margin: var(--space-2) 0 0;
 }
 
+/* The opening paragraph: one size up from body, and the only place a legal page
+ * says who holds what before the sections do. */
+.legal-lede {
+  font-family: var(--font-sans);
+  font-size: var(--text-18);
+  line-height: 1.55;
+  color: var(--text-primary);
+  max-width: 62ch;
+  margin: 0;
+}
+
 .legal-section {
   display: flex;
   flex-direction: column;
