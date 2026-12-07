@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
-import { X } from './icons';
+import { X } from '@phosphor-icons/react/dist/csr/X';
 import '../styles/ConceptMap.css';
 
 /**
@@ -159,7 +159,6 @@ function ConceptMap({ subject }) {
                 r="5"
                 fill={node.color}
                 stroke={selectedNode === node.id ? '#000' : 'none'}
-                strokeWidth={selectedNode === node.id ? '0.5' : '0'}
               />
               <text
                 x={node.x}

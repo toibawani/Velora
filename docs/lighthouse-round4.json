@@ -1,37 +1,37 @@
 {
-  "measuredAt": "2026-12-07T09:20:47.588Z",
+  "measuredAt": "2026-12-07T10:00:24.588Z",
   "routes": [
     {
       "route": "/",
-      "performance": 69,
+      "performance": 75,
       "accessibility": 100,
       "bestPractices": 100,
-      "lcpMs": 6729,
+      "lcpMs": 5408,
       "cls": 0,
-      "tbtMs": 32,
-      "transferKb": 1079,
+      "tbtMs": 0,
+      "transferKb": 830,
       "requests": 17
     },
     {
       "route": "/login",
-      "performance": 68,
+      "performance": 72,
       "accessibility": 100,
       "bestPractices": 100,
-      "lcpMs": 6905,
+      "lcpMs": 6259,
       "cls": 0,
-      "tbtMs": 68,
-      "transferKb": 1089,
+      "tbtMs": 40,
+      "transferKb": 844,
       "requests": 17
     },
     {
       "route": "/privacy",
-      "performance": 67,
+      "performance": 70,
       "accessibility": 100,
       "bestPractices": 100,
-      "lcpMs": 10374,
+      "lcpMs": 9184,
       "cls": 0,
-      "tbtMs": 74,
-      "transferKb": 1668,
+      "tbtMs": 40,
+      "transferKb": 1419,
       "requests": 19
     }
   ]

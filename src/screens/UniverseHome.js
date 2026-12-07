@@ -1,10 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import {
-  ArrowRight,
-  LogOut,
-  Search,
-  X,
-} from '../components/icons';
+import { ArrowRight } from '@phosphor-icons/react/dist/csr/ArrowRight';
+import { MagnifyingGlass as Search } from '@phosphor-icons/react/dist/csr/MagnifyingGlass';
+import { SignOut as LogOut } from '@phosphor-icons/react/dist/csr/SignOut';
+import { X } from '@phosphor-icons/react/dist/csr/X';
 import { KNOWLEDGE_FIELDS, KNOWLEDGE_STATS } from '../data/knowledgeFields';
 import { resolveAtlasTopic, fieldCoverageByDiscipline } from '../data/atlasResolution';
 import AtlasIndex from '../components/AtlasIndex';

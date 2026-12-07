@@ -59,7 +59,8 @@
   },
   "jest": {
     "moduleNameMapper": {
-      "^@phosphor-icons/react$": "<rootDir>/node_modules/@phosphor-icons/react/dist/index.es.js"
+      "^@phosphor-icons/react$": "<rootDir>/node_modules/@phosphor-icons/react/dist/index.es.js",
+      "^@phosphor-icons/react/dist/csr/(.*)$": "<rootDir>/node_modules/@phosphor-icons/react/dist/csr/$1.es.js"
     },
     "transformIgnorePatterns": [
       "[/\\\\]node_modules[/\\\\](?!(@phosphor-icons/react)[/\\\\])"
@@ -90,7 +91,8 @@
     "http-proxy-middleware": "^2.0.12",
     "jest-axe": "^11.0.0",
     "lighthouse": "^12.2.1",
-    "puppeteer-core": "^23.11.1"
+    "puppeteer-core": "^23.11.1",
+    "source-map-explorer": "^2.5.3"
   },
   "engines": {
     "node": ">=24",

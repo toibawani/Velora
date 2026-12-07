@@ -1,6 +1,8 @@
 import PropTypes from 'prop-types';
 import React, { useRef, useState } from 'react';
-import { ArrowRight, Check, HardDrive } from '../components/icons';
+import { ArrowRight } from '@phosphor-icons/react/dist/csr/ArrowRight';
+import { Check } from '@phosphor-icons/react/dist/csr/Check';
+import { HardDrives as HardDrive } from '@phosphor-icons/react/dist/csr/HardDrives';
 import '../styles/Auth.css';
 import { isValidName, normalizeName, saveProfile } from '../utils/localProfile';
 

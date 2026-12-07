@@ -1,6 +1,10 @@
 import PropTypes from 'prop-types';
 import React, { useState, useMemo, useRef, useEffect } from 'react';
-import { ArrowLeft, Search, X, BookOpen, History } from '../components/icons';
+import { ArrowLeft } from '@phosphor-icons/react/dist/csr/ArrowLeft';
+import { BookOpen } from '@phosphor-icons/react/dist/csr/BookOpen';
+import { ClockCounterClockwise as History } from '@phosphor-icons/react/dist/csr/ClockCounterClockwise';
+import { MagnifyingGlass as Search } from '@phosphor-icons/react/dist/csr/MagnifyingGlass';
+import { X } from '@phosphor-icons/react/dist/csr/X';
 import HighlightedText from '../components/HighlightedText';
 import { copyText, COPY_OK } from '../utils/clipboard';
 import { buildTermShareUrl } from '../utils/shareLinks';
@@ -452,7 +456,7 @@ function Dictionary({ setScreen, initialTerm = null, onTermOpened }) {
         <section className="dict-entries-stream" aria-live="polite">
           {filteredTerms.length === 0 ? (
             <div className="dict-empty-state">
-              <BookOpen size={36} strokeWidth={1.5} color="var(--color-text-muted)" />
+              <BookOpen size={36} color="var(--color-text-muted)" />
               <h3>No matching concepts found</h3>
               <p>Try searching for a related principle or switch to "All Subjects".</p>
               <button

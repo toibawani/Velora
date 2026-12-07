@@ -1,6 +1,15 @@
 import PropTypes from 'prop-types';
 import React, { useState, useEffect, useMemo, useRef, Suspense, lazy } from 'react';
-import { Target, Type, Link2, FileText, Puzzle, Orbit, Clock, ArrowRight, Brain, Zap } from '../components/icons';
+import { ArrowRight } from '@phosphor-icons/react/dist/csr/ArrowRight';
+import { Brain } from '@phosphor-icons/react/dist/csr/Brain';
+import { Clock } from '@phosphor-icons/react/dist/csr/Clock';
+import { FileText } from '@phosphor-icons/react/dist/csr/FileText';
+import { Lightning as Zap } from '@phosphor-icons/react/dist/csr/Lightning';
+import { Link as Link2 } from '@phosphor-icons/react/dist/csr/Link';
+import { Planet as Orbit } from '@phosphor-icons/react/dist/csr/Planet';
+import { PuzzlePiece as Puzzle } from '@phosphor-icons/react/dist/csr/PuzzlePiece';
+import { Target } from '@phosphor-icons/react/dist/csr/Target';
+import { TextT as Type } from '@phosphor-icons/react/dist/csr/TextT';
 import { isFeatureEnabled } from '../config/features';
 import ConceptScrabble from '../games/ConceptScrabble';
 import QuantumQuiz from '../games/QuantumQuiz';
@@ -537,7 +546,7 @@ function GameHub({ setScreen, initialTab = 'classic', initialGame = null, onGame
                 {/* The number is the shortcut the hub listens for. */}
                 <span className="game-card-number" aria-hidden="true">{index + 1}</span>
                 <span className="game-icon-large" style={{ display: 'flex', alignItems: 'center' }}>
-                  <GameIcon size={24} strokeWidth={1.5} color={game.color} data-testid="game-icon" />
+                  <GameIcon size={24} color={game.color} data-testid="game-icon" />
                 </span>
                 <h3>{game.name}</h3>
               </div>
@@ -586,7 +595,7 @@ function GameHub({ setScreen, initialTab = 'classic', initialGame = null, onGame
                 )}
                 {game.fixedLength && (
                   <span className="game-duration" data-testid="game-duration" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                    <Clock size={12} strokeWidth={1.5} />
+                    <Clock size={12} />
                     <span>{game.fixedLength}</span>
                   </span>
                 )}
@@ -594,7 +603,7 @@ function GameHub({ setScreen, initialTab = 'classic', initialGame = null, onGame
 
               <span className="play-btn-large" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
                 <span>Start session</span>
-                <ArrowRight size={14} strokeWidth={1.5} />
+                <ArrowRight size={14} />
               </span>
             </button>
           );

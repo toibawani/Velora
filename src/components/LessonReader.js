@@ -1,6 +1,17 @@
 import PropTypes from 'prop-types';
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Link2, Compass, BriefcaseBusiness, CircleHelp, Users, CalendarClock, Sparkles, Zap, Share2, Check } from './icons';
+import { ArrowLeft } from '@phosphor-icons/react/dist/csr/ArrowLeft';
+import { ArrowRight } from '@phosphor-icons/react/dist/csr/ArrowRight';
+import { Briefcase as BriefcaseBusiness } from '@phosphor-icons/react/dist/csr/Briefcase';
+import { CalendarDots as CalendarClock } from '@phosphor-icons/react/dist/csr/CalendarDots';
+import { Check } from '@phosphor-icons/react/dist/csr/Check';
+import { Compass } from '@phosphor-icons/react/dist/csr/Compass';
+import { Lightning as Zap } from '@phosphor-icons/react/dist/csr/Lightning';
+import { Link as Link2 } from '@phosphor-icons/react/dist/csr/Link';
+import { Question as CircleHelp } from '@phosphor-icons/react/dist/csr/Question';
+import { ShareNetwork as Share2 } from '@phosphor-icons/react/dist/csr/ShareNetwork';
+import { Sparkle as Sparkles } from '@phosphor-icons/react/dist/csr/Sparkle';
+import { Users } from '@phosphor-icons/react/dist/csr/Users';
 import PeerExplanations from './PeerExplanations';
 import ConceptMap from './ConceptMap';
 import SmartReviewPlanner from './SmartReviewPlanner';

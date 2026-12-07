@@ -1,6 +1,10 @@
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
-import { Check, Star, Globe, Zap, Lightbulb } from './icons';
+import { Check } from '@phosphor-icons/react/dist/csr/Check';
+import { Globe } from '@phosphor-icons/react/dist/csr/Globe';
+import { Lightbulb } from '@phosphor-icons/react/dist/csr/Lightbulb';
+import { Lightning as Zap } from '@phosphor-icons/react/dist/csr/Lightning';
+import { Star } from '@phosphor-icons/react/dist/csr/Star';
 import '../styles/SketchbookCard.css';
 
 /**

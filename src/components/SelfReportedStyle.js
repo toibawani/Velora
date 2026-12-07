@@ -1,5 +1,5 @@
 import React from 'react';
-import { MessageSquareQuote } from './icons';
+import { Quotes as MessageSquareQuote } from '@phosphor-icons/react/dist/csr/Quotes';
 import { getSelfReportedStyle } from '../utils/onboardingPreferences';
 import '../styles/SelfReportedStyle.css';
 

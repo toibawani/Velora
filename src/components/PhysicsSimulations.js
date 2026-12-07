@@ -1,18 +1,16 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import PropTypes from 'prop-types';
-import {
-  Play,
-  Pause,
-  RotateCcw,
-  Zap,
-  Target,
-  Orbit,
-  Waves,
-  ArrowDown,
-  Info,
-  Flame,
-  Rocket
-} from './icons';
+import { ArrowCounterClockwise as RotateCcw } from '@phosphor-icons/react/dist/csr/ArrowCounterClockwise';
+import { ArrowDown } from '@phosphor-icons/react/dist/csr/ArrowDown';
+import { Fire as Flame } from '@phosphor-icons/react/dist/csr/Fire';
+import { Info } from '@phosphor-icons/react/dist/csr/Info';
+import { Lightning as Zap } from '@phosphor-icons/react/dist/csr/Lightning';
+import { Pause } from '@phosphor-icons/react/dist/csr/Pause';
+import { Planet as Orbit } from '@phosphor-icons/react/dist/csr/Planet';
+import { Play } from '@phosphor-icons/react/dist/csr/Play';
+import { Rocket } from '@phosphor-icons/react/dist/csr/Rocket';
+import { Target } from '@phosphor-icons/react/dist/csr/Target';
+import { Waves } from '@phosphor-icons/react/dist/csr/Waves';
 import {
   G,
   predictedFallTime,

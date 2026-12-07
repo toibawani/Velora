@@ -1,6 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Monitor, Moon, Sun } from './icons';
+import { Monitor } from '@phosphor-icons/react/dist/csr/Monitor';
+import { Moon } from '@phosphor-icons/react/dist/csr/Moon';
+import { Sun } from '@phosphor-icons/react/dist/csr/Sun';
 import { useTheme } from '../context/ThemeContext';
 import { trackEvent } from '../utils/analytics';
 

@@ -1,27 +1,25 @@
 import PropTypes from 'prop-types';
 import React, { useState, useEffect, useMemo, Suspense, lazy } from 'react';
-import {
-  Atom,
-  Brain,
-  Landmark,
-  Target,
-  Type,
-  Link2,
-  FileText,
-  Orbit,
-  Disc,
-  Edit3,
-  Palette,
-  Headphones,
-  Sparkles,
-  Compass,
-  NotebookPen,
-  BookOpen,
-  Hourglass,
-  Circle,
-  FlaskConical,
-  Dna
-} from '../components/icons';
+import { Atom } from '@phosphor-icons/react/dist/csr/Atom';
+import { Bank as Landmark } from '@phosphor-icons/react/dist/csr/Bank';
+import { BookOpen } from '@phosphor-icons/react/dist/csr/BookOpen';
+import { Brain } from '@phosphor-icons/react/dist/csr/Brain';
+import { Circle } from '@phosphor-icons/react/dist/csr/Circle';
+import { Compass } from '@phosphor-icons/react/dist/csr/Compass';
+import { Disc } from '@phosphor-icons/react/dist/csr/Disc';
+import { Dna } from '@phosphor-icons/react/dist/csr/Dna';
+import { FileText } from '@phosphor-icons/react/dist/csr/FileText';
+import { Flask as FlaskConical } from '@phosphor-icons/react/dist/csr/Flask';
+import { Headphones } from '@phosphor-icons/react/dist/csr/Headphones';
+import { Hourglass } from '@phosphor-icons/react/dist/csr/Hourglass';
+import { Link as Link2 } from '@phosphor-icons/react/dist/csr/Link';
+import { Notebook as NotebookPen } from '@phosphor-icons/react/dist/csr/Notebook';
+import { Palette } from '@phosphor-icons/react/dist/csr/Palette';
+import { PencilSimpleLine as Edit3 } from '@phosphor-icons/react/dist/csr/PencilSimpleLine';
+import { Planet as Orbit } from '@phosphor-icons/react/dist/csr/Planet';
+import { Sparkle as Sparkles } from '@phosphor-icons/react/dist/csr/Sparkle';
+import { Target } from '@phosphor-icons/react/dist/csr/Target';
+import { TextT as Type } from '@phosphor-icons/react/dist/csr/TextT';
 import MasteryPath from '../components/MasteryPath';
 import BlackHolesElite from '../components/BlackHolesElite';
 import BlackHoleMastery from '../components/BlackHoleMastery';
@@ -390,7 +388,7 @@ function Learn({ setScreen, selectedSubject, setSelectedSubject, initialView = '
           ← Return to Universe
         </button>
         <h1 className="learn-title" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-          <SubjectIconHeader size={20} strokeWidth={1.5} color="var(--color-accent)" />
+          <SubjectIconHeader size={20} color="var(--color-accent)" />
           <span>{subject.name}</span>
         </h1>
         <div style={{ width: '60px' }}></div>
@@ -523,7 +521,7 @@ function Learn({ setScreen, selectedSubject, setSelectedSubject, initialView = '
                 })}
               >
                 <span className="game-icon" style={{ display: 'flex', alignItems: 'center' }}>
-                  <Target size={22} strokeWidth={1.5} color="var(--color-accent)" />
+                  <Target size={22} color="var(--color-accent)" />
                 </span>
                 <h4 className="game-title">Quantum Quiz</h4>
                 <p className="game-desc">Focus deeply on foundational principles</p>
@@ -540,7 +538,7 @@ function Learn({ setScreen, selectedSubject, setSelectedSubject, initialView = '
               })}
             >
               <span className="game-icon" style={{ display: 'flex', alignItems: 'center' }}>
-                <Type size={22} strokeWidth={1.5} color="var(--color-accent)" />
+                <Type size={22} color="var(--color-accent)" />
               </span>
               <h4 className="game-title">Concept Scrabble</h4>
               <p className="game-desc">Construct core terminology</p>
@@ -557,7 +555,7 @@ function Learn({ setScreen, selectedSubject, setSelectedSubject, initialView = '
               })}
             >
               <span className="game-icon" style={{ display: 'flex', alignItems: 'center' }}>
-                <Link2 size={22} strokeWidth={1.5} color="var(--color-accent)" />
+                <Link2 size={22} color="var(--color-accent)" />
               </span>
               <h4 className="game-title">Knowledge Chain</h4>
               <p className="game-desc">Sequence causal phenomena</p>
@@ -574,7 +572,7 @@ function Learn({ setScreen, selectedSubject, setSelectedSubject, initialView = '
               })}
             >
               <span className="game-icon" style={{ display: 'flex', alignItems: 'center' }}>
-                <FileText size={22} strokeWidth={1.5} color="var(--color-accent)" />
+                <FileText size={22} color="var(--color-accent)" />
               </span>
               <h4 className="game-title">Definition Duel</h4>
               <p className="game-desc">Match nuances with precision</p>
@@ -592,7 +590,7 @@ function Learn({ setScreen, selectedSubject, setSelectedSubject, initialView = '
               onClick={() => setCurrentView('relativity-lab')}
             >
               <span className="tool-icon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Orbit size={24} strokeWidth={1.5} color="var(--color-accent)" />
+                <Orbit size={24} color="var(--color-accent)" />
               </span>
               <h4 className="tool-title">Relativity Lab</h4>
               <p className="tool-desc">Simulate spacetime curvature</p>
@@ -603,7 +601,7 @@ function Learn({ setScreen, selectedSubject, setSelectedSubject, initialView = '
               onClick={() => setCurrentView('black-hole-mastery')}
             >
               <span className="tool-icon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Disc size={24} strokeWidth={1.5} color="var(--color-accent)" />
+                <Disc size={24} color="var(--color-accent)" />
               </span>
               <h4 className="tool-title">Black Holes Masterclass</h4>
               <p className="tool-desc">8 deep visual chapters</p>
@@ -614,7 +612,7 @@ function Learn({ setScreen, selectedSubject, setSelectedSubject, initialView = '
               onClick={() => setCurrentView('whiteboard')}
             >
               <span className="tool-icon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Edit3 size={24} strokeWidth={1.5} color="var(--color-accent)" />
+                <Edit3 size={24} color="var(--color-accent)" />
               </span>
               <h4 className="tool-title">Whiteboard</h4>
               <p className="tool-desc">Draw a concept by hand</p>
@@ -625,7 +623,7 @@ function Learn({ setScreen, selectedSubject, setSelectedSubject, initialView = '
               onClick={() => setCurrentView('creator')}
             >
               <span className="tool-icon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Palette size={24} strokeWidth={1.5} color="var(--color-accent)" />
+                <Palette size={24} color="var(--color-accent)" />
               </span>
               <h4 className="tool-title">Creator Studio</h4>
               <p className="tool-desc">Make notes & flashcards</p>
@@ -636,7 +634,7 @@ function Learn({ setScreen, selectedSubject, setSelectedSubject, initialView = '
               onClick={() => setCurrentView('sensory-rooms')}
             >
               <span className="tool-icon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Headphones size={24} strokeWidth={1.5} color="var(--color-accent)" />
+                <Headphones size={24} color="var(--color-accent)" />
               </span>
               <h4 className="tool-title">Sensory Rooms</h4>
               <p className="tool-desc">Multi-sensory learning</p>
@@ -647,7 +645,7 @@ function Learn({ setScreen, selectedSubject, setSelectedSubject, initialView = '
               onClick={() => setCurrentView('what-if')}
             >
               <span className="tool-icon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Sparkles size={24} strokeWidth={1.5} color="var(--color-accent)" />
+                <Sparkles size={24} color="var(--color-accent)" />
               </span>
               <h4 className="tool-title">What-If Simulator</h4>
               <p className="tool-desc">Explore scenarios</p>
@@ -658,7 +656,7 @@ function Learn({ setScreen, selectedSubject, setSelectedSubject, initialView = '
               onClick={() => setCurrentView('universe')}
             >
               <span className="tool-icon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Compass size={24} strokeWidth={1.5} color="var(--color-accent)" />
+                <Compass size={24} color="var(--color-accent)" />
               </span>
               <h4 className="tool-title">Universe Builder</h4>
               <p className="tool-desc">Map your knowledge</p>
@@ -669,7 +667,7 @@ function Learn({ setScreen, selectedSubject, setSelectedSubject, initialView = '
               onClick={() => setCurrentView('shadow-learning')}
             >
               <span className="tool-icon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <NotebookPen size={24} strokeWidth={1.5} color="var(--color-accent)" />
+                <NotebookPen size={24} color="var(--color-accent)" />
               </span>
               <h4 className="tool-title">Explain It Back</h4>
               <p className="tool-desc">Write it in your own words</p>
@@ -680,7 +678,7 @@ function Learn({ setScreen, selectedSubject, setSelectedSubject, initialView = '
               onClick={() => setCurrentView('sketchbook')}
             >
               <span className="tool-icon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <BookOpen size={24} strokeWidth={1.5} color="var(--color-accent)" />
+                <BookOpen size={24} color="var(--color-accent)" />
               </span>
               <h4 className="tool-title">Dictionary</h4>
               <p className="tool-desc">Sketchbook cards</p>

@@ -1,7 +1,8 @@
 import React, { useMemo } from 'react';
 import PropTypes from 'prop-types';
 
-import { Check, Circle } from './icons';
+import { Check } from '@phosphor-icons/react/dist/csr/Check';
+import { Circle } from '@phosphor-icons/react/dist/csr/Circle';
 import { getAnalytics } from '../utils/analytics';
 import { getAnalyticsData } from '../utils/analyticsStorage';
 import '../styles/MasteryPath.css';

@@ -1,5 +1,5 @@
 import React from 'react';
-import { AlertTriangle } from './icons';
+import { Warning as AlertTriangle } from '@phosphor-icons/react/dist/csr/Warning';
 import './ErrorBoundary.css';
 import { KEYS, writeValue } from '../utils/storage';
 import { isChunkError, recoverFromChunkError } from '../utils/chunkRecovery';
