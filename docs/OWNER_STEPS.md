@@ -1,49 +1,144 @@
 # Owner steps
 
-These are the actions only you can take. Nothing here has been applied to the
-hosted project from this branch.
+Four jobs only you can do. Each one is timed as it takes, on a real project.
+Nothing here has been applied to the hosted project from this branch.
 
-## 1. Minds key (local only)
+Read `docs/SUPABASE_APPLY_AUDIT.md` first if you want to know exactly what the
+SQL can and cannot destroy. The short version: no `DROP TABLE`, no `DELETE`, no
+`TRUNCATE`; the only drops are policies and triggers, and each is re-created by
+the next statement.
+
+---
+
+## 1. Apply the schema to the hosted project (about 5 minutes)
+
+Project: `wxiqtqvofdmxfrbbjsju`.
+
+1. Open the Supabase dashboard for that project.
+2. **SQL Editor → New query**.
+3. Paste this line first, on its own:
+
+   ```sql
+   begin;
+   ```
+
+4. Paste the whole of `supabase/apply_all.sql` underneath it.
+5. Paste `commit;` at the end, then press **Run**.
+
+   The `begin` / `commit` matter: the file drops each policy before re-creating
+   it, and the transaction means no request can arrive in the gap between the
+   two. The file has been run three times in a real Postgres by
+   `npm run db:test`; the second and third runs change nothing.
+
+6. Open a second query, paste all of `supabase/verify.sql`, and **Run**.
+
+### What `verify.sql` returns when it is correct
+
+Four result sets. The exact output from a local run of the same file:
+
+```
+1. tables and RLS
+tablename       | rowsecurity
+----------------+-------------
+events          | true
+explanations    | true
+feedback        | true
+game_results    | true
+mind_chats      | true
+next_up         | true
+profiles        | true
+progress_events | true
+reports         | true
+streak_days     | true
+topic_notes     | true
+```
+
+```
+2. tables without RLS (must be empty)
+(zero rows)
+```
+
+```
+3. policies
+(exactly 31 rows; one line per policy, with cmd and roles)
+```
+
+```
+4. expected tables
+name            | status  | rls
+----------------+---------+-----
+events          | present | true
+explanations    | present | true
+feedback        | present | true
+game_results    | present | true
+mind_chats      | present | true
+next_up         | present | true
+profiles        | present | true
+progress_events | present | true
+reports         | present | true
+streak_days     | present | true
+topic_notes     | present | true
+```
+
+### The tables this project has
+
+**Eleven**, not twelve:
+
+| table | who writes it | who can read it |
+| --- | --- | --- |
+| `profiles` | the signup trigger, then the account page | its owner |
+| `progress_events` | the lesson and game pages | its owner |
+| `explanations` | "Explain it back" | its owner, plus anyone reading approved ones |
+| `reports` | the report button | its owner |
+| `mind_chats` | the Mind conversation page | its owner |
+| `topic_notes` | notes on a topic | its owner |
+| `next_up` | the reading list | its owner |
+| `game_results` | the games | its owner |
+| `events` | four product events | nobody through the browser (insert only) |
+| `streak_days` | the streak recorder | its owner |
+| `feedback` | the first-topic question | nobody through the browser (insert only) |
+
+There is no twelfth table in this repository. `supabase/migrations/0001_accounts.sql`
+is an older draft that names four more (`notes`, `questions`, `study_sessions`,
+`topic_progress`); it is not part of `apply_all.sql` and is not applied. If you
+expected twelve, the missing one is one of those four draft names, and adding it
+would mean adding the code that uses it.
+
+7. In the terminal, from the repository root:
+
+   ```
+   npm run doctor
+   ```
+
+   Every table line should say `exists`, and every anon-read line should say
+   `anon reads nothing`. Before this step, ten tables say `missing`; that is the
+   honest state, not a bug.
+
+---
+
+## 2. The Minds key (about 2 minutes, local only)
 
 1. Create an Anthropic API key in your Anthropic account.
-2. Open `/Users/apple/velora/.env` in an editor and add one line:
-   `ANTHROPIC_API_KEY=...`
+2. Open `/Users/apple/velora/.env` and add one line: `ANTHROPIC_API_KEY=...`
    Never paste the key into chat, a commit, `.env.example` or a screenshot.
-3. Restart the dev server from the repository root:
-   `cd /Users/apple/velora && npm run dev`
-4. Run `npm run doctor`. Expect `ANTHROPIC_API_KEY in .env — present`.
+3. Restart the dev server: `cd /Users/apple/velora && npm run dev`
+4. `npm run doctor` should now say `ANTHROPIC_API_KEY in .env — present`, and
+   the Minds warning becomes a pass.
 
-## 2. Supabase migrations (hosted project wxiqtqvofdmxfrbbjsju)
+---
 
-1. Open the Supabase dashboard for project `wxiqtqvofdmxfrbbjsju`.
-2. Go to **SQL Editor → New query**.
-3. Paste the whole of `supabase/apply_all.sql` and press **Run**.
-   It is safe to run twice; it creates tables only if absent, drops each policy
-   before recreating it, and drops each trigger before recreating it.
-4. Open a new query, paste `supabase/verify.sql`, and press **Run**.
-   A correct result:
-   - the table list includes `profiles`, `progress_events`, `explanations`,
-     `reports`, `mind_chats`, `topic_notes`, `next_up`, `game_results`,
-     `events`, `streak_days`, `feedback`;
-   - the “tables without row level security” query returns zero rows;
-   - every table has at least one policy scoped to `auth.uid()` (or, for
-     `explanations`, approved content).
-5. In the terminal, from `/Users/apple/velora`:
-   `npm run doctor`
-   Expect every table line to say `exists` and every anon-read line to say
-   `anon reads nothing`. `mind_chats` should no longer say `missing`.
-
-## 3. One real Minds message
+## 3. One real Minds message (about 3 minutes)
 
 1. With the dev server running, open `http://localhost:3000/minds/virginia-woolf`
    and sign in.
-2. Send: `What did you mean by “a room of one’s own”?`
-3. Success looks like a streamed answer that names Woolf’s essay, stays in her
-   voice, and cites the real text in the sources line. A 503 with
-   “model key is not configured” means step 1 is incomplete, not that the page
-   is broken.
+2. Send: `What did you mean by "a room of one's own"?`
+3. Success is a streamed answer that names Woolf's essay, stays in her voice and
+   cites the real text in the sources line. A 503 saying the model key is not
+   configured means step 2 is incomplete, not that the page is broken.
 
-## 4. Live evals
+---
+
+## 4. Live evals (about 5 minutes, costs a few cents)
 
 With the key set and the server running:
 
@@ -55,13 +150,41 @@ npm run evals:minds -- --live
 Record the output in `MINDS_PROGRESS.md`. Do not loosen a probe to make it pass;
 report a voice or grounding failure as it is.
 
-## 5. Reading the first-topic question
+---
 
-After the migrations in step 2, the optional answer after a first completed
-topic is written to `public.feedback` (insert-only, RLS on). Before the
-migration it is kept on the device and the app says nothing alarming. To read
-answers, use the Supabase table editor or the service role from your own
-machine; the browser cannot select from that table by design.
+## How to roll back
+
+Everything step 1 creates is in `public`. Your accounts and passwords live in
+`auth.users`, which this SQL never touches. This drops the eleven tables, their
+policies, indexes and triggers, and the three functions the schema defines —
+not your users.
+
+```sql
+begin;
+drop table if exists
+  public.feedback,
+  public.events,
+  public.game_results,
+  public.next_up,
+  public.topic_notes,
+  public.streak_days,
+  public.mind_chats,
+  public.reports,
+  public.explanations,
+  public.progress_events,
+  public.profiles
+  cascade;
+drop function if exists public.handle_new_user() cascade;
+drop function if exists public.touch_updated_at() cascade;
+drop function if exists public.limit_explanations() cascade;
+commit;
+```
+
+Afterwards `npm run doctor` goes back to ten `missing` lines. Sign-in still
+works, because Supabase Auth is untouched; the app falls back to on-device
+storage, which is how it behaved before the migration.
+
+---
 
 ## Where environment variables go
 
