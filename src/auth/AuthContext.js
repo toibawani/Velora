@@ -142,6 +142,11 @@ export function AuthProvider({ children }) {
    * is guarded in case the settings probe failed.
    */
   const [googleEnabled, setGoogleEnabled] = useState(null);
+  /**
+   * Pending email change: the user requested a new email but hasn't confirmed
+   * it yet. Until confirmation, the current email stays active.
+   */
+  const [pendingEmail, setPendingEmail] = useState(null);
   useEffect(() => {
     if (!backendEnabled) return undefined;
     const controller = new AbortController();
@@ -220,13 +225,16 @@ export function AuthProvider({ children }) {
 
     // Scope every local key to this account before any screen reads one.
     setStorageNamespace(authUser.id);
+    // If there's a pending email change, use the new email once confirmed,
+    // otherwise use the confirmed email from Supabase.
+    const effectiveEmail = pendingEmail || authUser.email;
     setUser({
       id: authUser.id,
-      email: authUser.email || null,
+      email: effectiveEmail || null,
       displayName,
       // Phone accounts are not supported, so an email confirmation is the only
       // proof of ownership this app accepts.
-      emailVerified: Boolean(authUser.email_confirmed_at || authUser.confirmed_at),
+      emailVerified: Boolean(pendingEmail ? pendingEmail.email_confirmed_at || pendingEmail.confirmed_at : authUser.email_confirmed_at || authUser.confirmed_at),
     });
     saveProfile(displayName);
   }, []);
@@ -354,7 +362,8 @@ export function AuthProvider({ children }) {
       }
       // Supabase sends a verification email to the new address; the old
       // session stays alive until the user confirms the new email.
-      setUser((current) => (current ? { ...current, email: email } : current));
+      // Until confirmation, the current email stays active.
+      setPendingEmail(email);
     },
     [user]
   );

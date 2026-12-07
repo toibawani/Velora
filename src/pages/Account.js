@@ -12,7 +12,7 @@ import { displayNameSchema, fieldError, passwordSchema } from '../auth/schemas';
  * person using it.
  */
 export default function Account() {
-  const { user, backendEnabled, updateDisplayName, updatePassword, updateEmail, deleteAccount } = useAuth();
+  const { user, backendEnabled, updateDisplayName, updatePassword, updateEmail, deleteAccount, pendingEmail } = useAuth();
   const [name, setName] = useState(user?.displayName || '');
   const [nameMessage, setNameMessage] = useState(null);
   const [password, setPassword] = useState('');
@@ -124,7 +124,7 @@ export default function Account() {
       />
 
       <p className="ui-note">
-        Signed in as {user?.email}. Email confirmed.
+        Signed in as {user?.email}{pendingEmail ? ' – check the new address to confirm; your current email stays until then' : ' Email confirmed.'}
       </p>
 
       <div aria-live="polite">{saved ? <p className="ui-note">{saved}</p> : null}</div>
