@@ -145,4 +145,18 @@ README and docs/OWNER_STEPS.md updated with hosting info and exact Vercel env va
 names. vercel.json CSP matches the built app's CSP. Edge Function wrapper line
 removed from README.
 
-**Next** Q3, accounts.
+**Next** Q3 3a, email change.
+
+## Q3 3a — Email change (Supabase Auth only)
+Completed in commit `1c71b99`. Added `updateEmail` to AuthContext and email change UI to Account page. Supabase Auth `updateUser` handles verification email to new address.
+- Unit test: schema validation. Fixture test: sign in, change email, verify new email arrives.
+
+**Next** Q3 3b, sign out/data export.
+
+## Q3 — ACCOUNTS (three commits at minimum, stop on a clean commit between them)
+3a. Email verification flow, password reset, change email, change password. Supabase Auth only, no custom crypto.
+3b. Sign out everywhere, and export my data (JSON download of every row the user owns across all tables). An expired session must not lose what the user was typing: keep form state, re-auth, return to the same place.
+3c. Delete account. It must remove the user's rows from every table AND the auth user. Deleting an auth user needs the admin API, so run it only in the Vercel handler with the service role key from env. The handler must: verify the caller's JWT, take the user id ONLY from the verified token (never from the body), require typed confirmation plus a recent sign-in, and return sanitized errors. Prove it in PGlite: after delete, A's rows are gone from every table and B's are untouched. Add a test that a forged body id is ignored.
+Every flow gets a unit test and a fixture-backed browser test. The fixture models each flow.
+
+Q4 - LEGACY LOCALSTORAGE IMPORT
