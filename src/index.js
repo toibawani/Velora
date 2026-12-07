@@ -9,11 +9,16 @@ import '@fontsource-variable/public-sans';
 import './index.css';
 import './styles/design-tokens.css';
 import App from './App';
+import { applyTextSize, getTextSize } from './utils/textSize';
 import './styles/global-compat.css';
 
 // A tab open across a deploy asks for a chunk that no longer exists. This
 // repairs it once instead of leaving a blank page.
 installChunkRecovery();
+
+// Reading size is applied before the first paint, so a reload at "Largest" does
+// not flash at "Default" and then resize the page under the reader.
+applyTextSize(getTextSize());
 
 // A service worker left over from an older build answers from its own cache,
 // which makes the app look stale no matter what the server sends.

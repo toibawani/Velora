@@ -27,6 +27,12 @@ const renderAt = (path) => {
   return render(<App />);
 };
 
+// Warm the lazy route before the first render. Under a full-suite run the
+// dynamic import competes with the other 113 files and can exceed the one-second
+// default findByRole waits, which made this file fail only when it was not run
+// alone. The test is about the shell and the theme, not about chunk timing.
+beforeAll(() => import('./pages/Settings'));
+
 beforeEach(() => {
   window.localStorage.clear();
   document.documentElement.removeAttribute('data-theme');
