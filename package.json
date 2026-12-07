@@ -55,7 +55,9 @@
     "db:all": "npm run db:audit && npm run db:test && npm run db:verify && npm run db:rls",
     "test:axe": "node scripts/axeCheck.js",
     "budget": "node scripts/budgetCheck.js",
-    "lh": "node scripts/lighthouse.js"
+    "lh": "node scripts/lighthouse.js",
+    "inventory": "node scripts/inventory.js",
+    "inventory:check": "node scripts/inventory.js --check"
   },
   "jest": {
     "moduleNameMapper": {
