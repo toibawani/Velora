@@ -59,40 +59,36 @@
   font-weight: 400;
 }
 
-.discipline-tiles {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+/* Disciplines are a list, like the atlas index and the topic rows: a rule above
+ * each row, type doing the hierarchy, no box, no radius, no fill. */
+.discipline-list {
   margin: 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid var(--line);
 }
 
-.discipline-tile {
+.discipline-list li {
+  border-bottom: 1px solid var(--line);
+}
+
+.discipline-row {
   display: grid;
-  grid-template-columns: 64px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
-    'motif name'
-    'motif note'
-    'motif count';
-  column-gap: 16px;
-  align-items: start;
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--raised);
+    'name count'
+    'note note';
+  column-gap: 24px;
+  align-items: baseline;
+  padding: 18px 4px;
   color: var(--ink);
   text-decoration: none;
 }
 
-.discipline-tile:hover {
-  border-color: var(--line-strong);
-}
-
-.discipline-motif {
-  grid-area: motif;
-  width: 64px;
-  height: auto;
+.discipline-row:hover .discipline-name {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
 .discipline-name {
@@ -113,11 +109,11 @@
 
 .discipline-count {
   grid-area: count;
-  margin-top: 8px;
   font-family: var(--font-sans);
   font-size: var(--text-12);
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 /* Discipline page: sticky outline, ring per module, quiet rows. */
@@ -250,7 +246,7 @@
     gap: 16px;
   }
 
-  .discipline-tiles {
+  .discipline-row {
     grid-template-columns: minmax(0, 1fr);
   }
 
