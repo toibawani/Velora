@@ -155,7 +155,51 @@ unmetered.
 
 ---
 
-## 4. Live evals (about 5 minutes, costs a few cents)
+## 3b. Supabase Auth settings for Q3 accounts
+
+The following hosted Supabase Auth settings are required for the Q3 account
+flows (email change, password reset, sign out everywhere, data export) to
+behave as the app expects:
+
+- **Confirm email on**: Enabled in the Supabase dashboard → Auth → Settings.
+  The app relies on Supabase sending verification emails for sign-ups and
+  email changes. Without this, users remain unverified and cannot sign in.
+
+- **Secure email change on**: The app uses `supabase.auth.updateUser({ email })\`;
+  this requires confirm email to be on. If disabled, email changes will fail.
+
+- **Secure password change on**: The app uses `supabase.auth.updateUser({ password }`;
+  this also requires confirm email to be on. Supabase ties password changes to the
+  email confirmation state.
+
+- **Site URL**: Set the frontend origin in the Supabase dashboard → Auth →
+  Settings → Site URL (e.g., `http://localhost:3000` for dev, or the real
+  production origin). This is used to build the email confirmation links; if
+  the URL doesn't match what the reader's device can resolve, the links
+  will break.
+
+- **Redirect URLs**: Add both the real frontend origin (e.g., `https://your-site.com`)
+  and `http://localhost` (for local dev) to the Supabase dashboard → Auth →
+  Settings → Redirect URLs. These are the allowed return addresses after OAuth
+  and email confirmation.
+
+- **Email rate limit**: The built-in email sender is rate-limited per connection.
+  Real users need a custom SMTP provider. In the Supabase dashboard → Auth →
+  SMTP, configure an external SMTP service (SendGrid, Mailgun, etc.). Check the
+  current hourly/daily limit in the dashboard and note it. Real limits are
+  documented in the README below.
+
+## 4. Live evals
+
+With the key set and the server running:
+
+```
+cd /Users/apple/velora
+npm run evals:minds -- --live
+```
+
+Record the output in `MINDS_PROGRESS.md`. Do not loosen a probe to make it pass;
+report a voice or grounding failure as it is. (about 5 minutes, costs a few cents)
 
 With the key set and the server running:
 

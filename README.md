@@ -110,6 +110,11 @@ The full set and the URL each image actually rendered are in
 
 ![Topic page, dark, 1280px](docs/screenshots/after-topic-1280-dark.png)
 
+## Real limits
+
+- **Email sender rate limit**: Supabase's built-in email sender is rate-limited per connection. Real users need a custom SMTP provider (SendGrid, Mailgun, etc.) configured in the Supabase dashboard under Auth → SMTP. Check the current hourly/daily limit in the Supabase dashboard before relying on the built-in sender.
+- **Account deletion** requires `SUPABASE_SERVICE_ROLE_KEY` set on the server (Vercel environment variables) and is performed by `api/delete-account.js` using the admin API with the caller's verified JWT.
+
 ## License
 
 Private project.
