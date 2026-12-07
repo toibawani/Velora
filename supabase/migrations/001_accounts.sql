@@ -58,13 +58,21 @@ language plpgsql
 security definer
 set search_path = ''
 as $$
+declare
+  meta_name text;
+  email_name text;
 begin
+  -- Both candidates are length-checked before use: a one-character local part
+  -- (a@example.com) would otherwise violate profiles_display_name_check and
+  -- make signup fail with a database error.
+  meta_name := left(trim(coalesce(new.raw_user_meta_data ->> 'display_name', '')), 40);
+  email_name := split_part(coalesce(new.email, ''), '@', 1);
   insert into public.profiles (id, display_name)
   values (
     new.id,
     coalesce(
-      nullif(left(trim(new.raw_user_meta_data ->> 'display_name'), 40), ''),
-      nullif(split_part(coalesce(new.email, ''), '@', 1), '')
+      case when char_length(meta_name) between 2 and 40 then meta_name end,
+      case when char_length(email_name) between 2 and 40 then email_name end
     )
   )
   on conflict (id) do nothing;
