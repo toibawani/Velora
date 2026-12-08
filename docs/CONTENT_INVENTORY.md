@@ -18,16 +18,16 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Disciplines | 34 |
 | Atlas topics | 572 |
 | Topics that open a read | 131 (23%) |
-| Lessons | 96 (9 done to the bar) |
-| Concept entries | 35 (27 done to the bar) |
-| Written but below the bar | 95 |
+| Lessons | 96 (11 done to the bar) |
+| Concept entries | 35 (31 done to the bar) |
+| Written but below the bar | 89 |
 | Empty (no read) | 441 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 5 + 3 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 0 |
-| Inline glossary links, resolved / total | 136 / 137 |
+| Inline glossary links, resolved / total | 150 / 150 |
 
 ## By field
 
@@ -35,7 +35,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Science | 188 | 74 (0) | 12 (9) | 77 | 102 | 379 | 396 | 86 | 26 | 0 |
 | Philosophy | 88 | 15 (4) | 11 (10) | 12 | 62 | 686 | 428 | 26 | 15 | 0 |
-| History | 78 | 7 (5) | 12 (8) | 6 | 59 | 637 | 310 | 19 | 15 | 0 |
+| History | 78 | 7 (7) | 12 (12) | 0 | 59 | 736 | 320 | 19 | 19 | 0 |
 | Political Science | 71 | 0 (0) | 0 (0) | 0 | 71 | 0 | 0 | 0 | 0 | 0 |
 | Geography | 55 | 0 (0) | 0 (0) | 0 | 55 | 0 | 0 | 0 | 0 | 0 |
 | Literature | 92 | 0 (0) | 0 (0) | 0 | 92 | 0 | 0 | 0 | 0 | 0 |
@@ -70,9 +70,9 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Literature / Major Authors | 18 | 0 (0) | 0 (0) | 0 | 18 | 0 | 0 | 0 | 0 | 0 |
 | History / Indian History | 16 | 1 (1) | 0 (0) | 0 | 15 | 1431 | 1431 | 1 | 1 | 0 |
 | Philosophy / Philosophical Traditions | 25 | 2 (0) | 1 (1) | 2 | 22 | 374 | 418 | 3 | 1 | 0 |
-| History / Modern History | 12 | 0 (0) | 4 (2) | 2 | 8 | 280 | 276 | 4 | 3 | 0 |
+| History / Modern History | 12 | 0 (0) | 4 (4) | 0 | 8 | 285 | 276 | 4 | 4 | 0 |
 | History / Ancient History | 11 | 4 (4) | 3 (3) | 0 | 4 | 1082 | 1431 | 7 | 7 | 0 |
-| History / Early Modern History | 7 | 2 (0) | 5 (3) | 4 | 0 | 284 | 289 | 7 | 4 | 0 |
+| History / Early Modern History | 7 | 2 (2) | 5 (5) | 0 | 0 | 547 | 302 | 7 | 7 | 0 |
 | Science / Biology | 43 | 8 (0) | 0 (0) | 8 | 35 | 602 | 629 | 8 | 0 | 0 |
 | Science / Computer Science | 19 | 0 (0) | 11 (8) | 3 | 8 | 377 | 387 | 11 | 8 | 0 |
 | Philosophy / Branches | 37 | 13 (4) | 10 (9) | 10 | 14 | 726 | 428 | 23 | 14 | 0 |
@@ -85,24 +85,24 @@ Every topic that opens a read, with its measured length. 131 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
-| History / Early Modern History | Age of Exploration | deep-read | 298 | 4 | 1 | 0 | 1 | thin |
+| History / Early Modern History | Age of Exploration | deep-read | 302 | 4 | 1 | 1 | 1 | done |
 | History / Ancient History | Ancient China | lesson | 1791 | 9 | 5 | 4 | 2 | done |
 | History / Ancient History | Ancient Egypt | deep-read | 341 | 4 | 1 | 1 | 1 | done |
 | History / Ancient History | Ancient Greece | deep-read | 310 | 4 | 1 | 4 | 1 | done |
 | History / Ancient History | Ancient Rome | deep-read | 320 | 4 | 1 | 1 | 0 | done |
 | History / Modern History | Cold War | deep-read | 265 | 4 | 1 | 3 | 2 | done |
 | History / Early Modern History | Colonialism | deep-read | 314 | 4 | 1 | 2 | 0 | done |
-| History / Modern History | Decolonization | deep-read | 248 | 4 | 1 | 1 | 2 | thin |
-| History / Early Modern History | Enlightenment | deep-read | 246 | 4 | 1 | 3 | 3 | thin |
-| History / Modern History | French Revolution | deep-read | 330 | 4 | 1 | 0 | 2 | thin |
+| History / Modern History | Decolonization | deep-read | 269 | 4 | 1 | 1 | 2 | done |
+| History / Early Modern History | Enlightenment | deep-read | 272 | 4 | 1 | 3 | 3 | done |
+| History / Modern History | French Revolution | deep-read | 330 | 4 | 1 | 1 | 2 | done |
 | History / Ancient History | Indus Valley Civilization | lesson | 1431 | 9 | 6 | 4 | 1 | done |
 | History / Indian History | Indus Valley Civilization | lesson | 1431 | 9 | 6 | 4 | 1 | done |
-| History / Early Modern History | Industrial Revolution | lesson | 268 | 5 | 2 | 0 | 1 | thin |
+| History / Early Modern History | Industrial Revolution | lesson | 1147 | 9 | 4 | 5 | 3 | done |
 | History / Ancient History | Mesopotamia | lesson | 1715 | 9 | 5 | 5 | 2 | done |
 | History / Ancient History | Persian Empires | lesson | 1669 | 9 | 5 | 4 | 0 | done |
 | History / Early Modern History | Reformation | deep-read | 298 | 4 | 1 | 2 | 2 | done |
 | History / Early Modern History | Scientific Revolution | deep-read | 272 | 4 | 1 | 1 | 0 | done |
-| History / Early Modern History | The Renaissance | lesson | 289 | 5 | 3 | 0 | 1 | thin |
+| History / Early Modern History | The Renaissance | lesson | 1223 | 9 | 5 | 6 | 2 | done |
 | History / Modern History | World War I | deep-read | 276 | 4 | 1 | 1 | 0 | done |
 | Philosophy / Branches | Aesthetics | lesson | 2436 | 9 | 6 | 6 | 1 | done |
 | Philosophy / Branches | Aesthetics | lesson | 2436 | 9 | 6 | 6 | 1 | done |
@@ -244,10 +244,6 @@ Every topic that opens a read, with its measured length. 131 rows.
 
 The dictionary has entries for these words, and the read mentions them without a link.
 
-- Age of Exploration: Decolonisation
-- French Revolution: Primary Source, The Enlightenment
-- Industrial Revolution: Industrial Revolution
-- The Renaissance: The Renaissance
 - Epistemology: Epistemology
 - Philosophy of Mind: Qualia, Dualism, Function
 - Philosophy of Science: Falsifiability
@@ -259,5 +255,9 @@ The dictionary has entries for these words, and the read mentions them without a
 - Biomolecules: Function
 - Carbohydrates: Enzymes
 - Cell Division: Mitosis, Meiosis
+- Cell Structure: Limit
+- Chemical Analysis: Concentration
+- Chemical Bonding: Electronegativity, Mole
+- Chemical Equilibrium: Concentration, Logarithm
 
 Measured from src/data + src/minds + src/games by `scripts/inventory.js`. No counts are typed by hand.
