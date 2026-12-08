@@ -49,6 +49,12 @@ const TERMS: GlossaryEntry[] = [
       'History written as a march of progress, with the present as the goal and the past as stages on the way. The term is used mostly critically now, after historians noticed how many tidy upward arcs turned out to have been tidied.',
     see: 'historiography',
   },
+  {
+    term: 'humanism',
+    definition:
+      'A course of study, not a belief about human nature: grammar, rhetoric, history and moral philosophy read through ancient Greek and Latin texts. A humanist in 1500 was a person with that training, and the training was as likely to serve a pope as to criticise one.',
+    see: 'primary source',
+  },
   // --- Ancient and medieval ------------------------------------------------
   {
     term: 'hieroglyph',

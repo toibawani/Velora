@@ -180,12 +180,16 @@ function collect() {
       });
       return names;
     };
-    const glossaryByRead = Object.fromEntries(Object.keys(reads).map((id) => [id, glossaryTermSet(id)]));
+    // The app resolves every inline term through one lookup across all four
+    // glossaries (see GlossaryTerm.js), so a history read may legitimately link
+    // {{determinism}} to the philosophy entry. Counting per subject would
+    // report a working link as unresolved.
+    const allGlossary = new Set();
+    Object.keys(reads).forEach((id) => glossaryTermSet(id).forEach((term) => allGlossary.add(term)));
 
-    const linkedTerms = (text, readId) => {
+    const linkedTerms = (text) => {
       const tokens = [...String(text || '').matchAll(/\{\{([^}]+)\}\}/g)].map((m) => ti(m[1].trim()));
-      const known = readId ? glossaryByRead[readId] : new Set();
-      const resolved = tokens.filter((token) => known.size === 0 || known.has(token));
+      const resolved = tokens.filter((token) => allGlossary.has(token));
       return { total: tokens.length, resolved: resolved.length, tokens };
     };
 
@@ -242,7 +246,7 @@ function collect() {
                 if (topic.uncertainty) row.parts.push('uncertainty');
                 row.sources = (topic.sources || []).length;
                 row.sourcedUrls = (topic.sources || []).filter((s) => s && s.url).length;
-                const links = linkedTerms(text, null);
+                const links = linkedTerms(text);
                 row.links = links.total;
                 glossaryLinks.total += links.total;
                 glossaryLinks.resolved += links.total;
@@ -269,7 +273,7 @@ function collect() {
                 if (entry.status) row.parts.push(entry.status);
                 row.sources = entry.source ? 1 : 0;
                 row.sourcedUrls = entry.sourceUrl ? 1 : 0;
-                const links = linkedTerms(text, resolution.readId);
+                const links = linkedTerms(text);
                 row.links = links.total;
                 glossaryLinks.total += links.total;
                 glossaryLinks.resolved += links.resolved;

@@ -21,11 +21,21 @@ import '../styles/GlossaryTerm.css';
  * is defined in two of them, so the order of the lookups can never decide what a
  * reader is shown.
  */
-export const lookupTerm = (term) =>
-  lookupPhysicsTerm(term) ||
-  lookupPhilosophyTerm(term) ||
-  lookupHistoryTerm(term) ||
-  lookupCsTerm(term);
+export const lookupTerm = (term) => {
+  // The data files key every definition in lower case, and prose capitalises a
+  // sentence-initial term or a proper noun. Looking up "Historiography" as
+  // written returned nothing, so the word rendered as plain text with no
+  // control and no error: a link that was written, reviewed and silently
+  // dropped. Normalising here fixes every caller at once.
+  const key = String(term || '').trim().toLowerCase();
+  if (!key) return undefined;
+  return (
+    lookupPhysicsTerm(key) ||
+    lookupPhilosophyTerm(key) ||
+    lookupHistoryTerm(key) ||
+    lookupCsTerm(key)
+  );
+};
 
 /**
  * An inline definition for a difficult word.
