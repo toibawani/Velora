@@ -19,8 +19,14 @@ repetitive; S4 polish.
 | D10 | Content | S3 | Written coverage: History disciplines show "0 of 6 written", Literature "0 of 92 written" on the field page; the atlas has 572 topic titles and few reviewed reads | open | — |
 | D11 | Dictionary | S3 | 8 of 186 entries are named inside a topic title; the rest have no "appears in" link from any topic | open | — |
 | D12 | Minds | S3 | 5 Minds in 5 dossiers, 2 named in a topic title; the roster's planned 11 groups have no dossiers yet | open | — |
-| D13 | Docs | S3 | `docs/CONTENT_INVENTORY.md` was generated from file counts, not content: "Deep reads 0, Simulations 0, Dictionary entries 0, Minds 4" while the app ships 186 dictionary entries and 5 Minds | open | — |
 | D14 | Dictionary | S4 | Entries filed under "The …" (silk road, cold war) are filed under the significant word, not T — correct, and now asserted so it cannot drift | closed | 5af3aea |
+| D13 | Docs | S3 | `docs/CONTENT_INVENTORY.md` was generated from file counts, not content: "Deep reads 0, Simulations 0, Dictionary entries 0, Minds 4" while the app ships 186 dictionary entries and 5 Minds. Replaced by `scripts/inventory.js`, which compiles the data modules and reports every topic's kind, words, parts, sources, links and status; `src/content/inventory.test.js` fails when the committed file is stale | closed | d881a2f |
+| D15 | Content | S2 | Inline glossary terms were looked up case-sensitively, so a sentence-initial `{{Historiography}}` or a proper-noun `{{Penrose process}}` rendered as plain text with no control and no error — 8 written links silently dead | closed | 058102c |
+| D16 | Content | S2 | 35 of 131 written lessons carry no source at all (every biology lesson among them); the page renders them as reviewed reading. Counted by `quality.test.js`, which prints the number each run | open | — |
+| D17 | Games | S3 | No topic in the data names a simulation or a game: `topicsWithSimulation: 0` of 572. The six simulations and five games are reachable only from the Games hub, not from the topic they teach | open | — |
+| D18 | Minds | S1 | Mind conversations were cached under `velora.mindchat.<slug>`, outside the storage registry and outside the account namespace, so a second person signing in on the same browser could read the first person’s cached conversation | closed | c37cbbb |
+| D19 | Account | S1 | The merge prompt never appeared: sign-in scopes storage to `velora_u<id>_…` before the prompt mounts, so `mergeLocalIntoAccount` read the empty namespaced keys and `needsLocalMerge` returned false. Pre-account notes and progress were unreachable | closed | 97ea5d9 |
+| D20 | Account | S2 | `src/utils/localStorageImport.js` read `velora.*` keys, which no part of the app writes (keys are `velora_*`), imported into tables that do not exist in this schema, and was called by nothing. Deleted; the import is now `importLegacyDevice` | closed | 97ea5d9 |
 
 ## How the open items were found
 
