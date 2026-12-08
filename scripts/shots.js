@@ -69,22 +69,25 @@ const SHOTS = [
   { name: 'terms', route: '/terms' },
 ];
 
-const THUMB = [
-  { name: 'home', route: '/home' },
-  { name: 'learn', route: '/learn' },
-  { name: 'topic', route: '/deep/black-holes' },
-  { name: 'minds', route: '/minds' },
-  { name: 'signup', route: '/signup', auth: 'signed-out', allowAuthScreen: true },
-];
 
 const LIGHT = [
   { name: 'home', route: '/home' },
   { name: 'topic', route: '/deep/black-holes' },
 ];
 
+// The four widths a reader actually uses: a small phone, a modern phone, a
+// laptop and a wide desktop. Every route is captured at all four, because a
+// layout that holds at 1280 can still break at 360 and the manifest is the only
+// place that can prove it was looked at.
+const WIDTHS = [
+  { width: 360, height: 800, mobile: true },
+  { width: 375, height: 812, mobile: true },
+  { width: 1280, height: 900, mobile: false },
+  { width: 1440, height: 900, mobile: false },
+];
+
 const jobs = [
-  ...SHOTS.map((shot) => ({ ...shot, width: 1280, height: 900, theme: 'dark' })),
-  ...THUMB.map((shot) => ({ ...shot, width: 360, height: 800, theme: 'dark', mobile: true })),
+  ...WIDTHS.flatMap((viewport) => SHOTS.map((shot) => ({ ...shot, ...viewport, theme: 'dark' }))),
   ...LIGHT.map((shot) => ({ ...shot, width: 1280, height: 900, theme: 'light' })),
 ];
 
@@ -160,6 +163,12 @@ const SETUP = /Accounts aren.t set up|Accounts are not configured/i;
       failures.push(`${file}: asked ${requested}, landed ${info.finalUrl}`);
     }
     if (!info.h1) failures.push(`${file}: no h1`);
+    // Content wider than the window is content the reader cannot reach. This is
+    // the mechanical half of "does it look cramped": a screenshot can hide a
+    // clipped column, scrollWidth cannot.
+    if (info.scrollWidth > info.clientWidth + 1) {
+      failures.push(`${file}: page scrolls sideways (${info.scrollWidth} > ${info.clientWidth})`);
+    }
     if (!job.allowAuthScreen && /^(Sign in|Create an account)/i.test(info.h1) && !/signup|login/.test(job.route)) {
       failures.push(`${file}: rendered the sign-in screen`);
     }

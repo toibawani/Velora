@@ -460,6 +460,10 @@ function MindChat({ mind, onBack }) {
   useEffect(() => {
     const thread = threadRef.current;
     if (!thread) return;
+    // An empty conversation has nothing to scroll to. Jumping to the bottom
+    // here cut the first suggested question off at the top of the list, so a
+    // reader arriving for the first time saw half a sentence.
+    if (messages.length === 0) return;
     thread.scrollTo({
       top: thread.scrollHeight,
       behavior: restoredRef.current ? 'smooth' : 'auto',
