@@ -57,6 +57,7 @@
     "test:axe": "node scripts/axeCheck.js",
     "budget": "node scripts/budgetCheck.js",
     "lh": "node scripts/lighthouse.js",
+    "graph:check": "react-scripts test --watchAll=false --testPathPattern=content/graph",
     "inventory": "node scripts/inventory.js",
     "inventory:check": "node scripts/inventory.js --check"
   },
