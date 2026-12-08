@@ -184,55 +184,55 @@ export const BIOLOGY_CURRICULUM = {
     ] },
 
     { id: 'genetics', title: 'Genetics', intro: 'How traits are passed from parents to offspring.', topics: [
-      { id: 'heredity', title: 'Heredity', kicker: 'The code passes from parent to child', minutes: 13, sources: [{ label: 'OpenStax Biology 2e, 14.1 Historical Basis of Modern Understanding', url: 'https://openstax.org/books/biology-2e/pages/14-1-historical-basis-of-modern-understanding' }, { label: 'Wikipedia, "Heredity"', url: 'https://en.wikipedia.org/wiki/Heredity' }] },
-      { id: 'mutations', title: 'Mutations', kicker: 'Changes in the DNA sequence', minutes: 13, sources: [{ label: 'OpenStax Biology 2e, 14.3 Mutations', url: 'https://openstax.org/books/biology-2e/pages/14-3-mutations' }, { label: 'Wikipedia, "Mutation"', url: 'https://en.wikipedia.org/wiki/Mutation' }] },
-      { id: 'genetic-disorders', title: 'Genetic Disorders', kicker: 'When genes go wrong', minutes: 13, sources: [{ label: 'OpenStax Biology 2e, 14.4 Genetic Disorders', url: 'https://openstax.org/books/biology-2e/pages/14-4-genetic-disorders' }, { label: 'NIH Genetics Home Reference', url: 'https://ghr.nlm.nih.gov/topics/geneticdisorders' }] },
-      { id: 'genomics', title: 'Genomics', kicker: 'Reading the whole genome', minutes: 12, sources: [{ label: 'OpenStax Biology 2e, 14.5 Genomics', url: 'https://openstax.org/books/biology-2e/pages/14-5-genomics' }, { label: 'Wikipedia, "Genomics"', url: 'https://en.wikipedia.org/wiki/Genomics' }] }
+      { id: 'heredity', title: 'Heredity', kicker: 'The code passes from parent to child', minutes: 13 },
+      { id: 'mutations', title: 'Mutations', kicker: 'Changes in the DNA sequence', minutes: 13 },
+      { id: 'genetic-disorders', title: 'Genetic Disorders', kicker: 'When genes go wrong', minutes: 13 },
+      { id: 'genomics', title: 'Genomics', kicker: 'Reading the whole genome', minutes: 12 }
     ] },
     { id: 'microbiology', title: 'Microbiology', intro: 'The study of microscopic organisms.', topics: [
-      { id: 'bacteria', title: 'Bacteria', kicker: 'Single-celled organisms without a nucleus', minutes: 13, sources: [{ label: 'OpenStax Biology 2e, 5.1 Bacteria', url: 'https://openstax.org/books/biology-2e/pages/5-1-bacteria' }, { label: 'Wikipedia, "Bacteria"', url: 'https://en.wikipedia.org/wiki/Bacteria' }] },
-      { id: 'viruses', title: 'Viruses', kicker: 'Genetic material wrapped in protein', minutes: 12, sources: [{ label: 'OpenStax Biology 2e, 5.2 Viruses', url: 'https://openstax.org/books/biology-2e/pages/5-2-viruses' }, { label: 'Wikipedia, "Virus"', url: 'https://en.wikipedia.org/wiki/Virus' }] },
-      { id: 'fungi', title: 'Fungi', kicker: 'Organisms that include mushrooms and yeast', minutes: 12, sources: [{ label: 'OpenStax Biology 2e, 5.3 Fungi', url: 'https://openstax.org/books/biology-2e/pages/5-3-fungi' }, { label: 'Wikipedia, "Fungi"', url: 'https://en.wikipedia.org/wiki/Fungi' }] },
-      { id: 'protozoa', title: 'Protozoa', kicker: 'Single-celled organisms with a nucleus', minutes: 12, sources: [{ label: 'OpenStax Biology 2e, 5.4 Protists', url: 'https://openstax.org/books/biology-2e/pages/5-4-protists' }, { label: 'Wikipedia, "Protozoa"', url: 'https://en.wikipedia.org/wiki/Protozoa' }] }
+      { id: 'bacteria', title: 'Bacteria', kicker: 'Single-celled organisms without a nucleus', minutes: 13 },
+      { id: 'viruses', title: 'Viruses', kicker: 'Genetic material wrapped in protein', minutes: 12 },
+      { id: 'fungi', title: 'Fungi', kicker: 'Organisms that include mushrooms and yeast', minutes: 12 },
+      { id: 'protozoa', title: 'Protozoa', kicker: 'Single-celled organisms with a nucleus', minutes: 12 }
     ] },
     { id: 'botany', title: 'Botany', intro: 'The study of plants.', topics: [
-      { id: 'plant-structure', title: 'Plant Structure', kicker: 'Roots, stems and leaves', minutes: 13, sources: [{ label: 'OpenStax Biology 2e, 7.1 Plant Structure', url: 'https://openstax.org/books/biology-2e/pages/7-1-plant-structure' }, { label: 'Wikipedia, "Plant"', url: 'https://en.wikipedia.org/wiki/Plant' }] },
-      { id: 'plant-physiology', title: 'Plant Physiology', kicker: 'Photosynthesis and transpiration', minutes: 13, sources: [{ label: 'OpenStax Biology 2e, 7.2 Plant Physiology', url: 'https://openstax.org/books/biology-2e/pages/7-2-plant-physiology' }, { label: 'Wikipedia, "Photosynthesis"', url: 'https://en.wikipedia.org/wiki/Photosynthesis' }] },
-      { id: 'reproduction', title: 'Reproduction', kicker: 'Flowers, seeds and fruit', minutes: 12, sources: [{ label: 'OpenStax Biology 2e, 7.3 Reproduction', url: 'https://openstax.org/books/biology-2e/pages/7-3-reproduction' }, { label: 'Wikipedia, "Sexual reproduction"', url: 'https://en.wikipedia.org/wiki/Sexual_reproduction' }] },
-      { id: 'plant-evolution', title: 'Plant Evolution', kicker: 'How plants changed the planet', minutes: 12, sources: [{ label: 'OpenStax Biology 2e, 7.4 Plant Evolution', url: 'https://openstax.org/books/biology-2e/pages/7-4-plant-evolution' }, { label: 'Wikipedia, "Plant evolution"', url: 'https://en.wikipedia.org/wiki/Plant_evolution' }] }
+      { id: 'plant-structure', title: 'Plant Structure', kicker: 'Roots, stems and leaves', minutes: 13 },
+      { id: 'plant-physiology', title: 'Plant Physiology', kicker: 'Photosynthesis and transpiration', minutes: 13 },
+      { id: 'reproduction', title: 'Reproduction', kicker: 'Flowers, seeds and fruit', minutes: 12 },
+      { id: 'plant-evolution', title: 'Plant Evolution', kicker: 'How plants changed the planet', minutes: 12 }
     ] },
     { id: 'zoology', title: 'Zoology', intro: 'The study of animals.', topics: [
-      { id: 'animal-anatomy', title: 'Animal Anatomy', kicker: 'Tissue types, body plans and homeostasis', minutes: 13, sources: [{ label: 'OpenStax Biology 2e, 8.1 Animal Anatomy', url: 'https://openstax.org/books/biology-2e/pages/8-1-anatomy' }, { label: 'Wikipedia, "Animal anatomy"', url: 'https://en.wikipedia.org/wiki/Animal_anatomy' }] },
-      { id: 'animal-physiology', title: 'Animal Physiology', kicker: 'Gas exchange, circulation, digestion and temperature', minutes: 13, sources: [{ label: 'OpenStax Biology 2e, 8.2 Animal Physiology', url: 'https://openstax.org/books/biology-2e/pages/8-2-animal-physiology' }, { label: 'Wikipedia, "Animal physiology"', url: 'https://en.wikipedia.org/wiki/Animal_physiology' }] },
-      { id: 'animal-behaviour', title: 'Animal Behaviour', kicker: 'Innate and learned communication and social behaviour', minutes: 12, sources: [{ label: 'OpenStax Biology 2e, 8.3 Animal Behaviour', url: 'https://openstax.org/books/biology-2e/pages/8-3-animal-behaviour' }, { label: 'Wikipedia, "Animal behavior"', url: 'https://en.wikipedia.org/wiki/Animal_behavior' }] }
+      { id: 'animal-anatomy', title: 'Animal Anatomy', kicker: 'Tissue types, body plans and homeostasis', minutes: 13 },
+      { id: 'animal-physiology', title: 'Animal Physiology', kicker: 'Gas exchange, circulation, digestion and temperature', minutes: 13 },
+      { id: 'animal-behaviour', title: 'Animal Behaviour', kicker: 'Innate and learned communication and social behaviour', minutes: 12 }
     ] },
     { id: 'human-biology', title: 'Human Biology', intro: 'The organ systems that keep the human body functioning.', topics: [
-      { id: 'anatomy', title: 'Anatomy', kicker: 'Body regions, systems and anatomical terms', minutes: 13, sources: [{ label: 'OpenStax Biology 2e, 9.1 Anatomy', url: 'https://openstax.org/books/biology-2e/pages/9-1-anatomy' }, { label: 'Wikipedia, "Anatomy"', url: 'https://en.wikipedia.org/wiki/Anatomy' }] },
-      { id: 'physiology', title: 'Physiology', kicker: 'Homeostasis, negative feedback and energy', minutes: 13, sources: [{ label: 'OpenStax Biology 2e, 9.2 Physiology', url: 'https://openstax.org/books/biology-2e/pages/9-2-physiology' }, { label: 'Wikipedia, "Physiology"', url: 'https://en.wikipedia.org/wiki/Physiology' }] },
-      { id: 'nervous-system', title: 'Nervous System', kicker: 'Neurons, brain and synapses', minutes: 12, sources: [{ label: 'OpenStax Biology 2e, 9.3 Nervous System', url: 'https://openstax.org/books/biology-2e/pages/9-3-nervous-system' }, { label: 'Wikipedia, "Nervous system"', url: 'https://en.wikipedia.org/wiki/Nervous_system' }] },
-      { id: 'circulatory-system', title: 'Circulatory System', kicker: 'Heart chambers, vessels and blood', minutes: 12, sources: [{ label: 'OpenStax Biology 2e, 9.4 Circulatory System', url: 'https://openstax.org/books/biology-2e/pages/9-4-circulatory-system' }, { label: 'Wikipedia, "Circulatory system"', url: 'https://en.wikipedia.org/wiki/Circulatory_system' }] },
-      { id: 'respiratory-system', title: 'Respiratory System', kicker: 'Lungs, alveoli and breathing mechanics', minutes: 12, sources: [{ label: 'OpenStax Biology 2e, 9.5 Respiratory System', url: 'https://openstax.org/books/biology-2e/pages/9-5-respiratory-system' }, { label: 'Wikipedia, "Respiratory system"', url: 'https://en.wikipedia.org/wiki/Respiratory_system' }] },
-      { id: 'digestive-system', title: 'Digestive System', kicker: 'Alimentary canal, absorption and liver', minutes: 12, sources: [{ label: 'OpenStax Biology 2e, 9.6 Digestive System', url: 'https://openstax.org/books/biology-2e/pages/9-6-digestive-system' }, { label: 'Wikipedia, "Digestive system"', url: 'https://en.wikipedia.org/wiki/Digestive_system' }] },
-      { id: 'endocrine-system', title: 'Endocrine System', kicker: 'Glands, hormones and feedback', minutes: 12, sources: [{ label: 'OpenStax Biology 2e, 9.7 Endocrine System', url: 'https://openstax.org/books/biology-2e/pages/9-7-endocrine-system' }, { label: 'Wikipedia, "Endocrine system"', url: 'https://en.wikipedia.org/wiki/Endocrine_system' }] }
+      { id: 'anatomy', title: 'Anatomy', kicker: 'Body regions, systems and anatomical terms', minutes: 13 },
+      { id: 'physiology', title: 'Physiology', kicker: 'Homeostasis, negative feedback and energy', minutes: 13 },
+      { id: 'nervous-system', title: 'Nervous System', kicker: 'Neurons, brain and synapses', minutes: 12 },
+      { id: 'circulatory-system', title: 'Circulatory System', kicker: 'Heart chambers, vessels and blood', minutes: 12 },
+      { id: 'respiratory-system', title: 'Respiratory System', kicker: 'Lungs, alveoli and breathing mechanics', minutes: 12 },
+      { id: 'digestive-system', title: 'Digestive System', kicker: 'Alimentary canal, absorption and liver', minutes: 12 },
+      { id: 'endocrine-system', title: 'Endocrine System', kicker: 'Glands, hormones and feedback', minutes: 12 }
     ] },
     { id: 'ecology', title: 'Ecology', intro: 'How organisms interact with each other and with the planet.', topics: [
-      { id: 'ecosystems', title: 'Ecosystems', kicker: 'Communities and the physical environment they share', minutes: 13, sources: [{ label: 'OpenStax Biology 2e, 10.1 Ecosystems', url: 'https://openstax.org/books/biology-2e/pages/10-1-ecosystems' }, { label: 'Wikipedia, "Ecosystem"', url: 'https://en.wikipedia.org/wiki/Ecosystem' }] },
-      { id: 'food-chains', title: 'Food Chains', kicker: 'Energy flows through ecosystems in networks', minutes: 12, sources: [{ label: 'OpenStax Biology 2e, 10.2 Food Chains', url: 'https://openstax.org/books/biology-2e/pages/10-2-food-chains' }, { label: 'Wikipedia, "Food chain"', url: 'https://en.wikipedia.org/wiki/Food_chain' }] },
-      { id: 'biodiversity', title: 'Biodiversity', kicker: 'The variety of life at every scale', minutes: 12, sources: [{ label: 'OpenStax Biology 2e, 10.3 Biodiversity', url: 'https://openstax.org/books/biology-2e/pages/10-3-biodiversity' }, { label: 'Wikipedia, "Biodiversity"', url: 'https://en.wikipedia.org/wiki/Biodiversity' }] },
-      { id: 'conservation', title: 'Conservation', kicker: 'Protecting species and the places they need', minutes: 12, sources: [{ label: 'OpenStax Biology 2e, 10.4 Conservation', url: 'https://openstax.org/books/biology-2e/pages/10-4-conservation' }, { label: 'Wikipedia, "Conservation biology"', url: 'https://en.wikipedia.org/wiki/Conservation_biology' }] }
+      { id: 'ecosystems', title: 'Ecosystems', kicker: 'Communities and the physical environment they share', minutes: 13 },
+      { id: 'food-chains', title: 'Food Chains', kicker: 'Energy flows through ecosystems in networks', minutes: 12 },
+      { id: 'biodiversity', title: 'Biodiversity', kicker: 'The variety of life at every scale', minutes: 12 },
+      { id: 'conservation', title: 'Conservation', kicker: 'Protecting species and the places they need', minutes: 12 }
     ] },
     { id: 'evolution', title: 'Evolution', intro: 'How life changes over time, and how every organism is related.', topics: [
-      { id: 'natural-selection', title: 'Natural Selection', kicker: 'Differential survival and reproduction', minutes: 13, sources: [{ label: 'OpenStax Biology 2e, 11.1 Natural Selection', url: 'https://openstax.org/books/biology-2e/pages/11-1-natural-selection' }, { label: 'Wikipedia, "Natural selection"', url: 'https://en.wikipedia.org/wiki/Natural_selection' }] },
-      { id: 'adaptation', title: 'Adaptation', kicker: 'Traits shaped by the problems an organism faces', minutes: 12, sources: [{ label: 'OpenStax Biology 2e, 11.2 Adaptation', url: 'https://openstax.org/books/biology-2e/pages/11-2-adaptation' }, { label: 'Wikipedia, "Adaptation"', url: 'https://en.wikipedia.org/wiki/Adaptation' }] },
-      { id: 'speciation', title: 'Speciation', kicker: 'How one lineage becomes two', minutes: 12, sources: [{ label: 'OpenStax Biology 2e, 11.3 Speciation', url: 'https://openstax.org/books/biology-2e/pages/11-3-speciation' }, { label: 'Wikipedia, "Speciation"', url: 'https://en.wikipedia.org/wiki/Speciation' }] }
+      { id: 'natural-selection', title: 'Natural Selection', kicker: 'Differential survival and reproduction', minutes: 13 },
+      { id: 'adaptation', title: 'Adaptation', kicker: 'Traits shaped by the problems an organism faces', minutes: 12 },
+      { id: 'speciation', title: 'Speciation', kicker: 'How one lineage becomes two', minutes: 12 }
     ] },
     { id: 'specialized-fields', title: 'Specialized Fields', intro: 'Advanced biology topics at the frontiers of research.', topics: [
-      { id: 'biotechnology', title: 'Biotechnology', kicker: 'Using living systems to make useful things', minutes: 13, sources: [{ label: 'OpenStax Biology 2e, 12.1 Biotechnology', url: 'https://openstax.org/books/biology-2e/pages/12-1-biotechnology' }, { label: 'Wikipedia, "Biotechnology"', url: 'https://en.wikipedia.org/wiki/Biotechnology' }] },
-      { id: 'bioinformatics', title: 'Bioinformatics', kicker: 'Making sense of biological data at scale', minutes: 12, sources: [{ label: 'OpenStax Biology 2e, 12.2 Bioinformatics', url: 'https://openstax.org/books/biology-2e/pages/12-2-bioinformatics' }, { label: 'Wikipedia, "Bioinformatics"', url: 'https://en.wikipedia.org/wiki/Bioinformatics' }] },
-      { id: 'neuroscience', title: 'Neuroscience', kicker: 'How nervous systems produce behaviour', minutes: 12, sources: [{ label: 'OpenStax Biology 2e, 13.1 Neuroscience', url: 'https://openstax.org/books/biology-2e/pages/13-1-neuroscience' }, { label: 'Wikipedia, "Neuroscience"', url: 'https://en.wikipedia.org/wiki/Neuroscience' }] },
-      { id: 'immunology', title: 'Immunology', kicker: 'How bodies tell self from invader', minutes: 12, sources: [{ label: 'OpenStax Biology 2e, 13.2 Immunology', url: 'https://openstax.org/books/biology-2e/pages/13-2-immunology' }, { label: 'Wikipedia, "Immunology"', url: 'https://en.wikipedia.org/wiki/Immunology' }] },
-      { id: 'marine-biology', title: 'Marine Biology', kicker: 'Life in salt water, from plankton to whales', minutes: 12, sources: [{ label: 'OpenStax Biology 2e, 13.3 Marine Biology', url: 'https://openstax.org/books/biology-2e/pages/13-3-marine-biology' }, { label: 'Wikipedia, "Marine biology"', url: 'https://en.wikipedia.org/wiki/Marine_biology' }] },
-      { id: 'genetics-and-genomics', title: 'Genetics & Genomics', kicker: 'The whole genome, not one gene at a time', minutes: 12, sources: [{ label: 'OpenStax Biology 2e, 14.1 Genetics & Genomics', url: 'https://openstax.org/books/biology-2e/pages/14-1-genetics-and-genomics' }, { label: 'Wikipedia, "Genetics & Genomics"', url: 'https://en.wikipedia.org/wiki/Genetics' }] }
+      { id: 'biotechnology', title: 'Biotechnology', kicker: 'Using living systems to make useful things', minutes: 13 },
+      { id: 'bioinformatics', title: 'Bioinformatics', kicker: 'Making sense of biological data at scale', minutes: 12 },
+      { id: 'neuroscience', title: 'Neuroscience', kicker: 'How nervous systems produce behaviour', minutes: 12 },
+      { id: 'immunology', title: 'Immunology', kicker: 'How bodies tell self from invader', minutes: 12 },
+      { id: 'marine-biology', title: 'Marine Biology', kicker: 'Life in salt water, from plankton to whales', minutes: 12 },
+      { id: 'genetics-and-genomics', title: 'Genetics & Genomics', kicker: 'The whole genome, not one gene at a time', minutes: 12 }
     ] }
   ]
 };
