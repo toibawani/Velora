@@ -38,6 +38,7 @@
     "test:a11y": "node scripts/atlasAccessibilityAudit.js",
     "test:naming": "node scripts/nameAudit.js",
     "test:games": "node scripts/gameAudit.js",
+    "play:games": "node scripts/gamePlaythrough.js",
     "test:atlas-topics": "node scripts/atlasTopicVerify.js",
     "test:atlas-tap": "node scripts/atlasTapAudit.js",
     "test:levels": "node scripts/levelsVerify.js",
