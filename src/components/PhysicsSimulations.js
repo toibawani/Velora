@@ -95,11 +95,12 @@ function NewtonSecondLawSim() {
   const trackWidth = 580; // px
   const scale = 20; // 20 px = 1 meter
 
-  // Friction coefficient
+  // Coulomb friction: f = μN, capped at the push. The readout and the
+  // acceleration now come from the same number.
   const mu = frictionEnabled ? 0.18 : 0;
-  const activeFriction = frictionFor(force, frictionEnabled, mu);
   const normalForce = mass * 9.8;
-  const frictionForce = mu * normalForce;
+  const activeFriction = frictionFor(force, frictionEnabled, mu, normalForce);
+  const frictionForce = activeFriction;
   const currentAcc = force > 0 ? netAcceleration(force, mass, activeFriction) : 0;
 
   useEffect(() => {

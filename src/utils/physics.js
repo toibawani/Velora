@@ -21,9 +21,23 @@ export const predictedAirborneTime = (height, terminalVelocity = 3.2) => {
   return height / terminalVelocity;
 };
 
-/** Friction opposing a force, capped so it can never exceed it. */
-export const frictionFor = (force, frictionEnabled, coefficient = 0.18) =>
-  frictionEnabled ? Math.min(force, force * coefficient) : 0;
+/**
+ * Friction opposing a push, from Coulomb's law: f = μN, capped at the push.
+ *
+ * The earlier version returned a fraction of the applied force, which is not
+ * friction: it made pressing harder increase the resistance and never let a
+ * small push fail. It also disagreed with the readout beside it, which showed
+ * μN, so the number on screen and the motion were describing different physics.
+ *
+ * Below the static limit the object does not move, so the friction returned is
+ * exactly the applied force and the net force is zero. Above it, the friction is
+ * μN and the object accelerates on the difference.
+ */
+export const frictionFor = (force, frictionEnabled, coefficient = 0.18, normalForce = 0) => {
+  if (!frictionEnabled) return 0;
+  const limit = Math.max(0, coefficient * Math.max(0, normalForce));
+  return Math.min(Math.abs(force), limit);
+};
 
 /** Net acceleration once friction is taken off the driving force. */
 export const netAcceleration = (force, mass, frictionForce = 0) => {

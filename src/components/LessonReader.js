@@ -29,6 +29,8 @@ import {
 import { recordStudySession } from '../utils/analyticsStorage';
 import { recordProgressEvent, topicIdFor } from '../backend/sync';
 import { parseInlineTerms } from './GlossaryTerm';
+import { practiceFor } from '../content/practiceLinks';
+import { Link, useInRouterContext } from 'react-router-dom';
 
 /**
  * LessonReader - full lesson view with peer explanations, concept map,
@@ -42,10 +44,15 @@ LessonReader.propTypes = {
   onBack: PropTypes.func,
   showToast: PropTypes.func,
   onOpenDialogue: PropTypes.func,
-  onOpenGame: PropTypes.func,
 };
 
-function LessonReader({ topic, subject, onBack, showToast, onOpenDialogue, onOpenGame }) {
+function LessonReader({ topic, subject, onBack, showToast, onOpenDialogue }) {
+  // The link is a router Link in the app. Unit tests render this reader on its
+  // own, outside a Router, where a Link throws; in that case an ordinary anchor
+  // is the honest fallback rather than a crash. Called unconditionally, above
+  // the early return, because a hook below a return is a hook that runs on some
+  // renders and not others.
+  const inRouter = useInRouterContext();
   const [saved, setSaved] = useState(() => topic ? getReviewItems().some((item) => item.id === `${subject}:${topic.id}`) : false);
   const [rabbitHoleOpen, setRabbitHoleOpen] = useState(false);
   const [completed, setCompleted] = useState(false);
@@ -123,11 +130,12 @@ function LessonReader({ topic, subject, onBack, showToast, onOpenDialogue, onOpe
   }, [subject, topic?.title, topic?.id]);
   if (!topic) return null;
 
-  // The Black Holes lesson's related game is the Relativity Lab, which lets a
-  // reader play with event horizons right after reading about them.
-  const relatedGame = subject === 'physics' && topic?.id === 'black-holes'
-    ? { id: 'relativity', name: 'Relativity Lab', tab: 'classic' }
-    : null;
+  // A lesson that has something to play with says so here. The table lives in
+  // src/content/practiceLinks.js, and its test checks that every target is a
+  // real game. The old version hardcoded one game and rendered it only when an
+  // `onOpenGame` prop was passed, which no caller ever passed, so the section
+  // was invisible in every lesson including the one it was written for.
+  const practice = practiceFor(topic?.title);
 
   // Copy a clean, shareable link to this lesson. It resolves to the lesson for
   // anyone who has already set VELORA up on this device.
@@ -256,17 +264,19 @@ function LessonReader({ topic, subject, onBack, showToast, onOpenDialogue, onOpe
               onNotify={showToast}
             /></section>
         <section className="lesson-section-card"><div className="lesson-card-heading"><CalendarClock size={17} /><h2>Return to this later</h2></div><SmartReviewPlanner selectedSubject={subject} onNotify={showToast} /></section>
-        {relatedGame && onOpenGame && (
+        {practice && (
           <section className="lesson-section-card lesson-related-game">
-            <div className="lesson-card-heading"><Zap size={17} /><h2>Keep going with a game</h2></div>
-            <p>{`Play with ${relatedGame.name.toLowerCase()}. Event horizons, time dilation and length contraction. Straight from the lesson you just read.`}</p>
-            <button
-              type="button"
-              className="lesson-related-game-btn"
-              onClick={() => onOpenGame(relatedGame.id, relatedGame.tab)}
-            >
-              Open {relatedGame.name} <ArrowRight size={14} />
-            </button>
+            <div className="lesson-card-heading"><Zap size={17} /><h2>Try it yourself</h2></div>
+            <p>{practice.why}</p>
+            {inRouter ? (
+              <Link className="lesson-related-game-btn" to={`/practice/games/${practice.gameId}`}>
+                Open {practice.label} <ArrowRight size={14} />
+              </Link>
+            ) : (
+              <a className="lesson-related-game-btn" href={`/practice/games/${practice.gameId}`}>
+                Open {practice.label} <ArrowRight size={14} />
+              </a>
+            )}
           </section>
         )}
       </main>
