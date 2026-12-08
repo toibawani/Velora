@@ -55,9 +55,21 @@ function terms(text) {
   );
 }
 
+/**
+ * Quotes a Mind may put in quotation marks.
+ *
+ * A dossier can carry a line whose own source says it is unattributed or
+ * disputed. That line belongs in the conversation — a Mind asked about it should
+ * know and deny it — but not in the list of documented quotations, because the
+ * model treats that list as licence to quote. One dossier had a documented fake
+ * in the quotable list; this keeps the next one out.
+ */
+const UNCERTAIN = /uncertain|unverified|disputed|no primary source|not documented/i;
+const isQuotable = (quote) => !UNCERTAIN.test(`${quote.source || ''} ${quote.note || ''}`);
+
 /** Verified quotes that share vocabulary with the message, best first. */
 function selectQuotes(dossier, query, limit = MAX_QUOTES) {
-  const quotes = dossier.quotes || [];
+  const quotes = (dossier.quotes || []).filter(isQuotable);
   if (quotes.length <= limit) return quotes;
   const wanted = terms(query);
   return quotes

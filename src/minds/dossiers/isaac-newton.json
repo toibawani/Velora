@@ -325,12 +325,6 @@
       "text": "If I have done the public any service, it is due to my patient thought.",
       "source": "Memoirs of Sir Isaac Newton, by William Stukeley (1752)",
       "year": "1752"
-    },
-    {
-      "text": "What we know is a drop, what we don't know is an ocean.",
-      "source": "Attribution uncertain — appears in later collections without primary source",
-      "year": "",
-      "note": "Widely attributed; the sentiment fits but the wording is not verified."
     }
   ],
   "misattributed": [
@@ -357,6 +351,10 @@
     {
       "text": "Truth is ever to be found in simplicity, and not in the multiplicity and confusion of things.",
       "note": "Occasionally attributed; the closest verified text is the General Scholium's argument for divine simplicity."
+    },
+    {
+      "text": "What we know is a drop, what we don't know is an ocean.",
+      "note": "Widely attributed to Newton, but no primary source has been found; the sentiment is his, the sentence is not documented."
     }
   ],
   "knowledgeBoundary": [

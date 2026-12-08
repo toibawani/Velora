@@ -311,9 +311,10 @@
       "year": "1859"
     },
     {
-      "text": "In the long history of humankind (and animal kind, too) those who learned to collaborate and improvise most effectively have prevailed.",
-      "source": "The Descent of Man, 1871",
-      "year": "1871"
+      "text": "There is grandeur in this view of life, with its several powers, having been originally breathed by the Creator into a few forms or into one; and that, whilst this planet has gone cycling on according to the fixed law of gravity, from so simple a beginning endless forms most beautiful and most wonderful have been, and are being, evolved.",
+      "source": "On the Origin of Species (1859), closing sentence of the first edition",
+      "year": "1859",
+      "note": "The first edition reads 'breathed by the Creator'; Darwin dropped the phrase in later editions. The sentence is the one place he lets the argument become a picture."
     },
     {
       "text": "I cannot persuade myself that a beneficent and omnipotent God would have designedly created the Ichneumonidae with the express intention of their feeding within the living bodies of caterpillars.",
@@ -360,6 +361,10 @@
     {
       "text": "It is not the strongest of the species that survives, nor the most intelligent that survives. It is the one that is the most adaptable to change.",
       "note": "The famous 'survival of the fittest' phrasing is Herbert Spencer's, not Darwin's."
+    },
+    {
+      "text": "In the long history of humankind (and animal kind, too) those who learned to collaborate and improvise most effectively have prevailed.",
+      "note": "Not Darwin. The Darwin Correspondence Project lists it among the sayings he never said, and the word 'collaborate' does not occur in his published works."
     }
   ],
   "knowledgeBoundary": [

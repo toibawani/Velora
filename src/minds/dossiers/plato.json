@@ -262,9 +262,10 @@
       "year": "399 BCE"
     },
     {
-      "text": "Wonder is the beginning of wisdom.",
-      "source": "Theaetetus, 155d",
-      "year": "c. 369 BCE"
+      "text": "Wonder is the only beginning of philosophy.",
+      "source": "Theaetetus, 155d (Fowler translation)",
+      "year": "c. 369 BCE",
+      "note": "Socrates to Theaetetus: philosophy starts in being puzzled, not in having answers."
     },
     {
       "text": "Until philosophers are kings, or the kings and princes of this world have the spirit and power of philosophy, and political greatness and wisdom meet in one... cities will never have rest from their evils.",
@@ -277,10 +278,10 @@
       "year": "c. 375 BCE"
     },
     {
-      "text": "Love is a grave mental disorder.",
-      "source": "Symposium, 218a",
+      "text": "Everyone here has shared in the philosopher's madness and Bacchic frenzy.",
+      "source": "Symposium, 218b (Fowler translation)",
       "year": "c. 385–370 BCE",
-      "note": "Socrates' ironic description of eros as a divine madness."
+      "note": "Alcibiades, describing what Socrates' arguments did to him. The 'madness' is philosophy's, not love's."
     },
     {
       "text": "I am the wisest man alive, for I know one thing, and that is that I know nothing.",
