@@ -1,38 +1,63 @@
 import React, { useState } from 'react';
 import PageHeader from '../components/PageHeader';
 import { useAuth } from '../auth/AuthContext';
-import { displayNameSchema, fieldError, passwordSchema } from '../auth/schemas';
+import {
+  displayNameSchema,
+  emailSchema,
+  fieldError,
+  passwordSchema,
+} from '../auth/schemas';
 
 /**
- * Account settings: the name shown in the app, the password, and the way out.
+ * Account settings: the name shown in the app, the password, the email, the
+ * way to take your data out, and the way to leave.
  *
- * Every action here is a Supabase SDK call or the delete endpoint; the profile
- * row is written by the client under RLS, and the delete is done by the server
- * from the bearer token alone. Nothing on this page accepts a user id from the
- * person using it.
+ * Every action here is a Supabase SDK call or an API route. The delete takes
+ * no user id: the server reads it from the bearer token. Changing an email or
+ * a password re-asks for the current password first.
  */
 export default function Account() {
-  const { user, backendEnabled, updateDisplayName, updatePassword, updateEmail, deleteAccount, pendingEmail, signOutEverywhere } = useAuth();
+  const {
+    user,
+    backendEnabled,
+    pendingEmail,
+    updateDisplayName,
+    updatePassword,
+    updateEmail,
+    verifyPassword,
+    exportData,
+    signOutEverywhere,
+    deleteAccount,
+  } = useAuth();
+
   const [name, setName] = useState(user?.displayName || '');
   const [nameMessage, setNameMessage] = useState(null);
+
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [passwordCurrent, setPasswordCurrent] = useState('');
   const [passwordMessage, setPasswordMessage] = useState(null);
-  const [currentPassword, setCurrentPassword] = useState('');
-  const [confirmEmail, setConfirmEmail] = useState('');
-  const [email, setEmail] = useState(user?.email || '');
+
+  const [email, setEmail] = useState('');
+  const [emailCurrent, setEmailCurrent] = useState('');
   const [emailMessage, setEmailMessage] = useState(null);
-  const [emailBusy, setEmailBusy] = useState(null);
+
+  const [confirmEmail, setConfirmEmail] = useState('');
+  const [deletePassword, setDeletePassword] = useState('');
   const [deleteError, setDeleteError] = useState(null);
+
   const [busy, setBusy] = useState(null);
   const [saved, setSaved] = useState(null);
 
   const saveName = async (event) => {
     event.preventDefault();
     setSaved(null);
+    setNameMessage(null);
     const message = fieldError(displayNameSchema, name);
-    setNameMessage(message);
-    if (message) return;
+    if (message) {
+      setNameMessage(message);
+      return;
+    }
     setBusy('name');
     try {
       await updateDisplayName(name.trim());
@@ -47,43 +72,85 @@ export default function Account() {
   const savePassword = async (event) => {
     event.preventDefault();
     setSaved(null);
+    setPasswordMessage(null);
+    if (!passwordCurrent) {
+      setPasswordMessage('Enter your current password.');
+      return;
+    }
     if (password !== confirmPassword) {
       setPasswordMessage('The two passwords do not match.');
       return;
     }
     const message = fieldError(passwordSchema, password);
-    setPasswordMessage(message);
-    if (message) return;
+    if (message) {
+      setPasswordMessage(message);
+      return;
+    }
     setBusy('password');
     try {
-      await updatePassword(password, currentPassword);
+      await updatePassword(passwordCurrent, password);
       setPassword('');
       setConfirmPassword('');
+      setPasswordCurrent('');
       setSaved('Your password is changed.');
     } catch (error) {
-      setPasswordMessage(error.code === 'current_password_wrong' ? 'Current password is wrong.' : 'That password could not be saved. Try again.');
+      setPasswordMessage(
+        error.code === 'current_password_wrong'
+          ? 'Current password is wrong.'
+          : 'That password could not be saved. Try again.'
+      );
     } finally {
       setBusy(null);
     }
   };
 
-  const [currentPassword, setCurrentPassword] = useState('');
-
   const saveEmail = async (event) => {
     event.preventDefault();
     setSaved(null);
-    setEmailBusy('email');
+    setEmailMessage(null);
     const message = fieldError(emailSchema, email);
-    setEmailMessage(message);
-    if (message) return;
+    if (message) {
+      setEmailMessage(message);
+      return;
+    }
+    if (!emailCurrent) {
+      setEmailMessage('Enter your current password.');
+      return;
+    }
+    setBusy('email');
     try {
-      await updateEmail(email.trim(), currentPassword);
+      await updateEmail(email.trim(), emailCurrent);
       setEmail('');
-      setSaved('Your email is changing. Check your inbox for a verification link.');
+      setEmailCurrent('');
+      setSaved('Check the new address to confirm. Your current email stays until then.');
     } catch (error) {
-      setEmailMessage(error.code === 'current_password_wrong' ? 'Current password is wrong.' : 'That email could not be changed. Try again.');
+      setEmailMessage(
+        error.code === 'current_password_wrong'
+          ? 'Current password is wrong.'
+          : 'That email could not be changed. Try again.'
+      );
     } finally {
-      setEmailBusy(null);
+      setBusy(null);
+    }
+  };
+
+  const downloadExport = async () => {
+    setSaved(null);
+    setDeleteError(null);
+    setBusy('export');
+    try {
+      const blob = await exportData();
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.download = 'velora-data-export.json';
+      anchor.click();
+      URL.revokeObjectURL(url);
+      setSaved('Your data is downloaded.');
+    } catch (error) {
+      setDeleteError('The export could not be made. Try again.');
+    } finally {
+      setBusy(null);
     }
   };
 
@@ -94,39 +161,26 @@ export default function Account() {
       setDeleteError('Type the email on this account to confirm.');
       return;
     }
-    // Require recent sign-in (current password) before deleting.
+    if (!deletePassword) {
+      setDeleteError('Enter your current password.');
+      return;
+    }
     setBusy('delete');
     try {
+      // Recent sign-in, re-proven with the password, before the server is asked.
+      await verifyPassword(deletePassword);
       await deleteAccount();
     } catch (error) {
-      setDeleteError('The account could not be deleted. Try again.');
+      setDeleteError(
+        error.code === 'current_password_wrong'
+          ? 'Current password is wrong.'
+          : 'The account could not be deleted. Try again.'
+      );
     } finally {
       setBusy(null);
     }
   };
 
-  // recent sign-in verification for delete: prompt for current password
-  const [deletePassword, setDeletePassword] = useState('');
-  const [deletePasswordMessage, setDeletePasswordMessage] = useState(null);
-
-  const verifyDeletePassword = async () => {
-    if (!deletePassword) {
-      setDeletePasswordMessage('Enter your current password.');
-      return false;
-    }
-    setBusy('delete');
-    try {
-      await updatePassword(deletePassword);
-      setDeletePassword('');
-      setDeletePasswordMessage(null);
-      setSaved('Password verified — deleting account.');
-      // proceed to actual delete after setSaved runs
-    } catch (error) {
-      setDeletePasswordMessage('Current password is wrong.');
-    } finally {
-      setBusy(null);
-    }
-  };
   if (!backendEnabled) {
     return (
       <div className="ui-page ui-page-narrow">
@@ -149,8 +203,11 @@ export default function Account() {
         description="Your name, your password, and how to leave."
       />
 
-      <p className="ui-note">
-        Signed in as {user?.email}{pendingEmail ? ' – check the new address to confirm; your current email stays until then' : ' Email confirmed.'}
+      <p className="ui-note" role="status">
+        Signed in as {user?.email}.{' '}
+        {pendingEmail
+          ? `Check ${pendingEmail} to confirm the new address. Your current email stays until then.`
+          : 'Email confirmed.'}
       </p>
 
       <div aria-live="polite">{saved ? <p className="ui-note">{saved}</p> : null}</div>
@@ -199,14 +256,12 @@ export default function Account() {
             id="account-current-password"
             type="password"
             autoComplete="current-password"
-            value={currentPassword}
+            value={passwordCurrent}
             onChange={(event) => {
-              setCurrentPassword(event.target.value);
+              setPasswordCurrent(event.target.value);
               setPasswordMessage(null);
             }}
             placeholder="Current password"
-            aria-invalid={Boolean(passwordMessage)}
-            aria-describedby={passwordMessage ? 'account-password-error' : 'account-password-hint'}
             disabled={busy === 'password'}
           />
           <label className="sr-only" htmlFor="account-password">
@@ -260,8 +315,26 @@ export default function Account() {
         <h2 className="ui-section-title" id="account-email-title">
           Email
         </h2>
-        <p className="ui-note">The email address associated with this account.</p>
+        <p className="ui-note">
+          The address on this account is {user?.email}. A new address only takes over
+          after you open the link sent to it.
+        </p>
         <form className="ui-inline-form" onSubmit={saveEmail} noValidate>
+          <label className="sr-only" htmlFor="account-email-current">
+            Current password for email change
+          </label>
+          <input
+            id="account-email-current"
+            type="password"
+            autoComplete="current-password"
+            value={emailCurrent}
+            onChange={(event) => {
+              setEmailCurrent(event.target.value);
+              setEmailMessage(null);
+            }}
+            placeholder="Current password"
+            disabled={busy === 'email'}
+          />
           <label className="sr-only" htmlFor="account-email">
             New email
           </label>
@@ -273,12 +346,13 @@ export default function Account() {
               setEmail(event.target.value);
               setEmailMessage(null);
             }}
+            placeholder="New email"
             aria-invalid={Boolean(emailMessage)}
             aria-describedby={emailMessage ? 'account-email-error' : undefined}
-            disabled={emailBusy === 'email'}
+            disabled={busy === 'email'}
           />
-          <button type="submit" className="ui-btn ui-btn-secondary" disabled={emailBusy === 'email'}>
-            {emailBusy === 'email' ? 'Saving…' : 'Change email'}
+          <button type="submit" className="ui-btn ui-btn-secondary" disabled={busy === 'email'}>
+            {busy === 'email' ? 'Saving…' : 'Change email'}
           </button>
         </form>
         {emailMessage ? (
@@ -288,25 +362,67 @@ export default function Account() {
         ) : null}
       </section>
 
+      <section className="ui-section" aria-labelledby="account-actions-title">
+        <h2 className="ui-section-title" id="account-actions-title">
+          Your data and sessions
+        </h2>
+        <div className="ui-inline-form">
+          <button
+            type="button"
+            className="ui-btn ui-btn-outline"
+            onClick={downloadExport}
+            disabled={busy === 'export'}
+          >
+            {busy === 'export' ? 'Exporting…' : 'Export my data'}
+          </button>
+          <button
+            type="button"
+            className="ui-btn ui-btn-outline"
+            onClick={signOutEverywhere}
+            disabled={busy === 'signout'}
+          >
+            Sign out everywhere
+          </button>
+        </div>
+      </section>
+
       <section className="ui-section" aria-labelledby="account-delete-title">
         <h2 className="ui-section-title" id="account-delete-title">
           Delete account
         </h2>
         <p className="ui-note">
-          This removes the account, its profile and every Mind chat with it. It cannot be undone.
-          Type {user?.email} to confirm.
+          This removes the account, its profile and every Mind chat with it. It cannot
+          be undone. Type {user?.email} and your current password to confirm.
         </p>
         <div className="ui-inline-form">
-          <label className="sr-only" htmlFor="account-confirm">
-            Email
+          <label className="sr-only" htmlFor="account-delete-email">
+            Your email
           </label>
           <input
-            id="account-confirm"
+            id="account-delete-email"
             value={confirmEmail}
             autoComplete="off"
-            onChange={(event) => setConfirmEmail(event.target.value)}
+            onChange={(event) => {
+              setConfirmEmail(event.target.value);
+              setDeleteError(null);
+            }}
             placeholder={user?.email || 'your email'}
-            aria-describedby={deleteError ? 'account-delete-error' : undefined}
+            className="account-delete-email"
+            disabled={busy === 'delete'}
+          />
+          <label className="sr-only" htmlFor="account-delete-password">
+            Current password for deletion
+          </label>
+          <input
+            id="account-delete-password"
+            type="password"
+            autoComplete="current-password"
+            value={deletePassword}
+            onChange={(event) => {
+              setDeletePassword(event.target.value);
+              setDeleteError(null);
+            }}
+            placeholder="Current password"
             disabled={busy === 'delete'}
           />
           <button
@@ -323,117 +439,7 @@ export default function Account() {
             {deleteError}
           </p>
         ) : null}
-
-      <section className="ui-section" aria-labelledby="account-actions-title">
-        <h2 className="ui-section-title" id="account-actions-title">
-          Actions
-        </h2>
-        <div className="ui-inline-form">
-          <button
-            type="button"
-            className="ui-btn ui-btn-outline"
-            onClick={signOutEverywhere}
-            disabled={busy === 'delete'}
-          >
-            {busy === 'delete' ? 'Signing out…' : 'Sign out everywhere'}
-          </button>
-          <button
-            type="button"
-            className="ui-btn ui-btn-outline"
-            onClick={exportData}
-            disabled={busy === 'delete'}
-          >
-            {busy === 'delete' ? 'Exporting…' : 'Export my data'}
-          </button>
-        </div>
-      </section>
-
-      <section className="ui-section" aria-labelledby="account-delete-title">
-        <h2 className="ui-section-title" id="account-delete-title">
-          Delete account
-        </h2>
-        <p className="ui-note">
-          This removes the account, its profile and every Mind chat with it. It cannot be undone.
-          Type {user?.email} to confirm, and enter your current password.
-        </p>
-        <div className="ui-inline-form">
-          <label className="sr-only" htmlFor="account-delete-password">
-            Current password
-          </label>
-          <input
-            id="account-delete-password"
-            type="password"
-            autoComplete="current-password"
-            value={deletePassword}
-            onChange={(event) => {
-              setDeletePassword(event.target.value);
-              setDeletePasswordMessage(null);
-            }}
-            placeholder="Current password"
-            aria-invalid={Boolean(deletePasswordMessage)}
-            aria-describedby={deletePasswordMessage ? 'account-delete-password-error' : undefined}
-            disabled={busy === 'delete'}
-          />
-          {deletePasswordMessage ? (
-            <p className="auth-error" id="account-delete-password-error" role="alert">
-              {deletePasswordMessage}
-            </p>
-          ) : null}
-        </div>
-        <div className="ui-inline-form">
-          <label className="sr-only" htmlFor="account-confirm">
-            Email
-          </label>
-          <input
-            id="account-confirm"
-            value={confirmEmail}
-            autoComplete="off"
-            onChange={(event) => setConfirmEmail(event.target.value)}
-            placeholder={user?.email || 'your email'}
-            aria-describedby={deleteError ? 'account-delete-error' : undefined}
-            disabled={busy === 'delete'}
-          />
-        </div>
-        <button
-          type="button"
-          className="ui-btn ui-btn-secondary"
-          onClick={verifyDeletePassword}
-          disabled={busy === 'delete'}
-        >
-          {busy === 'delete' ? 'Verifying…' : 'Verify & Delete'}
-        </button>
-        {deleteError ? (
-          <p className="auth-error" id="account-delete-error" role="alert">
-            {deleteError}
-          </p>
-        ) : null}
       </section>
     </div>
   );
 }
-
-const exportData = async () => {
-  setBusy('delete');
-  try {
-    const response = await fetch('/api/data-export', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${user?.access_token || ''}` },
-    });
-    if (!response.ok) {
-      const err = await response.json();
-      throw new Error(err.error || 'Data export failed');
-    }
-    const blob = await response.blob();
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'user-data-export.json';
-    a.click();
-    URL.revokeObjectURL(url);
-    setSaved('Data exported. JSON file downloaded.');
-  } catch (error) {
-    setDeleteError(error.message || 'Data export failed. Try again.');
-  } finally {
-    setBusy(null);
-  }
-};

@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import { backendEnabled, supabase, supabaseProjectHost } from '../backend/supabaseClient';
 import { BASENAME } from '../utils/basePath';
@@ -33,6 +33,7 @@ export const AUTH_ERROR = {
   RATE_LIMITED: 'rate_limited',
   NETWORK: 'network',
   PROVIDER_DISABLED: 'provider_disabled',
+  CURRENT_PASSWORD: 'current_password_wrong',
   UNKNOWN: 'unknown',
 };
 
@@ -147,6 +148,8 @@ export function AuthProvider({ children }) {
    * it yet. Until confirmation, the current email stays active.
    */
   const [pendingEmail, setPendingEmail] = useState(null);
+  // Read inside hydrate without making it a dependency of the auth listener.
+  const pendingEmailRef = useRef(null);
   useEffect(() => {
     if (!backendEnabled) return undefined;
     const controller = new AbortController();
@@ -225,16 +228,21 @@ export function AuthProvider({ children }) {
 
     // Scope every local key to this account before any screen reads one.
     setStorageNamespace(authUser.id);
-    // If there's a pending email change, use the new email once confirmed,
-    // otherwise use the confirmed email from Supabase.
-    const effectiveEmail = pendingEmail || authUser.email;
+    // A pending change is only a label: the address on the account is the one
+    // Supabase confirmed. Writing the new address here before confirmation
+    // would show a mailbox the user does not own yet, and marking the account
+    // unverified would lock them out of the app while they wait.
+    if (pendingEmailRef.current && authUser.email === pendingEmailRef.current) {
+      pendingEmailRef.current = null;
+      setPendingEmail(null);
+    }
     setUser({
       id: authUser.id,
-      email: effectiveEmail || null,
+      email: authUser.email || null,
       displayName,
       // Phone accounts are not supported, so an email confirmation is the only
       // proof of ownership this app accepts.
-      emailVerified: Boolean(pendingEmail ? pendingEmail.email_confirmed_at || pendingEmail.confirmed_at : authUser.email_confirmed_at || authUser.confirmed_at),
+      emailVerified: Boolean(authUser.email_confirmed_at || authUser.confirmed_at),
     });
     saveProfile(displayName);
   }, []);
@@ -332,8 +340,49 @@ export function AuthProvider({ children }) {
         throw new AuthError(AUTH_ERROR.UNKNOWN, 'Could not sign out. Try again.');
       }
     }
+    pendingEmailRef.current = null;
+    setPendingEmail(null);
     setStorageNamespace(null);
     setUser(null);
+  }, []);
+
+  /** Re-prove the signed-in password without changing anything. */
+  const verifyPassword = useCallback(
+    async (currentPassword) => {
+      if (!user) throw new AuthError(AUTH_ERROR.UNKNOWN, 'Sign in first.');
+      const { error } = await supabase.auth.signInWithPassword({
+        email: user.email,
+        password: currentPassword,
+      });
+      if (error) {
+        throw new AuthError(AUTH_ERROR.CURRENT_PASSWORD, 'Current password is wrong.');
+      }
+    },
+    [user]
+  );
+
+  /**
+   * Every row this account owns, as a JSON blob the browser downloads.
+   * The endpoint takes only the bearer token; it reads the user id from it.
+   */
+  const exportData = useCallback(async () => {
+    const session = await readSession();
+    if (!session?.access_token) {
+      throw new AuthError(AUTH_ERROR.UNKNOWN, 'Sign in again, then export.');
+    }
+    let response;
+    try {
+      response = await fetch(`${API_ROOT}/data-export`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${session.access_token}` },
+      });
+    } catch (error) {
+      throw new AuthError(AUTH_ERROR.NETWORK, 'Could not reach the server. Try again.');
+    }
+    if (!response.ok) {
+      throw new AuthError(AUTH_ERROR.UNKNOWN, 'The export could not be made. Try again.');
+    }
+    return response.blob();
   }, []);
   // signOut everywhere: supabase.auth.signOut({ scope: 'global' }) signs out
   // from all sessions. Pass { scope: 'global' } to sign out everywhere.
@@ -364,7 +413,7 @@ export function AuthProvider({ children }) {
         password: currentPassword,
       });
       if (verifyError) {
-        throw new AuthError(AUTH_ERROR.UNKNOWN, 'Current password is wrong.');
+        throw new AuthError(AUTH_ERROR.CURRENT_PASSWORD, 'Current password is wrong.');
       }
       const { error } = await supabase.auth.updateUser({ password });
       if (error) {
@@ -383,7 +432,7 @@ export function AuthProvider({ children }) {
         password: currentPassword,
       });
       if (verifyError) {
-        throw new AuthError(AUTH_ERROR.UNKNOWN, 'Current password is wrong.');
+        throw new AuthError(AUTH_ERROR.CURRENT_PASSWORD, 'Current password is wrong.');
       }
       const { error } = await supabase.auth.updateUser({ email });
       if (error) {
@@ -392,6 +441,7 @@ export function AuthProvider({ children }) {
       // Supabase sends a verification email to the new address; the old
       // session stays alive until the user confirms the new email.
       // Until confirmation, the current email stays active.
+      pendingEmailRef.current = email;
       setPendingEmail(email);
     },
     [user]
@@ -440,6 +490,8 @@ export function AuthProvider({ children }) {
     }
 
     await supabase.auth.signOut().catch(() => {});
+    pendingEmailRef.current = null;
+    setPendingEmail(null);
     setStorageNamespace(null);
     clearProfile();
     setUser(null);
@@ -463,6 +515,9 @@ export function AuthProvider({ children }) {
       updatePassword,
       updateDisplayName,
       updateEmail,
+      verifyPassword,
+      exportData,
+      pendingEmail,
       deleteAccount,
     }),
     [
@@ -480,6 +535,9 @@ export function AuthProvider({ children }) {
       updatePassword,
       updateDisplayName,
       updateEmail,
+      verifyPassword,
+      exportData,
+      pendingEmail,
       deleteAccount,
     ]
   );
