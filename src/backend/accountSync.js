@@ -58,6 +58,7 @@ const isMissingTable = (error) =>
   /does not exist|schema cache/i.test(error?.message || '');
 
 let syncUnavailable = false;
+let pulling = false;
 
 let currentUser = null;
 let retryIndex = 0;
@@ -224,6 +225,34 @@ const pushRow = async (item) => {
   }
 };
 
+/**
+ * One Min d conversation, retried like every other write.
+ *
+ * The transcript is already in localStorage, so a failed push used to vanish:
+ * the page said nothing and the account copy silently went stale. The outbox
+ * keeps the last version per Mind and sends it when the network answers.
+ */
+const pushMindChat = async (item, userId) => {
+  const slug = String(item.slug || '').slice(0, 80);
+  if (!slug || !Array.isArray(item.messages) || item.messages.length === 0) return;
+  const { error } = await supabase.from('mind_chats').upsert(
+    {
+      user_id: userId,
+      mind_slug: slug,
+      messages: item.messages.slice(-200),
+      updated_at: new Date().toISOString(),
+    },
+    { onConflict: 'user_id,mind_slug' }
+  );
+  if (!error) return;
+  // A project without the table is a setup fact, not a network failure.
+  if (isMissingTable(error)) {
+    syncUnavailable = true;
+    return;
+  }
+  throw error;
+};
+
 /* ------------------------------------------------------------------- pull --- */
 
 const serverToLocal = {
@@ -316,7 +345,8 @@ export async function flush() {
   const failed = [];
   for (const item of items) {
     try {
-      if (item.row) await pushRow(item);
+      if (item.table === 'mind_chats') await pushMindChat(item, currentUser.id);
+      else if (item.row) await pushRow(item);
       else await pushSnapshot(item.table, currentUser.id);
     } catch (error) {
       failed.push(item);
@@ -342,7 +372,9 @@ export const retryAccountSync = () => {
 /* ------------------------------------------------------------------- api --- */
 
 const handleWrite = (key) => {
-  if (!currentUser || syncUnavailable) return;
+  // A pull writes the server's rows into the cache; that is not an edit and
+  // must not be queued back to the server as one.
+  if (!currentUser || syncUnavailable || pulling) return;
   const table = KEY_TO_TABLE[key];
   if (!table) return;
   enqueue({ table });
@@ -370,6 +402,7 @@ export function startAccountSync(user) {
 export async function pullAll() {
   if (!backendEnabled || !currentUser || syncUnavailable) return;
   setState({ syncing: true });
+  pulling = true;
   const tables = [
     ['notes', noteRow, KEYS.TOPIC_NOTES],
     ['questions', questionRow, KEYS.QUESTION_DESK],
@@ -394,8 +427,30 @@ export async function pullAll() {
   } catch (error) {
     setState({ error: error.message || 'could not read your account' });
   } finally {
+    pulling = false;
     setState({ syncing: false });
   }
+}
+
+/**
+ * Queue the newest version of one Mind conversation.
+ *
+ * Keyed by slug, so two messages in a row leave one outbox entry rather than
+ * two, and a second tab replacing the same conversation cannot double-send it.
+ */
+export function queueMindChat(slug, messages) {
+  if (!backendEnabled || !currentUser || !slug) return;
+  if (!Array.isArray(messages) || messages.length === 0) return;
+  const items = readOutbox().filter(
+    (existing) => !(existing.table === 'mind_chats' && existing.slug === slug)
+  );
+  items.push({
+    table: 'mind_chats',
+    slug: String(slug).slice(0, 80),
+    messages: messages.slice(-200),
+  });
+  writeOutbox(items);
+  schedule(0);
 }
 
 /** A study session, written where it happened. Not part of the snapshot tables. */

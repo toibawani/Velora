@@ -1,6 +1,7 @@
 import { backendEnabled, supabase } from '../backend/supabaseClient';
 import { chatMessageSchema } from '../auth/schemas';
 import { isMissingTableError, logOnce, markTableMissing, tableMissing } from '../backend/dataSync';
+import { queueMindChat } from '../backend/accountSync';
 
 /**
  * One conversation per account per Mind, in mind_chats — with a local cache
@@ -129,9 +130,14 @@ export async function saveMindChat(slug, userId, messages) {
     if (isMissingTableError(error)) {
       markTableMissing('mind_chats');
       logOnce('mind_chats', '[minds] mind_chats table unavailable; history disabled.');
-    } else if (process.env.NODE_ENV !== 'production') {
+      return;
+    }
+    if (process.env.NODE_ENV !== 'production') {
       console.error('[minds] save failed', error);
     }
+    // The sentence on screen is already safe locally. The account copy is
+    // retried from the outbox instead of being dropped.
+    queueMindChat(slug, stored);
   }
 }
 

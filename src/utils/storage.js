@@ -92,8 +92,6 @@ export const KEYS = {
   // Registered here like every other key, even though it is session-scoped and
   // written by a module that runs before React mounts.
   CHUNK_RECOVERY: 'velora_chunk_recovery_at',
-  // Write queue for flaky networks. Pending writes kept here until confirmed.
-  WRITE_QUEUE: 'velora_write_queue',
 };
 
 /**
