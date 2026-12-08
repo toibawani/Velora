@@ -1,6 +1,7 @@
 import { supabase, backendEnabled } from './supabaseClient';
 import {
   KEYS,
+  getStorageNamespace,
   readValue,
   writeValue,
   setWriteListener,
@@ -13,6 +14,16 @@ import {
   progressRow,
   questionRow,
 } from '../auth/schemas';
+import {
+  clearLegacy,
+  mergeGames,
+  mergeMessages,
+  mergeNotes,
+  mergeProgress,
+  mergeQuestions,
+  mergeTasks,
+  scanLegacy,
+} from '../utils/legacyImport';
 
 /**
  * The account copy of what is on this device.
@@ -64,6 +75,10 @@ let currentUser = null;
 let retryIndex = 0;
 let timer = null;
 let flushing = false;
+// The pull that runs on sign-in replaces each cache from the server. An import
+// that merged before it finished would be overwritten a moment later, so the
+// import waits for this promise.
+let pullPromise = null;
 let state = { pending: 0, error: null, syncing: false, started: false };
 const listeners = new Set();
 
@@ -385,7 +400,7 @@ export function startAccountSync(user) {
   currentUser = user;
   setWriteListener(handleWrite);
   setState({ started: true, pending: readOutbox().length });
-  pullAll().catch(() => {});
+  pullPromise = pullAll().catch(() => {});
   flush();
   const onOnline = () => flush();
   if (typeof window !== 'undefined') window.addEventListener('online', onOnline);
@@ -471,19 +486,21 @@ export function recordServerSession(topicId, seconds) {
 
 /* ------------------------------------------------------------------ merge --- */
 
-const MERGE_TABLES = ['notes', 'questions', 'next_up', 'game_results', 'topic_progress'];
-
-const hasLocalData = () =>
-  localNotes().length > 0 ||
-  localQuestions().length > 0 ||
-  localTasks().length > 0 ||
-  Object.keys(localGames()).length > 0 ||
-  localProgress().length > 0;
-
-export const needsLocalMerge = (userId) => {
-  if (!userId || !hasLocalData()) return false;
-  const merged = readValue(KEYS.SYNC_MERGED, []);
-  return !(Array.isArray(merged) && merged.includes(userId));
+/**
+ * What this device holds from before accounts, for the prompt to show.
+ *
+ * Returns null when there is nothing to offer, or when this account has
+ * already been asked. Signing in sets the storage namespace, so the data is no
+ * longer reachable through ordinary reads: scanLegacy reads the unscoped keys
+ * directly and never writes.
+ */
+export const legacyImportFor = (userId) => {
+  if (!userId) return null;
+  const scan = scanLegacy();
+  if (!scan.available || scan.total === 0) return null;
+  const handled = readValue(KEYS.SYNC_MERGED, []);
+  if (Array.isArray(handled) && handled.includes(userId)) return null;
+  return scan;
 };
 
 export const markLocalMergeHandled = (userId) => {
@@ -492,15 +509,90 @@ export const markLocalMergeHandled = (userId) => {
   if (!list.includes(userId)) writeValue(KEYS.SYNC_MERGED, [...list, userId]);
 };
 
-export const mergeLocalIntoAccount = async (userId) => {
-  if (!backendEnabled || !userId) return;
-  for (const table of MERGE_TABLES) {
-    try {
-      await pushSnapshot(table, userId);
-    } catch (error) {
-      enqueue({ table });
+/**
+ * Move this device's older data into the account.
+ *
+ * Order matters and is the whole design:
+ *   1. merge into the account's local cache, which is what the screens read;
+ *   2. let the ordinary outbox push it (writing to a synced key queues its
+ *      table already, and a conversation is queued explicitly);
+ *   3. clear the old unscoped keys only once the outbox is empty and no write
+ *      failed. If anything is still waiting, the old copy stays exactly where it
+ *      is and the prompt says so.
+ *
+ * Every merge is a union keyed by the row's own identity, so running this twice
+ * cannot duplicate a note, a task, a game round or a conversation.
+ */
+export const importLegacyDevice = async (userId) => {
+  if (!userId) return { ok: false, imported: [], kept: false, reason: 'not signed in' };
+  // Without the account namespace, a merge would write to the same keys the
+  // import then clears. Refusing is the only safe answer: it means sign-in has
+  // not finished, and the prompt can try again in a moment.
+  if (getStorageNamespace() !== userId) {
+    return { ok: false, imported: [], kept: true, reason: 'not signed in yet' };
+  }
+  const scan = scanLegacy();
+  if (!scan.available || scan.total === 0) {
+    return { ok: true, imported: [], kept: false, reason: 'nothing to import' };
+  }
+
+  // Sign-in pulls the account copy into the cache. Merging before that settles
+  // would be undone by the pull, so wait for it.
+  if (pullPromise) await pullPromise;
+
+  const family = Object.fromEntries(scan.families.map((entry) => [entry.id, entry]));
+  const applied = [];
+
+  if (family.notes) {
+    writeValue(KEYS.TOPIC_NOTES, mergeNotes(readValue(KEYS.TOPIC_NOTES, []), family.notes.rows));
+    applied.push(family.notes);
+  }
+  if (family.questions) {
+    writeValue(KEYS.QUESTION_DESK, mergeQuestions(readValue(KEYS.QUESTION_DESK, []), family.questions.rows));
+    applied.push(family.questions);
+  }
+  if (family.next_up) {
+    writeValue(KEYS.TASKS, mergeTasks(readValue(KEYS.TASKS, []), family.next_up.rows));
+    applied.push(family.next_up);
+  }
+  if (family.progress) {
+    writeValue(KEYS.PROGRESS_EVENTS, mergeProgress(readValue(KEYS.PROGRESS_EVENTS, []), family.progress.rows));
+    applied.push(family.progress);
+  }
+  if (family.games) {
+    writeValue(KEYS.GAME_RESULTS, mergeGames(readValue(KEYS.GAME_RESULTS, {}), family.games.rows));
+    applied.push(family.games);
+  }
+  if (family.mind_chats) {
+    Object.entries(family.mind_chats.chats).forEach(([slug, messages]) => {
+      const key = `${KEYS.MIND_CHAT_PREFIX}${slug}`;
+      const merged = mergeMessages(readValue(key, []), messages);
+      writeValue(key, merged);
+      queueMindChat(slug, merged);
+    });
+    applied.push(family.mind_chats);
+  }
+
+  // flush() returns immediately when another flush is already running, so a
+  // single call can leave work queued. Give it a few short rounds to settle.
+  for (let attempt = 0; attempt < 3 && getAccountSyncState().pending > 0; attempt += 1) {
+    await flush();
+    if (getAccountSyncState().pending > 0) {
+      await new Promise((resolve) => setTimeout(resolve, 25));
     }
   }
-  markLocalMergeHandled(userId);
-  flush();
+  const state = getAccountSyncState();
+  const confirmed = state.pending === 0 && !state.error;
+  if (confirmed) {
+    clearLegacy(applied);
+    markLocalMergeHandled(userId);
+  }
+
+  return {
+    ok: confirmed,
+    imported: applied.map((entry) => ({ id: entry.id, label: entry.label, count: entry.count, unit: entry.unit })),
+    kept: !confirmed,
+    pending: state.pending,
+    error: state.error || null,
+  };
 };

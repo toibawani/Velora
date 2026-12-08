@@ -865,6 +865,30 @@ button.ui-row:hover {
   gap: var(--space-2);
 }
 
+.ui-dialog-list {
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.ui-dialog-list li {
+  padding: 2px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ui-dialog-list li:last-child {
+  border-bottom: 0;
+}
+
+.ui-dialog-note {
+  color: var(--text-tertiary);
+  font-size: 0.875rem;
+}
+
 .ui-sync {
   margin: 0;
   font-family: var(--font-sans);
