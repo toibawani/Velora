@@ -96,3 +96,33 @@ WRITING AND SOURCE RULES (apply to all content)
 - Minds: words not documented are labeled reconstruction in the UI. No fabricated quotes, ever.
 
 THEN: Q7 performance, Q8 full journey, Q9 merge rehearsal, backlog. Time-box each to one sitting. Don't start them until P2 has no S1/S2 open.
+
+NEXT ROUND — WHERE THIS STANDS (8 December 2026)
+
+Closed this round: D13 (real inventory), D18 (Minds cache namespace), D19/D20
+(pre-account import), D15 (glossary lookup), D21 (Coulomb friction), D22 (lesson
+practice links), D23 (fabricated and miscited quotations), D24 (Mind starters
+cut off at the top).
+
+1. D16 — 35 of 131 lessons carry no source. Tackle by field, biology first
+   (every biology lesson is unsourced). Each lesson gets at least two real
+   sources before it counts as done in the inventory.
+2. D17 — practice links exist for 8 lessons; the atlas still reports
+   `topicsWithSimulation: 0` of 572. Either extend the same table to the atlas
+   topics that genuinely have a simulation, or change the inventory metric to
+   count lesson-to-game links and say what it measures.
+3. Minds — the five dossiers are only structurally checked. Three are still
+   `verified=false` (written from memory). A fact-check pass over Darwin, Newton
+   and Plato, then `npm run evals:minds` offline per change, and a live pass only
+   with the owner's key. No sixth Mind until the five are verified: adding one
+   now would be more unverified prose, not more depth.
+4. Games — Concept Puzzle is the weakest of the five (a cloze test with no
+   teaching on a wrong answer). Rebuild it as a two-term discrimination task
+   with an explanation, or cut it. Then the quiz needs a "practise the ones you
+   missed" round.
+5. `npm run test:axe` is per-route-group manual; it takes about five minutes and
+   is not in CI. Move it into its own CI job so a regression cannot land
+   silently.
+6. C5 — fixture-backed real-Chrome tests for change email, change password,
+   resend confirmation, recovery link. Still not written.
+7. Q7–Q9 (performance, full journey, merge rehearsal) are untouched this round.

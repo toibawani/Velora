@@ -693,10 +693,12 @@ function MindChat({ mind, onBack }) {
             {historyState === 'ready' && messages.length === 0 && (
               <div className="minds-starters">
                 <p className="minds-starters-kicker">Begin anywhere</p>
+                {/* The epithet is already under the name at the top of the page.
+                    Repeating it here put the same long sentence twice on a phone
+                    screen, the second time in capitals by way of a shared style. */}
                 <p className="minds-starters-lead">
-                  {dossier?.epithet
-                    ? dossier.epithet
-                    : `Ask ${mind.name} something they would have had an opinion about.`}
+                  Ask anything {mind.name} would have had an opinion about. These are ways in, not a
+                  script.
                 </p>
                 {visibleOpeners.map((s) => (
                   <button key={s} type="button" className="minds-starter" onClick={() => send(s)}>

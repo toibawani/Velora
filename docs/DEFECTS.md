@@ -28,6 +28,11 @@ repetitive; S4 polish.
 | D19 | Account | S1 | The merge prompt never appeared: sign-in scopes storage to `velora_u<id>_…` before the prompt mounts, so `mergeLocalIntoAccount` read the empty namespaced keys and `needsLocalMerge` returned false. Pre-account notes and progress were unreachable | closed | 97ea5d9 |
 | D20 | Account | S2 | `src/utils/localStorageImport.js` read `velora.*` keys, which no part of the app writes (keys are `velora_*`), imported into tables that do not exist in this schema, and was called by nothing. Deleted; the import is now `importLegacyDevice` | closed | 97ea5d9 |
 
+| D21 | Simulations | S1 | The Newton simulation displayed friction as μN but accelerated the cart as if friction were 18% of the applied force, so the number beside the cart and its motion were different physics. Friction is now Coulomb friction, capped at the push, so a push under the static limit produces no acceleration | closed | 86bcaba |
+| D22 | Learn | S2 | The lesson-to-game section was hardcoded to one game and rendered only when an `onOpenGame` prop was passed, which no caller passed — it had never appeared in any lesson. Replaced by `src/content/practiceLinks.js` (8 lessons), rendered unconditionally and test-checked against the real game ids | closed | 86bcaba |
+| D23 | Minds | S1 | Three of five dossiers carried quotations that do not survive checking: a documented Darwin fake ("those who learned to collaborate and improvise", listed by the Darwin Correspondence Project as never said) sat in the quotable list, Plato's "grave mental disorder" was cited to Symposium 218a (Alcibiades on philosophy) and his "beginning of wisdom" to Theaetetus 155d, which says philosophy. Replaced with the real passages, fakes moved to the deny list, and `selectQuotes` now excludes any line whose own source calls itself uncertain | closed | b0b2da3 |
+| D24 | Minds | S3 | An empty Mind conversation opened scrolled to the bottom of its thread, so the first suggested question was cut in half above the fold on a phone | closed | 91427d1 |
+
 ## How the open items were found
 
 ```

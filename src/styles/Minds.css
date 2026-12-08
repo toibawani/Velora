@@ -271,14 +271,6 @@
 .minds-starters {
   padding: 24px 0 8px;
 }
-.minds-starters p {
-  margin: 0 0 14px;
-  font-family: var(--font-sans);
-  font-size: var(--text-12);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-  color: var(--ink-2);
-}
 
 .minds-starter {
   display: block;
