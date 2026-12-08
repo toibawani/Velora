@@ -70,9 +70,9 @@ const main = async () => {
 
   for (const field of fields) {
     await page.goto(`${url}${field.href}`, { waitUntil: 'domcontentloaded' });
-    await page.waitForSelector('.discipline-tiles a.discipline-tile, .topic-rows a.topic-row', { timeout: 20000 });
+    await page.waitForSelector('.discipline-list a.discipline-row, .topic-rows a.topic-row', { timeout: 20000 });
     const disciplines = await page.evaluate(() =>
-      [...document.querySelectorAll('.discipline-tiles a.discipline-tile')].map((row) => ({
+      [...document.querySelectorAll('.discipline-list a.discipline-row')].map((row) => ({
         href: row.getAttribute('href'),
         text: row.innerText.replace(/\n+/g, ' | ').trim(),
       }))

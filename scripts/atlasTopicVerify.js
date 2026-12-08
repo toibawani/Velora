@@ -75,7 +75,7 @@ const main = async () => {
     await page.waitForSelector('.topic-rows a.topic-row, .ui-empty-note', { timeout: 20000 }).catch(() => {});
     const fieldTitle = await page.$eval('main h1', (h1) => h1.textContent.trim()).catch(() => null);
     const disciplines = await page.evaluate(() =>
-      [...document.querySelectorAll('.discipline-tiles a.discipline-tile')].map((row) => ({
+      [...document.querySelectorAll('.discipline-list a.discipline-row')].map((row) => ({
         href: row.getAttribute('href'),
         text: row.innerText.replace(/\n+/g, ' | ').trim(),
       }))
