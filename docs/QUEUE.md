@@ -57,3 +57,42 @@ Hosted Supabase changes, repo or Vercel secrets, creating accounts, paid service
 
 REPORT FORMAT
 Under 80 lines. Raw command output for every gate, not your summary. Headings: "Done and proven" (command plus output), "Done but not proven", "Not done". Anything you didn't run is "not run". Never relabel a skip as a pass. End with the next queue item and at most 3 yes/no approvals.
+PRODUCT TRACK
+
+P1 - AUDIT THE RUNNING APP AND KEEP A LEDGER (commit before fixing anything)
+Create docs/DEFECTS.md: id, area, severity, evidence (command output or screenshot path), status, fix commit. Severity: S1 = broken, data loss, wrong facts, crash. S2 = misleading, inaccessible, dead end, console error. S3 = thin, generic, weak, repetitive. S4 = polish. Audit by using the built app in real Chrome at 360 and 1280, not by reading code.
+
+Learn / deep reads:
+- Read 12 deep reads fully (at least 3 per level, spread across fields). Score each: specific and accurate with sources, human voice, uncertainty marked, something to do, linked onward. List every failing one.
+- Build npm run graph:check, a script that verifies the content graph: every topic links to dictionary terms; every Mind appears in topics where relevant and every topic that names a person links to that Mind; every game and simulation belongs to a topic; every dictionary entry is used by at least one topic; no dead internal links; no duplicate titles; no orphans. Print counts of each failure. Add a Jest test that runs it.
+
+Games:
+- List every game: file, content size (levels or items), win/lose states, whether results persist to game_results. Script a real-Chrome playthrough of each at 360 and 1280 (start, finish, result saved). Look for dead ends, wrong scoring, unreachable states, no replay, repeated content, no keyboard path, small tap targets. Content under 20 items or levels is S3.
+
+Dictionary:
+- Count entries per letter and per field. Check each entry for: definition, plain-language explanation, example, origin or field, related terms, topics that use it, source. Test search: exact, prefix, one-letter typo, plural, accented characters, ranking sanity, empty state. Paste failures.
+
+Minds:
+- Run the existing evals offline (never --live) and paste per-Mind and per-group scores. Read 5 random dossiers end to end. Check for each Mind: sources, reconstruction labels where words aren't documented, era boundaries (no anachronisms), refusal to invent quotes. Compare group sizes across the 11 groups and name the thin ones. Check the eval set for adversarial coverage: asks for a quote, anachronism, breaking character, medical/legal/self-harm questions, and the figure's documented bigoted views (answer truthfully with context, no endorsement). Add the missing categories as offline cases.
+
+Cross-cutting:
+- First 60 seconds of a new user: where do they land, what do they do, what do they get? Command palette search quality. Streaks, next_up and progress accuracy signed in. Empty and error states. 360px on every page. Keyboard-only walk through Learn, Dictionary, one game, one Mind.
+
+If I put a "MY LIST" section under this prompt, enter every item in the ledger, rate it, and close it with a commit.
+
+P2 - FIX BY SEVERITY
+All S1, then all S2, then S3 by user value, S4 last. One commit per fix, referencing the ledger id, with a test where testable, and the ledger row updated with the hash. Don't start new features until S1 and S2 are at zero.
+
+P3 - BUILD (after S1/S2 are zero)
+- Content: bring the thinnest Mind groups up to at least the median group size. Then bring the thinnest field(s) and topics up to the median structure (same sections, same depth). Batches of at most 5 entries per commit, each with graph:check and evals output.
+- Games: for each game implement the top 3 improvements from your audit by user value, each with a test. Every game links to a topic and back.
+- Dictionary: fuzzy and typo-tolerant search with sane ranking, related-term links, "appears in" backlinks to topics, filled in thin letters. Tests for each.
+- Minds: conversation starters generated from each dossier, a clear reconstruction badge, replies that point back to dossier sections where retrieval exists, and an offline eval gate in CI that fails on regression against the committed baseline.
+- Learn: every deep read ends with where to go next (related read, dictionary terms, a Mind, a game or simulation). graph:check enforces it.
+
+WRITING AND SOURCE RULES (apply to all content)
+- Voice: plain, specific, human. Real names, dates, numbers. One concrete example or scene per read. No "delve", "tapestry", "journey", "in today's world", "it's important to note", "not just X but Y", filler openers, or tidy three-item rhythms. Vary sentence length. Leave an unresolved question where the topic really has one.
+- Sources: never invent a citation, quote, URL, page number or statistic. Cite only what you are certain exists (author, title, year), and fetch URLs to check them. Build npm run sources:check: every source needs author, title and year, and URLs are checked for HTTP status where network works, else marked unchecked. Anything unverifiable is marked uncertain in the UI. Fewer solid claims beat more shaky ones.
+- Minds: words not documented are labeled reconstruction in the UI. No fabricated quotes, ever.
+
+THEN: Q7 performance, Q8 full journey, Q9 merge rehearsal, backlog. Time-box each to one sitting. Don't start them until P2 has no S1/S2 open.
