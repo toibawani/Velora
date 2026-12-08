@@ -92,6 +92,13 @@ export const KEYS = {
   // Registered here like every other key, even though it is session-scoped and
   // written by a module that runs before React mounts.
   CHUNK_RECOVERY: 'velora_chunk_recovery_at',
+  // One Mind conversation per slug, and its rolling summary. These were the
+  // last keys written outside this registry (`velora.mindchat.<slug>`), which
+  // meant they were also the last keys that ignored the account namespace: on a
+  // shared browser the second account could read the first account's cached
+  // conversation. Registered and namespaced like everything else now.
+  MIND_CHAT_PREFIX: 'velora_mindchat_',
+  MIND_SUMMARY_PREFIX: 'velora_mindsummary_',
 };
 
 /**
@@ -173,7 +180,6 @@ const KEY_LABELS = {
   [KEYS.SYNC_OUTBOX]: 'Waiting to sync',
   [KEYS.SYNC_MERGED]: 'Accounts merged with this device',
   [KEYS.CHUNK_RECOVERY]: 'Last page refresh after an update',
-  [KEYS.WRITE_QUEUE]: 'Pending writes',
 };
 
 /**
@@ -191,6 +197,9 @@ export const describeStoredKey = (key) => {
   }
   if (key.startsWith(KEYS.DIALOGUE_PREFIX)) {
     return `Dialogue · ${key.slice(KEYS.DIALOGUE_PREFIX.length)}`;
+  }
+  if (key.startsWith(KEYS.MIND_CHAT_PREFIX)) {
+    return `Conversation · ${key.slice(KEYS.MIND_CHAT_PREFIX.length)}`;
   }
   if (key.startsWith(KEYS.PREFERENCE_PREFIX)) {
     return `Preference · ${key.slice(KEYS.PREFERENCE_PREFIX.length)}`;

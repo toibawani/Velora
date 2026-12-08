@@ -2,6 +2,14 @@ import { backendEnabled, supabase } from '../backend/supabaseClient';
 import { chatMessageSchema } from '../auth/schemas';
 import { isMissingTableError, logOnce, markTableMissing, tableMissing } from '../backend/dataSync';
 import { queueMindChat } from '../backend/accountSync';
+import {
+  KEYS,
+  getStorageNamespace,
+  listStoredKeys,
+  readValue,
+  removeValue,
+  writeValue,
+} from '../utils/storage';
 
 /**
  * One conversation per account per Mind, in mind_chats — with a local cache
@@ -24,16 +32,12 @@ import { queueMindChat } from '../backend/accountSync';
 export const MAX_STORED_MESSAGES = 200;
 export const MAX_SENT_TURNS = 20;
 
-const chatKey = (slug) => `velora.mindchat.${slug}`;
-const summaryKey = (slug) => `velora.mindsummary.${slug}`;
+const chatKey = (slug) => `${KEYS.MIND_CHAT_PREFIX}${slug}`;
+const summaryKey = (slug) => `${KEYS.MIND_SUMMARY_PREFIX}${slug}`;
 
-const canUseLocalStorage = () => {
-  try {
-    return typeof window !== 'undefined' && Boolean(window.localStorage);
-  } catch {
-    return false;
-  }
-};
+// Where conversations lived before they were registered keys. One unwrapped
+// JSON array per Mind, with no account namespace.
+const legacyChatKey = (slug) => `velora.mindchat.${slug}`;
 
 /** Only what belongs in the database: no pending placeholder, no React state. */
 const toStored = (messages) =>
@@ -61,21 +65,31 @@ const toRendered = (rows) => {
 /* --------------------------------------------------------------- local --- */
 
 function readLocal(slug) {
-  if (!canUseLocalStorage()) return [];
+  const stored = toRendered(readValue(chatKey(slug), []));
+  if (stored.length) return stored;
+
+  // A browser that has never signed in may still hold the old dot-keyed copy.
+  // A signed-in account must never read it: on a shared machine that is how one
+  // person's conversation shows up in another person's account.
+  if (getStorageNamespace()) return [];
+  let legacy = [];
   try {
-    return toRendered(JSON.parse(window.localStorage.getItem(chatKey(slug)) || '[]'));
+    legacy = toRendered(JSON.parse(window.localStorage.getItem(legacyChatKey(slug)) || '[]'));
   } catch {
     return [];
   }
+  if (legacy.length) {
+    // Copy it forward once so the next read is an ordinary namespaced read.
+    writeValue(chatKey(slug), legacy);
+    removeValue(legacyChatKey(slug));
+  }
+  return legacy;
 }
 
 function writeLocal(slug, messages) {
-  if (!canUseLocalStorage()) return;
-  try {
-    window.localStorage.setItem(chatKey(slug), JSON.stringify(toStored(messages)));
-  } catch {
-    // Quota or private mode. The account copy still exists; nothing to say.
-  }
+  // The account copy still exists when this fails, so a failed cache write is
+  // not worth a sentence on screen.
+  writeValue(chatKey(slug), toStored(messages));
 }
 
 /* ---------------------------------------------------------------- api --- */
@@ -142,13 +156,8 @@ export async function saveMindChat(slug, userId, messages) {
 }
 
 export async function clearMindChat(slug, userId) {
-  if (canUseLocalStorage()) {
-    try {
-      window.localStorage.removeItem(chatKey(slug));
-    } catch {
-      // Nothing to do.
-    }
-  }
+  removeValue(chatKey(slug));
+  removeValue(legacyChatKey(slug));
   if (!backendEnabled || !userId || tableMissing('mind_chats')) return;
   const { error } = await supabase.from('mind_chats').delete().eq('mind_slug', slug);
   if (error) {
@@ -167,11 +176,9 @@ export async function clearMindChat(slug, userId) {
  * a convenience shelf, not the conversation itself.
  */
 export async function listMindChats(userId) {
-  const localSlugs = canUseLocalStorage()
-    ? Object.keys(window.localStorage)
-        .filter((key) => key.startsWith('velora.mindchat.'))
-        .map((key) => key.replace('velora.mindchat.', ''))
-    : [];
+  const localSlugs = listStoredKeys()
+    .filter((key) => key.startsWith(KEYS.MIND_CHAT_PREFIX))
+    .map((key) => key.slice(KEYS.MIND_CHAT_PREFIX.length));
   const localEntries = localSlugs.map((slug) => {
     const messages = readLocal(slug);
     const last = messages[messages.length - 1];
@@ -219,20 +226,11 @@ export async function listMindChats(userId) {
 /* ------------------------------------------------------------- summary --- */
 
 export function loadSummary(slug) {
-  if (!canUseLocalStorage()) return '';
-  try {
-    return String(window.localStorage.getItem(summaryKey(slug)) || '').slice(0, 2000);
-  } catch {
-    return '';
-  }
+  return String(readValue(summaryKey(slug), '') || '').slice(0, 2000);
 }
 
 export function saveSummary(slug, summary) {
-  if (!canUseLocalStorage()) return;
-  try {
-    if (summary) window.localStorage.setItem(summaryKey(slug), summary.slice(0, 2000));
-    else window.localStorage.removeItem(summaryKey(slug));
-  } catch {
-    // It is a cache; a failure costs context, not the conversation.
-  }
+  // It is a cache; a failure costs context, not the conversation.
+  if (summary) writeValue(summaryKey(slug), summary.slice(0, 2000));
+  else removeValue(summaryKey(slug));
 }
