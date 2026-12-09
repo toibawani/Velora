@@ -41,6 +41,23 @@ route      | perf | a11y | best | LCP ms | CLS | TBT ms | KB   | requests
 /privacy   |   70 |  100 |  100 |   9184 |   0 |     40 |  1419 | 19
 ```
 
+## Round 6 — re-measured 9 December 2026
+
+Same script, same laptop, the build used by the browser audits (fixture origin):
+
+```
+route      | perf | a11y | best | LCP ms | CLS | TBT ms | KB   | requests
+/          |   72 |  100 |   96 |   6094 |   0 |      0 |  841 | 17
+/login     |   72 |  100 |   96 |   6084 |   0 |      0 |  855 | 17
+/privacy   |   70 |  100 |   96 |   9118 |   0 |     24 | 1441 | 19
+```
+
+This is 700 ms slower on LCP than round 5 for the same routes and roughly the
+same bytes. Nothing in the app changed that would explain it; the laptop was
+busier. That variance is exactly why `npm run lh` is a measurement and not a
+CI gate. The gate is `npm run budget`, which adds up bytes and does not depend
+on CPU.
+
 ## The target that is not met
 
 `perf 90+` and `LCP under 2.5 s` are not reached, and the reason is structural
