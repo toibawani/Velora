@@ -18,7 +18,7 @@ export default function MindsPage() {
 
   return (
     <Suspense fallback={<div className="ui-page"><Skeleton lines={4} label="Loading minds" /></div>}>
-      {slug && !mind ? (
+      {slug && (!mind || mind.verified === false) ? (
         <Navigate to="/minds" replace />
       ) : mind ? (
         <MindChat key={mind.slug} mind={mind} onBack={() => navigate('/minds')} />

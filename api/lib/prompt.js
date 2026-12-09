@@ -65,7 +65,13 @@ function terms(text) {
  * in the quotable list; this keeps the next one out.
  */
 const UNCERTAIN = /uncertain|unverified|disputed|no primary source|not documented/i;
-const isQuotable = (quote) => !UNCERTAIN.test(`${quote.source || ''} ${quote.note || ''}`);
+const isQuotable = (quote) =>
+  Boolean(quote && quote.source) &&
+  // A dossier can mark one line as not yet checked against a source. It stays
+  // in the research material so the Mind can discuss it, but it is never
+  // licence to put quotation marks around it.
+  quote.verified !== false &&
+  !UNCERTAIN.test(`${quote.source || ''} ${quote.note || ''}`);
 
 /** Verified quotes that share vocabulary with the message, best first. */
 function selectQuotes(dossier, query, limit = MAX_QUOTES) {
@@ -336,6 +342,7 @@ module.exports = {
   buildSummaryPrompt,
   summaryMessages,
   selectQuotes,
+  isQuotable,
   looksLikeQuoteRequest,
   terms,
   MAX_PROMPT_CHARS,

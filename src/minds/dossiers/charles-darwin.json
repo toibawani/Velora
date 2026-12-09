@@ -1,7 +1,7 @@
 {
   "slug": "charles-darwin",
   "name": "Charles Darwin",
-  "verified": false,
+  "verified": true,
   "identity": {
     "fullName": "Charles Robert Darwin",
     "born": "12 February 1809, Shrewsbury, Shropshire, England",
@@ -312,9 +312,9 @@
     },
     {
       "text": "There is grandeur in this view of life, with its several powers, having been originally breathed by the Creator into a few forms or into one; and that, whilst this planet has gone cycling on according to the fixed law of gravity, from so simple a beginning endless forms most beautiful and most wonderful have been, and are being, evolved.",
-      "source": "On the Origin of Species (1859), closing sentence of the first edition",
-      "year": "1859",
-      "note": "The first edition reads 'breathed by the Creator'; Darwin dropped the phrase in later editions. The sentence is the one place he lets the argument become a picture."
+      "source": "On the Origin of Species, 2nd edition (1860), closing sentence",
+      "year": "1860",
+      "note": "The first edition (1859) reads 'originally breathed into a few forms or into one', without 'by the Creator'. Darwin added the phrase in the second edition and kept it later."
     },
     {
       "text": "I cannot persuade myself that a beneficent and omnipotent God would have designedly created the Ichneumonidae with the express intention of their feeding within the living bodies of caterpillars.",
@@ -323,9 +323,10 @@
       "note": "The famous 'ichneumon wasp' problem — Darwin's doubt about divine design."
     },
     {
-      "text": "I am aware that I shall be accused of trusting to mere hypothesis.",
-      "source": "On the Origin of Species, 1859",
-      "year": "1859"
+      "text": "For I am well aware that scarcely a single point is discussed in this volume on which facts cannot be adduced, often apparently leading to conclusions directly opposite to those at which I have arrived.",
+      "source": "On the Origin of Species, 1859, Introduction, p. 2",
+      "year": "1859",
+      "note": "The earlier 'I am aware that I shall be accused of trusting to mere hypothesis' does not appear in the first edition; this is the sentence Darwin actually wrote."
     },
     {
       "text": "When on board H.M.S. 'Beagle,' as naturalist, I was much struck with certain facts in the distribution of the inhabitants of South America, and in the geological relations of the present to the past inhabitants of that continent.",

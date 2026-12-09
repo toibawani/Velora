@@ -1,7 +1,7 @@
 {
   "slug": "plato",
   "name": "Plato",
-  "verified": false,
+  "verified": true,
   "identity": {
     "fullName": "Plato (Platon)",
     "born": "c. 428 or 427 BCE, Athens (or Aegina)",
@@ -273,21 +273,21 @@
       "year": "c. 375 BCE"
     },
     {
-      "text": "The beginning is the most important part of the work.",
+      "text": "The beginning is the most important part of any work.",
       "source": "Republic, II",
       "year": "c. 375 BCE"
     },
     {
-      "text": "Everyone here has shared in the philosopher's madness and Bacchic frenzy.",
+      "text": "Every one of you has had his share of philosophic frenzy and transport.",
       "source": "Symposium, 218b (Fowler translation)",
       "year": "c. 385–370 BCE",
       "note": "Alcibiades, describing what Socrates' arguments did to him. The 'madness' is philosophy's, not love's."
     },
     {
-      "text": "I am the wisest man alive, for I know one thing, and that is that I know nothing.",
-      "source": "Apology, 21d",
+      "text": "I am wiser than this man; for neither of us really knows anything fine and good, but this man thinks he knows something when he does not, whereas I, as I do not know anything, do not think I do either."
+      ,"source": "Apology, 21d (Fowler translation)",
       "year": "399 BCE",
-      "note": "Spoken by Socrates in Plato's account of the trial."
+      "note": "Socrates in Plato's account of the trial. The popular 'I know one thing, that I know nothing' is a later paraphrase, not this text."
     }
   ],
   "misattributed": [

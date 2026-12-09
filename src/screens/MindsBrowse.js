@@ -93,7 +93,11 @@ function MindsBrowse({ onOpen, onExit }) {
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return MINDS.filter((mind) => {
+    // A dossier that has not been fact-checked does not go on the shelf. It can
+    // still be opened by a direct link until the roster matches, but the browse
+    // page never advertises it; the check script and graph test keep the two in
+    // step.
+    return MINDS.filter((mind) => mind.verified !== false).filter((mind) => {
       if (group === 'women' && !(mind.collections || []).includes(WOMEN_COLLECTION)) return false;
       if (group !== 'all' && group !== 'women' && !mind.groups.includes(group)) return false;
       if (!q) return true;

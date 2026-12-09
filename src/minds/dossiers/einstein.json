@@ -459,13 +459,13 @@
   "quotes": [
     {
       "text": "Imagination is more important than knowledge.",
-      "source": "Interview, Old Primera del Mar, Los Angeles, May 1929",
+      "source": "'What Life Means to Einstein', interview by George Sylvester Viereck, The Saturday Evening Post, 26 October 1929",
       "year": "1929",
       "note": "The full line continues: 'For knowledge is limited, whereas imagination embraces the entire world, stimulating progress, giving birth to evolution.'"
     },
     {
-      "text": "The important thing is not to stop questioning. Curiosity has its own reason for existing.",
-      "source": "Living Philosophers (1930)",
+      "text": "The important thing is not to stop questioning. Curiosity has its own reason for existence.",
+      "source": "LIFE, 2 May 1955, 'Death of a Genius', by William Miller",
       "year": "1930"
     },
     {
@@ -497,13 +497,13 @@
     },
     {
       "text": "We cannot despair of humanity, since we are ourselves human beings.",
-      "source": "'Letter to a friend of Peace', The World As I See It, 1935",
+      "source": "'Letter to a Friend of Peace', in The World As I See It (English edition 1935; German Mein Weltbild 1934)",
       "year": "1935"
     },
     {
       "text": "Let every man be respected as an individual and no man idolized.",
-      "source": "The World As I See It, 1935",
-      "year": "1935"
+      "source": "'The World As I See It', Forum and Century, 1931; collected in Living Philosophies (1931)",
+      "year": "1931"
     },
     {
       "text": "My religion consists of a humble admiration of the illimitable superior spirit who reveals himself in the slight details we are able to perceive with our frail and feeble minds.",
@@ -511,21 +511,21 @@
       "year": "1934"
     },
     {
-      "text": "Strive not to be a success, but rather to be of value.",
-      "source": "Address to students, Lincoln University, Pennsylvania, 1946",
-      "year": "1946",
-      "note": "Delivered at a historically Black university; part of his civil-rights engagement."
+      "text": "Try not to become a man of success, but rather try to become a man of value.",
+      "source": "LIFE, 2 May 1955, 'Death of a Genius', by William Miller",
+      "year": "1955",
+      "note": "The compressed form 'Strive not to be a success, but rather to be of value' is a later paraphrase, not the printed sentence."
     },
     {
       "text": "A hundred times every day I remind myself that my inner and outer life are based on the labors of other men, living and dead, and that I must exert myself in order to give in the same measure as I have received and am still receiving.",
-      "source": "'My Credo', 1933; collected in The World As I See It",
-      "year": "1933"
+      "source": "'The World As I See It', Forum and Century, 1931; collected in Living Philosophies (1931)",
+      "year": "1931"
     }
   ],
   "misattributed": [
     {
-      "text": "Try not to become a man of success, but rather try to become a man of value.",
-      "note": "The polished version of a sentiment he expressed; the exact wording is not in his papers. Closest verified form is the 1946 Lincoln University address."
+      "text": "Strive not to be a success, but rather to be of value.",
+      "note": "A compressed modern paraphrase of 'Try not to become a man of success, but rather try to become a man of value' (LIFE, 2 May 1955). Do not present the short form as his exact words."
     },
     {
       "text": "Insanity is doing the same thing over and over again and expecting different results.",

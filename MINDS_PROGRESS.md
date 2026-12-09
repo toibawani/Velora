@@ -33,11 +33,46 @@ Jane Goodall is marked `living` and must never get a dossier while she lives.
 
 | Mind | Words | Dossier verified | Live evals |
 |---|---|---|---|
-| einstein | ~6,600 | quotes sourced; see `minds-unverified.md` | not run — no local key |
-| plato | ~4,100 | quotes sourced; see `minds-unverified.md` | not run — no local key |
-| virginia-woolf | ~5,500 | quotes sourced; see `minds-unverified.md` | not run — no local key |
-| isaac-newton | ~4,400 | not fact-checked | not in the flagship eval suite |
-| charles-darwin | ~4,400 | not fact-checked | not in the flagship eval suite |
+| einstein | 6,666 | quotes checked against sources, 9 Dec 2026 | not run — no local key |
+| plato | 4,145 | quotes checked against sources, 9 Dec 2026 | not run — no local key |
+| virginia-woolf | 5,545 | quotes checked against sources, 9 Dec 2026 | not run — no local key |
+| isaac-newton | 4,488 | quotes checked against sources, 9 Dec 2026 | not in the flagship eval suite |
+| charles-darwin | 4,574 | quotes checked against sources, 9 Dec 2026 | not in the flagship eval suite |
+
+### Fact-check pass, 9 December 2026
+
+The five dossiers above were checked quote by quote. What changed:
+
+- **Darwin.** "I am aware that I shall be accused of trusting to mere
+  hypothesis" is not in the 1859 *Origin*; replaced with the Introduction
+  sentence he did write. "Breathed by the Creator" is 1860 (2nd edition), not
+  1859; the edition and note are corrected.
+- **Newton.** The seashore passage is Spence's *Anecdotes* (1730), via Brewster,
+  not Stukeley. "To explain all nature…" is a draft preface for the *Opticks*,
+  printed in Hall & Hall (1962), not Stukeley. The Hooke letter date now reads
+  1675/76.
+- **Plato.** "I know one thing, that I know nothing" is a later paraphrase;
+  replaced with the Fowler text of *Apology* 21d. The *Symposium* line now uses
+  Fowler's wording. *Republic* 377a reads "part of any work".
+- **Einstein.** Four citations were wrong or garbled: the 1929 interview is by
+  Viereck in the *Saturday Evening Post* (not Los Angeles); "not to stop
+  questioning" is *LIFE*, 2 May 1955; "of value" is *LIFE* 1955, not the 1946
+  Lincoln address; "a hundred times every day" is "The World As I See It"
+  (1931), not "My Credo" (1933).
+- **Woolf.** "No need to hurry…" is chapter 1, not 6. "Modern Fiction" was
+  published as "Modern Novels" (1919) and revised for *The Common Reader*
+  (1925). The last letter is headed only "Tuesday"; the 28 March date is when
+  it was found.
+
+After the pass, every dossier has `"verified": true`, and the roster carries the
+same flag. `src/content/graph.test.js` fails if any listed Mind is unverified;
+`MindsBrowse` hides an unverified dossier and `/minds/:slug` redirects.
+`api/lib/prompt.js` will not offer a quote for quotation marks unless it has a
+source and is not marked `verified: false`.
+
+The limit of this pass: quotations and their citations were checked against
+primary or scholarly texts. Dates and claims outside the quotation list were
+spot-checked, not audited line by line.
 
 The three flagships are Einstein (scientist), Plato (philosopher) and Woolf
 (writer). Newton and Darwin were already in the roster and were brought up to

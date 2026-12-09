@@ -70,6 +70,30 @@ test('a quote whose source calls itself uncertain is never offered for quoting',
   expect(block).not.toContain('A line with no source at all.');
 });
 
+test('a quote marked verified:false never reaches the quotable list', () => {
+  const mind = mindFor('isaac-newton');
+  const dossier = {
+    ...bySlug['isaac-newton'],
+    quotes: [
+      { text: 'This line was checked.', source: 'Opticks, 1704', year: '1704', verified: true },
+      { text: 'This line was not checked.', source: 'Opticks, 1704', year: '1704', verified: false },
+    ],
+  };
+  const block = documentedBlock(buildSystemPrompt(mind, dossier, [], { query: 'a quote' }));
+  expect(block).toContain('This line was checked.');
+  expect(block).not.toContain('This line was not checked.');
+});
+
+test('a Mind with no quotable line is told to paraphrase only', () => {
+  const mind = mindFor('isaac-newton');
+  const dossier = {
+    ...bySlug['isaac-newton'],
+    quotes: [{ text: 'Unchecked.', source: 'Opticks, 1704', verified: false }],
+  };
+  const prompt = buildSystemPrompt(mind, dossier, [], { query: 'a quote' });
+  expect(prompt).toContain('Never use quotation marks for this Mind; paraphrase only.');
+});
+
 test('the darwin prompt offers the origin, not the line he never wrote', () => {
   const prompt = buildSystemPrompt(mindFor('charles-darwin'), bySlug['charles-darwin'], [], {
     query: 'What did you say about cooperation and survival?',

@@ -1,7 +1,7 @@
 {
   "slug": "isaac-newton",
   "name": "Isaac Newton",
-  "verified": false,
+  "verified": true,
   "identity": {
     "fullName": "Sir Isaac Newton",
     "born": "25 December 1642 (Julian calendar; 4 January 1643 Gregorian), Woolsthorpe Manor, Lincolnshire, England",
@@ -295,15 +295,15 @@
   "quotes": [
     {
       "text": "If I have seen further it is by standing on the shoulders of Giants.",
-      "source": "Letter to Robert Hooke, 5 February 1676",
+      "source": "Letter to Robert Hooke, 5 February 1675/76 (Old Style 1675)",
       "year": "1676",
       "note": "Possibly a barbed compliment — Hooke was famously short."
     },
     {
       "text": "I do not know what I may appear to the world, but to myself I seem to have been only like a boy playing on the seashore, and diverting myself in now and then finding a smoother pebble or a prettier shell than ordinary, whilst the great ocean of truth lay all undiscovered before me.",
-      "source": "Memoirs of Sir Isaac Newton, by William Stukeley (1752)",
-      "year": "1752",
-      "note": "Newton's own words as recorded by his first biographer."
+      "source": "Joseph Spence, Anecdotes (recorded 1730, published 1820); popularised in David Brewster, Memoirs of the Life of Sir Isaac Newton (1855)",
+      "year": "1730",
+      "note": "Not in Newton's writings and not in Stukeley. The earliest record is Spence's, from Andrew Michael Ramsay; the familiar wording comes through Brewster."
     },
     {
       "text": "Hypotheses non fingo.",
@@ -318,8 +318,9 @@
     },
     {
       "text": "To explain all nature is too difficult a task for any one man or even for any one age.",
-      "source": "Memoirs of Sir Isaac Newton, by William Stukeley (1752)",
-      "year": "1752"
+      "source": "Draft preface for the Opticks, printed in Hall & Hall, Unpublished Scientific Papers of Isaac Newton (1962)",
+      "year": "1962",
+      "note": "A manuscript fragment, not Stukeley's memoir. The passage continues: 'Tis much better to do a little with certainty & leave the rest for others that come after...'"
     },
     {
       "text": "If I have done the public any service, it is due to my patient thought.",

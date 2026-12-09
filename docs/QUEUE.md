@@ -123,11 +123,17 @@ cut off at the top).
    `src/pages/GamePage.test.js` mounts the real `/practice/games/:gameId` route
    for every target and fails on "That game is not here". The practice table
    test now requires a lesson a reader can open, not a stub.
-3. Minds — the five dossiers are only structurally checked. Three are still
-   `verified=false` (written from memory). A fact-check pass over Darwin, Newton
-   and Plato, then `npm run evals:minds` offline per change, and a live pass only
-   with the owner's key. No sixth Mind until the five are verified: adding one
-   now would be more unverified prose, not more depth.
+3. Minds — fact-check the five dossiers. **DONE for quotations and citations** —
+   all five now `verified: true` with the roster carrying the same flag. Fixed:
+   a Darwin line not in the 1859 *Origin*, the 1860 "by the Creator" edition,
+   two Newton passages placed in Stukeley that are not there, a Plato paraphrase
+   presented as *Apology* 21d, four wrong Einstein citations, and two Woolf
+   chapter/date slips. `minds:check` passes with 0 warnings; offline evals pass
+   for all five. Unverified dossiers are hidden from browse, a direct link
+   redirects, and `graph.test.js` fails on any unverified Mind. Prompt quotation
+   rule now also excludes a line marked `verified: false`, with tests. **Not
+   done:** the live eval pass needs `ANTHROPIC_API_KEY`; claims outside the
+   quotation lists were spot-checked, not audited line by line.
 4. Games — Concept Puzzle is the weakest of the five (a cloze test with no
    teaching on a wrong answer). Rebuild it as a two-term discrimination task
    with an explanation, or cut it. Then the quiz needs a "practise the ones you

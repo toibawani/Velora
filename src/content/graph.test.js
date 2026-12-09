@@ -172,6 +172,19 @@ describe('the minds', () => {
     expect(broken).toEqual([]);
   });
 
+  test('no Mind goes on the shelf until its dossier is verified', () => {
+    // The browse page hides verified:false, and a direct link redirects. This is
+    // the test that fails when someone promotes a dossier from memory.
+    const unverified = [];
+    MINDS.forEach((mind) => {
+      const file = path.join(dossierDir, `${mind.slug}.json`);
+      if (!fs.existsSync(file)) return;
+      const dossier = JSON.parse(fs.readFileSync(file, 'utf8'));
+      if (dossier.verified !== true || mind.verified !== true) unverified.push(mind.slug);
+    });
+    expect(unverified).toEqual([]);
+  });
+
   test('slugs are unique and every Mind is in a group', () => {
     expect(duplicates(MINDS.map((mind) => mind.slug))).toEqual([]);
     const ungrouped = MINDS.filter((mind) => !mind.groups || mind.groups.length === 0).map(
