@@ -184,10 +184,22 @@ export const BIOLOGY_CURRICULUM = {
     ] },
 
     { id: 'genetics', title: 'Genetics', intro: 'How traits are passed from parents to offspring.', topics: [
-      { id: 'heredity', title: 'Heredity', kicker: 'The code passes from parent to child', minutes: 13 },
-      { id: 'mutations', title: 'Mutations', kicker: 'Changes in the DNA sequence', minutes: 13 },
-      { id: 'genetic-disorders', title: 'Genetic Disorders', kicker: 'When genes go wrong', minutes: 13 },
-      { id: 'genomics', title: 'Genomics', kicker: 'Reading the whole genome', minutes: 12 }
+      { id: 'heredity', title: 'Heredity', kicker: 'The code passes from parent to child', minutes: 13, sources: [
+          { label: 'Wikipedia, "Heredity" (transmission of traits from parents to offspring)', url: 'https://en.wikipedia.org/wiki/Heredity' },
+          { label: 'Wikipedia, "Genetics" (the study of heredity)', url: 'https://en.wikipedia.org/wiki/Genetics' }
+        ] },
+      { id: 'mutations', title: 'Mutations', kicker: 'Changes in the DNA sequence', minutes: 13, sources: [
+          { label: 'Wikipedia, "Mutation" (changes in the DNA sequence)', url: 'https://en.wikipedia.org/wiki/Mutation' },
+          { label: 'Wikipedia, "Mutagenesis" (how mutations arise)', url: 'https://en.wikipedia.org/wiki/Mutagenesis' }
+        ] },
+      { id: 'genetic-disorders', title: 'Genetic Disorders', kicker: 'When genes go wrong', minutes: 13, sources: [
+          { label: 'Wikipedia, "Genetic disorder" (disease caused by an abnormality in DNA)', url: 'https://en.wikipedia.org/wiki/Genetic_disorder' },
+          { label: 'Wikipedia, "Congenital disorder" (conditions present from birth)', url: 'https://en.wikipedia.org/wiki/Congenital_disorder' }
+        ] },
+      { id: 'genomics', title: 'Genomics', kicker: 'Reading the whole genome', minutes: 12, sources: [
+          { label: 'Wikipedia, "Genomics" (study of whole genomes)', url: 'https://en.wikipedia.org/wiki/Genomics' },
+          { label: 'Wikipedia, "Genome" (the complete set of DNA)', url: 'https://en.wikipedia.org/wiki/Genome' }
+        ] }
     ] },
     { id: 'microbiology', title: 'Microbiology', intro: 'The study of microscopic organisms.', topics: [
       { id: 'bacteria', title: 'Bacteria', kicker: 'Single-celled organisms without a nucleus', minutes: 13 },
