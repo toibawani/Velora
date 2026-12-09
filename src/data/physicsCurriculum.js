@@ -928,5 +928,31 @@ export const PHYSICS_CURRICULUM = {
         ]
       }]
     },
+    { id: 'neutron-stars', title: 'Neutron Stars', intro: 'The densest objects you can see, and the beacons that sweep the sky.', topics: [{
+        id: 'neutron-stars', title: 'Neutron Stars', kicker: 'A sun compressed to a city', minutes: 15,
+        story: 'A neutron star is what remains when a massive star explodes as a supernova and its core collapses. The core, originally about the size of the Sun, is crushed to a sphere roughly 20 kilometres across, about the size of a city. The matter is so dense that a teaspoon of it weighs billions of tonnes. Neutron stars spin, emit beams of radiation, and sometimes collide, producing gravitational waves and the heavy elements that make planets and life possible.',
+        sections: [
+          { heading: 'How they form', body: 'When a star between about 8 and 25 solar masses exhausts its nuclear fuel, its iron core collapses. The collapse halts when neutrons are packed as tightly as quantum mechanics allows, forming a degenerate neutron fluid. The outer layers bounce off this core and explode as a supernova. What remains is a neutron star, with a mass between about 1.1 and 2.3 solar masses squeezed into a radius of roughly 11 kilometres. The birth is violent: the star emits more energy in seconds than the Sun will in its entire lifetime.' },
+          { heading: 'Structure', body: 'A neutron star has layers. The outer crust is a lattice of neutron-rich nuclei and free electrons, about a kilometre thick. Below it is a superfluid of neutrons that flows without friction. The core may contain exotic matter, perhaps hyperons or deconfined quarks, though no one knows for certain. The surface gravity is about 2 x 10^12 times Earth\'s, strong enough to bend light and to crush any atom into its nuclei. The magnetic field can be a trillion times stronger than Earth\'s.' },
+          { heading: 'Pulsars', body: 'Many neutron stars spin rapidly, some hundreds of times per second, and emit beams of radio waves from their magnetic poles. When a beam sweeps past Earth we detect a pulse, like a lighthouse. These pulsars are the most precise clocks in the universe: their periods are stable to better than one part in a trillion. The first pulsar, discovered in 1967 by Jocelyn Bell Burnell, was briefly nicknamed LGM-1 for Little Green Men, because no one could explain the regularity.' },
+          { heading: 'Glitches and starquakes', body: 'Pulsars occasionally speed up suddenly in events called glitches, thought to be caused by the superfluid core transferring angular momentum to the crust. The crust can crack in starquakes, releasing bursts of X-rays. These small events reveal the interior structure that no telescope can image directly. The largest glitches change the spin period by one part in a million, still tiny but measurable.' },
+          { heading: 'Mergers and heavy elements', body: 'When two neutron stars spiral together and merge, they produce a kilonova, an explosion powered by the radioactive decay of freshly synthesised heavy elements. The 2017 merger GW170817, detected in gravitational waves and light, confirmed that neutron star collisions create most of the gold and platinum in the universe. {{supernova}} is the birth; the merger is the death that seeds the cosmos with the elements needed for planets and life.' },
+          { heading: 'The one idea', body: 'A neutron star is the compressed core of a dead massive star, spinning and beaming radiation, and its collisions forge the heaviest elements. It is a laboratory for physics under conditions impossible to reproduce on Earth. {{spacetime}} is curved so strongly around it that light can orbit, and the surface redshift is measurable.' },
+          { heading: 'Worked example', body: 'The Crab Pulsar, at the heart of the Crab Nebula, spins 30 times per second and is slowing down. The energy it loses powers the nebula\'s glow. It is about 1,000 years old, the remnant of a supernova recorded by Chinese and Arab astronomers in 1054. Its mass is about 1.4 solar masses in a sphere 20 kilometres across.' },
+          { heading: 'Common mistake', body: 'People think neutron stars are made of neutrons like a solid ball. They are not: the crust is a crystal of nuclei, and the interior is a superfluid. The name describes the dominant particle, not the structure, which is more like a giant atomic nucleus with layers.' },
+          { heading: 'Difficult words', body: 'Neutron star: the collapsed core of a massive star. Pulsar: a spinning neutron star that emits beams. Kilonova: the explosion when two neutron stars merge. Superfluid: a fluid that flows without friction.' },
+          { heading: 'Remember it', body: 'Neutron stars are city-sized, city-mass objects that spin and beam. Three checks: (1) How big is a neutron star? (2) What powers a pulsar\'s beam? (3) Explain to a friend how neutron star mergers create gold.' },
+          { heading: 'Go deeper', body: 'Follow with black holes for the next stage of collapse, general relativity for the curved spacetime around them, and gravitational waves for how we detect their mergers.' }
+        ],
+        connections: ['Black holes are the more massive remnants.', 'General relativity describes the extreme gravity.', 'Gravitational waves reveal their mergers.'],
+        uncertainty: 'The equation of state of neutron star matter is unknown: we do not know what happens at the centre, or whether quarks deconfine. The maximum mass a neutron star can support is measured but not explained from first principles.',
+        career: 'Pulsar timing, gravitational-wave astronomy, and the nuclear physics of dense matter.',
+        sources: [
+          { label: 'Wikipedia, \"Neutron star\"', url: 'https://en.wikipedia.org/wiki/Neutron_star' },
+          { label: 'Wikipedia, \"Pulsar\"', url: 'https://en.wikipedia.org/wiki/Pulsar' },
+          { label: 'Wikipedia, \"GW170817\"', url: 'https://en.wikipedia.org/wiki/GW170817' }
+        ]
+      }]
+    },
   ]
 };
