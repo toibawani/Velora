@@ -17,15 +17,21 @@ beforeEach(() => {
   localStorage.clear();
 });
 
-const open = () => render(
+const openSubject = (subject) => render(
   <Learn
     setScreen={jest.fn()}
-    selectedSubject="physics"
+    selectedSubject={subject}
     setSelectedSubject={jest.fn()}
     initialView="overview"
     setInitialView={jest.fn()}
   />,
 );
+
+const open = () => openSubject('physics');
+
+// Physics has no planned stubs, so its readable count is its topic count. The
+// biology module below is the case where those two numbers differ.
+const readable = (module) => module.topics.filter((topic) => topic.sections?.length > 0).length;
 
 test('a subject nobody has opened claims no progress', () => {
   open();
@@ -41,14 +47,14 @@ test('a module is only started once the learner has time on one of its topics', 
 
   open();
 
-  expect(screen.getByText(`1 of ${moduleOne.topics.length} topics logged`)).toBeInTheDocument();
+  expect(screen.getByText(`1 of ${readable(moduleOne)} topics logged`)).toBeInTheDocument();
 });
 
 test('progress counts the topics logged, not a fixed zero', () => {
   moduleOne.topics.slice(0, 2).forEach((topic) => recordStudySession(topic.title, 5, 'physics'));
 
   open();
-  const expected = `${Math.round((2 / moduleOne.topics.length) * 100)}%`;
+  const expected = `${Math.round((2 / readable(moduleOne)) * 100)}%`;
 
   // Several percentages can be on this screen; the progress readout is the one
   // carrying the progress class, selected as part of the text query.

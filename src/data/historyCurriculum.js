@@ -69,7 +69,7 @@ export const HISTORY_CURRICULUM = {
           { label: 'Wikipedia, Indus Valley Civilisation. Reference. Used for the chronology, the site inventory and the script corpus. Accessed 2 December 2026.', url: 'https://en.wikipedia.org/wiki/Indus_Valley_Civilisation' },
           { label: 'Wikipedia, Harappa. Reference. Used for the 1856 railway quarrying and the 1921 excavation. Accessed 2 December 2026.', url: 'https://en.wikipedia.org/wiki/Harappa' },
           { label: 'Archaeological Survey of India. National heritage body. Used for the excavated sites and their conservation status. Accessed 2 December 2026.', url: 'https://asi.nic.in/' },
-          { label: 'National Museum, New Delhi. Collection. Used for Harappan objects, seals and weights. Accessed 2 December 2026.', url: 'https://www.nationalmuseumindia.gov.in/' },
+          { label: 'Wikipedia, National Museum, New Delhi. Collection. Used for Harappan objects, seals and weights. Accessed 2 December 2026.', url: 'https://en.wikipedia.org/wiki/National_Museum,_New_Delhi' },
           { label: 'University of Chicago, Oriental Institute. Research collection. Used for the comparative archaeology of early cities. Accessed 2 December 2026.', url: 'https://oi.uchicago.edu/' }
         ]
       },

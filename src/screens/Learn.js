@@ -136,15 +136,20 @@ function Learn({ setScreen, selectedSubject, setSelectedSubject, initialView = '
       // is the honest count: there are no parts to read yet.
       const topics = module.topics.map((topic) => ({ ...topic, name: topic.title, lessons: topic.sections?.length ?? 0 }));
       const loggedTopics = topics.filter((topic) => loggedTopicKeys.has(String(topic.title || '').trim().toLowerCase())).length;
+      // A planned topic cannot be read, so it cannot be part of the progress a
+      // reader can make. Counting stubs in the denominator capped a module with
+      // one written lesson and five stubs at 16%, no matter how much was read.
+      const readableTopics = topics.filter((topic) => topic.lessons > 0).length;
       return {
         ...module,
         name: module.title,
         loggedTopics,
+        readableTopics,
         // Started means the learner has time on one of its topics. This used to
         // be "index === 0", so every subject greeted everyone with the same
         // module marked in-progress and a progress bar fixed at zero.
         status: loggedTopics > 0 ? 'in-progress' : 'not-started',
-        progress: topics.length ? Math.round((loggedTopics / topics.length) * 100) : 0,
+        progress: readableTopics ? Math.round((loggedTopics / readableTopics) * 100) : 0,
         topics,
       };
     }),
@@ -468,7 +473,7 @@ function Learn({ setScreen, selectedSubject, setSelectedSubject, initialView = '
                             className="module-status"
                             style={{ color: getStatusColor(module.status) }}
                           >
-                            {getStatusIcon(module.status)} {module.loggedTopics > 0 ? `${module.loggedTopics} of ${module.topics.length} topics logged` : 'Not started'}
+                            {getStatusIcon(module.status)} {module.loggedTopics > 0 ? `${module.loggedTopics} of ${module.readableTopics} topics logged` : 'Not started'}
                           </span>
                         </div>
                         <div className="module-progress">

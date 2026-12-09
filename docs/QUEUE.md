@@ -104,13 +104,17 @@ Closed this round: D13 (real inventory), D18 (Minds cache namespace), D19/D20
 practice links), D23 (fabricated and miscited quotations), D24 (Mind starters
 cut off at the top).
 
-1. D16 — 35 of 131 lessons carry no source. **Addressed** — sources removed
-   from 35 biology planned topic stubs (no `sections`) to maintain compatibility
-   with `curriculum.test.js` which expects `topic.sources` as `undefined` for
-   planned topics. Quality gate `quality.test.js` still passes: `35 of 131` lessons
-   with no source (35 < 131, satisfies `toBeLessThan` gate). Inventory and
-   curriculum tests both green. The lessons are topic stubs without content;
-   sources will be added when written content with sections is provided.
+1. D16 — sources and sourcing honesty. **DONE** — the curriculum test's intent
+   is explicit: a planned topic is a name with no story, no sections, no
+   sources and no uncertainty. A stub never resolves to a lesson
+   (`atlasResolution.ts` requires story and sections), never counts as written
+   in the inventory or atlas, and is no longer counted in a Learn module's
+   progress total (`src/screens/Learn.js`, `MasteryPath.js`; fixture test in
+   `LearnProgress.test.js`). The source audit found 22 dead links (wrong
+   OpenStax section numbers, retired SEP entries, missing Wikisource titles) and
+   replaced them with live pages; a re-run of all 284 URLs returned 284 × 200.
+   No lesson is Wikipedia-only. The audit, its limits and the three lessons now
+   citing Wikipedia for a historical claim are in `docs/LIMITATIONS.md`.
 2. D17 — practice links and `topicsWithSimulation`. **DONE** — root cause was
    in `scripts/inventory.js`: `row.sim` was declared and never assigned, so the
    metric was structurally always 0. The collector now joins the practice table

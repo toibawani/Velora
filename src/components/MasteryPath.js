@@ -63,11 +63,16 @@ function MasteryPath({ subject, selectedSubject }) {
   if (!subject) return null;
 
   const modules = Array.isArray(subject.modules) ? subject.modules : [];
+  // A planned topic has no sections and cannot be read. Leaving it in the
+  // denominator makes a subject look less finished than it is, and no amount of
+  // reading can ever move that number.
   const topics = modules.flatMap((module) =>
-    (module.topics || []).map((topic) => ({
-      module: module.name,
-      title: topicTitle(topic),
-    }))
+    (module.topics || [])
+      .filter((topic) => Array.isArray(topic.sections) && topic.sections.length > 0)
+      .map((topic) => ({
+        module: module.name,
+        title: topicTitle(topic),
+      }))
   ).filter((topic) => topic.title);
 
   const done = topics.filter((topic) => read.has(topic.title.toLowerCase())).length;

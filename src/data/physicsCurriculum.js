@@ -173,7 +173,7 @@ export const PHYSICS_CURRICULUM = {
         ], connections: ['Temperature is the scale heat is measured against.', 'The laws of thermodynamics set the rules for where heat can go.', 'Heat engines are machines for turning heat flow into work.'], uncertainty: 'At the atomic scale the everyday word "hot" shades into a precise statistical definition of temperature tied to the motion of particles, and connecting the classical and microscopic pictures took most of the nineteenth century.', career: 'Heating and cooling engineers, insulation and materials scientists, climate modellers, and anyone designing a spacecraft that must shed waste heat with no air to carry it away.',
         sources: [
           { label: 'OpenStax College Physics 2e, 14.1 Heat', url: 'https://openstax.org/books/college-physics-2e/pages/14-1-heat' },
-          { label: 'Rumford, "An Experimental Enquiry Concerning the Source of the Heat which is Excited by Friction" (1798)', url: 'https://en.wikisource.org/wiki/An_Experimental_Enquiry_Concerning_the_Source_of_the_Heat_which_is_Excited_by_Friction' },
+          { label: 'Wikipedia, "Benjamin Thompson" (the 1798 friction experiment that weighed against caloric)', url: 'https://en.wikipedia.org/wiki/Benjamin_Thompson' },
           { label: 'Wikipedia, "Caloric theory" (the fluid heat was once thought to be)', url: 'https://en.wikipedia.org/wiki/Caloric_theory' }
         ]
       },
@@ -201,7 +201,7 @@ export const PHYSICS_CURRICULUM = {
         ], connections: ['Entropy is the quantity the second law constrains.', 'Heat engines are limited by the first and second laws together.', 'Statistical mechanics explains the laws as the behaviour of huge numbers of atoms.'], uncertainty: 'The laws are empirical. They hold without known exception, but their ultimate origin lies in statistics and in the particular low-entropy starting condition of the early universe, which is still an open question rather than a settled fact.', career: 'Power station design, refrigeration and heat-pump engineering, chemical process design, and the physics of engines of every kind.',
         sources: [
           { label: 'OpenStax College Physics 2e, 15.1 The First Law of Thermodynamics', url: 'https://openstax.org/books/college-physics-2e/pages/15-1-the-first-law-of-thermodynamics' },
-          { label: 'Clausius, "On the Moving Force of Heat" (1850)', url: 'https://en.wikisource.org/wiki/On_the_Moving_Force_of_Heat' },
+          { label: 'Wikipedia, "Rudolf Clausius" (the 1850 statement of the second law)', url: 'https://en.wikipedia.org/wiki/Rudolf_Clausius' },
           { label: 'Wikipedia, "Third law of thermodynamics" (Nernst, 1906-1912)', url: 'https://en.wikipedia.org/wiki/Third_law_of_thermodynamics' }
         ]
       },
@@ -215,7 +215,7 @@ export const PHYSICS_CURRICULUM = {
         ], connections: ['The second law is the rule entropy obeys.', 'Heat engines are limited because entropy cannot be destroyed.', 'Black holes turn out to carry entropy proportional to their surface area.'], uncertainty: 'Why the early universe started in such a low-entropy state is not explained by thermodynamics itself, and connecting the growth of entropy to the felt arrow of time remains an active question in cosmology and philosophy of physics.', career: 'The entropy concept is used across statistical mechanics, information theory, cryptography, and the study of black holes, where it led to the holographic principle.',
         sources: [
           { label: 'OpenStax College Physics 2e, 15.6 Entropy and the Second Law of Thermodynamics', url: 'https://openstax.org/books/college-physics-2e/pages/15-6-entropy-and-the-second-law-of-thermodynamics-disorder-and-the-unavailability-of-energy' },
-          { label: 'Clausius, "On a Modified Form of the Second Fundamental Theorem" (1865, the term "entropy")', url: 'https://en.wikisource.org/wiki/On_a_Modified_Form_of_the_Second_Fundamental_Theorem_in_the_Mechanical_Theory_of_Heat' },
+          { label: 'Wikipedia, "Entropy" (Clausius named the quantity in 1865)', url: 'https://en.wikipedia.org/wiki/Entropy' },
           { label: 'Wikipedia, "Ludwig Boltzmann" (S = k log W)', url: 'https://en.wikipedia.org/wiki/Ludwig_Boltzmann' },
           { label: 'Landauer, "Irreversibility and Heat Generation in the Computing Process" (1961)', url: 'https://en.wikipedia.org/wiki/Landauer%27s_principle' }
         ]
@@ -230,7 +230,7 @@ export const PHYSICS_CURRICULUM = {
         ], connections: ['The laws of thermodynamics set the ceiling on any engine.', 'Entropy is what forces an engine to dump waste heat.', 'Efficiency is a fight over temperature, not a war on friction.'], uncertainty: 'Real engines fall short of the Carnot ideal for many detailed reasons, and squeezing closer to it is limited by materials that survive higher temperatures and by the cost and safety of very cold sinks.', career: 'Power generation, automotive and aerospace engineering, refrigeration and HVAC design, and the thermodynamics behind every machine that burns something to move something.',
         sources: [
           { label: 'OpenStax College Physics 2e, 15.3 Heat Engines and Their Efficiency', url: 'https://openstax.org/books/college-physics-2e/pages/15-3-introduction-to-the-second-law-of-thermodynamics-heat-engines-and-their-efficiency' },
-          { label: 'Carnot, "Reflections on the Motive Power of Fire" (1824)', url: 'https://en.wikisource.org/wiki/Reflections_on_the_Motive_Power_of_Fire' },
+          { label: 'Carnot, "Reflections on the Motive Power of Heat" (1824)', url: 'https://en.wikisource.org/wiki/Reflections_on_the_Motive_Power_of_Heat' },
           { label: 'OpenStax College Physics 2e, 15.4 Carnot’s Perfect Heat Engine', url: 'https://openstax.org/books/college-physics-2e/pages/15-4-carnots-perfect-heat-engine-the-second-law-of-thermodynamics-restated' }
         ]
       }

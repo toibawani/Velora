@@ -189,7 +189,7 @@ export const CHEMISTRY_CURRICULUM = {
           { heading: "Waste and recycling", body: "Most commodity plastics are not biodegradable, and their accumulation is a genuine problem. Mechanical recycling reprocesses clean material; chemical recycling breaks polymers back to monomers. The economics usually favour virgin material, which is the real barrier, not the chemistry." }
         ], connections: ["Functional groups determine how monomers join.", "Materials chemistry studies the resulting properties.", "Biochemistry studies the natural polymers."], uncertainty: "Whether biodegradable plastics can match the performance and cost of conventional ones at scale is still being worked out, and the answer varies by application.", career: "Polymer science, materials engineering, and sustainable materials.",
         sources: [
-          { label: "OpenStax Chemistry 2e, 20.5 Polymers, Plastics, and Rubber", url: "https://openstax.org/books/chemistry-2e/pages/20-5-polymers-plastics-and-rubber" },
+          { label: "OpenStax Biology 2e, 3.1 Synthesis of Biological Macromolecules", url: "https://openstax.org/books/biology-2e/pages/3-1-synthesis-of-biological-macromolecules" },
           { label: "Wikipedia, \"Polymer\"", url: "https://en.wikipedia.org/wiki/Polymer" }
         ]
       },
@@ -202,7 +202,7 @@ export const CHEMISTRY_CURRICULUM = {
           { heading: "Lipids", body: "Lipids are not polymers. They include fats, oils, phospholipids and steroids. Fats store energy; phospholipids form the membranes that define cells; steroids such as cholesterol and the sex hormones are signalling molecules. Their common feature is insolubility in water." }
         ], connections: ["Biochemistry studies these molecules in the cell.", "Functional groups explain their reactivity.", "Proteins and nucleic acids are polymers."], uncertainty: "How the first biomolecules formed from simple chemistry on the early Earth is still open, and several plausible routes compete.", career: "Biochemistry, drug discovery, and biotechnology.",
         sources: [
-          { label: "OpenStax Biology 2e, 3.2 Biological Molecules", url: "https://openstax.org/books/biology-2e/pages/3-2-biological-molecules" },
+          { label: "OpenStax Biology 2e, 3.1 Synthesis of Biological Macromolecules", url: "https://openstax.org/books/biology-2e/pages/3-1-synthesis-of-biological-macromolecules" },
           { label: "Wikipedia, \"Biomolecule\"", url: "https://en.wikipedia.org/wiki/Biomolecule" }
         ]
       }
@@ -217,7 +217,7 @@ export const CHEMISTRY_CURRICULUM = {
           { heading: "Gaps and anomalies", body: "Hydrogen sits above both lithium and fluorine because it resembles each in some ways. The lanthanides and actinides are pulled out to keep the table narrow. Superheavy elements beyond 118 have been synthesised but decay in milliseconds, and their chemistry is extrapolated." }
         ], connections: ["Atomic structure explains the table.", "Metals and non-metals are the two halves of it.", "Coordination chemistry uses the transition metals."], uncertainty: "Whether the table has a single best form is disputed; different layouts emphasise different patterns, and the IUPAC 1-to-18 numbering is a compromise rather than a discovery.", career: "Inorganic chemistry, materials science, and education.",
         sources: [
-          { label: "OpenStax Chemistry 2e, 6.1 The Periodic Table", url: "https://openstax.org/books/chemistry-2e/pages/6-1-the-periodic-table" },
+          { label: "OpenStax Chemistry 2e, 2.5 The Periodic Table", url: "https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table" },
           { label: "Wikipedia, \"Periodic table\"", url: "https://en.wikipedia.org/wiki/Periodic_table" }
         ]
       },
@@ -230,7 +230,7 @@ export const CHEMISTRY_CURRICULUM = {
           { heading: "Corrosion", body: "Iron rusts when it oxidises in the presence of water and oxygen, a reaction that costs billions a year. Galvanising coats iron with zinc, which corrodes preferentially. Stainless steel adds chromium, which forms a protective oxide layer." }
         ], connections: ["Non-metals are the other half of the table.", "Coordination chemistry uses metal ions as centres.", "Electrochemistry is how metals are extracted and corroded."], uncertainty: "The line between metal and non-metal is not sharp: some elements near the staircase, such as silicon and arsenic, are semiconductors with intermediate properties.", career: "Metallurgy, materials engineering, and corrosion science.",
         sources: [
-          { label: "OpenStax Chemistry 2e, 6.4 Electronic Structure of Atoms", url: "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms" },
+          { label: "OpenStax Chemistry 2e, 6.4 Electronic Structure of Atoms (Electron Configurations)", url: "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations" },
           { label: "Wikipedia, \"Metal\"", url: "https://en.wikipedia.org/wiki/Metal" }
         ]
       },
@@ -243,7 +243,7 @@ export const CHEMISTRY_CURRICULUM = {
           { heading: "Hydrogen", body: "Hydrogen is a non-metal that sits alone at the top of the table. It is the lightest element, the most abundant in the universe, and a fuel whose combustion yields only water. It is usually stored and transported as a gas, which is the main practical difficulty." }
         ], connections: ["Metals are the complement.", "Periodic trends explain the reactivity.", "Environmental chemistry tracks non-metal cycles."], uncertainty: "How best to classify the metalloids, and whether hydrogen should be placed above lithium or fluorine, is unsettled convention.", career: "Industrial gases, semiconductors, and environmental chemistry.",
         sources: [
-          { label: "OpenStax Chemistry 2e, 7.6 Occurrence, Preparation, and Properties of Halogens", url: "https://openstax.org/books/chemistry-2e/pages/7-6-occurrence-preparation-and-properties-of-halogens" },
+          { label: "OpenStax Chemistry 2e, 18.1 Periodicity", url: "https://openstax.org/books/chemistry-2e/pages/18-1-periodicity" },
           { label: "Wikipedia, \"Nonmetal\"", url: "https://en.wikipedia.org/wiki/Nonmetal" }
         ]
       },
@@ -270,7 +270,7 @@ export const CHEMISTRY_CURRICULUM = {
         ], connections: ["Non-metals and metals make up minerals.", "Materials chemistry studies their uses.", "Environmental chemistry tracks mining impacts."], uncertainty: "The exact number of mineral species depends on how variants are counted, and new minerals are still being described.", career: "Geology, mining engineering, and materials science.",
         sources: [
           { label: "Wikipedia, \"Mineral\"", url: "https://en.wikipedia.org/wiki/Mineral" },
-          { label: "Mindat mineral database", url: "https://www.mindat.org" }
+          { label: 'Geology.com, "Minerals" database', url: 'https://geology.com/minerals/' }
         ]
       }
     ] },
@@ -284,7 +284,7 @@ export const CHEMISTRY_CURRICULUM = {
           { heading: "Sampling and preparation", body: "The result is only as good as the sample. A sample must be representative, and it usually must be dissolved, filtered or extracted before analysis. Contamination and loss during preparation are the largest sources of error in most analyses." }
         ], connections: ["Spectroscopy and chromatography are the instrumental methods.", "Chemical equilibrium underlies titrations.", "Environmental chemistry depends on analysis."], uncertainty: "How to validate a method for a new matrix, and how to estimate uncertainty honestly, are ongoing practical problems rather than solved ones.", career: "Analytical chemistry, quality control, and forensic science.",
         sources: [
-          { label: "OpenStax Chemistry 2e, 4.6 Quantitative Chemical Analysis", url: "https://openstax.org/books/chemistry-2e/pages/4-6-quantitative-chemical-analysis" },
+          { label: "OpenStax Chemistry 2e, 4.5 Quantitative Chemical Analysis", url: "https://openstax.org/books/chemistry-2e/pages/4-5-quantitative-chemical-analysis" },
           { label: "Wikipedia, \"Analytical chemistry\"", url: "https://en.wikipedia.org/wiki/Analytical_chemistry" }
         ]
       },
@@ -297,7 +297,7 @@ export const CHEMISTRY_CURRICULUM = {
           { heading: "Mass spectrometry", body: "Mass spectrometry ionises molecules and measures their mass-to-charge ratio. The molecular ion gives the molecular mass; fragmentation gives structural clues. Coupled to chromatography it can identify compounds in complex mixtures at trace levels." }
         ], connections: ["Chemical analysis uses these methods.", "Chromatography separates before spectroscopy identifies.", "Quantum mechanics explains the transitions."], uncertainty: "Interpreting spectra still requires judgement, and automated structure elucidation is good but not yet reliable for novel compounds.", career: "Analytical chemistry, pharmaceutical research, and forensic science.",
         sources: [
-          { label: "OpenStax Chemistry 2e, 7.1 Electromagnetic Energy", url: "https://openstax.org/books/chemistry-2e/pages/7-1-electromagnetic-energy" },
+          { label: "OpenStax Chemistry 2e, 6.1 Electromagnetic Energy", url: "https://openstax.org/books/chemistry-2e/pages/6-1-electromagnetic-energy" },
           { label: "Wikipedia, \"Spectroscopy\"", url: "https://en.wikipedia.org/wiki/Spectroscopy" }
         ]
       },
@@ -310,7 +310,7 @@ export const CHEMISTRY_CURRICULUM = {
           { heading: "Applications", body: "Chromatography is used in drug testing, food safety, environmental monitoring and forensic analysis. It can detect parts per billion of a pesticide in water. The separation is the easy part; sample preparation is usually the bottleneck." }
         ], connections: ["Spectroscopy identifies what chromatography separates.", "Chemical analysis needs both.", "Environmental chemistry uses both routinely."], uncertainty: "Method development is still largely empirical: predicting retention from first principles is possible in simple cases but not for complex mixtures.", career: "Analytical chemistry, pharmaceutical quality control, and forensics.",
         sources: [
-          { label: "OpenStax Chemistry 2e, 12.3 Chromatography", url: "https://openstax.org/books/chemistry-2e/pages/12-3-chromatography" },
+          { label: "OpenStax Chemistry 2e, 10.2 Properties of Liquids (capillary action and thin-layer chromatography)", url: "https://openstax.org/books/chemistry-2e/pages/10-2-properties-of-liquids" },
           { label: "Wikipedia, \"Chromatography\"", url: "https://en.wikipedia.org/wiki/Chromatography" }
         ]
       }
@@ -338,7 +338,7 @@ export const CHEMISTRY_CURRICULUM = {
           { heading: "Other roles", body: "Carbohydrates attached to proteins and lipids form glycoproteins and glycolipids, which are involved in cell recognition and signalling. Blood groups are determined by the sugar attached to a lipid on red blood cells." }
         ], connections: ["Biomolecules includes carbohydrates.", "Metabolism breaks them down for energy.", "Enzymes digest them."], uncertainty: "The role of dietary fibre and of specific sugars in metabolic disease is still being worked out, and advice has changed more than once.", career: "Nutrition, food science, and biochemistry.",
         sources: [
-          { label: "OpenStax Biology 2e, 3.3 Carbohydrates", url: "https://openstax.org/books/biology-2e/pages/3-3-carbohydrates" },
+          { label: "OpenStax Biology 2e, 3.2 Carbohydrates", url: "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates" },
           { label: "Wikipedia, \"Carbohydrate\"", url: "https://en.wikipedia.org/wiki/Carbohydrate" }
         ]
       },
@@ -351,7 +351,7 @@ export const CHEMISTRY_CURRICULUM = {
           { heading: "Health", body: "The relationship between dietary fat and cardiovascular disease is more complicated than the simple story of saturated versus unsaturated. Trans fats, produced by partial hydrogenation, are clearly harmful and have been largely phased out." }
         ], connections: ["Membranes are made of phospholipids.", "Metabolism stores energy as fat.", "Steroids are signalling molecules."], uncertainty: "The optimal dietary fat composition for long-term health is still debated, and recommendations have shifted as evidence has accumulated.", career: "Nutrition, lipidomics, and drug delivery.",
         sources: [
-          { label: "OpenStax Biology 2e, 3.5 Lipids", url: "https://openstax.org/books/biology-2e/pages/3-5-lipids" },
+          { label: "OpenStax Biology 2e, 3.3 Lipids", url: "https://openstax.org/books/biology-2e/pages/3-3-lipids" },
           { label: "Wikipedia, \"Lipid\"", url: "https://en.wikipedia.org/wiki/Lipid" }
         ]
       },
@@ -364,7 +364,7 @@ export const CHEMISTRY_CURRICULUM = {
           { heading: "Cofactors", body: "Many enzymes need a cofactor: a metal ion or a coenzyme derived from a vitamin. Without the cofactor the enzyme is inactive. This is why vitamin deficiencies produce disease even when the protein is present." }
         ], connections: ["Proteins are the enzymes.", "Metabolism is the network they catalyse.", "Inhibition is how drugs work."], uncertainty: "How enzymes achieve their enormous rate enhancements is still not fully understood in every case; quantum tunnelling and dynamics both play a role.", career: "Biochemistry, drug design, and industrial biotechnology.",
         sources: [
-          { label: "OpenStax Biology 2e, 6.4 Enzymes", url: "https://openstax.org/books/biology-2e/pages/6-4-enzymes" },
+          { label: "OpenStax Biology 2e, 6.5 Enzymes", url: "https://openstax.org/books/biology-2e/pages/6-5-enzymes" },
           { label: "Wikipedia, \"Enzyme\"", url: "https://en.wikipedia.org/wiki/Enzyme" }
         ]
       },
@@ -390,7 +390,7 @@ export const CHEMISTRY_CURRICULUM = {
           { heading: "Regulation", body: "Metabolism is regulated by enzyme activity, by compartmentalisation and by hormones. Insulin promotes storage; glucagon promotes mobilisation. The balance between the two maintains blood glucose within a narrow range." }
         ], connections: ["Enzymes catalyse every step.", "Carbohydrates and lipids are the fuels.", "Proteins provide the enzymes."], uncertainty: "How metabolism is organised at the level of the whole organism, including the microbiome's contribution, is still being mapped.", career: "Biochemistry, medicine, and nutrition science.",
         sources: [
-          { label: "OpenStax Biology 2e, 7.1 Energy and Metabolism", url: "https://openstax.org/books/biology-2e/pages/7-1-energy-and-metabolism" },
+          { label: "OpenStax Biology 2e, 6.1 Energy and Metabolism", url: "https://openstax.org/books/biology-2e/pages/6-1-energy-and-metabolism" },
           { label: "Wikipedia, \"Metabolism\"", url: "https://en.wikipedia.org/wiki/Metabolism" }
         ]
       }
@@ -466,7 +466,7 @@ export const CHEMISTRY_CURRICULUM = {
         ], connections: ["Quantum mechanics is the theory.", "Molecular mechanics is the fast approximation.", "Drug discovery uses both."], uncertainty: "Predicting reaction rates and excited states accurately is still hard, and the choice of method affects the answer.", career: "Computational chemistry, drug discovery, and materials design.",
         sources: [
           { label: "Wikipedia, \"Computational chemistry\"", url: "https://en.wikipedia.org/wiki/Computational_chemistry" },
-          { label: "OpenStax Chemistry 2e, 8.1 Quantum Theory and Atomic Structure", url: "https://openstax.org/books/chemistry-2e/pages/8-1-quantum-theory-and-atomic-structure" }
+          { label: "OpenStax Chemistry 2e, 8.4 Molecular Orbital Theory", url: "https://openstax.org/books/chemistry-2e/pages/8-4-molecular-orbital-theory" }
         ]
       }
     ] },
@@ -481,7 +481,7 @@ export const CHEMISTRY_CURRICULUM = {
         ], connections: ["Organic chemistry provides the synthesis.", "Biochemistry provides the targets.", "Pharmacology tests the result."], uncertainty: "How to predict ADMET properties and clinical success from structure is still poor; most candidates fail in trials for reasons not visible in the lab.", career: "Medicinal chemistry, drug discovery, and pharmaceutical research.",
         sources: [
           { label: "Wikipedia, \"Medicinal chemistry\"", url: "https://en.wikipedia.org/wiki/Medicinal_chemistry" },
-          { label: "OpenStax Chemistry 2e, 20.4 Amines", url: "https://openstax.org/books/chemistry-2e/pages/20-4-amines" }
+          { label: "OpenStax Chemistry 2e, 20.4 Amines and Amides", url: "https://openstax.org/books/chemistry-2e/pages/20-4-amines-and-amides" }
         ]
       }
     ] }
