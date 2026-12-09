@@ -15,7 +15,6 @@ import ConceptScrabble from '../games/ConceptScrabble';
 import QuantumQuiz from '../games/QuantumQuiz';
 import DefinitionDuel from '../games/DefinitionDuel';
 import KnowledgeChain from '../games/KnowledgeChain';
-import WordPuzzle from '../games/WordPuzzle';
 import RelativityLab from '../components/RelativityLab';
 import BrainGames, { BRAIN_GAMES } from '../components/BrainGames';
 import PhysicsSimulations, { PHYSICS_SIMULATIONS } from '../components/PhysicsSimulations';
@@ -25,7 +24,6 @@ import PhysicsSimulations, { PHYSICS_SIMULATIONS } from '../components/PhysicsSi
 // while the deck held fourteen.
 import { QUIZ_QUESTIONS } from '../games/QuantumQuiz';
 import { DUEL_PAIRS } from '../games/DefinitionDuel';
-import { PUZZLES } from '../games/WordPuzzle';
 import { SCRABBLE_LEVELS } from '../games/ConceptScrabble';
 import { CHAINS } from '../games/KnowledgeChain';
 import { getAnalyticsData } from '../utils/analyticsStorage';
@@ -99,17 +97,6 @@ export const CLASSIC_GAMES = [
     itemUnit: 'definitions',
   },
   {
-    id: 'puzzle',
-    name: 'Concept Puzzle',
-    type: 'puzzle',
-    description: 'Fill in the missing term in a definition',
-    icon: Puzzle,
-    color: '--text-tertiary',
-    difficulty: 'Easy',
-    itemCount: PUZZLES.length,
-    itemUnit: 'puzzles',
-  },
-  {
     id: 'relativity',
     name: 'Relativity Lab',
     type: 'simulation',
@@ -140,7 +127,7 @@ export const TOTAL_GAMES =
  * this figure and no one has to remember to edit a sentence.
  */
 export const TOTAL_PROMPTS =
-  QUIZ_QUESTIONS.length + CHAINS.length + PUZZLES.length + DUEL_PAIRS.length + SCRABBLE_LEVELS.length;
+  QUIZ_QUESTIONS.length + CHAINS.length + DUEL_PAIRS.length + SCRABBLE_LEVELS.length;
 
 /**
  * GameHub
@@ -314,7 +301,6 @@ function GameHub({ setScreen, initialTab = 'classic', initialGame = null, onGame
       quiz: <QuantumQuiz onBack={() => setSelectedGame(null)} />,
       duel: <DefinitionDuel onBack={() => setSelectedGame(null)} />,
       chain: <KnowledgeChain onBack={() => setSelectedGame(null)} />,
-      puzzle: <WordPuzzle onBack={() => setSelectedGame(null)} />,
       relativity: <RelativityLab onBack={() => setSelectedGame(null)} />,
     };
 
@@ -359,7 +345,7 @@ function GameHub({ setScreen, initialTab = 'classic', initialGame = null, onGame
             onClick={() => { setHubTab('classic'); setSelectedGame(null); }}
             style={{ padding: '6px 16px', fontSize: '0.85rem' }}
           >
-            <Puzzle size={14} aria-hidden="true" style={{ verticalAlign: '-2px', marginRight: 6 }} /> Concept Puzzles
+            <Puzzle size={14} aria-hidden="true" style={{ verticalAlign: '-2px', marginRight: 6 }} /> Concept Games
           </button>
         </div>
         <p
@@ -367,7 +353,7 @@ function GameHub({ setScreen, initialTab = 'classic', initialGame = null, onGame
           style={{ flexBasis: '100%', margin: '10px 0 0', fontSize: '0.82rem', color: 'var(--text-tertiary)' }}
         >
           {TOTAL_GAMES} games and {TOTAL_SIMULATIONS} simulations, holding {TOTAL_PROMPTS}{' '}
-          questions, chains, terms and puzzles between them. Counted from the lists on this screen.
+          questions, chains and terms between them. Counted from the lists on this screen.
         </p>
         {isFeatureEnabled('flowStateGame') && hubTab === 'classic' && (
           <div className="flow-mode-switch">

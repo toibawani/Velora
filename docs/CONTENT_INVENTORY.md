@@ -24,7 +24,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Empty (no read) | 441 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
-| Games | 5 + 3 brain games |
+| Games | 4 + 3 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
 | Inline glossary links, resolved / total | 150 / 150 |

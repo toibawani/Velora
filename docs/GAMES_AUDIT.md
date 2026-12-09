@@ -63,16 +63,15 @@ the component tests instead (each named below).
 - **Playthrough:** 60 interactions, end screen reached (time expired as
   designed), stored.
 
-### 5. Concept Puzzle — the weakest game
+### 5. Concept Puzzle — cut, 9 December 2026
 
-- **Teaches:** one missing word in a definition.
+- **Taught:** one missing word in a definition.
 - **Loop:** fill the blank, next.
-- **Why it works:** it does not, much. It is a cloze test with no feedback loop
-  beyond right or wrong, and the answer is often guessable from grammar.
-- **Weak:** no hint, no teaching on a wrong answer, no difficulty. This is the
-  one to rebuild: a better version asks the reader to choose between two
-  plausible terms and explains the difference, which is the actual confusion the
-  dictionary exists to resolve.
+- **Verdict:** it was a cloze test. The answer was often guessable from grammar,
+  and a wrong answer got "Not that word" with no explanation. Rebuilding it as a
+  two-term discrimination task needs a written explanation for every sentence;
+  none exists, so the game was removed rather than dressed up. The files, card,
+  route, playthrough entry and roadmap line are gone. Five games remain.
 
 ### 6. Brain games (three tabs) — inconsistent
 
@@ -102,7 +101,6 @@ them saves progress, which is right: there is nothing to finish.
 3. Definition Duel — the timer and the hint are honest.
 4. Concept Scrabble — good mechanic, rack does too much of the work.
 5. Brain games — two strong tabs, one that is a timer rather than a game.
-6. Concept Puzzle — rebuild or cut.
 
 ## What was changed this round
 

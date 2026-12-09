@@ -3,7 +3,6 @@ import { render, screen, fireEvent, within, cleanup } from '@testing-library/rea
 import GameHub, { CLASSIC_GAMES } from './Games';
 import { QUIZ_QUESTIONS } from '../games/QuantumQuiz';
 import { DUEL_PAIRS } from '../games/DefinitionDuel';
-import { PUZZLES } from '../games/WordPuzzle';
 import { SCRABBLE_LEVELS } from '../games/ConceptScrabble';
 import { CHAINS } from '../games/KnowledgeChain';
 import { recordGameResult } from '../utils/gameResults';
@@ -127,7 +126,7 @@ describe('the difficulty filter', () => {
 
   test('the grid holds every game until a difficulty is chosen', () => {
     render(<GameHub setScreen={() => {}} />);
-    expect(screen.getAllByTestId('game-card')).toHaveLength(6);
+    expect(screen.getAllByTestId('game-card')).toHaveLength(CLASSIC_GAMES.length);
   });
 
   test('choosing a difficulty leaves only the games marked with it', () => {
@@ -140,7 +139,7 @@ describe('the difficulty filter', () => {
     cards.forEach((card) => {
       expect(within(card).getByTestId('game-difficulty')).toHaveTextContent('Easy');
     });
-    expect(cards.length).toBeLessThan(6);
+    expect(cards.length).toBeLessThan(CLASSIC_GAMES.length);
   });
 
   test('every difficulty on a card is offered as a filter', () => {
@@ -157,13 +156,13 @@ describe('the difficulty filter', () => {
     render(<GameHub setScreen={() => {}} />);
     fireEvent.click(screen.getByRole('button', { name: /^Easy/ }));
     fireEvent.click(screen.getByRole('button', { name: /^All/ }));
-    expect(screen.getAllByTestId('game-card')).toHaveLength(6);
+    expect(screen.getAllByTestId('game-card')).toHaveLength(5);
   });
 
   test('the filter says how many games each difficulty holds', () => {
     render(<GameHub setScreen={() => {}} />);
     const all = screen.getByRole('button', { name: /^All/ });
-    expect(all).toHaveTextContent('6');
+    expect(all).toHaveTextContent('5');
   });
 });
 
@@ -176,7 +175,7 @@ describe('how much there is to do, counted from the decks', () => {
   test('every classic game that has a deck says how big it is', () => {
     render(<GameHub setScreen={() => {}} />);
 
-    ['Concept Check', 'Knowledge Chain', 'Concept Scrabble', 'Definition Duel', 'Concept Puzzle'].forEach(
+    ['Concept Check', 'Knowledge Chain', 'Concept Scrabble', 'Definition Duel'].forEach(
       (name) => {
         const card = screen
           .getAllByTestId('game-card')
@@ -192,7 +191,6 @@ describe('how much there is to do, counted from the decks', () => {
     const byId = Object.fromEntries(CLASSIC_GAMES.map((game) => [game.id, game]));
     expect(byId.quiz.itemCount).toBe(QUIZ_QUESTIONS.length);
     expect(byId.duel.itemCount).toBe(DUEL_PAIRS.length);
-    expect(byId.puzzle.itemCount).toBe(PUZZLES.length);
     expect(byId.scrabble.itemCount).toBe(SCRABBLE_LEVELS.length);
     expect(byId.chain.itemCount).toBe(CHAINS.length);
   });
@@ -221,10 +219,10 @@ describe('what each game has actually produced', () => {
   });
 
   test('a finished round puts its best score on the card that owns it', () => {
-    recordGameResult('puzzle', { score: 1200, max: 1600 });
+    recordGameResult('scrabble', { score: 1200, max: 1600 });
     render(<GameHub setScreen={() => {}} />);
 
-    const card = cardFor('Concept Puzzle');
+    const card = cardFor('Concept Scrabble');
     expect(within(card).getByTestId('game-best')).toHaveTextContent('Best 1200 of 1600');
     // And only there: a score that showed up on another card would be a score
     // attributed to a game that did not earn it.
@@ -303,10 +301,10 @@ describe('what each game has actually produced', () => {
 
   test('the offer follows the newest round, not the first one recorded', () => {
     recordGameResult('quiz', { score: 90, max: 140 });
-    recordGameResult('puzzle', { score: 20, max: 100 });
+    recordGameResult('duel', { score: 20, max: 100 });
     render(<GameHub setScreen={() => {}} />);
 
-    expect(screen.getByTestId('games-resume')).toHaveTextContent('Concept Puzzle');
+    expect(screen.getByTestId('games-resume')).toHaveTextContent('Definition Duel');
   });
 
   test('the offer opens the game it names', () => {
@@ -337,7 +335,7 @@ describe('what each game has actually produced', () => {
       /new best/i,
     );
     // Only on the game that earned it.
-    expect(within(cardFor('Concept Puzzle')).queryByTestId('game-best-new')).toBeNull();
+    expect(within(cardFor('Concept Scrabble')).queryByTestId('game-best-new')).toBeNull();
   });
 
   test('a worse round leaves the badge off, because nothing was beaten', () => {
@@ -385,24 +383,24 @@ describe('filtering by what has been played', () => {
     recordGameResult('quiz', { score: 10, max: 140 });
     render(<GameHub setScreen={() => {}} />);
 
-    expect(cards()).toHaveLength(6);
-    expect(within(screen.getByRole('group', { name: /by progress/i })).getByRole('button', { name: /^Any/ })).toHaveTextContent('6');
+    expect(cards()).toHaveLength(5);
+    expect(within(screen.getByRole('group', { name: /by progress/i })).getByRole('button', { name: /^Any/ })).toHaveTextContent('5');
   });
 
   test('Not yet leaves only the games with no record', () => {
     recordGameResult('quiz', { score: 10, max: 140 });
-    recordGameResult('puzzle', { score: 20, max: 100 });
+    recordGameResult('duel', { score: 20, max: 100 });
     render(<GameHub setScreen={() => {}} />);
 
     filter('Not yet');
 
-    expect(cards()).toHaveLength(4);
+    expect(cards()).toHaveLength(3);
     expect(cards().every((card) => within(card).queryByTestId('game-best') === null)).toBe(true);
   });
 
   test('Finished leaves only the games that have one', () => {
     recordGameResult('quiz', { score: 10, max: 140 });
-    recordGameResult('puzzle', { score: 20, max: 100 });
+    recordGameResult('duel', { score: 20, max: 100 });
     render(<GameHub setScreen={() => {}} />);
 
     filter('Finished');
@@ -417,7 +415,7 @@ describe('filtering by what has been played', () => {
 
     const group = screen.getByRole('group', { name: /by progress/i });
     expect(within(group).getByRole('button', { name: /^Finished/ })).toHaveTextContent('1');
-    expect(within(group).getByRole('button', { name: /^Not yet/ })).toHaveTextContent('5');
+    expect(within(group).getByRole('button', { name: /^Not yet/ })).toHaveTextContent('4');
   });
 
   test('the progress and difficulty filters apply together', () => {
@@ -497,8 +495,8 @@ describe('Game hub keyboard access', () => {
     render(<GameHub setScreen={() => {}} />);
     const cards = screen.getAllByTestId('game-card');
 
-    expect(cards).toHaveLength(6);
-    ['Concept Check', 'Knowledge Chain', 'Concept Scrabble', 'Definition Duel', 'Concept Puzzle', 'Relativity Lab'].forEach(
+    expect(cards).toHaveLength(5);
+    ['Concept Check', 'Knowledge Chain', 'Concept Scrabble', 'Definition Duel', 'Relativity Lab'].forEach(
       (name) => expect(screen.getByRole('heading', { name: new RegExp(name, 'i') })).toBeInTheDocument()
     );
 

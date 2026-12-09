@@ -58,7 +58,6 @@ const GAMES = [
   { id: 'scrabble', label: 'Concept Scrabble', route: '/practice/games/scrabble' },
   { id: 'chain', label: 'Knowledge Chain', route: '/practice/games/chain' },
   { id: 'duel', label: 'Definition Duel', route: '/practice/games/duel' },
-  { id: 'puzzle', label: 'Concept Puzzle', route: '/practice/games/puzzle' },
   { id: 'relativity', label: 'Relativity Lab', route: '/practice/games/relativity' },
   { id: 'brain', label: 'Brain games', route: '/practice/games/brain' },
   { id: 'sim-newton', label: 'Sim: Newton’s second law', route: '/practice/games/sim-newton' },

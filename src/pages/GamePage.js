@@ -5,7 +5,6 @@ import ConceptScrabble from '../games/ConceptScrabble';
 import QuantumQuiz from '../games/QuantumQuiz';
 import DefinitionDuel from '../games/DefinitionDuel';
 import KnowledgeChain from '../games/KnowledgeChain';
-import WordPuzzle from '../games/WordPuzzle';
 import BrainGames from '../components/BrainGames';
 import RelativityLab from '../components/RelativityLab';
 import PhysicsSimulations from '../components/PhysicsSimulations';
@@ -17,7 +16,6 @@ const GAME_COMPONENTS = {
   scrabble: ConceptScrabble,
   chain: KnowledgeChain,
   duel: DefinitionDuel,
-  puzzle: WordPuzzle,
   relativity: RelativityLab,
   brain: BrainGames,
 };

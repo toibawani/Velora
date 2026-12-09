@@ -134,10 +134,15 @@ cut off at the top).
    rule now also excludes a line marked `verified: false`, with tests. **Not
    done:** the live eval pass needs `ANTHROPIC_API_KEY`; claims outside the
    quotation lists were spot-checked, not audited line by line.
-4. Games — Concept Puzzle is the weakest of the five (a cloze test with no
-   teaching on a wrong answer). Rebuild it as a two-term discrimination task
-   with an explanation, or cut it. Then the quiz needs a "practise the ones you
-   missed" round.
+4. Games — Concept Puzzle. **CUT** — the mechanic is a cloze test: one missing
+   word in a sentence, guessable from grammar, with no teaching on a wrong
+   answer. Rebuilding it as a two-term discrimination task would need a written
+   explanation for each of its 63 sentences, and none exists; a rushed version
+   would be the same game with two buttons. Removed cleanly: the game files,
+   its card and route, the playthrough entry, the roadmap line, and the audit
+   section. The hub now has five games, and its counts are computed from
+   `CLASSIC_GAMES`. **Still open:** the quiz's "practise the ones you missed"
+   round.
 5. `npm run test:axe` is per-route-group manual; it takes about five minutes and
    is not in CI. Move it into its own CI job so a regression cannot land
    silently.
