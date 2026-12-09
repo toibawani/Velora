@@ -1004,5 +1004,31 @@ export const PHYSICS_CURRICULUM = {
         ]
       }]
     },
+    { id: 'crystals', title: 'Crystals', intro: 'How atoms arrange themselves into the shapes we can see.', topics: [{
+        id: 'crystals', title: 'Crystals', kicker: 'Order you can hold', minutes: 15,
+        story: 'A crystal is a solid in which the atoms repeat in a regular pattern in all three directions. That simple idea explains why salt forms cubes, why diamonds are hard and why quartz can be cut to keep time. Crystals are not rare curiosities: most metals, rocks and ceramics are crystalline, and the microchips in every phone are cut from a single silicon crystal. The study of crystals, crystallography, revealed the atomic structure of matter and won more Nobel prizes than almost any other field.',
+        sections: [
+          { heading: 'The unit cell', body: 'Every crystal is built from a repeating block called the unit cell. There are only 14 possible ways to tile three-dimensional space with identical blocks, the Bravais lattices. The unit cell contains the full pattern, and the crystal is just that block repeated billions of times. Sodium chloride forms a cubic cell with alternating sodium and chlorine ions. Diamond forms a tetrahedral cell where each carbon bonds to four neighbours. The shape of a crystal you can see, its flat faces, follows from the symmetry of the unit cell.' },
+          { heading: 'How crystals grow', body: 'Crystals grow when atoms or molecules attach to a seed in an ordered way. In a saturated solution, excess solute deposits onto an existing crystal rather than forming new ones, which is why a sugar crystal on a string grows larger. In metals, crystals grow as the melt cools, and the final grain size depends on cooling rate. Slow cooling gives large crystals; fast cooling gives small ones or even glass. {{internal-energy}} is released as bonds form during growth. {{entropy}} decreases as the atoms settle into an ordered lattice, which is why crystallisation releases heat. The balance between energy and entropy decides whether a crystal forms at all. Temperature and concentration set the outcome. Patience does the rest.' },
+          { heading: 'X-ray crystallography', body: 'In 1912 Max von Laue showed that X-rays diffract through crystals, producing patterns that reveal the atomic positions. Bragg\'s law relates the diffraction angles to the spacing between atomic planes. This technique determined the structure of salt, diamond, DNA and thousands of proteins. Without crystallography, modern chemistry, materials science and drug design would be impossible. The 1915 Nobel Prize in Physics went to the Braggs, father and son.' },
+          { heading: 'Defects and real crystals', body: 'No crystal is perfect. Point defects such as vacancies and interstitials, line defects called dislocations, and grain boundaries all affect properties. A single dislocation lets a metal deform, which is why copper wire can be drawn. Heat treatment moves defects around and can harden or soften a metal. The strength of steel depends on how its defects are arranged, and crystal growers spend years eliminating defects for semiconductor wafers.' },
+          { heading: 'Liquid crystals and quasicrystals', body: 'Not all crystals are solid: liquid crystals flow like liquids but retain some orientational order, which is how LCD screens work. Quasicrystals, discovered in 1982, have ordered but non-repeating patterns, violating the old rule that crystals must repeat. They have symmetries, such as five-fold, that ordinary crystals cannot have. The discovery won Dan Shechtman the 2011 Nobel Prize in Chemistry and forced a redefinition of what a crystal is.' },
+          { heading: 'The one idea', body: 'A crystal is a repeating arrangement of atoms, and its symmetry and defects decide its properties. The same atoms can form different crystals with very different behaviour.' },
+          { heading: 'Worked example', body: 'Diamond and graphite are both pure carbon. Diamond has a tetrahedral crystal structure, making it the hardest natural material. Graphite has layered hexagonal sheets that slide over each other, making it soft and slippery. The difference is not the atoms but the crystal structure, which is why diamond cuts and graphite lubricates.' },
+          { heading: 'Common mistake', body: 'People think crystals are always transparent gems. They are not: metals are crystals, and many crystals are opaque or coloured. The word crystal comes from the Greek for ice, because clear quartz was thought to be permanently frozen water.' },
+          { heading: 'Difficult words', body: 'Unit cell: the smallest repeating block of a crystal. Bravais lattice: one of 14 ways to tile 3D space. Dislocation: a line defect that lets a crystal deform. Quasicrystal: an ordered but non-repeating solid.' },
+          { heading: 'Remember it', body: 'Crystals are repeating atomic patterns whose symmetry sets their properties. Three checks: (1) What is a unit cell? (2) Why does diamond differ from graphite? (3) Explain to a friend how X-rays revealed atomic structure.' },
+          { heading: 'Go deeper', body: 'Follow with solids for the full theory, semiconductors for the devices, and materials science for engineering properties.' }
+        ],
+        connections: ['Solids covers the broader physics of materials.', 'Semiconductors are crystals with a small band gap.', 'Materials science engineers crystal structure.'],
+        uncertainty: 'Whether quasicrystals are thermodynamically stable or just kinetically trapped is still debated. The exact atomic structure of some complex crystals remains hard to solve.',
+        career: 'Crystallography, materials science, semiconductor fabrication, and the design of new alloys and ceramics.',
+        sources: [
+          { label: 'Wikipedia, \"Crystal\"', url: 'https://en.wikipedia.org/wiki/Crystal' },
+          { label: 'Wikipedia, \"X-ray crystallography\"', url: 'https://en.wikipedia.org/wiki/X-ray_crystallography' },
+          { label: 'Wikipedia, \"Quasicrystal\"', url: 'https://en.wikipedia.org/wiki/Quasicrystal' }
+        ]
+      }]
+    },
   ]
 };
