@@ -75,3 +75,11 @@ NOT ALLOWED WITHOUT ASKING: Hosted Supabase changes, repo/Vercel secrets, creati
 Approval 1: Merge to main? NO — never until Q9 rehearsal fully green.
 Approval 2: Rewrite 42 commits with non-linked emails? NO — no history rewrite.
 Approval 3: Proceed with Q7-Q9? — Queue items never need permission.
+9 DECEMBER 2026 — HOSTING GAP (merge rehearsal, item Q9)
+
+The app is static and built for GitHub Pages; api/*.js cannot run there. The
+server lives on Vercel (vercel.json declares api/minds-chat.js with
+includeFiles src/minds/**). A real deploy therefore needs both hosts, and the
+Pages origin must be in MINDS_ALLOWED_ORIGIN for the Vercel API to accept it.
+This repository has never had one host that serves both. See
+docs/MERGE_CHECKLIST.md for the full list of conflicted paths and env vars.

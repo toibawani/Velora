@@ -160,5 +160,20 @@ cut off at the top).
    of resend/recover. **Still not written in Chrome:** unconfirmed sign-up plus
    resend, the confirmation callback (ok/expired/invalid), and an expired
    recovery landing. Those have unit coverage only.
-7. Q7–Q9 (performance, full journey, merge rehearsal) are untouched this round.
-   They are the next three items; nothing has been measured or merged.
+7. Q7 — performance. **DONE as a diagnosis, still over target.** Re-ran
+   `npm run lh` on the built app: `/` perf 72, LCP 6094 ms; `/login` 72,
+   6084 ms; `/privacy` 70, 9118 ms; CLS 0. That is 700 ms slower than round 5
+   for the same bytes, which is why Lighthouse is not a CI gate and
+   `npm run budget` (bytes, in the `verify` job) is. `docs/PERFORMANCE.md` now
+   has the round 6 table and the variance note. The target (90+, LCP < 2.5 s)
+   is not reached; the structural reasons and three options are unchanged.
+8. Q8 — full journey. **NOT DONE.** No single Chrome test walks sign-up →
+   confirm → login → learn → game → Minds → export → delete. The pieces exist
+   separately (`test:account`, `test:games`, the fixture) but not as one run.
+9. Q9 — merge rehearsal. **PARTLY DONE.** Dry run only:
+   `git merge-tree --write-tree HEAD origin/main` exits 1 with 21 conflicted
+   paths; `origin/main` is `ce2688f` and the merge base is `5b038a4`, not the
+   `45ae8c1` this branch was cut from. Conflicts, hosting split (Pages for the
+   static app, Vercel for `api/*`), env var list and order of work are in
+   `docs/MERGE_CHECKLIST.md`. **Not done:** no worktree, no resolution, no gates
+   on a merged tree, nothing pushed, nothing merged.
