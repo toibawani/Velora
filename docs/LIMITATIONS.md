@@ -192,17 +192,12 @@ Status words here mean:
   theme-init.js must stay blocking to avoid a theme flash.
 - Prerendering: react-snap was installed and configured, then reverted (subpath
   mismatch, files landed in build/Velora/). A custom subpath-aware prerender was
-  then attempted: `scripts/prerender.js` serves build/, renders /, /login,
-  /privacy and /terms in headless Chrome, and writes the captured HTML into
-  build/ (index.html and <route>/index.html), so Pages serves markup in the
-  first packet. It does not improve LCP. Hydrating that markup needs
-  hydrateRoot, but the prerendered tree mismatches the client tree (React error
-  418, hydration mismatch), so React discards it and does a full client render;
-  Lighthouse LCP stays ~7.8 s. The hydration switch was reverted and the build
-  keeps createRoot, so a normal (non-prerendered) build is unaffected. The
-  prerender script remains available but is not wired into `npm run build`.
-  Reaching LCP under 4 s still needs either fixing the hydration mismatches or
-  moving Supabase behind a dynamic import.
+  then attempted and reverted: it captured the rendered HTML but hydrating it
+  needs hydrateRoot, and the prerendered tree mismatches the client tree (React
+  error 418) because the routes use React.lazy/Suspense, so React discards the
+  markup and does a full client render; Lighthouse LCP stayed ~7.8 s. The build
+  keeps createRoot. Reaching LCP under 4 s needs making the prerendered routes
+  non-lazy or real SSR, which is a larger change.
 - Secrets audit: gitleaks scanned the full git history (1337 commits) and found
   no committed secrets. Working-tree scan found 4 matches, all in untracked
   files (local `.env` and build sourcemaps in worktrees), none committed.

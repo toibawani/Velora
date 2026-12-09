@@ -61,7 +61,6 @@
     "test:api": "jest --testMatch='**/api/**/*.test.js'",
     "test:live": "node scripts/test-live.js",
     "smoke": "node scripts/smoke.js",
-    "prerender": "node scripts/prerender.js",
     "budget": "node scripts/budgetCheck.js",
     "lh": "node scripts/lighthouse.js",
     "graph:check": "react-scripts test --watchAll=false --testPathPattern='content/(graph|quality|inventory)'",
