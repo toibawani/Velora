@@ -116,6 +116,10 @@ Status words here mean:
 - **Minds catalogue growth.** Beyond the five verified Minds, entries are
   either hidden or explicitly labelled as reconstruction. There is no
   half-published state.
+- **Progress sync.** `SyncWatcher` mounts the local-first sync path, so finished
+  lessons reach `progress_events` when signed in. Cross-device sync for study
+  minutes, the question desk and the review schedule remains planned (QUEUE.md,
+  AFTER MERGE) and is not built.
 
 ## Planned
 
