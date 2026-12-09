@@ -979,5 +979,30 @@ export const PHYSICS_CURRICULUM = {
         ]
       }]
     },
+    { id: 'dark-matter', title: 'Dark Matter', intro: 'The invisible mass that holds galaxies together.', topics: [{
+        id: 'dark-matter', title: 'Dark Matter', kicker: 'The missing mass', minutes: 15,
+        story: 'Dark matter is an invisible substance that makes up about 85 percent of all matter in the universe. We cannot see it, touch it or detect it in a laboratory, yet its gravity shapes galaxies, bends light and determines the fate of the cosmos. The evidence for it is overwhelming, but its nature remains one of the greatest unsolved problems in physics. Every galaxy, including our own, is thought to sit inside a vast halo of it.',
+        sections: [
+          { heading: 'The evidence from rotation', body: 'In the 1970s Vera Rubin measured the speeds of stars in spiral galaxies and found that outer stars orbit as fast as inner ones. By Newton\'s laws, if only visible matter were present, outer stars should move more slowly. They do not, which implies far more mass than we can see. The same pattern appears in every spiral galaxy measured, and it is the strongest evidence for dark matter.' },
+          { heading: 'Gravitational lensing', body: 'Mass bends light, and dark matter reveals itself by bending the light of distant galaxies. When a massive cluster sits between us and a background galaxy, the cluster\'s gravity distorts the background into arcs and multiple images. Mapping these distortions shows where the mass is, and it does not match the visible galaxies. The Bullet Cluster, two colliding clusters, shows the dark matter separated from the hot gas, which is hard to explain by modified gravity. {{spacetime}} is bent by the total mass, and the lensing pattern maps it precisely, independent of light. {{geodesic}} paths of photons reveal where the mass is, even when no light is emitted.' },
+          { heading: 'What it is not', body: 'Dark matter is not black holes, brown dwarfs or dim stars: those would be made of ordinary matter and would block or emit light in ways we would detect. It is not antimatter, which annihilates with matter and produces gamma rays we do not see. It is not any particle in the Standard Model. It interacts gravitationally but apparently not through electromagnetism or the strong force, which is why it is dark. The gravitational interaction alone is enough to shape the cosmos, because gravity is long-range and always attractive. That is why dark matter, despite being invisible, dominates the large-scale structure of the universe. It is the scaffolding of everything we see.' },
+          { heading: 'Candidate particles', body: 'The leading candidates are weakly interacting massive particles, or WIMPs, which would interact through the weak force and gravity. Axions are another candidate, very light particles that behave like a wave. Sterile neutrinos are a third. Decades of underground experiments have not found any of them, and the simplest WIMP models are now ruled out. The search continues with larger detectors and new ideas. Experiments deep underground, shielded from cosmic rays, look for the tiny recoils of a dark matter particle hitting an atom. So far they have seen nothing, which rules out the simplest models but leaves many possibilities open.' },
+          { heading: 'The one idea', body: 'Most of the matter in the universe is invisible, and it dominates the motion of galaxies and the structure of the cosmos. Finding out what it is would transform physics.' },
+          { heading: 'Worked example', body: 'The Milky Way\'s dark matter halo is thought to extend to about 300,000 light-years, far beyond the visible disk. Its mass is about a trillion solar masses, roughly ten times the mass of all the stars and gas combined. The Sun orbits within this halo, and the local density of dark matter is about 0.3 gigaelectronvolts per cubic centimetre, a tiny amount that experiments try to detect.' },
+          { heading: 'Common mistake', body: 'People confuse dark matter with dark energy. They are different: dark matter pulls things together and helps form galaxies, while dark energy pushes space apart and accelerates expansion. Dark matter is matter; dark energy is a property of space. Both are invisible and both are unknown.' },
+          { heading: 'Difficult words', body: 'Dark matter: invisible matter detected by its gravity. WIMP: a hypothetical weakly interacting massive particle. Gravitational lensing: the bending of light by mass. Halo: the spherical distribution of dark matter around a galaxy.' },
+          { heading: 'Remember it', body: 'Dark matter is invisible mass that shapes galaxies. Three checks: (1) What did Vera Rubin find? (2) How does gravitational lensing reveal dark matter? (3) Explain to a friend the difference between dark matter and dark energy.' },
+          { heading: 'Go deeper', body: 'Follow with cosmology for the large-scale structure, particle physics for the candidate particles, and general relativity for how mass curves spacetime.' }
+        ],
+        connections: ['Cosmology needs dark matter for structure formation.', 'Particle physics searches for the particles.', 'General relativity describes the curved spacetime.'],
+        uncertainty: 'The nature of dark matter is unknown, and no experiment has detected it directly. Whether it is a particle, a field or something else entirely is open. Modified gravity remains a minority alternative. The debate is healthy: a good theory must make predictions that can be tested, and both sides are working on new tests. The answer, when it comes, will reshape physics.',
+        career: 'Astroparticle physics, underground experiment design, and the data analysis of sky surveys.',
+        sources: [
+          { label: 'Wikipedia, \"Dark matter\"', url: 'https://en.wikipedia.org/wiki/Dark_matter' },
+          { label: 'Wikipedia, \"Vera Rubin\"', url: 'https://en.wikipedia.org/wiki/Vera_Rubin' },
+          { label: 'Wikipedia, \"Bullet Cluster\"', url: 'https://en.wikipedia.org/wiki/Bullet_Cluster' }
+        ]
+      }]
+    },
   ]
 };
