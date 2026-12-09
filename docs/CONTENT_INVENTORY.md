@@ -26,14 +26,14 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Minds | 5 (5 dossiers on disk) |
 | Games | 5 + 3 brain games |
 | Simulations | 6 |
-| Topics with a simulation or game attached in the data | 0 |
+| Topics with a simulation or game attached in the data | 8 |
 | Inline glossary links, resolved / total | 150 / 150 |
 
 ## By field
 
 | Field | topics | lessons (done) | entries (done) | thin | empty | avg words | median | sourced | linked | sim/game |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Science | 188 | 74 (0) | 12 (9) | 77 | 102 | 379 | 396 | 86 | 26 | 0 |
+| Science | 188 | 74 (0) | 12 (9) | 77 | 102 | 379 | 396 | 86 | 26 | 8 |
 | Philosophy | 88 | 15 (4) | 11 (10) | 12 | 62 | 686 | 428 | 26 | 15 | 0 |
 | History | 78 | 7 (7) | 12 (12) | 0 | 59 | 736 | 320 | 19 | 19 | 0 |
 | Political Science | 71 | 0 (0) | 0 (0) | 0 | 71 | 0 | 0 | 0 | 0 | 0 |
@@ -77,7 +77,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Science / Computer Science | 19 | 0 (0) | 11 (8) | 3 | 8 | 377 | 387 | 11 | 8 | 0 |
 | Philosophy / Branches | 37 | 13 (4) | 10 (9) | 10 | 14 | 726 | 428 | 23 | 14 | 0 |
 | Science / Chemistry | 32 | 32 (0) | 0 (0) | 32 | 0 | 267 | 201 | 32 | 0 | 0 |
-| Science / Physics | 55 | 34 (0) | 1 (1) | 34 | 20 | 431 | 408 | 35 | 18 | 0 |
+| Science / Physics | 55 | 34 (0) | 1 (1) | 34 | 20 | 431 | 408 | 35 | 18 | 8 |
 
 ## Written topics
 

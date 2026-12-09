@@ -95,6 +95,7 @@ function loadModules(files) {
   return {
     dir,
     require: (name) => require(path.join(dir, 'src/data', name.replace(/\.[jt]sx?$/, '.js'))),
+    requireContent: (name) => require(path.join(dir, 'src/content', name.replace(/\.[jt]sx?$/, '.js'))),
     requireMind: (name) => require(path.join(dir, 'src/minds', name.replace(/\.[jt]sx?$/, '.js'))),
     cleanup: () => fs.rmSync(dir, { recursive: true, force: true }),
   };
@@ -123,6 +124,7 @@ function collect() {
       'src/data/atlasResolution.ts',
       'src/data/curriculum.js',
       ...curriculumFiles,
+      'src/content/practiceLinks.js',
       'src/minds/roster.js',
       ...dictionaryFiles,
       ...deepFiles,
@@ -134,6 +136,7 @@ function collect() {
     const { resolveAtlasTopic, fieldCoverageByDiscipline, slugify } = bundle.require('atlasResolution');
     const { CURRICULUM } = bundle.require('curriculum');
     const { CURIOUS_TERMS } = bundle.require('dictionary/index');
+    const { practiceFor } = bundle.requireContent('practiceLinks');
     const { MINDS } = bundle.requireMind('roster');
     const reads = {
       'black-holes': bundle.require('blackholes/index').BLACK_HOLE_LEVELS,
@@ -287,6 +290,12 @@ function collect() {
             }
 
             if (row.kind === 'lesson' || row.kind === 'deep-read') {
+              // The practice table is keyed by lesson title, not by Atlas topic.
+              // Without this lookup the row's sim field stayed null forever and
+              // the scoreboard reported "0 of 572 topics have a simulation"
+              // while nine links sat in the data, reachable from the lessons.
+              const practice = practiceFor(row.title);
+              if (practice) row.sim = practice.gameId;
               row.unit = row.kind === 'deep-read' ? 'entry' : 'lesson';
               const bar = BAR[row.unit];
               const clears =

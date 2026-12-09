@@ -111,10 +111,14 @@ cut off at the top).
    with no source (35 < 131, satisfies `toBeLessThan` gate). Inventory and
    curriculum tests both green. The lessons are topic stubs without content;
    sources will be added when written content with sections is provided.
-2. D17 — practice links exist for 8 lessons; the atlas still reports
-   `topicsWithSimulation: 0` of 572. Either extend the same table to the atlas
-   topics that genuinely have a simulation, or change the inventory metric to
-   count lesson-to-game links and say what it measures.
+2. D17 — practice links and `topicsWithSimulation`. **DONE** — root cause was
+   in `scripts/inventory.js`: `row.sim` was declared and never assigned, so the
+   metric was structurally always 0. The collector now joins the practice table
+   (`src/content/practiceLinks.js`) by lesson title and sets `row.sim`. The
+   scoreboard reports 8 topics with a simulation or game attached. New
+   `src/pages/GamePage.test.js` mounts the real `/practice/games/:gameId` route
+   for every target and fails on "That game is not here". The practice table
+   test now requires a lesson a reader can open, not a stub.
 3. Minds — the five dossiers are only structurally checked. Three are still
    `verified=false` (written from memory). A fact-check pass over Darwin, Newton
    and Plato, then `npm run evals:minds` offline per change, and a live pass only

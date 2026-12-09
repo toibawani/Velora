@@ -19,11 +19,20 @@ const gameIds = () => {
   return new Set([...classic, ...relativity, ...BRAIN_GAMES.map((game) => game.id), ...sims]);
 };
 
+// A stub is a title with no story and no sections. LessonReader cannot open it,
+// so a practice link keyed to one would be attached to a page no reader reaches.
+// The atlas treats those as unwritten for the same reason.
+const hasContent = (topic) =>
+  typeof topic.story === 'string' &&
+  topic.story.trim().length > 0 &&
+  Array.isArray(topic.sections) &&
+  topic.sections.length > 0;
+
 const lessonSlugs = () =>
   new Set(
     Object.values(CURRICULUM).flatMap((curriculum) =>
       (curriculum.modules || []).flatMap((module) =>
-        (module.topics || []).map((topic) => slugify(topic.title))
+        (module.topics || []).filter(hasContent).map((topic) => slugify(topic.title))
       )
     )
   );
@@ -36,7 +45,7 @@ test('every practice target is a real game or simulation', () => {
   expect(missing).toEqual([]);
 });
 
-test('every practice link names a lesson that exists', () => {
+test('every practice link names a lesson a reader can open', () => {
   const slugs = lessonSlugs();
   const orphans = Object.keys(PRACTICE_LINKS).filter((key) => !slugs.has(key));
   expect(orphans).toEqual([]);

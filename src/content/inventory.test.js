@@ -42,6 +42,19 @@ describe('the content inventory', () => {
     expect(written.every((row) => row.status === 'done' || row.status === 'thin')).toBe(true);
   });
 
+  test('practice links are counted, not reported as zero', () => {
+    // row.sim was declared and never assigned, so the summary line said
+    // "0 of 572" while nine links sat in the data. A count that cannot move is
+    // not a measurement, and this is the test that makes it one.
+    const { PRACTICE_LINKS } = require('../content/practiceLinks');
+    const measured = data.rows.filter((row) => row.sim);
+    expect(data.topicsWithSimulation).toBe(measured.length);
+    expect(data.topicsWithSimulation).toBeGreaterThan(0);
+    const targets = new Set(Object.values(PRACTICE_LINKS).map((link) => link.gameId));
+    const unknown = measured.filter((row) => !targets.has(row.sim)).map((row) => row.sim);
+    expect(unknown).toEqual([]);
+  });
+
   test('an unwritten topic is counted as empty, never as a read', () => {
     const empty = data.rows.filter((row) => row.status === 'empty');
     expect(empty.length).toBe(data.coverage.empty);
