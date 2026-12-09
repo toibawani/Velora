@@ -27,7 +27,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Games | 4 + 3 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 172 / 172 |
+| Inline glossary links, resolved / total | 171 / 171 |
 
 ## By field
 
@@ -142,7 +142,7 @@ Every topic that opens a read, with its measured length. 140 rows.
 | Science / Biology | Cell Signaling | lesson | 638 | 5 | 3 | 0 | 0 | thin |
 | Science / Biology | Cell Structure | lesson | 656 | 5 | 3 | 0 | 1 | thin |
 | Science / Chemistry | Chemical Analysis | lesson | 188 | 1 | 2 | 0 | 1 | thin |
-| Science / Chemistry | Chemical Bonding | lesson | 704 | 8 | 4 | 3 | 5 | done |
+| Science / Chemistry | Chemical Bonding | lesson | 712 | 8 | 4 | 2 | 6 | done |
 | Science / Chemistry | Chemical Equilibrium | lesson | 519 | 5 | 3 | 0 | 2 | thin |
 | Science / Chemistry | Chemical Kinetics | lesson | 549 | 5 | 3 | 0 | 3 | thin |
 | Science / Chemistry | Chromatography | lesson | 201 | 1 | 2 | 0 | 0 | thin |
@@ -215,7 +215,7 @@ Every topic that opens a read, with its measured length. 140 rows.
 | Science / Physics | Resonance | lesson | 400 | 1 | 4 | 1 | 0 | thin |
 | Science / Biology | RNA | lesson | 577 | 5 | 3 | 0 | 1 | thin |
 | Science / Physics | Rotational Motion | lesson | 333 | 1 | 4 | 0 | 2 | thin |
-| Science / Physics | Solids | lesson | 708 | 7 | 3 | 2 | 3 | done |
+| Science / Physics | Solids | lesson | 708 | 7 | 3 | 2 | 2 | done |
 | Science / Chemistry | Solutions | lesson | 549 | 5 | 3 | 0 | 3 | thin |
 | Science / Physics | Sound | lesson | 400 | 1 | 4 | 1 | 2 | thin |
 | Science / Chemistry | Spectroscopy | lesson | 176 | 1 | 2 | 0 | 1 | thin |
@@ -223,7 +223,7 @@ Every topic that opens a read, with its measured length. 140 rows.
 | Science / Physics | Temperature | lesson | 409 | 1 | 3 | 4 | 1 | thin |
 | Science / Chemistry | Thermodynamics | lesson | 560 | 5 | 3 | 0 | 3 | thin |
 | Science / Physics | Wave Motion | lesson | 413 | 1 | 3 | 1 | 1 | thin |
-| Science / Physics | Wave-Particle Duality | lesson | 702 | 7 | 3 | 3 | 3 | done |
+| Science / Physics | Wave-Particle Duality | lesson | 702 | 7 | 3 | 3 | 5 | done |
 | Science / Physics | Work, Energy & Power | lesson | 584 | 5 | 3 | 1 | 2 | thin |
 
 ## Thinnest written topics
