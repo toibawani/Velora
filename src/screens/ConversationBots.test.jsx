@@ -29,7 +29,7 @@ describe('ConversationBots screen', () => {
   test('switches figure and loads their bio', () => {
     render(<ConversationBots setScreen={() => {}} initialFigureId="einstein" />);
 
-    const socratesBtn = screen.getByLabelText(/Converse with Socrates/i);
+    const socratesBtn = screen.getByRole('button', { name: /Socrates/i });
     fireEvent.click(socratesBtn);
 
     expect(screen.getByText(BOTS.socrates.bio)).toBeInTheDocument();
