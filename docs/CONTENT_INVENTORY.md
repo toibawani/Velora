@@ -18,22 +18,22 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Disciplines | 34 |
 | Atlas topics | 572 |
 | Topics that open a read | 140 (24%) |
-| Lessons | 105 (20 done to the bar) |
+| Lessons | 105 (21 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
-| Written but below the bar | 89 |
+| Written but below the bar | 88 |
 | Empty (no read) | 432 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 3 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 169 / 169 |
+| Inline glossary links, resolved / total | 172 / 172 |
 
 ## By field
 
 | Field | topics | lessons (done) | entries (done) | thin | empty | avg words | median | sourced | linked | sim/game |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Science | 188 | 83 (9) | 12 (9) | 77 | 93 | 410 | 401 | 95 | 35 | 8 |
+| Science | 188 | 83 (10) | 12 (9) | 76 | 93 | 412 | 401 | 95 | 36 | 8 |
 | Philosophy | 88 | 15 (4) | 11 (10) | 12 | 62 | 686 | 428 | 26 | 15 | 0 |
 | History | 78 | 7 (7) | 12 (12) | 0 | 59 | 736 | 320 | 19 | 19 | 0 |
 | Political Science | 71 | 0 (0) | 0 (0) | 0 | 71 | 0 | 0 | 0 | 0 | 0 |
@@ -76,7 +76,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Science / Biology | 43 | 9 (1) | 0 (0) | 8 | 34 | 616 | 629 | 9 | 1 | 0 |
 | Science / Computer Science | 19 | 0 (0) | 11 (8) | 3 | 8 | 377 | 387 | 11 | 8 | 0 |
 | Philosophy / Branches | 37 | 13 (4) | 10 (9) | 10 | 14 | 726 | 428 | 23 | 14 | 0 |
-| Science / Chemistry | 32 | 32 (0) | 0 (0) | 32 | 0 | 267 | 201 | 32 | 0 | 0 |
+| Science / Chemistry | 32 | 32 (1) | 0 (0) | 31 | 0 | 272 | 201 | 32 | 1 | 0 |
 | Science / Physics | 55 | 42 (8) | 1 (1) | 34 | 12 | 481 | 413 | 43 | 26 | 8 |
 
 ## Written topics
@@ -142,7 +142,7 @@ Every topic that opens a read, with its measured length. 140 rows.
 | Science / Biology | Cell Signaling | lesson | 638 | 5 | 3 | 0 | 0 | thin |
 | Science / Biology | Cell Structure | lesson | 656 | 5 | 3 | 0 | 1 | thin |
 | Science / Chemistry | Chemical Analysis | lesson | 188 | 1 | 2 | 0 | 1 | thin |
-| Science / Chemistry | Chemical Bonding | lesson | 535 | 6 | 4 | 0 | 2 | thin |
+| Science / Chemistry | Chemical Bonding | lesson | 704 | 8 | 4 | 3 | 5 | done |
 | Science / Chemistry | Chemical Equilibrium | lesson | 519 | 5 | 3 | 0 | 2 | thin |
 | Science / Chemistry | Chemical Kinetics | lesson | 549 | 5 | 3 | 0 | 3 | thin |
 | Science / Chemistry | Chromatography | lesson | 201 | 1 | 2 | 0 | 0 | thin |
@@ -266,7 +266,7 @@ The dictionary has entries for these words, and the read mentions them without a
 - Cell Division: Mitosis, Meiosis
 - Cell Structure: Limit
 - Chemical Analysis: Concentration
-- Chemical Bonding: Electronegativity, Mole
 - Chemical Equilibrium: Concentration, Logarithm
+- Chemical Kinetics: Activation Energy, Concentration, Enzymes
 
 Measured from src/data + src/minds + src/games by `scripts/inventory.js`. No counts are typed by hand.
