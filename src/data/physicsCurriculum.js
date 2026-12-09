@@ -724,6 +724,32 @@ export const PHYSICS_CURRICULUM = {
           { label: 'Wikipedia, "EPR paradox" (Einstein\'s challenge)', url: 'https://en.wikipedia.org/wiki/EPR_paradox' }
         ]
       }]
-    }
+    },
+    { id: 'wave-particle-duality', title: 'Wave-Particle Duality', intro: 'Light and matter each behave as both waves and particles.', topics: [{
+        id: 'wave-particle-duality', title: 'Wave-Particle Duality', kicker: 'The experiment that forced a choice nobody wanted', minutes: 15,
+        story: 'Light was a wave for a century, then a particle for a quarter century, then both at once. The same turned out to be true of electrons, protons and every other piece of matter. Wave-particle duality is the statement that every quantum object shows wave properties in some experiments and particle properties in others, and that no single picture captures both at the same time. {{wave-particle-duality}} is the lens through which the rest of quantum physics is read.',
+        sections: [
+          { heading: 'Young\'s slits, 1801', body: 'Thomas Young\'s double-slit experiment in 1801 showed light producing interference fringes, the signature of a wave. A wave passes through both slits at once and the two paths interfere, giving bright and dark bands on a screen. No particle model of light could produce that pattern. For a century after Young, light was treated as an electromagnetic wave, and Newton\'s particle picture was abandoned.' },
+          { heading: 'The photoelectric effect forces particles', body: 'In 1905 Einstein explained the photoelectric effect by treating light as quanta, or photons, each carrying energy h times frequency. A dim blue light ejects electrons from a metal where a bright red light does nothing. That is a particle result: one photon gives all its energy to one electron. The same light that interfered like a wave in Young\'s experiment now kicked electrons like a billiard ball. Both descriptions are correct, and neither is complete. {{photoelectric-effect}} is the experiment that forced the issue.' },
+          { heading: 'de Broglie\'s matter waves', body: 'In 1924 Louis de Broglie proposed that matter, not just light, has a wavelength, equal to Planck\'s constant divided by momentum. A slow electron has a long wavelength; a fast one has a short one. In 1927 Clinton Davisson and Lester Germer fired electrons at a nickel crystal and saw a diffraction pattern, the same pattern X-rays produce. Matter waves were real, and de Broglie won the 1929 Nobel Prize.' },
+          { heading: 'The double slit with electrons', body: 'Fire electrons one at a time through a double slit and each lands as a single dot, a particle detection. After thousands of electrons, the dots form an interference pattern, a wave result. Each electron seems to go through both slits and interfere with itself. Place a detector at one slit to see which path it took and the interference pattern vanishes. The act of measuring the path destroys the wave behaviour. {{double-slit-experiment}} is the cleanest demonstration of the puzzle.' },
+          { heading: 'Complementarity', body: 'Niels Bohr called this complementarity: wave and particle are two mutually exclusive descriptions, and the experiment you choose determines which one you see. You cannot see both at once, not because your instruments are clumsy, but because the concepts themselves exclude each other. Bohr insisted this is not a limitation of knowledge but a feature of nature. Einstein disagreed for the rest of his life.' },
+          { heading: 'The one idea', body: 'Every quantum object is both wave and particle, and the experiment you perform decides which face you see. There is no deeper picture underneath that shows both at once, and probably no need for one. The experiments are the theory. That is the honest position.' },
+          { heading: 'Worked example', body: 'An electron accelerated through 100 volts has a wavelength of about 0.12 nanometres, comparable to the spacing between atoms in a crystal. That is why electron microscopes can resolve individual atoms: the electron\'s wavelength is short enough to see them, and its particle nature lets it be focused by magnetic lenses. A light photon of the same energy would have a wavelength thousands of times longer and could not resolve the atom.' },
+          { heading: 'Common mistake', body: 'People think the electron is sometimes a wave and sometimes a particle. It is always both; the experiment reveals one aspect. The electron does not switch identities. The wave is not a physical wave in a medium; it is a probability wave, and the particle is the detection event.' },
+          { heading: 'Difficult words', body: 'Photon: a quantum of light. Interference: waves adding or cancelling. de Broglie wavelength: Planck\'s constant divided by momentum. Complementarity: wave and particle descriptions are mutually exclusive but both necessary.' },
+          { heading: 'Remember it', body: 'Light and matter are both wave and particle. Three checks: (1) What did Young\'s 1801 experiment show? (2) What did de Broglie propose in 1924? (3) Explain to a friend why placing a detector at one slit destroys the interference pattern.' },
+          { heading: 'Go deeper', body: 'Follow with quantum physics for the formalism, quantum states for how a system is described, and quantum entanglement for correlations that have no classical analogue.' }
+        ],
+        connections: ['Quantum physics provides the formalism.', 'Quantum states describe how a system is represented.', 'The double slit is the cleanest case of measurement.'],
+        uncertainty: 'Whether the wave function describes something real or a state of knowledge is still argued, and the measurement problem has no agreed solution. The predictions are precise; the ontology is not.',
+        career: 'Electron microscopy, quantum optics, semiconductor design, and every instrument that relies on controlling particles and waves together.',
+        sources: [
+          { label: 'Wikipedia, "Wave-particle duality"', url: 'https://en.wikipedia.org/wiki/Wave%E2%80%93particle_duality' },
+          { label: 'Wikipedia, "Double-slit experiment"', url: 'https://en.wikipedia.org/wiki/Double-slit_experiment' },
+          { label: 'Wikipedia, "de Broglie hypothesis"', url: 'https://en.wikipedia.org/wiki/De_Broglie_hypothesis' }
+        ]
+      }]
+    },
   ]
 };
