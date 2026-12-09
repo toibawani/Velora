@@ -751,5 +751,31 @@ export const PHYSICS_CURRICULUM = {
         ]
       }]
     },
+    { id: 'solids', title: 'Solids', intro: 'Why some materials are hard, why crystals have flat faces, and how atoms arrange themselves.', topics: [{
+        id: 'solids', title: 'Solids', kicker: 'Order in the everyday', minutes: 15,
+        story: 'A solid is a material whose atoms are locked into a fixed arrangement, giving it a definite shape and volume. That simple fact hides a rich structure: the same atoms can pack in different ways, and the way they pack decides whether the material is a metal, an insulator, a magnet or a gemstone. Most of the objects you touch are crystalline, even when they look amorphous.',
+        sections: [
+          { heading: 'Crystals and the repeating unit', body: 'A crystal is a solid in which the atoms repeat in a regular pattern in all three directions. The smallest repeating block is called the unit cell, and there are only 14 possible ways to tile three-dimensional space with identical blocks, the Bravais lattices. Sodium chloride forms a cubic lattice with alternating sodium and chlorine ions. Diamond forms a tetrahedral lattice where each carbon bonds to four neighbours. The shape of the crystal you can see, its flat faces, follows directly from the symmetry of the unit cell.' },
+          { heading: 'Amorphous solids', body: 'Not all solids are crystals. Glass, for example, has atoms frozen in a disordered arrangement, like a liquid that stopped flowing. Metallic glasses and many polymers are also amorphous. They have no sharp melting point; instead they soften over a range of temperatures. The lack of long-range order changes how they conduct heat and electricity, which is why glass is an insulator and copper is a conductor even though both are solids.' },
+          { heading: 'Why metals conduct and bend', body: 'In a metal, some electrons are not bound to any single atom but move freely through the whole crystal, forming an electron sea. That sea carries current and heat, and it is why metals are shiny: the free electrons reflect light. The same sea lets metal atoms slide past each other when force is applied, which is why metals bend rather than shatter. The bonding is non-directional, so a metal can deform without breaking bonds. {{conservation-of-energy}} is what keeps the energy bookkeeping honest when electrons scatter.' },
+          { heading: 'Insulators, semiconductors and band gaps', body: 'In an insulator, every electron is bound and there is a large energy gap between the filled band and the empty one. In a semiconductor the gap is small enough that heat or light can push electrons across, creating carriers. Silicon has a gap of about 1.1 electronvolts, which is why it can be switched between conducting and insulating by doping or by light. The band picture, developed by Felix Bloch in 1928, turns the messy quantum problem of many electrons into a solvable one.' },
+          { heading: 'Defects and why they matter', body: 'Real crystals are never perfect. Point defects such as vacancies and interstitials, line defects such as dislocations, and planar defects such as grain boundaries all change the properties. A single dislocation makes a metal softer, because the defect moves more easily than a perfect lattice would. Heat treating a metal moves dislocations around and can either harden or soften it. The strength of steel depends on how its defects are arranged.' },
+          { heading: 'The one idea', body: 'The properties of a solid come from how its atoms are arranged and how its electrons move, and the same atoms can behave as a metal, an insulator or a gem depending on that arrangement. Structure decides function, and {{entropy}} rises when order is lost.' },
+          { heading: 'Worked example', body: 'Diamond and graphite are both pure carbon. In diamond each carbon bonds to four neighbours in a tetrahedral network, making it the hardest natural material. In graphite each carbon bonds to three neighbours in flat sheets that slide over each other, making it soft and slippery. The difference is not the atoms but the arrangement, which is why graphite is used in pencils and diamond in cutting tools.' },
+          { heading: 'Common mistake', body: 'People think amorphous means random at every scale. It does not: glass has short-range order, with each silicon bonded to four oxygens, but no long-range repeating pattern. The distinction matters for how the material breaks and conducts.' },
+          { heading: 'Difficult words', body: 'Unit cell: the smallest repeating block of a crystal. Band gap: the energy range with no allowed electron states. Dislocation: a line defect that lets a crystal deform. Amorphous: lacking long-range crystalline order.' },
+          { heading: 'Remember it', body: 'Solids are ordered atoms plus mobile or bound electrons. Three checks: (1) What is a unit cell? (2) Why does diamond differ from graphite? (3) Explain to a friend why metals conduct electricity.' },
+          { heading: 'Go deeper', body: 'Follow with condensed matter physics for the full theory of solids, semiconductors for the devices, and materials science for how to engineer properties.' }
+        ],
+        connections: ['Condensed matter physics studies solids in detail.', 'Semiconductors are solids with a small band gap.', 'Materials science engineers structure to get properties.'],
+        uncertainty: 'High-temperature superconductivity and the exact behaviour of glasses are not fully understood. Why some materials become superconducting and others do not remains an open problem.',
+        career: 'Materials engineering, semiconductor fabrication, metallurgy, and the design of new alloys and ceramics.',
+        sources: [
+          { label: 'Wikipedia, \"Crystal\"', url: 'https://en.wikipedia.org/wiki/Crystal' },
+          { label: 'Wikipedia, \"Band structure\"', url: 'https://en.wikipedia.org/wiki/Electronic_band_structure' },
+          { label: 'Wikipedia, \"Amorphous solid\"', url: 'https://en.wikipedia.org/wiki/Amorphous_solid' }
+        ]
+      }]
+    },
   ]
 };
