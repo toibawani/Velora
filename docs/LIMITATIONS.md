@@ -226,3 +226,12 @@ Not to claim yet:
 - Production uptime or reliability.
 - That dependencies are vulnerability-free (63 production findings documented above).EOF
 echo done
+
+## Content
+
+The content has not been reviewed by a subject-matter expert. Lessons are
+sourced from open textbooks (OpenStax) and written by the maintainer. Claims
+trace to fetched sources, but no expert has verified accuracy. "What I can say
+publicly" does not claim expert review, accuracy guarantees, or learning
+outcomes.EOF
+echo done

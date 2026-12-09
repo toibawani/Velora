@@ -229,7 +229,7 @@ test('the unwritten biology modules stay unwritten rather than pretending', () =
   // able to turn a title-only stub into a lesson. Without this, a later batch
   // could add a module that resolves to a reader with nothing in it and no test
   // would notice the mismatch.
-  expect(stubTopics.length).toBe(35);
+  expect(stubTopics.length).toBe(34);
   stubTopics.forEach((topic) => {
     const resolution = resolveAtlasTopic({
       fieldId: 'science',

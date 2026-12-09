@@ -214,7 +214,7 @@ describe('fieldCoverage', () => {
     // computer-science deep reads. The count is measured from the real Atlas,
     // not from the older seven-chemistry estimate that predated the full
     // chemistry batch. Every planned biology stub is excluded.
-    expect(coverage.written).toBe(89);
+    expect(coverage.written).toBe(90);
     expect(coverage.unmapped).toBe(0);
   });
 
@@ -256,7 +256,7 @@ describe('fieldCoverage', () => {
       return kind === 'lesson' || kind === 'deep-read';
     }).length;
 
-    expect(written).toBe(134);
+    expect(written).toBe(135);
     expect(all.length).toBeGreaterThan(500);
   });
 
@@ -289,10 +289,10 @@ describe('fieldCoverage', () => {
     // philosophy is 14 and history is 14. A coverage assertion written from a
     // guess is worse than none, because the guess reads as knowledge.
     //
-    // Science is 89: thirty-seven physics entry points, thirty-two chemistry
-    // lessons, eight biology lessons, one space-science deep read, and eleven
+    // Science is 90: thirty-seven physics entry points, thirty-two chemistry
+    // lessons, nine biology lessons, one space-science deep read, and eleven
     // computer-science deep reads.
-    expect(perField.science.written).toBe(89);
+    expect(perField.science.written).toBe(90);
     // Philosophy is 22: ten deep-read topics, Stoicism and Existentialism by
     // exact title, Philosophy of Science, and eight topics now reached through
     // the lesson aliases (Truth; Duty and Virtue; Deductive Reasoning and
@@ -311,7 +311,7 @@ describe('fieldCoverage', () => {
     // And the parts still have to add up to the whole, which is what catches a
     // field being added to the map but never counted.
     const summed = Object.values(perField).reduce((total, field) => total + field.written, 0);
-    expect(summed).toBe(134);
+    expect(summed).toBe(135);
   });
 
   test('every written philosophy lesson is reachable from at least one Atlas topic', () => {
