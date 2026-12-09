@@ -802,5 +802,31 @@ export const PHYSICS_CURRICULUM = {
         ]
       }]
     },
+    { id: 'exoplanets', title: 'Exoplanets', intro: 'Planets around other stars, and how we find them.', topics: [{
+        id: 'exoplanets', title: 'Exoplanets', kicker: 'Worlds beyond the Sun', minutes: 15,
+        story: 'For most of human history we knew of only eight planets, all circling our Sun. Since 1995 we have found thousands of planets orbiting other stars, and the count keeps rising. These exoplanets range from gas giants larger than Jupiter to rocky worlds smaller than Earth, and some sit in the habitable zone where liquid water could exist. The discovery has changed the question from whether other worlds exist to how many of them might host life.',
+        sections: [
+          { heading: 'The first discovery', body: 'The first confirmed exoplanet around a sun-like star was 51 Pegasi b, found in 1995 by Michel Mayor and Didier Queloz using the radial velocity method. It is a gas giant about half the mass of Jupiter, orbiting its star in just four days, far closer than Mercury orbits our Sun. The discovery surprised everyone, because no theory had predicted such a hot Jupiter. Mayor and Queloz shared the 2019 Nobel Prize in Physics for it.' },
+          { heading: 'Radial velocity', body: 'A planet pulls its star in a small orbit, so the star wobbles. That wobble shifts the star\'s spectral lines toward blue when it moves toward us and toward red when it moves away, a Doppler shift. Measuring that shift over time reveals the planet\'s mass and orbit. The method favours massive planets close to their stars, which is why the first exoplanets found were hot Jupiters. {{redshift}} is the same effect stretched to cosmic scales.' },
+          { heading: 'The transit method', body: 'If a planet\'s orbit is aligned so it passes in front of its star from our view, it blocks a tiny fraction of the starlight, typically one percent or less. Measuring that dip gives the planet\'s size. The Kepler space telescope used this method to find thousands of planets, including many in the habitable zone. Combining the transit size with the radial-velocity mass gives the planet\'s density, which hints at its composition.' },
+          { heading: 'Direct imaging and microlensing', body: 'A few exoplanets have been photographed directly by blocking out the starlight with a coronagraph. Microlensing, predicted by Einstein, detects a planet when its gravity bends and magnifies the light of a background star. Each method finds different kinds of planets, and together they sketch a census of planetary systems that looks nothing like our own solar system.' },
+          { heading: 'Habitable zones', body: 'The habitable zone is the range of distances from a star where a planet\'s surface temperature could allow liquid water. It depends on the star\'s brightness and on the planet\'s atmosphere and albedo. Earth sits comfortably inside the Sun\'s zone, but Venus and Mars are near its edges. Many exoplanets orbit in their stars\' habitable zones, but distance alone does not make a world habitable: atmosphere, magnetic field and geology all matter.' },
+          { heading: 'The one idea', body: 'Planets are common, their systems are diverse, and a few of them sit at the right distance for liquid water. Whether any of them host life is the open question driving the field. {{spacetime}} is not bent by the planet, but the light we use to find it is.' },
+          { heading: 'Worked example', body: 'Kepler-186f, announced in 2014, is about 1.1 Earth radii and orbits in the habitable zone of a red dwarf 500 light-years away. Its year lasts 130 Earth days. We know its size and orbit but not its mass or atmosphere, so whether it is rocky or gaseous is still unknown. Future telescopes may read its atmosphere for gases that only life is likely to produce. That is the next decade of the field.' },
+          { heading: 'Common mistake', body: 'People think finding an Earth-sized planet in the habitable zone means finding life. It does not. Venus is Earth-sized and sits near the inner edge of the Sun\'s habitable zone, yet its surface is hot enough to melt lead. Size and distance are necessary but not sufficient.' },
+          { heading: 'Difficult words', body: 'Exoplanet: a planet outside our solar system. Radial velocity: the wobble of a star caused by an orbiting planet. Transit: a planet passing in front of its star. Habitable zone: the orbital range where liquid water could exist.' },
+          { heading: 'Remember it', body: 'Exoplanets are found by wobbles and shadows, and some sit where water could flow. Three checks: (1) How does the radial velocity method work? (2) What does a transit measure? (3) Explain to a friend why an Earth-sized planet in the habitable zone is not necessarily habitable.' },
+          { heading: 'Go deeper', body: 'Follow with astronomy for the tools, astrobiology for the search for life, and cosmology for how planetary systems form.' }
+        ],
+        connections: ['Astronomy supplies the telescopes.', 'Astrobiology asks whether these worlds host life.', 'Cosmology places planet formation in the history of the universe.'],
+        uncertainty: 'Whether any exoplanet hosts life is unknown. Biosignatures in atmospheres are debated, and a false positive is as likely as a true one with current data. The James Webb Space Telescope is beginning to test some candidates.',
+        career: 'Exoplanet science, telescope operations, data analysis for space missions, and the design of future observatories.',
+        sources: [
+          { label: 'Wikipedia, \"Exoplanet\"', url: 'https://en.wikipedia.org/wiki/Exoplanet' },
+          { label: 'Wikipedia, \"Methods of detecting exoplanets\"', url: 'https://en.wikipedia.org/wiki/Methods_of_detecting_exoplanets' },
+          { label: 'NASA Exoplanet Archive', url: 'https://exoplanetarchive.ipac.caltech.edu/' }
+        ]
+      }]
+    },
   ]
 };
