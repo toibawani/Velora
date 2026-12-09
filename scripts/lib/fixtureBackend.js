@@ -403,6 +403,28 @@ const handle = ({ method, url, headers = {}, body }) => {
     return authError(403, 'otp_expired', 'Email link is invalid or has expired');
   }
 
+  if (pathname === '/auth/v1/admin/users') {
+    if (!isService(headers)) return authError(401, 'no_authorization', 'Missing service role');
+    if (method === 'POST') {
+      const email = String(data?.email || '').trim();
+      const password = String(data?.password || 'fixture-password');
+      if (!email) return authError(400, 'validation_failed', 'Email is required');
+      const existing = findUserByEmail(email);
+      if (existing) {
+        if (data?.email_confirm) {
+          confirmUser(existing);
+          existing.password = password;
+          return json(200, { user: userObject(existing) });
+        }
+        return authError(422, 'email_exists', 'A user with this email address has already been registered');
+      }
+      const record = addUser({ email, password, displayName: data?.user_metadata?.display_name || '', confirmed: Boolean(data?.email_confirm) });
+      if (data?.email_confirm) confirmUser(record);
+      return json(200, { user: userObject(record) });
+    }
+    return authError(405, 'method_not_allowed', 'Method not allowed');
+  }
+
   if (pathname.startsWith('/auth/v1/admin/users/')) {
     if (!isService(headers)) return authError(401, 'no_authorization', 'Missing service role');
     const id = pathname.split('/').pop();

@@ -24,7 +24,7 @@
     "web-vitals": "^2.1.4",
     "zod": "3.25.76"
   },
-  "scripts": {
+    "scripts": {
     "start": "node scripts/start.js",
     "dev": "node scripts/dev.js",
     "dev:api": "node --env-file-if-exists=.env scripts/dev-api.js",
@@ -58,6 +58,7 @@
     "test:axe": "node scripts/axeCheck.js",
     "test:account": "node scripts/accountCheck.js",
     "test:journey": "node scripts/journeyCheck.js",
+    "test:live": "node scripts/test-live.js",
     "smoke": "node scripts/smoke.js",
     "budget": "node scripts/budgetCheck.js",
     "lh": "node scripts/lighthouse.js",
