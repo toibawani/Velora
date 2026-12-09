@@ -954,5 +954,30 @@ export const PHYSICS_CURRICULUM = {
         ]
       }]
     },
+    { id: 'galaxies', title: 'Galaxies', intro: 'The great islands of stars, and what holds them together.', topics: [{
+        id: 'galaxies', title: 'Galaxies', kicker: 'Islands of stars', minutes: 15,
+        story: 'A galaxy is a vast collection of stars, gas, dust and dark matter bound together by gravity. The Milky Way, our home, contains roughly 100 to 400 billion stars and is about 100,000 light-years across. Galaxies come in spirals, ellipticals and irregulars, and they are the building blocks of the large-scale structure of the universe. We live on a planet orbiting a star in one of the spiral arms of a galaxy that is itself moving through space.',
+        sections: [
+          { heading: 'Types of galaxies', body: 'Spiral galaxies, like the Milky Way and Andromeda, have rotating disks with spiral arms where new stars form, plus a central bulge and a halo of old stars. Elliptical galaxies are smooth, featureless ovals of mostly old stars, ranging from dwarfs to giants. Irregular galaxies lack a clear shape, often because they have been distorted by gravity. The Hubble sequence, devised in 1926, classifies galaxies by their appearance, though it is not an evolutionary sequence as Hubble originally thought. Lenticular galaxies sit between spirals and ellipticals, with disks but no spiral arms. Dwarf galaxies are the most common type but the hardest to see, and some orbit larger galaxies as satellites. The Large Magellanic Cloud is one such satellite of the Milky Way. It is visible from the Southern Hemisphere with the naked eye.' },
+          { heading: 'The Milky Way', body: 'Our galaxy is a barred spiral with four main arms. The Sun sits about 26,000 light-years from the centre, in the Orion Arm, and orbits the centre once every 230 million years. The centre hosts a supermassive black hole, Sagittarius A*, with a mass of about 4 million suns. We cannot see the centre directly because dust blocks visible light, but infrared and radio observations reveal it.' },
+          { heading: 'Dark matter and rotation', body: 'Stars in a galaxy orbit the centre, and by measuring their speeds we can weigh the galaxy. The outer stars move too fast to be held by the visible matter alone, which is the evidence for dark matter: an invisible substance that makes up about 85 percent of the matter in the universe. Without it, galaxies would fly apart. {{spacetime}} is curved by all this mass, visible and invisible alike.' },
+          { heading: 'Galaxy collisions and evolution', body: 'Galaxies are not fixed: they merge, collide and cannibalise smaller neighbours. The Milky Way is currently absorbing the Sagittarius Dwarf Galaxy and will collide with Andromeda in about 4.5 billion years. Such mergers trigger star formation and can feed the central black hole. Over cosmic time, small galaxies merge into larger ones, which is why the biggest galaxies are ellipticals found in clusters. The mergers compress gas and trigger bursts of star formation, and the energy released by supernovae and central black holes can drive gas out of the galaxy entirely. {{supernova}} marks the death of massive stars in these events, recycling matter into the interstellar medium.' },
+          { heading: 'The one idea', body: 'Galaxies are gravitationally bound systems of stars, gas and dark matter, and they grow and change through mergers over billions of years. The universe is a web of them.' },
+          { heading: 'Worked example', body: 'The Andromeda Galaxy, M31, is about 2.5 million light-years away and is approaching us at 110 kilometres per second. It contains about a trillion stars, roughly twice the Milky Way\'s count. In about 4.5 billion years the two will merge into a single large elliptical galaxy, sometimes called Milkomeda.' },
+          { heading: 'Common mistake', body: 'People think galaxies are islands of stars floating in empty space. They are not empty between them: the intergalactic medium contains gas, and galaxies are connected by filaments of dark matter and gas that form the cosmic web. The empty-looking voids are not truly empty.' },
+          { heading: 'Difficult words', body: 'Galaxy: a gravitationally bound system of stars, gas and dark matter. Supermassive black hole: a black hole of millions to billions of solar masses at a galaxy\'s centre. Dark matter: invisible matter detected by its gravity. Spiral arm: a region of higher density in a rotating disk.' },
+          { heading: 'Remember it', body: 'Galaxies are star systems held together by visible and dark matter, and they merge over time. Three checks: (1) What is the evidence for dark matter in galaxies? (2) What will happen when the Milky Way meets Andromeda? (3) Explain to a friend why the centre of our galaxy is hard to see.' },
+          { heading: 'Go deeper', body: 'Follow with cosmology for the large-scale structure, dark matter for the invisible component, and black holes for the objects at galaxy centres.' }
+        ],
+        connections: ['Cosmology studies large-scale structure.', 'Dark matter explains the rotation curves.', 'Black holes sit at galaxy centres.'],
+        uncertainty: 'The nature of dark matter is unknown, and alternative explanations such as modified gravity have not been ruled out conclusively. How supermassive black holes grew so quickly in the early universe is also not understood.',
+        career: 'Galaxy evolution research, observational astronomy, and the data analysis of sky surveys containing billions of galaxies.',
+        sources: [
+          { label: 'Wikipedia, \"Galaxy\"', url: 'https://en.wikipedia.org/wiki/Galaxy' },
+          { label: 'Wikipedia, \"Milky Way\"', url: 'https://en.wikipedia.org/wiki/Milky_Way' },
+          { label: 'Wikipedia, \"Andromeda Galaxy\"', url: 'https://en.wikipedia.org/wiki/Andromeda_Galaxy' }
+        ]
+      }]
+    },
   ]
 };
