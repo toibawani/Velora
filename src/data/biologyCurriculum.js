@@ -252,13 +252,34 @@ export const BIOLOGY_CURRICULUM = {
         ] }
     ] },
     { id: 'human-biology', title: 'Human Biology', intro: 'The organ systems that keep the human body functioning.', topics: [
-      { id: 'anatomy', title: 'Anatomy', kicker: 'Body regions, systems and anatomical terms', minutes: 13 },
-      { id: 'physiology', title: 'Physiology', kicker: 'Homeostasis, negative feedback and energy', minutes: 13 },
-      { id: 'nervous-system', title: 'Nervous System', kicker: 'Neurons, brain and synapses', minutes: 12 },
-      { id: 'circulatory-system', title: 'Circulatory System', kicker: 'Heart chambers, vessels and blood', minutes: 12 },
-      { id: 'respiratory-system', title: 'Respiratory System', kicker: 'Lungs, alveoli and breathing mechanics', minutes: 12 },
-      { id: 'digestive-system', title: 'Digestive System', kicker: 'Alimentary canal, absorption and liver', minutes: 12 },
-      { id: 'endocrine-system', title: 'Endocrine System', kicker: 'Glands, hormones and feedback', minutes: 12 }
+      { id: 'anatomy', title: 'Anatomy', kicker: 'Body regions, systems and anatomical terms', minutes: 13, sources: [
+          { label: 'Wikipedia, "Human anatomy" (structure of the human body)', url: 'https://en.wikipedia.org/wiki/Human_anatomy' },
+          { label: 'Wikipedia, "Anatomy" (the study of body structure)', url: 'https://en.wikipedia.org/wiki/Anatomy' }
+        ] },
+      { id: 'physiology', title: 'Physiology', kicker: 'Homeostasis, negative feedback and energy', minutes: 13, sources: [
+          { label: 'Wikipedia, "Human physiology" (function of the human body)', url: 'https://en.wikipedia.org/wiki/Human_physiology' },
+          { label: 'Wikipedia, "Physiology" (how organisms function)', url: 'https://en.wikipedia.org/wiki/Physiology' }
+        ] },
+      { id: 'nervous-system', title: 'Nervous System', kicker: 'Neurons, brain and synapses', minutes: 12, sources: [
+          { label: 'Wikipedia, "Nervous system" (the body\'s signalling network)', url: 'https://en.wikipedia.org/wiki/Nervous_system' },
+          { label: 'Wikipedia, "Human nervous system" (structure and function)', url: 'https://en.wikipedia.org/wiki/Human_nervous_system' }
+        ] },
+      { id: 'circulatory-system', title: 'Circulatory System', kicker: 'Heart chambers, vessels and blood', minutes: 12, sources: [
+          { label: 'Wikipedia, "Circulatory system" (blood and vessels)', url: 'https://en.wikipedia.org/wiki/Circulatory_system' },
+          { label: 'Wikipedia, "Human circulatory system" (heart and blood flow)', url: 'https://en.wikipedia.org/wiki/Human_circulatory_system' }
+        ] },
+      { id: 'respiratory-system', title: 'Respiratory System', kicker: 'Lungs, alveoli and breathing mechanics', minutes: 12, sources: [
+          { label: 'Wikipedia, "Respiratory system" (gas exchange)', url: 'https://en.wikipedia.org/wiki/Respiratory_system' },
+          { label: 'Wikipedia, "Human respiratory system" (lungs and breathing)', url: 'https://en.wikipedia.org/wiki/Human_respiratory_system' }
+        ] },
+      { id: 'digestive-system', title: 'Digestive System', kicker: 'Alimentary canal, absorption and liver', minutes: 12, sources: [
+          { label: 'Wikipedia, "Digestive system" (breaking down food)', url: 'https://en.wikipedia.org/wiki/Digestive_system' },
+          { label: 'Wikipedia, "Human digestive system" (organs and absorption)', url: 'https://en.wikipedia.org/wiki/Human_digestive_system' }
+        ] },
+      { id: 'endocrine-system', title: 'Endocrine System', kicker: 'Glands, hormones and feedback', minutes: 12, sources: [
+          { label: 'Wikipedia, "Endocrine system" (glands and hormones)', url: 'https://en.wikipedia.org/wiki/Endocrine_system' },
+          { label: 'Wikipedia, "Hormone" (chemical messengers)', url: 'https://en.wikipedia.org/wiki/Hormone' }
+        ] }
     ] },
     { id: 'ecology', title: 'Ecology', intro: 'How organisms interact with each other and with the planet.', topics: [
       { id: 'ecosystems', title: 'Ecosystems', kicker: 'Communities and the physical environment they share', minutes: 13 },
