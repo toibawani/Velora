@@ -46,6 +46,16 @@ Status words here mean:
   model prompt refuses to quote a Mind without a source (`isQuotable`).
 - **Preset games.** Five preset games (plus three planned) are playable and
   counted from `CLASSIC_GAMES`, so the hub and the maps cannot disagree.
+- **Full account journey.** One Chrome test (`npm run test:journey`) walks
+  sign-up, email confirmation through the callback, login, Learn drill-down
+  (field to topic to sub-topic to lesson), a simulation to a result, a mocked
+  Minds chat, data export, delete account, then proves the account is gone:
+  login with the same credentials fails and the fixture holds no rows for that
+  user. A logged-out pass checks protected routes redirect to login and return
+  after login. The fixture remembers state across the run. 21 of 21 checks pass
+  in about 25 s. It proves the app plus the API handlers against the fixture;
+  it does not prove real Supabase behaviour, real RLS, real email, or the live
+  model.
 
 ## Implemented, partly verified
 
@@ -55,12 +65,17 @@ Status words here mean:
   offline and deterministic, but it is a model: a fixture can agree with the
   app about a wrong assumption. Real Supabase is only exercised by hand, and
   no run against a hosted project is recorded in this repository.
-- **Account browser tests are four paths, not every path.**
+- **Not verified against a real database.** Docker and the Supabase CLI are not
+  installed on this machine, so no local Supabase stack was run and no real
+  RLS or delete-account behaviour was checked against Postgres.
+- **Account browser tests now cover nine paths, still against the fixture.**
   `npm run test:account` proves a wrong current password is refused, a correct
-  one is accepted, a pending email keeps the current address, and a reset
-  request gives the same answer for any address. It does not yet drive resend
-  confirmation, the confirmation callback (ok/expired/invalid), or an expired
-  recovery link in Chrome; those have unit tests only.
+  one is accepted, a pending email keeps the current address, a reset request
+  gives the same answer for any address, resend confirmation is driven, the
+  confirmation callback is driven in its three states (ok, expired, invalid),
+  and an expired recovery link lands on a readable screen. All nine pass in
+  real Chrome against the fixture. They still exercise the fixture, not live
+  Supabase.
 - **Minds content.** The five published dossiers are verified, but a Mind's
   reply is generated. The prompt requires sources for quotations; it cannot
   make a model incapable of paraphrasing badly. The evals are offline
@@ -76,6 +91,12 @@ Status words here mean:
   JAWS or VoiceOver pass has been done.
 - **Screenshots** are taken at four widths in the layout audit. They are a
   regression record, not evidence that every interaction works at every size.
+- **Merge rehearsal.** `origin/main` was merged into a throwaway worktree
+  (`rehearsal/merge-main`, never pushed) and all gates passed on the merged
+  tree: Jest 130 suites / 1329 tests, build, axe 0 serious/critical, account
+  9/9, journey 21/21, budget, minds:check, inventory. This proves the feature
+  branch and main combine cleanly and the combined tree builds and tests. It
+  does not prove a real deploy or real Supabase.
 
 ## In development
 
@@ -92,7 +113,7 @@ Status words here mean:
 - A `sources:check` command that re-requests every source URL in CI. Today the
   9 December 2026 audit is a dated result, not a gate.
 - Lighthouse budgets and a signed-in performance run (queue item Q7).
-- A full sign-up-to-deletion journey in one Chrome test (queue item Q8).
+
 - Service-worker offline reading, real 404/error pages on every route, social
   images (backlog).
 

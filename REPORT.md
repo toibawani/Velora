@@ -83,3 +83,44 @@ includeFiles src/minds/**). A real deploy therefore needs both hosts, and the
 Pages origin must be in MINDS_ALLOWED_ORIGIN for the Vercel API to accept it.
 This repository has never had one host that serves both. See
 docs/MERGE_CHECKLIST.md for the full list of conflicted paths and env vars.
+
+---
+
+9 DECEMBER 2026 — Q8 FULL JOURNEY AND Q9 MERGE REHEARSAL
+
+Branch baseline (feature/minds-upgrade, head 57b239a):
+- npm test: 130 suites, 1329 tests, all pass.
+- npm run build: pass.
+- npm run test:axe: 22 pages audited, 0 serious/critical, 0 moderate/minor, pass.
+- npm run test:account: 9 of 9 pass.
+- npm run test:journey: 21 of 21 pass; runs 24.8 s, 25.8 s, 24.8 s (three back to back).
+- npm run budget: pass.
+- npm run minds:check: 5 dossiers, 0 warnings.
+- npm run inventory -- --check: current.
+- npm run lint:all: pass.
+
+Merged tree (rehearsal/merge-main, worktree /Users/apple/velora-rehearsal, never pushed):
+- npm test: 130 suites, 1329 tests, all pass.
+- npm run build: pass.
+- npm run test:axe: 0 serious/critical, pass.
+- npm run test:account: 9 of 9 pass.
+- npm run test:journey: 21 of 21 pass, 24.8 s.
+- npm run budget: pass.
+- npm run minds:check: 5 dossiers, 0 warnings.
+- npm run inventory -- --check: current.
+- npm run lint:all: pass.
+
+Fixes made during this work:
+- src/backend/accountSync.js: removed calls to tables the schema does not have (study_sessions, topic_progress, notes, questions); keep only mind_chats and progress_events. Fixes three console errors in the journey run.
+- src/App.js: load the progress watcher without importing the curriculum, so the main bundle stays under budget.
+- src/styles/Minds.css: fix the quota line contrast in dark mode.
+- src/auth/authContext.test.js, src/components/MergePrompt.test.js, src/pages/accountPage.test.js: fix lint errors (unused vars, setState in act, unused import).
+- scripts/lib/fixtureBackend.js: handle HTTP methods correctly so admin GET is not treated as delete; make the fixture remember state across the journey run.
+- scripts/journeyCheck.js: capture delete-account status/body; add logged-out pass.
+
+Not verified:
+- Real Supabase behaviour, real RLS, real email delivery: not verified (no Docker or Supabase CLI on this machine).
+- Live Minds evals: not run (no ANTHROPIC_API_KEY).
+- Real deploy: not done.
+
+What needs a decision from the owner: the hosting setup in docs/MERGE_CHECKLIST.md, and the merge itself.
