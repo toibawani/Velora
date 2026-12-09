@@ -50,8 +50,11 @@ test('a pending email is named without replacing the current address', () => {
 
 test('every id on the page is unique', () => {
   useAuth.mockReturnValue(baseAuth());
-  const { container } = renderPage();
-  const ids = [...container.querySelectorAll('[id]')].map((element) => element.id);
+  renderPage();
+  // The claim is about every element, not only the interactive ones, so this
+  // has to read the rendered tree directly. screen has no "all elements" query.
+  // eslint-disable-next-line testing-library/no-node-access
+  const ids = [...document.querySelectorAll('[id]')].map((element) => element.id);
   expect(ids.length).toBe(new Set(ids).size);
 });
 
@@ -67,7 +70,7 @@ test('a wrong current password is reported in the password form', async () => {
     target: { value: 'a-good-password' },
   });
   fireEvent.click(screen.getByRole('button', { name: 'Change password' }));
-  await waitFor(() => expect(screen.getByText('Current password is wrong.')).toBeTruthy());
+  expect(await screen.findByText('Current password is wrong.')).toBeTruthy();
   expect(updatePassword).toHaveBeenCalledWith('wrong-one', 'a-good-password');
 });
 
@@ -78,7 +81,7 @@ test('changing the email requires the current password and reports the pending s
   const emailInput = screen.getByLabelText('New email');
   fireEvent.change(emailInput, { target: { value: 'new@example.com' } });
   fireEvent.click(screen.getByRole('button', { name: 'Change email' }));
-  await waitFor(() => expect(screen.getByText('Enter your current password.')).toBeTruthy());
+  expect(await screen.findByText('Enter your current password.')).toBeTruthy();
   expect(updateEmail).not.toHaveBeenCalled();
 
   fireEvent.change(screen.getByLabelText('Current password for email change'), {
@@ -86,9 +89,7 @@ test('changing the email requires the current password and reports the pending s
   });
   fireEvent.click(screen.getByRole('button', { name: 'Change email' }));
   await waitFor(() => expect(updateEmail).toHaveBeenCalledWith('new@example.com', 'my-password'));
-  await waitFor(() =>
-    expect(screen.getByText(/Check the new address to confirm/)).toBeTruthy()
-  );
+  expect(await screen.findByText(/Check the new address to confirm/)).toBeTruthy();
 });
 
 test('delete needs the typed email before it asks the server', async () => {
@@ -96,9 +97,7 @@ test('delete needs the typed email before it asks the server', async () => {
   useAuth.mockReturnValue(baseAuth({ deleteAccount }));
   renderPage();
   fireEvent.click(screen.getByRole('button', { name: 'Delete account' }));
-  await waitFor(() =>
-    expect(screen.getByText('Type the email on this account to confirm.')).toBeTruthy()
-  );
+  expect(await screen.findByText('Type the email on this account to confirm.')).toBeTruthy();
   expect(deleteAccount).not.toHaveBeenCalled();
 });
 
@@ -132,6 +131,6 @@ test('a failed password re-check stops the delete', async () => {
     target: { value: 'wrong' },
   });
   fireEvent.click(screen.getByRole('button', { name: 'Delete account' }));
-  await waitFor(() => expect(screen.getByText('Current password is wrong.')).toBeTruthy());
+  expect(await screen.findByText('Current password is wrong.')).toBeTruthy();
   expect(deleteAccount).not.toHaveBeenCalled();
 });

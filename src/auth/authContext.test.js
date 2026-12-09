@@ -1,5 +1,3 @@
-import { useAuth } from '../auth/AuthContext'
-
 /**@jsxImportSource ../auth/AuthContext */
 describe('AuthContext email change', () => {
   beforeEach(() => {

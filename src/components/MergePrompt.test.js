@@ -3,7 +3,7 @@
  * when the server has not confirmed the write.
  */
 import React from 'react';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import MergePrompt from './MergePrompt';
 
 const scan = {
@@ -61,7 +61,7 @@ test('a confirmed import says what was added and that the old copy is gone', asy
 
   fireEvent.click(screen.getByRole('button', { name: 'Add to my account' }));
 
-  await waitFor(() => expect(screen.getByRole('heading', { name: 'Added to your account' })).toBeInTheDocument());
+  expect(await screen.findByRole('heading', { name: 'Added to your account' })).toBeInTheDocument();
   expect(screen.getByText(/3 notes, 1 conversation now belong to your account/)).toBeInTheDocument();
 });
 
@@ -78,7 +78,7 @@ test('an unconfirmed import keeps the old copy and says so', async () => {
 
   fireEvent.click(screen.getByRole('button', { name: 'Add to my account' }));
 
-  await waitFor(() => expect(screen.getByRole('heading', { name: 'Saved, still sending' })).toBeInTheDocument());
+  expect(await screen.findByRole('heading', { name: 'Saved, still sending' })).toBeInTheDocument();
   expect(screen.getByText(/old copy stays here until every write reaches the server/)).toBeInTheDocument();
 });
 
