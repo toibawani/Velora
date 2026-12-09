@@ -151,6 +151,11 @@ jobs:
       # must work; a pending email must not replace the current address; a reset
       # request must not reveal whether the address has an account.
       - run: npm run test:account
+      # One account, from sign-up to deletion, in one Chrome session. It runs
+      # the real api/*.js handlers against the same fixture, so the export and
+      # the deletion are proved end to end rather than assumed: the fixture
+      # forgets nothing, and the test fails if a row outlives the account.
+      - run: npm run test:journey
       # axe-core at WCAG 2.2 AA across every route, both modes, both themes.
       # The contrast gate is a pure-node check on the tokens; this one measures
       # what the browser actually paints, including states the tokens do not

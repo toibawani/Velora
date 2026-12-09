@@ -1,111 +1,155 @@
 /**
- * /api/data-export — Export all data owned by the signed-in user.
+ * /api/data-export — every row the signed-in account owns, as one JSON blob.
  *
- * Verifies the bearer Supabase access token, then reads every row the user
- * owns across all tables (RLS-guaranteed) and returns a JSON object keyed
- * by table name.  The caller (frontend) can trigger a download from this.
+ * Who: the bearer token is verified with Supabase (auth.getUser). The user id
+ * comes from that answer and is never read from the body, so a caller cannot
+ * export someone else's rows.
  *
- * Env (server-side only; see .env.example):
- *   SUPABASE_URL    required
- *   SUPABASE_ANON_KEY required, to create inline Supabase client
- *   SUPABASE_SERVICE_ROLE_KEY not needed — RLS handles row-level security
+ * What: every table that holds account rows is listed in TABLE_OWNERS with the
+ * column that owns them. That map is the point of this file. The earlier version
+ * queried every table by `user_id`; profiles is owned by `id` and reports by
+ * `reporter_id`, so both came back empty without an error. It also used the
+ * caller's own token, which cannot read the insert-only tables (events,
+ * feedback) under RLS at all.
+ *
+ * How: the write path (delete-account) already holds the service role key, so
+ * this endpoint uses it too, but only to read rows that match the verified id.
+ * Every query carries the owner filter; there is no unfiltered read.
+ *
+ * Env (server-side only):
+ *   SUPABASE_URL                 required
+ *   SUPABASE_ANON_KEY            required, to verify the caller
+ *   SUPABASE_SERVICE_ROLE_KEY    required to read every table; without it the
+ *                                export still answers, but insert-only tables
+ *                                come back empty and the response says so.
+ *
+ * The rows contain no password, token or key, and any field that looks like one
+ * is removed before the body is written.
  */
 
 const { createClient } = require('@supabase/supabase-js');
-const bearer = (req) => {
-  const header = req.headers?.authorization || req.headers?.Authorization || '';
-  const match = /^Bearer\s+(.+)$/i.exec(String(header));
-  return match ? match[1].trim() : '';
+const { bearer, corsHeaders, blockedOrigin } = require('./lib/auth');
+const { beginRequest } = require('./lib/log');
+
+/** Every account-owned table, and the column that holds the account id. */
+const TABLE_OWNERS = {
+  profiles: 'id',
+  progress_events: 'user_id',
+  topic_notes: 'user_id',
+  next_up: 'user_id',
+  game_results: 'user_id',
+  mind_chats: 'user_id',
+  explanations: 'user_id',
+  reports: 'reporter_id',
+  events: 'user_id',
+  feedback: 'user_id',
+  streak_days: 'user_id',
+  minds_quota: 'user_id',
+};
+
+const SENSITIVE = /pass(word)?|token|secret|api[_-]?key|service[_-]?role|authorization/i;
+
+const withoutSecrets = (row) => {
+  if (!row || typeof row !== 'object') return row;
+  return Object.fromEntries(Object.entries(row).filter(([key]) => !SENSITIVE.test(key)));
+};
+
+const json = (res, status, body, extra = {}) => {
+  res.writeHead(status, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+    ...extra,
+  });
+  res.end(JSON.stringify(body));
 };
 
 const configured = () => Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_ANON_KEY);
 
-function client() {
-  if (!configured()) return null;
-  return createClient(process.env.SUPABASE_URL, process.env.SUPABASE_ANON_KEY, {
-    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
-  });
-};
-
 async function main(req, res) {
-  const supabase = client();
-  if (!supabase) {
-    res.writeHead(503, { 'Content-Type': 'application/json' });
-    return res.end(JSON.stringify({ error: 'Supabase not configured' }));
+  if (!configured()) {
+    return json(res, 503, { error: 'The data export is not configured on this deployment.' });
   }
 
   const token = bearer(req);
-  if (!token) {
-    res.writeHead(401, { 'Content-Type': 'application/json' });
-    return res.end(JSON.stringify({ error: 'Missing token' }));
-  }
+  if (!token) return json(res, 401, { error: 'Sign in first.' }, corsHeaders(req));
 
-  // Get the current user from the token
+  const url = process.env.SUPABASE_URL;
+  const anonKey = process.env.SUPABASE_ANON_KEY;
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+  const verifier = createClient(url, anonKey, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+  });
+
   let user;
   try {
-    const { data, error } = await supabase.auth.getUser(token);
-    if (error || !data?.user) {
-      res.writeHead(401, { 'Content-Type': 'application/json' });
-      return res.end(JSON.stringify({ error: 'Invalid token' }));
-    }
+    const { data, error } = await verifier.auth.getUser(token);
+    if (error || !data?.user) return json(res, 401, { error: 'That session is not valid.' }, corsHeaders(req));
     user = data.user;
-  } catch (err) {
-    res.writeHead(500, { 'Content-Type': 'application/json' });
-    return res.end(JSON.stringify({ error: 'Auth read failed' }));
+  } catch {
+    return json(res, 401, { error: 'That session is not valid.' }, corsHeaders(req));
   }
+
+  const reader = serviceKey
+    ? createClient(url, serviceKey, {
+        auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+      })
+    : verifier;
 
   const userId = user.id;
-
-  // Read all rows per table via RLS (the anon client automatically applies
-  // the user's row-level security policies, so only the user's rows are read).
-  const tables = [
-    'profiles',
-    'progress_events',
-    'explanations',
-    'reports',
-    'mind_chats',
-    'topic_notes',
-    'next_up',
-    'game_results',
-    'events',
-    'streak_days',
-    'minds_quota',
-    'feedback',
-  ];
-
   const result = {};
-  for (const table of tables) {
-    try {
-      const { data, error } = await supabase.from(table).select('*').eq('user_id', userId);
-      if (error) {
-        // Some tables may have no rows — that's OK, just record empty array.
-        result[table] = [];
-      } else {
-        result[table] = data || [];
-      }
-    } catch (err) {
+  const unreadable = [];
+
+  for (const [table, owner] of Object.entries(TABLE_OWNERS)) {
+    const { data, error } = await reader.from(table).select('*').eq(owner, userId);
+    if (error) {
+      // RLS without the service key cannot read insert-only tables. That is a
+      // gap in the export, so it is named in the response instead of being
+      // reported as "this account has no events".
       result[table] = [];
+      unreadable.push(table);
+    } else {
+      result[table] = (data || []).map(withoutSecrets);
     }
   }
 
-  res.setHeader('Content-Disposition', 'attachment; filename="user-data-export.json"');
-  res.setHeader('Content-Type', 'application/json');
-  res.end(JSON.stringify(result));
+  const body = { tables: result, exportedAt: new Date().toISOString(), owner: { id: userId, email: user.email || null } };
+  if (unreadable.length) body.unreadable = unreadable;
+
+  return json(
+    res,
+    200,
+    body,
+    {
+      ...corsHeaders(req),
+      'Content-Disposition': 'attachment; filename="velora-data-export.json"',
+    }
+  );
 }
 
 module.exports = async function handler(req, res) {
-  const request = { id: Date.now(), done: () => {}, fail: () => {} };
+  const request = beginRequest(req, '/api/data-export');
+  res.setHeader('X-Request-Id', request.id);
+  res.on('finish', () => request.done(res.statusCode || 200));
+
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204, corsHeaders(req));
+    return res.end();
+  }
+  if (blockedOrigin(req)) return json(res, 403, { error: 'Origin not allowed' });
+  if (req.method !== 'POST') {
+    return json(res, 405, { error: 'Method not allowed' }, { ...corsHeaders(req), Allow: 'POST, OPTIONS' });
+  }
+
   try {
     await main(req, res);
-    request.done(res.statusCode || 200);
   } catch (error) {
     console.error('[data-export] unhandled', error?.message || error);
-    request.fail(error);
-    if (!res.headersSent) {
-      res.writeHead(500, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ error: 'The data export failed.' }));
-    } else {
-      res.end();
-    }
+    if (!res.headersSent) return json(res, 500, { error: 'The data export failed. Try again.' });
+    if (!res.writableEnded) res.end();
   }
 };
+
+module.exports.TABLE_OWNERS = TABLE_OWNERS;
