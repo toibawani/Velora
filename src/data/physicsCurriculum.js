@@ -1030,5 +1030,30 @@ export const PHYSICS_CURRICULUM = {
         ]
       }]
     },
+    { id: 'quantum-tunneling', title: 'Quantum Tunneling', intro: 'How particles pass through walls they cannot climb.', topics: [{
+        id: 'quantum-tunneling', title: 'Quantum Tunneling', kicker: 'Through the wall', minutes: 15,
+        story: 'In classical physics a ball thrown at a wall bounces back unless it has enough energy to go over. In quantum mechanics a particle can pass through the wall even when it does not have enough energy, as if it tunnelled through. This is not a trick: tunneling is real, measurable, and it makes the Sun shine, powers microscopes that see individual atoms, and keeps your flash memory working. It is one of the most counterintuitive and most useful consequences of quantum mechanics.',
+        sections: [
+          { heading: 'The wave picture', body: 'A particle is described by a wave, and a wave does not stop abruptly at a barrier. Its amplitude decays exponentially inside the barrier, and if the barrier is thin enough a small part of the wave emerges on the other side. That means there is a probability of finding the particle on the far side. The probability drops exponentially with the width and height of the barrier, which is why tunneling is significant only at small scales. {{quantum-tunnelling}} is the glossary entry for the effect. A thicker barrier or a heavier particle makes tunneling exponentially less likely, which is why we do not tunnel through walls and why electrons in microchips do.' },
+          { heading: 'Tunneling in the Sun', body: 'The Sun\'s core is not hot enough for protons to overcome their mutual repulsion classically. They fuse because occasionally two protons tunnel through the Coulomb barrier and get close enough for the strong force to bind them. Without tunneling the Sun would not shine, and there would be no life on Earth. The reaction rate is slow, which is why the Sun has lasted billions of years rather than burning out in millions. That slowness is a feature: a faster reaction would have consumed the fuel long ago. The Sun\'s lifetime is set by the tunneling probability, which is why stars of different masses live such different lives. That is a remarkable link between quantum mechanics and astronomy. It also means the Sun is a quantum device.' },
+          { heading: 'The scanning tunneling microscope', body: 'In 1981 Gerd Binnig and Heinrich Rohrer built a microscope that measures the tunneling current between a sharp tip and a surface. By scanning the tip across the surface they mapped individual atoms. The microscope won the 1986 Nobel Prize and launched the field of nanotechnology. It works because the tunneling current depends exponentially on the distance between tip and surface, giving atomic resolution.' },
+          { heading: 'Flash memory and alpha decay', body: 'Flash memory stores data by trapping electrons on a floating gate surrounded by insulator. The electrons tunnel through the insulator to write and erase, which is why flash wears out after many cycles. Alpha decay in radioactive nuclei is also tunneling: an alpha particle inside the nucleus tunnels through the nuclear potential barrier, which is why decay rates vary so enormously between isotopes. The Sun\'s core is a quantum system, and {{spacetime}} is the arena in which the tunneling occurs, but the effect is governed by the wave nature of matter, not by gravity.' },
+          { heading: 'The one idea', body: 'Particles behave as waves, and waves leak through barriers that would stop a particle. The probability of tunneling depends exponentially on the barrier, which makes it important at atomic scales and negligible at human ones.' },
+          { heading: 'Worked example', body: 'A typical tunneling probability might be 1 in 10^10 for a barrier a nanometre thick. That sounds tiny, but in a transistor with billions of electrons it happens constantly. In the Sun, the enormous number of protons makes rare tunneling events frequent enough to power a star.' },
+          { heading: 'Common mistake', body: 'People think tunneling means the particle temporarily has more energy or borrows it. It does not: the particle\'s energy stays the same, and the wave simply has a tail on the far side. There is no violation of energy conservation, just the non-locality of quantum mechanics.' },
+          { heading: 'Difficult words', body: 'Tunneling: passing through a barrier without enough energy. Coulomb barrier: the repulsion between charged particles. Wave function: the mathematical description of a quantum particle. Nanometre: one billionth of a metre.' },
+          { heading: 'Remember it', body: 'Tunneling is a wave leaking through a barrier. Three checks: (1) Why does the Sun shine if its core is not hot enough? (2) How does a scanning tunneling microscope see atoms? (3) Explain to a friend why tunneling does not violate energy conservation.' },
+          { heading: 'Go deeper', body: 'Follow with quantum physics for the formalism, quantum field theory for the deeper picture, and nanotechnology for the applications.' }
+        ],
+        connections: ['Quantum physics provides the formalism.', 'Nanotechnology uses tunneling in devices.', 'Nuclear physics explains alpha decay.'],
+        uncertainty: 'The exact boundary between quantum and classical behaviour is not sharp, and whether macroscopic tunneling can occur is still tested. The interpretation of the wave function remains debated.',
+        career: 'Nanotechnology, semiconductor device physics, nuclear medicine, and the design of quantum sensors.',
+        sources: [
+          { label: 'Wikipedia, \"Quantum tunnelling\"', url: 'https://en.wikipedia.org/wiki/Quantum_tunnelling' },
+          { label: 'Wikipedia, \"Scanning tunneling microscope\"', url: 'https://en.wikipedia.org/wiki/Scanning_tunneling_microscope' },
+          { label: 'Wikipedia, \"Proton-proton chain reaction\"', url: 'https://en.wikipedia.org/wiki/Proton%E2%80%93proton_chain_reaction' }
+        ]
+      }]
+    },
   ]
 };
