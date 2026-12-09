@@ -205,6 +205,8 @@ async function main(req, res) {
       baseUrl: process.env.SUPABASE_URL,
       anonKey: process.env.SUPABASE_ANON_KEY,
       token: bearer(req),
+      userCap: process.env.MINDS_USER_DAILY_CAP || process.env.MINDS_DAILY_CAP,
+      globalCap: process.env.MINDS_GLOBAL_DAILY_CAP,
     });
   } catch (error) {
     if (error?.name === 'AbortError') return undefined;

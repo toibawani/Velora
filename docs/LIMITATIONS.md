@@ -148,14 +148,17 @@ Status words here mean:
 
 ### Quota and errors
 
-- Minds has a daily message quota backed by a Supabase table (`minds_quota`,
-  incremented by `consume_minds_message`). `api/lib/quota.js` also keeps an
-  in-memory counter per function instance. On a serverless host that counter
-  resets on every cold start and is not shared between instances, so it is a
-  speed bump, not a real limit. A real per-user quota needs a store (a Supabase
-  table or a KV); that is planned and not yet built. Hard caps that do work
-  without a store: 2500 characters per message, 20 history turns, 1600 output
-  tokens. `MINDS_CHAT_ENABLED=false` disables chat entirely (503).
+- Minds has a daily message quota backed by Supabase tables (`minds_quota`
+  per user, `minds_global_quota` global), incremented atomically by
+  `consume_minds_message(p_user_cap, p_global_cap)`. Caps come from
+  `MINDS_USER_DAILY_CAP` (default 40) and `MINDS_GLOBAL_DAILY_CAP`
+  (default 1000) env vars. Proven on the PGlite harness including the
+  parallel-requests case. NOT done: the function is still called with the
+  caller's token rather than a server-side key, and env caps are passed by
+  the api but not enforced as server-only secrets. The in-memory counter
+  limitation is resolved. Hard caps that do work without a store: 2500
+  characters per message, 20 history turns, 1600 output tokens.
+  `MINDS_CHAT_ENABLED=false` disables chat entirely (503).
 - API failures are shown as sanitized messages with a retry where retrying can
   work. Provider errors are not shown verbatim, so a support report can say
   "the Mind could not answer" without saying why. That is deliberate.

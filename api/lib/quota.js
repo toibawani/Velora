@@ -25,7 +25,7 @@ function endpoint(baseUrl, fn) {
   return `${String(baseUrl).replace(/\/+$/, '')}/rest/v1/rpc/${fn}`;
 }
 
-async function callRpc(fn, { baseUrl, anonKey, token, fetchImpl, signal }) {
+async function callRpc(fn, { baseUrl, anonKey, token, fetchImpl, signal, body }) {
   if (!baseUrl || !anonKey || !token) throw new QuotaError('not_configured');
   let response;
   try {
@@ -36,7 +36,7 @@ async function callRpc(fn, { baseUrl, anonKey, token, fetchImpl, signal }) {
         apikey: anonKey,
         Authorization: `Bearer ${token}`,
       },
-      body: '{}',
+      body: JSON.stringify(body || {}),
       signal,
     });
   } catch (error) {
@@ -61,8 +61,11 @@ const shaped = (row) => ({
 });
 
 /** Spend one message. Never throws for an exhausted allowance: that is a result. */
-async function consumeQuota({ baseUrl, anonKey, token, fetchImpl = fetch, signal }) {
-  const row = await callRpc(CONSUME, { baseUrl, anonKey, token, fetchImpl, signal });
+async function consumeQuota({ baseUrl, anonKey, token, fetchImpl = fetch, signal, userCap, globalCap }) {
+  const caps = {};
+  if (userCap != null) caps.p_user_cap = Number(userCap);
+  if (globalCap != null) caps.p_global_cap = Number(globalCap);
+  const row = await callRpc(CONSUME, { baseUrl, anonKey, token, fetchImpl, signal, body: caps });
   const quota = shaped(row);
   if (!row.consumed) return { allowed: false, ...quota };
   return { allowed: true, ...quota };
