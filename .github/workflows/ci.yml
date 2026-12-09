@@ -146,6 +146,11 @@ jobs:
       # The same argument applies to the atlas: the hidden search label and the
       # index-not-a-pill regressions are both invisible to Jest.
       - run: npm run test:a11y
+      # The account forms, in real Chrome, against the fixture. A wrong current
+      # password must be refused before the change is sent, and a correct one
+      # must work; a pending email must not replace the current address; a reset
+      # request must not reveal whether the address has an account.
+      - run: npm run test:account
       # axe-core at WCAG 2.2 AA across every route, both modes, both themes.
       # The contrast gate is a pure-node check on the tokens; this one measures
       # what the browser actually paints, including states the tokens do not

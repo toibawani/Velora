@@ -143,9 +143,22 @@ cut off at the top).
    section. The hub now has five games, and its counts are computed from
    `CLASSIC_GAMES`. **Still open:** the quiz's "practise the ones you missed"
    round.
-5. `npm run test:axe` is per-route-group manual; it takes about five minutes and
-   is not in CI. Move it into its own CI job so a regression cannot land
-   silently.
-6. C5 — fixture-backed real-Chrome tests for change email, change password,
-   resend confirmation, recovery link. Still not written.
+5. axe in CI. **DONE** — `npm run test:axe` already ran in the `layout` CI job
+   (it was described as missing in an earlier note). Re-ran it against a build
+   made with the fixture origin: 58 pages (2 modes × 2 themes), 42 protected
+   redirects signed out, 0 serious/critical, 0 moderate/minor, exit 0. The run
+   also exposed why the build must carry the dummy Supabase values: with no
+   origin baked in, the signed-in pass quietly audits login pages. CI sets them
+   explicitly; `docs/A11Y.md` now states that.
+6. C5 — fixture-backed real-Chrome tests. **PARTLY DONE.**
+   `npm run test:account` (own CI step in `layout`) drives the built app in
+   Chrome with `scripts/lib/fixtureBackend.js`: a wrong current password is
+   refused before the change is sent, the correct one changes it, a pending
+   email names the new address and keeps the current one, and a reset request
+   gives the same answer for any address. 4/4 pass. The fixture now accepts the
+   password grant (`fixture-password`), PUT `/auth/v1/user`, and the JSON body
+   of resend/recover. **Still not written in Chrome:** unconfirmed sign-up plus
+   resend, the confirmation callback (ok/expired/invalid), and an expired
+   recovery landing. Those have unit coverage only.
 7. Q7–Q9 (performance, full journey, merge rehearsal) are untouched this round.
+   They are the next three items; nothing has been measured or merged.

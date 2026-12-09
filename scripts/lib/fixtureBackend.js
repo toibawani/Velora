@@ -124,14 +124,48 @@ async function installFixture(page, { mode = 'signed-in' } = {}) {
     }
 
     if (pathname === '/auth/v1/user') {
+      if (method === 'PUT') {
+        // GoTrue's updateUser sends a JSON body. Email stays the active address
+        // until the new one is confirmed, so the answer carries new_email while
+        // email is unchanged — which is what the account page reads.
+        let body = {};
+        try {
+          body = JSON.parse(request.postData() || '{}');
+        } catch {
+          body = {};
+        }
+        if (body.email) {
+          reply(request, 200, { ...USER, new_email: body.email });
+        } else if (body.password || body.data) {
+          reply(request, 200, USER);
+        } else {
+          reply(request, 400, { error: 'nothing_to_update' });
+        }
+        return;
+      }
       if (signedIn) reply(request, 200, USER);
       else reply(request, 401, { code: 401, msg: 'invalid claim: missing sub claim' });
       return;
     }
 
     if (pathname === '/auth/v1/token') {
-      if (signedIn && searchParams.get('grant_type') === 'refresh_token') {
+      const grant = searchParams.get('grant_type');
+      let body = {};
+      try {
+        body = JSON.parse(request.postData() || '{}');
+      } catch {
+        body = {};
+      }
+      if (signedIn && grant === 'refresh_token') {
         reply(request, 200, { ...SESSION, expires_at: Math.floor(Date.now() / 1000) + 315360000 });
+      } else if (
+        grant === 'password' &&
+        (body.password === 'fixture-password' || searchParams.get('password') === 'fixture-password')
+      ) {
+        // One known password, so the account screens can prove that a correct
+        // current password is accepted and a wrong one is refused. The real
+        // project never sees this string; the fixture answers only the CI origin.
+        reply(request, 200, SESSION);
       } else {
         reply(request, 400, { error: 'invalid_grant', error_description: 'fixture' });
       }
@@ -158,7 +192,14 @@ async function installFixture(page, { mode = 'signed-in' } = {}) {
     }
 
     if (pathname === '/auth/v1/resend') {
-      // Simulate resend-verification button
+      // Simulate resend-verification button. The address is in the JSON body.
+      let body = {};
+      try {
+        body = JSON.parse(request.postData() || '{}');
+      } catch {
+        body = {};
+      }
+      const email = body.email || searchParams.get('email');
       if (email) {
         reply(request, 200, { sent: true });
       } else {
@@ -201,7 +242,15 @@ async function installFixture(page, { mode = 'signed-in' } = {}) {
     }
 
     if (pathname === '/auth/v1/recover') {
-      // Simulate password-reset request
+      // Simulate password-reset request. GoTrue takes the address in the JSON
+      // body, not the query string.
+      let body = {};
+      try {
+        body = JSON.parse(request.postData() || '{}');
+      } catch {
+        body = {};
+      }
+      const email = body.email || searchParams.get('email');
       if (email) {
         reply(request, 200, { sent: true });
       } else {

@@ -56,6 +56,7 @@
     "db:delete": "node scripts/pgliteDeleteProof.mjs",
     "db:all": "npm run db:audit && npm run db:test && npm run db:verify && npm run db:rls && npm run db:delete",
     "test:axe": "node scripts/axeCheck.js",
+    "test:account": "node scripts/accountCheck.js",
     "budget": "node scripts/budgetCheck.js",
     "lh": "node scripts/lighthouse.js",
     "graph:check": "react-scripts test --watchAll=false --testPathPattern='content/(graph|quality|inventory)'",
