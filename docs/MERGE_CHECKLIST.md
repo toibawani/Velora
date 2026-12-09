@@ -109,6 +109,45 @@ The app is static and built for GitHub Pages. `api/*.js` cannot run there. The s
 6. Confirm CORS: with `MINDS_ALLOWED_ORIGIN` set to the Pages origin, a preflight from that origin passes and a preflight from a random origin is rejected. `api/lib/auth.js` already does this check. Verify with `curl -X OPTIONS` against the deployed function.
 7. Deploy Pages (push to main triggers `.github/workflows/pages.yml`) and Vercel (push to main or manual). Confirm the app loads from Pages, sign-in works, and a Minds message reaches the Vercel function.
 
+## Merge commands (owner runs, in order)
+
+```sh
+git fetch origin
+git checkout feature/minds-upgrade
+git merge origin/main        # rerere auto-applies recorded resolutions
+# if any conflict remains, resolve with the table above, then:
+git add -A && git commit
+git push origin feature/minds-upgrade
+gh pr merge 20 --merge      # or merge via the GitHub UI
+```
+
+Rerere is enabled in the rehearsal worktree; for it to help on your machine,
+run `git config rerere.enabled true` once in your clone. The recorded
+resolutions live in `.git/rr-cache` and are not pushed; if you clone fresh,
+re-resolve by hand using the table above.
+
+## Order of operations
+
+Hosting setup first (Vercel project, env vars, Supabase redirect URLs, API base
+URL, CORS), then smoke run against both URLs, then the merge, then smoke again.
+Merging first would put a Pages build in production whose `/api/*` calls 404,
+because Pages cannot run them. The merge itself does not change hosting, but
+the Pages build it triggers must already have a working API origin to point at.
+
+## Rollback
+
+If the Pages deploy breaks after the merge:
+
+```sh
+git revert -m 1 <merge-commit-sha>
+git push origin main
+```
+
+`-m 1` keeps the first parent (the previous main) and reverts the feature side.
+The commit-authorship guard still passes because the revert is authored by you.
+No force push. Then restore in Vercel (env vars) and Supabase (redirect URLs)
+only if those were changed; the revert does not touch them.
+
 ## What is left
 
 - The hosting setup above (manual, by the owner).
