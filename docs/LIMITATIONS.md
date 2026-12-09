@@ -145,6 +145,10 @@ Status words here mean:
   Thermodynamics (Clausius, 1850) and Entropy (Clausius, 1865). Those three are
   upgrade debt: a primary or scholarly source should replace the encyclopedia
   article when one is added.
+- **Unsourced lessons: 35 of 131.** These carry no source entry at all (every
+  biology lesson among them). `src/content/quality.test.js` counts them rather
+  than hiding them, and they are tracked as sourcing debt. Each needs at least
+  two sources before it counts as reviewed.
 
 ### Quota and errors
 
