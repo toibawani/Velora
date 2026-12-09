@@ -282,10 +282,22 @@ export const BIOLOGY_CURRICULUM = {
         ] }
     ] },
     { id: 'ecology', title: 'Ecology', intro: 'How organisms interact with each other and with the planet.', topics: [
-      { id: 'ecosystems', title: 'Ecosystems', kicker: 'Communities and the physical environment they share', minutes: 13 },
-      { id: 'food-chains', title: 'Food Chains', kicker: 'Energy flows through ecosystems in networks', minutes: 12 },
-      { id: 'biodiversity', title: 'Biodiversity', kicker: 'The variety of life at every scale', minutes: 12 },
-      { id: 'conservation', title: 'Conservation', kicker: 'Protecting species and the places they need', minutes: 12 }
+      { id: 'ecosystems', title: 'Ecosystems', kicker: 'Communities and the physical environment they share', minutes: 13, sources: [
+          { label: 'Wikipedia, "Ecosystem" (communities and their environment)', url: 'https://en.wikipedia.org/wiki/Ecosystem' },
+          { label: 'Wikipedia, "Ecology" (the study of organisms and environments)', url: 'https://en.wikipedia.org/wiki/Ecology' }
+        ] },
+      { id: 'food-chains', title: 'Food Chains', kicker: 'Energy flows through ecosystems in networks', minutes: 12, sources: [
+          { label: 'Wikipedia, "Food chain" (energy transfer between organisms)', url: 'https://en.wikipedia.org/wiki/Food_chain' },
+          { label: 'Wikipedia, "Food web" (interconnected feeding relationships)', url: 'https://en.wikipedia.org/wiki/Food_web' }
+        ] },
+      { id: 'biodiversity', title: 'Biodiversity', kicker: 'The variety of life at every scale', minutes: 12, sources: [
+          { label: 'Wikipedia, "Biodiversity" (variety of life)', url: 'https://en.wikipedia.org/wiki/Biodiversity' },
+          { label: 'Wikipedia, "Conservation biology" (protecting biodiversity)', url: 'https://en.wikipedia.org/wiki/Conservation_biology' }
+        ] },
+      { id: 'conservation', title: 'Conservation', kicker: 'Protecting species and the places they need', minutes: 12, sources: [
+          { label: 'Wikipedia, "Conservation biology" (protecting species and habitats)', url: 'https://en.wikipedia.org/wiki/Conservation_biology' },
+          { label: 'Wikipedia, "Biodiversity" (the variety being protected)', url: 'https://en.wikipedia.org/wiki/Biodiversity' }
+        ] }
     ] },
     { id: 'evolution', title: 'Evolution', intro: 'How life changes over time, and how every organism is related.', topics: [
       { id: 'natural-selection', title: 'Natural Selection', kicker: 'Differential survival and reproduction', minutes: 13 },
