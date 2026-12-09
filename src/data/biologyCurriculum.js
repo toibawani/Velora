@@ -202,10 +202,22 @@ export const BIOLOGY_CURRICULUM = {
         ] }
     ] },
     { id: 'microbiology', title: 'Microbiology', intro: 'The study of microscopic organisms.', topics: [
-      { id: 'bacteria', title: 'Bacteria', kicker: 'Single-celled organisms without a nucleus', minutes: 13 },
-      { id: 'viruses', title: 'Viruses', kicker: 'Genetic material wrapped in protein', minutes: 12 },
-      { id: 'fungi', title: 'Fungi', kicker: 'Organisms that include mushrooms and yeast', minutes: 12 },
-      { id: 'protozoa', title: 'Protozoa', kicker: 'Single-celled organisms with a nucleus', minutes: 12 }
+      { id: 'bacteria', title: 'Bacteria', kicker: 'Single-celled organisms without a nucleus', minutes: 13, sources: [
+          { label: 'Wikipedia, "Bacteria" (prokaryotic microorganisms)', url: 'https://en.wikipedia.org/wiki/Bacteria' },
+          { label: 'Wikipedia, "Bacterium" (the single cell and its structure)', url: 'https://en.wikipedia.org/wiki/Bacterium' }
+        ] },
+      { id: 'viruses', title: 'Viruses', kicker: 'Genetic material wrapped in protein', minutes: 12, sources: [
+          { label: 'Wikipedia, "Virus" (acellular infectious agents)', url: 'https://en.wikipedia.org/wiki/Virus' },
+          { label: 'Wikipedia, "Viral replication" (how viruses reproduce)', url: 'https://en.wikipedia.org/wiki/Viral_replication' }
+        ] },
+      { id: 'fungi', title: 'Fungi', kicker: 'Organisms that include mushrooms and yeast', minutes: 12, sources: [
+          { label: 'Wikipedia, "Fungus" (the fungal kingdom)', url: 'https://en.wikipedia.org/wiki/Fungus' },
+          { label: 'Wikipedia, "Mycology" (the study of fungi)', url: 'https://en.wikipedia.org/wiki/Mycology' }
+        ] },
+      { id: 'protozoa', title: 'Protozoa', kicker: 'Single-celled organisms with a nucleus', minutes: 12, sources: [
+          { label: 'Wikipedia, "Protozoa" (single-celled eukaryotes)', url: 'https://en.wikipedia.org/wiki/Protozoa' },
+          { label: 'Wikipedia, "Protozoan" (the organism and its biology)', url: 'https://en.wikipedia.org/wiki/Protozoan' }
+        ] }
     ] },
     { id: 'botany', title: 'Botany', intro: 'The study of plants.', topics: [
       { id: 'plant-structure', title: 'Plant Structure', kicker: 'Roots, stems and leaves', minutes: 13 },
