@@ -300,9 +300,18 @@ export const BIOLOGY_CURRICULUM = {
         ] }
     ] },
     { id: 'evolution', title: 'Evolution', intro: 'How life changes over time, and how every organism is related.', topics: [
-      { id: 'natural-selection', title: 'Natural Selection', kicker: 'Differential survival and reproduction', minutes: 13 },
-      { id: 'adaptation', title: 'Adaptation', kicker: 'Traits shaped by the problems an organism faces', minutes: 12 },
-      { id: 'speciation', title: 'Speciation', kicker: 'How one lineage becomes two', minutes: 12 }
+      { id: 'natural-selection', title: 'Natural Selection', kicker: 'Differential survival and reproduction', minutes: 13, sources: [
+          { label: 'Wikipedia, "Natural selection" (differential survival and reproduction)', url: 'https://en.wikipedia.org/wiki/Natural_selection' },
+          { label: 'Wikipedia, "Evolution" (change in heritable traits over generations)', url: 'https://en.wikipedia.org/wiki/Evolution' }
+        ] },
+      { id: 'adaptation', title: 'Adaptation', kicker: 'Traits shaped by the problems an organism faces', minutes: 12, sources: [
+          { label: 'Wikipedia, "Adaptation" (traits shaped by selection)', url: 'https://en.wikipedia.org/wiki/Adaptation' },
+          { label: 'Wikipedia, "Natural selection" (the mechanism behind adaptation)', url: 'https://en.wikipedia.org/wiki/Natural_selection' }
+        ] },
+      { id: 'speciation', title: 'Speciation', kicker: 'How one lineage becomes two', minutes: 12, sources: [
+          { label: 'Wikipedia, "Speciation" (formation of new species)', url: 'https://en.wikipedia.org/wiki/Speciation' },
+          { label: 'Wikipedia, "Evolution" (the process that drives speciation)', url: 'https://en.wikipedia.org/wiki/Evolution' }
+        ] }
     ] },
     { id: 'specialized-fields', title: 'Specialized Fields', intro: 'Advanced biology topics at the frontiers of research.', topics: [
       { id: 'biotechnology', title: 'Biotechnology', kicker: 'Using living systems to make useful things', minutes: 13 },
