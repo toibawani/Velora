@@ -1055,5 +1055,30 @@ export const PHYSICS_CURRICULUM = {
         ]
       }]
     },
+    { id: 'tsunamis', title: 'Tsunamis', intro: 'Waves that cross oceans and devastate coasts.', topics: [{
+        id: 'tsunamis', title: 'Tsunamis', kicker: 'The wave that does not break', minutes: 15,
+        story: 'A tsunami is not a single giant wave but a series of waves caused by a sudden displacement of the ocean, usually by an earthquake, landslide or volcanic eruption. In the deep ocean a tsunami is barely noticeable, a gentle rise of less than a metre spread over tens of kilometres. As it approaches shore it slows, grows and becomes a wall of water that can reach tens of metres high. Tsunamis are rare but devastating, and they can cross entire oceans in hours.',
+        sections: [
+          { heading: 'How they form', body: 'Most tsunamis are caused by undersea earthquakes that lift or drop the seafloor by several metres. The displaced water propagates outward as a wave. The 2004 Indian Ocean tsunami was triggered by a magnitude 9.1 earthquake that ruptured 1,200 kilometres of fault. Landslides, volcanic eruptions and even meteorite impacts can also displace water. The key is the sudden vertical movement of a large volume of water. {{entropy}} increases as the wave energy dissipates against the coast, and the destruction is a measure of how much energy the ocean carried across thousands of kilometres. Volcanic eruptions can also generate tsunamis, as happened when Krakatoa collapsed in 1883.' },
+          { heading: 'The wave in deep water', body: 'In the open ocean a tsunami travels at the speed of a jet aircraft, about 800 kilometres per hour, because the water depth is large compared to the wavelength. The wave is not a surface wave like a wind wave but a shallow-water wave that involves the entire water column from surface to seafloor. Its height may be only 30 centimetres, and ships at sea may not even notice it passing. {{internal-energy}} released by the earthquake becomes the kinetic and potential energy of the wave.' },
+          { heading: 'Approaching shore', body: 'As the wave enters shallow water it slows down, and the energy that was spread through the deep column is compressed into a smaller volume. The wave height grows, sometimes to 30 metres or more, and the water rushes inland as a fast-moving flood. The leading edge may be a wall of water or a rapid drawdown that exposes the seafloor, which is a warning sign. The wave can penetrate kilometres inland in flat coastal areas. Mangrove forests and coral reefs can reduce the wave height, which is why coastal ecosystems matter for protection. Seawalls help but can fail if the wave exceeds their design height, as Japan learned in 2011. Natural barriers are often more reliable than concrete. That is a hard-won lesson.' },
+          { heading: 'Warning systems', body: 'After the 2004 disaster, which killed about 230,000 people, international warning systems were built. Seismographs detect the earthquake, and ocean buoys measure the wave height as it passes. Warnings can be issued within minutes, but evacuation is the challenge: people must reach high ground before the wave arrives. In 2011 the Japan tsunami showed that even advanced systems cannot prevent all loss, because the wave exceeded the designed seawalls.' },
+          { heading: 'The one idea', body: 'A tsunami is a long-wavelength wave that travels fast in deep water and grows tall at shore, and its damage depends on coastal shape and preparedness as much as on size.' },
+          { heading: 'Worked example', body: 'The 2011 Tohoku tsunami reached heights of 40 metres in places and travelled at 700 kilometres per hour in deep water. It overtopped seawalls designed for smaller events and flooded the Fukushima nuclear plant. The wave arrived about 30 minutes after the earthquake, giving some time to evacuate, but many people did not move to high ground in time.' },
+          { heading: 'Common mistake', body: 'People think a tsunami is a single breaking wave like in surf movies. It is not: it is a sustained rise and fall of water, often with multiple waves over hours. The first wave is not always the largest, and the danger continues long after the initial impact.' },
+          { heading: 'Difficult words', body: 'Tsunami: a wave caused by sudden displacement of the ocean. Shallow-water wave: a wave whose speed depends on water depth. Run-up: the maximum height the water reaches on shore. Inundation: the flooding of land by water.' },
+          { heading: 'Remember it', body: 'Tsunamis are fast in deep water and tall at shore. Three checks: (1) What usually causes a tsunami? (2) Why is a tsunami hard to see in the open ocean? (3) Explain to a friend why the first wave is not always the most dangerous.' },
+          { heading: 'Go deeper', body: 'Follow with oceanography for wave dynamics, geophysics for earthquake sources, and natural hazards for warning and preparedness.' }
+        ],
+        connections: ['Oceanography covers wave dynamics.', 'Geophysics studies earthquake sources.', 'Natural hazards covers warning systems.'],
+        uncertainty: 'Predicting the exact height and arrival time at every location is difficult, because coastal shape and seafloor topography amplify or reduce the wave. Run-up can vary dramatically over short distances.',
+        career: 'Tsunami modelling, ocean monitoring, coastal engineering, and disaster risk management.',
+        sources: [
+          { label: 'Wikipedia, \"Tsunami\"', url: 'https://en.wikipedia.org/wiki/Tsunami' },
+          { label: 'Wikipedia, \"2004 Indian Ocean earthquake and tsunami\"', url: 'https://en.wikipedia.org/wiki/2004_Indian_Ocean_earthquake_and_tsunami' },
+          { label: 'NOAA, \"Tsunami\"', url: 'https://www.noaa.gov/education/resource-collections/ocean-coasts/tsunami' }
+        ]
+      }]
+    },
   ]
 };
