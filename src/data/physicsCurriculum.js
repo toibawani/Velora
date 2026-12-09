@@ -575,6 +575,30 @@ export const PHYSICS_CURRICULUM = {
         { label: 'Wikipedia, "Event Horizon Telescope" (the 2019 M87 and 2022 Sagittarius A* images)', url: 'https://en.wikipedia.org/wiki/Event_Horizon_Telescope' },
         { label: 'Wikipedia, "Hawking radiation" (Hawking, 1974)', url: 'https://en.wikipedia.org/wiki/Hawking_radiation' }
       ]
-    }] }
+    }] },
+    {
+      id: 'plasma-physics', title: 'Plasma and ionised gases', intro: 'The fourth state of matter, and the one most of the universe is made of.', topics: [{
+        id: 'plasma-physics', title: 'Plasma Physics', kicker: 'Ionised gas, magnetic fields and the Sun', minutes: 14,
+        story: 'Plasma is what you get when a gas gets hot enough that electrons leave their atoms and roam free. It is not a rare state: about 99 percent of the visible matter in the universe is plasma, from the Sun to the gas between galaxies. A neon sign is plasma. So is a lightning bolt. Both conduct electricity. The name comes from the Greek for something moulded, because the stuff seems to take the shape of whatever contains it while carrying currents of its own. Irving Langmuir named it in 1928, borrowing the word from blood plasma because the ionised gas carried electrons and ions the way blood carries cells.',
+        sections: [
+          { heading: 'What makes a plasma', body: 'A neutral gas becomes plasma when its temperature is high enough that collisions knock electrons free. The result is a soup of ions and free electrons that conducts electricity and responds to magnetic fields. The key number is the degree of ionisation: even a weakly ionised gas, with one electron in a million freed, behaves as a plasma because the free charges move far and fast. Air at room temperature is neutral; air at 10,000 kelvin is plasma. Lightning is a brief plasma channel at roughly 30,000 kelvin, which is why thunder follows. Neon signs run cooler and at lower pressure, so only a small fraction ionises, yet that fraction makes the tube glow.' },
+          { heading: 'Why magnetic fields matter', body: 'Because the charges are free, a {{Magnetic Field}} bends their paths into spirals. {{Electromagnetic Induction}} is how changing fields drive plasma currents. That is the basis of magnetic confinement, the idea behind fusion reactors: hold a 100-million-kelvin plasma in a magnetic bottle so it does not touch the walls. The same physics shapes the solar wind and the aurora, where plasma from the Sun is steered by Earth\'s field into the upper atmosphere. The auroral oval sits at about 65 to 70 degrees latitude because that is where the field lines connect to the magnetotail, and the light comes from excited oxygen and nitrogen atoms at altitudes of 100 to 300 kilometres. Satellites in low Earth orbit pass through this region and must be hardened against charging.' },
+          { heading: 'Quasi-neutrality and Debye shielding', body: 'A plasma stays roughly neutral overall: if a region gets too many electrons, the excess repels more electrons until balance returns. The distance over which this shielding happens is the Debye length, usually tiny in a dense plasma. That is why plasmas act as fluids at large scales even though they are made of individual particles. In a fusion reactor the Debye length is fractions of a millimetre, while the plasma is metres across, so the fluid picture holds well. In the solar wind the Debye length is tens of metres, and spacecraft can charge to tens of volts relative to the plasma around them.' },
+          { heading: 'One idea', body: 'Plasma is an ionised gas that conducts electricity and is shaped by magnetic fields, and it makes up most of the visible matter in the universe.' },
+          { heading: 'Worked example', body: 'The Sun\'s corona is plasma at about 1 to 3 million kelvin, far hotter than the surface below it. The reason is still argued: magnetic reconnection and wave heating are the leading candidates. The solar wind, plasma streaming outward at 400 to 800 kilometres per second, reaches Earth in a few days and is the driver of space weather.' },
+          { heading: 'Common mistake', body: 'People think plasma is just very hot gas. Temperature alone does not make plasma; ionisation does. A gas can be hot and still neutral if the energy is not enough to free electrons, and a cold but ionised gas is still a plasma.' },
+          { heading: 'Difficult words', body: 'Ionisation: an atom losing or gaining an electron. Debye length: the distance over which a charge imbalance is screened. Magnetic confinement: holding plasma with magnetic fields so it does not touch a wall.' },
+          { heading: 'Remember it', body: 'Plasma is the fourth state of matter: ionised, conducting, magnetic. Three checks: (1) Why does a magnetic field shape a plasma but not a neutral gas? (2) What is the Debye length, and why is it small? (3) Explain to a friend why the Sun is plasma but the air in your room is not.' },
+          { heading: 'Go deeper', body: 'Follow this with magnetism and electromagnetic induction for the field side, and with nuclear physics for the fusion side. The aurora and space weather connect plasma to Earth science.' }
+        ],
+        connections: ['Magnetism bends the paths of free charges.', 'Electromagnetic induction is how changing fields drive plasma currents.', 'Nuclear physics is where controlled fusion happens.'],
+        uncertainty: 'How the solar corona is heated to millions of kelvin is not settled; magnetic reconnection and Alfvén waves are both candidates, and the Parker Solar Probe is still collecting data. Sustained fusion gain in a reactor has not yet been demonstrated at scale.',
+        career: 'Plasma physicists work in fusion energy, space weather forecasting, semiconductor manufacturing (plasma etching), and astrophysics.',
+        sources: [
+          { label: 'Wikipedia, "Plasma (physics)" (the state of matter)', url: 'https://en.wikipedia.org/wiki/Plasma_(physics)' },
+          { label: 'Wikipedia, "Plasma physics" (the field and its applications)', url: 'https://en.wikipedia.org/wiki/Plasma_physics' }
+        ]
+      }]
+    }
   ]
 };

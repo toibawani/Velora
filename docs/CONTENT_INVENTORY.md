@@ -17,23 +17,23 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 6 |
 | Disciplines | 34 |
 | Atlas topics | 572 |
-| Topics that open a read | 131 (23%) |
-| Lessons | 96 (11 done to the bar) |
+| Topics that open a read | 132 (23%) |
+| Lessons | 97 (12 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
 | Written but below the bar | 89 |
-| Empty (no read) | 441 |
+| Empty (no read) | 440 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 3 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 150 / 150 |
+| Inline glossary links, resolved / total | 152 / 152 |
 
 ## By field
 
 | Field | topics | lessons (done) | entries (done) | thin | empty | avg words | median | sourced | linked | sim/game |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Science | 188 | 74 (0) | 12 (9) | 77 | 102 | 379 | 396 | 86 | 26 | 8 |
+| Science | 188 | 75 (1) | 12 (9) | 77 | 101 | 383 | 396 | 87 | 27 | 8 |
 | Philosophy | 88 | 15 (4) | 11 (10) | 12 | 62 | 686 | 428 | 26 | 15 | 0 |
 | History | 78 | 7 (7) | 12 (12) | 0 | 59 | 736 | 320 | 19 | 19 | 0 |
 | Political Science | 71 | 0 (0) | 0 (0) | 0 | 71 | 0 | 0 | 0 | 0 | 0 |
@@ -77,11 +77,11 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Science / Computer Science | 19 | 0 (0) | 11 (8) | 3 | 8 | 377 | 387 | 11 | 8 | 0 |
 | Philosophy / Branches | 37 | 13 (4) | 10 (9) | 10 | 14 | 726 | 428 | 23 | 14 | 0 |
 | Science / Chemistry | 32 | 32 (0) | 0 (0) | 32 | 0 | 267 | 201 | 32 | 0 | 0 |
-| Science / Physics | 55 | 34 (0) | 1 (1) | 34 | 20 | 431 | 408 | 35 | 18 | 8 |
+| Science / Physics | 55 | 35 (1) | 1 (1) | 34 | 19 | 438 | 409 | 36 | 19 | 8 |
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 131 rows.
+Every topic that opens a read, with its measured length. 132 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -196,6 +196,7 @@ Every topic that opens a read, with its measured length. 131 rows.
 | Science / Physics | Particle Physics | lesson | 386 | 1 | 4 | 0 | 0 | thin |
 | Science / Chemistry | Periodic Table | lesson | 221 | 1 | 2 | 0 | 2 | thin |
 | Science / Physics | Photoelectric Effect | lesson | 353 | 1 | 3 | 1 | 1 | thin |
+| Science / Physics | Plasma Physics | lesson | 701 | 7 | 2 | 2 | 2 | done |
 | Science / Physics | Polarization | lesson | 404 | 1 | 3 | 0 | 0 | thin |
 | Science / Chemistry | Polymers | lesson | 225 | 1 | 2 | 0 | 0 | thin |
 | Science / Computer Science | Programming | deep-read | 402 | 4 | 1 | 2 | 0 | done |
