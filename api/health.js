@@ -12,9 +12,6 @@
  */
 
 const { beginRequest } = require('./lib/log');
-const { getConfig } = require('./lib/config');
-
-const present = (value) => Boolean(String(value || '').trim());
 
 module.exports = function handler(req, res) {
   const request = beginRequest(req, '/api/health');
@@ -25,21 +22,9 @@ module.exports = function handler(req, res) {
     return res.end(JSON.stringify({ error: 'Method not allowed' }));
   }
 
-  const config = getConfig();
-  const body = {
-    ok: true,
-    // Names only. A false is the action: set that variable on the host.
-    env: {
-      supabaseUrl: present(process.env.SUPABASE_URL || process.env.REACT_APP_SUPABASE_URL),
-      supabaseAnonKey: present(
-        process.env.SUPABASE_ANON_KEY || process.env.REACT_APP_SUPABASE_ANON_KEY
-      ),
-      supabaseServiceRoleKey: present(process.env.SUPABASE_SERVICE_ROLE_KEY),
-      modelKey: present(config.apiKey),
-      allowedOrigin: present(process.env.MINDS_ALLOWED_ORIGIN),
-    },
-    provider: config.provider,
-  };
+  // Report nothing but liveness. Which env vars are set, the provider and the
+  // model are deployment details that a public endpoint must not leak.
+  const body = { ok: true };
 
   res.writeHead(200, {
     'Content-Type': 'application/json; charset=utf-8',

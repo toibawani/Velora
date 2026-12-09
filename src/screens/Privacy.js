@@ -69,8 +69,9 @@ function Privacy({ setScreen }) {
             <p>
               When you send a message to a Mind, the browser posts it to the VELORA server
               function on Vercel, not to Anthropic directly. That function holds the API key,
-              adds the Mind&rsquo;s instructions, and forwards the conversation to
-              Anthropic&rsquo;s model so it can write a reply. What leaves this app is the text
+              adds the Mind&rsquo;s instructions, and forwards the conversation to the
+              model provider (Anthropic by default, or OpenAI if configured) so it
+              can write a reply. What leaves this app is the text
               you typed, the recent turns of that conversation, and the dossier instructions
               for that Mind. Not your email, not your name, not your progress.
             </p>
@@ -89,7 +90,8 @@ function Privacy({ setScreen }) {
               A local copy of your progress, notes, reading list, game results, streak, theme
               and the last page you were reading is kept in this browser&rsquo;s storage, under
               a key scoped to your account so two people on one machine do not see each
-              other&rsquo;s work. That copy is what makes the app usable offline and instant on
+              other&rsquo;s work. Study minutes, the question desk, and your review schedule
+              are kept only on this device and never sync. That copy is what makes the app usable offline and instant on
               load. Signing out and clearing site data removes it; the database copy stays, and
               signing in again restores it.
             </p>
