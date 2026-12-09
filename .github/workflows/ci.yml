@@ -82,6 +82,7 @@ jobs:
       # schema, the death year and the quote rules.
       - run: npm run minds:check
       - run: npm run test:env
+      - run: npm run test:api
       # RLS on a real Postgres engine (PGlite). Proves migrations and policies,
       # not the hosted platform.
       - run: npm run test:rls
