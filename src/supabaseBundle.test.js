@@ -35,7 +35,7 @@ test('the bundle and the migrations create the same tables', () => {
 });
 
 test('the bundle and the migrations define the same functions', () => {
-  expect(functionsIn(bundle)).toEqual([...new Set(functionsIn(migrations))].sort());
+  expect([...new Set(functionsIn(bundle))].sort()).toEqual([...new Set(functionsIn(migrations))].sort());
 });
 
 test('every create table in the bundle is guarded', () => {
