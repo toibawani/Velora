@@ -178,3 +178,36 @@ Status words here mean:
   lighthouse, chromium-bidi, zod 4.x); fixing them needs `--force` (breaking),
   which was not used. `npm audit fix` (non-force) was run and changed only
   the lockfile.
+
+## Dependencies
+
+Production (npm audit --omit=dev): 63 findings, grouped by direct dependency:
+- react-scripts 5.0.1: ~55 findings, all transitive build tooling (webpack-dev-server, jest, eslint, workbox). None of these ships in the production bundle; they run only during `npm run build` and `npm test`. Not reachable by end users. Fix requires migrating off Create React App, which is a separate project.
+- react-router-dom 6.30.6 -> react-router: 4 advisories (open redirect via backslash/tab, constructor injection in SSR hydration, ReDoS in matchPath). This app is client-side only, uses constant internal paths for Links, and does not hydrate server HTML, so constructor injection and the open-redirect paths are not reachable. ReDoS could be triggered by a crafted URL with many trailing slashes; low impact. Fix is react-router 7 (breaking).
+- zod 3.25.76: 1 high (memory exhaustion validating oversized constrained collections). This app validates small auth forms and the Minds chat body; the vulnerable path needs a large collection with constraints. Not practically reachable. Fix is zod 4 (breaking).
+
+Dev and transitive (full npm audit): 94 findings, grouped by direct dev dependency:
+- react-scripts (build tooling, ~80 findings) — same as above, dev only.
+- lighthouse 12.2.1 and puppeteer-core 23.11.1 (audit/shot tooling, ~6 findings) — dev only.
+- source-map-explorer 2.5.3 (dev only, ~2 findings).
+- react-router-dom and zod as above.
+
+No --force was used. npm audit fix (non-force) was run earlier and changed only the lockfile. CI does not run npm audit, because new advisories would flake it.
+
+## What I can say publicly
+
+Safe to claim today:
+- The app builds and all automated gates pass (130 test suites, 1329 tests, axe 0 serious/critical, budget within limits).
+- Account flows (sign up, confirm, sign in, reset, delete) are tested end to end against a fixture in Chrome.
+- Every user-owned table cascades on account deletion (verified in tests).
+- Minds chat has a daily quota, a kill switch, and server-side prompt construction.
+- No committed secrets were found in git history (gitleaks).
+- The bundle is code-split; Lighthouse numbers are published in this file.
+
+Not to claim yet:
+- Anything about real users, outcomes, or partnerships.
+- That the app was tested end to end against a real database (it was not; LIMITATIONS says so).
+- That Minds voice quality was verified against a live model (needs ANTHROPIC_API_KEY).
+- Production uptime or reliability.
+- That dependencies are vulnerability-free (63 production findings documented above).EOF
+echo done

@@ -48,6 +48,19 @@ BACKLOG (when the queue is empty, keep going, one commit each, no asking)
 5. README refresh (works / doesn't, Real limits, folder map, commands) and DESIGN_CRITIQUE.md Round 5 with new screenshots.
 6. Re-prove 5 random claims from your past reports with fresh commands and paste the output.
 
+## BY HAND (ordered)
+
+See docs/MERGE_CHECKLIST.md for the single ordered list with checkboxes and exact commands. Summary of the groups:
+1. Throwaway Supabase project + npm run test:live
+2. API key + Minds evals
+3. Vercel project + env vars (incl. MINDS_CHAT_ENABLED)
+4. Production Supabase redirect URLs
+5. API base URL + CORS
+6. npm run smoke (both URLs)
+7. The merge
+8. Smoke again
+9. Rollback if needed
+
 ## NEEDS TOIBA (by hand)
 - Hosting setup: Vercel project, env vars, Supabase redirect URLs, API base URL, CORS (docs/MERGE_CHECKLIST.md steps 1-7).
 - Run `npm run smoke -- <pages-url>` and `npm run smoke -- <vercel-url>`.

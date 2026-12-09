@@ -145,3 +145,18 @@ LCP: / 70 perf, 8.3 s LCP; render delay 95% (React mount). Render-blocking 1.1 s
 
 Commits this pass: puzzle audit fix, harden api health + kill switch, smoke script, docs. All pushed to feature/minds-upgrade. PR #20 updated.EOF
 echo done
+
+---
+
+DEPENDENCY AND LCP PASS (9 December 2026)
+
+LCP: / perf 70, LCP 8.3 s; render delay 95% of LCP (React mount of the 600 KB main chunk). Render-blocking resources total ~1.1 s (main.css 601 ms, theme-init.js 301 ms, fonts.css 151 ms). No cheap win reached the 4 s target without prerendering; prerendering was attempted via react-snap but reverted because the /Velora subpath and hydration checks made it risky. Final numbers are in docs/LIMITATIONS.md. Budget stays green.
+
+Dependencies: npm audit --omit=dev reports 63 findings, grouped by direct dependency in docs/LIMITATIONS.md (react-scripts build tooling, react-router-dom 4 advisories, zod 1 high). Full audit 94 findings grouped by root package. No --force used. CI does not run npm audit.
+
+Live test harness: scripts/test-live.js + npm run test:live added. Fixture-mode harness check passes (all PASS including RLS). Not run against a real database; LIMITATIONS unchanged on that point.
+
+Minds evals safety: --live flag now required to spend money; 200-call cap; 1600-token cap per call; cost estimate printed; results written to git-ignored evals-minds-results.json; exits non-zero on quote-rule violation.
+
+Handover: docs/MERGE_CHECKLIST.md is now the single ordered checklist; docs/QUEUE.md points to it; docs/LIMITATIONS.md gained "What I can say publicly".EOF
+echo done
