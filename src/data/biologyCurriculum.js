@@ -220,10 +220,22 @@ export const BIOLOGY_CURRICULUM = {
         ] }
     ] },
     { id: 'botany', title: 'Botany', intro: 'The study of plants.', topics: [
-      { id: 'plant-structure', title: 'Plant Structure', kicker: 'Roots, stems and leaves', minutes: 13 },
-      { id: 'plant-physiology', title: 'Plant Physiology', kicker: 'Photosynthesis and transpiration', minutes: 13 },
-      { id: 'reproduction', title: 'Reproduction', kicker: 'Flowers, seeds and fruit', minutes: 12 },
-      { id: 'plant-evolution', title: 'Plant Evolution', kicker: 'How plants changed the planet', minutes: 12 }
+      { id: 'plant-structure', title: 'Plant Structure', kicker: 'Roots, stems and leaves', minutes: 13, sources: [
+          { label: 'Wikipedia, "Plant" (the plant kingdom)', url: 'https://en.wikipedia.org/wiki/Plant' },
+          { label: 'Wikipedia, "Plant morphology" (form and structure)', url: 'https://en.wikipedia.org/wiki/Plant_morphology' }
+        ] },
+      { id: 'plant-physiology', title: 'Plant Physiology', kicker: 'Photosynthesis and transpiration', minutes: 13, sources: [
+          { label: 'Wikipedia, "Plant physiology" (function and processes)', url: 'https://en.wikipedia.org/wiki/Plant_physiology' },
+          { label: 'Wikipedia, "Photosynthesis" (light to chemical energy)', url: 'https://en.wikipedia.org/wiki/Photosynthesis' }
+        ] },
+      { id: 'reproduction', title: 'Reproduction', kicker: 'Flowers, seeds and fruit', minutes: 12, sources: [
+          { label: 'Wikipedia, "Plant reproduction" (sexual and asexual)', url: 'https://en.wikipedia.org/wiki/Plant_reproduction' },
+          { label: 'Wikipedia, "Pollination" (transfer of pollen)', url: 'https://en.wikipedia.org/wiki/Pollination' }
+        ] },
+      { id: 'plant-evolution', title: 'Plant Evolution', kicker: 'How plants changed the planet', minutes: 12, sources: [
+          { label: 'Wikipedia, "Plant evolution" (origin and diversification)', url: 'https://en.wikipedia.org/wiki/Plant_evolution' },
+          { label: 'Wikipedia, "Evolution of plants" (timeline and key events)', url: 'https://en.wikipedia.org/wiki/Evolution_of_plants' }
+        ] }
     ] },
     { id: 'zoology', title: 'Zoology', intro: 'The study of animals.', topics: [
       { id: 'animal-anatomy', title: 'Animal Anatomy', kicker: 'Tissue types, body plans and homeostasis', minutes: 13 },
