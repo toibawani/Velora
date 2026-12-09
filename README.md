@@ -94,7 +94,9 @@ development and is absent from the production build.
 - `src/backend/` — Supabase client, sync, auth helpers.
 - `src/minds/` — Minds roster, dossiers, chat store.
 - `supabase/migrations/` — SQL migrations (apply manually, see docs).
-- `docs/` — owner steps, merge plan, design critique, architecture, screenshots.
+- `docs/` — owner steps, merge plan, design critique, architecture, screenshots,
+  and [`LIMITATIONS.md`](docs/LIMITATIONS.md) — what is verified, what is
+  partly verified, and what is not built.
 - `scripts/` — audits, the browser fixture, `doctor`, and `shots.js`.
 
 ## Screenshots
