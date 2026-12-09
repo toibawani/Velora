@@ -314,12 +314,30 @@ export const BIOLOGY_CURRICULUM = {
         ] }
     ] },
     { id: 'specialized-fields', title: 'Specialized Fields', intro: 'Advanced biology topics at the frontiers of research.', topics: [
-      { id: 'biotechnology', title: 'Biotechnology', kicker: 'Using living systems to make useful things', minutes: 13 },
-      { id: 'bioinformatics', title: 'Bioinformatics', kicker: 'Making sense of biological data at scale', minutes: 12 },
-      { id: 'neuroscience', title: 'Neuroscience', kicker: 'How nervous systems produce behaviour', minutes: 12 },
-      { id: 'immunology', title: 'Immunology', kicker: 'How bodies tell self from invader', minutes: 12 },
-      { id: 'marine-biology', title: 'Marine Biology', kicker: 'Life in salt water, from plankton to whales', minutes: 12 },
-      { id: 'genetics-and-genomics', title: 'Genetics & Genomics', kicker: 'The whole genome, not one gene at a time', minutes: 12 }
+      { id: 'biotechnology', title: 'Biotechnology', kicker: 'Using living systems to make useful things', minutes: 13, sources: [
+          { label: 'Wikipedia, "Biotechnology" (using living systems for useful products)', url: 'https://en.wikipedia.org/wiki/Biotechnology' },
+          { label: 'Wikipedia, "Genetics" (the basis of much biotechnology)', url: 'https://en.wikipedia.org/wiki/Genetics' }
+        ] },
+      { id: 'bioinformatics', title: 'Bioinformatics', kicker: 'Making sense of biological data at scale', minutes: 12, sources: [
+          { label: 'Wikipedia, "Bioinformatics" (computational biology)', url: 'https://en.wikipedia.org/wiki/Bioinformatics' },
+          { label: 'Wikipedia, "Genomics" (the data bioinformatics works on)', url: 'https://en.wikipedia.org/wiki/Genomics' }
+        ] },
+      { id: 'neuroscience', title: 'Neuroscience', kicker: 'How nervous systems produce behaviour', minutes: 12, sources: [
+          { label: 'Wikipedia, "Neuroscience" (study of the nervous system)', url: 'https://en.wikipedia.org/wiki/Neuroscience' },
+          { label: 'Wikipedia, "Nervous system" (the system being studied)', url: 'https://en.wikipedia.org/wiki/Nervous_system' }
+        ] },
+      { id: 'immunology', title: 'Immunology', kicker: 'How bodies tell self from invader', minutes: 12, sources: [
+          { label: 'Wikipedia, "Immunology" (the immune system and its study)', url: 'https://en.wikipedia.org/wiki/Immunology' },
+          { label: 'Wikipedia, "Immune system" (defence against invaders)', url: 'https://en.wikipedia.org/wiki/Immune_system' }
+        ] },
+      { id: 'marine-biology', title: 'Marine Biology', kicker: 'Life in salt water, from plankton to whales', minutes: 12, sources: [
+          { label: 'Wikipedia, "Marine biology" (life in the ocean)', url: 'https://en.wikipedia.org/wiki/Marine_biology' },
+          { label: 'Wikipedia, "Marine ecosystem" (ocean communities)', url: 'https://en.wikipedia.org/wiki/Marine_ecosystem' }
+        ] },
+      { id: 'genetics-and-genomics', title: 'Genetics & Genomics', kicker: 'The whole genome, not one gene at a time', minutes: 12, sources: [
+          { label: 'Wikipedia, "Genetics" (heredity and variation)', url: 'https://en.wikipedia.org/wiki/Genetics' },
+          { label: 'Wikipedia, "Genomics" (whole-genome study)', url: 'https://en.wikipedia.org/wiki/Genomics' }
+        ] }
     ] }
   ]
 };
