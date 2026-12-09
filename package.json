@@ -58,6 +58,7 @@
     "test:axe": "node scripts/axeCheck.js",
     "test:account": "node scripts/accountCheck.js",
     "test:journey": "node scripts/journeyCheck.js",
+    "smoke": "node scripts/smoke.js",
     "budget": "node scripts/budgetCheck.js",
     "lh": "node scripts/lighthouse.js",
     "graph:check": "react-scripts test --watchAll=false --testPathPattern='content/(graph|quality|inventory)'",
