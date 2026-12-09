@@ -185,7 +185,7 @@ describe('editorial knowledge atlas', () => {
     // 99 science entries are listed and marked unwritten.
     const coverage = screen.getByText((_, element) =>
       element?.className === 'uh-coverage' &&
-      /Science:\s*89\s*of 188 topics written/.test(element.textContent || '')
+      /Science:\s*90\s*of 188 topics written/.test(element.textContent || '')
     );
     expect(coverage).toBeInTheDocument();
   });
@@ -227,8 +227,8 @@ describe('atlas index', () => {
     // are listed and honestly marked unwritten. If the content grows, raise
     // these in the same commit as the content.
     const unwritten = index.getAllByRole('button', { name: /, not written yet$/ });
-    expect(unwritten).toHaveLength(99);
-    expect(entries.length - unwritten.length).toBe(89);
+    expect(unwritten).toHaveLength(98);
+    expect(entries.length - unwritten.length).toBe(90);
   });
 
   test('says "not written yet" in the accessible name, not just in colour', () => {
@@ -256,7 +256,7 @@ describe('atlas index', () => {
     // computer-science deep reads, and the Quantum Computing topic that both
     // physics and computer science share. Nothing in the old layout made that
     // comparison possible.
-    expect(screen.getByRole('button', { name: /^Science, .*89 of 188 topics written$/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Science, .*90 of 188 topics written$/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^Literature, .*0 of 92 topics written$/ })).toBeInTheDocument();
   });
 });
