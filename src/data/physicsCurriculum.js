@@ -828,5 +828,30 @@ export const PHYSICS_CURRICULUM = {
         ]
       }]
     },
+    { id: 'astrobiology', title: 'Astrobiology', intro: 'The search for life beyond Earth.', topics: [{
+        id: 'astrobiology', title: 'Astrobiology', kicker: 'Are we alone?', minutes: 15,
+        story: 'Astrobiology asks whether life exists elsewhere in the universe and how we would recognise it. It sits at the intersection of astronomy, biology and geology, and it has moved from speculation to an observational science as we have learned to study the atmospheres of other worlds. The question is no longer whether life could exist elsewhere but where to look first and what to look for.',
+        sections: [
+          { heading: 'Where life might be', body: 'Life as we know it needs liquid water, a source of energy and the right chemistry. In our solar system the best candidates are Mars, where water once flowed on the surface, and the icy moons Europa and Enceladus, which have subsurface oceans kept liquid by tidal heating. Beyond the solar system, exoplanets in habitable zones are the targets. Life might also exist in forms we do not recognise, using solvents other than water or energy sources other than sunlight. Silicon-based life and ammonia solvents are speculative but not impossible, and astrobiology keeps the search broad enough to catch surprises. The discovery of extremophiles on Earth widened the definition of habitable in the last fifty years, and it may widen again. Each new extreme environment found on Earth has pushed the boundary outward, and space is full of environments we have not yet sampled. The field is young and the search is just beginning.' },
+          { heading: 'What life needs', body: 'Every known living thing uses liquid water as a solvent, carbon as a backbone for complex molecules, and a source of energy. Earth life runs on sunlight or chemical energy and stores information in DNA. Whether these are universal requirements or just the way life happened to start here is unknown. Astrobiologists study extremophiles on Earth, organisms that live in acid, boiling water or deep rock, to widen the range of conditions considered habitable.' },
+          { heading: 'Biosignatures', body: 'A biosignature is a chemical or physical marker that suggests life. Oxygen and methane together in an atmosphere are a strong candidate, because on Earth they are produced by life and destroyed by chemistry. Other candidates include the red edge of vegetation, the polarisation of light, and seasonal changes in gas concentrations. No single signature is proof, and each can be produced by non-biological processes, so context matters.' },
+          { heading: 'Mars and the search so far', body: 'Mars once had rivers and lakes, and its early environment may have been habitable. The rovers have found organic molecules and seasonal methane, but neither is proof of life. The Perseverance rover is caching samples for a future return mission, which may settle the question. If Mars ever hosted life, it might share a common origin with Earth life, carried between the planets on rocks.' },
+          { heading: 'The one idea', body: 'Life needs water, energy and chemistry, and we now have the tools to test whether other worlds provide them. Finding life would be the most important discovery in the history of science, and not finding it would be equally informative. {{entropy}} governs how quickly complex molecules break apart, and {{spacetime}} is the stage on which all of it plays out. The search is slow because the signals are faint, but the methods improve every year, and the number of targets grows with every new telescope.' },
+          { heading: 'Worked example', body: 'Enceladus, a moon of Saturn, shoots plumes of water vapour from cracks in its icy crust. The Cassini spacecraft flew through those plumes and found water, salts, silica and organic molecules, all consistent with a hydrothermal system on the ocean floor. Whether anything lives there is unknown, but the ingredients are present.' },
+          { heading: 'Common mistake', body: 'People think finding life means finding intelligent life. It does not: the first and most likely discovery is microbial, perhaps long extinct. Intelligence may be rare even where life is common, and we have no way to estimate the odds.' },
+          { heading: 'Difficult words', body: 'Astrobiology: the study of life in the universe. Biosignature: a marker that may indicate life. Extremophile: an organism that thrives in extreme conditions. Habitable zone: the orbital range where liquid water could exist on a planet\'s surface.' },
+          { heading: 'Remember it', body: 'Astrobiology looks for water, energy and chemistry on other worlds. Three checks: (1) Which solar system bodies are the best candidates for life? (2) Why is oxygen plus methane a strong biosignature? (3) Explain to a friend why not finding life would still be informative.' },
+          { heading: 'Go deeper', body: 'Follow with exoplanets for where to look, planetary science for the environments, and biology for what life requires.' }
+        ],
+        connections: ['Exoplanets provides the targets.', 'Planetary science describes the environments.', 'Biology defines what life needs.'],
+        uncertainty: 'Whether life exists beyond Earth is unknown. We do not know how life began even on Earth, so we cannot say how likely it is elsewhere. The search is in its early stages.',
+        career: 'Astrobiology research, planetary protection, mission design for life-detection, and the interpretation of atmospheric data from telescopes.',
+        sources: [
+          { label: 'Wikipedia, \"Astrobiology\"', url: 'https://en.wikipedia.org/wiki/Astrobiology' },
+          { label: 'Wikipedia, \"Biosignature\"', url: 'https://en.wikipedia.org/wiki/Biosignature' },
+          { label: 'NASA Astrobiology', url: 'https://astrobiology.nasa.gov/' }
+        ]
+      }]
+    },
   ]
 };
