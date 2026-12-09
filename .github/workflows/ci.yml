@@ -81,6 +81,9 @@ jobs:
       # TypeScript and to the UI tests. This checks every live Mind against the
       # schema, the death year and the quote rules.
       - run: npm run minds:check
+      # RLS on a real Postgres engine (PGlite). Proves migrations and policies,
+      # not the hosted platform.
+      - run: npm run test:rls
       # Structural only: no provider key is available to a pull request, which
       # is exactly why the live layer is a manual step. The script says so when
       # it skips rather than implying voice quality was checked.

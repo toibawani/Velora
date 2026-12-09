@@ -24,7 +24,7 @@
     "web-vitals": "^2.1.4",
     "zod": "3.25.76"
   },
-    "scripts": {
+  "scripts": {
     "start": "node scripts/start.js",
     "dev": "node scripts/dev.js",
     "dev:api": "node --env-file-if-exists=.env scripts/dev-api.js",
@@ -42,7 +42,7 @@
     "test:atlas-topics": "node scripts/atlasTopicVerify.js",
     "test:atlas-tap": "node scripts/atlasTapAudit.js",
     "test:levels": "node scripts/levelsVerify.js",
-    "test:rls": "node scripts/rlsCheck.js",
+    "test:rls": "node scripts/test-rls.mjs",
     "minds:check": "node scripts/check-minds.js",
     "evals:minds": "node scripts/evals-minds.mjs",
     "doctor": "node scripts/doctor.js",
@@ -95,7 +95,7 @@
     ]
   },
   "devDependencies": {
-    "@electric-sql/pglite": "^0.3.14",
+    "@electric-sql/pglite": "^0.3.16",
     "@types/jest": "^27.5.2",
     "axe-core": "^4.10.2",
     "http-proxy-middleware": "^2.0.12",

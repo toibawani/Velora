@@ -65,9 +65,16 @@ Status words here mean:
   offline and deterministic, but it is a model: a fixture can agree with the
   app about a wrong assumption. Real Supabase is only exercised by hand, and
   no run against a hosted project is recorded in this repository.
-- **Not verified against a real database.** Docker and the Supabase CLI are not
-  installed on this machine, so no local Supabase stack was run and no real
-  RLS or delete-account behaviour was checked against Postgres.
+- **Verified against a real Postgres engine via PGlite (not hosted Supabase).**
+  `npm run test:rls` runs `supabase/apply_all.sql` on PGlite (Postgres 17 in
+  WASM) with emulated Supabase auth (anon/authenticated/service roles,
+  auth.users, auth.uid()/auth.jwt()). It proves: RLS enabled on every public
+  table; cross-user isolation (select/insert/update/delete) for every
+  user-owned table; insert with another user's id is rejected; anon reads
+  nothing it should not; cascade delete removes all of a user's rows and leaves
+  other users' rows. It does not prove GoTrue, email, storage, realtime, or
+  the hosted project's settings, so "not verified against hosted Supabase"
+  still applies.
 - **Account browser tests now cover nine paths, still against the fixture.**
   `npm run test:account` proves a wrong current password is refused, a correct
   one is accepted, a pending email keeps the current address, a reset request
