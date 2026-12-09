@@ -65,7 +65,8 @@
     "lh": "node scripts/lighthouse.js",
     "graph:check": "react-scripts test --watchAll=false --testPathPattern='content/(graph|quality|inventory)'",
     "inventory": "node scripts/inventory.js",
-    "inventory:check": "node scripts/inventory.js --check"
+    "inventory:check": "node scripts/inventory.js --check",
+    "test:env": "node scripts/check-env.js"
   },
   "jest": {
     "moduleNameMapper": {
