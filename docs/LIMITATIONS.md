@@ -90,7 +90,9 @@ Status words here mean:
   live model's output. No live eval has been run because no provider key is
   available in this environment.
 - **Simulations** are simplified models (for example, Newtonian motion with
-  fixed steps). They teach the idea; they are not laboratory-grade.
+  fixed steps). They teach the idea; they are not laboratory-grade. Eight lessons
+  link to a simulation or game through `src/content/practiceLinks.js`; the rest
+  are reachable only from the Practice hub. Results are saved to `game_results`.
 - **Accessibility.** axe-core runs in CI at WCAG 2.2 AA on every public route
   and on protected routes when the fixture is installed, in both themes, and
   fails on serious or critical findings. `ui:check` measures tap targets,
