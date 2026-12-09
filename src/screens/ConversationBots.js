@@ -116,7 +116,6 @@ function ConversationBots({ setScreen, initialFigureId = 'einstein', showToast }
               className={`figure-pill-btn ${isActive ? 'active' : ''}`}
               onClick={() => handleSelectFigure(bot.id)}
               aria-pressed={isActive}
-              aria-label={`Converse with ${bot.name}, ${bot.title}`}
             >
               <span className="figure-pill-avatar" aria-hidden="true">
                 {bot.portrait}
