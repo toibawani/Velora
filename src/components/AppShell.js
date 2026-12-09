@@ -120,7 +120,6 @@ export default function AppShell() {
             type="button"
             className="ui-search-trigger"
             onClick={() => setPaletteOpen(true)}
-            aria-label={`Search Velora, ${shortcut}`}
           >
             <MagnifyingGlass size={18} aria-hidden="true" />
             <span className="ui-search-trigger-label">Search</span>
