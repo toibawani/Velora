@@ -649,6 +649,31 @@ export const PHYSICS_CURRICULUM = {
           { label: 'Wikipedia, "Stellar evolution" (the life cycle of stars)', url: 'https://en.wikipedia.org/wiki/Stellar_evolution' }
         ]
       }]
+    },
+    {
+      id: 'biophysics', title: 'Biophysics', intro: 'Physics applied to living systems, from molecules to organisms.', topics: [{
+        id: 'biophysics', title: 'Biophysics', kicker: 'The physics of living things', minutes: 15,
+        story: 'Biophysics asks how living things obey the same laws as non-living things. {{spacetime}} is the arena in which all of it happens, and what extra physics emerges when matter organises itself into cells. It is one of the fastest growing areas of physics, driven by better instruments and by medical need. Imaging techniques like MRI and cryo-electron microscopy are physics tools that have transformed biology. It spans from the quantum behaviour of molecules to the mechanics of whole organisms, and it is where physics meets biology and medicine.',
+        sections: [
+          { heading: 'Molecules and forces', body: 'Cells are built from molecules held together by electromagnetic forces, the same forces that hold rocks together. {{magnetic-flux|magnetic flux}} describes how ions move. The difference is organisation: proteins fold into specific shapes because of how their amino acids attract and repel, and that shape determines what they do. Hydrogen bonds, weak individually but numerous, give DNA its double helix and water its unusual properties. Water\'s high specific heat and surface tension are both consequences of hydrogen bonding, and both are essential for life.' },
+          { heading: 'Diffusion and Brownian motion', body: 'Molecules move randomly, and that random motion is what we call diffusion. Einstein explained Brownian motion in 1905, showing that the jitter of particles in water is caused by collisions with water molecules. The same process moves oxygen from lungs to blood and nutrients through cell membranes. Diffusion is fast over short distances but slow over long ones, which is why cells are small and why large organisms need circulatory systems. A molecule takes about a millisecond to diffuse across a bacterium but years to diffuse across a human.' },
+          { heading: 'Membranes and electricity', body: 'Cell membranes are thin lipid layers that separate charge, acting like capacitors. Nerve cells use ion channels to move sodium and potassium across, creating voltage pulses that carry signals. The physics is the same as in a circuit: capacitance, resistance, and current, scaled down to micrometres. A single neuron can generate about 100 action potentials per second, and the brain contains about 86 billion neurons. The total power consumption of the brain is about 20 watts, less than a dim light bulb, yet it does more computation than any computer.' },
+          { heading: 'One idea', body: 'Living things are physical systems that use the same forces and laws as everything else, organised into structures that store and transmit information.' },
+          { heading: 'Worked example', body: 'The energy a cell needs comes from ATP, a molecule that stores chemical energy and releases it on demand. The efficiency of converting glucose to ATP is about 40 percent, comparable to a good car engine, and the rest is heat. That heat is why warm-blooded animals maintain their temperature. A human at rest produces about 100 watts of heat, roughly the same as a bright light bulb. Measuring that heat is how we know the metabolic rate, and it is why exercise makes you warm. The measurement is simple but the physics behind it is not. Thermodynamics and statistical mechanics are the tools. They connect molecular behaviour to whole-organism energetics. Without them, biology would be a list of facts with no unifying framework.' },
+          { heading: 'Common mistake', body: 'People think biology is separate from physics. It is not: every biological process, from photosynthesis to muscle contraction, is a physical process involving energy, forces and information. The special thing about life is organisation, not a new kind of physics. That organisation is maintained by a constant flow of energy, and when the flow stops, the organisation decays.' },
+          { heading: 'Difficult words', body: 'Diffusion: the net movement of particles from high to low concentration. Membrane potential: the voltage across a cell membrane. ATP: the molecule cells use to store and spend energy. Protein folding: the process by which a chain of amino acids takes its working shape.' },
+          { heading: 'Remember it', body: 'Life uses the same physics as everything else, organised to store and transmit information. That is the central insight of biophysics, and it is why the field keeps finding physics in unexpected places. Three checks: (1) What force holds molecules together in cells? (2) How does a nerve signal travel? (3) Explain to a friend why biology is not separate from physics.' },
+          { heading: 'Go deeper', body: 'Follow with thermodynamics for the energy budgets, quantum physics for the molecular behaviour, and neuroscience for how nerve signals scale up to thought. Biophysics is the bridge between all of them. The field has produced Nobel prizes for work ranging from X-ray crystallography to super-resolution microscopy.' }
+        ],
+        connections: ['Thermodynamics sets the energy budgets of cells.', 'Quantum physics explains molecular bonds.', 'Neuroscience builds on membrane physics.'],
+        uncertainty: 'How life began, and how simple molecules became self-replicating systems, is still open. The gap between chemistry and biology is closing but not closed.',
+        career: 'Biophysicists work in research labs, hospitals and biotech companies, using physics tools to study and engineer living systems.',
+        sources: [
+          { label: 'Wikipedia, "Biophysics" (physics of biological systems)', url: 'https://en.wikipedia.org/wiki/Biophysics' },
+          { label: 'Wikipedia, "Brownian motion" (random motion of particles)', url: 'https://en.wikipedia.org/wiki/Brownian_motion' },
+          { label: 'Wikipedia, "Action potential" (nerve signals)', url: 'https://en.wikipedia.org/wiki/Action_potential' }
+        ]
+      }]
     }
   ]
 };
