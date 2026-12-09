@@ -42,6 +42,7 @@ export const SUPABASE_STUBS = `
   -- Supabase creates these two roles and makes them the targets of RLS policies.
   create role anon nologin noinherit;
   create role authenticated nologin noinherit;
+  create role service_role nologin noinherit;
 
   -- auth.users exists in every Supabase project; its trigger target is what
   -- matters here. Only the columns the schema touches are present.
@@ -66,11 +67,11 @@ export const SUPABASE_STUBS = `
   -- Supabase grants usage on public and default privileges on new objects to
   -- anon and authenticated. Without this every query would fail on GRANT
   -- before RLS was ever consulted, which would not test the policies at all.
-  grant usage on schema auth to anon, authenticated;
-  grant execute on function auth.uid() to anon, authenticated;
-  grant usage on schema public to anon, authenticated;
-  alter default privileges in schema public grant all on tables to anon, authenticated;
-  alter default privileges in schema public grant all on sequences to anon, authenticated;
+  grant usage on schema auth to anon, authenticated, service_role;
+  grant execute on function auth.uid() to anon, authenticated, service_role;
+  grant usage on schema public to anon, authenticated, service_role;
+  alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
+  alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
 `;
 
 export async function openDatabase(dataDir) {

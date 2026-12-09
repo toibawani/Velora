@@ -9,6 +9,8 @@ const { consumeQuota, readQuota, QuotaError } = require('../../api/lib/quota');
 
 const base = {
   baseUrl: 'https://example.supabase.co',
+  serviceKey: 'service-role-key',
+  userId: 'user-1',
   anonKey: 'anon-key',
   token: 'user-token',
 };
@@ -26,7 +28,7 @@ const row = (consumed, used, limit = 40) => [{
   reset_at: '2026-12-08T00:00:00+00:00',
 }];
 
-test('consuming calls the function with the caller token, not a service key', async () => {
+test('consuming calls the function with the service key and the user id', async () => {
   const fetchImpl = respond(200, row(true, 7));
   const result = await consumeQuota({ ...base, fetchImpl });
 
@@ -38,9 +40,10 @@ test('consuming calls the function with the caller token, not a service key', as
   });
   const [url, options] = fetchImpl.mock.calls[0];
   expect(url).toBe('https://example.supabase.co/rest/v1/rpc/consume_minds_message');
-  expect(options.headers.Authorization).toBe('Bearer user-token');
-  expect(options.headers.apikey).toBe('anon-key');
-  expect(JSON.stringify(options)).not.toMatch(/service_role/);
+  expect(options.headers.Authorization).toBe('Bearer service-role-key');
+  expect(options.headers.apikey).toBe('service-role-key');
+  const body = JSON.parse(options.body);
+  expect(body.p_user_id).toBe('user-1');
 });
 
 test('an exhausted allowance is a result, not an error', async () => {
@@ -52,7 +55,7 @@ test('an exhausted allowance is a result, not an error', async () => {
 
 test('reading does not spend', async () => {
   const fetchImpl = respond(200, row(true, 12));
-  const result = await readQuota({ ...base, fetchImpl });
+  const result = await readQuota({ baseUrl: base.baseUrl, anonKey: base.anonKey, token: base.token, fetchImpl });
   expect(result.used).toBe(12);
   expect(fetchImpl.mock.calls[0][0]).toMatch(/minds_quota_state$/);
 });
@@ -77,9 +80,9 @@ test('a dropped connection is unreachable', async () => {
   ).rejects.toMatchObject({ code: 'unreachable' });
 });
 
-test('a missing token never reaches the network', async () => {
+test('a missing service key never reaches the network', async () => {
   const fetchImpl = jest.fn();
-  await expect(consumeQuota({ ...base, token: '', fetchImpl })).rejects.toMatchObject({
+  await expect(consumeQuota({ ...base, serviceKey: '', fetchImpl })).rejects.toMatchObject({
     code: 'not_configured',
   });
   expect(fetchImpl).not.toHaveBeenCalled();

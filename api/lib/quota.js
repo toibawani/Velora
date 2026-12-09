@@ -2,10 +2,12 @@
  * The daily Minds allowance, read and spent through Postgres.
  *
  * The counter lives in public.minds_quota and is incremented only by
- * public.consume_minds_message(), which takes the user from auth.uid(). This
- * module calls that function with the caller's own access token, so no
- * service_role key exists anywhere in the request path: the database decides
- * who is asking.
+ * public.consume_minds_message(). This module calls that function with the
+ * server's service role key and the verified user id, so no client can call it
+ * directly and no client can choose the caps: both are server-side.
+ *
+ * readQuota still uses the caller's own token, because the UI reads its own
+ * counter directly and never spends through this module.
  *
  * Every dependency that touches the network or the clock is injectable, so the
  * tests in src/minds/quota.test.js run in Node with no server and no Supabase.
@@ -25,16 +27,19 @@ function endpoint(baseUrl, fn) {
   return `${String(baseUrl).replace(/\/+$/, '')}/rest/v1/rpc/${fn}`;
 }
 
-async function callRpc(fn, { baseUrl, anonKey, token, fetchImpl, signal, body }) {
-  if (!baseUrl || !anonKey || !token) throw new QuotaError('not_configured');
+async function callRpc(fn, { baseUrl, key, token, fetchImpl, signal, body }) {
+  // `key` is the apikey/bearer used for this call. For consume this is the
+  // service role key; for read this is the anon key with the user's token.
+  const authToken = token || key;
+  if (!baseUrl || !key || !authToken) throw new QuotaError('not_configured');
   let response;
   try {
     response = await fetchImpl(endpoint(baseUrl, fn), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        apikey: anonKey,
-        Authorization: `Bearer ${token}`,
+        apikey: key,
+        Authorization: `Bearer ${authToken}`,
       },
       body: JSON.stringify(body || {}),
       signal,
@@ -61,11 +66,12 @@ const shaped = (row) => ({
 });
 
 /** Spend one message. Never throws for an exhausted allowance: that is a result. */
-async function consumeQuota({ baseUrl, anonKey, token, fetchImpl = fetch, signal, userCap, globalCap }) {
-  const caps = {};
-  if (userCap != null) caps.p_user_cap = Number(userCap);
-  if (globalCap != null) caps.p_global_cap = Number(globalCap);
-  const row = await callRpc(CONSUME, { baseUrl, anonKey, token, fetchImpl, signal, body: caps });
+async function consumeQuota({ baseUrl, serviceKey, userId, fetchImpl = fetch, signal, userCap, globalCap }) {
+  if (!baseUrl || !serviceKey || !userId) throw new QuotaError('not_configured');
+  const body = { p_user_id: userId };
+  if (userCap != null) body.p_user_cap = Number(userCap);
+  if (globalCap != null) body.p_global_cap = Number(globalCap);
+  const row = await callRpc(CONSUME, { baseUrl, key: serviceKey, token: serviceKey, fetchImpl, signal, body });
   const quota = shaped(row);
   if (!row.consumed) return { allowed: false, ...quota };
   return { allowed: true, ...quota };
@@ -73,7 +79,7 @@ async function consumeQuota({ baseUrl, anonKey, token, fetchImpl = fetch, signal
 
 /** Read the counter without spending anything. */
 async function readQuota({ baseUrl, anonKey, token, fetchImpl = fetch, signal }) {
-  const row = await callRpc(STATE, { baseUrl, anonKey, token, fetchImpl, signal });
+  const row = await callRpc(STATE, { baseUrl, key: anonKey, token, fetchImpl, signal });
   return shaped(row);
 }
 

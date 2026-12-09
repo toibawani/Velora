@@ -150,14 +150,15 @@ Status words here mean:
 
 - Minds has a daily message quota backed by Supabase tables (`minds_quota`
   per user, `minds_global_quota` global), incremented atomically by
-  `consume_minds_message(p_user_cap, p_global_cap)`. Caps come from
+  `consume_minds_message(p_user_id, p_user_cap, p_global_cap)`. Caps come from
   `MINDS_USER_DAILY_CAP` (default 40) and `MINDS_GLOBAL_DAILY_CAP`
-  (default 1000) env vars. Proven on the PGlite harness including the
-  parallel-requests case. NOT done: the function is still called with the
-  caller's token rather than a server-side key, and env caps are passed by
-  the api but not enforced as server-only secrets. The in-memory counter
-  limitation is resolved. Hard caps that do work without a store: 2500
-  characters per message, 20 history turns, 1600 output tokens.
+  (default 1000) env vars, read only on the server. The function is called
+  with the service role key and a verified user id, so no client can call it
+  directly or choose the caps. Proven on the PGlite harness including the
+  parallel-requests case (both per-user and global caps hold under 8 concurrent
+  calls). The in-memory counter limitation is resolved. Hard caps that do work
+  without a store: 2500 characters per message, 20 history turns, 1600 output
+  tokens.
   `MINDS_CHAT_ENABLED=false` disables chat entirely (503).
 - API failures are shown as sanitized messages with a retry where retrying can
   work. Provider errors are not shown verbatim, so a support report can say

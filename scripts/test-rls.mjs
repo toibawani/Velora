@@ -82,6 +82,32 @@ await asRole(db, 'anon', null, async () => {
   }
 });
 
+// Parallel requests: the atomic increment must not overshoot either cap.
+await db.query(`delete from public.minds_quota where user_id in ($1,$2)`, [USER_A, USER_B]);
+await db.query(`delete from public.minds_global_quota`);
+const userCalls = Array.from({ length: 8 }, () =>
+  db.query(`select * from public.consume_minds_message($1::uuid, $2::int, $3::int)`, [USER_A, 3, 100]));
+const userRes = await Promise.all(userCalls);
+const userAllowed = userRes.filter((r) => r.rows[0].consumed).length;
+if (userAllowed !== 3) fail(`parallel user cap: expected 3 allowed, got ${userAllowed}`);
+else pass('parallel user cap holds at 3');
+const { rows: urows } = await db.query(`select used from public.minds_quota where user_id=$1`, [USER_A]);
+if (!urows.length || urows[0].used !== 3) fail(`parallel user used=${urows[0]?.used}, expected 3`);
+else pass('parallel user used not overshot');
+
+await db.query(`delete from public.minds_quota where user_id in ($1,$2)`, [USER_A, USER_B]);
+await db.query(`delete from public.minds_global_quota`);
+const mixed = [];
+for (let i = 0; i < 4; i++) mixed.push(db.query(`select * from public.consume_minds_message($1::uuid, $2::int, $3::int)`, [USER_A, 10, 4]));
+for (let i = 0; i < 4; i++) mixed.push(db.query(`select * from public.consume_minds_message($1::uuid, $2::int, $3::int)`, [USER_B, 10, 4]));
+const mixRes = await Promise.all(mixed);
+const mixAllowed = mixRes.filter((r) => r.rows[0].consumed).length;
+if (mixAllowed !== 4) fail(`parallel global cap: expected 4 allowed, got ${mixAllowed}`);
+else pass('parallel global cap holds at 4');
+const { rows: grows } = await db.query(`select used from public.minds_global_quota`);
+if (!grows.length || grows[0].used !== 4) fail(`parallel global used=${grows[0]?.used}, expected 4`);
+else pass('parallel global used not overshot');
+
 await db.query(`delete from auth.users where id=$1`, [USER_A]);
 for (const t of TABLES) {
   const { rows } = await db.query(`select count(*)::int as n from public.${t.name} where ${t.owner}=$1`, [USER_A]);
@@ -96,4 +122,3 @@ await db.close();
 if (failures > 0) { console.error(`\n${failures} failure(s)`); process.exit(1); }
 console.log('\nAll RLS checks passed.');
 process.exit(0);
-EOF

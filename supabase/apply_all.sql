@@ -586,6 +586,7 @@ as $$ select 1000::integer $$;
  * global daily cap. A single statement keeps parallel requests from
  * overshooting either cap. */
 create or replace function public.consume_minds_message(
+  p_user_id uuid default null,
   p_user_cap integer default 40,
   p_global_cap integer default 1000
 )
@@ -602,6 +603,12 @@ declare
   user_counted integer;
   global_counted integer;
 begin
+  -- Service-role callers have no JWT; they name the account explicitly. A
+  -- caller with a JWT always acts as itself, so no client can spend on behalf
+  -- of another account.
+  if caller is null then
+    caller := p_user_id;
+  end if;
   if caller is null then
     raise exception 'not authenticated' using errcode = '42501';
   end if;
@@ -633,7 +640,7 @@ begin
 
   if user_counted is null then
     -- user cap reached: roll back the global increment
-    update public.minds_global_quota set used = used - 1 where day = today and used > 0;
+    update public.minds_global_quota as g set used = g.used - 1 where g.day = today and g.used > 0;
     select q.used into user_counted
       from public.minds_quota q
      where q.user_id = caller and q.day = today;
@@ -648,5 +655,5 @@ begin
 end;
 $$;
 
-revoke all on function public.consume_minds_message(integer, integer) from public, anon;
-grant execute on function public.consume_minds_message(integer, integer) to authenticated;
+revoke all on function public.consume_minds_message(uuid, integer, integer) from public, anon, authenticated;
+grant execute on function public.consume_minds_message(uuid, integer, integer) to service_role;

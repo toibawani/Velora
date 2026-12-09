@@ -453,13 +453,21 @@ const handle = ({ method, url, headers = {}, body }) => {
   }
 
   if (pathname === '/rest/v1/rpc/consume_minds_message') {
-    const record = caller(headers);
+    const service = isService(headers);
+    let record = caller(headers);
+    if (!record && service) {
+      const uid = data?.p_user_id;
+      record = uid ? (state.users.get(uid) || { id: uid }) : null;
+    }
     if (!record) return authError(401, '42501', 'not authenticated');
+    const userId = record.id;
     const day = new Date().toISOString().slice(0, 10);
-    let row = (state.rows.minds_quota || []).find((item) => item.user_id === record.id && item.day === day);
-    const limit = 40;
+    let row = (state.rows.minds_quota || []).find((item) => item.user_id === userId && item.day === day);
+    const userCap = Number(data?.p_user_cap) || 40;
+    const globalCap = Number(data?.p_global_cap) || 1000;
+    const limit = userCap;
     if (!row) {
-      row = { user_id: record.id, day, used: 1 };
+      row = { user_id: userId, day, used: 1 };
       state.rows.minds_quota.push(row);
     } else if (row.used < limit) {
       row.used += 1;

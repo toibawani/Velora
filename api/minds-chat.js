@@ -203,8 +203,8 @@ async function main(req, res) {
   try {
     quota = await consumeQuota({
       baseUrl: process.env.SUPABASE_URL,
-      anonKey: process.env.SUPABASE_ANON_KEY,
-      token: bearer(req),
+      serviceKey: process.env.SUPABASE_SERVICE_ROLE_KEY,
+      userId: user.id,
       userCap: process.env.MINDS_USER_DAILY_CAP || process.env.MINDS_DAILY_CAP,
       globalCap: process.env.MINDS_GLOBAL_DAILY_CAP,
     });
