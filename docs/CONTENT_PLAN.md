@@ -46,6 +46,8 @@ Add 3 simulations tied to new and existing lessons, with accuracy tests and
 on-screen limitation notes.
 
 ## Status
-- Phase A: in progress. Biology lessons reviewed; genetics and ecology stubs
-  are the first targets.
-- Phases B-E: not started.
+- Phase A: in progress. One genetics lesson added (heredity). The remaining
+  biology stubs and the bar-raising of existing thin lessons are not done in
+  this pass.
+- Phases B-E: not started. The volume of verified content needed is beyond
+  what one pass can produce to the stated standard.
