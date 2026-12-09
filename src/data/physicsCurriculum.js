@@ -624,6 +624,31 @@ export const PHYSICS_CURRICULUM = {
           { label: 'Wikipedia, "Cosmic microwave background" (the afterglow)', url: 'https://en.wikipedia.org/wiki/Cosmic_microwave_background' }
         ]
       }]
+    },
+    {
+      id: 'astrophysics', title: 'Astrophysics', intro: 'The physics of stars, galaxies and the objects between them.', topics: [{
+        id: 'astrophysics', title: 'Astrophysics', kicker: 'Stars, galaxies and the space between', minutes: 15,
+        story: 'Astrophysics is where physics meets the sky. It asks how stars are born, how they live, and how they die, and what the light from distant galaxies tells us about the universe. The tools are telescopes and spectra, and the laboratory is the cosmos itself, where conditions no Earth lab can match play out over billions of years. Light takes time to travel, so looking far away is looking into the past, and the most distant galaxies we see are as they were billions of years ago.',
+        sections: [
+          { heading: 'What a star is', body: 'A star is a ball of plasma held together by gravity and powered by nuclear fusion in its core. {{spacetime}} curves around its mass. The Sun is a typical star: about 4.6 billion years old, halfway through its life, fusing hydrogen into helium at 15 million kelvin. Its mass, 2 times 10 to the 30 kilograms, sets its temperature, brightness and lifespan through the mass-luminosity relation. A star ten times the Sun\'s mass burns through its fuel a thousand times faster and lives only tens of millions of years. The most massive stars can be a million times brighter than the Sun and live only a few million years.' },
+          { heading: 'Stellar evolution', body: 'A star\'s life depends on its mass. Low-mass stars like the Sun become red giants, shed their outer layers as a planetary nebula, and leave a white dwarf. Massive stars burn faster, explode as supernovae, and leave neutron stars or black holes. The heaviest elements, gold and uranium among them, are made in those explosions and in neutron star mergers. That means the iron in your blood and the calcium in your bones were forged in stars that died before the Solar System formed. Supernova 1987A, in the Large Magellanic Cloud, was the first supernova visible to the naked eye since 1604 and confirmed our models of stellar death. It also confirmed that neutrinos escape the core hours before the light does. That is a beautiful and important result.' },
+          { heading: 'Galaxies and dark matter', body: 'Stars group into galaxies: the Milky Way holds about 100 billion stars and is 100,000 light years across. Galaxies rotate faster than their visible mass allows, which is the main evidence for dark matter. The rotation curves are flat where they should fall, implying unseen mass in a halo around each galaxy. That halo may be ten times the mass of the visible galaxy and extends far beyond the stars. We do not know what the dark matter is, but its gravitational pull holds galaxies together and shapes the large-scale structure of the universe. {{magnetic-flux|magnetic flux}} threads the interstellar medium.' },
+          { heading: 'One idea', body: 'Astrophysics explains stars and galaxies using the same physics as Earth, applied to objects too large and too distant to touch.' },
+          { heading: 'Worked example', body: 'A star\'s spectrum reveals its temperature, composition and motion. Hydrogen lines dominate hot stars; cooler stars show molecular bands. The Doppler shift of those lines gives the star\'s radial velocity, and comparing many stars maps the rotation of the galaxy. A single spectrum can tell you temperature, surface gravity, and chemical composition, which is why spectroscopy is the workhorse of astrophysics. The Harvard spectral classification, O B A F G K M, orders stars by temperature from hottest to coolest, and the Sun is a G2 star.' },
+          { heading: 'Common mistake', body: 'People think stars are burning like coal. They are not: the energy comes from nuclear fusion, not chemical combustion, and a star can shine for billions of years on a fixed fuel supply rather than hours. The Sun converts about 4 million tonnes of mass into energy every second, yet it has enough hydrogen to last another 5 billion years.' },
+          { heading: 'Difficult words', body: 'Fusion: light nuclei combining into heavier ones, releasing energy. Supernova: the explosive death of a massive star. White dwarf: the remnant core of a low-mass star, no longer fusing. Neutron star: an extremely dense remnant of a supernova.' },
+          { heading: 'Remember it', body: 'Stars are fusion reactors held by gravity, and their deaths make the heavy elements. Three checks: (1) What powers a star? (2) How does a massive star die differently from the Sun? (3) Explain to a friend why we know dark matter exists.' },
+          { heading: 'Go deeper', body: 'Follow with nuclear physics for fusion, cosmology for the large-scale structure, and quantum physics for the stellar interiors. Spectroscopy is the tool that connects all of them.' }
+        ],
+        connections: ['Nuclear physics is where fusion happens.', 'Cosmology is the large-scale picture.', 'General relativity describes neutron stars and black holes.'],
+        uncertainty: 'How the first stars formed, and how supermassive black holes grew so quickly in the early universe, are open questions. The James Webb Space Telescope is now finding galaxies earlier than expected.',
+        career: 'Astrophysicists use telescopes, satellites and supercomputers, and work in observatories, space agencies and universities.',
+        sources: [
+          { label: 'Wikipedia, "Astrophysics" (physics of celestial objects)', url: 'https://en.wikipedia.org/wiki/Astrophysics' },
+          { label: 'Wikipedia, "Star" (formation, life and death)', url: 'https://en.wikipedia.org/wiki/Star' },
+          { label: 'Wikipedia, "Stellar evolution" (the life cycle of stars)', url: 'https://en.wikipedia.org/wiki/Stellar_evolution' }
+        ]
+      }]
     }
   ]
 };
