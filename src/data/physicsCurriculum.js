@@ -878,5 +878,30 @@ export const PHYSICS_CURRICULUM = {
         ]
       }]
     },
+    { id: 'volcanoes', title: 'Volcanoes', intro: 'Why mountains erupt, and what they leave behind.', topics: [{
+        id: 'volcanoes', title: 'Volcanoes', kicker: 'Fire from inside the Earth', minutes: 15,
+        story: 'A volcano is an opening in the Earth\'s crust through which molten rock, ash and gases escape. They form where tectonic plates pull apart, collide or slide, and occasionally in the middle of a plate over a hot spot. Eruptions range from gentle lava flows that build new land to explosive blasts that darken the sky for years. Volcanoes are dangerous, but they also create fertile soil, new islands and the atmosphere we breathe.',
+        sections: [
+          { heading: 'Magma and its journey', body: 'Magma is molten rock beneath the surface; lava is what it is called once it erupts. It forms when rock in the mantle melts, usually because pressure drops as plates separate or because water released from a subducting plate lowers the melting point. The magma rises because it is less dense than the surrounding rock, and it collects in chambers a few kilometres below the surface. How easily it flows depends on its silica content: low-silica basalt flows like honey, while high-silica rhyolite is thick and traps gas. Temperature matters too: hotter magma is runnier. The difference between a gentle Hawaiian eruption and a violent one is largely how easily the gas can escape, which is set by the magma\'s recipe and how fast it rises. Some magmas sit for centuries before erupting, giving monitoring networks time to prepare.' },
+          { heading: 'Why some volcanoes explode', body: 'The violence of an eruption depends on gas content and viscosity. Dissolved gases, mainly water vapour and carbon dioxide, come out of solution as pressure drops, like opening a shaken bottle. In runny basalt the gas escapes gently, producing lava fountains and flows. In thick, gas-rich magma the bubbles cannot escape, pressure builds, and the eruption is explosive, shattering the magma into ash and pumice. {{internal-energy}} stored in the magma drives the expansion.' },
+          { heading: 'Volcano types', body: 'Shield volcanoes, like Mauna Loa in Hawaii, are built from many thin lava flows and have gentle slopes. Stratovolcanoes, like Mount Fuji and Mount St. Helens, alternate lava and ash layers and have steep sides. Cinder cones are small and steep, built from blobs of lava thrown into the air. Calderas form when a large eruption empties the magma chamber and the ground collapses into it, creating a wide depression.' },
+          { heading: 'Effects on climate and life', body: 'Large eruptions can cool the climate for years. Mount Tambora in 1815 ejected so much sulphur dioxide that 1816 became the Year Without a Summer, with crop failures across the Northern Hemisphere. On the other hand, volcanic soils are among the most fertile on Earth, and the gases volcanoes released over billions of years helped build the atmosphere and oceans. {{entropy}} increases as heat and gases spread into the air. The 1883 eruption of Krakatoa was heard 4,800 kilometres away and produced sunsets so red that fire brigades were called. Volcanic ash can ground aircraft, as happened in 2010 when Eyjafjallajokull closed European airspace for weeks. Ash is also a hazard to engines and electronics far downwind. Communities near active volcanoes learn to live with the risk and the benefit. That balance is ancient.' },
+          { heading: 'The one idea', body: 'A volcano is the surface expression of heat and pressure from inside the Earth, and its style of eruption is set by the magma\'s composition and gas content.' },
+          { heading: 'Worked example', body: 'The 1980 eruption of Mount St. Helens blew off the north side of the mountain and sent ash across eleven states. The lateral blast flattened forests up to 27 kilometres away. The eruption was triggered by an earthquake and a landslide that uncorked the magma system, a reminder that volcanoes and earthquakes often go together.' },
+          { heading: 'Common mistake', body: 'People think lava is the main danger. It usually is not: ash, pyroclastic flows and lahars, volcanic mudflows, kill far more people. A pyroclastic flow is a fast-moving current of hot gas and rock that can travel at hundreds of kilometres per hour and cannot be outrun.' },
+          { heading: 'Difficult words', body: 'Magma: molten rock beneath the surface. Lava: magma that has erupted. Pyroclastic flow: a fast current of hot gas and rock. Caldera: a large depression formed by collapse after an eruption.' },
+          { heading: 'Remember it', body: 'Volcanoes erupt when gas-rich magma reaches the surface. Three checks: (1) Why does high-silica magma explode? (2) What is a pyroclastic flow? (3) Explain to a friend why a volcano can both destroy and create.' },
+          { heading: 'Go deeper', body: 'Follow with geology for plate tectonics, geochemistry for magma composition, and natural hazards for volcanic risk.' }
+        ],
+        connections: ['Geology explains plate tectonics.', 'Geochemistry studies magma.', 'Natural hazards covers volcanic risk.'],
+        uncertainty: 'The timing of eruptions is hard to predict. We can monitor signs such as earthquakes, gas emissions and ground deformation, but the exact moment of eruption remains uncertain, and some volcanoes give little warning.',
+        career: 'Volcanology, hazard assessment, geothermal energy development, and the monitoring of active volcanoes worldwide.',
+        sources: [
+          { label: 'Wikipedia, \"Volcano\"', url: 'https://en.wikipedia.org/wiki/Volcano' },
+          { label: 'Wikipedia, \"Eruption column\"', url: 'https://en.wikipedia.org/wiki/Eruption_column' },
+          { label: 'USGS, \"Volcano Hazards Program\"', url: 'https://www.usgs.gov/programs/volcano-hazards' }
+        ]
+      }]
+    },
   ]
 };
