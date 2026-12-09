@@ -102,7 +102,9 @@ test('a successful import writes through the outbox and then clears the old copy
 
   expect(result.ok).toBe(true);
   expect(result.imported.map((entry) => entry.id).sort()).toEqual(['mind_chats', 'next_up', 'notes']);
-  expect(written.map((entry) => entry.table)).toEqual(expect.arrayContaining(['notes', 'next_up', 'mind_chats']));
+  expect(written.map((entry) => entry.table)).toEqual(
+    expect.arrayContaining(['topic_notes', 'next_up', 'mind_chats'])
+  );
   expect(legacyStillThere()).toBe(false);
   expect(window.localStorage.getItem('velora.mindchat.woolf')).toBeNull();
   expect(sync.legacyImportFor(USER.id)).toBeNull();

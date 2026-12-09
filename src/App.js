@@ -5,6 +5,7 @@ import AppShell from './components/AppShell';
 import ProtectedRoute from './components/ProtectedRoute';
 import Skeleton from './components/Skeleton';
 import { AuthProvider } from './auth/AuthContext';
+import { initSync } from './backend/sync';
 import { ThemeProvider } from './context/ThemeContext';
 import { BASENAME } from './utils/basePath';
 import { KEY_PREFIX } from './utils/storage';
@@ -100,6 +101,19 @@ function DevResetPage() {
   );
 }
 
+/**
+ * Starts the progress watcher once, for the life of the app.
+ *
+ * sync.js had the whole local-first push path — dedupe, retry, the signed-in
+ * state — and nothing mounted it, so `recordProgressEvent` always saw
+ * signedIn: false and a finished lesson never reached progress_events. The
+ * journey test found it by exporting the account and finding the table empty.
+ */
+function SyncWatcher() {
+  React.useEffect(() => initSync(), []);
+  return null;
+}
+
 export default function App() {
   return (
     <ErrorBoundary>
@@ -108,6 +122,7 @@ export default function App() {
           app could show. */}
       <ThemeProvider>
         <AuthProvider>
+          <SyncWatcher />
           <BrowserRouter basename={BASENAME}>
           <Suspense fallback={<Loading />}>
             <Routes>

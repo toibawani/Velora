@@ -6,14 +6,7 @@ import {
   writeValue,
   setWriteListener,
 } from '../utils/storage';
-import {
-  gameResultRow,
-  nextUpRow,
-  noteRow,
-  parseRows,
-  progressRow,
-  questionRow,
-} from '../auth/schemas';
+import { gameResultRow, nextUpRow, noteRow, parseRows } from '../auth/schemas';
 import {
   clearLegacy,
   mergeGames,
@@ -45,12 +38,17 @@ import {
  * database defaults it to auth.uid() and RLS checks it.
  */
 
+/**
+ * Only tables the schema actually has. This map used to name `notes`,
+ * `questions` and `topic_progress`; none of them exists in apply_all.sql, so
+ * every sign-in made three requests that answered 404 and logged a console
+ * error. The real tables are named here, and the two things with no table (the
+ * question desk and study minutes) stay on this device.
+ */
 const KEY_TO_TABLE = {
-  [KEYS.TOPIC_NOTES]: 'notes',
-  [KEYS.QUESTION_DESK]: 'questions',
+  [KEYS.TOPIC_NOTES]: 'topic_notes',
   [KEYS.TASKS]: 'next_up',
   [KEYS.GAME_RESULTS]: 'game_results',
-  [KEYS.PROGRESS_EVENTS]: 'topic_progress',
 };
 
 const RETRY_MS = [2000, 5000, 15000, 60000];
@@ -123,11 +121,6 @@ const localNotes = () => {
   return Array.isArray(notes) ? notes : [];
 };
 
-const localQuestions = () => {
-  const questions = readValue(KEYS.QUESTION_DESK, []);
-  return Array.isArray(questions) ? questions : [];
-};
-
 const localTasks = () => {
   const tasks = readValue(KEYS.TASKS, []);
   return Array.isArray(tasks) ? tasks : [];
@@ -138,15 +131,10 @@ const localGames = () => {
   return games && typeof games === 'object' && !Array.isArray(games) ? games : {};
 };
 
-const localProgress = () => {
-  const events = readValue(KEYS.PROGRESS_EVENTS, []);
-  return Array.isArray(events) ? events : [];
-};
-
 /* ------------------------------------------------------------------- push --- */
 
 const pushSnapshot = async (table, userId) => {
-  if (table === 'notes') {
+  if (table === 'topic_notes') {
     const rows = localNotes().map((note) => ({
       id: String(note.id).slice(0, 200),
       user_id: userId,
@@ -156,21 +144,7 @@ const pushSnapshot = async (table, userId) => {
       updated_at: note.updatedAt || note.createdAt || new Date().toISOString(),
     })).filter((row) => row.body.length > 0);
     if (rows.length === 0) return;
-    const { error } = await supabase.from('notes').upsert(rows, { onConflict: 'id' });
-    if (error) throw error;
-    return;
-  }
-
-  if (table === 'questions') {
-    const rows = localQuestions().map((question) => ({
-      id: String(question.id).slice(0, 200),
-      user_id: userId,
-      topic_id: question.topicId ? String(question.topicId).slice(0, 200) : null,
-      body: String(question.question || '').slice(0, 2000),
-      created_at: question.createdAt || new Date().toISOString(),
-    })).filter((row) => row.body.length > 0);
-    if (rows.length === 0) return;
-    const { error } = await supabase.from('questions').upsert(rows, { onConflict: 'id' });
+    const { error } = await supabase.from('topic_notes').upsert(rows, { onConflict: 'id' });
     if (error) throw error;
     return;
   }
@@ -209,35 +183,6 @@ const pushSnapshot = async (table, userId) => {
     return;
   }
 
-  if (table === 'topic_progress') {
-    const byTopic = new Map();
-    localProgress().forEach((event) => {
-      if (!event || typeof event.topic_id !== 'string') return;
-      const day = String(event.day || '').slice(0, 10);
-      const stamp = day ? `${day}T00:00:00.000Z` : new Date().toISOString();
-      const existing = byTopic.get(event.topic_id);
-      if (!existing || stamp > existing.last_opened_at) {
-        byTopic.set(event.topic_id, {
-          user_id: userId,
-          topic_id: event.topic_id.slice(0, 200),
-          seconds_spent: existing?.seconds_spent || 0,
-          last_opened_at: stamp,
-          completed: event.kind === 'lesson_read' ? true : Boolean(existing?.completed),
-        });
-      }
-    });
-    const rows = [...byTopic.values()];
-    if (rows.length === 0) return;
-    const { error } = await supabase.from('topic_progress').upsert(rows, { onConflict: 'user_id,topic_id' });
-    if (error) throw error;
-  }
-};
-
-const pushRow = async (item) => {
-  if (item.table === 'study_sessions') {
-    const { error } = await supabase.from('study_sessions').insert(item.row);
-    if (error) throw error;
-  }
 };
 
 /**
@@ -271,7 +216,7 @@ const pushMindChat = async (item, userId) => {
 /* ------------------------------------------------------------------- pull --- */
 
 const serverToLocal = {
-  notes: (rows) =>
+  topic_notes: (rows) =>
     rows.map((row) => ({
       id: row.id,
       topicId: row.topic_id,
@@ -279,15 +224,6 @@ const serverToLocal = {
       body: row.body,
       createdAt: row.created_at,
       updatedAt: row.updated_at || row.created_at,
-    })),
-  questions: (rows) =>
-    rows.map((row) => ({
-      id: row.id,
-      question: row.body,
-      subject: 'physics',
-      topicId: row.topic_id || null,
-      createdAt: row.created_at,
-      notes: [],
     })),
   next_up: (rows) =>
     rows.map((row) => ({
@@ -314,14 +250,6 @@ const serverToLocal = {
     });
     return games;
   },
-  topic_progress: (rows) =>
-    rows
-      .filter((row) => row.completed)
-      .map((row) => ({
-        topic_id: row.topic_id,
-        kind: 'lesson_read',
-        day: String(row.last_opened_at).slice(0, 10),
-      })),
 };
 
 const pullTable = async (table, schema, key) => {
@@ -361,7 +289,6 @@ export async function flush() {
   for (const item of items) {
     try {
       if (item.table === 'mind_chats') await pushMindChat(item, currentUser.id);
-      else if (item.row) await pushRow(item);
       else await pushSnapshot(item.table, currentUser.id);
     } catch (error) {
       failed.push(item);
@@ -419,11 +346,9 @@ export async function pullAll() {
   setState({ syncing: true });
   pulling = true;
   const tables = [
-    ['notes', noteRow, KEYS.TOPIC_NOTES],
-    ['questions', questionRow, KEYS.QUESTION_DESK],
+    ['topic_notes', noteRow, KEYS.TOPIC_NOTES],
     ['next_up', nextUpRow, KEYS.TASKS],
     ['game_results', gameResultRow, KEYS.GAME_RESULTS],
-    ['topic_progress', progressRow, KEYS.PROGRESS_EVENTS],
   ];
   try {
     for (const [table, schema, key] of tables) {
@@ -468,21 +393,15 @@ export function queueMindChat(slug, messages) {
   schedule(0);
 }
 
-/** A study session, written where it happened. Not part of the snapshot tables. */
-export function recordServerSession(topicId, seconds) {
-  if (!backendEnabled || !currentUser || !topicId) return;
-  const value = Math.max(0, Math.min(86400, Math.round(seconds)));
-  if (value < 1) return;
-  enqueue({
-    table: 'study_sessions',
-    row: {
-      user_id: currentUser.id,
-      topic_id: String(topicId).slice(0, 200),
-      started_at: new Date(Date.now() - value * 1000).toISOString(),
-      seconds: value,
-    },
-  });
-}
+/**
+ * Study minutes stay on this device.
+ *
+ * This used to insert into `study_sessions`, a table no migration creates, so
+ * every lesson close sent a request that answered 404. There is no honest
+ * server column for a study session yet, so the call is kept for its callers
+ * and does nothing. docs/LIMITATIONS.md says study time is local only.
+ */
+export function recordServerSession() {}
 
 /* ------------------------------------------------------------------ merge --- */
 
