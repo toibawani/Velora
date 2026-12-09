@@ -190,11 +190,19 @@ Status words here mean:
   framework execution (react-dom + supabase + router), not a single large module.
   Making fonts.css async saves ~150 ms but was not applied (FOUC risk, small gain).
   theme-init.js must stay blocking to avoid a theme flash.
-- Prerendering: react-snap was installed and configured, then reverted. Reason:
-  the app is served under /Velora, the router uses /Velora as its basename, and
-  react-snap saved prerendered files under build/Velora/ instead of build/, which
-  does not match where Pages serves them. A custom subpath-aware prerender was not
-  attempted in this pass. That is the next lever for reaching LCP under 4 s.
+- Prerendering: react-snap was installed and configured, then reverted (subpath
+  mismatch, files landed in build/Velora/). A custom subpath-aware prerender was
+  then attempted: `scripts/prerender.js` serves build/, renders /, /login,
+  /privacy and /terms in headless Chrome, and writes the captured HTML into
+  build/ (index.html and <route>/index.html), so Pages serves markup in the
+  first packet. It does not improve LCP. Hydrating that markup needs
+  hydrateRoot, but the prerendered tree mismatches the client tree (React error
+  418, hydration mismatch), so React discards it and does a full client render;
+  Lighthouse LCP stays ~7.8 s. The hydration switch was reverted and the build
+  keeps createRoot, so a normal (non-prerendered) build is unaffected. The
+  prerender script remains available but is not wired into `npm run build`.
+  Reaching LCP under 4 s still needs either fixing the hydration mismatches or
+  moving Supabase behind a dynamic import.
 - Secrets audit: gitleaks scanned the full git history (1337 commits) and found
   no committed secrets. Working-tree scan found 4 matches, all in untracked
   files (local `.env` and build sourcemaps in worktrees), none committed.
