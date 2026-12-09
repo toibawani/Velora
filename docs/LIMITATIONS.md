@@ -141,9 +141,14 @@ Status words here mean:
 
 ### Quota and errors
 
-- Minds has a daily message quota. At the limit the UI names the reset time;
-  it does not queue the message. The counter is driven in tests, but the hosted
-  quota has not been observed end to end in this environment.
+- Minds has a daily message quota backed by a Supabase table (`minds_quota`,
+  incremented by `consume_minds_message`). `api/lib/quota.js` also keeps an
+  in-memory counter per function instance. On a serverless host that counter
+  resets on every cold start and is not shared between instances, so it is a
+  speed bump, not a real limit. A real per-user quota needs a store (a Supabase
+  table or a KV); that is planned and not yet built. Hard caps that do work
+  without a store: 2500 characters per message, 20 history turns, 1600 output
+  tokens. `MINDS_CHAT_ENABLED=false` disables chat entirely (503).
 - API failures are shown as sanitized messages with a retry where retrying can
   work. Provider errors are not shown verbatim, so a support report can say
   "the Mind could not answer" without saying why. That is deliberate.
@@ -157,3 +162,19 @@ Status words here mean:
   phones are unverified.
 - Performance numbers are not published yet. The bundle is code-split, but no
   Lighthouse median or field measurement is recorded in this repository.
+- Lighthouse (mobile throttling) on `/`: performance 70, LCP 8.3 s; `/login`:
+  70, 8.4 s; `/privacy`: 70, 9.3 s. The LCP element is the hero sentence
+  (`p.landing-sentence`); 95% of the LCP time is render delay, not download.
+  Render-blocking resources total about 1.1 s (main.css 601 ms, theme-init.js
+  301 ms, fonts.css 151 ms). The rest is React mounting the 600 KB main chunk
+  plus the 408 KB curriculum chunk. Reaching the 2.5 s target needs
+  prerendering or SSR, which is listed as a later option, not built here.
+- Secrets audit: gitleaks scanned the full git history (1337 commits) and found
+  no committed secrets. Working-tree scan found 4 matches, all in untracked
+  files (local `.env` and build sourcemaps in worktrees), none committed.
+  `.gitignore` covers `.env*`. The production build contains no secret-shaped
+  strings and no server-only env var names. `npm audit` reports 94 remaining
+  vulnerabilities, all in dev dependencies or transitive to them (puppeteer,
+  lighthouse, chromium-bidi, zod 4.x); fixing them needs `--force` (breaking),
+  which was not used. `npm audit fix` (non-force) was run and changed only
+  the lockfile.

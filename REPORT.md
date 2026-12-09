@@ -124,3 +124,24 @@ Not verified:
 - Real deploy: not done.
 
 What needs a decision from the owner: the hosting setup in docs/MERGE_CHECKLIST.md, and the merge itself.
+
+---
+
+HARDENING PASS (9 December 2026)
+
+CI: layout job failed on `test:games` because the audit list still named the cut `puzzle` game. Fixed in scripts/gameAudit.js (commit below). Authorship, tsc/jest/build, atlas all green. After the fix the layout job should go green; re-check with gh pr checks 20 once the push lands.
+
+Test count: 1329 now vs 1351 at bd52ec1 = -22. The only deletion is src/games/WordPuzzle.test.jsx (41 tests) for the cut Concept Puzzle; other test files gained tests. Net loss matches the cut. No coverage was lost elsewhere.
+
+Data map: docs/DATA_MAP.md written. Privacy page updated to say Minds messages go to the model provider and that study minutes/question desk/review schedule stay on device.
+
+API security: api/health.js no longer reports env presence, provider or model. api/minds-chat.js gained MINDS_CHAT_ENABLED kill switch (503 + clear message). CORS is an exact allowlist with loopback in dev; no wildcard. Auth via verified JWT; user id from token. Zod on body. 405 on wrong method. Sanitized errors.
+
+Secrets: gitleaks full history (1337 commits) found 0 committed leaks. Working-tree scan found 4, all in untracked files. npm audit: 94 remaining (dev/transitive only); npm audit fix ran, no --force.
+
+Smoke: scripts/smoke.js + npm run smoke added. Read-only, never touches hosted URLs in tests.
+
+LCP: / 70 perf, 8.3 s LCP; render delay 95% (React mount). Render-blocking 1.1 s. Documented in LIMITATIONS; no redesign attempted.
+
+Commits this pass: puzzle audit fix, harden api health + kill switch, smoke script, docs. All pushed to feature/minds-upgrade. PR #20 updated.EOF
+echo done

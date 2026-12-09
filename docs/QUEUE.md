@@ -48,6 +48,19 @@ BACKLOG (when the queue is empty, keep going, one commit each, no asking)
 5. README refresh (works / doesn't, Real limits, folder map, commands) and DESIGN_CRITIQUE.md Round 5 with new screenshots.
 6. Re-prove 5 random claims from your past reports with fresh commands and paste the output.
 
+## NEEDS TOIBA (by hand)
+- Hosting setup: Vercel project, env vars, Supabase redirect URLs, API base URL, CORS (docs/MERGE_CHECKLIST.md steps 1-7).
+- Run `npm run smoke -- <pages-url>` and `npm run smoke -- <vercel-url>`.
+- The merge: merge origin/main into feature/minds-upgrade with rerere, then merge PR #20 (commands in MERGE_CHECKLIST).
+- A real Supabase test: Docker + Supabase CLI are not installed here; install them and run the stack to check RLS and delete-account for real.
+- Live Minds evals: requires ANTHROPIC_API_KEY.
+
+## AFTER MERGE
+- Prerender public routes and self-host fonts for LCP.
+- Real per-user quota store (Supabase table or KV).
+- Cross-device sync for study minutes, question desk, review schedule.
+- The rest of the backlog in this file.
+
 STANDING RULES
 Security: no hardcoded secrets. No private keys in VITE_, NEXT_PUBLIC_ or REACT_APP_ vars. RLS on every table. Server-side authorization everywhere (no IDOR). No custom crypto or auth. Zod on all input. Sanitized client errors. Strict CORS and security headers.
 Git: Conventional Commits, lowercase, short imperative, under 72 chars, atomic. Use the identity the repo hook requires and never bypass a hook. Push every commit. PR body keeps Summary, Key Changes, How to Test.

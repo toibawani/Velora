@@ -97,6 +97,7 @@ The app is static and built for GitHub Pages. `api/*.js` cannot run there. The s
    - `ANTHROPIC_API_KEY` — for Minds (or `OPENAI_API_KEY` with `MINDS_PROVIDER=openai`).
    - `MINDS_BASE_URL`, `MINDS_MODEL`, `MINDS_MAX_TOKENS`, `MINDS_SUMMARY_TOKENS` — model settings.
    - `MINDS_ALLOWED_ORIGIN` — the Pages origin, e.g. `https://toibawani.github.io`. This is the CORS allowlist entry the browser origin must match.
+   - `MINDS_CHAT_ENABLED` — set to `false` to disable Minds chat (returns 503). Defaults to enabled when unset.
    - `DEV_API_PORT` — local only, do not set in production.
 3. Set the client-exposed variables as GitHub Actions secrets (not Vercel), because the Pages build runs in GitHub Actions:
    - `REACT_APP_SUPABASE_URL` — the real Supabase URL. Safe to expose: it is the public project URL.
