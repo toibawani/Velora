@@ -53,23 +53,27 @@ const RECENT_TURNS = 12;
 /** What one account may send in ten minutes. Per user first, per IP as backup. */
 const LIMIT = { userMax: 30, ipMax: 60, windowMs: 10 * 60 * 1000 };
 
-const requestSchema = z.object({
-  slug: z
-    .string()
-    .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)
-    .max(80),
-  message: z.string().trim().min(1).max(MAX_MESSAGE_CHARS),
-  summary: z.string().max(MAX_SUMMARY_CHARS).optional().default(''),
-  history: z
-    .array(
-      z.object({
-        role: z.enum(['user', 'assistant']),
-        content: z.string().min(1).max(MAX_MESSAGE_CHARS),
-      })
-    )
-    .max(MAX_HISTORY_MESSAGES)
-    .default([]),
-});
+const requestSchema = z
+  .object({
+    slug: z
+      .string()
+      .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)
+      .max(80),
+    message: z.string().trim().min(1).max(MAX_MESSAGE_CHARS),
+    summary: z.string().max(MAX_SUMMARY_CHARS).optional().default(''),
+    history: z
+      .array(
+        z
+          .object({
+            role: z.enum(['user', 'assistant']),
+            content: z.string().min(1).max(MAX_MESSAGE_CHARS),
+          })
+          .strict()
+      )
+      .max(MAX_HISTORY_MESSAGES)
+      .default([]),
+  })
+  .strict();
 
 const ERROR_TEXT = {
   not_configured: 'Minds is not configured on this deployment yet.',
@@ -318,3 +322,6 @@ module.exports = async function handler(req, res) {
     }
   }
 };
+
+// Exposed for tests: the request schema.
+module.exports.requestSchema = requestSchema;

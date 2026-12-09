@@ -150,7 +150,7 @@ echo done
 
 DEPENDENCY AND LCP PASS (9 December 2026)
 
-LCP: / perf 70, LCP 8.3 s; render delay 95% of LCP (React mount of the 600 KB main chunk). Render-blocking resources total ~1.1 s (main.css 601 ms, theme-init.js 301 ms, fonts.css 151 ms). No cheap win reached the 4 s target without prerendering; prerendering was attempted via react-snap but reverted because the /Velora subpath and hydration checks made it risky. Final numbers are in docs/LIMITATIONS.md. Budget stays green.
+LCP: / perf 70, LCP 8.3 s; render delay 95% of LCP (React mount of the 600 KB main chunk). Render-blocking resources total ~1.1 s (main.css 601 ms, theme-init.js 301 ms, fonts.css 151 ms). Bundle analyzer top ten by source size in the initial chunk: react-dom 536 KB, @supabase/auth-js 261 KB, @remix-run/router 185 KB, zod 131 KB, @supabase/postgrest-js 58 KB, @supabase/storage-js 51 KB, @supabase/realtime-js 49 KB, react-router-dom 61 KB, @remix-run/router utils 49 KB, @supabase/auth-js lib/types 110 KB. No curriculum or dossier data is in the initial chunk (sync.js is already dynamically imported). No cheap win moved LCP measurably; prerendering via react-snap was attempted and reverted because of the /Velora subpath; a custom subpath-aware prerender was not attempted.
 
 Dependencies: npm audit --omit=dev reports 63 findings, grouped by direct dependency in docs/LIMITATIONS.md (react-scripts build tooling, react-router-dom 4 advisories, zod 1 high). Full audit 94 findings grouped by root package. No --force used. CI does not run npm audit.
 

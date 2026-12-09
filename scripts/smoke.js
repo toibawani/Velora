@@ -60,6 +60,16 @@ async function req(path, opts = {}) {
   }
   ok('no dummy fixture origin in JS', !foundDummy, foundDummy ? 'found' : 'clean');
 
+  // API base URL (the Vercel origin), if provided
+  const apiBase = (process.env.SMOKE_API_BASE || '').replace(/\/$/, '');
+  if (apiBase) {
+    const ar = await fetch(apiBase + '/api/health');
+    const aj = await ar.json().catch(() => null);
+    ok('API base /api/health', ar.status === 200 && (aj || {}).ok === true, `status=${ar.status}`);
+  } else {
+    console.log('SKIP  API base check (set SMOKE_API_BASE)');
+  }
+
   const failed = checks.filter((c) => !c.pass);
   console.log(`\n${checks.length - failed.length}/${checks.length} passed`);
   process.exit(failed.length ? 1 : 0);

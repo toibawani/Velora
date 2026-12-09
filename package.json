@@ -58,6 +58,7 @@
     "test:axe": "node scripts/axeCheck.js",
     "test:account": "node scripts/accountCheck.js",
     "test:journey": "node scripts/journeyCheck.js",
+    "test:api": "jest --testMatch='**/api/**/*.test.js'",
     "test:live": "node scripts/test-live.js",
     "smoke": "node scripts/smoke.js",
     "budget": "node scripts/budgetCheck.js",

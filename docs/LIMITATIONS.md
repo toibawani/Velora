@@ -166,9 +166,24 @@ Status words here mean:
   70, 8.4 s; `/privacy`: 70, 9.3 s. The LCP element is the hero sentence
   (`p.landing-sentence`); 95% of the LCP time is render delay, not download.
   Render-blocking resources total about 1.1 s (main.css 601 ms, theme-init.js
-  301 ms, fonts.css 151 ms). The rest is React mounting the 600 KB main chunk
-  plus the 408 KB curriculum chunk. Reaching the 2.5 s target needs
-  prerendering or SSR, which is listed as a later option, not built here.
+  301 ms, fonts.css 151 ms). The rest is React mounting the 600 KB main chunk.
+- Bundle analyzer (source-map sizes) on the initial chunk, top ten by source
+  size: react-dom 536 KB, @supabase/auth-js 261 KB, @remix-run/router 185 KB,
+  zod 131 KB, @supabase/postgrest-js 58 KB, @supabase/storage-js 51 KB,
+  @supabase/realtime-js 49 KB, react-router-dom 61 KB, @remix-run/router utils 49 KB,
+  @supabase/auth-js lib/types 110 KB. No curriculum or dossier data is in the
+  initial chunk: sync.js is already dynamically imported and the curriculum
+  moves to its own 408 KB chunk loaded after mount. So route-level lazy loading
+  of data modules was already done and there was nothing left to lazy-load there.
+- Cheap wins tried: none that moved LCP measurably, because the cost is
+  framework execution (react-dom + supabase + router), not a single large module.
+  Making fonts.css async saves ~150 ms but was not applied (FOUC risk, small gain).
+  theme-init.js must stay blocking to avoid a theme flash.
+- Prerendering: react-snap was installed and configured, then reverted. Reason:
+  the app is served under /Velora, the router uses /Velora as its basename, and
+  react-snap saved prerendered files under build/Velora/ instead of build/, which
+  does not match where Pages serves them. A custom subpath-aware prerender was not
+  attempted in this pass. That is the next lever for reaching LCP under 4 s.
 - Secrets audit: gitleaks scanned the full git history (1337 commits) and found
   no committed secrets. Working-tree scan found 4 matches, all in untracked
   files (local `.env` and build sourcemaps in worktrees), none committed.

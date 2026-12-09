@@ -84,6 +84,16 @@ One ordered list. Do it top to bottom. Check each box when done.
 - inventory: current
 - lint:all: pass (browserslist warning only)
 
+## Subpath settings (three different things)
+
+The app is served under `/Velora`. Three settings look alike but take different values:
+
+- **CORS allowlist** (`MINDS_ALLOWED_ORIGIN`): the origin only, no path, no trailing slash. Example: `https://toibawani.github.io`. The browser sends only the origin in the `Origin` header, so a value with a path never matches.
+- **Supabase redirect URLs**: the full URL including `/Velora`. Example: `https://toibawani.github.io/Velora/auth/callback`. Supabase matches the whole redirect target.
+- **Client API base URL** (`REACT_APP_API_BASE_URL`): the Vercel origin where `/api/*` runs, with no path (the API has no subpath). The router basename is `/Velora` and is set from `package.json`'s `homepage`; do not change it by hand.
+
+`npm run smoke` checks: CORS origin (via `SMOKE_ALLOWED_ORIGIN`), API base health (via `SMOKE_API_BASE`), and the Pages origin itself.
+
 ## Env var reference
 
 - `MINDS_ALLOWED_ORIGIN` — the Pages origin, e.g. `https://toibawani.github.io`. CORS allowlist entry.
