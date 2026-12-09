@@ -17,23 +17,23 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 6 |
 | Disciplines | 34 |
 | Atlas topics | 572 |
-| Topics that open a read | 143 (25%) |
-| Lessons | 108 (24 done to the bar) |
+| Topics that open a read | 144 (25%) |
+| Lessons | 109 (25 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
 | Written but below the bar | 88 |
-| Empty (no read) | 429 |
+| Empty (no read) | 428 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 3 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 177 / 177 |
+| Inline glossary links, resolved / total | 179 / 179 |
 
 ## By field
 
 | Field | topics | lessons (done) | entries (done) | thin | empty | avg words | median | sourced | linked | sim/game |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Science | 188 | 86 (13) | 12 (9) | 76 | 90 | 421 | 402 | 98 | 39 | 8 |
+| Science | 188 | 87 (14) | 12 (9) | 76 | 89 | 424 | 402 | 99 | 40 | 8 |
 | Philosophy | 88 | 15 (4) | 11 (10) | 12 | 62 | 686 | 428 | 26 | 15 | 0 |
 | History | 78 | 7 (7) | 12 (12) | 0 | 59 | 736 | 320 | 19 | 19 | 0 |
 | Political Science | 71 | 0 (0) | 0 (0) | 0 | 71 | 0 | 0 | 0 | 0 | 0 |
@@ -44,7 +44,6 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 | Discipline | topics | lessons (done) | entries (done) | thin | empty | avg words | median | sourced | linked | sim/game |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Science / Earth & Environmental Science | 16 | 0 (0) | 0 (0) | 0 | 16 | 0 | 0 | 0 | 0 | 0 |
 | Philosophy / Major Philosophers | 26 | 0 (0) | 0 (0) | 0 | 26 | 0 | 0 | 0 | 0 | 0 |
 | History / Prehistory | 6 | 0 (0) | 0 (0) | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | History / Medieval History | 10 | 0 (0) | 0 (0) | 0 | 10 | 0 | 0 | 0 | 0 | 0 |
@@ -67,6 +66,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Literature / Indian Literature | 12 | 0 (0) | 0 (0) | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
 | Literature / Literary Analysis | 13 | 0 (0) | 0 (0) | 0 | 13 | 0 | 0 | 0 | 0 | 0 |
 | Literature / Major Authors | 18 | 0 (0) | 0 (0) | 0 | 18 | 0 | 0 | 0 | 0 | 0 |
+| Science / Earth & Environmental Science | 16 | 1 (1) | 0 (0) | 0 | 15 | 700 | 700 | 1 | 1 | 0 |
 | History / Indian History | 16 | 1 (1) | 0 (0) | 0 | 15 | 1431 | 1431 | 1 | 1 | 0 |
 | Science / Space Science | 23 | 3 (3) | 0 (0) | 0 | 20 | 709 | 704 | 3 | 3 | 0 |
 | Philosophy / Philosophical Traditions | 25 | 2 (0) | 1 (1) | 2 | 22 | 374 | 418 | 3 | 1 | 0 |
@@ -81,7 +81,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 143 rows.
+Every topic that opens a read, with its measured length. 144 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -160,6 +160,7 @@ Every topic that opens a read, with its measured length. 143 rows.
 | Science / Computer Science | Distributed Systems | deep-read | 341 | 4 | 1 | 1 | 0 | done |
 | Science / Biology | DNA | lesson | 660 | 5 | 4 | 0 | 1 | thin |
 | Science / Chemistry | DNA & RNA | lesson | 179 | 1 | 2 | 0 | 0 | thin |
+| Science / Earth & Environmental Science | Earthquakes | lesson | 700 | 7 | 3 | 2 | 2 | done |
 | Science / Physics | Electric Charge | lesson | 426 | 1 | 3 | 0 | 0 | thin |
 | Science / Physics | Electric Fields | lesson | 396 | 1 | 3 | 0 | 2 | thin |
 | Science / Physics | Electric Potential | lesson | 382 | 1 | 3 | 1 | 2 | thin |

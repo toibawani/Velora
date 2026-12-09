@@ -853,5 +853,30 @@ export const PHYSICS_CURRICULUM = {
         ]
       }]
     },
+    { id: 'earthquakes', title: 'Earthquakes', intro: 'Why the ground shakes, and how we measure it.', topics: [{
+        id: 'earthquakes', title: 'Earthquakes', kicker: 'When the crust breaks', minutes: 15,
+        story: 'An earthquake is a sudden release of energy in the Earth\'s crust, usually when rock that has been slowly deforming finally breaks. The shaking can last seconds or minutes, and it can bring down buildings, trigger tsunamis and reshape coastlines. Most earthquakes are too small to feel, but a few each year are destructive enough to make the news. We cannot predict them precisely, but we can measure them, map the risk and build to survive them.',
+        sections: [
+          { heading: 'Plates and faults', body: 'The Earth\'s outer shell is broken into tectonic plates that move a few centimetres a year, driven by convection in the mantle. Where plates meet, stress builds up along faults, fractures in the rock. When the stress exceeds the strength of the rock, it ruptures and the stored energy is released as seismic waves. The San Andreas Fault in California is a transform boundary where two plates slide past each other, and it has produced many major earthquakes. The energy released in a major earthquake is roughly equivalent to thousands of nuclear weapons, all of it {{internal-energy}} that had been stored in the deformed rock for decades or centuries. {{entropy}} increases when that ordered stress is released as heat and seismic waves, and the ground never quite returns to its original state.' },
+          { heading: 'Seismic waves', body: 'An earthquake generates P waves, which compress and rarefy rock, and S waves, which shear it. P waves travel faster and arrive first; S waves arrive later and cause more damage. Surface waves, which travel along the crust, are slower still and usually cause the most destruction. The difference in arrival times at a seismograph station is how we locate the epicentre.' },
+          { heading: 'Magnitude and intensity', body: 'Magnitude measures the energy released at the source, on a logarithmic scale. Each whole step is about 32 times more energy, so a magnitude 7 releases roughly 1,000 times the energy of a magnitude 5. Intensity measures the shaking felt and damage done at a particular place, which depends on distance, soil and building quality. The Moment Magnitude scale has replaced the older Richter scale for large earthquakes. The scale is logarithmic, so a magnitude 8 is not twice a magnitude 4 but about 10,000 times more powerful, which is why the largest earthquakes dominate the statistics of energy release. Most of the world\'s seismic energy is released in a handful of great earthquakes each century. That concentration is why a single event can dominate the annual energy budget of the whole planet. It also means that most years pass quietly, then one year changes everything. Preparedness is cheap; recovery is not. That is the lesson of every major disaster. Build for the rare event, not the common day.' },
+          { heading: 'Why some earthquakes are worse', body: 'Depth matters: a shallow earthquake of the same magnitude causes far more surface damage than a deep one. Soil matters too: soft sediments amplify shaking, which is why the 1985 Mexico City earthquake, centred 350 kilometres away, destroyed buildings on the old lake bed. Building design matters most of all, and modern codes can reduce casualties dramatically.' },
+          { heading: 'The one idea', body: 'Earthquakes happen when slowly accumulated stress in the crust is released suddenly, and the damage depends on depth, ground and construction as much as on size.' },
+          { heading: 'Worked example', body: 'The 2011 Tohoku earthquake off Japan was magnitude 9.0, one of the largest ever recorded. It displaced the seafloor by tens of metres and generated a tsunami that reached 40 metres high in places, causing the Fukushima nuclear disaster. The earthquake itself lasted about six minutes.' },
+          { heading: 'Common mistake', body: 'People think earthquakes open cracks in the ground that swallow people. They rarely do: the ground shakes and buildings fall, but large fissures are uncommon. The bigger danger is usually fire, tsunami or liquefaction of soft soil.' },
+          { heading: 'Difficult words', body: 'Fault: a fracture in rock where movement occurs. Epicentre: the point on the surface above the earthquake origin. Magnitude: a measure of earthquake energy. Liquefaction: when saturated soil behaves like a liquid during shaking.' },
+          { heading: 'Remember it', body: 'Earthquakes release stored stress as seismic waves. Three checks: (1) What is the difference between magnitude and intensity? (2) Why are shallow earthquakes more damaging? (3) Explain to a friend why the 1985 Mexico City earthquake was so destructive despite being far away.' },
+          { heading: 'Go deeper', body: 'Follow with geology for plate tectonics, geophysics for seismic imaging, and natural hazards for risk and preparedness.' }
+        ],
+        connections: ['Geology explains plate tectonics.', 'Geophysics images the interior.', 'Natural hazards covers risk and preparedness.'],
+        uncertainty: 'Earthquake prediction is not possible with current science: we can forecast long-term probabilities but not the time, place and size of the next event. Whether precursors exist is still debated.',
+        career: 'Seismology, earthquake engineering, disaster risk management, and the geophysical surveying that maps faults.',
+        sources: [
+          { label: 'Wikipedia, \"Earthquake\"', url: 'https://en.wikipedia.org/wiki/Earthquake' },
+          { label: 'Wikipedia, \"Moment magnitude scale\"', url: 'https://en.wikipedia.org/wiki/Moment_magnitude_scale' },
+          { label: 'USGS, \"Earthquake Hazards Program\"', url: 'https://www.usgs.gov/programs/earthquake-hazards' }
+        ]
+      }]
+    },
   ]
 };
