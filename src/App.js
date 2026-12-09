@@ -5,7 +5,6 @@ import AppShell from './components/AppShell';
 import ProtectedRoute from './components/ProtectedRoute';
 import Skeleton from './components/Skeleton';
 import { AuthProvider } from './auth/AuthContext';
-import { initSync } from './backend/sync';
 import { ThemeProvider } from './context/ThemeContext';
 import { BASENAME } from './utils/basePath';
 import { KEY_PREFIX } from './utils/storage';
@@ -108,9 +107,23 @@ function DevResetPage() {
  * state — and nothing mounted it, so `recordProgressEvent` always saw
  * signedIn: false and a finished lesson never reached progress_events. The
  * journey test found it by exporting the account and finding the table empty.
+ *
+ * The import is dynamic on purpose: sync.js reads the whole curriculum to
+ * resolve a lesson title to a slug, and a static import moved that data into the
+ * main chunk and took it from 599 KB to 1010 KB past the perf budget.
  */
 function SyncWatcher() {
-  React.useEffect(() => initSync(), []);
+  React.useEffect(() => {
+    let stop;
+    import('./backend/sync')
+      .then((module) => {
+        stop = module.initSync();
+      })
+      .catch(() => {});
+    return () => {
+      if (typeof stop === 'function') stop();
+    };
+  }, []);
   return null;
 }
 
