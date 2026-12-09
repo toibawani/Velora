@@ -934,7 +934,7 @@
 .minds-quota {
   margin: 6px 0 0;
   font-size: 0.78rem;
-  color: var(--text-muted, #6f6a63);
+  color: var(--text-secondary);
   text-align: right;
 }
 
@@ -964,7 +964,7 @@
   .minds-quota {
   margin: 6px 0 0;
   font-size: 0.78rem;
-  color: var(--text-muted, #6f6a63);
+  color: var(--text-secondary);
   text-align: right;
 }
 
