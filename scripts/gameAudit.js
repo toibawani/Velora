@@ -43,7 +43,7 @@ const serve = (root) =>
     server.listen(PORT, () => resolve(server));
   });
 
-const GAMES = ['quiz', 'scrabble', 'chain', 'duel', 'puzzle', 'relativity', 'brain'];
+const GAMES = ['quiz', 'scrabble', 'chain', 'duel', 'relativity', 'brain'];
 const SIMULATIONS = ['newton', 'projectile', 'freefall', 'waves', 'orbit'];
 
 const main = async () => {
