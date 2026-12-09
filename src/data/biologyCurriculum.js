@@ -238,9 +238,18 @@ export const BIOLOGY_CURRICULUM = {
         ] }
     ] },
     { id: 'zoology', title: 'Zoology', intro: 'The study of animals.', topics: [
-      { id: 'animal-anatomy', title: 'Animal Anatomy', kicker: 'Tissue types, body plans and homeostasis', minutes: 13 },
-      { id: 'animal-physiology', title: 'Animal Physiology', kicker: 'Gas exchange, circulation, digestion and temperature', minutes: 13 },
-      { id: 'animal-behaviour', title: 'Animal Behaviour', kicker: 'Innate and learned communication and social behaviour', minutes: 12 }
+      { id: 'animal-anatomy', title: 'Animal Anatomy', kicker: 'Tissue types, body plans and homeostasis', minutes: 13, sources: [
+          { label: 'Wikipedia, "Animal anatomy" (structure of animals)', url: 'https://en.wikipedia.org/wiki/Animal_anatomy' },
+          { label: 'Wikipedia, "Anatomy" (the study of body structure)', url: 'https://en.wikipedia.org/wiki/Anatomy' }
+        ] },
+      { id: 'animal-physiology', title: 'Animal Physiology', kicker: 'Gas exchange, circulation, digestion and temperature', minutes: 13, sources: [
+          { label: 'Wikipedia, "Animal physiology" (function of animal bodies)', url: 'https://en.wikipedia.org/wiki/Animal_physiology' },
+          { label: 'Wikipedia, "Physiology" (how organisms function)', url: 'https://en.wikipedia.org/wiki/Physiology' }
+        ] },
+      { id: 'animal-behaviour', title: 'Animal Behaviour', kicker: 'Innate and learned communication and social behaviour', minutes: 12, sources: [
+          { label: 'Wikipedia, "Animal behavior" (ethology)', url: 'https://en.wikipedia.org/wiki/Animal_behavior' },
+          { label: 'Wikipedia, "Ethology" (the study of animal behaviour)', url: 'https://en.wikipedia.org/wiki/Ethology' }
+        ] }
     ] },
     { id: 'human-biology', title: 'Human Biology', intro: 'The organ systems that keep the human body functioning.', topics: [
       { id: 'anatomy', title: 'Anatomy', kicker: 'Body regions, systems and anatomical terms', minutes: 13 },
