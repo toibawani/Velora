@@ -18,23 +18,23 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Disciplines | 34 |
 | Atlas topics | 572 |
 | Topics that open a read | 173 (30%) |
-| Lessons | 138 (97 done to the bar) |
+| Lessons | 138 (108 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
-| Written but below the bar | 45 |
+| Written but below the bar | 34 |
 | Empty (no read) | 399 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 3 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 443 / 443 |
+| Inline glossary links, resolved / total | 471 / 471 |
 
 ## By field
 
 | Field | topics | lessons (done) | entries (done) | thin | empty | avg words | median | sourced | linked | sim/game |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Science | 188 | 95 (65) | 12 (9) | 33 | 81 | 608 | 702 | 107 | 74 | 8 |
-| Philosophy | 88 | 15 (4) | 11 (10) | 12 | 62 | 686 | 428 | 26 | 15 | 0 |
+| Philosophy | 88 | 15 (15) | 11 (10) | 1 | 62 | 800 | 702 | 26 | 26 | 0 |
 | History | 78 | 7 (7) | 12 (12) | 0 | 59 | 736 | 320 | 19 | 19 | 0 |
 | Political Science | 71 | 7 (7) | 0 (0) | 0 | 64 | 774 | 773 | 7 | 7 | 0 |
 | Geography | 55 | 7 (7) | 0 (0) | 0 | 48 | 754 | 746 | 7 | 7 | 0 |
@@ -63,7 +63,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Geography / Human Geography | 9 | 1 (1) | 0 (0) | 0 | 8 | 762 | 762 | 1 | 1 | 0 |
 | Literature / Literary Movements | 15 | 1 (1) | 0 (0) | 0 | 14 | 739 | 739 | 1 | 1 | 0 |
 | Literature / Major Authors | 18 | 1 (1) | 0 (0) | 0 | 17 | 758 | 758 | 1 | 1 | 0 |
-| Philosophy / Philosophical Traditions | 25 | 2 (0) | 1 (1) | 2 | 22 | 374 | 418 | 3 | 1 | 0 |
+| Philosophy / Philosophical Traditions | 25 | 2 (2) | 1 (1) | 0 | 22 | 563 | 700 | 3 | 3 | 0 |
 | Political Science / Political Theory | 19 | 3 (3) | 0 (0) | 0 | 16 | 774 | 756 | 3 | 3 | 0 |
 | Political Science / Political Institutions | 10 | 3 (3) | 0 (0) | 0 | 7 | 775 | 790 | 3 | 3 | 0 |
 | Science / Earth & Environmental Science | 16 | 4 (4) | 0 (0) | 0 | 12 | 703 | 704 | 4 | 4 | 0 |
@@ -75,7 +75,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | History / Early Modern History | 7 | 2 (2) | 5 (5) | 0 | 0 | 547 | 302 | 7 | 7 | 0 |
 | Science / Biology | 43 | 9 (1) | 0 (0) | 8 | 34 | 616 | 629 | 9 | 1 | 0 |
 | Science / Computer Science | 19 | 0 (0) | 11 (8) | 3 | 8 | 377 | 387 | 11 | 8 | 0 |
-| Philosophy / Branches | 37 | 13 (4) | 10 (9) | 10 | 14 | 726 | 428 | 23 | 14 | 0 |
+| Philosophy / Branches | 37 | 13 (13) | 10 (9) | 1 | 14 | 831 | 702 | 23 | 23 | 0 |
 | Science / Chemistry | 32 | 32 (10) | 0 (0) | 22 | 0 | 454 | 511 | 32 | 10 | 0 |
 | Science / Physics | 55 | 44 (44) | 1 (1) | 0 | 10 | 750 | 732 | 45 | 45 | 8 |
 
@@ -124,26 +124,26 @@ Every topic that opens a read, with its measured length. 173 rows.
 | Philosophy / Branches | Consciousness | deep-read | 367 | 4 | 1 | 3 | 1 | done |
 | Philosophy / Branches | Consequentialism | deep-read | 315 | 4 | 1 | 2 | 1 | done |
 | Philosophy / Branches | Determinism | deep-read | 302 | 4 | 1 | 1 | 1 | done |
-| Philosophy / Branches | Epistemology | lesson | 447 | 3 | 4 | 0 | 1 | thin |
-| Philosophy / Branches | Ethics | lesson | 425 | 3 | 4 | 0 | 0 | thin |
-| Philosophy / Branches | Ethics | lesson | 425 | 3 | 4 | 0 | 0 | thin |
+| Philosophy / Branches | Epistemology | lesson | 718 | 7 | 4 | 3 | 1 | done |
+| Philosophy / Branches | Ethics | lesson | 703 | 7 | 4 | 3 | 0 | done |
+| Philosophy / Branches | Ethics | lesson | 703 | 7 | 4 | 3 | 0 | done |
 | Philosophy / Branches | Existence | deep-read | 228 | 4 | 1 | 1 | 0 | thin |
-| Philosophy / Philosophical Traditions | Existentialism | lesson | 418 | 3 | 3 | 0 | 0 | thin |
+| Philosophy / Philosophical Traditions | Existentialism | lesson | 700 | 7 | 3 | 2 | 0 | done |
 | Philosophy / Branches | Free Will | deep-read | 441 | 4 | 1 | 5 | 0 | done |
 | Philosophy / Branches | Identity | deep-read | 473 | 4 | 1 | 1 | 0 | done |
 | Philosophy / Branches | Knowledge | deep-read | 348 | 4 | 1 | 3 | 1 | done |
-| Philosophy / Branches | Logic | lesson | 444 | 3 | 3 | 0 | 0 | thin |
-| Philosophy / Branches | Logic | lesson | 444 | 3 | 3 | 0 | 0 | thin |
+| Philosophy / Branches | Logic | lesson | 703 | 7 | 3 | 2 | 0 | done |
+| Philosophy / Branches | Logic | lesson | 703 | 7 | 3 | 2 | 0 | done |
 | Philosophy / Branches | Morality | deep-read | 402 | 4 | 1 | 2 | 0 | done |
 | Philosophy / Branches | Philosophy of Language | lesson | 2014 | 9 | 7 | 6 | 0 | done |
-| Philosophy / Branches | Philosophy of Mind | lesson | 473 | 4 | 3 | 0 | 3 | thin |
-| Philosophy / Branches | Philosophy of Science | lesson | 444 | 3 | 4 | 0 | 1 | thin |
-| Philosophy / Branches | Political Philosophy | lesson | 428 | 3 | 3 | 0 | 3 | thin |
-| Philosophy / Branches | Political Philosophy | lesson | 428 | 3 | 3 | 0 | 3 | thin |
+| Philosophy / Branches | Philosophy of Mind | lesson | 723 | 7 | 3 | 3 | 3 | done |
+| Philosophy / Branches | Philosophy of Science | lesson | 701 | 7 | 4 | 2 | 1 | done |
+| Philosophy / Branches | Political Philosophy | lesson | 702 | 7 | 3 | 3 | 3 | done |
+| Philosophy / Branches | Political Philosophy | lesson | 702 | 7 | 3 | 3 | 3 | done |
 | Philosophy / Branches | Reality | deep-read | 264 | 4 | 1 | 2 | 0 | done |
 | Philosophy / Branches | Skepticism | deep-read | 285 | 4 | 1 | 2 | 0 | done |
 | Philosophy / Philosophical Traditions | Skepticism | deep-read | 285 | 4 | 1 | 2 | 0 | done |
-| Philosophy / Philosophical Traditions | Stoicism | lesson | 418 | 3 | 3 | 0 | 1 | thin |
+| Philosophy / Philosophical Traditions | Stoicism | lesson | 703 | 7 | 3 | 2 | 1 | done |
 | Political Science / Political Institutions | Constitution | lesson | 790 | 7 | 3 | 10 | 3 | done |
 | Political Science / Political Theory | Democracy | lesson | 740 | 7 | 3 | 8 | 1 | done |
 | Political Science / International Relations | Diplomacy | lesson | 773 | 7 | 3 | 6 | 0 | done |
@@ -286,12 +286,6 @@ Every topic that opens a read, with its measured length. 173 rows.
 
 The dictionary has entries for these words, and the read mentions them without a link.
 
-- Epistemology: Epistemology
-- Philosophy of Mind: Qualia, Dualism, Function
-- Philosophy of Science: Falsifiability
-- Political Philosophy: Veil of Ignorance, Pragmatism, Civil Disobedience
-- Political Philosophy: Veil of Ignorance, Pragmatism, Civil Disobedience
-- Stoicism: Stoicism
 - Atomic Structure: Probability
 - Cell Division: Mitosis, Meiosis
 - Cell Structure: Limit
@@ -301,5 +295,11 @@ The dictionary has entries for these words, and the read mentions them without a
 - DNA: Function
 - Electrochemistry: Mole, Zero
 - Enzymes: Activation Energy, Concentration, Enzymes
+- Functional Groups: Function
+- Gene Expression: Epigenetics, Enzymes
+- Metals: Electrolysis
+- Minerals: Concentration
+- Nuclear Chemistry: Radioactivity, Isotopes
+- Organelles: Enzymes, Photosynthesis
 
 Measured from src/data + src/minds + src/games by `scripts/inventory.js`. No counts are typed by hand.
