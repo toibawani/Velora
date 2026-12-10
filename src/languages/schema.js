@@ -43,6 +43,8 @@ export const itemSchema = z.object({
   audioUrl: z.string().url().nullable().optional().default(null),
   sourceNote: z.string().trim().optional(),
   letterMeta: letterMetaSchema.optional(),
+  reviewedBy: z.string().trim().optional(),
+  reviewedAt: z.string().trim().optional(),
 });
 
 const listenPickExercise = z.object({
@@ -215,6 +217,8 @@ export const lessonSchema = z.object({
   cefr: cefrEnum,
   minutes: z.number().int().min(1).max(30),
   reviewed: z.boolean(),
+  reviewedBy: z.string().trim().optional(),
+  reviewedAt: z.string().trim().optional(),
   curiosity: z.object({
     title: nonEmpty,
     story: nonEmpty,
