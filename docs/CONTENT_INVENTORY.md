@@ -18,22 +18,22 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Disciplines | 34 |
 | Atlas topics | 572 |
 | Topics that open a read | 173 (30%) |
-| Lessons | 138 (67 done to the bar) |
+| Lessons | 138 (70 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
-| Written but below the bar | 75 |
+| Written but below the bar | 72 |
 | Empty (no read) | 399 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 3 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 383 / 383 |
+| Inline glossary links, resolved / total | 388 / 388 |
 
 ## By field
 
 | Field | topics | lessons (done) | entries (done) | thin | empty | avg words | median | sourced | linked | sim/game |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Science | 188 | 95 (35) | 12 (9) | 63 | 81 | 515 | 511 | 107 | 60 | 8 |
+| Science | 188 | 95 (38) | 12 (9) | 60 | 81 | 521 | 511 | 107 | 62 | 8 |
 | Philosophy | 88 | 15 (4) | 11 (10) | 12 | 62 | 686 | 428 | 26 | 15 | 0 |
 | History | 78 | 7 (7) | 12 (12) | 0 | 59 | 736 | 320 | 19 | 19 | 0 |
 | Political Science | 71 | 7 (7) | 0 (0) | 0 | 64 | 774 | 773 | 7 | 7 | 0 |
@@ -77,7 +77,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Science / Computer Science | 19 | 0 (0) | 11 (8) | 3 | 8 | 377 | 387 | 11 | 8 | 0 |
 | Philosophy / Branches | 37 | 13 (4) | 10 (9) | 10 | 14 | 726 | 428 | 23 | 14 | 0 |
 | Science / Chemistry | 32 | 32 (10) | 0 (0) | 22 | 0 | 454 | 511 | 32 | 10 | 0 |
-| Science / Physics | 55 | 44 (14) | 1 (1) | 30 | 10 | 529 | 429 | 45 | 31 | 8 |
+| Science / Physics | 55 | 44 (17) | 1 (1) | 27 | 10 | 544 | 429 | 45 | 33 | 8 |
 
 ## Written topics
 
@@ -194,7 +194,7 @@ Every topic that opens a read, with its measured length. 173 rows.
 | Science / Chemistry | Environmental Chemistry | lesson | 858 | 7 | 3 | 2 | 4 | done |
 | Science / Chemistry | Enzymes | lesson | 180 | 1 | 2 | 0 | 3 | thin |
 | Science / Space Science | Exoplanets | lesson | 704 | 7 | 3 | 2 | 1 | done |
-| Science / Physics | Force | lesson | 559 | 5 | 3 | 1 | 1 | thin |
+| Science / Physics | Force | lesson | 754 | 7 | 3 | 2 | 1 | done |
 | Science / Chemistry | Functional Groups | lesson | 220 | 1 | 2 | 0 | 1 | thin |
 | Science / Space Science | Galaxies | lesson | 701 | 7 | 3 | 2 | 0 | done |
 | Science / Biology | Gene Expression | lesson | 623 | 5 | 3 | 0 | 2 | thin |
@@ -217,8 +217,8 @@ Every topic that opens a read, with its measured length. 173 rows.
 | Science / Chemistry | Metals | lesson | 208 | 1 | 2 | 0 | 1 | thin |
 | Science / Chemistry | Minerals | lesson | 187 | 1 | 2 | 0 | 1 | thin |
 | Science / Physics | Mirrors | lesson | 412 | 1 | 3 | 0 | 0 | thin |
-| Science / Physics | Momentum | lesson | 552 | 6 | 3 | 0 | 1 | thin |
-| Science / Physics | Motion | lesson | 662 | 5 | 4 | 0 | 1 | thin |
+| Science / Physics | Momentum | lesson | 778 | 8 | 3 | 2 | 2 | done |
+| Science / Physics | Motion | lesson | 893 | 7 | 4 | 2 | 2 | done |
 | Science / Biology | Natural Selection | lesson | 730 | 7 | 3 | 2 | 2 | done |
 | Science / Space Science | Neutron Stars | lesson | 721 | 7 | 3 | 2 | 2 | done |
 | Science / Chemistry | Non-metals | lesson | 218 | 1 | 2 | 0 | 0 | thin |
