@@ -1,511 +1,281 @@
-/* ==========================================================================
-   Learn.css — Structured Academic Syllabus & Interactive Lesson Reader
-   --------------------------------------------------------------------------
-   High-contrast, distraction-free study layout with token-backed variables.
-   ========================================================================== */
+/* Field, discipline and index pages around the covers. */
 
-.learn-container {
-  min-height: 100vh;
-  background: var(--bg-primary);
-  color: var(--text-primary);
+.reader-trail {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 20px 0 0;
   font-family: var(--font-sans);
+  font-size: var(--text-12);
+  color: var(--ink-2);
+}
+.reader-trail a {
+  color: var(--ink-2);
 }
 
-/* ==================== HEADER ==================== */
-.learn-header {
-  padding: var(--space-4) var(--space-8);
-  border-bottom: 1px solid var(--border-default);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: var(--bg-primary);
-  position: sticky;
-  top: 0;
-  z-index: var(--z-sticky);
-}
-
-.learn-back-btn {
-  padding: var(--space-2) var(--space-4);
-  background: transparent;
-  color: var(--text-primary);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-full);
-  cursor: pointer;
-  font-weight: var(--weight-medium);
-  font-size: 0.8125rem;
-  transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
-  box-shadow: none;
-}
-
-.learn-back-btn:hover {
-  background: var(--bg-hover);
-  border-color: var(--border-strong);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-sm);
-}
-
-.learn-back-btn:active {
-  transform: translateY(0);
-}
-
-.learn-title {
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: var(--weight-bold);
-  letter-spacing: var(--tracking-tight);
-  color: var(--text-primary);
-}
-
-/* ==================== MAIN ==================== */
-.learn-main {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: var(--space-8) var(--space-4) var(--space-20);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-10);
-}
-
-/* ==================== SECTIONS ==================== */
-.learn-section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
-.section-title {
-  margin: 0;
-  font-size: 1.125rem;
-  font-weight: var(--weight-bold);
-  letter-spacing: var(--tracking-tight);
-  color: var(--text-primary);
-}
-
-/* ==================== MODULES ==================== */
-.modules-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
-.module-card {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
-  padding: var(--space-6);
-  transition: border-color var(--duration-fast) var(--ease-standard);
-}
-
-.module-card:hover {
-  border-color: var(--border-strong);
-}
-
-.module-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: var(--space-4);
-  gap: var(--space-4);
-}
-
-.module-info {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-
-.module-name {
-  margin: 0;
-  font-size: 1.0625rem;
-  font-weight: var(--weight-bold);
-  color: var(--text-primary);
-}
-
-.module-status {
-  font-size: 0.75rem;
-  font-weight: var(--weight-medium);
-  text-transform: capitalize;
-}
-
-.module-progress {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.progress-bar {
-  width: 100px;
-  height: 6px;
-  background: var(--bg-tertiary);
-  border-radius: var(--radius-full);
-  overflow: hidden;
-}
-
-.progress-fill {
-  height: 100%;
-  background: var(--accent-primary);
-  border-radius: var(--radius-full);
-  transition: width var(--duration-normal) var(--ease-standard);
-}
-
-.progress-text {
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-  font-weight: var(--weight-semibold);
-  min-width: 32px;
-  text-align: right;
-}
-
-.module-topics {
+.field-banner {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: var(--space-3);
-}
-
-.topic-btn {
-  background: var(--bg-primary);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-md);
-  padding: var(--space-4);
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  align-items: flex-start;
-  transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
-  text-align: left;
-}
-
-.topic-btn:hover {
-  border-color: var(--accent-primary);
-  background: var(--bg-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-}
-
-.topic-btn:active {
-  transform: translateY(0);
-}
-
-.topic-name {
-  font-weight: var(--weight-semibold);
-  font-size: 0.875rem;
-  color: var(--text-primary);
-}
-
-.topic-lessons {
-  font-size: 0.75rem;
-  color: var(--text-tertiary);
-}
-
-/* ==================== GAMES & EXPERIENCES GRID ==================== */
-.games-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: var(--space-4);
-}
-
-.game-card {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
-  padding: var(--space-5);
-  cursor: pointer;
-  transition: border-color var(--duration-fast) var(--ease-standard),
-              background-color var(--duration-fast) var(--ease-standard);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-2);
-}
-
-.game-card:hover {
-  border-color: var(--border-strong);
-  background: var(--bg-hover);
-}
-
-.game-icon {
-  font-size: 1.5rem;
-  line-height: 1;
-}
-
-.game-title {
-  margin: 0;
-  font-size: 0.9375rem;
-  font-weight: var(--weight-bold);
-  color: var(--text-primary);
-}
-
-.game-desc {
-  margin: 0;
-  font-size: 0.8125rem;
-  line-height: var(--leading-normal);
-  color: var(--text-secondary);
-  flex: 1;
-}
-
-.game-time {
-  font-size: 0.6875rem;
-  color: var(--accent-primary);
-  font-weight: var(--weight-semibold);
-  background: var(--bg-tertiary);
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-full);
-}
-
-/* ==================== TOOLS GRID ==================== */
-.tools-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: var(--space-3);
-}
-
-.tool-card {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-md);
-  padding: var(--space-4);
-  cursor: pointer;
-  transition: border-color var(--duration-fast) var(--ease-standard),
-              background-color var(--duration-fast) var(--ease-standard);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-1);
-}
-
-.tool-card:hover {
-  border-color: var(--border-strong);
-  background: var(--bg-hover);
-}
-
-.tool-icon {
-  font-size: 1.25rem;
-  line-height: 1;
-  margin-bottom: var(--space-1);
-}
-
-.tool-title {
-  margin: 0;
-  font-size: 0.875rem;
-  font-weight: var(--weight-semibold);
-  color: var(--text-primary);
-}
-
-.tool-desc {
-  margin: 0;
-  font-size: 0.75rem;
-  color: var(--text-tertiary);
-  line-height: var(--leading-normal);
-}
-
-/* ==================== RESPONSIVE ==================== */
-@media (max-width: 768px) {
-  .learn-header {
-    padding: var(--space-3) var(--space-4);
-  }
-
-  .module-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .module-progress {
-    width: 100%;
-    justify-content: space-between;
-  }
-
-  .progress-bar {
-    flex: 1;
-  }
-
-  .module-topics {
-    grid-template-columns: 1fr;
-  }
-}
-/* ==========================================================================
-   Collection pass — the subject page
-   --------------------------------------------------------------------------
-   The page was a toolbar, then an unbroken column of boxed sections at one
-   weight. It now has a masthead that names the subject at display size, section
-   headings that sit above a hairline so the page reads as a syllabus rather
-   than a feed, and modules that are ruled groups with their topics as lines
-   instead of a grid of cells.
-
-   The topic lines matter most: a module is a chapter, and a chapter's contents
-   belong in a list you scan down, not in a field of equal boxes.
-   ========================================================================== */
-
-.learn-header {
-  padding: var(--space-4) clamp(1.25rem, 4vw, 3rem);
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 32px;
   align-items: center;
-  background: var(--bg-glass-strong);
+  padding: 24px 0 40px;
+  border-bottom: 1px solid var(--line);
 }
 
-.learn-back-btn {
-  border-radius: var(--radius-full);
-  font-family: var(--font-sans);
-  transform: none;
+.field-banner-cover .cover {
+  aspect-ratio: 4 / 5;
 }
 
-.learn-back-btn:hover {
-  transform: none;
-  box-shadow: none;
-  background: var(--wash);
-}
-
-.learn-title {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
+.field-banner h1 {
+  margin: 0 0 10px;
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-}
-
-.learn-main {
-  max-width: 1040px;
-  padding: clamp(2rem, 4vw, 3rem) clamp(1.25rem, 4vw, 2.5rem) clamp(6rem, 10vw, 8rem);
-  gap: clamp(2.5rem, 5vw, 4rem);
-}
-
-.learn-section {
-  gap: var(--space-5);
-}
-
-.section-title {
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--border-default);
-  font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
-  font-weight: 600;
-  letter-spacing: -0.028em;
+  font-weight: 500;
+  font-size: var(--text-40);
   line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
-/* ---- Modules ---- */
-
-.modules-list {
-  gap: clamp(1.5rem, 3vw, 2.25rem);
-}
-
-.module-card {
-  padding: var(--space-5) 0 0;
-  border: 0;
-  border-top: 1px solid var(--border-subtle);
-  border-radius: 0;
-  background: transparent;
-}
-
-.module-card:hover {
-  border-color: var(--border-default);
-}
-
-.module-header {
-  align-items: flex-start;
-  margin-bottom: var(--space-4);
-}
-
-.module-name {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 600;
-  letter-spacing: -0.018em;
-}
-
-.module-status {
+.field-banner p {
+  margin: 0 0 8px;
+  max-width: 56ch;
   font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: var(--text-16);
+  line-height: 1.55;
+  color: var(--ink-2);
 }
 
-.module-progress {
-  gap: var(--space-2);
-}
-
-.progress-bar {
-  width: 84px;
-  height: 3px;
-  background: var(--border-subtle);
-}
-
-.progress-text {
-  font-family: var(--font-sans);
-  font-size: 0.6875rem;
+.field-banner-count {
+  font-size: var(--text-12) !important;
   font-variant-numeric: tabular-nums;
-  color: var(--text-tertiary);
 }
 
-/* Topic lines: name on the left, part count on the right, a dotted leader
-   between them — the same index grammar the atlas uses. */
-.module-topics {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0;
-}
-
-.topic-btn {
-  flex-direction: row;
-  align-items: baseline;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-2);
-  border: 0;
-  border-bottom: 1px solid var(--border-subtle);
-  border-radius: 0;
-  background: transparent;
-  transition: background-color var(--duration-fast) var(--ease-standard),
-              padding-left var(--duration-fast) var(--ease-standard);
-}
-
-.topic-btn:hover {
-  border-color: var(--border-subtle);
-  background: var(--wash);
-  transform: none;
-  box-shadow: none;
-  padding-left: var(--space-3);
-}
-
-.topic-name {
-  flex: 1 1 auto;
-  font-family: var(--font-body);
-  font-size: 1rem;
-  font-weight: 400;
-  letter-spacing: -0.005em;
-}
-
-.topic-btn:hover .topic-name {
-  color: var(--text-primary);
-}
-
-.topic-lessons {
-  flex: none;
+.section-label {
+  margin: 32px 0 16px;
   font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  letter-spacing: 0.06em;
+  font-size: var(--text-12);
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--text-tertiary);
+  color: var(--ink-2);
+  font-weight: 400;
 }
 
-/* ---- Games / tools inside the subject ---- */
-
-.game-card {
-  border-radius: var(--radius-2xl);
-  background: var(--bg-elevated);
+/* Disciplines are a list, like the atlas index and the topic rows: a rule above
+ * each row, type doing the hierarchy, no box, no radius, no fill. */
+.discipline-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
 }
 
-.game-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-sm);
+.discipline-list li {
+  border-bottom: 1px solid var(--line);
 }
 
-@media (max-width: 720px) {
-  .learn-title {
-    font-size: 1.35rem;
+.discipline-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'name count'
+    'note note';
+  column-gap: 24px;
+  align-items: baseline;
+  padding: 18px 4px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.discipline-row:hover .discipline-name {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.discipline-name {
+  grid-area: name;
+  font-family: var(--font-sans);
+  font-size: var(--text-16);
+  font-weight: 500;
+}
+
+.discipline-note {
+  grid-area: note;
+  margin-top: 4px;
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.discipline-count {
+  grid-area: count;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Discipline page: sticky outline, ring per module, quiet rows. */
+
+.outline {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+  padding: 24px 0 64px;
+}
+
+.outline-rail {
+  position: sticky;
+  top: 72px;
+}
+
+.outline-rail h2 {
+  margin: 0 0 10px;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  font-weight: 400;
+}
+
+.outline-rail ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.outline-rail a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.ring {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.outline-module {
+  margin-bottom: 36px;
+}
+
+.outline-module h3 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-24);
+  letter-spacing: -0.02em;
+}
+
+.topic-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.topic-rows li {
+  border-bottom: 1px solid var(--line);
+}
+
+.topic-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 2px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.topic-status {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  margin-top: 6px;
+}
+.topic-status.is-written {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+.topic-status.is-started {
+  background: var(--ink-2);
+  border-color: var(--ink-2);
+}
+
+.topic-title {
+  flex: 1;
+  font-family: var(--font-sans);
+  font-size: var(--text-16);
+}
+
+.topic-time {
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.topic-row.is-unwritten .topic-title {
+  color: var(--ink-2);
+}
+
+.unwritten summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  color: var(--ink-2);
+}
+
+@media (max-width: 900px) {
+  .field-banner {
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 16px;
   }
 
-  .module-header {
-    flex-direction: column;
-    gap: var(--space-2);
+  .discipline-row {
+    grid-template-columns: minmax(0, 1fr);
   }
+
+  .outline {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .outline-rail {
+    position: static;
+  }
+}
+
+.discipline-head {
+  padding: 20px 0 8px;
+}
+.discipline-head h1 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-40);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.discipline-head p {
+  margin: 0;
+  max-width: 60ch;
+  font-family: var(--font-sans);
+  font-size: var(--text-16);
+  line-height: 1.55;
+  color: var(--ink-2);
 }

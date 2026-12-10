@@ -9,7 +9,9 @@ const THEME_STORAGE_KEY = KEYS.THEME;
  * Determines whether it is currently daytime (7 AM to 7 PM)
  */
 const THEME_MODES = ['dark', 'light', 'auto'];
-const normalizeThemeMode = (value) => THEME_MODES.includes(value) ? value : 'auto';
+// Dark is the default for a first visit. "Auto" remains a choice, not the
+// initial state: a reader who has not chosen should get the designed theme.
+const normalizeThemeMode = (value) => (THEME_MODES.includes(value) ? value : 'dark');
 
 const isSystemDark = () => {
   try {

@@ -184,55 +184,108 @@ export const BIOLOGY_CURRICULUM = {
     ] },
 
     { id: 'genetics', title: 'Genetics', intro: 'How traits are passed from parents to offspring.', topics: [
-      { id: 'heredity', title: 'Heredity', kicker: 'The code passes from parent to child', minutes: 13 },
-      { id: 'mutations', title: 'Mutations', kicker: 'Changes in the DNA sequence', minutes: 13 },
-      { id: 'genetic-disorders', title: 'Genetic Disorders', kicker: 'When genes go wrong', minutes: 13 },
-      { id: 'genomics', title: 'Genomics', kicker: 'Reading the whole genome', minutes: 12 }
+      { id: 'heredity', title: 'Heredity', kicker: 'The code passes from parent to child', minutes: 13
+      },
+      { id: 'mutations', title: 'Mutations', kicker: 'Changes in the DNA sequence', minutes: 13
+      },
+      { id: 'genetic-disorders', title: 'Genetic Disorders', kicker: 'When genes go wrong', minutes: 13
+      },
+      { id: 'genomics', title: 'Genomics', kicker: 'Reading the whole genome', minutes: 12
+      }
     ] },
     { id: 'microbiology', title: 'Microbiology', intro: 'The study of microscopic organisms.', topics: [
-      { id: 'bacteria', title: 'Bacteria', kicker: 'Single-celled organisms without a nucleus', minutes: 13 },
-      { id: 'viruses', title: 'Viruses', kicker: 'Genetic material wrapped in protein', minutes: 12 },
-      { id: 'fungi', title: 'Fungi', kicker: 'Organisms that include mushrooms and yeast', minutes: 12 },
-      { id: 'protozoa', title: 'Protozoa', kicker: 'Single-celled organisms with a nucleus', minutes: 12 }
+      { id: 'bacteria', title: 'Bacteria', kicker: 'Single-celled organisms without a nucleus', minutes: 13
+      },
+      { id: 'viruses', title: 'Viruses', kicker: 'Genetic material wrapped in protein', minutes: 12
+      },
+      { id: 'fungi', title: 'Fungi', kicker: 'Organisms that include mushrooms and yeast', minutes: 12
+      },
+      { id: 'protozoa', title: 'Protozoa', kicker: 'Single-celled organisms with a nucleus', minutes: 12
+      }
     ] },
     { id: 'botany', title: 'Botany', intro: 'The study of plants.', topics: [
-      { id: 'plant-structure', title: 'Plant Structure', kicker: 'Roots, stems and leaves', minutes: 13 },
-      { id: 'plant-physiology', title: 'Plant Physiology', kicker: 'Photosynthesis and transpiration', minutes: 13 },
-      { id: 'reproduction', title: 'Reproduction', kicker: 'Flowers, seeds and fruit', minutes: 12 },
-      { id: 'plant-evolution', title: 'Plant Evolution', kicker: 'How plants changed the planet', minutes: 12 }
+      { id: 'plant-structure', title: 'Plant Structure', kicker: 'Roots, stems and leaves', minutes: 13
+      },
+      { id: 'plant-physiology', title: 'Plant Physiology', kicker: 'Photosynthesis and transpiration', minutes: 13
+      },
+      { id: 'reproduction', title: 'Reproduction', kicker: 'Flowers, seeds and fruit', minutes: 12
+      },
+      { id: 'plant-evolution', title: 'Plant Evolution', kicker: 'How plants changed the planet', minutes: 12
+      }
     ] },
     { id: 'zoology', title: 'Zoology', intro: 'The study of animals.', topics: [
-      { id: 'animal-anatomy', title: 'Animal Anatomy', kicker: 'Tissue types, body plans and homeostasis', minutes: 13 },
-      { id: 'animal-physiology', title: 'Animal Physiology', kicker: 'Gas exchange, circulation, digestion and temperature', minutes: 13 },
-      { id: 'animal-behaviour', title: 'Animal Behaviour', kicker: 'Innate and learned communication and social behaviour', minutes: 12 }
+      { id: 'animal-anatomy', title: 'Animal Anatomy', kicker: 'Tissue types, body plans and homeostasis', minutes: 13
+      },
+      { id: 'animal-physiology', title: 'Animal Physiology', kicker: 'Gas exchange, circulation, digestion and temperature', minutes: 13
+      },
+      { id: 'animal-behaviour', title: 'Animal Behaviour', kicker: 'Innate and learned communication and social behaviour', minutes: 12
+      }
     ] },
     { id: 'human-biology', title: 'Human Biology', intro: 'The organ systems that keep the human body functioning.', topics: [
-      { id: 'anatomy', title: 'Anatomy', kicker: 'Body regions, systems and anatomical terms', minutes: 13 },
-      { id: 'physiology', title: 'Physiology', kicker: 'Homeostasis, negative feedback and energy', minutes: 13 },
-      { id: 'nervous-system', title: 'Nervous System', kicker: 'Neurons, brain and synapses', minutes: 12 },
-      { id: 'circulatory-system', title: 'Circulatory System', kicker: 'Heart chambers, vessels and blood', minutes: 12 },
-      { id: 'respiratory-system', title: 'Respiratory System', kicker: 'Lungs, alveoli and breathing mechanics', minutes: 12 },
-      { id: 'digestive-system', title: 'Digestive System', kicker: 'Alimentary canal, absorption and liver', minutes: 12 },
-      { id: 'endocrine-system', title: 'Endocrine System', kicker: 'Glands, hormones and feedback', minutes: 12 }
+      { id: 'anatomy', title: 'Anatomy', kicker: 'Body regions, systems and anatomical terms', minutes: 13
+      },
+      { id: 'physiology', title: 'Physiology', kicker: 'Homeostasis, negative feedback and energy', minutes: 13
+      },
+      { id: 'nervous-system', title: 'Nervous System', kicker: 'Neurons, brain and synapses', minutes: 12
+      },
+      { id: 'circulatory-system', title: 'Circulatory System', kicker: 'Heart chambers, vessels and blood', minutes: 12
+      },
+      { id: 'respiratory-system', title: 'Respiratory System', kicker: 'Lungs, alveoli and breathing mechanics', minutes: 12
+      },
+      { id: 'digestive-system', title: 'Digestive System', kicker: 'Alimentary canal, absorption and liver', minutes: 12
+      },
+      { id: 'endocrine-system', title: 'Endocrine System', kicker: 'Glands, hormones and feedback', minutes: 12
+      }
     ] },
     { id: 'ecology', title: 'Ecology', intro: 'How organisms interact with each other and with the planet.', topics: [
-      { id: 'ecosystems', title: 'Ecosystems', kicker: 'Communities and the physical environment they share', minutes: 13 },
-      { id: 'food-chains', title: 'Food Chains', kicker: 'Energy flows through ecosystems in networks', minutes: 12 },
-      { id: 'biodiversity', title: 'Biodiversity', kicker: 'The variety of life at every scale', minutes: 12 },
-      { id: 'conservation', title: 'Conservation', kicker: 'Protecting species and the places they need', minutes: 12 }
+      { id: 'ecosystems', title: 'Ecosystems', kicker: 'Communities and the physical environment they share', minutes: 13
+      },
+      { id: 'food-chains', title: 'Food Chains', kicker: 'Energy flows through ecosystems in networks', minutes: 12
+      },
+      { id: 'biodiversity', title: 'Biodiversity', kicker: 'The variety of life at every scale', minutes: 12
+      },
+      { id: 'conservation', title: 'Conservation', kicker: 'Protecting species and the places they need', minutes: 12
+      }
     ] },
     { id: 'evolution', title: 'Evolution', intro: 'How life changes over time, and how every organism is related.', topics: [
-      { id: 'natural-selection', title: 'Natural Selection', kicker: 'Differential survival and reproduction', minutes: 13 },
-      { id: 'adaptation', title: 'Adaptation', kicker: 'Traits shaped by the problems an organism faces', minutes: 12 },
-      { id: 'speciation', title: 'Speciation', kicker: 'How one lineage becomes two', minutes: 12 }
+      { id: 'natural-selection', title: 'Natural Selection', kicker: 'Differential survival and reproduction', minutes: 13
+      },
+      { id: 'adaptation', title: 'Adaptation', kicker: 'Traits shaped by the problems an organism faces', minutes: 12
+      },
+      { id: 'speciation', title: 'Speciation', kicker: 'How one lineage becomes two', minutes: 12
+      },
+      { id: 'natural-selection', title: 'Natural Selection', kicker: 'Differential survival and reproduction', minutes: 15,
+        story: 'Natural selection is the mechanism by which populations change over generations: individuals vary, those variations are heritable, and the variants that leave more offspring become more common. Proposed independently by Charles Darwin and Alfred Russel Wallace in 1858, it is the central mechanism of evolution and is supported by evidence from fossils, genetics, anatomy and biogeography. It requires no conscious choice or goal, only variation, inheritance and differential reproduction.',
+        sections: [
+          { heading: 'Descent with modification', body: '{{spacetime}} is not a biology concept, but the idea of a path through a changing landscape applies: {{geodesic}} paths are not relevant here, yet the metaphor of descent with modification holds. Darwin\'s phrase captures the core idea: offspring resemble their parents but are not identical, and over generations the differences accumulate. Given enough time, populations diverge until they can no longer interbreed, producing new species. The process is gradual and branching, not a straight line, and it leaves a nested hierarchy of similarities that mirrors the tree of life. Evolution is not a ladder toward perfection, it is a branching tree of populations adapting to local conditions.' },
+          { heading: 'Natural selection', body: 'When individuals vary in traits that affect survival or reproduction, and those traits are heritable, the variants that leave more offspring become more common. This requires three conditions: variation, heritability and differential reproduction. Remove any one and evolution by natural selection stops. That is natural selection, and it requires no conscious choice or goal. It is a statistical process that operates on variation, and it can be observed in real time in bacteria evolving antibiotic resistance or in finches changing beak size during droughts.' },
+          { heading: 'Evidence from genetics', body: 'DNA sequences record the history of life. Closely related species share more genetic similarity, and the degree of difference can be used to estimate when they diverged. Humans and chimpanzees share about 98.8 per cent of their DNA, consistent with a common ancestor roughly 6 to 7 million years ago. The differences are concentrated in regulatory regions that control when genes are turned on, not in the genes themselves. Pseudogenes, broken copies of functional genes, are shared between species in patterns that only common ancestry explains. The vitamin C pseudogene is broken in the same way in humans and other primates, evidence that we inherited the break from a common ancestor.' },
+          { heading: 'What evolution is not', body: 'Evolution is not progress toward a goal, and it does not mean that humans descended from modern monkeys. It means that humans and modern monkeys share a common ancestor that was neither. It also does not require that every trait be an adaptation: some traits are byproducts of others, and some are neutral and spread by chance, a process called genetic drift. The human chin and the panda\'s thumb are often cited as byproducts rather than adaptations.' },
+          { heading: 'One idea', body: 'Populations change over generations because heritable variation leads to differential survival and reproduction, and all life shares common ancestors.' },
+          { heading: 'Worked example', body: 'Antibiotic resistance in bacteria is evolution observed in the laboratory and the clinic. A population of bacteria contains rare individuals with resistance genes. When antibiotics are applied, the susceptible majority die, and the resistant minority survive and multiply. Within days, the population is dominated by resistant strains, and the drug stops working. This is why completing a full course of antibiotics matters: stopping early leaves partially resistant populations that can evolve further resistance.' },
+          { heading: 'Common mistake', body: 'People say "evolution is just a theory." The phrase misuses the word theory. A scientific theory is a well-tested framework that explains a body of evidence, and it can be refined but not dismissed by a single counterexample. In science, a theory is a well-supported explanation, not a guess. The theory of evolution is supported by more independent lines of evidence than almost any other in biology, and it is as well established as the theory of gravity or the germ theory of disease.' },
+          { heading: 'Difficult words', body: 'Heritable: able to be passed from parent to offspring. Natural selection: differential survival and reproduction of variants. Genetic drift: random change in trait frequencies, especially in small populations. Speciation: the formation of new species.' },
+          { heading: 'Remember it', body: 'Evolution is descent with modification driven by natural selection and other mechanisms. Three checks: (1) What is natural selection? (2) What does shared DNA tell us about relatedness? (3) Explain to a friend why "evolution is just a theory" is a misunderstanding.' },
+          { heading: 'Go deeper', body: 'Follow with genetics for the mechanism of inheritance, population biology for the mathematics of change, and paleontology for the fossil record. Evolution is the thread that connects all of biology.' }
+        ], connections: ['Genetics provides the mechanism of inheritance.', 'Ecology sets the selective pressures.', 'Paleontology provides the historical record.'], uncertainty: 'The relative importance of natural selection versus genetic drift in shaping specific traits is still debated. The origin of life itself, before evolution in the Darwinian sense began, is not settled.', career: 'Evolutionary biologists work in universities, museums and conservation organisations, studying everything from ancient fossils to emerging diseases.', sources: [
+          { label: 'Wikipedia, "Evolution" (change in heritable traits)', url: 'https://en.wikipedia.org/wiki/Evolution' },
+          { label: 'Wikipedia, "Natural selection" (the mechanism)', url: 'https://en.wikipedia.org/wiki/Natural_selection' },
+          { label: 'Wikipedia, "Common descent" (shared ancestry)', url: 'https://en.wikipedia.org/wiki/Common_descent' }
+        ] },
     ] },
     { id: 'specialized-fields', title: 'Specialized Fields', intro: 'Advanced biology topics at the frontiers of research.', topics: [
-      { id: 'biotechnology', title: 'Biotechnology', kicker: 'Using living systems to make useful things', minutes: 13 },
-      { id: 'bioinformatics', title: 'Bioinformatics', kicker: 'Making sense of biological data at scale', minutes: 12 },
-      { id: 'neuroscience', title: 'Neuroscience', kicker: 'How nervous systems produce behaviour', minutes: 12 },
-      { id: 'immunology', title: 'Immunology', kicker: 'How bodies tell self from invader', minutes: 12 },
-      { id: 'marine-biology', title: 'Marine Biology', kicker: 'Life in salt water, from plankton to whales', minutes: 12 },
-      { id: 'genetics-and-genomics', title: 'Genetics & Genomics', kicker: 'The whole genome, not one gene at a time', minutes: 12 }
+      { id: 'biotechnology', title: 'Biotechnology', kicker: 'Using living systems to make useful things', minutes: 13
+      },
+      { id: 'bioinformatics', title: 'Bioinformatics', kicker: 'Making sense of biological data at scale', minutes: 12
+      },
+      { id: 'neuroscience', title: 'Neuroscience', kicker: 'How nervous systems produce behaviour', minutes: 12
+      },
+      { id: 'immunology', title: 'Immunology', kicker: 'How bodies tell self from invader', minutes: 12
+      },
+      { id: 'marine-biology', title: 'Marine Biology', kicker: 'Life in salt water, from plankton to whales', minutes: 12
+      },
+      { id: 'genetics-and-genomics', title: 'Genetics & Genomics', kicker: 'The whole genome, not one gene at a time', minutes: 12
+      }
     ] }
   ]
 };

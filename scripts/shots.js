@@ -1,211 +1,237 @@
+#!/usr/bin/env node
 /**
- * Screenshot the running app at 1440 and 375 for visual review.
+ * npm run shots — the screenshot set in docs/screenshots/, with proof.
  *
- * jsdom cannot render, so "what does this screen actually look like" is a
- * question only a real browser can answer. This walks the same sign-in flow as
- * layoutCheck.js (real form, no faked session) and captures the screens the
- * redesign stages touch, so every stage can be compared against the one before
- * it instead of being judged from memory.
- *
- * Usage: node scripts/shots.js [--url http://localhost:3000] [--out .freebuff/shots]
+ * Every image is written by a real browser against the built app, and every row
+ * in MANIFEST.md records the URL asked for, the URL that actually rendered, the
+ * h1, the viewport, the auth mode and the commit. A redirect to the login or
+ * setup screen fails the run, so a plausible-looking image cannot stand in for
+ * the screen it claims to be.
  */
 const fs = require('fs');
+const http = require('http');
 const path = require('path');
+const { execSync } = require('child_process');
 const puppeteer = require('puppeteer-core');
 const { requireChrome } = require('./chrome');
+const { stripBase } = require('./auditServe');
+const { installFixture } = require('./lib/fixtureBackend');
 
-const arg = (name, fallback) => {
-  const i = process.argv.indexOf(name);
-  return i === -1 ? fallback : process.argv[i + 1];
+const ROOT = path.resolve(__dirname, '..');
+const OUT = path.join(ROOT, 'docs', 'screenshots');
+const PORT = 4189;
+const BASE = `http://127.0.0.1:${PORT}/Velora`;
+const SHA = process.env.VELORA_SHA || execSync('git rev-parse --short HEAD', { cwd: ROOT }).toString().trim();
+
+const MIME = {
+  '.html': 'text/html',
+  '.js': 'text/javascript',
+  '.css': 'text/css',
+  '.json': 'application/json',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.woff2': 'font/woff2',
+  '.ico': 'image/x-icon',
 };
 
-const URL = arg('--url', 'http://localhost:3000');
-const OUT = path.resolve(arg('--out', path.join('.freebuff', 'shots')));
-const WIDTHS = [320, 375, 768, 1024, 1440, 1920];
-
-/** Theme key shared with the pre-paint script in index.html. */
-const THEME_KEY = 'velora_theme_preference';
-
-/** Same entry flow as layoutCheck.js: seed local state, then the real forms. */
-const signIn = async (page) => {
-  await page.goto(URL, { waitUntil: 'domcontentloaded' });
-  // The five-step tour overlays every screen until it is dismissed, and its
-  // dismissal writes this exact key. Seeding it (the same way layoutCheck.js
-  // seeds its data) means screenshots show the app rather than step one of
-  // onboarding, which is what the first run of this script captured for all
-  // twelve shots.
-  await page.evaluate(() => {
-    localStorage.setItem('velora_onboarding_done', '1');
+const serve = (root) =>
+  new Promise((resolve) => {
+    const server = http.createServer((req, res) => {
+      const urlPath = stripBase(req.url);
+      let filePath = path.join(root, urlPath);
+      if (!filePath.startsWith(root)) {
+        res.writeHead(403).end();
+        return;
+      }
+      if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+        filePath = path.join(root, 'index.html');
+      }
+      res.writeHead(200, { 'Content-Type': MIME[path.extname(filePath)] || 'application/octet-stream' });
+      res.end(fs.readFileSync(filePath));
+    });
+    server.listen(PORT, '127.0.0.1', () => resolve(server));
   });
-  await page.goto(URL, { waitUntil: 'domcontentloaded' });
-  await page.waitForSelector('button', { timeout: 30000 });
-  for (let i = 0; i < 20; i += 1) {
-    const moved = await page.evaluate(() => {
-      const b = [...document.querySelectorAll('button, a')].find((x) =>
-        /start learning|look around|begin your exploration/i.test(x.textContent.trim())
-      );
-      if (!b) return false;
-      b.click();
-      return true;
-    });
-    if (moved) break;
-    await new Promise((r) => setTimeout(r, 400));
-  }
-  await page.waitForSelector('#profile-name', { timeout: 30000 });
-  await page.type('#profile-name', 'Ada Lovelace');
-  await page.click('button[type="submit"]');
-  const interests = await page.$('.subject-selection-grid');
-  if (interests) {
-    await page.evaluate(() => {
-      const b = [...document.querySelectorAll('button[type="submit"]')].pop();
-      if (b) b.click();
-    });
-    await new Promise((r) => setTimeout(r, 800));
-  }
-  await page.waitForSelector('.mobile-bottom-nav button', { timeout: 30000 });
-  await new Promise((r) => setTimeout(r, 800));
-};
 
-const clickNav = (page, text) =>
-  page.evaluate((t) => {
-    const bars = [...document.querySelectorAll('.mobile-bottom-nav')];
-    const target = bars.flatMap((bar) => [...bar.querySelectorAll('button, a')])
-      .find((b) => b.textContent.trim() === t);
-    if (!target) return false;
-    target.click();
-    return true;
-  }, text);
+const SHOTS = [
+  { name: 'home', route: '/home' },
+  { name: 'learn', route: '/learn' },
+  { name: 'learn-science', route: '/learn/science' },
+  { name: 'learn-physics', route: '/learn/science/physics' },
+  { name: 'topic', route: '/deep/black-holes' },
+  { name: 'minds', route: '/minds' },
+  { name: 'mind-einstein', route: '/minds/einstein' },
+  { name: 'dictionary', route: '/dictionary' },
+  { name: 'dictionary-momentum', route: '/dictionary/momentum' },
+  { name: 'signup', route: '/signup', auth: 'signed-out', allowAuthScreen: true },
+  { name: 'signin', route: '/login', auth: 'signed-out', allowAuthScreen: true },
+  { name: 'settings', route: '/me/settings' },
+  { name: 'privacy', route: '/privacy' },
+  { name: 'terms', route: '/terms' },
+];
 
-/** Click the first visible element whose text matches, anywhere on the page. */
-const clickText = (page, re) =>
-  page.evaluate((src) => {
-    const target = [...document.querySelectorAll('button, a, [role="button"], .tool-card, .game-card-large')]
-      .find((b) => new RegExp(src, 'i').test(b.textContent.trim()) && b.offsetParent !== null);
-    if (!target) return false;
-    target.click();
-    return true;
-  }, re.source ?? String(re));
 
-const settle = (ms = 900) => new Promise((r) => setTimeout(r, ms));
+const LIGHT = [
+  { name: 'home', route: '/home' },
+  { name: 'topic', route: '/deep/black-holes' },
+];
 
-const main = async () => {
-  const themeArg = process.argv.indexOf('--theme');
-  const theme = themeArg === -1 ? null : process.argv[themeArg + 1];
-  const chromePath = requireChrome();
-  if (!chromePath) {
-    console.error('No Chrome binary found. Set CHROME_PATH.');
-    process.exit(2);
+// The four widths a reader actually uses: a small phone, a modern phone, a
+// laptop and a wide desktop. Every route is captured at all four, because a
+// layout that holds at 1280 can still break at 360 and the manifest is the only
+// place that can prove it was looked at.
+const WIDTHS = [
+  { width: 360, height: 800, mobile: true },
+  { width: 375, height: 812, mobile: true },
+  { width: 1280, height: 900, mobile: false },
+  { width: 1440, height: 900, mobile: false },
+];
+
+const jobs = [
+  ...WIDTHS.flatMap((viewport) => SHOTS.map((shot) => ({ ...shot, ...viewport, theme: 'dark' }))),
+  ...LIGHT.map((shot) => ({ ...shot, width: 1280, height: 900, theme: 'light' })),
+];
+
+const SETUP = /Accounts aren.t set up|Accounts are not configured/i;
+
+(async () => {
+  if (!fs.existsSync(path.join(ROOT, 'build', 'index.html'))) {
+    console.error('No build/ — run npm run build first.');
+    process.exit(1);
   }
   fs.mkdirSync(OUT, { recursive: true });
+  const server = await serve(path.join(ROOT, 'build'));
   const browser = await puppeteer.launch({
-    executablePath: chromePath,
-    args: ['--no-sandbox', '--disable-dev-shm-usage'],
+    executablePath: requireChrome(),
+    args: ['--no-sandbox', '--font-render-hinting=none'],
   });
 
-  for (const width of WIDTHS) {
+  const rows = [];
+  const failures = [];
+  let geo = null;
+
+  for (const job of jobs) {
+    const mode = job.auth || 'signed-in';
+    const file = `after-${job.name}-${job.width}-${job.theme}.png`;
     const page = await browser.newPage();
-    if (theme) {
-      // The app's auto theme follows the OS scheme; pinning the media feature
-      // pins the theme without touching the explicit per-user preference.
-      await page.emulateMediaFeatures([
-        { name: 'prefers-color-scheme', value: theme === 'dark' ? 'dark' : 'light' },
-      ]);
-    }
-    await page.setViewport({ width, height: 900, deviceScaleFactor: 1 });
-    const errors = [];
-    page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-    page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
-
-    await signIn(page);
-
-    const shot = async (name) => {
-      await settle();
-      const prefix = theme ? `${width}-${theme}` : `${width}`;
-      const file = path.join(OUT, `${prefix}-${name}.png`);
-      await page.screenshot({ path: file });
-      console.log(`wrote ${file}`);
-    };
-
-    // Core reading surfaces.
-    await shot('home');
-    await clickNav(page, 'Learn'); await shot('learn');
-    await clickNav(page, 'Dictionary'); await shot('dictionary');
-    await clickNav(page, 'Flow'); await shot('games');
-
-    // The Atlas index lives on Home; scroll it into view for a dedicated shot.
-    await clickNav(page, 'Atlas');
-    await page.evaluate(() => {
-      document.getElementById('knowledge-atlas')?.scrollIntoView();
-    });
-    await shot('atlas-index');
-
-    // A lesson reader, reached through Learn -> first module topic.
-    await clickNav(page, 'Learn');
-    await page.evaluate(() => {
-      const t = [...document.querySelectorAll('button')].find((b) => /Motion/.test(b.textContent));
-      if (t) t.click();
-    });
-    await settle();
-    await page.evaluate(() => {
-      const t = [...document.querySelectorAll('button')].find((b) => /Read the lesson|Open/i.test(b.textContent));
-      if (t) t.click();
-    });
-    await shot('lesson');
-
-    // The save-for-review Toast (success variant). Save, screenshot, then
-    // unsave so the seed state is unchanged for the next shot.
-    if (await clickText(page, /^Save for review$/)) {
-      await shot('toast');
-      await clickText(page, /^Saved$/);
-      await settle(400);
-    }
-
-    // Settings, reached through the drawer (MobileNav), not the bottom bar.
-    await clickNav(page, 'Atlas');
-    await page.evaluate(() => {
-      document.querySelector('.mobile-nav-toggle')?.click();
-    });
-    await settle();
-    if (await clickText(page, /^Settings$/)) {
-      await shot('settings');
-    }
-
-    // SketchbookCard, a tool on the Learn screen.
-    await clickNav(page, 'Learn');
-    await settle();
-    if (await clickText(page, /Sketchbook cards/)) {
-      await shot('sketchbook');
-    }
-
-    // The share modal, opened by finishing a game (Concept Check) and tapping
-    // Share Milestone on the completion screen. The flow is start -> Begin Flow
-    // Session -> Complete Early (skips the quiz) -> complete -> Share Milestone.
-    await clickNav(page, 'Flow');
-    await settle();
-    if (await clickText(page, /Concept Check/)) {
-      await settle(700);
-      if (await clickText(page, /Begin Flow Session/)) {
-        await settle(700);
-        if (await clickText(page, /Complete Early/)) {
-          await settle(700);
-          if (await clickText(page, /Share Milestone/)) {
-            await shot('share-modal');
-          }
+    await page.evaluateOnNewDocument(
+      (theme, appSeed) => {
+        try {
+          localStorage.setItem('velora_theme_preference', theme);
+          for (const [key, value] of Object.entries(appSeed)) localStorage.setItem(key, value);
+        } catch {
+          // The run fails on the setup screen if storage is unavailable.
         }
+      },
+      job.theme,
+      {
+        velora_onboarding_done: 'true',
+        velora_local_profile: JSON.stringify({ name: 'Ada Lovelace', createdAt: '2026-01-01T00:00:00.000Z' }),
       }
+    );
+    await installFixture(page, { mode });
+    await page.setViewport({
+      width: job.width,
+      height: job.height,
+      deviceScaleFactor: job.mobile ? 2 : 1,
+      isMobile: Boolean(job.mobile),
+      hasTouch: Boolean(job.mobile),
+    });
+    const requested = `${BASE}${job.route}`;
+    await page.goto(requested, { waitUntil: 'networkidle2' });
+    await new Promise((resolve) => setTimeout(resolve, 500));
+
+    const info = await page.evaluate(() => {
+      const h1 = document.querySelector('main h1, h1');
+      return {
+        finalUrl: window.location.href,
+        h1: h1 ? h1.textContent.trim() : '',
+        setup: Boolean(document.querySelector('.setup-page')),
+        innerWidth: window.innerWidth,
+        clientWidth: document.documentElement.clientWidth,
+        scrollWidth: document.documentElement.scrollWidth,
+        visualWidth: window.visualViewport ? window.visualViewport.width : null,
+        viewportMeta: document.querySelector('meta[name="viewport"]')?.getAttribute('content') || null,
+      };
+    });
+
+    if (job.mobile) geo = { ...info, requested, file, pixelWidth: job.width * 2 };
+
+    if (info.setup || SETUP.test(info.h1)) {
+      failures.push(`${file}: shows the setup screen (h1=${info.h1})`);
+    }
+    if (info.finalUrl !== requested) {
+      failures.push(`${file}: asked ${requested}, landed ${info.finalUrl}`);
+    }
+    if (!info.h1) failures.push(`${file}: no h1`);
+    // Content wider than the window is content the reader cannot reach. This is
+    // the mechanical half of "does it look cramped": a screenshot can hide a
+    // clipped column, scrollWidth cannot.
+    if (info.scrollWidth > info.clientWidth + 1) {
+      failures.push(`${file}: page scrolls sideways (${info.scrollWidth} > ${info.clientWidth})`);
+    }
+    if (!job.allowAuthScreen && /^(Sign in|Create an account)/i.test(info.h1) && !/signup|login/.test(job.route)) {
+      failures.push(`${file}: rendered the sign-in screen`);
     }
 
-    if (errors.length) {
-      console.error(`console errors at ${width}px:`);
-      errors.forEach((e) => console.error(`  ${e}`));
-      process.exitCode = 1;
-    }
+    const filePath = path.join(OUT, file);
+    await page.screenshot({ path: filePath, fullPage: false });
+    const bytes = fs.statSync(filePath).size;
+    if (bytes > 300 * 1024) failures.push(`${file}: ${bytes} bytes, over the 300 KB limit`);
+
+    rows.push({
+      file,
+      requested,
+      finalUrl: info.finalUrl,
+      h1: info.h1,
+      viewport: `${job.width}x${job.height}${job.mobile ? ' @2x' : ''}`,
+      auth: mode,
+      theme: job.theme,
+      bytes,
+      sha: SHA,
+    });
+    console.log(`${file.padEnd(42)} ${Math.round(bytes / 1024)} KB  h1=${info.h1}`);
     await page.close();
   }
-  await browser.close();
-};
 
-main().catch((err) => {
-  console.error(err);
+  await browser.close();
+  server.close();
+
+  const manifest = [
+    '# Screenshot manifest',
+    '',
+    `Commit ${SHA}. Every image comes from the built app with the fixture backend (scripts/lib/fixtureBackend.js) installed.`,
+    'The run fails if a route lands somewhere else or shows the setup screen.',
+    '',
+    '| File | Asked for | Final URL | h1 | Viewport | Auth | Theme | Bytes |',
+    '| --- | --- | --- | --- | --- | --- | --- | --- |',
+    ...rows.map(
+      (row) =>
+        `| ${row.file} | ${row.requested} | ${row.finalUrl} | ${row.h1.replace(/\|/g, '\\|')} | ${row.viewport} | ${row.auth} | ${row.theme} | ${row.bytes} |`
+    ),
+    '',
+    '## 360px measurement',
+    '',
+    geo
+      ? [
+          `- window.innerWidth: ${geo.innerWidth}`,
+          `- documentElement.clientWidth: ${geo.clientWidth}`,
+          `- documentElement.scrollWidth: ${geo.scrollWidth}`,
+          `- visualViewport.width: ${geo.visualWidth}`,
+          `- meta viewport: ${geo.viewportMeta}`,
+          `- PNG width: ${geo.pixelWidth}px (÷2 = ${geo.pixelWidth / 2})`,
+        ].join('\n')
+      : '- not measured',
+    '',
+  ].join('\n');
+  fs.writeFileSync(path.join(OUT, 'MANIFEST.md'), manifest);
+
+  if (failures.length) {
+    console.error('\nFAILURES:');
+    failures.forEach((failure) => console.error(`- ${failure}`));
+    process.exit(1);
+  }
+  console.log(`\n${rows.length} screenshots written; manifest at docs/screenshots/MANIFEST.md`);
+})().catch((error) => {
+  console.error(error);
   process.exit(1);
 });

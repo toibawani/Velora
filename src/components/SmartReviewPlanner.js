@@ -1,6 +1,10 @@
 import PropTypes from 'prop-types';
 import React, { useEffect, useState } from 'react';
-import { AlertCircle, Check, Clock, Timer, Lightbulb } from 'lucide-react';
+import { Check } from '@phosphor-icons/react/dist/csr/Check';
+import { Clock } from '@phosphor-icons/react/dist/csr/Clock';
+import { Lightbulb } from '@phosphor-icons/react/dist/csr/Lightbulb';
+import { Timer } from '@phosphor-icons/react/dist/csr/Timer';
+import { WarningCircle as AlertCircle } from '@phosphor-icons/react/dist/csr/WarningCircle';
 import {
   REVIEW_LADDER,
   completeReviewItem,

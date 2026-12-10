@@ -1,7 +1,7 @@
 /* ==========================================================================
-   MasteryPath.css — Structured Syllabus & Milestone Path
+   MasteryPath.css — Structured reading path
    --------------------------------------------------------------------------
-   Disciplined, distraction-free syllabus progress card with design tokens.
+   Disciplined, distraction-free reading progress card with design tokens.
    ========================================================================== */
 
 .mastery-path-card {
@@ -162,7 +162,7 @@
 /* ==========================================================================
    Collection pass — the mastery path
    --------------------------------------------------------------------------
-   The syllabus card was a box with a header and a progress bar. It sits directly
+   The reading card was a box with a header and a progress bar. It sits directly
    under the subject masthead, so it is the first thing a reader meets on Learn;
    it now opens with a rule and an overline rather than a border, and the
    progress is a hairline in the accent instead of a filled pill track.

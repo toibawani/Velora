@@ -1,6 +1,11 @@
 import PropTypes from 'prop-types';
 import React, { useRef, useState } from 'react';
-import { Check, Download, Monitor, Moon, Sun, Upload } from 'lucide-react';
+import { Check } from '@phosphor-icons/react/dist/csr/Check';
+import { DownloadSimple as Download } from '@phosphor-icons/react/dist/csr/DownloadSimple';
+import { Monitor } from '@phosphor-icons/react/dist/csr/Monitor';
+import { Moon } from '@phosphor-icons/react/dist/csr/Moon';
+import { Sun } from '@phosphor-icons/react/dist/csr/Sun';
+import { UploadSimple as Upload } from '@phosphor-icons/react/dist/csr/UploadSimple';
 import { useTheme } from '../context/ThemeContext';
 import { FAILURE, describeStorage, describeStoredKey, storageUsage } from '../utils/storage';
 import { formatBytes } from '../utils/format';

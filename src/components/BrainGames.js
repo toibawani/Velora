@@ -1,18 +1,16 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import PropTypes from 'prop-types';
-import {
-  Timer,
-  CheckCircle2,
-  XCircle,
-  HelpCircle,
-  ArrowRight,
-  RotateCcw,
-  Brain,
-  Zap,
-  Lightbulb,
-  MessageSquare,
-  Check
-} from 'lucide-react';
+import { ArrowCounterClockwise as RotateCcw } from '@phosphor-icons/react/dist/csr/ArrowCounterClockwise';
+import { ArrowRight } from '@phosphor-icons/react/dist/csr/ArrowRight';
+import { Brain } from '@phosphor-icons/react/dist/csr/Brain';
+import { ChatText as MessageSquare } from '@phosphor-icons/react/dist/csr/ChatText';
+import { Check } from '@phosphor-icons/react/dist/csr/Check';
+import { CheckCircle as CheckCircle2 } from '@phosphor-icons/react/dist/csr/CheckCircle';
+import { Lightbulb } from '@phosphor-icons/react/dist/csr/Lightbulb';
+import { Lightning as Zap } from '@phosphor-icons/react/dist/csr/Lightning';
+import { Question as HelpCircle } from '@phosphor-icons/react/dist/csr/Question';
+import { Timer } from '@phosphor-icons/react/dist/csr/Timer';
+import { XCircle } from '@phosphor-icons/react/dist/csr/XCircle';
 import { sanitizeText } from '../utils/sanitize';
 import { KEYS, EXPLANATION_BOARD, readValue, writeValue } from '../utils/storage';
 import { trackEvent } from '../utils/analytics';

@@ -121,15 +121,15 @@ describe('editorial knowledge atlas', () => {
   test('an unwritten topic says so instead of navigating nowhere', () => {
     const { onOpenLesson, onOpenDeepRead, showToast } = renderUniverse();
 
-    // 'Quantum Tunneling' sits under Quantum Physics, which the Atlas lists and
+    // 'Quantum States' sits under Quantum Physics, which the Atlas lists and
     // which has no lesson written yet. This used to navigate to the physics
-    // topic index and silently drop the topic. The case has had to move four
-    // times as content landed: Entropy, Electric Charge, Mirrors, Nuclear
-    // Physics, so it tracks the content rather than staying put.
-    fireEvent.change(screen.getByLabelText('Search the knowledge atlas'), { target: { value: 'Quantum Tunneling' } });
-    fireEvent.click(screen.getByRole('button', { name: /Quantum Tunneling.*Science/i }));
+    // topic index and silently drop the topic. The case has had to move as
+    // content landed: Entropy, Electric Charge, Mirrors, Nuclear Physics,
+    // Quantum Tunneling, so it tracks the content rather than staying put.
+    fireEvent.change(screen.getByLabelText('Search the knowledge atlas'), { target: { value: 'Quantum States' } });
+    fireEvent.click(screen.getByRole('button', { name: /Quantum States.*Science/i }));
 
-    expect(screen.getByRole('heading', { name: 'Quantum Tunneling' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Quantum States' })).toBeInTheDocument();
     // Every unwritten topic now carries the status in its accessible name, so
     // the call to action has to be found by exact label rather than by a loose
     // /Not written yet/ match that would hit 180 topic lines as well.
@@ -180,12 +180,12 @@ describe('editorial knowledge atlas', () => {
 
     // The old layout had no way to show this, which is how 7 written topics
     // came to look like 573. The count is split across a <strong>, so match on
-    // the element's own text rather than a regex over one text node. The 89 is
+    // the element's own text rather than a regex over one text node. The 110 is
     // the resolver's count of science topics that open real content; the other
-    // 99 science entries are listed and marked unwritten.
+    // 78 science entries are listed and marked unwritten.
     const coverage = screen.getByText((_, element) =>
       element?.className === 'uh-coverage' &&
-      /Science:\s*89\s*of 188 topics written/.test(element.textContent || '')
+      /Science:\s*110\s*of 188 topics written/.test(element.textContent || '')
     );
     expect(coverage).toBeInTheDocument();
   });
@@ -221,14 +221,13 @@ describe('atlas index', () => {
     const entries = index.getAllByRole('button');
     expect(entries).toHaveLength(188);
 
-    // Science resolves 89 topics to real content: thirty-seven physics entry
-    // points, thirty-two Chemistry lessons, eight Biology lessons, one space
-    // science entry point, eleven computer-science deep reads. The other 99
-    // are listed and honestly marked unwritten. If the content grows, raise
+    // Science resolves 110 topics to real content, including every physics and
+    // chemistry lesson written since this counter was last raised. The other
+    // 78 are listed and honestly marked unwritten. If the content grows, raise
     // these in the same commit as the content.
     const unwritten = index.getAllByRole('button', { name: /, not written yet$/ });
-    expect(unwritten).toHaveLength(99);
-    expect(entries.length - unwritten.length).toBe(89);
+    expect(unwritten).toHaveLength(78);
+    expect(entries.length - unwritten.length).toBe(110);
   });
 
   test('says "not written yet" in the accessible name, not just in colour', () => {
@@ -236,9 +235,9 @@ describe('atlas index', () => {
 
     // Status by marker colour alone would be invisible to a screen reader and
     // to anyone who cannot separate the accent from the tertiary ink. Quantum
-    // Tunneling is on Science, which is the field open on arrival, and it is
+    // States is on Science, which is the field open on arrival, and it is
     // still unwritten now that the Modern Physics lessons have been written.
-    expect(screen.getByRole('button', { name: 'Quantum Tunneling, not written yet' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Quantum States, not written yet' })).toBeInTheDocument();
 
     // A written topic carries no such suffix, so the two states are
     // distinguishable by name alone. Black Holes sits under Astrophysics and
@@ -250,14 +249,12 @@ describe('atlas index', () => {
   test('offers the field coverage as written-of-total on each tab', () => {
     renderUniverse();
 
-    // The reader can compare fields at a glance: Literature is 0 of 92, Science
-    // is 89 of 188 - thirty-seven physics entry points, thirty-two Chemistry
-    // lessons, eight Biology lessons, the space-science entry point, eleven
-    // computer-science deep reads, and the Quantum Computing topic that both
-    // physics and computer science share. Nothing in the old layout made that
-    // comparison possible.
-    expect(screen.getByRole('button', { name: /^Science, .*89 of 188 topics written$/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^Literature, .*0 of 92 topics written$/ })).toBeInTheDocument();
+    // The reader can compare fields at a glance: Literature is 7 of 92, Science
+    // is 110 of 188. Literature moved off zero when the sonnet and the novel
+    // landed, which is the comparison this line exists to make visible.
+    // Nothing in the old layout made it possible.
+    expect(screen.getByRole('button', { name: /^Science, .*110 of 188 topics written$/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Literature, .*7 of 92 topics written$/ })).toBeInTheDocument();
   });
 });
 
@@ -268,7 +265,7 @@ describe('theme control in the header', () => {
     document.body.removeAttribute('data-theme');
   });
 
-  test('defaults to Auto and switches the document to dark when Dark is pressed', () => {
+  test('defaults to Dark and keeps the document dark when Dark is pressed', () => {
     renderUniverse();
 
     // 'Dark' is deliberately an exact match. The atlas now renders every physics
@@ -277,8 +274,9 @@ describe('theme control in the header', () => {
     // real for assistive tech too, so the theme control carries a fuller name.
     const auto = screen.getByRole('button', { name: /^Theme: Auto/ });
     const dark = screen.getByRole('button', { name: /^Theme: Dark/ });
-    expect(auto).toHaveAttribute('aria-pressed', 'true');
-    expect(dark).toHaveAttribute('aria-pressed', 'false');
+    // Dark is the default for a first visit; Auto is a choice a reader can make.
+    expect(auto).toHaveAttribute('aria-pressed', 'false');
+    expect(dark).toHaveAttribute('aria-pressed', 'true');
 
     fireEvent.click(dark);
 

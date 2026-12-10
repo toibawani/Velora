@@ -33,14 +33,17 @@ export const CHEMISTRY_CURRICULUM = {
       { id: 'chemical-bonding', title: 'Chemical Bonding', kicker: 'Two theories, one bond, and a permanent argument about which to teach', minutes: 15,
         story: 'Hold two hydrogen atoms close together and they stick, releasing 436 kilojoules per mole when they do. Separate them by a little more than a tenth of a nanometre and they stop caring about each other. Almost all of chemistry is the negotiation in between, and the two theories that describe it have been arguing about the best bookkeeping for a century.',
         sections: [
-          { heading: 'Lewis pairs, 1916', body: 'Gilbert Lewis proposed that atoms bond by sharing pairs of electrons, to reach a stable count of eight in the outer shell. The idea predicted the formulas of most simple compounds without any quantum mechanics, and the dot structures are still drawn on every whiteboard. Sodium chloride is the other case: sodium gives an electron away completely and the two ions then hold together by plain electrostatic attraction, which is why salt forms a lattice rather than molecules.' },
+          { heading: 'Lewis pairs, 1916', body: 'Gilbert Lewis proposed that atoms bond by sharing pairs of electrons, to reach a stable count of eight in the outer shell. The idea predicted the formulas of most simple compounds without any quantum mechanics, and the dot structures are still drawn on every whiteboard. Sodium chloride is the other case: sodium gives an electron away completely and the two ions then hold together by plain electrostatic attraction, which is why salt forms a lattice rather than molecules. ionic bonding is the name for this complete transfer.' },
           { heading: 'Two quantum theories of one bond', body: 'In 1927 Walter Heitler and Fritz London calculated the hydrogen molecule using quantum mechanics and got the bond energy roughly right, which founded valence bond theory and surprised everyone who thought chemistry was already finished. Within a year Friedrich Hund and Robert Mulliken developed molecular orbital theory, which spreads the electrons over the whole molecule instead. Both reproduce the same bond, and they are approximations of the same underlying physics with different bookkeeping.' },
           { heading: 'Why the argument is still live', body: 'Molecular orbital theory is the standard tool for spectra, magnetism and excited states, and it predicts that oxygen should be magnetic, which it is. Valence bond language is how chemists describe shapes and reaction mechanisms, because a curly arrow moving an electron pair is a sentence about a bond that people can follow. Textbooks pick one, courses pick one, and students meet the other later and have to reconcile them. That is a pedagogical disagreement with real consequences, not a scientific one: nobody disputes the measurements.' },
-          { heading: 'Polar bonds and the shape of water', body: 'Linus Pauling introduced electronegativity in 1932 to rank how strongly an atom pulls shared electrons, from caesium at 0.7 to fluorine at 4.0. A bond between atoms far apart on that scale is polar, so hydrogen chloride carries a partial charge. Water is the extreme case: two O-H bonds at 104.5 degrees, both polar, plus hydrogen bonds between molecules, which is why ice floats and fish survive the winter. The density of ice is 0.917 grams per cubic centimetre, and lakes freeze from the top down.' },
+          { heading: 'Polar bonds and the shape of water', body: 'Linus Pauling introduced electronegativity in 1932 to rank how strongly an atom pulls shared electrons, from caesium at 0.7 to fluorine at 4.0. A bond between atoms far apart on that scale is polar, so hydrogen chloride carries a partial charge. Water is the extreme case: two O-H bonds at 104.5 degrees, both polar, plus hydrogen bonds between molecules, which is why ice floats and fish survive the winter. {{entropy}} and {{internal-energy}} set the limits. The density of ice is 0.917 grams per cubic centimetre, and lakes freeze from the top down.' },
           { heading: 'The one idea', body: 'Atoms bond to reach a stable count of electrons, and the two quantum theories that describe the bond are two bookkeeping systems for the same physics.' },
           { heading: 'Worked example', body: 'A hydrogen molecule holds 436 kJ per mole. Break it and you need 436 kJ; make it and you release 436 kJ. That number is the bond energy, and it is the same whether you compute it with valence bond theory or molecular orbital theory.' },
           { heading: 'Common mistake', body: 'People think valence bond and molecular orbital theory disagree about the bond. They do not: they disagree about how to write it down. The measurements are the same; the argument is about which picture helps you think.' },
-          { heading: 'Remember it', body: 'Bonds are shared electrons reaching a stable count. Three checks: (1) Why does salt form a lattice rather than molecules? (2) Which theory predicts that oxygen is magnetic? (3) Explain to a friend why ice floats and why that matters for fish.' }
+          { heading: 'Remember it', body: 'Bonds are shared electrons reaching a stable count. Three checks: (1) Why does salt form a lattice rather than molecules? (2) Which theory predicts that oxygen is magnetic? (3) Explain to a friend why ice floats and why that matters for fish.' },
+          { heading: 'Hydrogen bonds and why they matter', body: 'A hydrogen bond is not a true bond but an attraction between a hydrogen already bonded to an electronegative atom and another electronegative atom nearby. Each one is weak, about 20 kilojoules per mole, but together they hold water together, give DNA its double helix, and let proteins fold into working shapes. Breaking all the hydrogen bonds in a protein unfolds it and usually destroys its function, which is why a high fever can be dangerous. covalent bonding is the strong framework underneath; hydrogen bonds are the weak scaffolding on top. That is the chemistry of life. It is everywhere in a cell.' },
+          { heading: 'Difficult words', body: 'Covalent bond: atoms sharing an electron pair. Ionic bond: one atom transfers an electron to another. Electronegativity: how strongly an atom pulls shared electrons. Bond energy: the energy needed to break a bond.' },
+          { heading: 'Go deeper', body: 'Follow with molecular orbital theory for spectra and magnetism, thermodynamics for how bond energies drive reactions, and organic chemistry for what carbon does with four bonds.' }
         ], connections: ['Bond energies are the numbers thermodynamics uses.', 'Reaction mechanisms are written in the language of bonds breaking and forming.', 'Intermolecular forces decide boiling points and solubility.'], uncertainty: 'Which theory to teach first is a genuine and unresolved curriculum argument. There is also a live research dispute about charge-shift bonds, where the bond is held together mainly by the fluctuating ionic structures rather than by the shared pair, and the community has not agreed on how many bonds are of that kind.', career: 'Drug design and medicinal chemistry, polymer and materials development, catalysis, and the computational modelling of reaction pathways.', 
         sources: [
           { label: 'OpenStax Chemistry 2e, 8.1 Valence Bond Theory', url: 'https://openstax.org/books/chemistry-2e/pages/8-1-valence-bond-theory' },
@@ -189,20 +192,52 @@ export const CHEMISTRY_CURRICULUM = {
           { heading: "Waste and recycling", body: "Most commodity plastics are not biodegradable, and their accumulation is a genuine problem. Mechanical recycling reprocesses clean material; chemical recycling breaks polymers back to monomers. The economics usually favour virgin material, which is the real barrier, not the chemistry." }
         ], connections: ["Functional groups determine how monomers join.", "Materials chemistry studies the resulting properties.", "Biochemistry studies the natural polymers."], uncertainty: "Whether biodegradable plastics can match the performance and cost of conventional ones at scale is still being worked out, and the answer varies by application.", career: "Polymer science, materials engineering, and sustainable materials.",
         sources: [
-          { label: "OpenStax Chemistry 2e, 20.5 Polymers, Plastics, and Rubber", url: "https://openstax.org/books/chemistry-2e/pages/20-5-polymers-plastics-and-rubber" },
+          { label: "OpenStax Biology 2e, 3.1 Synthesis of Biological Macromolecules", url: "https://openstax.org/books/biology-2e/pages/3-1-synthesis-of-biological-macromolecules" },
           { label: "Wikipedia, \"Polymer\"", url: "https://en.wikipedia.org/wiki/Polymer" }
         ]
       },
-      { id: "biomolecules", title: "Biomolecules", kicker: "The molecules that make organisms work", minutes: 13,
-        story: "Biomolecules are the organic molecules of living systems: proteins, nucleic acids, carbohydrates and lipids. Each class is built from a small set of monomers and does a distinct job, and the division of labour between them is one of the organising principles of biology.",
+      { id: "biomolecules", title: "Biomolecules", kicker: "The sequence decides the shape, and the shape decides the job", minutes: 16,
+        story: "In 1961 Christian Anfinsen took an enzyme, ribonuclease, and destroyed its shape with urea and a reagent that broke its sulphur bridges. The protein unfolded into a floppy chain with no activity. When he removed the chemicals, it folded back into the same shape and worked again. Nothing outside the chain had told it where to go. The order of the amino acids is the whole instruction, and that result is why a single-letter change in a gene can be enough to cause a disease.",
         sections: [
-          { heading: "Proteins", body: "Proteins are polymers of 20 amino acids, folded into structures that catalyse reactions, provide structure and carry signals. The sequence determines the fold, and the fold determines the function. Denaturation by heat or pH destroys the function without breaking the chain." },
-          { heading: "Nucleic acids", body: "DNA and RNA are polymers of nucleotides, each with a sugar, a phosphate and a base. DNA stores information in its sequence; RNA carries it to the ribosome. The double helix, with complementary base pairing, is how the information is copied." },
-          { heading: "Carbohydrates", body: "Carbohydrates are sugars and their polymers. Glucose is the immediate fuel; glycogen and starch store it; cellulose gives plant cell walls their strength. They also modify proteins, which changes where the protein goes and how it is recognised." },
-          { heading: "Lipids", body: "Lipids are not polymers. They include fats, oils, phospholipids and steroids. Fats store energy; phospholipids form the membranes that define cells; steroids such as cholesterol and the sex hormones are signalling molecules. Their common feature is insolubility in water." }
-        ], connections: ["Biochemistry studies these molecules in the cell.", "Functional groups explain their reactivity.", "Proteins and nucleic acids are polymers."], uncertainty: "How the first biomolecules formed from simple chemistry on the early Earth is still open, and several plausible routes compete.", career: "Biochemistry, drug discovery, and biotechnology.",
+          {
+            heading: "Four classes, one kind of chemistry",
+            body: "Proteins are polymers of 20 amino acids, nucleic acids are polymers of four nucleotides, and carbohydrates are polymers of a handful of sugars. All three are built by condensation, which releases water, and all three are broken by hydrolysis, which takes it back. Lipids are the exception: they are not polymers at all, but small molecules defined by their refusal to dissolve in water. That difference in construction is why a protein has a defined length and a fat does not.",
+          },
+          {
+            heading: "Proteins: the fold is the message",
+            body: "An amino acid has an amine end, an acid end and a side chain, and the side chain is what makes 20 of them chemically different. When they join, the backbone is identical in every protein; only the side chains differ, and those differences are what fold the chain. Water-loving side chains stay out, oily ones hide inside, and sulphur-containing ones can bond to each other. The fold creates a surface with a shape, and that shape is what binds a substrate, a drug or another protein. Heat or the wrong pH unfolds the chain without breaking a single bond, which is why a boiled egg cannot be unboiled but a denatured enzyme can sometimes refold.",
+          },
+          {
+            heading: "Nucleic acids: a copy and a worker",
+            body: "A nucleotide is a sugar, a phosphate and a base. DNA uses deoxyribose and the bases A, T, G and C, and the two strands pair A with T and G with C, which is what makes copying possible: each strand is the template for the other. RNA uses ribose and uracil in place of thymine, and it is single-stranded and short-lived, which suits a working copy. The chemistry has one more twist that matters for the origin of life: RNA can fold into shapes that catalyse reactions, so a single molecule can both store information and do work, which is why the RNA world is the leading hypothesis for how chemistry became biology.",
+          },
+          {
+            heading: "The one idea",
+            body: "Biomolecules are polymers whose sequence is the information and whose folded shape is the function.",
+          },
+          {
+            heading: "Worked example",
+            body: "Estimate how much DNA one body contains. A human genome is about 3.2 billion base pairs, and in the double helix each pair adds about 0.34 nanometres of length, so one copy is about 1.1 metres of DNA. A diploid cell carries two copies, about 2.2 metres, and an adult has on the order of tens of trillions of cells. Multiply 2.2 metres by 37 trillion and you get roughly 8 times 10 to the 13 metres, which is 80 billion kilometres. That is several times the distance from the Sun to Pluto, packed into a body that is under two metres tall, which is why the packing problem, not the writing, is the impressive part.",
+          },
+          {
+            heading: "Common mistake",
+            body: "People call DNA the blueprint. A blueprint specifies a building completely; a genome specifies a sequence of amino acids and almost nothing about what happens next, because folding, modification and localisation depend on the cell and its conditions. The second mistake is to assume a mutation always changes a protein: most of the genome does not code for protein, and a change in a coding region can be silent because the genetic code is redundant, which is why the same disease can come from very different molecular changes.",
+          },
+          {
+            heading: "Remember it",
+            body: "Sequence, shape, function. Three checks: (1) Why did Anfinsen's experiment matter? (2) What makes RNA a candidate for the first self-replicating molecule? (3) Which of the four classes is not a polymer?",
+          },
+          {
+            heading: "Go deeper",
+            body: "Read Anfinsen's work and then read about chaperones, the proteins that help other proteins fold, which shows how much the pure sequence-is-destiny picture needed qualifying. Then read about prions, where a misfolded protein converts the normal version and the disease spreads without any nucleic acid, which is the strangest counterexample in the field. For the modern end, read about AlphaFold and then read a paper that tests its predictions against an experimentally determined structure.",
+          },
+          {
+            heading: "Difficult words",
+            body: "Condensation is a joining reaction that releases water; hydrolysis is the reverse. Denaturation is the loss of folded shape without breaking the chain. {{Internal-energy}} is what a calorie count estimates, and {{entropy}} is part of why a folded protein is stable: the oily side chains hide and the water around them gains freedom.",
+          },
+        ], connections: ["Carbohydrates, lipids and proteins each have their own lesson.", "Metabolism is the chemistry that builds and breaks these molecules.", "Genes are the parts of DNA that code for proteins."], uncertainty: "How the first biomolecules formed on the early Earth is still open, and several routes compete. How a protein finds its fold in a cell full of other proteins is partly understood, and the misfolding diseases show how badly it can go wrong.", career: "Biochemistry, drug discovery and biotechnology rest on knowing which shape does which job.",
         sources: [
-          { label: "OpenStax Biology 2e, 3.2 Biological Molecules", url: "https://openstax.org/books/biology-2e/pages/3-2-biological-molecules" },
+          { label: "OpenStax Biology 2e, 3.1 Synthesis of Biological Macromolecules", url: "https://openstax.org/books/biology-2e/pages/3-1-synthesis-of-biological-macromolecules" },
           { label: "Wikipedia, \"Biomolecule\"", url: "https://en.wikipedia.org/wiki/Biomolecule" }
         ]
       }
@@ -217,7 +252,7 @@ export const CHEMISTRY_CURRICULUM = {
           { heading: "Gaps and anomalies", body: "Hydrogen sits above both lithium and fluorine because it resembles each in some ways. The lanthanides and actinides are pulled out to keep the table narrow. Superheavy elements beyond 118 have been synthesised but decay in milliseconds, and their chemistry is extrapolated." }
         ], connections: ["Atomic structure explains the table.", "Metals and non-metals are the two halves of it.", "Coordination chemistry uses the transition metals."], uncertainty: "Whether the table has a single best form is disputed; different layouts emphasise different patterns, and the IUPAC 1-to-18 numbering is a compromise rather than a discovery.", career: "Inorganic chemistry, materials science, and education.",
         sources: [
-          { label: "OpenStax Chemistry 2e, 6.1 The Periodic Table", url: "https://openstax.org/books/chemistry-2e/pages/6-1-the-periodic-table" },
+          { label: "OpenStax Chemistry 2e, 2.5 The Periodic Table", url: "https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table" },
           { label: "Wikipedia, \"Periodic table\"", url: "https://en.wikipedia.org/wiki/Periodic_table" }
         ]
       },
@@ -230,7 +265,7 @@ export const CHEMISTRY_CURRICULUM = {
           { heading: "Corrosion", body: "Iron rusts when it oxidises in the presence of water and oxygen, a reaction that costs billions a year. Galvanising coats iron with zinc, which corrodes preferentially. Stainless steel adds chromium, which forms a protective oxide layer." }
         ], connections: ["Non-metals are the other half of the table.", "Coordination chemistry uses metal ions as centres.", "Electrochemistry is how metals are extracted and corroded."], uncertainty: "The line between metal and non-metal is not sharp: some elements near the staircase, such as silicon and arsenic, are semiconductors with intermediate properties.", career: "Metallurgy, materials engineering, and corrosion science.",
         sources: [
-          { label: "OpenStax Chemistry 2e, 6.4 Electronic Structure of Atoms", url: "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms" },
+          { label: "OpenStax Chemistry 2e, 6.4 Electronic Structure of Atoms (Electron Configurations)", url: "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations" },
           { label: "Wikipedia, \"Metal\"", url: "https://en.wikipedia.org/wiki/Metal" }
         ]
       },
@@ -243,7 +278,7 @@ export const CHEMISTRY_CURRICULUM = {
           { heading: "Hydrogen", body: "Hydrogen is a non-metal that sits alone at the top of the table. It is the lightest element, the most abundant in the universe, and a fuel whose combustion yields only water. It is usually stored and transported as a gas, which is the main practical difficulty." }
         ], connections: ["Metals are the complement.", "Periodic trends explain the reactivity.", "Environmental chemistry tracks non-metal cycles."], uncertainty: "How best to classify the metalloids, and whether hydrogen should be placed above lithium or fluorine, is unsettled convention.", career: "Industrial gases, semiconductors, and environmental chemistry.",
         sources: [
-          { label: "OpenStax Chemistry 2e, 7.6 Occurrence, Preparation, and Properties of Halogens", url: "https://openstax.org/books/chemistry-2e/pages/7-6-occurrence-preparation-and-properties-of-halogens" },
+          { label: "OpenStax Chemistry 2e, 18.1 Periodicity", url: "https://openstax.org/books/chemistry-2e/pages/18-1-periodicity" },
           { label: "Wikipedia, \"Nonmetal\"", url: "https://en.wikipedia.org/wiki/Nonmetal" }
         ]
       },
@@ -270,21 +305,53 @@ export const CHEMISTRY_CURRICULUM = {
         ], connections: ["Non-metals and metals make up minerals.", "Materials chemistry studies their uses.", "Environmental chemistry tracks mining impacts."], uncertainty: "The exact number of mineral species depends on how variants are counted, and new minerals are still being described.", career: "Geology, mining engineering, and materials science.",
         sources: [
           { label: "Wikipedia, \"Mineral\"", url: "https://en.wikipedia.org/wiki/Mineral" },
-          { label: "Mindat mineral database", url: "https://www.mindat.org" }
+          { label: 'Geology.com, "Minerals" database', url: 'https://geology.com/minerals/' }
         ]
       }
     ] },
     { id: "analytical-chemistry", title: "Analytical Chemistry", intro: "What is in a sample, and how much.", topics: [
-      { id: "chemical-analysis", title: "Chemical Analysis", kicker: "Separating the question of what from how much", minutes: 13,
-        story: "Analytical chemistry answers two questions about a sample: what is in it, and in what amount. The methods range from simple titrations to mass spectrometry, and the choice depends on the concentration, the matrix and the accuracy needed.",
+      { id: "chemical-analysis", title: "Chemical Analysis", kicker: "Two questions, and the sample decides both", minutes: 16,
+        story: "In 2012 a rover on Mars tipped a scoop of soil into a small oven and read the gases that came off. The instrument, a gas chromatograph and mass spectrometer the size of a microwave, was doing what a laboratory does: heat a sample, separate what comes out, and identify it by mass. It found perchlorates, salts that had gone unnoticed in earlier tests because nobody had baked the soil hot enough. The lesson was not about Mars. It was that a result is only as good as the sample and the method that produced it.",
         sections: [
-          { heading: "Qualitative and quantitative", body: "Qualitative analysis identifies the components; quantitative analysis measures their amounts. A flame test identifies sodium by its yellow colour; a titration measures how much acid is present. Modern instruments often do both at once." },
-          { heading: "Titration", body: "A titration adds a reagent of known concentration until the reaction is complete, detected by an indicator or a pH meter. The equivalence point is where the reactants are in stoichiometric ratio. It is precise, cheap and still widely used." },
-          { heading: "Gravimetric and volumetric", body: "Gravimetric analysis weighs a product of known composition to find the amount of analyte. Volumetric analysis measures volumes of solutions. Both are classical methods that need no expensive instrument and are still the reference for calibrating instruments." },
-          { heading: "Sampling and preparation", body: "The result is only as good as the sample. A sample must be representative, and it usually must be dissolved, filtered or extracted before analysis. Contamination and loss during preparation are the largest sources of error in most analyses." }
-        ], connections: ["Spectroscopy and chromatography are the instrumental methods.", "Chemical equilibrium underlies titrations.", "Environmental chemistry depends on analysis."], uncertainty: "How to validate a method for a new matrix, and how to estimate uncertainty honestly, are ongoing practical problems rather than solved ones.", career: "Analytical chemistry, quality control, and forensic science.",
+          {
+            heading: "What is in it, and how much",
+            body: "Every analysis answers one of two questions or both: identity and amount. A flame test that turns yellow tells you sodium is present and nothing about how much. A titration tells you the amount of acid in a sample but assumes you know it is acid. Modern instruments often do both at once, which hides the distinction without removing it, and the method is always chosen from three facts: how dilute the analyte is, what else is in the sample, and how accurate the answer has to be.",
+          },
+          {
+            heading: "Titration, the method that refuses to die",
+            body: "Titration adds a reagent of exactly known concentration until the reaction is complete. The end point is where the indicator changes colour; the equivalence point is where the amounts are in stoichiometric ratio, and the whole craft is choosing conditions where the two coincide. The method survives because it is cheap, transparent and traceable to a weighed standard, and because a balance and a burette can be calibrated in any country. It is also the reference against which instruments are checked, which is why a lab with a mass spectrometer still runs titrations. Karl Fischer titration, which measures water content by a specific reaction, is the only practical way to certify the dryness of a solvent.",
+          },
+          {
+            heading: "The sample is the analysis",
+            body: "A perfectly calibrated instrument given a bad sample produces a confident wrong number, and bad samples are ordinary: a grab sample from one corner of a tank, a bottle rinsed with the wrong solvent, an extraction that left a tenth of the analyte behind, a matrix that suppresses the signal. Good practice is unglamorous and specific. Take a sample that is representative by design, run a blank through the whole procedure, spike a duplicate with a known amount and see how much comes back, and report the recovery. That recovery figure is often the most useful number in the report, because it tells a reader how much of the truth the method let through.",
+          },
+          {
+            heading: "The one idea",
+            body: "An analytical result is a claim with an uncertainty attached, and the uncertainty comes as much from the sample and the procedure as from the instrument.",
+          },
+          {
+            heading: "Worked example",
+            body: "Titrate 25.00 millilitres of hydrochloric acid of unknown concentration against sodium hydroxide of 0.1000 moles per litre, and the burette delivers 24.60 millilitres to the end point. The moles of base are 0.02460 litres times 0.1000, which is 2.460 thousandths of a mole, and since the reaction is one to one the acid concentration is that divided by 0.02500 litres, or 0.09840 moles per litre. Now the honest part: a burette reading is good to about plus or minus 0.05 millilitres, which is 0.2 per cent of 24.60, so the answer is 0.0984 with an uncertainty of about 0.0002. Writing 0.0984037 would be arithmetically correct and scientifically false.",
+          },
+          {
+            heading: "Common mistake",
+            body: "People read a non-detection as an absence. Every method has a limit of detection, usually the concentration that gives a signal three times the noise of a blank, and below it the honest answer is that the substance was not found at that level. The second mistake is to trust precision as accuracy: five decimal places from a badly calibrated instrument are five decimal places of the wrong number, and the two failure modes look identical on the printout until someone runs a certified reference material.",
+          },
+          {
+            heading: "Remember it",
+            body: "Identity, amount, uncertainty. Three checks: (1) What is the difference between an end point and an equivalence point? (2) Why does a blank matter? (3) Why is a result below the detection limit not a zero?",
+          },
+          {
+            heading: "Go deeper",
+            body: "Read about mass spectrometry, where molecules are ionised, sorted by mass-to-charge ratio and counted, and notice that the isotope pattern alone can suggest a formula. Then read about isotope ratio analysis, which can tell you where a sample of honey or heroin was made, because the carbon and nitrogen ratios of a region are written into the material. For the statistical side, read a method validation guide and see how much of it is about proving what the method cannot do.",
+          },
+          {
+            heading: "Difficult words",
+            body: "The matrix is everything in the sample other than the analyte, and it is usually what interferes. A blank is a sample carried through the whole procedure with no analyte, so the contamination of the method itself is visible. {{Benchmark}} is the reference material used to prove a method is right, and {{half-life}} matters when a sample decays between collection and analysis.",
+          },
+        ], connections: ["Chemical equilibrium is what a titration is measuring.", "Spectroscopy and chromatography are the instrument families.", "Environmental and clinical decisions depend on these numbers."], uncertainty: "How to validate a method for a new matrix, and how to state uncertainty honestly, remain practical problems rather than solved ones. Interlaboratory comparisons still find disagreements larger than the reported uncertainties, which is the uncomfortable result in the field.", career: "Analytical chemistry, quality control, forensic science and clinical laboratories run on these procedures.",
         sources: [
-          { label: "OpenStax Chemistry 2e, 4.6 Quantitative Chemical Analysis", url: "https://openstax.org/books/chemistry-2e/pages/4-6-quantitative-chemical-analysis" },
+          { label: "OpenStax Chemistry 2e, 4.5 Quantitative Chemical Analysis", url: "https://openstax.org/books/chemistry-2e/pages/4-5-quantitative-chemical-analysis" },
           { label: "Wikipedia, \"Analytical chemistry\"", url: "https://en.wikipedia.org/wiki/Analytical_chemistry" }
         ]
       },
@@ -297,7 +364,7 @@ export const CHEMISTRY_CURRICULUM = {
           { heading: "Mass spectrometry", body: "Mass spectrometry ionises molecules and measures their mass-to-charge ratio. The molecular ion gives the molecular mass; fragmentation gives structural clues. Coupled to chromatography it can identify compounds in complex mixtures at trace levels." }
         ], connections: ["Chemical analysis uses these methods.", "Chromatography separates before spectroscopy identifies.", "Quantum mechanics explains the transitions."], uncertainty: "Interpreting spectra still requires judgement, and automated structure elucidation is good but not yet reliable for novel compounds.", career: "Analytical chemistry, pharmaceutical research, and forensic science.",
         sources: [
-          { label: "OpenStax Chemistry 2e, 7.1 Electromagnetic Energy", url: "https://openstax.org/books/chemistry-2e/pages/7-1-electromagnetic-energy" },
+          { label: "OpenStax Chemistry 2e, 6.1 Electromagnetic Energy", url: "https://openstax.org/books/chemistry-2e/pages/6-1-electromagnetic-energy" },
           { label: "Wikipedia, \"Spectroscopy\"", url: "https://en.wikipedia.org/wiki/Spectroscopy" }
         ]
       },
@@ -310,7 +377,7 @@ export const CHEMISTRY_CURRICULUM = {
           { heading: "Applications", body: "Chromatography is used in drug testing, food safety, environmental monitoring and forensic analysis. It can detect parts per billion of a pesticide in water. The separation is the easy part; sample preparation is usually the bottleneck." }
         ], connections: ["Spectroscopy identifies what chromatography separates.", "Chemical analysis needs both.", "Environmental chemistry uses both routinely."], uncertainty: "Method development is still largely empirical: predicting retention from first principles is possible in simple cases but not for complex mixtures.", career: "Analytical chemistry, pharmaceutical quality control, and forensics.",
         sources: [
-          { label: "OpenStax Chemistry 2e, 12.3 Chromatography", url: "https://openstax.org/books/chemistry-2e/pages/12-3-chromatography" },
+          { label: "OpenStax Chemistry 2e, 10.2 Properties of Liquids (capillary action and thin-layer chromatography)", url: "https://openstax.org/books/chemistry-2e/pages/10-2-properties-of-liquids" },
           { label: "Wikipedia, \"Chromatography\"", url: "https://en.wikipedia.org/wiki/Chromatography" }
         ]
       }
@@ -329,29 +396,93 @@ export const CHEMISTRY_CURRICULUM = {
           { label: "Wikipedia, \"Protein\"", url: "https://en.wikipedia.org/wiki/Protein" }
         ]
       },
-      { id: "carbohydrates", title: "Carbohydrates", kicker: "Sugars and their polymers", minutes: 12,
-        story: "Carbohydrates are compounds of carbon, hydrogen and oxygen, usually in the ratio 1:2:1. They range from single sugars to vast structural polymers, and they are the most abundant organic molecules on Earth.",
+      { id: "carbohydrates", title: "Carbohydrates", kicker: "One flipped bond decides whether you can eat it", minutes: 16,
+        story: "Starch and cellulose are both polymers of glucose, built from the same atoms in the same order. The only difference is which side of the chain one hydrogen and one oxygen sit on at each link. You can digest a potato. You cannot digest a tree, and neither can a cow without a barrel of microbes in front of its stomach. The entire difference between food and fibre is the geometry of a single bond, repeated a few thousand times.",
         sections: [
-          { heading: "Monosaccharides", body: "Glucose, fructose and galactose are hexoses with formula C6H12O6. They exist in linear and ring forms, and the ring form has anomers, alpha and beta, that differ in the orientation of the hydroxyl on carbon 1. This small difference has large consequences." },
-          { heading: "Disaccharides and polysaccharides", body: "Two monosaccharides join by a glycosidic bond to form a disaccharide: sucrose, lactose, maltose. Many join to form polysaccharides: starch and glycogen for energy storage, cellulose and chitin for structure." },
-          { heading: "Structure and digestibility", body: "Starch has alpha-1,4 linkages that human enzymes can break; cellulose has beta-1,4 linkages that we cannot, so it passes through as fibre. The difference is the orientation of one bond, which is why cows need a rumen full of microbes." },
-          { heading: "Other roles", body: "Carbohydrates attached to proteins and lipids form glycoproteins and glycolipids, which are involved in cell recognition and signalling. Blood groups are determined by the sugar attached to a lipid on red blood cells." }
-        ], connections: ["Biomolecules includes carbohydrates.", "Metabolism breaks them down for energy.", "Enzymes digest them."], uncertainty: "The role of dietary fibre and of specific sugars in metabolic disease is still being worked out, and advice has changed more than once.", career: "Nutrition, food science, and biochemistry.",
+          {
+            heading: "Same atoms, one flipped bond",
+            body: "Glucose has the formula C6H12O6, and in solution it closes into a ring where carbon 1 carries a hydroxyl group that can point down or up. Down is alpha, up is beta, and the two forms are called anomers. Because the ring can open and close, they slowly interconvert in water, which is why a glucose solution ends up as a mixture. The consequence is not abstract: when glucose units join, the anomer decides the shape of the link, and the shape of the link decides which enzyme can cut it.",
+          },
+          {
+            heading: "Bonds, and who has the scissors",
+            body: "A glycosidic bond forms when two sugars condense and a water molecule leaves. Starch is alpha-1,4 linked with occasional alpha-1,6 branches, and human amylase cuts the alpha links easily. Cellulose is beta-1,4 linked, and the beta link makes each glucose unit flip over, so the chain runs straight and flat, and neighbouring chains hydrogen-bond into tough microfibrils. Humans have no enzyme for the beta link, so cellulose passes through and is what we call fibre. Ruminants and termites do not have the enzyme either; they have microbes that do. Glycogen is the animal storage form and is more branched than starch, which matters because every branch end is a place where an enzyme can start, so a branched store empties faster.",
+          },
+          {
+            heading: "Sugars that carry information",
+            body: "Carbohydrates are not only fuel and structure. Attached to proteins and lipids they form glycoproteins and glycolipids, and those sugar chains are read as labels. Your ABO blood group is a sugar chain on the surface of red blood cells: the A and B versions differ by one terminal sugar and its linkage, and group O lacks the added sugar entirely. That is why a transfusion with the wrong group is an immune event and not a chemistry inconvenience, and why the same sugar tags are used by viruses and by immune cells to decide what to attach to.",
+          },
+          {
+            heading: "The one idea",
+            body: "Carbohydrate chemistry is linkage chemistry: the monomers are boring and the bond geometry carries all the information.",
+          },
+          {
+            heading: "Worked example",
+            body: "Count the water. A chain of 1,000 glucose units is built by 999 condensation reactions, each releasing one water molecule, so the polymer weighs 999 waters less than its monomers: about 18 kilograms per kilomole of chain. Digesting it back reverses every one of those steps and consumes the same 999 waters. That bookkeeping is why a food label's carbohydrate figure and the mass of the starch are not the same number, and why hydrolysis is written as a reaction with water on the left rather than as a simple breaking of bonds.",
+          },
+          {
+            heading: "Common mistake",
+            body: "People assume cellulose must be made of a different sugar, because it behaves so differently from starch. It is glucose. The other common error is to treat fibre as inert bulk: the gut bacteria ferment it into short-chain fatty acids that the colon absorbs and uses, so it is food for the microbiome rather than for you, which is a real metabolic contribution and not a figure of speech.",
+          },
+          {
+            heading: "Remember it",
+            body: "Alpha you can eat, beta you cannot. Three checks: (1) What exactly differs between starch and cellulose? (2) Why does branching make glycogen a faster store than starch? (3) What determines ABO blood group at the molecular level?",
+          },
+          {
+            heading: "Go deeper",
+            body: "Read about the glycosidic bond and then about cellulose microfibrils, and notice how a bond that is only a few tenths of a nanometre different produces a material strong enough for cotton, paper and wood. Then read about glycobiology, the study of the sugar chains on cell surfaces, which is where a great deal of current immunology and drug design now works. On the food side, read a trial of fibre and glycaemic response rather than a diet book; the effect sizes are smaller and more conditional than the confident advice suggests.",
+          },
+          {
+            heading: "Difficult words",
+            body: "An anomer is one of two ring forms of a sugar that differ only at carbon 1. A glycosidic bond is the link between two sugars, named by the anomer and the carbons it joins. {{Internal-energy}} is what a nutrition label is estimating when it counts a gram of carbohydrate at four kilocalories, and {{entropy}} is part of why the hydrolysis reaction runs in the direction it does inside a cell.",
+          },
+        ], connections: ["Lipids and proteins are the other macromolecule classes.", "Metabolism breaks these down for energy.", "Enzymes are what make the alpha and beta distinction matter."], uncertainty: "How dietary fibre and specific sugars affect metabolic disease is still being worked out, and official advice has changed more than once. The role of the gut microbiome in that story is real but hard to quantify, and the popular claims run well ahead of the trials.", career: "Nutrition, food science, glycobiology and biotechnology all read the same bonds.",
         sources: [
-          { label: "OpenStax Biology 2e, 3.3 Carbohydrates", url: "https://openstax.org/books/biology-2e/pages/3-3-carbohydrates" },
+          { label: "OpenStax Biology 2e, 3.2 Carbohydrates", url: "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates" },
           { label: "Wikipedia, \"Carbohydrate\"", url: "https://en.wikipedia.org/wiki/Carbohydrate" }
         ]
       },
-      { id: "lipids", title: "Lipids", kicker: "Hydrophobic molecules: fats, membranes and signals", minutes: 12,
-        story: "Lipids are not polymers. They are a diverse group of hydrophobic molecules that include fats, oils, phospholipids and steroids, and they store energy, form membranes and carry signals.",
+      { id: "lipids", title: "Lipids", kicker: "The molecules that build their own walls", minutes: 16,
+        story: "Put a phospholipid in water and it will find other phospholipids and build a membrane. Nothing directs it. There is no template and no motor, only a molecule with one end that water likes and a tail that water pushes away, and the structure that follows from that is the boundary of every cell you have ever seen. The same awkwardness that makes the tail unwelcome in water is why a kilogram of fat stores more than twice the energy of a kilogram of sugar.",
         sections: [
-          { heading: "Fats and oils", body: "A triglyceride is three fatty acids esterified to glycerol. Saturated fats have no double bonds and are solid at room temperature; unsaturated fats have one or more double bonds and are liquid. The cis configuration of natural unsaturated fats gives kinks that prevent tight packing." },
-          { heading: "Phospholipids", body: "A phospholipid has two fatty acid tails and a phosphate head. It is amphipathic: the head is hydrophilic, the tails hydrophobic. In water they self-assemble into bilayers, which is the basis of all cell membranes." },
-          { heading: "Steroids", body: "Steroids have a characteristic four-ring structure. Cholesterol is a component of animal membranes and the precursor of steroid hormones such as testosterone and oestrogen. Plant steroids include the brassinosteroids that regulate growth." },
-          { heading: "Health", body: "The relationship between dietary fat and cardiovascular disease is more complicated than the simple story of saturated versus unsaturated. Trans fats, produced by partial hydrogenation, are clearly harmful and have been largely phased out." }
-        ], connections: ["Membranes are made of phospholipids.", "Metabolism stores energy as fat.", "Steroids are signalling molecules."], uncertainty: "The optimal dietary fat composition for long-term health is still debated, and recommendations have shifted as evidence has accumulated.", career: "Nutrition, lipidomics, and drug delivery.",
+          {
+            heading: "Three tails on a glycerol",
+            body: "A triglyceride is glycerol with three fatty acids attached by ester bonds, and that is the fat in a chip or an olive. Saturated fatty acids have no double bonds and pack flat, which is why butter is solid at room temperature. Unsaturated ones have a cis double bond that puts a kink in the chain, so the molecules cannot stack, which is why olive oil pours. The kink is not a detail: partial hydrogenation removes double bonds to make a spreadable solid, and it also flips some of what remains into the trans configuration, which is straight again and behaves in the body unlike anything natural.",
+          },
+          {
+            heading: "Why the membrane builds itself",
+            body: "A phospholipid has a phosphate head that hydrogen-bonds happily with water and two tails that cannot. In water the tails cluster away from it, and the shape that hides the most tails for the least distortion is a sheet two molecules thick, with the tails inside and the heads facing the water on both sides. The driving force is usually described as the {{entropy}} of water: ordered water cages around exposed tails are released when the tails hide, so the water gains freedom and the assembly costs almost nothing. That is why a membrane can be made, torn and repaired without a repair crew.",
+          },
+          {
+            heading: "Cholesterol, and the molecules made from it",
+            body: "Cholesterol sits in animal membranes and does two jobs that sound contradictory. It stiffens the membrane at warm temperatures by ordering the tails, and it keeps it fluid at cold temperatures by preventing tight packing. It is also the starting material for testosterone, oestrogen, cortisol and the bile acids, which is why a pathway that begins with a fat becomes the body's steroid signalling. Prostaglandins, which carry pain and inflammation signals, come from a different lipid, arachidonic acid, and that is the pathway aspirin interrupts.",
+          },
+          {
+            heading: "The one idea",
+            body: "A lipid is defined by what it will not mix with, and both the membrane and the energy store follow from that one property.",
+          },
+          {
+            heading: "Worked example",
+            body: "Compare the two ways to store a day of energy. Fat gives about nine kilocalories per gram and is stored with almost no water, so one kilogram holds around 9,000 kilocalories. Glycogen gives about four per gram, and each gram of glycogen binds roughly three grams of water, so a kilogram of glycogen in the body delivers nearer 1,000 kilocalories once the water is counted. That is why a marathon runner's glycogen runs out while their fat does not, and why the body keeps a small fast-access store and a large slow one.",
+          },
+          {
+            heading: "Common mistake",
+            body: "People talk about fat as one substance, then apply a rule learned about one kind to all of them. Saturated, unsaturated, trans and omega-3 fats behave differently, and the evidence that led to bans on industrial trans fats is much stronger than the evidence for most other claims in nutrition. The second mistake is that the cholesterol on your plate is the cholesterol in your blood: most of the cholesterol circulating is made by the liver, which is why dietary advice changed from a simple limit to a discussion of the fats that raise it.",
+          },
+          {
+            heading: "Remember it",
+            body: "A head that likes water, tails that do not. Three checks: (1) Why does a cis double bond stop a fat being solid? (2) What drives a bilayer to form without energy input? (3) Why is fat a denser energy store than glycogen, in one sentence?",
+          },
+          {
+            heading: "Go deeper",
+            body: "Read about the 1925 experiment that first showed a membrane is two molecules thick: Gorter and Grendel extracted lipids from red blood cells, measured the area they covered on water, and compared it with the cell surface area, finding a factor of two. Then read the 1972 fluid mosaic model, which replaced a picture of a rigid wall with one of a moving sea. For the modern end, read about lipid rafts, and notice how contested the evidence for them still is.",
+          },
+          {
+            heading: "Difficult words",
+            body: "Amphipathic means one part of a molecule loves water and another part avoids it. {{Entropy}} is the freedom of arrangement that drives the assembly, and {{internal-energy}} is what a food label is measuring when it counts a fat at nine kilocalories a gram.",
+          },
+        ], connections: ["Membranes are made of phospholipids.", "Metabolism stores surplus energy as fat, and oxidises it back when needed.", "Steroids are signalling molecules made from cholesterol."], uncertainty: "The optimal dietary fat composition for long-term health is still argued, and recommendations have changed more than once as evidence accumulated. How lipid rafts organise signalling in a real membrane is contested: they are clear in model systems and hard to see in a living cell.", career: "Nutrition, lipidomics, drug delivery and vaccine formulation all depend on how molecules behave at an oily boundary.",
         sources: [
-          { label: "OpenStax Biology 2e, 3.5 Lipids", url: "https://openstax.org/books/biology-2e/pages/3-5-lipids" },
+          { label: "OpenStax Biology 2e, 3.3 Lipids", url: "https://openstax.org/books/biology-2e/pages/3-3-lipids" },
           { label: "Wikipedia, \"Lipid\"", url: "https://en.wikipedia.org/wiki/Lipid" }
         ]
       },
@@ -364,7 +495,7 @@ export const CHEMISTRY_CURRICULUM = {
           { heading: "Cofactors", body: "Many enzymes need a cofactor: a metal ion or a coenzyme derived from a vitamin. Without the cofactor the enzyme is inactive. This is why vitamin deficiencies produce disease even when the protein is present." }
         ], connections: ["Proteins are the enzymes.", "Metabolism is the network they catalyse.", "Inhibition is how drugs work."], uncertainty: "How enzymes achieve their enormous rate enhancements is still not fully understood in every case; quantum tunnelling and dynamics both play a role.", career: "Biochemistry, drug design, and industrial biotechnology.",
         sources: [
-          { label: "OpenStax Biology 2e, 6.4 Enzymes", url: "https://openstax.org/books/biology-2e/pages/6-4-enzymes" },
+          { label: "OpenStax Biology 2e, 6.5 Enzymes", url: "https://openstax.org/books/biology-2e/pages/6-5-enzymes" },
           { label: "Wikipedia, \"Enzyme\"", url: "https://en.wikipedia.org/wiki/Enzyme" }
         ]
       },
@@ -381,17 +512,23 @@ export const CHEMISTRY_CURRICULUM = {
           { label: "Wikipedia, \"Nucleic acid\"", url: "https://en.wikipedia.org/wiki/Nucleic_acid" }
         ]
       },
-      { id: "metabolism", title: "Metabolism", kicker: "The network of reactions that keeps a cell alive", minutes: 13,
-        story: "Metabolism is the sum of all chemical reactions in a cell. It divides into catabolism, which breaks molecules down to release energy, and anabolism, which builds molecules up using that energy. The two are coupled through ATP.",
+      { id: "metabolism", title: "Metabolism", kicker: "Less than a hundred grams of fuel, recycled all day", minutes: 16,
+        story: "Your body holds under a hundred grams of ATP at any moment. Over a day it cycles through tens of kilograms of the stuff, which means the molecule is not a fuel tank but a coin: earned in one reaction and spent in the next, thousands of times an hour. That design is why metabolism is a network rather than a store, and why a cell that stops making ATP dies in minutes even with plenty of glucose around it.",
         sections: [
-          { heading: "ATP", body: "Adenosine triphosphate is the energy currency of the cell. Hydrolysis of ATP to ADP releases about 30.5 kJ per mole under standard conditions, more in the cell. It powers muscle contraction, transport and synthesis." },
-          { heading: "Catabolism", body: "Glucose is broken down by glycolysis, the citric acid cycle and oxidative phosphorylation to produce ATP. A glucose molecule yields about 30 to 32 ATP. Fats and proteins are also catabolised and feed into the same pathways." },
-          { heading: "Anabolism", body: "Building molecules costs energy. Gluconeogenesis makes glucose from non-carbohydrate precursors; fatty acid synthesis builds fats. These pathways are not simply the reverse of catabolism; they use different enzymes and different compartments." },
-          { heading: "Regulation", body: "Metabolism is regulated by enzyme activity, by compartmentalisation and by hormones. Insulin promotes storage; glucagon promotes mobilisation. The balance between the two maintains blood glucose within a narrow range." }
-        ], connections: ["Enzymes catalyse every step.", "Carbohydrates and lipids are the fuels.", "Proteins provide the enzymes."], uncertainty: "How metabolism is organised at the level of the whole organism, including the microbiome's contribution, is still being mapped.", career: "Biochemistry, medicine, and nutrition science.",
+          { heading: "A currency, not a battery", body: "Hydrolysis of ATP to ADP and phosphate releases about 30.5 kilojoules per mole under standard conditions and nearer 50 in the conditions inside a cell. That is enough to pay for a pump, a muscle stroke or a bond, and small enough that a cell can top it up continuously. When demand outruns supply for a few seconds, as in a sprint, a phosphate is borrowed from creatine phosphate instead. Beyond that the cell falls back on glycolysis, which is why a hard effort hurts. Storing energy as ATP would be like carrying your salary in coins: the mass is the problem, so the body stores fat and glycogen and keeps the coins moving." },
+          { heading: "Three stages and a gradient", body: "The oxidation of one glucose molecule runs in three stages. Glycolysis in the cytoplasm splits it into two pyruvates, with a net gain of two ATP and two NADH. Each pyruvate is then decarboxylated to acetyl-CoA, which enters the citric acid cycle in the mitochondrial matrix, yielding two more ATP, six NADH and two FADH2 per glucose. The payoff comes at the inner membrane, where electrons from NADH and FADH2 are passed down a chain of protein complexes, and the energy is used to pump protons outward. The protons flow back through ATP synthase, which is a rotary motor a few nanometres across, and every three or so protons that pass drive one ATP. Peter Mitchell proposed this {{internal-energy}} arrangement as the chemiosmotic hypothesis in 1961, was ridiculed for a decade, and received the Nobel Prize in 1978." },
+          { heading: "The poisons that prove the mechanism", body: "Because the chain is a sequence of electron transfers, it can be broken at named points, and the poisons that do it are the experiments that proved the model. Cyanide binds the final complex and stops electrons reaching oxygen, which is why it kills in minutes: the proton gradient collapses, ATP synthase spins down, and cells that cannot run anaerobically fail first. Carbon monoxide does the same at the same site. 2,4-dinitrophenol is subtler and more instructive: it carries protons straight across the membrane, uncoupling the gradient from the synthase, so the fuel burns and no ATP is made and the heat comes out instead. It was sold as a weight-loss drug in the 1930s and killed people, which is how the mechanism was demonstrated in humans." },
+          { heading: "The one idea", body: "Metabolism is a network of coupled oxidation and reduction reactions that moves energy in small packets, and the packet is ATP." },
+          { heading: "Worked example", body: "Take a 70-kilogram adult using about 7,000 kilojoules a day, and value an ATP at 50 kilojoules per mole in the cell. That is 140 moles of ATP, and at a molar mass near 507 grams, about 71 kilograms, which is roughly the person's own weight recycled every day. The same arithmetic gives the efficiency: one glucose molecule holds about 2,800 kilojoules per mole of combustion energy, and 30 to 32 ATP captures around 950, so about a third is kept and the rest becomes heat. That is why a cold room and a hard workout both make you warm, and why the body's fuel economy is compared with an engine rather than with a battery." },
+          { heading: "Common mistake", body: "People use metabolism to mean the speed of digestion, and then talk about a fast or slow one as though it were a single dial. The measurable quantity is the rate of energy use at rest, which varies with body size, muscle mass and thyroid hormones, and differs between two people of the same weight by less than most people assume. The second mistake is to think ATP stores energy for later. It stores almost none. The energy reserve is fat and glycogen, and the ATP pool is the small working balance that everything is paid from." },
+          { heading: "Remember it", body: "A coin, a gradient, three stages. Three checks: (1) Why does the cell not store ATP? (2) Which stage makes most of the ATP, and what drives the synthase? (3) What does an uncoupler do to the gradient, and why does that produce heat?" },
+          { heading: "Go deeper", body: "Read Mitchell's chemiosmotic proposal and then the textbook account of the proton-motive force, and notice how a mechanism that is now taught in a paragraph took twenty years to be accepted. Then read about brown fat, where the uncoupling protein is not a poison but a design: it makes heat on purpose, which is why a baby and a hibernating animal can warm themselves without shivering. For the failure modes, read about cyanide poisoning and about mitochondrial disease, where the same chain fails quietly instead of all at once." },
+          { heading: "Difficult words", body: "{{Internal-energy}} is the energy inside a system apart from its motion as a whole, which is what the food labels are counting. {{Entropy}} is why the energy cannot all be recovered as work: every transfer increases it, and that is the tax the third of the glucose pays. Chemiosmosis is the use of a proton gradient across a membrane to do work." }
+        ], connections: ["Enzymes catalyse every step in the network.", "Carbohydrates and lipids are the fuels, and their energy densities differ.", "The citric acid cycle is also the source of building blocks for anabolism."], uncertainty: "How much of a person's daily energy use comes from the gut microbiome rather than their own cells is still being measured, and the figure is smaller than the popular number suggests. Whether the 30 to 32 ATP per glucose is the right modern estimate depends on how proton leak and transport costs are counted, which is why older textbooks say 36 or 38.", career: "Medicine, nutrition, metabolic engineering and drug discovery all read the same network, and pharmacology in particular is full of drugs that block one named step.",
         sources: [
-          { label: "OpenStax Biology 2e, 7.1 Energy and Metabolism", url: "https://openstax.org/books/biology-2e/pages/7-1-energy-and-metabolism" },
-          { label: "Wikipedia, \"Metabolism\"", url: "https://en.wikipedia.org/wiki/Metabolism" }
+          { label: "OpenStax Biology 2e, 6.1 Energy and Metabolism", url: "https://openstax.org/books/biology-2e/pages/6-1-energy-and-metabolism" },
+          { label: "Wikipedia, \"Metabolism\" (catabolism, anabolism and their regulation)", url: "https://en.wikipedia.org/wiki/Metabolism" },
+          { label: "Wikipedia, \"Oxidative phosphorylation\" (the chain, the gradient and ATP synthase)", url: "https://en.wikipedia.org/wiki/Oxidative_phosphorylation" }
         ]
       }
     ] },
@@ -411,62 +548,140 @@ export const CHEMISTRY_CURRICULUM = {
       }
     ] },
     { id: "environmental-chemistry", title: "Environmental Chemistry", intro: "Chemistry in the air, water and soil.", topics: [
-      { id: "environmental-chemistry", title: "Environmental Chemistry", kicker: "Pollution, cycles and remediation", minutes: 13,
-        story: "Environmental chemistry studies chemical processes in the environment: the cycles of carbon, nitrogen and sulfur, the pollutants that disrupt them, and the chemistry of cleaning up.",
+      { id: "environmental-chemistry", title: "Environmental Chemistry", kicker: "The one pollution problem the world actually solved", minutes: 16,
+        story: "In 1985 a team measuring ozone from the ground in Antarctica reported a hole where the instruments had previously found a stable layer. The chlorine chemistry that explained it had been published eleven years earlier and largely ignored. Within two years the world signed a treaty to stop making the chemicals, and that treaty now has universal participation. The ozone story is the rare case where the chemistry, the evidence and the politics lined up in time, and it is worth knowing in detail because most other environmental problems have not gone that way.",
         sections: [
-          { heading: "Cycles", body: "The carbon cycle moves carbon between the atmosphere, oceans, biosphere and rocks. Human combustion of fossil fuels has raised atmospheric CO2 from about 280 ppm to over 420 ppm. The nitrogen cycle is dominated by bacterial fixation and, increasingly, by the Haber process." },
-          { heading: "Air pollution", body: "Photochemical smog forms when nitrogen oxides and volatile organic compounds react in sunlight to make ozone. Acid rain forms when sulfur dioxide and nitrogen oxides dissolve in water. Both are now controlled in many countries by regulation and catalytic converters." },
-          { heading: "Water", body: "Water chemistry determines whether a water body can support life. Dissolved oxygen, pH, nutrients and pollutants are measured. Eutrophication, caused by excess nitrogen and phosphorus, produces algal blooms and dead zones." },
-          { heading: "Remediation", body: "Contaminated sites are cleaned by physical removal, chemical treatment or biological degradation. Bioremediation uses microbes to break down pollutants. The choice depends on the contaminant, the site and the cost." }
-        ], connections: ["Non-metals cycle through the environment.", "Analytical chemistry measures the pollutants.", "Industrial chemistry is the source of many of them."], uncertainty: "How the climate system will respond to continued emissions is the central uncertainty, and it is a question of physics and chemistry together.", career: "Environmental chemistry, regulation, and remediation.",
+          {
+            heading: "A cycle, and what it means to push one",
+            body: "Carbon moves between the atmosphere, the ocean, living things and rock, and the amounts are large enough that a small change in one reservoir moves the others. Burning fossil carbon has taken the atmosphere from about 280 parts per million of carbon dioxide before industrialisation to more than 420 today, and the ocean has absorbed a large share of it, which is why seawater is measurably less alkaline than it was. The nitrogen cycle has been changed in a different way: bacteria fix nitrogen slowly, and the Haber-Bosch process now fixes at least as much again for fertiliser, which is why nitrate reaches rivers and groundwater that never had it.",
+          },
+          {
+            heading: "Smog and acid, the two problems regulation fixed",
+            body: "Photochemical smog is made in sunlight, not in a chimney. Nitrogen oxides and volatile organic compounds react in the air to form ozone and a soup of irritants, and Arie Haagen-Smit worked out the mechanism in the 1950s by reproducing Los Angeles air in a laboratory. Acid rain is simpler: sulphur dioxide and nitrogen oxides dissolve in cloud droplets to make sulphuric and nitric acid, and the damage shows up in lakes and forests far from the source. The 1990 Acid Rain Program in the United States cut sulphur dioxide emissions with a cap-and-trade market, and the measured deposition fell, which is one of the few clean before-and-after results in the field.",
+          },
+          {
+            heading: "The ozone layer, and why the fix worked",
+            body: "Chlorofluorocarbons were ideal refrigerants: unreactive, non-toxic and cheap. That same inertness is why they rose into the stratosphere, where ultraviolet light breaks them apart and releases chlorine, and one chlorine atom can destroy thousands of ozone molecules in a chain reaction before it leaves. Mario Molina and Sherwood Rowland published that mechanism in 1974 and were attacked for it. The 1985 hole was the proof, and the 1987 Montreal Protocol phased the chemicals out. The layer is now recovering slowly, with the Antarctic hole expected to close around the middle of this century, and the 2016 Kigali amendment extended the treaty to the gases that replaced the CFCs.",
+          },
+          {
+            heading: "The one idea",
+            body: "An environmental problem is a chemical cycle being pushed faster than it can rebalance, and the fix is usually to stop pushing rather than to clean up afterwards.",
+          },
+          {
+            heading: "Worked example",
+            body: "Convert a concentration from parts per million, which is how the atmosphere is reported, into a mass per cubic metre, which is how a regulation is written. At 420 parts per million of carbon dioxide and a molar volume of about 24.45 litres at 25 degrees Celsius, the mass concentration is 420 multiplied by 44 grams per mole divided by 24.45 litres, which is about 756 milligrams per cubic metre. The same arithmetic on a trace pollutant at one part per billion gives a microgram per cubic metre, and that is the bridge between an atmospheric measurement and a legal limit.",
+          },
+          {
+            heading: "Common mistake",
+            body: "People say ozone is pollution, and mean both things at once. Stratospheric ozone is a shield that absorbs ultraviolet light; tropospheric ozone is an irritant made by sunlight acting on vehicle exhaust. Same molecule, opposite verdicts, and the confusion is why a headline saying ozone is increasing can be good news or bad. The second mistake is the dilution argument, which says a discharge is acceptable because the sea is large. A persistent substance accumulates wherever it is stable, which is why polychlorinated biphenyls were found in Arctic animals that had never been near a factory.",
+          },
+          {
+            heading: "Remember it",
+            body: "A cycle, a push, and a threshold. Three checks: (1) Why did the inertness of CFCs matter for the ozone layer? (2) What is the difference between stratospheric and tropospheric ozone? (3) Convert 100 parts per billion of a gas of molar mass 64 into milligrams per cubic metre.",
+          },
+          {
+            heading: "Go deeper",
+            body: "Read Molina and Rowland's 1974 paper, then read the Montreal Protocol itself, which is short and full of escape clauses that made agreement possible. Then read about the substances that replaced CFCs, the hydrofluorocarbons, which are harmless to ozone and powerful greenhouse gases, and the Kigali amendment that followed. For the unsolved end, read about PFAS: carbon-fluorine bonds are so strong that the compounds persist for decades, which is why they are called forever chemicals.",
+          },
+          {
+            heading: "Difficult words",
+            body: "Persistent means it does not break down in the environment, which is why a small discharge can become a global one. {{Half-life}} is the measure of how long that takes, and for some of these compounds it is measured in decades. Bioaccumulation means it concentrates in living tissue, so the animal at the top of a food chain carries more than the water it drank. {{Entropy}} is why a discharge spreads out from its source, and why spreading is not the same as being destroyed.",
+          },
+        ], connections: ["Non-metals cycle through the environment.", "Analytical chemistry is what makes a part per billion measurable.", "Industrial chemistry is the source of most of the substances concerned."], uncertainty: "How the climate system will respond to continued emissions is the central uncertainty, and it is a question of physics and chemistry together. How much of a legacy pollutant is stored in soil and sediment, waiting to move, is usually estimated rather than measured.", career: "Environmental regulation, water treatment, air quality monitoring and contaminated land assessment all run on these measurements.",
         sources: [
-          { label: "Wikipedia, \"Environmental chemistry\"", url: "https://en.wikipedia.org/wiki/Environmental_chemistry" },
-          { label: "EPA, air and water quality", url: "https://www.epa.gov" }
+          { label: "Wikipedia, \"Environmental chemistry\" (the cycles, pollutants and their measurement)", url: "https://en.wikipedia.org/wiki/Environmental_chemistry" },
+          { label: "Wikipedia, \"Ozone depletion\" (Molina and Rowland, and the chemistry of chlorine)", url: "https://en.wikipedia.org/wiki/Ozone_depletion" },
+          { label: "Wikipedia, \"Montreal Protocol\" (1987, and the Kigali amendment)", url: "https://en.wikipedia.org/wiki/Montreal_Protocol" }
         ]
       }
     ] },
     { id: "industrial-chemistry", title: "Industrial Chemistry", intro: "Chemistry at scale.", topics: [
-      { id: "industrial-chemistry", title: "Industrial Chemistry", kicker: "From laboratory reaction to factory process", minutes: 13,
-        story: "Industrial chemistry is the design and operation of chemical processes at scale. The challenges are not only making the reaction work but making it safe, efficient and economical, and disposing of the waste.",
+      { id: "industrial-chemistry", title: "Industrial Chemistry", kicker: "Half your nitrogen was made in a reactor", minutes: 16,
+        story: "Roughly half the nitrogen atoms in your body came out of a pressure vessel at about 450 degrees Celsius and 200 times atmospheric pressure, on an iron catalyst that costs almost nothing per tonne. Nitrogen from the air and hydrogen from natural gas, in the ratio the plants have used for a century. The reaction is energetically uphill at low pressure and destroys itself with heat at high pressure, and running it in the narrow window between those two facts is what feeds several billion people.",
         sections: [
-          { heading: "Flagship processes", body: "The Haber-Bosch process makes ammonia from nitrogen and hydrogen at high pressure and temperature with an iron catalyst, feeding half the world. The Contact process makes sulfuric acid. The Solvay process makes soda ash. These three underpin most of the chemical industry." },
-          { heading: "Scale-up", body: "A reaction that works in a flask may fail in a 100,000 litre reactor because of heat transfer, mixing and safety. Process engineers design reactors, heat exchangers and separation units. The economics often depend on energy and feedstock prices." },
-          { heading: "Catalysis", body: "Catalysts make reactions faster and more selective, and they are the heart of industrial chemistry. A good catalyst lasts years and is not consumed. Finding one is still partly empirical." },
-          { heading: "Waste and safety", body: "Green chemistry aims to reduce waste and hazard at the design stage. Process safety management prevents catastrophic releases. The Bhopal disaster in 1984 killed thousands and reshaped industrial safety regulation." }
-        ], connections: ["Thermodynamics and kinetics govern the processes.", "Catalysis is central.", "Environmental chemistry handles the waste."], uncertainty: "How to decarbonise the chemical industry, which relies on fossil feedstocks and high temperatures, is a major open problem.", career: "Chemical engineering, process design, and industrial safety.",
+          {
+            heading: "Three processes under everything",
+            body: "Ammonia comes from Haber-Bosch, which takes nitrogen from air and hydrogen from reforming natural gas over an iron catalyst promoted with potassium, at 400 to 500 degrees Celsius and 150 to 300 bar. Sulphuric acid comes from the Contact process: burn sulphur to sulphur dioxide, oxidise it to trioxide over a vanadium pentoxide catalyst, then absorb it in acid. Soda ash comes from the Solvay process, which passes ammonia and carbon dioxide through brine. Ammonia feeds fertiliser, sulphuric acid is the reagent behind phosphate fertiliser and metal processing, and soda ash goes into glass, soaps and detergents. Between them they are the reason modern chemical manufacture exists at all.",
+          },
+          {
+            heading: "Why scale changes the problem",
+            body: "A reaction that works in a flask can kill people in a thousand-cubic-metre reactor, and the reason is geometry. Heat generated by a reaction grows with volume, which scales as the cube of the vessel's size, while heat removed through its walls grows with surface area, which scales as the square. Double the reactor and the cooling capacity per unit of reaction volume halves. That is why stirred vessels, cooling coils, relief systems and the discipline of process safety exist, and why a runaway in a large vessel is not a slower version of a runaway in a small one.",
+          },
+          {
+            heading: "Bhopal, and what it changed",
+            body: "On the night of 2 December 1984, water entered a tank of methyl isocyanate at a pesticide plant in Bhopal, and the resulting reaction released a cloud over a crowded city. The immediate death toll was in the thousands and the injury toll in the hundreds of thousands. The components of the failure are taught to every chemical engineering student: a reaction whose heat is not removed, relief devices that could not cope, refrigeration that had been switched off to save money, instrumentation that did not alarm, staffing cut, and a community built against the fence. The lessons are the ordinary ones, which is why the disaster is still used as a case study rather than as history.",
+          },
+          {
+            heading: "The one idea",
+            body: "A working reaction is the easy part. The engineering question is whether it can be run in a big vessel without running away, and that is a question about heat, mixing and time.",
+          },
+          {
+            heading: "Worked example",
+            body: "A large ammonia plant makes about 1,000 tonnes a day, which is roughly 680 moles of ammonia per second. Each two moles of ammonia needs three of hydrogen, so the reactor consumes about 1,000 moles of hydrogen a second, which is about 2 kilograms of hydrogen, about 4 kilograms of methane once reforming is counted. That is why the plant is built next to a gas pipeline and why a gas price change moves the cost of fertiliser within a season, and it is the arithmetic behind every ammonia announcement: the process is cheap chemistry and expensive gas.",
+          },
+          {
+            heading: "Common mistake",
+            body: "People say a catalyst makes more product. It does not. A catalyst lowers the activation energy and so shortens the time to reach {{thermal-equilibrium}}, and it cannot move the equilibrium position itself. If a reaction is not favoured at a given pressure and temperature, the best catalyst in the world will give you the unfavourable amount faster. Haber-Bosch works because the equilibrium is favourable at high pressure, and the iron catalyst is what makes it happen in seconds instead of years.",
+          },
+          {
+            heading: "Remember it",
+            body: "Three processes, one geometry, one poison. Three checks: (1) Which process makes ammonia, and at what pressure? (2) Why does cooling get harder as a reactor gets bigger? (3) What can a catalyst change, and what can it not?",
+          },
+          {
+            heading: "Go deeper",
+            body: "Read about the Haber-Bosch process and then about Fritz Haber himself, who also led the development of chemical weapons, which is the uncomfortable part of the story that the fertiliser statistic tends to skip. Then read about green chemistry and atom economy, and notice how a process can be efficient at every step and still generate a mountain of salt. For the live question, read about ammonia as a hydrogen carrier and as a shipping fuel, where the same century-old reactor is being reconsidered as a way to move energy rather than nitrogen.",
+          },
+          {
+            heading: "Difficult words",
+            body: "{{Thermal-equilibrium}} is the balance point a reversible reaction reaches, where forward and reverse rates are equal. Atom economy is the fraction of the starting material's mass that ends up in the product you want. Process safety is the engineering discipline that treats a release as the design case rather than an accident.",
+          },
+        ], connections: ["Thermodynamics sets whether the equilibrium is favourable; kinetics sets how fast.", "Catalysis is where most industrial research money goes.", "Environmental chemistry is where the waste and the emissions end up."], uncertainty: "How to decarbonise the industry is unsolved. Ammonia and methanol can be made from green hydrogen, but the plants would need electricity at a scale and price that does not yet exist, and the high-temperature processes have few alternatives.", career: "Chemical engineering, process design, plant operation and process safety all sit between a laboratory and a tonne of product.",
         sources: [
-          { label: "Wikipedia, \"Chemical industry\"", url: "https://en.wikipedia.org/wiki/Chemical_industry" },
+          { label: "Wikipedia, \"Haber process\" (the catalyst, the pressure and the equilibrium)", url: "https://en.wikipedia.org/wiki/Haber_process" },
+          { label: "Wikipedia, \"Chemical industry\" (the processes and their scale)", url: "https://en.wikipedia.org/wiki/Chemical_industry" },
           { label: "OpenStax Chemistry 2e, 12.7 Catalysis", url: "https://openstax.org/books/chemistry-2e/pages/12-7-catalysis" }
         ]
       }
     ] },
     { id: "materials-chemistry", title: "Materials Chemistry", intro: "Designing substances with useful properties.", topics: [
-      { id: "materials-chemistry", title: "Materials Chemistry", kicker: "From ceramics to semiconductors", minutes: 13,
-        story: "Materials chemistry designs and makes substances with useful properties: ceramics, polymers, metals, composites and nanomaterials. The goal is to connect structure at the atomic level to behaviour at the human scale.",
+      { id: "materials-chemistry", title: "Materials Chemistry", kicker: "The blade that runs hotter than the metal it is made from", minutes: 16,
+        story: "A modern jet engine runs its turbine blades at around 1,500 degrees Celsius, and the nickel superalloy they are cast from melts at about 1,350. The metal is not defying physics. Three separate tricks are keeping it alive at once: the blade is grown as a single crystal, it is coated in a ceramic that conducts heat badly, and it is drilled with channels that bleed cool air through it. Materials chemistry is the discipline of finding those three tricks and making them cheap enough to repeat a million times.",
         sections: [
-          { heading: "Ceramics", body: "Ceramics are inorganic, non-metallic solids, usually oxides or nitrides, made by firing. They are hard, brittle and heat-resistant. Alumina and silicon carbide are used for cutting tools and armour; zirconia is used in dental crowns." },
-          { heading: "Semiconductors", body: "Silicon is doped with tiny amounts of boron or phosphorus to make p-type or n-type semiconductors. The junction between them is the basis of diodes and transistors, and therefore of all modern electronics." },
-          { heading: "Composites and nanomaterials", body: "Composites combine materials to get properties neither has alone, such as carbon fibre in a polymer matrix. Nanomaterials have dimensions of 1 to 100 nanometres and properties different from the bulk, such as the colour of gold nanoparticles." },
-          { heading: "Characterisation", body: "Materials are characterised by X-ray diffraction, electron microscopy and spectroscopy. The structure-property relationship is the central idea: change the structure and you change the property." }
-        ], connections: ["Solid-state chemistry is the foundation.", "Polymers are a major class of materials.", "Nanotechnology extends materials chemistry."], uncertainty: "How to scale up nanomaterial production while controlling properties is still a challenge.", career: "Materials science, semiconductor industry, and nanotechnology.",
+          { heading: "Four things, not one", body: "A material is not a substance with properties. It is a chain: structure, then properties, then processing, then performance. Change the processing and the structure changes, and the same alloy becomes tough or brittle. Cast a nickel blade with many grains and, at high temperature, the grains slide past each other and the blade stretches, which is called creep. Cast it as one crystal with no grain boundaries at all and the mechanism has nowhere to start. Nothing about the atoms changed. The arrangement did." },
+          { heading: "Strong, stiff, tough: three words people use as one", body: "Strength is how much stress a material takes before it fails. Stiffness is how much it bends under that stress, and it does not change with heat treatment. Toughness is how much energy it absorbs before breaking, which is why glass can be stronger than steel in compression and still shatter when you drop it. Ceramics are stiff, hard and brittle: alumina cutting tools keep an edge that steel loses, and the same tool fails by chipping rather than bending. Composites are the other trade: carbon fibre in a polymer matrix is about fifteen times the specific strength of steel, and it is also anisotropic, so a layup that is wrong for one load direction has strength in the wrong place." },
+          { heading: "Glass that survives a pocket", body: "Ordinary glass is strong in compression and weak in tension, which is why a scratch on the surface matters so much: the crack opens under tension and runs. Chemically strengthened glass deals with that by putting the surface into permanent compression. Sodium ions near the surface are swapped for larger potassium ions in a hot salt bath, and the bigger ions jam into the same spaces, squeezing the surface layer. A crack now has to fight that compression before it can grow. The method is why a phone screen survives a fall that would destroy a window of the same thickness, and it is also why the edges, where the treatment is weakest, are where phones break." },
+          { heading: "The one idea", body: "A material is a structure, and its behaviour follows from the structure plus how it was processed, so changing one changes the others." },
+          { heading: "Worked example", body: "Compare steel and a carbon-fibre composite on specific strength, which is strength divided by density. Steel at 500 megapascals and 7,800 kilograms per cubic metre gives about 64 kilonewtons per kilogram. A composite at 1,500 megapascals and 1,600 kilograms per cubic metre gives about 940. That fifteenfold difference is why an aircraft wing can be lighter for the same load, and it is also why the same wing is harder to inspect: a composite can delaminate internally after an impact that leaves no visible mark, so the maintenance schedule changes with the material. A better material is not a free upgrade. It is a different set of failure modes." },
+          { heading: "Common mistake", body: "People say a material is better when they mean one property is higher. A dental crown needs hardness and chemical inertness, and zirconia gives both; a bicycle frame needs stiffness and toughness together, which is why carbon fibre wins there and not in a kitchen knife. The second mistake is to treat nanotechnology as miniature machinery. The useful effects are usually duller and stranger than that: gold nanoparticles are red or purple because the electrons on the surface respond to light at a different wavelength from bulk gold, and a catalyst with more surface per gram does more chemistry per gram." },
+          { heading: "Remember it", body: "Structure, property, processing, performance. Three checks: (1) Why does a single-crystal blade resist creep? (2) Why is glass strong in compression and weak in tension? (3) Which property decides whether a material survives a drop, and which decides whether it bends first?" },
+          { heading: "Go deeper", body: "Look up an Ashby chart, which plots one property against another for hundreds of materials at once, and read it as a map of trade-offs rather than a ranking. Then read about thermal barrier coatings on turbine blades, where a ceramic that barely conducts heat sits on a metal that must not oxidise, and ask what happens when the two expand differently as the engine heats. For the glass, read about ion exchange and then look at the failure pattern in a broken screen, which usually starts at an edge." },
+          { heading: "Difficult words", body: "Anisotropic means having different properties in different directions, which is normal for a fibre composite and for wood. Creep is slow stretching under a load held for a long time at high temperature. {{refractive-index}} is the property that makes glass bend light and also predicts how much a lens will bend it. {{superconductivity}} is the extreme version of what a material can do when structure and electrons line up, and it is why materials chemistry and condensed matter physics share their hardest problems." }
+        ], connections: ["Solid-state chemistry gives the crystal structures.", "Polymers are a class of materials with their own processing rules.", "Semiconductors show the same logic: the structure decides how electrons move."], uncertainty: "How a material will fail after ten thousand hours in service is still predicted from accelerated tests rather than known, and the gap between a lab coupon and a real component is where most materials failures live. Scaling a nanomaterial from a gram to a tonne usually changes the particle size distribution, and with it the property that made it interesting.", career: "Aerospace and automotive engineering, semiconductor fabrication, medical implants, battery development and civil infrastructure all depend on choosing and processing materials rather than merely specifying them.",
         sources: [
-          { label: "Wikipedia, \"Materials science\"", url: "https://en.wikipedia.org/wiki/Materials_science" },
+          { label: "Wikipedia, \"Materials science\" (structure, processing and the tetrahedron)", url: "https://en.wikipedia.org/wiki/Materials_science" },
+          { label: "Wikipedia, \"Superalloy\" (nickel alloys, single-crystal casting and creep)", url: "https://en.wikipedia.org/wiki/Superalloy" },
           { label: "OpenStax Chemistry 2e, 10.6 Lattice Structures in Crystalline Solids", url: "https://openstax.org/books/chemistry-2e/pages/10-6-lattice-structures-in-crystalline-solids" }
         ]
       }
     ] },
     { id: "computational-chemistry", title: "Computational Chemistry", intro: "Modelling molecules with computers.", topics: [
-      { id: "computational-chemistry", title: "Computational Chemistry", kicker: "Simulating molecules when experiments are hard", minutes: 13,
-        story: "Computational chemistry uses computers to model molecular structure and behaviour. It ranges from fast approximate methods to accurate but expensive quantum calculations, and it is now a standard tool alongside experiment.",
+      { id: "computational-chemistry", title: "Computational Chemistry", kicker: "Solving an equation nobody can solve, on purpose", minutes: 16,
+        story: "In 1964 two physicists proved that everything about a molecule in its ground state is fixed by one quantity: the density of its electrons. The proof was exact and it was useless on its own, because the function that connects density to energy is unknown. Chemistry then did what it does: it approximated the unknown part, checked the answers against experiment, and built a method so useful that it won a Nobel Prize and now runs on ordinary laptops. Density functional theory is a controlled guess that works.",
         sections: [
-          { heading: "Molecular mechanics", body: "Molecular mechanics treats atoms as balls and bonds as springs, using force fields fitted to experimental data. It is fast enough for large molecules such as proteins but cannot describe bond breaking." },
-          { heading: "Quantum methods", body: "Hartree-Fock and density functional theory solve approximate versions of the Schrodinger equation. DFT is the workhorse of computational chemistry because it balances accuracy and cost. Coupled cluster methods are more accurate but expensive." },
-          { heading: "Molecular dynamics", body: "Molecular dynamics simulates the motion of atoms over time using Newton's equations. It reveals how proteins move, how drugs bind and how materials deform. The timescales are short, picoseconds to microseconds, compared with real processes." },
-          { heading: "Applications", body: "Computational chemistry is used in drug discovery to screen compounds and predict binding, in materials design to predict properties, and in catalysis to understand mechanisms. It complements experiment but does not replace it." }
-        ], connections: ["Quantum mechanics is the theory.", "Molecular mechanics is the fast approximation.", "Drug discovery uses both."], uncertainty: "Predicting reaction rates and excited states accurately is still hard, and the choice of method affects the answer.", career: "Computational chemistry, drug discovery, and materials design.",
+          { heading: "Balls and springs, and the price of speed", body: "The cheapest approach does not use electrons at all. Molecular mechanics treats every atom as a ball and every bond as a spring, with charges sticking the pieces together, and the whole model is a force field fitted to experimental and calculated data. It is fast enough to move a protein with a hundred thousand atoms for microseconds, which is why it does drug docking: pose the molecule in the binding site, score the fit, repeat for a million candidates. The limit is built into the design. A spring cannot break, so a force field cannot describe a reaction, and a docking score is a guess about binding that has to be checked in a lab." },
+          { heading: "The ladder, and what each rung costs", body: "Above molecular mechanics sits a ladder of quantum methods. Hartree-Fock replaces the repulsion between electrons with an average field, which is fast and misses the correlation that keeps electrons apart. Second-order perturbation, MP2, adds some of it back. Coupled cluster with singles, doubles and a perturbative triples correction, written CCSD(T), is accurate enough to be called the gold standard and expensive enough to be used on molecules of a few dozen atoms. {{gradient descent}} on the energy surface is how any of them finds a geometry, step by step, until the forces fall to zero." },
+          { heading: "Why DFT is the workhorse anyway", body: "Density functional theory sits in the middle: it treats the electron density as the variable and folds the hard part into an exchange-correlation functional that is not known exactly. Every practical calculation uses an approximation to it, and the approximations are chosen by {{benchmark}}ing against a set of known results. That is the honest description of the field: not solving the equation, but choosing which approximation has failed least often for the system at hand. Walter Kohn shared the 1998 Nobel Prize in Chemistry with John Pople for this work and for the software that made it ordinary." },
+          { heading: "The one idea", body: "A calculation is an approximation chosen on purpose, and its value depends on whether that choice has been checked for the problem at hand." },
+          { heading: "Worked example", body: "Compare the cost of two methods on the same molecule of 100 atoms. With DFT the cost grows roughly with the cube of the size, so take 100 cubed, which is about one million units of work. With CCSD(T) the growth is nearer the seventh power, so 100 to the seventh is about one hundred trillion, or a hundred million times more. If the DFT calculation takes one minute, the coupled cluster one takes about 190 years. That single comparison explains why drug discovery uses force fields and why catalysis studies use DFT on a cluster of a few dozen atoms: the method is chosen by what the question can afford." },
+          { heading: "Common mistake", body: "People say the computer predicts the answer, as if a calculation were an experiment with better manners. Every number carries the error of the method, the basis set and the model of the solvent, and a predicted energy difference of two kilojoules per mole can reverse when the method changes. The second mistake is to compare numbers from different methods as though they shared a scale. A force-field binding score and a DFT reaction barrier are not the same kind of quantity, and putting them in one table is how a project convinces itself of something untrue." },
+          { heading: "Remember it", body: "Force fields for size, DFT for chemistry, coupled cluster for accuracy. Three checks: (1) Why can a force field not describe a bond breaking? (2) What does the exchange-correlation functional hide? (3) How much more expensive is the seventh-power method than the third-power one at 100 atoms?" },
+          { heading: "Go deeper", body: "Read about the Hohenberg-Kohn theorems and then read a paper that benchmarks functionals against a reference set, where the interesting part is the spread between the approximations rather than the headline error. Then read about AlphaFold, which shared the 2024 Nobel Prize in Chemistry with David Baker: it solved a prediction problem with a learned model rather than a physical one, which is the newest rung on the ladder and the one whose errors are hardest to characterise. For the older tool, run a geometry optimisation yourself on a small molecule with a free package and watch the energy fall step by step." },
+          { heading: "Difficult words", body: "A force field is a set of fitted equations for the energy of a molecule, not a field in the electromagnetic sense. Exchange and correlation are the two quantum effects that Hartree-Fock and simple DFT approximations handle badly. A basis set is the collection of functions used to build the orbitals. {{Benchmark}} is the test set that decides whether any of it can be trusted, and {{gradient descent}} is the stepping rule that finds a minimum." }
+        ], connections: ["Quantum mechanics supplies the equation being approximated.", "Chemical kinetics and catalysis are what the calculated barriers are for.", "Machine-learned potentials are now the fastest-growing branch, and they trade interpretability for speed."], uncertainty: "Whether a given functional will work on a new class of molecule cannot be known in advance, and the field still has no general theory of its own errors. Machine-learned potentials are faster and often more accurate for the data they were trained on, and nobody can yet say how they fail outside it.", career: "Drug discovery, catalyst design, battery chemistry and materials screening all run computational triage first, because a calculation is cheaper than a synthesis and a failed synthesis costs a month.",
         sources: [
-          { label: "Wikipedia, \"Computational chemistry\"", url: "https://en.wikipedia.org/wiki/Computational_chemistry" },
-          { label: "OpenStax Chemistry 2e, 8.1 Quantum Theory and Atomic Structure", url: "https://openstax.org/books/chemistry-2e/pages/8-1-quantum-theory-and-atomic-structure" }
+          { label: "Wikipedia, \"Computational chemistry\" (force fields, quantum methods and their scope)", url: "https://en.wikipedia.org/wiki/Computational_chemistry" },
+          { label: "Wikipedia, \"Density functional theory\" (Hohenberg-Kohn, Kohn-Sham and the functional problem)", url: "https://en.wikipedia.org/wiki/Density_functional_theory" },
+          { label: "Wikipedia, \"Coupled cluster\" (why CCSD(T) is called the gold standard)", url: "https://en.wikipedia.org/wiki/Coupled_cluster" }
         ]
       }
     ] },
@@ -481,7 +696,7 @@ export const CHEMISTRY_CURRICULUM = {
         ], connections: ["Organic chemistry provides the synthesis.", "Biochemistry provides the targets.", "Pharmacology tests the result."], uncertainty: "How to predict ADMET properties and clinical success from structure is still poor; most candidates fail in trials for reasons not visible in the lab.", career: "Medicinal chemistry, drug discovery, and pharmaceutical research.",
         sources: [
           { label: "Wikipedia, \"Medicinal chemistry\"", url: "https://en.wikipedia.org/wiki/Medicinal_chemistry" },
-          { label: "OpenStax Chemistry 2e, 20.4 Amines", url: "https://openstax.org/books/chemistry-2e/pages/20-4-amines" }
+          { label: "OpenStax Chemistry 2e, 20.4 Amines and Amides", url: "https://openstax.org/books/chemistry-2e/pages/20-4-amines-and-amides" }
         ]
       }
     ] }

@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
-import { Calendar, BookOpen } from 'lucide-react';
+import { BookOpen } from '@phosphor-icons/react/dist/csr/BookOpen';
+import { CalendarBlank as Calendar } from '@phosphor-icons/react/dist/csr/CalendarBlank';
 import EmptyState from './EmptyState';
 import { getReviewItems, reviewStatus, stepLabel } from '../utils/reviewPlanner';
 import '../styles/SmartRevision.css';
@@ -62,7 +63,7 @@ function SmartRevision({ selectedSubject }) {
                   <div className="revision-meta">
                     <span className="meta-badge">{stepLabel(item)}</span>
                     <span className="meta-time">
-                      <Calendar size={13} strokeWidth={1.5} aria-hidden="true" />
+                      <Calendar size={13} aria-hidden="true" />
                       <span>{status.label}</span>
                     </span>
                   </div>

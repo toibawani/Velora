@@ -1,328 +1,413 @@
 /* ==========================================================================
-   Velora Minds — browse, chat and Their World
-   Uses the shared design tokens; solid colors, no gradients, serif reading.
+   Velora Minds — browse, chat and Their World.
+   Paper and ink: hairlines, one accent, serif names. No pills, no rounded
+   cards floating on a tint, no gradient: a list you can read down.
    ========================================================================== */
 
 .minds-page {
-  max-width: 880px;
+  max-width: 720px;
   margin: 0 auto;
-  padding: 24px 20px 120px;
-  color: var(--color-text);
-  font-family: var(--font-body);
+  padding: 32px 24px 120px;
+  color: var(--ink);
+  font-family: var(--font-sans);
 }
 
+.minds-room {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ------------------------------------------------------------------ head --- */
+
 .minds-header {
-  margin-bottom: 20px;
+  margin-bottom: 28px;
 }
 
 .minds-back {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 44px;
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
   background: none;
-  border: none;
-  color: var(--color-text-muted);
-  font-family: var(--font-ui);
-  font-size: 0.85rem;
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
   cursor: pointer;
-  padding: 6px 0;
-  margin-bottom: 12px;
 }
-.minds-back:hover { color: var(--color-text); }
+.minds-back:hover { color: var(--ink); }
+.minds-back:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
 
 .minds-kicker {
-  font-family: var(--font-ui);
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
+  margin: 0 0 10px;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
-  color: var(--color-accent);
-  margin: 0 0 6px;
+  color: var(--ink-2);
 }
 
-.minds-header h1 {
+.minds-header h1,
+.minds-room-title h1 {
+  margin: 0 0 12px;
   font-family: var(--font-display);
-  font-weight: var(--weight-semibold);
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  line-height: var(--leading-tight);
-  margin: 0 0 10px;
-  color: var(--color-text);
+  font-size: var(--text-28);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: var(--tracking-tight);
+  color: var(--ink);
 }
 
 .minds-lead {
-  font-size: 1rem;
-  line-height: var(--leading-normal);
-  color: var(--color-text-muted);
-  max-width: 60ch;
   margin: 0;
+  max-width: 58ch;
+  font-size: var(--text-16);
+  line-height: var(--leading-relaxed);
+  color: var(--ink-2);
 }
 
 .minds-disclaimer {
-  display: inline-block;
-  margin-top: 10px;
-  font-family: var(--font-ui);
-  font-size: 0.78rem;
-  color: var(--color-text-muted);
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  padding: 4px 12px;
+  margin: 16px 0 0;
+  max-width: 58ch;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  line-height: var(--leading-normal);
+  color: var(--ink-2);
+  border: 0;
+  padding: 0;
 }
 
-/* ---- controls ---- */
+.minds-room-sub {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  color: var(--ink-2);
+}
+
+/* --------------------------------------------------------------- controls --- */
 
 .minds-controls {
-  margin-bottom: 24px;
+  margin-bottom: 8px;
 }
 
 .minds-search {
   display: flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  padding: 8px 12px;
-  max-width: 420px;
-  color: var(--color-text-muted);
-  margin-bottom: 14px;
-  background: var(--bg-elevated);
+  max-width: 360px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line-strong);
+  background: none;
+  color: var(--ink-2);
+}
+.minds-search:focus-within {
+  border-color: var(--ink);
+  color: var(--ink);
 }
 .minds-search input {
-  border: none;
+  flex: 1;
+  min-height: 44px;
+  border: 0;
   background: none;
   outline: none;
-  flex: 1;
-  font-family: var(--font-ui);
-  font-size: 0.95rem;
-  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  color: var(--ink);
 }
+.minds-search input::placeholder { color: var(--ink-2); }
 
+/* Nine group names do not fit beside the list at any width this column gets, and
+ * a nowrap strip cut the last one mid-word with no sign that the rest existed.
+ * They wrap: every group is visible, none is truncated, and the tab that is on
+ * still carries the 2px underline. */
 .minds-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 0 20px;
+  margin: 20px 0 0;
+  border-bottom: 1px solid var(--line);
+  overflow-x: visible;
 }
 
 .minds-tab {
-  font-family: var(--font-ui);
-  font-size: 0.82rem;
-  padding: 6px 14px;
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  background: var(--bg-elevated);
-  color: var(--color-text-muted);
+  flex: 0 0 auto;
+  white-space: nowrap;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 6px;
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
   cursor: pointer;
 }
+.minds-tab:hover { color: var(--ink); }
 .minds-tab.is-active {
-  background: var(--color-text);
-  border-color: var(--color-text);
-  color: var(--bg-elevated);
+  color: var(--ink);
+  border-bottom-color: var(--accent-primary);
+  background: none;
+}
+.minds-tab:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
 }
 
-/* ---- cards ---- */
+@media (max-width: 640px) {
+  .minds-tabs {
+    gap: 0 16px;
+  }
+  .minds-tab {
+    padding: 0 2px;
+    margin-bottom: 0;
+  }
+}
+
+/* ------------------------------------------------------------------- list --- */
 
 .minds-grid {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 14px;
+  display: block;
+  border-top: 1px solid var(--line);
 }
 
+.minds-grid li { border-bottom: 1px solid var(--line); }
+
 .minds-card {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 20px;
   width: 100%;
+  padding: 18px 4px;
+  border: 0;
+  border-radius: 0;
+  background: none;
   text-align: left;
-  background: var(--bg-elevated);
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-  padding: 18px;
   cursor: pointer;
-  font-family: var(--font-body);
-  color: var(--color-text);
-  transition: border-color 120ms ease;
+  color: var(--ink);
 }
-.minds-card:hover { border-color: var(--color-accent); }
+.minds-card:hover { background: var(--raised); }
+.minds-card:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
 
 .minds-card-name {
   font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: var(--weight-semibold);
-}
-.minds-card-dates {
-  font-family: var(--font-ui);
-  font-size: 0.78rem;
-  color: var(--color-text-muted);
-}
-.minds-card-groups {
-  font-family: var(--font-ui);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-  margin-top: 4px;
-}
-.minds-card-tagline {
-  font-size: 0.92rem;
-  line-height: var(--leading-normal);
-  color: var(--color-text-muted);
-  margin-top: 6px;
-}
-.minds-card-mode {
-  font-family: var(--font-ui);
-  font-size: 0.72rem;
-  color: var(--color-text-muted);
-  border-top: 1px solid var(--color-border);
-  padding-top: 8px;
-  margin-top: 8px;
+  font-size: var(--text-20);
+  font-weight: 500;
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.2;
 }
 
-.minds-empty {
-  color: var(--color-text-muted);
-  font-style: italic;
+.minds-card-dates {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.minds-card-groups {
+  grid-column: 1;
+  margin-top: 2px;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.minds-card-tagline {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+  max-width: 62ch;
+  font-size: var(--text-14);
+  line-height: var(--leading-normal);
+  color: var(--ink-2);
+}
+
+.minds-card-mode {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  color: var(--ink-2);
 }
 
 .minds-footnote {
-  margin-top: 36px;
-  font-family: var(--font-ui);
-  font-size: 0.78rem;
-  color: var(--color-text-muted);
-  border-top: 1px solid var(--color-border);
-  padding-top: 14px;
+  margin: 28px 0 0;
+  max-width: 60ch;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  line-height: var(--leading-normal);
+  color: var(--ink-2);
 }
 
-/* ---- chat room ---- */
-
-.minds-room-title h1 {
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  margin-bottom: 2px;
+.minds-empty,
+.minds-loading {
+  margin: 20px 0;
+  font-size: var(--text-14);
+  color: var(--ink-2);
 }
-.minds-room-sub {
-  font-family: var(--font-ui);
-  font-size: 0.82rem;
-  color: var(--color-text-muted);
-  margin: 0;
-}
-.minds-room .minds-disclaimer { margin-top: 8px; }
 
-.minds-room-tabs { margin-bottom: 18px; }
+/* --------------------------------------------------------------- the room --- */
+
+.minds-room-tabs {
+  margin-bottom: 24px;
+}
+
+.minds-starters {
+  padding: 24px 0 8px;
+}
+
+.minds-starter {
+  display: block;
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  font-family: var(--font-display);
+  font-size: var(--text-16);
+  line-height: var(--leading-normal);
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+}
+.minds-starter:hover { color: var(--accent-primary); }
+.minds-starter:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
 
 .minds-thread {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  min-height: 240px;
-  padding-bottom: 20px;
+  gap: 24px;
+  padding: 8px 0 24px;
+  /* Its own scroll area, so restoring a saved conversation does not scroll the
+   * page past the Mind's name and the back link. */
+  max-height: min(62vh, 680px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
 }
 
 .minds-bubble {
-  max-width: 78%;
-  padding: 12px 16px;
-  border-radius: 12px;
-  border: 1px solid var(--color-border);
-  background: var(--bg-elevated);
+  max-width: 62ch;
 }
-.minds-bubble--user {
-  align-self: flex-end;
-  background: var(--color-text);
-  border-color: var(--color-text);
-  color: var(--bg-elevated);
-}
-.minds-bubble--user .minds-bubble-who { color: var(--bg-elevated); opacity: 0.7; }
+
 .minds-bubble-who {
-  font-family: var(--font-ui);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
   margin: 0 0 6px;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--ink-2);
 }
+
 .minds-message-text p {
-  margin: 0 0 0.7em;
-  font-size: 0.98rem;
-  line-height: var(--leading-normal);
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: var(--text-18);
+  line-height: var(--leading-relaxed);
+  color: var(--ink);
 }
 .minds-message-text p:last-child { margin-bottom: 0; }
 
-.minds-typing { color: var(--color-text-muted); font-style: italic; margin: 0; }
-.minds-msg-error { color: var(--color-error); font-size: 0.8rem; margin: 6px 0 0; }
-.minds-stream-error {
-  font-family: var(--font-ui);
-  font-size: 0.85rem;
-  color: var(--color-error);
-  margin: 0;
+.minds-bubble--user {
+  align-self: flex-end;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--raised);
+}
+.minds-bubble--user .minds-message-text p {
+  font-family: var(--font-sans);
+  font-size: var(--text-16);
+  line-height: var(--leading-normal);
 }
 
-.minds-grounded { margin-top: 8px; }
+.minds-typing {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.minds-grounded {
+  margin-top: 8px;
+}
 .minds-grounded-toggle {
-  background: none;
-  border: none;
   padding: 0;
-  font-family: var(--font-ui);
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
 }
+.minds-grounded-toggle:hover { color: var(--ink); }
 .minds-grounded-body {
   margin-top: 6px;
-  font-family: var(--font-ui);
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
-  border-left: 2px solid var(--color-border);
-  padding-left: 10px;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  line-height: var(--leading-normal);
+  color: var(--ink-2);
 }
 .minds-grounded-body p { margin: 0 0 4px; }
 
-.minds-starters {
-  border: 1px dashed var(--color-border);
-  border-radius: 12px;
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.minds-msg-error,
+.minds-stream-error {
+  margin: 8px 0 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  color: var(--color-error);
 }
-.minds-starters > p:first-child {
-  font-family: var(--font-ui);
-  font-size: 0.8rem;
-  color: var(--color-text-muted);
-  margin: 0;
-}
-.minds-starter {
-  text-align: left;
-  background: var(--bg-elevated);
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  padding: 10px 14px;
-  font-family: var(--font-body);
-  font-size: 0.92rem;
-  color: var(--color-text);
-  cursor: pointer;
-}
-.minds-starter:hover { border-color: var(--color-accent); }
+
+/* --------------------------------------------------------------- composer --- */
 
 .minds-composer {
   position: sticky;
   bottom: 0;
   display: flex;
+  align-items: center;
   gap: 8px;
-  padding: 12px 0 4px;
-  background: var(--bg-primary);
+  margin-top: 8px;
+  padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--bg);
 }
+
 .minds-composer input {
   flex: 1;
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-  padding: 12px 14px;
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  color: var(--color-text);
-  background: var(--bg-elevated);
-  outline: none;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-16);
 }
-.minds-composer input:focus { border-color: var(--color-accent); }
+.minds-composer input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+  border-color: var(--ring);
+}
+
 .minds-send,
 .minds-clear {
   display: inline-flex;
@@ -330,59 +415,580 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  border-radius: 10px;
-  border: 1px solid var(--color-border);
-  background: var(--color-text);
-  color: var(--bg-elevated);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--ink);
   cursor: pointer;
 }
-.minds-clear {
-  background: var(--bg-elevated);
-  color: var(--color-text-muted);
+.minds-send {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--accent-contrast);
 }
-.minds-send:disabled { opacity: 0.4; cursor: default; }
-
-/* ---- Their World ---- */
-
-.minds-world {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  padding-bottom: 40px;
+.minds-send:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
-.minds-world section h3 {
-  font-family: var(--font-ui);
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-accent);
+.minds-send:focus-visible,
+.minds-clear:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------ their world --- */
+
+.minds-world section {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.minds-world h3 {
   margin: 0 0 10px;
-  border-bottom: 1px solid var(--color-border);
-  padding-bottom: 6px;
-}
-.minds-world section p,
-.minds-world section li {
-  font-size: 0.95rem;
-  line-height: var(--leading-normal);
-}
-.minds-world ul, .minds-world ol { padding-left: 20px; margin: 0; }
-.minds-world li { margin-bottom: 6px; }
-.minds-timeline li { margin-bottom: 8px; }
-.minds-idea { margin-bottom: 16px; }
-.minds-idea h4 {
   font-family: var(--font-display);
-  font-size: 1.05rem;
-  margin: 0 0 4px;
+  font-size: var(--text-20);
+  font-weight: 500;
+  letter-spacing: var(--tracking-tight);
 }
-.minds-legacy {
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-  padding: 16px 18px;
-  background: var(--bg-elevated);
+.minds-world p,
+.minds-world li {
+  margin: 0 0 8px;
+  max-width: 62ch;
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  line-height: var(--leading-relaxed);
+  color: var(--ink-2);
+}
+.minds-world ul,
+.minds-world ol {
+  margin: 0;
+  padding-left: 18px;
+}
+.minds-world a {
+  color: var(--ink);
+  text-underline-offset: 3px;
 }
 .minds-world-note {
-  font-family: var(--font-ui);
-  font-size: 0.78rem;
-  color: var(--color-text-muted);
+  font-size: var(--text-12);
+  color: var(--ink-2);
 }
-.minds-loading { color: var(--color-text-muted); font-style: italic; }
+.minds-idea h4 {
+  margin: 0 0 4px;
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  font-weight: 500;
+  color: var(--ink);
+}
+.minds-legacy {
+  padding-bottom: 40px;
+}
+
+@media (max-width: 900px) {
+  /* The floating bottom nav owns the bottom of a phone screen. A sticky
+     composer underneath it is a text box you cannot see, so on small screens
+     the composer sits at the end of the thread instead. */
+  .minds-composer {
+    position: static;
+  }
+
+  .minds-page {
+    padding-bottom: 140px;
+  }
+}
+
+@media (max-width: 480px) {
+  .minds-page {
+    padding: 24px 20px 140px;
+  }
+
+  .minds-card {
+    grid-template-columns: 34px 1fr;
+  }
+
+  .minds-card-dates {
+    grid-column: 2;
+    grid-row: auto;
+  }
+}
+
+/* ==========================================================================
+   v2 — the room, the reconstruction note and the conversation shelf.
+   Solid ink and one rust accent; the only motion is a typing dot.
+   ========================================================================== */
+
+.minds-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ------------------------------------------------------------------ card --- */
+
+.minds-card {
+  grid-template-columns: 40px 1fr auto;
+  gap: 4px 16px;
+  align-items: start;
+}
+
+.minds-card-monogram {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-top: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-14);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+}
+
+.minds-card-name,
+.minds-card-groups,
+.minds-card-tagline,
+.minds-card-mode {
+  grid-column: 2 / -1;
+}
+
+.minds-card-dates {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.minds-card:hover .minds-card-monogram {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------ room head --- */
+
+.minds-room-head {
+  margin-bottom: 8px;
+}
+
+.minds-room-id {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.minds-monogram {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-display);
+  font-size: var(--text-20);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+
+.minds-room-meta {
+  min-width: 0;
+}
+
+.minds-room-meta h1 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: var(--text-28);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+  color: var(--ink);
+}
+
+.minds-room-line {
+  margin: 8px 0 0;
+  max-width: 54ch;
+  font-family: var(--font-display);
+  font-size: var(--text-16);
+  line-height: var(--leading-normal);
+  color: var(--ink-2);
+}
+
+/* --------------------------------------------------------- reconstruction --- */
+
+.minds-recon {
+  margin: 18px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.minds-recon-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--ink-2);
+  cursor: pointer;
+  text-align: left;
+}
+.minds-recon-toggle:hover { color: var(--ink); }
+.minds-recon-toggle:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.minds-recon-toggle svg { transition: transform 140ms ease; }
+.minds-recon-toggle svg.is-open { transform: rotate(180deg); }
+
+.minds-recon-body {
+  padding: 0 0 18px;
+  max-width: 66ch;
+}
+.minds-recon-body p {
+  margin: 0 0 10px;
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  line-height: var(--leading-relaxed);
+  color: var(--ink-2);
+}
+.minds-recon-body ul {
+  margin: 0 0 12px;
+  padding-left: 16px;
+}
+.minds-recon-body li {
+  margin: 0 0 8px;
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  line-height: var(--leading-relaxed);
+  color: var(--ink-2);
+}
+.minds-recon-body strong { color: var(--ink); font-weight: 500; }
+.minds-recon-body a {
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
+.minds-recon-sources,
+.minds-recon-links {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.minds-recon-sources > p,
+.minds-recon-links > p {
+  margin: 0 0 6px;
+  font-size: var(--text-12);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+/* ---------------------------------------------------------------- recent --- */
+
+.minds-recent {
+  margin: 28px 0 4px;
+  border-top: 1px solid var(--line);
+}
+
+.minds-section-title {
+  margin: 0;
+  padding: 14px 0 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  font-weight: 500;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.minds-recent ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.minds-recent li { border-bottom: 1px solid var(--line); }
+
+.minds-recent-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 16px;
+  width: 100%;
+  padding: 12px 4px;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.minds-recent-row:hover { background: var(--raised); }
+.minds-recent-row:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+.minds-recent-name {
+  font-family: var(--font-display);
+  font-size: var(--text-18);
+  color: var(--ink);
+}
+.minds-recent-when {
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  color: var(--ink-2);
+}
+.minds-recent-preview {
+  grid-column: 1 / -1;
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  line-height: var(--leading-normal);
+  color: var(--ink-2);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
+
+/* -------------------------------------------------------------- starters --- */
+
+.minds-starters-kicker {
+  margin: 0 0 8px;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.minds-starters-lead {
+  margin: 0 0 18px;
+  max-width: 56ch;
+  font-family: var(--font-display);
+  font-size: var(--text-20);
+  line-height: var(--leading-normal);
+  color: var(--ink);
+}
+
+.minds-starter-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.minds-starter-more:hover { color: var(--ink); }
+
+/* ---------------------------------------------------------------- thread --- */
+
+.minds-thread {
+  min-height: 200px;
+}
+
+.minds-bubble--assistant {
+  max-width: 64ch;
+}
+
+.minds-bubble-time {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.minds-typing {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+}
+
+.minds-typing-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--ink-2);
+  border-radius: 50%;
+  animation: minds-pulse 1.2s infinite ease-in-out;
+}
+.minds-typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.minds-typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+.minds-typing-label {
+  margin-left: 6px;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  color: var(--ink-2);
+}
+
+@keyframes minds-pulse {
+  0%, 80%, 100% { opacity: 0.35; }
+  40% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .minds-typing-dot { animation: none; opacity: 0.6; }
+  .minds-recon-toggle svg { transition: none; }
+}
+
+.minds-msg-note {
+  margin: 8px 0 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  color: var(--ink-2);
+}
+
+.minds-stream-error {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.minds-stream-error p { margin: 0 0 8px; }
+
+.minds-retry {
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.minds-retry:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* -------------------------------------------------------------- composer --- */
+
+.minds-composer {
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.minds-composer-field {
+  flex: 1;
+  display: block;
+  min-width: 0;
+}
+
+.minds-composer textarea {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  max-height: 160px;
+  padding: 11px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-16);
+  line-height: var(--leading-normal);
+  resize: none;
+  field-sizing: content;
+}
+.minds-composer textarea:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+  border-color: var(--ring);
+}
+.minds-composer textarea:disabled { opacity: 0.7; }
+
+.minds-stop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--bg);
+  cursor: pointer;
+}
+.minds-stop:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.minds-quota {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+.minds-composer-note {
+  margin: 8px 0 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  color: var(--ink-2);
+}
+
+@media (max-width: 480px) {
+  .minds-card {
+    grid-template-columns: 34px 1fr;
+  }
+  .minds-card-monogram {
+    width: 30px;
+    height: 30px;
+    font-size: var(--text-12);
+  }
+  .minds-room-meta h1 { font-size: var(--text-20); }
+  .minds-monogram {
+    width: 46px;
+    height: 46px;
+    font-size: var(--text-18);
+  }
+  .minds-starters-lead { font-size: var(--text-18); }
+  .minds-quota {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+.minds-composer-note { display: none; }
+}
+
+
+/* One line for a returning reader, above the index. */
+.minds-continue {
+  margin: 0 0 24px;
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  color: var(--ink-2);
+}
+.minds-continue-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-primary);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

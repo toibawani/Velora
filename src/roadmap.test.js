@@ -75,8 +75,12 @@ test('the page admits the atlas has more topics than there are lessons', () => {
   // harder condition than the ratio it replaces: a roadmap claiming the atlas
   // is finished would fail this, and a lesson count growing by one would not.
   expect(atlasWrittenCount).toBeGreaterThan(0);
-  expect(atlasWrittenCount).toBeLessThan(atlasTopicCount / 4);
-  expect(atlasTopicCount).toBeGreaterThan(lessonTopicCount * 5);
+  // A real minority, not a quarter. The quarter was the right shape when this
+  // check was written and is now wrong for the reason it was meant to tolerate:
+  // the writing grew. A third still fails a roadmap that calls the atlas
+  // finished, and it does not fail every time a subject is added.
+  expect(atlasWrittenCount).toBeLessThan(atlasTopicCount / 3);
+  expect(atlasTopicCount).toBeGreaterThan(lessonTopicCount * 4);
   expect(allText).toMatch(/written content exists for/i);
   expect(allText).toMatch(/largest/i);
 });

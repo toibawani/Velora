@@ -1,57 +1,39 @@
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import MobileNav from './MobileNav';
-import { SCREENS } from '../navigation';
+import { MOBILE_DESTINATIONS } from '../navigation';
 
-test('opens and closes mobile nav drawer when clicking toggle and item', () => {
-  const mockSetScreen = jest.fn();
-  const mockLogout = jest.fn();
-
+const renderNav = () =>
   render(
-    <MobileNav
-      currentScreen="universe"
-      setScreen={mockSetScreen}
-      onLogout={mockLogout}
-    />
+    <MemoryRouter>
+      <MobileNav />
+    </MemoryRouter>
   );
 
-  const toggleBtn = screen.getByRole('button', { name: /open mobile navigation/i });
-  expect(toggleBtn).toBeInTheDocument();
-
-  // Click toggle to open
-  fireEvent.click(toggleBtn);
-  expect(screen.getByText('VELORA')).toBeInTheDocument();
-
-  // Click nav item
-  const learnBtn = screen.getByRole('button', { name: 'Learn' });
-  fireEvent.click(learnBtn);
-  expect(mockSetScreen).toHaveBeenCalledWith('learn');
-});
-
-test('every nav entry carries a drawn icon rather than a text glyph', () => {
-  render(<MobileNav currentScreen="universe" setScreen={jest.fn()} />);
-  fireEvent.click(screen.getByRole('button', { name: /open mobile navigation/i }));
-
-  // Two entries used to render an emoji through a function that returned a
-  // string, which the render code had to sniff for at runtime. An icon
-  // component draws an svg and a glyph draws none, so this is the check that
-  // keeps a glyph from coming back: every entry has to have a real icon.
-  // Every entry in the shared registry, checked through the drawer. This used
-  // to be a hardcoded list of the six the drawer happened to have, which meant
-  // a seventh screen could be added to the app and never checked here. It is
-  // now SCREENS itself, so the test cannot fall behind the registry.
-  SCREENS.forEach(({ drawerLabel }) => {
-    const button = screen.getByRole('button', { name: drawerLabel });
-    expect(button).toContainHTML('<svg');
+test('the bottom bar carries every destination in the registry', () => {
+  renderNav();
+  const bar = screen.getByRole('navigation', { name: 'Mobile Navigation' });
+  const links = within(bar).getAllByRole('link');
+  // Home and Me stay as labelled phone targets even though the desktop top
+  // nav is only Learn, Minds and Dictionary.
+  expect(links).toHaveLength(MOBILE_DESTINATIONS.length);
+  MOBILE_DESTINATIONS.forEach((destination) => {
+    expect(within(bar).getByRole('link', { name: destination.label })).toBeInTheDocument();
   });
 });
 
-test('the drawer offers every screen the app has, including the Journey', () => {
-  render(<MobileNav currentScreen="universe" setScreen={jest.fn()} />);
-  fireEvent.click(screen.getByRole('button', { name: /open mobile navigation/i }));
+test('labels are always visible, not icon-only', () => {
+  renderNav();
+  MOBILE_DESTINATIONS.forEach((destination) => {
+    expect(screen.getByText(destination.label)).toBeInTheDocument();
+  });
+});
 
-  // The Journey was in no nav surface at all before this commit: grep for
-  // 'journey' found exactly one hit in the whole of src, its own render line in
-  // App.js. The screen existed and could not be reached.
-  expect(screen.getByRole('button', { name: 'Journey' })).toBeInTheDocument();
+test('every entry draws an icon rather than a text glyph', () => {
+  renderNav();
+  MOBILE_DESTINATIONS.forEach((destination) => {
+    const link = screen.getByRole('link', { name: destination.label });
+    expect(link).toContainHTML('<svg');
+  });
 });

@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-import { HelpCircle } from 'lucide-react';
+import { HelpCircle } from '../icons';
 import '../../styles/ui/EmptyState.css';
 
 /**

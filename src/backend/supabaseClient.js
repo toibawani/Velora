@@ -3,22 +3,18 @@ import { createClient } from '@supabase/supabase-js';
 /**
  * The only place a Supabase client is created.
  *
- * The two values are the project URL and the publishable ("anon") key. Both are
- * public by design and both are baked into the bundle at build time by Create
- * React App, which is why they are read from REACT_APP_* and not from a secret
- * store. The key can read what Row Level Security allows an anonymous visitor to
- * read and nothing else; see docs/SECURITY.md for what that means and what it
- * does not.
+ * Both values are public by design: the project URL and the publishable
+ * ("anon") key. Row Level Security, not the key, decides what a request can
+ * read. The service role key is never read here and must never appear in a
+ * REACT_APP_ variable; it exists only inside the delete-account Edge Function.
  *
- * When either value is missing the app is exactly what it was before accounts
- * existed: no client, no network calls, everything in localStorage. That is not
- * a degraded mode, it is the default build, and every caller checks
- * `backendEnabled` before offering an account control.
+ * The PKCE flow is used for both the OAuth redirect and the email links. Tokens
+ * stay in this browser's session and are refreshed by the SDK; no custom
+ * session, cookie or token handling exists in this project.
  */
 const url = process.env.REACT_APP_SUPABASE_URL;
 const key = process.env.REACT_APP_SUPABASE_ANON_KEY;
 
-/** True only when both values are present and the URL is a valid http/https URL. */
 const isValidUrl = (value) => {
   if (!value || typeof value !== 'string') return false;
   try {
@@ -31,12 +27,37 @@ const isValidUrl = (value) => {
 
 export const backendEnabled = Boolean(url && key && isValidUrl(url));
 
+/**
+ * The project host, for messages that must name what is unreachable.
+ *
+ * A host is public — it is in every request the browser makes — and naming it
+ * is what turns "something went wrong" into "this project no longer exists".
+ * The key is never exported from here.
+ */
+export const supabaseProjectHost = backendEnabled ? new URL(url).host : '';
+
 export const supabase = backendEnabled
   ? createClient(url, key, {
       auth: {
+        flowType: 'pkce',
         persistSession: true,
         autoRefreshToken: true,
         detectSessionInUrl: true,
       },
     })
   : null;
+
+/**
+ * The current access token, for the one place that needs it by hand: the
+ * Authorization header on /api/minds-chat and /api/delete-account.
+ *
+ * getSession refreshes an expired token before answering, so a request made
+ * after a long pause is not sent with a dead token. Returns '' when nobody is
+ * signed in.
+ */
+export async function getAccessToken() {
+  if (!backendEnabled) return '';
+  const { data, error } = await supabase.auth.getSession();
+  if (error) return '';
+  return data.session?.access_token || '';
+}

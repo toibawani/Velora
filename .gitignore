@@ -32,6 +32,13 @@ coverage
 
 # tool working directories
 .freebuff/
+.wt/
+walk.js
 
 # artefacts written by the layout audit when a check fails (CI uploads them)
 audit-artifacts/
+
+
+
+# live eval results (may contain model output)
+evals-minds-results.json

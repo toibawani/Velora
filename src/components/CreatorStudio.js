@@ -1,6 +1,18 @@
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
-import { Palette, NotebookPen, Brain, Layers, BookOpen, Save, Check, Link2, Plus, X, Upload, Rocket, Sparkles } from 'lucide-react';
+import { BookOpen } from '@phosphor-icons/react/dist/csr/BookOpen';
+import { Brain } from '@phosphor-icons/react/dist/csr/Brain';
+import { Check } from '@phosphor-icons/react/dist/csr/Check';
+import { FloppyDisk as Save } from '@phosphor-icons/react/dist/csr/FloppyDisk';
+import { Link as Link2 } from '@phosphor-icons/react/dist/csr/Link';
+import { Notebook as NotebookPen } from '@phosphor-icons/react/dist/csr/Notebook';
+import { Palette } from '@phosphor-icons/react/dist/csr/Palette';
+import { Plus } from '@phosphor-icons/react/dist/csr/Plus';
+import { Rocket } from '@phosphor-icons/react/dist/csr/Rocket';
+import { Sparkle as Sparkles } from '@phosphor-icons/react/dist/csr/Sparkle';
+import { Stack as Layers } from '@phosphor-icons/react/dist/csr/Stack';
+import { UploadSimple as Upload } from '@phosphor-icons/react/dist/csr/UploadSimple';
+import { X } from '@phosphor-icons/react/dist/csr/X';
 import '../styles/Creator.css';
 
 /**

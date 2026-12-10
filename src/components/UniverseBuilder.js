@@ -1,6 +1,15 @@
 import PropTypes from 'prop-types';
 import React, { useRef, useState } from 'react';
-import { Orbit, TrendingUp, Map as MapIcon, Leaf, Wind, Zap, Atom, Dna, Lightbulb, X } from 'lucide-react';
+import { Atom } from '@phosphor-icons/react/dist/csr/Atom';
+import { Dna } from '@phosphor-icons/react/dist/csr/Dna';
+import { Leaf } from '@phosphor-icons/react/dist/csr/Leaf';
+import { Lightbulb } from '@phosphor-icons/react/dist/csr/Lightbulb';
+import { Lightning as Zap } from '@phosphor-icons/react/dist/csr/Lightning';
+import { MapTrifold as MapIcon } from '@phosphor-icons/react/dist/csr/MapTrifold';
+import { Planet as Orbit } from '@phosphor-icons/react/dist/csr/Planet';
+import { TrendUp as TrendingUp } from '@phosphor-icons/react/dist/csr/TrendUp';
+import { Wind } from '@phosphor-icons/react/dist/csr/Wind';
+import { X } from '@phosphor-icons/react/dist/csr/X';
 import '../styles/Universe.css';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 
@@ -417,11 +426,10 @@ function UniverseBuilder({ topic, onBack }) {
                       r={isSelected ? 32 : 24}
                       fill="var(--bg-secondary)"
                       stroke={nodeColor}
-                      strokeWidth={isSelected ? "2.5" : "1.5"}
                     />
                     {/* Lucide renders an <svg>, so a nested <svg> at the node origin
                         replaces the emoji glyph that used to sit in a <text> here. */}
-                    <NodeIcon size={16} x={-8} y={-7} color={nodeColor} strokeWidth={1.75} aria-hidden="true" />
+                    <NodeIcon size={16} x={-8} y={-7} color={nodeColor} aria-hidden="true" />
                     <text
                       y="36"
                       textAnchor="middle"

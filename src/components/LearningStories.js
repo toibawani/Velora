@@ -1,6 +1,8 @@
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
-import { Orbit, Landmark, Telescope } from 'lucide-react';
+import { Bank as Landmark } from '@phosphor-icons/react/dist/csr/Bank';
+import { Binoculars as Telescope } from '@phosphor-icons/react/dist/csr/Binoculars';
+import { Planet as Orbit } from '@phosphor-icons/react/dist/csr/Planet';
 import '../styles/LearningStories.css';
 
 /**

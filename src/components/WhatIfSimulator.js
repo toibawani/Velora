@@ -1,6 +1,10 @@
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
-import { Sparkles, X, Microscope, BarChart3, Lightbulb } from 'lucide-react';
+import { ChartBar as BarChart3 } from '@phosphor-icons/react/dist/csr/ChartBar';
+import { Lightbulb } from '@phosphor-icons/react/dist/csr/Lightbulb';
+import { Microscope } from '@phosphor-icons/react/dist/csr/Microscope';
+import { Sparkle as Sparkles } from '@phosphor-icons/react/dist/csr/Sparkle';
+import { X } from '@phosphor-icons/react/dist/csr/X';
 import '../styles/WhatIf.css';
 
 /**

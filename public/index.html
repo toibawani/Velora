@@ -34,11 +34,11 @@
     -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com https://wxiqtqvofdmxfrbbjsju.supabase.co wss://wxiqtqvofdmxfrbbjsju.supabase.co; media-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-src 'none'"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.supabase.co; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; media-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-src https://accounts.google.com"
     />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#F6EFE4" />
+    <meta name="theme-color" content="#0E0E0D" />
     <!--
       Runs before the first paint, so it is a blocking classic script rather
       than a deferred one. It lives in public/ instead of inline because the CSP
@@ -47,7 +47,7 @@
     <script src="%PUBLIC_URL%/theme-init.js"></script>
     <meta
       name="description"
-      content="VELORA is a reference book that needs no account. Every topic is listed from day one, the ones with a lesson are marked written, and the rest say not written yet. Everything is stored in your browser unless you sign in."
+      content="VELORA is a reference book for curious people. Every topic is listed from day one, the ones with a lesson are marked written, and the rest say not written yet. Sign in to keep your progress, notes and Mind conversations with you."
     />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta name="referrer" content="no-referrer" />
@@ -72,7 +72,7 @@
     <meta property="og:title" content="VELORA: a reference book for curious people" />
     <meta
       property="og:description"
-      content="A reference book that needs no account. Every topic is listed from day one; the ones with nothing written behind them say so instead of opening a placeholder page. Nothing is sent anywhere unless you switch analytics on or sign in."
+      content="A reference book for curious people. Every topic is listed from day one; the ones with nothing written behind them say so instead of opening a placeholder page."
     />
     <meta property="og:url" content="https://toibawani.github.io/Velora" />
     <meta property="og:image" content="https://toibawani.github.io/Velora/logo512.png" />
@@ -82,9 +82,24 @@
     <meta name="twitter:title" content="VELORA: a reference book for curious people" />
     <meta
       name="twitter:description"
-      content="A reference book that needs no account. Every topic is listed from day one; the ones with nothing written behind them say so instead of opening a placeholder page."
+      content="A reference book for curious people. Every topic is listed from day one; the ones with nothing written behind them say so instead of opening a placeholder page."
     />
     <meta name="twitter:image" content="https://toibawani.github.io/Velora/logo512.png" />
+      <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="%PUBLIC_URL%/fonts/newsreader-latin-opsz-normal.woff2"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="%PUBLIC_URL%/fonts/instrument-sans-latin-wght-normal.woff2"
+      crossorigin="anonymous"
+    />
+      <link rel="stylesheet" href="%PUBLIC_URL%/fonts.css" />
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>

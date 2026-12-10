@@ -2,15 +2,23 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>VELORA</title>
+    <title>Velora</title>
     <script>
       // GitHub Pages serves this file for any unknown path under /Velora/.
-      // The app keeps its route in memory, not in the URL, so a hard refresh
-      // on a deep link would otherwise 404. Bounce back to the root; the
-      // stored profile and lesson state in localStorage picks up from there.
+      // The app is a routed single page, so a hard refresh on a deep link would
+      // otherwise 404. Store the path, go to the app root, and let the app put
+      // the path back before the router mounts (see src/index.js).
       (function () {
-        sessionStorage.setItem('velora_redirect', location.pathname + location.search);
-        location.replace('/Velora/');
+        var base = '/Velora';
+        var path = location.pathname + location.search + location.hash;
+        if (path.indexOf(base) === 0) path = path.slice(base.length);
+        try {
+          sessionStorage.setItem('velora_redirect', path || '/');
+        } catch (error) {
+          // Storage can be blocked. The app then opens at Home, which is
+          // recoverable by hand; nothing is lost.
+        }
+        location.replace(base + '/');
       })();
     </script>
   </head>

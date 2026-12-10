@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Orbit, Check } from 'lucide-react';
+import { Check } from '@phosphor-icons/react/dist/csr/Check';
+import { Planet as Orbit } from '@phosphor-icons/react/dist/csr/Planet';
 import { copyText, COPY_OK } from '../utils/clipboard';
 
 /**
@@ -99,7 +100,7 @@ function ShareAchievementModal({
               <circle cx="80" cy="80" r="72" fill="none" stroke="var(--color-info)" strokeWidth="3" opacity="0.3" />
               <circle cx="80" cy="80" r="64" fill="var(--bg-primary)" stroke="var(--color-info)" strokeWidth="2" />
               <circle cx="80" cy="80" r="50" fill="var(--accent-soft)" stroke="var(--color-success)" strokeWidth="1.5" strokeDasharray="4 2" />
-              <Orbit size={34} x={63} y={57} color="var(--color-info)" strokeWidth={1.5} aria-hidden="true" />
+              <Orbit size={34} x={63} y={57} color="var(--color-info)" aria-hidden="true" />
               <text x="80" y="110" fontSize="10" fill="var(--text-primary)" fontWeight="800" textAnchor="middle" letterSpacing="1">
                 VELORA MASTER
               </text>

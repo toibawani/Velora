@@ -96,6 +96,29 @@ const TERMS: GlossaryEntry[] = [
     see: 'frame dragging',
   },
   {
+    term: 'penrose process',
+    definition:
+      'A way to take energy out of a spinning black hole: drop an object into the ergosphere, let it split, and keep the half that comes back out faster than the half you dropped in. The extra energy came from the hole\'s rotation, which slows slightly. It is not a way to escape from inside the horizon.',
+    see: 'ergosphere',
+  },
+  {
+    term: 'anti-de sitter',
+    definition:
+      'A spacetime with a negative cosmological constant: it curves inward like a bowl, so light sent outward eventually returns. It is used as a toy model because the boundary is easy to study, and a physics result in Anti-de Sitter space is not automatically a fact about our universe, which is not of that kind.',
+    see: 'spacetime',
+  },
+  {
+    term: 'doppler beaming',
+    definition:
+      'Light from gas moving towards you is both brighter and bluer than the same gas moving away, because the motion squeezes its photons into a narrower beam. It is why one side of a jet looks far brighter than the other, and it is a geometry effect, not a sign that the dim side is weaker.',
+  },
+  {
+    term: 'planck scale',
+    definition:
+      'The length and energy where gravity becomes as strong as the other forces and the smooth geometry of spacetime is expected to stop making sense: about 10^-35 metres. Nothing has been measured there, which is why every claim about it is theory.',
+    see: 'quantum gravity',
+  },
+  {
     term: 'isco',
     definition:
       'The innermost stable circular orbit: the closest a disk of gas can circle a non-spinning black hole without spiralling in. It sits at three times the horizon radius, so a fast-spinning one leaves much more room.',

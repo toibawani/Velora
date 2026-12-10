@@ -1,6 +1,7 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { BookOpen, Rocket } from 'lucide-react';
+import { BookOpen } from '@phosphor-icons/react/dist/csr/BookOpen';
+import { Rocket } from '@phosphor-icons/react/dist/csr/Rocket';
 import EmptyState from './EmptyState';
 
 describe('EmptyState Component', () => {

@@ -1,6 +1,17 @@
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
-import { Orbit, Telescope, Zap, Sunrise, Sparkles, Moon, Landmark, ScrollText, Ruler, Eye, BookOpen, Gamepad2 } from 'lucide-react';
+import { Bank as Landmark } from '@phosphor-icons/react/dist/csr/Bank';
+import { Binoculars as Telescope } from '@phosphor-icons/react/dist/csr/Binoculars';
+import { BookOpen } from '@phosphor-icons/react/dist/csr/BookOpen';
+import { Eye } from '@phosphor-icons/react/dist/csr/Eye';
+import { GameController as Gamepad2 } from '@phosphor-icons/react/dist/csr/GameController';
+import { Lightning as Zap } from '@phosphor-icons/react/dist/csr/Lightning';
+import { Moon } from '@phosphor-icons/react/dist/csr/Moon';
+import { Planet as Orbit } from '@phosphor-icons/react/dist/csr/Planet';
+import { Ruler } from '@phosphor-icons/react/dist/csr/Ruler';
+import { Scroll as ScrollText } from '@phosphor-icons/react/dist/csr/Scroll';
+import { Sparkle as Sparkles } from '@phosphor-icons/react/dist/csr/Sparkle';
+import { SunHorizon as Sunrise } from '@phosphor-icons/react/dist/csr/SunHorizon';
 import '../styles/OnboardingTour.css';
 import { KEYS, writeValue } from '../utils/storage';
 

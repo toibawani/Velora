@@ -21,7 +21,7 @@ const attach = (page, tag) => {
   page.on('console', (msg) => {
     if (msg.type() === 'error') state.consoleErrors.push(msg.text().slice(0, 500));
   });
-  page.on('pageerror', (err) => state.pageErrors.push(String(err && err.message || err).slice(0, 500)));
+  page.on('pageerror', (err) => state.pageErrors.push(String((err && err.message) || err).slice(0, 500)));
   page.on('requestfailed', (req) => {
     state.failedRequests.push(`${req.url()} :: ${req.failure() ? req.failure().errorText : 'failed'}`.slice(0, 500));
   });

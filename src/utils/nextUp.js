@@ -3,6 +3,23 @@
  * nextUp
  */
 import { KEYS, readValue, writeValue, FAILURE } from './storage';
+import { backendEnabled, supabase } from '../backend/supabaseClient';
+import { pushTask as pushTaskRemote, deleteTask as deleteTaskRemote } from '../backend/dataSync';
+
+const pushTask = (task) => {
+  if (!backendEnabled || !supabase) return;
+  supabase.auth.getSession().then(({ data }) => {
+    const uid = data?.session?.user?.id;
+    if (uid) pushTaskRemote(uid, task).catch(() => {});
+  }).catch(() => {});
+};
+const deleteTaskRemoteSafe = (id) => {
+  if (!backendEnabled || !supabase) return;
+  supabase.auth.getSession().then(({ data }) => {
+    const uid = data?.session?.user?.id;
+    if (uid) deleteTaskRemote(uid, id).catch(() => {});
+  }).catch(() => {});
+};
 
 /**
  * Next up: a short list of things to come back to.
@@ -104,7 +121,9 @@ export const addTask = ({ text, subject = null, topicId = null }) => {
     ...getTasks(),
   ];
 
-  return { tasks: write(tasks), result: lastWriteResult };
+  const written = write(tasks);
+  if (written && written[0]) pushTask(written[0]);
+  return { tasks: written, result: lastWriteResult };
 };
 
 const setDone = (taskId, done) => {
@@ -113,7 +132,10 @@ const setDone = (taskId, done) => {
       ? { ...item, done, doneAt: done ? new Date().toISOString() : null }
       : item
   );
-  return write(tasks);
+  const written = write(tasks);
+  const updated = written.find((t) => t.id === taskId);
+  if (updated) pushTask(updated);
+  return written;
 };
 
 /**
@@ -150,7 +172,10 @@ export const updateTask = (taskId, { text, subject, topicId } = {}) => {
         }
       : item,
   );
-  return { tasks: write(tasks), result: lastWriteResult, updated: true };
+  const written = write(tasks);
+  const updated = written.find((t) => t.id === taskId);
+  if (updated) pushTask(updated);
+  return { tasks: written, result: lastWriteResult, updated: true };
 };
 
 /**
@@ -171,7 +196,9 @@ export const reopenTask = (taskId) => setDone(taskId, false);
 /** Removes one item and returns both the new list and what was removed. */
 export const removeTask = (taskId) => {
   const removed = getTasks().find((item) => item.id === taskId) || null;
-  return { tasks: write(getTasks().filter((item) => item.id !== taskId)), removed };
+  const tasks = write(getTasks().filter((item) => item.id !== taskId));
+  if (removed) deleteTaskRemoteSafe(removed.id);
+  return { tasks, removed };
 };
 
 /** Removes everything. Separate from removeTask so the screen can say so. */

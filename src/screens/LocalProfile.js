@@ -1,6 +1,8 @@
 import PropTypes from 'prop-types';
 import React, { useRef, useState } from 'react';
-import { ArrowRight, Check, HardDrive } from 'lucide-react';
+import { ArrowRight } from '@phosphor-icons/react/dist/csr/ArrowRight';
+import { Check } from '@phosphor-icons/react/dist/csr/Check';
+import { HardDrives as HardDrive } from '@phosphor-icons/react/dist/csr/HardDrives';
 import '../styles/Auth.css';
 import { isValidName, normalizeName, saveProfile } from '../utils/localProfile';
 
@@ -23,6 +25,8 @@ const SUBJECTS = [
   { id: 'philosophy', name: 'Philosophy' },
   { id: 'history', name: 'History' },
   { id: 'political-science', name: 'Political Science' },
+  { id: 'geography', name: 'Geography' },
+  { id: 'literature', name: 'Literature' },
   { id: 'mathematics', name: 'Mathematics' },
   { id: 'psychology', name: 'Psychology' },
   { id: 'economics', name: 'Economics' },

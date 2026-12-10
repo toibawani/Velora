@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
-import { Clock, Compass } from 'lucide-react';
+import { Clock } from '@phosphor-icons/react/dist/csr/Clock';
+import { Compass } from '@phosphor-icons/react/dist/csr/Compass';
 import { getAnalyticsData } from '../utils/analyticsStorage';
 import EmptyState from '../components/EmptyState';
 import '../styles/Journey.css';

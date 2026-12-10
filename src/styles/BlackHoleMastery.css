@@ -132,7 +132,7 @@
   min-height: 44px;
   padding: 0 var(--space-4) !important;
   border: 1px solid var(--border-default) !important;
-  border-radius: var(--radius-full) !important;
+  border-radius: 4px !important;
   background: var(--bg-elevated) !important;
   color: var(--text-primary) !important;
   font-family: var(--font-sans) !important;
@@ -177,8 +177,7 @@
   width: 100%;
   padding: var(--space-2) var(--space-2) !important;
   border: 0 !important;
-  border-left: 2px solid transparent !important;
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0 !important;
+  border-radius: var(--radius-sm) !important;
   background: transparent !important;
   color: var(--text-secondary) !important;
   font-family: var(--font-sans) !important;
@@ -209,10 +208,16 @@
   color: var(--text-primary) !important;
 }
 
+/* The current level is marked by weight and a wash, not by a stripe: the stripe
+ * repeated the accent a third time next to the number, which is already accent
+ * coloured on the current row. */
 .bhm-rail-item.current {
-  border-left-color: var(--accent-primary) !important;
   background: var(--accent-soft) !important;
   color: var(--text-primary) !important;
+}
+
+.bhm-rail-item.current .bhm-rail-text strong {
+  font-weight: var(--weight-semibold);
 }
 
 .bhm-rail-number {
@@ -287,8 +292,9 @@
 }
 
 .bhm-level-title:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 4px;
+  /* Focused by script after a level change, not by Tab; a box around the
+     heading reads as a selected card, so keep the heading quiet. */
+  outline: none;
 }
 
 .bhm-level-intro {
@@ -513,7 +519,7 @@
   min-height: 44px;
   padding: 0 var(--space-4) !important;
   border: 1px solid var(--border-default) !important;
-  border-radius: var(--radius-full) !important;
+  border-radius: 4px !important;
   background: var(--bg-elevated) !important;
   color: var(--text-primary) !important;
   font-family: var(--font-sans) !important;
@@ -532,7 +538,7 @@
   min-height: 44px;
   padding: 0 var(--space-4) !important;
   border: 1px dashed var(--border-default) !important;
-  border-radius: var(--radius-full) !important;
+  border-radius: 4px !important;
   background: transparent !important;
   color: var(--text-secondary) !important;
   font-family: var(--font-sans) !important;
@@ -550,7 +556,14 @@
 
 @media (max-width: 900px) {
   .bhm-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
     padding: var(--space-6) var(--space-5) var(--space-4);
+  }
+
+  .bhm-header-title {
+    width: 100%;
   }
 
   .bhm-body {

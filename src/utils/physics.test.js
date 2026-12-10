@@ -39,9 +39,35 @@ describe('free fall and terminal velocity', () => {
 });
 
 describe("Newton's second law", () => {
+  // A 10 kg crate on a floor with μ = 0.18: the friction limit is μmg = 17.6 N.
+  const NORMAL = 10 * 9.8;
+
+  test('friction is μN, not a fraction of the push', () => {
+    // Two different pushes, both above the limit, meet the same friction.
+    expect(frictionFor(40, true, 0.18, NORMAL)).toBeCloseTo(0.18 * NORMAL, 6);
+    expect(frictionFor(200, true, 0.18, NORMAL)).toBeCloseTo(0.18 * NORMAL, 6);
+  });
+
   test('friction can never exceed the force driving it', () => {
-    expect(frictionFor(100, true)).toBeLessThanOrEqual(100);
-    expect(frictionFor(100, false)).toBe(0);
+    expect(frictionFor(5, true, 0.18, NORMAL)).toBeCloseTo(5, 6);
+    expect(frictionFor(100, true, 0.18, NORMAL)).toBeLessThanOrEqual(100);
+    expect(frictionFor(100, false, 0.18, NORMAL)).toBe(0);
+  });
+
+  test('a push below the static limit produces no acceleration', () => {
+    const force = 10;
+    expect(netAcceleration(force, 10, frictionFor(force, true, 0.18, NORMAL))).toBeCloseTo(0, 6);
+  });
+
+  test('above the limit, the cart accelerates on the difference', () => {
+    // (40 N - 17.64 N) / 10 kg
+    expect(netAcceleration(40, 10, frictionFor(40, true, 0.18, NORMAL))).toBeCloseTo(2.236, 3);
+  });
+
+  test('friction does not depend on the applied force', () => {
+    // The old implementation returned 18% of the push, which made a harder push
+    // produce more resistance. These two must be equal.
+    expect(frictionFor(50, true, 0.18, NORMAL)).toBe(frictionFor(500, true, 0.18, NORMAL));
   });
 
   test('subtracts friction from the applied force', () => {

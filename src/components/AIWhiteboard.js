@@ -1,6 +1,8 @@
 import PropTypes from 'prop-types';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { Pen, Eraser, X } from 'lucide-react';
+import { Eraser } from '@phosphor-icons/react/dist/csr/Eraser';
+import { Pen } from '@phosphor-icons/react/dist/csr/Pen';
+import { X } from '@phosphor-icons/react/dist/csr/X';
 import '../styles/Whiteboard.css';
 
 /**

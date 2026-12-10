@@ -1,7 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-import { UserCheck, Orbit, Atom } from 'lucide-react';
+import { Atom } from '@phosphor-icons/react/dist/csr/Atom';
+import { Planet as Orbit } from '@phosphor-icons/react/dist/csr/Planet';
+import { UserCheck } from '@phosphor-icons/react/dist/csr/UserCheck';
 import '../styles/BlackHolesElite.css';
 
 /**

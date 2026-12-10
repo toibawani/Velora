@@ -1,6 +1,9 @@
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
-import { Microscope, FileText, MessageCircle, Rocket } from 'lucide-react';
+import { ChatCircle as MessageCircle } from '@phosphor-icons/react/dist/csr/ChatCircle';
+import { FileText } from '@phosphor-icons/react/dist/csr/FileText';
+import { Microscope } from '@phosphor-icons/react/dist/csr/Microscope';
+import { Rocket } from '@phosphor-icons/react/dist/csr/Rocket';
 import '../styles/ExpertMode.css';
 
 /**

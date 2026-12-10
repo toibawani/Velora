@@ -2,10 +2,12 @@ import React from 'react';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'jest-axe';
+import { MemoryRouter } from 'react-router-dom';
 import CommandPalette from './CommandPalette';
 import KeyboardHelp from './KeyboardHelp';
 import MobileNav from './MobileNav';
 import UniverseBuilder from './UniverseBuilder';
+import { MOBILE_DESTINATIONS } from '../navigation';
 
 /*
  * A modal the keyboard cannot leave is a trap the user can only escape by
@@ -29,15 +31,27 @@ const expectTabWraps = async (dialogName, firstControl, lastControl) => {
   expect(firstControl).toHaveFocus();
 };
 
+/* CommandPalette navigates with useNavigate, so it needs a router even when the
+   test only reads its markup. Without one the hook throws and the failure looks
+   like an accessibility bug rather than a missing harness. */
+const renderPalette = () =>
+  render(
+    <MemoryRouter>
+      <CommandPalette isOpen onClose={() => {}} onNavigate={() => {}} />
+    </MemoryRouter>
+  );
+
 describe('command palette', () => {
   test('has no detectable axe violations when open', async () => {
-    const { container } = render(<CommandPalette isOpen onClose={() => {}} onNavigate={() => {}} />);
+    const { container } = renderPalette();
     expect((await axe(container)).violations).toEqual([]);
   });
 
   test('puts the keyboard in the search field on open', async () => {
-    render(<CommandPalette isOpen onClose={() => {}} onNavigate={() => {}} />);
-    const input = screen.getByLabelText('Search VELORA');
+    renderPalette();
+    // The dialog and the field inside it share a name, so ask for the field by
+    // role rather than by label text.
+    const input = screen.getByRole('combobox');
     expect(input).toHaveFocus();
     await userEvent.type(input, 'x');
     // Typing only lands in the field if it already had focus.
@@ -45,11 +59,11 @@ describe('command palette', () => {
   });
 
   test('keeps Tab inside the dialog', async () => {
-    render(<CommandPalette isOpen onClose={() => {}} onNavigate={() => {}} />);
-    const dialog = screen.getByRole('dialog', { name: 'VELORA search' });
+    renderPalette();
+    const dialog = screen.getByRole('dialog', { name: /search velora/i });
     await expectTabWraps(
-      'VELORA search',
-      screen.getByLabelText('Search VELORA'),
+      /search velora/i,
+      screen.getByRole('combobox'),
       within(dialog).getAllByRole('option').slice(-1)[0]
     );
   });
@@ -68,19 +82,22 @@ describe('keyboard help', () => {
   });
 });
 
-describe('mobile nav drawer', () => {
-  test('has no detectable axe violations while open', async () => {
-    render(<MobileNav currentScreen="universe" setScreen={() => {}} onLogout={() => {}} />);
-    await userEvent.click(screen.getByLabelText('Open mobile navigation'));
-    const drawer = screen.getByRole('dialog', { name: 'Mobile navigation menu' });
-    expect((await axe(drawer)).violations).toEqual([]);
-  });
-
-  test('keeps Tab inside the open drawer', async () => {
-    render(<MobileNav currentScreen="universe" setScreen={() => {}} onLogout={() => {}} />);
-    await userEvent.click(screen.getByLabelText('Open mobile navigation'));
-    const drawer = screen.getByRole('dialog', { name: 'Mobile navigation menu' });
-    await expectTabWraps('Mobile navigation menu', within(drawer).getByRole('button', { name: 'Close navigation' }));
+describe('mobile bottom bar', () => {
+  // The drawer is gone: under 768px the five destinations are always visible
+  // along the bottom, so there is no open/close state to trap focus in and the
+  // thing worth testing is that every label is reachable and readable.
+  test('shows every destination with its label', async () => {
+    const { container } = render(
+      <MemoryRouter>
+        <MobileNav currentScreen="home" setScreen={() => {}} onLogout={() => {}} />
+      </MemoryRouter>
+    );
+    const bar = screen.getByRole('navigation', { name: /mobile navigation/i });
+    expect(within(bar).getAllByRole('link')).toHaveLength(MOBILE_DESTINATIONS.length);
+    MOBILE_DESTINATIONS.forEach((screen) => {
+      expect(within(bar).getByRole('link', { name: new RegExp(`^${screen.label}$`, 'i') })).toBeVisible();
+    });
+    expect((await axe(container)).violations).toEqual([]);
   });
 });
 

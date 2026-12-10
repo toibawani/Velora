@@ -1,6 +1,10 @@
 import PropTypes from 'prop-types';
 import React, { useState, useEffect, useRef } from 'react';
-import { Landmark, Orbit, Headphones, Waves, Lightbulb } from 'lucide-react';
+import { Bank as Landmark } from '@phosphor-icons/react/dist/csr/Bank';
+import { Headphones } from '@phosphor-icons/react/dist/csr/Headphones';
+import { Lightbulb } from '@phosphor-icons/react/dist/csr/Lightbulb';
+import { Planet as Orbit } from '@phosphor-icons/react/dist/csr/Planet';
+import { Waves } from '@phosphor-icons/react/dist/csr/Waves';
 import '../styles/SensoryRooms.css';
 
 /**

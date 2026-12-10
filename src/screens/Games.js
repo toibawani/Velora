@@ -1,12 +1,20 @@
 import PropTypes from 'prop-types';
-import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { Target, Type, Link2, FileText, Puzzle, Orbit, Clock, ArrowRight, Brain, Zap } from 'lucide-react';
-import FlowStateGame from '../components/FlowStateGame';
+import React, { useState, useEffect, useMemo, useRef, Suspense, lazy } from 'react';
+import { ArrowRight } from '@phosphor-icons/react/dist/csr/ArrowRight';
+import { Brain } from '@phosphor-icons/react/dist/csr/Brain';
+import { Clock } from '@phosphor-icons/react/dist/csr/Clock';
+import { FileText } from '@phosphor-icons/react/dist/csr/FileText';
+import { Lightning as Zap } from '@phosphor-icons/react/dist/csr/Lightning';
+import { Link as Link2 } from '@phosphor-icons/react/dist/csr/Link';
+import { Planet as Orbit } from '@phosphor-icons/react/dist/csr/Planet';
+import { PuzzlePiece as Puzzle } from '@phosphor-icons/react/dist/csr/PuzzlePiece';
+import { Target } from '@phosphor-icons/react/dist/csr/Target';
+import { TextT as Type } from '@phosphor-icons/react/dist/csr/TextT';
+import { isFeatureEnabled } from '../config/features';
 import ConceptScrabble from '../games/ConceptScrabble';
 import QuantumQuiz from '../games/QuantumQuiz';
 import DefinitionDuel from '../games/DefinitionDuel';
 import KnowledgeChain from '../games/KnowledgeChain';
-import WordPuzzle from '../games/WordPuzzle';
 import RelativityLab from '../components/RelativityLab';
 import BrainGames, { BRAIN_GAMES } from '../components/BrainGames';
 import PhysicsSimulations, { PHYSICS_SIMULATIONS } from '../components/PhysicsSimulations';
@@ -16,7 +24,6 @@ import PhysicsSimulations, { PHYSICS_SIMULATIONS } from '../components/PhysicsSi
 // while the deck held fourteen.
 import { QUIZ_QUESTIONS } from '../games/QuantumQuiz';
 import { DUEL_PAIRS } from '../games/DefinitionDuel';
-import { PUZZLES } from '../games/WordPuzzle';
 import { SCRABBLE_LEVELS } from '../games/ConceptScrabble';
 import { CHAINS } from '../games/KnowledgeChain';
 import { getAnalyticsData } from '../utils/analyticsStorage';
@@ -30,6 +37,10 @@ import {
   playedWhen,
 } from '../utils/gameResults';
 import '../styles/Games.css';
+
+const FlowStateGame = isFeatureEnabled('flowStateGame')
+  ? lazy(() => import('../components/FlowStateGame'))
+  : null;
 
 // Names, colours and time limits are taken from what these games actually
 // do. The durations used to be invented: Definition Duel is a 60 second
@@ -86,17 +97,6 @@ export const CLASSIC_GAMES = [
     itemUnit: 'definitions',
   },
   {
-    id: 'puzzle',
-    name: 'Concept Puzzle',
-    type: 'puzzle',
-    description: 'Fill in the missing term in a definition',
-    icon: Puzzle,
-    color: '--text-tertiary',
-    difficulty: 'Easy',
-    itemCount: PUZZLES.length,
-    itemUnit: 'puzzles',
-  },
-  {
     id: 'relativity',
     name: 'Relativity Lab',
     type: 'simulation',
@@ -127,7 +127,7 @@ export const TOTAL_GAMES =
  * this figure and no one has to remember to edit a sentence.
  */
 export const TOTAL_PROMPTS =
-  QUIZ_QUESTIONS.length + CHAINS.length + PUZZLES.length + DUEL_PAIRS.length + SCRABBLE_LEVELS.length;
+  QUIZ_QUESTIONS.length + CHAINS.length + DUEL_PAIRS.length + SCRABBLE_LEVELS.length;
 
 /**
  * GameHub
@@ -282,15 +282,17 @@ function GameHub({ setScreen, initialTab = 'classic', initialGame = null, onGame
       return <RelativityLab onBack={() => setSelectedGame(null)} />;
     }
 
-    if (useFlowMode) {
+    if (isFeatureEnabled('flowStateGame') && useFlowMode && FlowStateGame) {
       return (
-        <FlowStateGame
-          gameName={activeGameConfig.name}
-          gameType={activeGameConfig.type}
-          difficulty={activeGameConfig.difficulty}
-          duration={parseInt(activeGameConfig.fixedLength, 10) || 10}
-          onBack={() => setSelectedGame(null)}
-        />
+        <Suspense fallback={null}>
+          <FlowStateGame
+            gameName={activeGameConfig.name}
+            gameType={activeGameConfig.type}
+            difficulty={activeGameConfig.difficulty}
+            duration={parseInt(activeGameConfig.fixedLength, 10) || 10}
+            onBack={() => setSelectedGame(null)}
+          />
+        </Suspense>
       );
     }
 
@@ -299,11 +301,18 @@ function GameHub({ setScreen, initialTab = 'classic', initialGame = null, onGame
       quiz: <QuantumQuiz onBack={() => setSelectedGame(null)} />,
       duel: <DefinitionDuel onBack={() => setSelectedGame(null)} />,
       chain: <KnowledgeChain onBack={() => setSelectedGame(null)} />,
-      puzzle: <WordPuzzle onBack={() => setSelectedGame(null)} />,
       relativity: <RelativityLab onBack={() => setSelectedGame(null)} />,
     };
 
-    return gameMap[selectedGame] || <FlowStateGame gameName={activeGameConfig.name} onBack={() => setSelectedGame(null)} />;
+    if (gameMap[selectedGame]) return gameMap[selectedGame];
+    if (isFeatureEnabled('flowStateGame') && FlowStateGame) {
+      return (
+        <Suspense fallback={null}>
+          <FlowStateGame gameName={activeGameConfig.name} onBack={() => setSelectedGame(null)} />
+        </Suspense>
+      );
+    }
+    return null;
   }
 
   return (
@@ -336,7 +345,7 @@ function GameHub({ setScreen, initialTab = 'classic', initialGame = null, onGame
             onClick={() => { setHubTab('classic'); setSelectedGame(null); }}
             style={{ padding: '6px 16px', fontSize: '0.85rem' }}
           >
-            <Puzzle size={14} aria-hidden="true" style={{ verticalAlign: '-2px', marginRight: 6 }} /> Concept Puzzles
+            <Puzzle size={14} aria-hidden="true" style={{ verticalAlign: '-2px', marginRight: 6 }} /> Concept Games
           </button>
         </div>
         <p
@@ -344,9 +353,9 @@ function GameHub({ setScreen, initialTab = 'classic', initialGame = null, onGame
           style={{ flexBasis: '100%', margin: '10px 0 0', fontSize: '0.82rem', color: 'var(--text-tertiary)' }}
         >
           {TOTAL_GAMES} games and {TOTAL_SIMULATIONS} simulations, holding {TOTAL_PROMPTS}{' '}
-          questions, chains, terms and puzzles between them. Counted from the lists on this screen.
+          questions, chains and terms between them. Counted from the lists on this screen.
         </p>
-        {hubTab === 'classic' && (
+        {isFeatureEnabled('flowStateGame') && hubTab === 'classic' && (
           <div className="flow-mode-switch">
             <label className="mode-switch-label">
               <input
@@ -523,7 +532,7 @@ function GameHub({ setScreen, initialTab = 'classic', initialGame = null, onGame
                 {/* The number is the shortcut the hub listens for. */}
                 <span className="game-card-number" aria-hidden="true">{index + 1}</span>
                 <span className="game-icon-large" style={{ display: 'flex', alignItems: 'center' }}>
-                  <GameIcon size={24} strokeWidth={1.5} color={game.color} data-testid="game-icon" />
+                  <GameIcon size={24} color={game.color} data-testid="game-icon" />
                 </span>
                 <h3>{game.name}</h3>
               </div>
@@ -572,7 +581,7 @@ function GameHub({ setScreen, initialTab = 'classic', initialGame = null, onGame
                 )}
                 {game.fixedLength && (
                   <span className="game-duration" data-testid="game-duration" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                    <Clock size={12} strokeWidth={1.5} />
+                    <Clock size={12} />
                     <span>{game.fixedLength}</span>
                   </span>
                 )}
@@ -580,7 +589,7 @@ function GameHub({ setScreen, initialTab = 'classic', initialGame = null, onGame
 
               <span className="play-btn-large" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
                 <span>Start session</span>
-                <ArrowRight size={14} strokeWidth={1.5} />
+                <ArrowRight size={14} />
               </span>
             </button>
           );

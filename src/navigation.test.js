@@ -1,117 +1,96 @@
 /**
- * Navigation is the one part of this app that has broken quietly four times.
+ * The navigation is one registry, and the router is checked against it.
  *
- * The nav used to be four independent lists. The Curious Dictionary was in the
- * header and the drawer but not the bottom bar, the Journey was in none of
- * them, the command palette knew about four screens out of seven, and the
- * question desk was still labelled "Community" after the forum behind that name
- * was deleted for being invented. Every one of those is a feature a person
- * could not find, and none of them failed a test, because each list was
- * correct in isolation and nothing compared them to the set of screens that
- * exist.
- *
- * These tests compare the registry to the router instead. Adding a screen to
- * App.js without adding it to src/navigation.js fails here rather than
- * shipping something nobody can reach.
+ * The owner's spec is exact: the top nav is the logo (to Home), Learn, Minds,
+ * Dictionary and the account menu. That is the assertion here. The old test
+ * listed six destinations and would have passed a bar that grew; this one
+ * fails if a fourth item is added to DESTINATIONS, and separately proves that
+ * every route the bar does not name is still reachable by a link.
  */
 import fs from 'fs';
 import path from 'path';
-import { PRIMARY_SCREENS, SCREENS } from './navigation';
+import { DESTINATIONS, MOBILE_DESTINATIONS, ROUTES, SCREENS } from './navigation';
 
 const read = (...parts) => fs.readFileSync(path.join(__dirname, ...parts), 'utf8');
 const app = read('App.js');
+const shell = read('components', 'AppShell.js');
+const mobile = read('components', 'MobileNav.js');
+const home = read('pages', 'Home.js');
 
-/** Source with comments removed, so prose about a fix cannot trip a scan. */
-const codeOnly = (source) => source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
-
-/**
- * Screens the router renders before there is a nav to render. Splash, the
- * landing page and the name prompt are the way in; you are not browsing from
- * them, so they are not nav destinations and are not in the registry. The
- * `user &&` guard in App.js is what marks the difference, and this list has to
- * agree with it by hand - hence the assertion below, which fails if one of
- * these ever grows that guard and becomes a real screen.
- */
-const ENTRY_SCREENS = ['splash', 'landing', 'profile'];
-
-/** Screen ids the router will actually render, minus the way in. */
-const routedScreenIds = () =>
-  [...app.matchAll(/screen === '([a-z-]+)' &&/g)]
-    .map((match) => match[1])
-    .filter((id) => !ENTRY_SCREENS.includes(id));
-
-test('the entry screens really are still the way in, not nav destinations', () => {
-  // If splash or profile ever became a browsable screen it would need a nav
-  // entry, and this is the assertion that would notice it was skipped.
-  ENTRY_SCREENS.forEach((id) => expect(SCREENS.map((screen) => screen.id)).not.toContain(id));
+test('the top nav is exactly Learn, Minds and Dictionary', () => {
+  expect(DESTINATIONS.map((destination) => destination.id)).toEqual([
+    'learn',
+    'minds',
+    'dictionary',
+  ]);
 });
 
-test('every screen the router renders has an entry in the nav registry', () => {
-  routedScreenIds().forEach((id) => {
-    expect(SCREENS.map((screen) => screen.id)).toContain(id);
+test('the logo goes Home and the account menu is in the bar', () => {
+  expect(shell).toMatch(/<NavLink to="\/home" className="ui-wordmark">/);
+  expect(shell).toContain('<AuthControl />');
+  expect(shell).toContain('DESTINATIONS.map');
+});
+
+test('a fourth destination cannot be added quietly', () => {
+  expect(DESTINATIONS.length).toBe(3);
+});
+
+test('every destination is labelled, described and drawn with an icon', () => {
+  DESTINATIONS.forEach((destination) => {
+    expect(destination.label).toBeTruthy();
+    expect(destination.description.length).toBeGreaterThan(10);
+    expect(destination.icon).toBeTruthy();
   });
 });
 
-test('every registry entry is a screen the router can reach', () => {
-  // A nav item pointing at a route that renders nothing is the decorative entry
-  // the brief rules out: a button that looks like a feature and is not one.
-  SCREENS.forEach((screen) => {
-    expect(routedScreenIds()).toContain(screen.id);
+test('every destination has a route', () => {
+  DESTINATIONS.forEach((destination) => {
+    expect(ROUTES.some((route) => route.path === destination.path)).toBe(true);
   });
 });
 
-test('the bottom bar carries the dictionary, the games and the journey', () => {
-  // The three that went missing. Dictionary and Games sat in the header where
-  // they were visible only on wide screens; Journey was in no nav at all, which
-  // grep found exactly one hit for: its own render line in App.js.
-  const primaryIds = PRIMARY_SCREENS.map((screen) => screen.id);
-  expect(primaryIds).toEqual(expect.arrayContaining(['dictionary', 'games', 'journey']));
+test('the phone bar keeps Home and Me as labelled targets', () => {
+  expect(MOBILE_DESTINATIONS.map((item) => item.id)).toEqual([
+    'home',
+    'learn',
+    'minds',
+    'dictionary',
+    'me',
+  ]);
+  expect(mobile).toContain('MOBILE_DESTINATIONS.map');
 });
 
-test('the bottom bar stays at six, because seven overflows a 375px viewport', () => {
-  // Seven 52px-wide labels plus 24px of padding is 388px. The layout check walks
-  // the built app in real Chrome at 375 and fails on overflow, so this is a
-  // build-breaking number, not a taste question.
-  expect(PRIMARY_SCREENS.length).toBeLessThanOrEqual(6);
-});
-
-test('no nav surface invents an entry list of its own', () => {
-  // The drift only happened because four files each held a literal list. These
-  // three must import the registry rather than describing screens again.
-  [read('components', 'BottomNav.js'), read('components', 'MobileNav.js'), read('components', 'CommandPalette.js')].forEach(
-    (source) => expect(source).toMatch(/from '\.\.\/navigation'/)
-  );
-  expect(read('screens', 'UniverseHome.js')).toMatch(/from '\.\.\/navigation'/);
-});
-
-test('nothing calls the question desk "Community" any more', () => {
-  // screens/Community.js is the question desk. The file kept its name, but the
-  // label on the button did not, so the nav went on naming a forum that was
-  // deleted for having invented the members in it. ROUTE_LABELS in App.js is
-  // keyed by route id and already says "Question desk", so only the surfaces
-  // that render a label to a person are checked.
-  const surfaces = [
-    read('components', 'BottomNav.js'),
-    read('components', 'MobileNav.js'),
-    read('components', 'CommandPalette.js'),
-    read('screens', 'UniverseHome.js'),
-  ];
-  surfaces.forEach((source) => {
-    expect(codeOnly(source)).not.toMatch(/['"]Community['"]\s*[:,}]/);
+test('routes outside the top nav are reachable by a link', () => {
+  [
+    '/practice',
+    '/me/progress',
+    '/me/notes',
+    '/me/settings',
+  ].forEach((path) => {
+    expect(shell).toContain(`to="${path}"`);
   });
-  SCREENS.forEach((screen) => {
-    expect(screen.label).not.toBe('Community');
-    expect(screen.drawerLabel).not.toBe('Community');
+  expect(home).toContain('FLAGSHIP.topicPath');
+  expect(home).toContain('/learn/dialogues');
+});
+
+test('SCREENS is the same list as the destinations', () => {
+  expect(SCREENS.map((screen) => screen.id)).toEqual(DESTINATIONS.map((item) => item.id));
+});
+
+test('no route path is defined twice', () => {
+  const paths = ROUTES.map((route) => route.path);
+  expect(new Set(paths).size).toBe(paths.length);
+});
+
+test('the router declares every registry path', () => {
+  ROUTES.forEach((route) => {
+    expect(app).toContain(`path="${route.pattern || route.path}"`);
   });
 });
 
-test('every screen carries a drawn icon and something to search for', () => {
-  SCREENS.forEach((screen) => {
-    expect(screen.icon).toBeTruthy();
-    expect(screen.label).toBeTruthy();
-    expect(screen.drawerLabel).toBeTruthy();
-    // The palette searches this text, so an empty one is a screen nobody can
-    // reach by typing its name.
-    expect(screen.description.length).toBeGreaterThan(10);
+test('every top-level destination is inside the app shell', () => {
+  expect(app).toMatch(/<AppShell \/>/);
+  DESTINATIONS.forEach((destination) => {
+    expect(app).toContain(`path="${destination.path}"`);
   });
 });

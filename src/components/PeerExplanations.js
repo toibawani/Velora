@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import React, { useState, useEffect, useRef } from 'react';
-import { AlertTriangle, Lightbulb } from 'lucide-react';
+import { Lightbulb } from '@phosphor-icons/react/dist/csr/Lightbulb';
+import { Warning as AlertTriangle } from '@phosphor-icons/react/dist/csr/Warning';
 import EmptyState from './EmptyState';
 import { sanitizeText } from '../utils/sanitize';
 import { EXPLANATION_BOARD, readValue, writeValue } from '../utils/storage';

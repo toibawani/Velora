@@ -1,6 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
-import { X, Sparkles, ArrowRight } from 'lucide-react';
+import { ArrowRight } from '@phosphor-icons/react/dist/csr/ArrowRight';
+import { Sparkle as Sparkles } from '@phosphor-icons/react/dist/csr/Sparkle';
+import { X } from '@phosphor-icons/react/dist/csr/X';
 import { getRabbitHoleConnections } from '../data/rabbitHoles';
 import '../styles/RabbitHole.css';
 

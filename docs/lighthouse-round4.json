@@ -1,0 +1,38 @@
+{
+  "measuredAt": "2026-12-07T10:00:24.588Z",
+  "routes": [
+    {
+      "route": "/",
+      "performance": 75,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 5408,
+      "cls": 0,
+      "tbtMs": 0,
+      "transferKb": 830,
+      "requests": 17
+    },
+    {
+      "route": "/login",
+      "performance": 72,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 6259,
+      "cls": 0,
+      "tbtMs": 40,
+      "transferKb": 844,
+      "requests": 17
+    },
+    {
+      "route": "/privacy",
+      "performance": 70,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 9184,
+      "cls": 0,
+      "tbtMs": 40,
+      "transferKb": 1419,
+      "requests": 19
+    }
+  ]
+}

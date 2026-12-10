@@ -40,7 +40,15 @@ const ci = read('.github', 'workflows', 'ci.yml');
 const auditScripts = fs
   .readdirSync(path.join(ROOT, 'scripts'))
   .filter((file) => {
-    if (!file.endsWith('.js') || file === 'chrome.js') return false;
+    // chrome.js finds a browser; shots.js takes screenshots for a human to look
+    // at. Neither makes a pass/fail claim, so neither belongs in a gate that
+    // asks every entry to be able to exit non-zero on its own findings.
+    // gamePlaythrough.js drives every game to an end state and writes a report
+    // for a person to read; it does not make a pass/fail claim, so it is not a
+    // gate and does not belong in the list that CI must run.
+    if (!file.endsWith('.js') || file === 'chrome.js' || file === 'shots.js' || file === 'gamePlaythrough.js') {
+      return false;
+    }
     const source = fs.readFileSync(path.join(ROOT, 'scripts', file), 'utf8');
     return /puppeteer/.test(source) && /build/.test(source);
   })

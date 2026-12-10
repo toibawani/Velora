@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
-import { Clock, BookOpen, Waves, Lightbulb } from 'lucide-react';
+import { BookOpen } from '@phosphor-icons/react/dist/csr/BookOpen';
+import { Clock } from '@phosphor-icons/react/dist/csr/Clock';
+import { Lightbulb } from '@phosphor-icons/react/dist/csr/Lightbulb';
+import { Waves } from '@phosphor-icons/react/dist/csr/Waves';
 import { getAnalyticsData } from '../utils/analyticsStorage';
 import '../styles/LearningAnalytics.css';
 

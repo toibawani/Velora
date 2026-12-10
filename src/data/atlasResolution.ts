@@ -266,6 +266,13 @@ const FIELD_SUBJECT: Record<string, string> = {
   science: 'physics',
   philosophy: 'philosophy',
   history: 'history',
+  // The last three fields arrived with their own writing, so no field in the
+  // Atlas now reports itself as having no curriculum. The 'unmapped-field'
+  // branch stays in the resolver because a future field could arrive without
+  // one, and the honesty of that answer is the whole reason it exists.
+  literature: 'literature',
+  'political-science': 'political-science',
+  geography: 'geography',
 };
 
 /**

@@ -1,6 +1,9 @@
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
-import { ArrowLeft, NotebookPen, Check, GraduationCap } from 'lucide-react';
+import { ArrowLeft } from '@phosphor-icons/react/dist/csr/ArrowLeft';
+import { Check } from '@phosphor-icons/react/dist/csr/Check';
+import { GraduationCap } from '@phosphor-icons/react/dist/csr/GraduationCap';
+import { Notebook as NotebookPen } from '@phosphor-icons/react/dist/csr/Notebook';
 import { KEYS, readValue, writeValue } from '../utils/storage';
 import { sanitizeText } from '../utils/sanitize';
 import '../styles/ShadowLearning.css';

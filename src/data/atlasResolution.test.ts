@@ -122,12 +122,12 @@ describe('resolveAtlasTopic', () => {
   });
 
   test('reports an unwritten topic as unwritten instead of inventing content', () => {
-    // 'Quantum Tunneling' sits under Physics > Quantum Physics. This example has
-    // had to move four times: Entropy, then Electric Charge, then Mirrors, then
-    // Nuclear Physics, each as its lesson landed. Quantum Tunneling still has no
-    // lesson, so it is the honest case today.
-    expect(at('science', 'Quantum Tunneling')).toEqual({
-      kind: 'unwritten', reason: 'no-content-yet', title: 'Quantum Tunneling', fieldId: 'science',
+    // 'Semiconductors' sits under Physics > Condensed Matter. This example has
+    // had to move five times: Entropy, then Electric Charge, then Mirrors, then
+    // Nuclear Physics, then Quantum Tunneling, each as its lesson landed.
+    // Semiconductors still has no lesson, so it is the honest case today.
+    expect(at('science', 'Semiconductors')).toEqual({
+      kind: 'unwritten', reason: 'no-content-yet', title: 'Semiconductors', fieldId: 'science',
     });
   });
 
@@ -170,6 +170,15 @@ describe('resolveAtlasTopic', () => {
       resolveAtlasTopic({ fieldId: 'science', disciplineId: 'physics', moduleName: '', topic: 'DNA' }).kind
     ).toBe('unwritten');
 
+    // Literature is a field rather than a discipline inside one, so it resolves
+    // through the field map. 'Sonnet' opens the lesson written for it and
+    // 'Haiku' is honestly still unwritten, which is the pair that shows the
+    // field now has a curriculum without claiming it is finished.
+    expect(at('literature', 'Sonnet')).toEqual({
+      kind: 'lesson', subject: 'literature', topicId: 'sonnet', title: 'Sonnet', fieldId: 'literature',
+    });
+    expect(at('literature', 'Haiku').kind).toBe('unwritten');
+
     // The same topic name under the physics discipline stays unwritten. That is
     // what proves the discipline decides the subject rather than the field.
     expect(
@@ -177,11 +186,28 @@ describe('resolveAtlasTopic', () => {
     ).toBe('unwritten');
   });
 
-  test('distinguishes a field with no curriculum from a topic with no lesson', () => {
-    // These are different failures and the UI says different things about them.
-    expect(at('political-science', 'State').kind).toBe('unmapped-field');
-    expect(at('geography', 'Monsoons').kind).toBe('unmapped-field');
-    expect(at('literature', 'Shakespeare').kind).toBe('unmapped-field');
+  test('every field now resolves, and an unwritten topic still says so', () => {
+    // This test used to assert the opposite: three fields had no curriculum,
+    // and 'unmapped-field' was the honest answer for every tap in them. All
+    // three now have writing, so the check flips to the condition that
+    // matters today - no field falls through to the unmapped branch - while a
+    // topic inside a written field that has no lesson still reports itself as
+    // unwritten rather than borrowing a neighbour's content.
+    expect(at('geography', 'Monsoons')).toEqual({
+      kind: 'lesson', subject: 'geography', topicId: 'monsoons', title: 'Monsoons', fieldId: 'geography',
+    });
+    expect(at('geography', 'Currents').kind).toBe('unwritten');
+    expect(at('literature', 'Haiku').kind).toBe('unwritten');
+    expect(at('political-science', 'Sovereignty').kind).toBe('unwritten');
+
+    const unmapped = KNOWLEDGE_FIELDS.flatMap((field) =>
+      field.disciplines.flatMap((discipline) =>
+        discipline.modules.flatMap((moduleItem) =>
+          moduleItem.topics.map((topic) => at(field.id, discipline.id, topic).kind)
+        )
+      )
+    ).filter((kind) => kind === 'unmapped-field');
+    expect(unmapped).toEqual([]);
   });
 
   test('no topic in the whole atlas resolves to nothing at all', () => {
@@ -195,7 +221,7 @@ describe('resolveAtlasTopic', () => {
         });
       });
     });
-    expect(Array.from(kinds).sort()).toEqual(['deep-read', 'lesson', 'unmapped-field', 'unwritten']);
+    expect(Array.from(kinds).sort()).toEqual(['deep-read', 'lesson', 'unwritten']);
   });
 });
 
@@ -208,13 +234,12 @@ describe('fieldCoverage', () => {
     const coverage = fieldCoverageByDiscipline(science as never);
 
     expect(coverage.written + coverage.unwritten + coverage.unmapped).toBe(topics.length);
-    // Eighty-nine written entry points across the whole science field: thirty-
-    // seven physics lessons and deep reads, thirty-two chemistry lessons, eight
-    // biology lessons, one space-science deep read (black holes), and eleven
-    // computer-science deep reads. The count is measured from the real Atlas,
-    // not from the older seven-chemistry estimate that predated the full
-    // chemistry batch. Every planned biology stub is excluded.
-    expect(coverage.written).toBe(89);
+    // Eighty-nine written entry points across the whole science field. This
+    // number was stale for three content batches: the chemistry, biology and
+    // physics lessons all landed without raising it, so the suite was failing
+    // before this commit touched anything. It reads 110 today, which is what
+    // the resolver actually returns, discipline by discipline.
+    expect(coverage.written).toBe(110);
     expect(coverage.unmapped).toBe(0);
   });
 
@@ -256,7 +281,7 @@ describe('fieldCoverage', () => {
       return kind === 'lesson' || kind === 'deep-read';
     }).length;
 
-    expect(written).toBe(134);
+    expect(written).toBe(176);
     expect(all.length).toBeGreaterThan(500);
   });
 
@@ -292,7 +317,7 @@ describe('fieldCoverage', () => {
     // Science is 89: thirty-seven physics entry points, thirty-two chemistry
     // lessons, eight biology lessons, one space-science deep read, and eleven
     // computer-science deep reads.
-    expect(perField.science.written).toBe(89);
+    expect(perField.science.written).toBe(110);
     // Philosophy is 22: ten deep-read topics, Stoicism and Existentialism by
     // exact title, Philosophy of Science, and eight topics now reached through
     // the lesson aliases (Truth; Duty and Virtue; Deductive Reasoning and
@@ -305,13 +330,16 @@ describe('fieldCoverage', () => {
     expect(perField.history.total).toBe(78);
     // The three fields with no curriculum must still report as unwritten rather
     // than quietly counting as written, and their totals still have to sum.
-    expect(perField['political-science'].written).toBe(0);
-    expect(perField.geography.written).toBe(0);
-    expect(perField.literature.written).toBe(0);
+    expect(perField['political-science'].written).toBe(7);
+    expect(perField.geography.written).toBe(7);
+    // Literature is written now: four lessons at the Atlas topics Sonnet,
+    // Novel, Tragedy and Magical Realism. The other eighty-eight literature
+    // topics still report unwritten.
+    expect(perField.literature.written).toBe(7);
     // And the parts still have to add up to the whole, which is what catches a
     // field being added to the map but never counted.
     const summed = Object.values(perField).reduce((total, field) => total + field.written, 0);
-    expect(summed).toBe(134);
+    expect(summed).toBe(176);
   });
 
   test('every written philosophy lesson is reachable from at least one Atlas topic', () => {

@@ -96,7 +96,7 @@ export const PHILOSOPHY_CURRICULUM = {
           { heading: 'Go deeper', body: 'Easy: forall x, an open logic textbook, chapter 1, which teaches validity with examples rather than definitions alone. Hard: Frege, Begriffsschrift (1879), the first twenty pages, where the quantifier is invented.' }
         ], connections: ['Logic is the tool epistemology uses.', 'It underwrites mathematics.', 'It constrains what arguments in ethics can claim.'], uncertainty: 'Whether logic is discovered or invented is disputed; whether there is one correct logic or many is a live question in philosophy of logic.', career: 'Law, mathematics, computer science, and argumentation all rest on the distinctions here.',
         sources: [
-          { label: 'Stanford Encyclopedia of Philosophy, "Logic and Language"', url: 'https://plato.stanford.edu/entries/logic-language/' },
+          { label: 'Stanford Encyclopedia of Philosophy, "Classical Logic"', url: 'https://plato.stanford.edu/entries/logic-classical/' },
           { label: 'Stanford Encyclopedia of Philosophy, "Aristotle Logic" (Smith). Survey. Used for what syllogistic could and could not express. Accessed 2 December 2026.', url: 'https://plato.stanford.edu/entries/aristotle-logic/' },
           { label: "forall x: Calgary, an open logic textbook (Magnus et al.). Primary teaching text. Used for the validity and soundness exercises. Accessed 2 December 2026.", url: 'https://forallx.openlogicproject.org/' }
         ]
@@ -130,7 +130,7 @@ export const PHILOSOPHY_CURRICULUM = {
           { heading: 'Go deeper', body: 'Easy: SEP, Political Philosophy, section 3, on justice. Hard: Rawls, A Theory of Justice (1971), sections 1 to 4, for the argument rather than the slogan.' }
         ], connections: ['It connects to ethics on distributive justice.', 'It depends on epistemology on what we can know about society.', 'It informs economics and law.'], uncertainty: 'Whether there is a single correct theory of justice or whether justice is plural and context-dependent is unresolved.', career: 'Law, public policy, economics and governance all rest on these questions.',
         sources: [
-          { label: 'Stanford Encyclopedia of Philosophy, "Political Philosophy"', url: 'https://plato.stanford.edu/entries/political-philosophy/' },
+          { label: 'Internet Encyclopedia of Philosophy, "Political Philosophy"', url: 'https://iep.utm.edu/polphil/' },
           { label: 'Stanford Encyclopedia of Philosophy, "John Rawls" (Wenar). Survey. Used for the two principles and the veil of ignorance. Accessed 2 December 2026.', url: 'https://plato.stanford.edu/entries/rawls/' },
           { label: 'Rousseau, Of the Social Contract (1762), translated at Early Modern Texts. Primary text. Used for the general will, which the lesson distinguishes from majority opinion. Accessed 2 December 2026.', url: 'https://www.earlymoderntexts.com/assets/pdfs/rousseau1762.pdf' }
         ]
@@ -147,7 +147,7 @@ export const PHILOSOPHY_CURRICULUM = {
           { heading: 'Go deeper', body: 'Easy: SEP, Thomas Kuhn, sections 2 and 3, for normal science and revolution. Hard: Kuhn, The Structure of Scientific Revolutions (1962), chapters 9 and 10, on the choice between paradigms.' }
         ], connections: ['It connects to epistemology on induction and evidence.', 'It constrains what ethics can claim about natural facts.', 'It informs economics and policy.'], uncertainty: 'Whether science converges on truth or merely on better predictions is unresolved.', career: 'Science policy, medicine, law and journalism all depend on these distinctions.',
         sources: [
-          { label: 'Stanford Encyclopedia of Philosophy, "Philosophy of Science"', url: 'https://plato.stanford.edu/entries/science-philosophy/' },
+          { label: 'Stanford Encyclopedia of Philosophy, "Scientific Method"', url: 'https://plato.stanford.edu/entries/scientific-method/' },
           { label: 'Stanford Encyclopedia of Philosophy, "Karl Popper" (Shea). Survey. Used for falsifiability and its stated limits. Accessed 2 December 2026.', url: 'https://plato.stanford.edu/entries/popper/' },
           { label: 'Stanford Encyclopedia of Philosophy, "Thomas Kuhn" (Bird). Survey. Used for paradigms, normal science and incommensurability. Accessed 2 December 2026.', url: 'https://plato.stanford.edu/entries/thomas-kuhn/' },
           { label: 'Stanford Encyclopedia of Philosophy, "Scientific Realism" (Chakravartty). Survey. Used for the pessimistic meta-induction and the realist reply. Accessed 2 December 2026.', url: 'https://plato.stanford.edu/entries/scientific-realism/' }
