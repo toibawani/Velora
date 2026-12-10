@@ -7,6 +7,8 @@
     "@fontsource-variable/instrument-sans": "5.3.0",
     "@fontsource-variable/newsreader": "5.3.0",
     "@fontsource-variable/public-sans": "^5.3.0",
+    "@fontsource-variable/vazirmatn": "5.3.1",
+    "@fontsource/noto-naskh-arabic": "5.3.1",
     "@phosphor-icons/react": "^2.1.10",
     "@supabase/supabase-js": "^2.119.2",
     "@testing-library/dom": "^10.4.1",
@@ -45,6 +47,10 @@
     "test:rls": "node scripts/test-rls.mjs",
     "minds:check": "node scripts/check-minds.js",
     "evals:minds": "node scripts/evals-minds.mjs",
+    "languages:check": "node scripts/check-languages.js",
+    "languages:review-export": "node scripts/languages-review-export.mjs",
+    "languages:review-import": "node scripts/languages-review-import.mjs",
+    "evals:languages": "node scripts/evals-languages.mjs",
     "doctor": "node scripts/doctor.js",
     "ui:check": "npm run test:ui",
     "test:ui": "node scripts/uiCheck.js",
@@ -55,7 +61,7 @@
     "db:audit": "node supabase/test/audit.mjs",
     "db:delete": "node scripts/pgliteDeleteProof.mjs",
     "db:all": "npm run db:audit && npm run db:test && npm run db:verify && npm run db:rls && npm run db:delete",
-    "test:axe": "node scripts/axeCheck.js",
+    "test:axe": "node scripts/axeCheck.js && node scripts/languages-a11y-check.js",
     "test:account": "node scripts/accountCheck.js",
     "test:journey": "node scripts/journeyCheck.js",
     "test:api": "jest --testMatch='**/api/**/*.test.js'",
@@ -67,7 +73,8 @@
     "inventory": "node scripts/inventory.js",
     "inventory:check": "node scripts/inventory.js --check",
     "test:env": "node scripts/check-env.js",
-    "review": "node scripts/review.js"
+    "review": "node scripts/review.js",
+    "languages:audio": "node scripts/languages-audio.mjs"
   },
   "jest": {
     "moduleNameMapper": {

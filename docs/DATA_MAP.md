@@ -29,6 +29,8 @@ wrong and must be fixed here first.
 | Next up list | tasks | next_up (user_id) | owner (RLS) | until deletion | yes | yes (cascade) |
 | Game results | game_results | game_results (user_id) | owner (RLS) | until deletion | yes | yes (cascade) |
 | Minds chat history | mindchat_<slug>, mindsummary_<slug> | mind_chats (user_id, mind_slug) | owner (RLS) | until deletion | yes | yes (cascade) |
+| Language progress | language_progress | none (local only) | this browser only | until cleared | no | local only |
+| Language review words | language_review_words | none (local only) | this browser only | until cleared | no | local only |
 | Minds quota counter | no | minds_quota (user_id) | owner (RLS) | until deletion | yes | yes (cascade) |
 | Explanations written | my_explanations | explanations (user_id) | owner (RLS) | until deletion | yes | yes (cascade) |
 | Reports filed | no | reports (reporter_id) | owner (RLS) | until deletion | yes | yes (cascade) |
@@ -68,6 +70,11 @@ There is no "sync everything" and no migration of local data to a new device
 beyond the legacy import offered once per account.
 
 ## Sent to the model provider
+
+Every language partner request sends to the provider (Anthropic or OpenAI, chosen by
+`MINDS_PROVIDER` / the same model config):
+- the partner system prompt with language, level and goals,
+- the user's message and recent turns.
 
 Every Minds chat request sends to the provider (Anthropic or OpenAI, chosen by
 `MINDS_PROVIDER`):

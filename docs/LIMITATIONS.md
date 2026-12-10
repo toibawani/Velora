@@ -251,3 +251,12 @@ Not to claim yet:
 - Production uptime or reliability.
 - That dependencies are vulnerability-free (63 production findings documented above).EOF
 echo done
+
+## Languages
+
+- Language content (Persian pack and all others) has not been reviewed by a
+  native speaker. It is marked reviewed: false in the packs and in the UI.
+- No recorded native audio exists. Speech uses the browser's speechSynthesis
+  with feature detection; devices without a Persian voice show transliteration.
+- Language progress and review words are stored locally only; they do not sync
+  across devices.

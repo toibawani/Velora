@@ -98,6 +98,22 @@ function Privacy({ setScreen }) {
           </section>
 
           <section className="legal-section">
+            <h2>Language practice and speech recognition</h2>
+            <p>
+              The Languages feature uses your browser's speech synthesis to read words aloud,
+              and optional speech recognition to transcribe what you say. Speech recognition
+              runs in the browser; in Chrome it may send audio to a third party (Google) for
+              transcription. VELORA does not store that audio. The microphone is used only
+              after you click the mic button.
+            </p>
+            <p>
+              Messages to a language conversation partner go to the model provider through the
+              VELORA server function, like Minds chat. Your level and recent completed lessons
+              are sent as context, not your email or name.
+            </p>
+          </section>
+
+          <section className="legal-section">
             <h2>What is not collected</h2>
             <p>
               No advertising identifier, no fingerprinting, no location, no contact list, no
