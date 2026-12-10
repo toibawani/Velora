@@ -25,6 +25,8 @@ const SUBJECTS = [
   { id: 'philosophy', name: 'Philosophy' },
   { id: 'history', name: 'History' },
   { id: 'political-science', name: 'Political Science' },
+  { id: 'geography', name: 'Geography' },
+  { id: 'literature', name: 'Literature' },
   { id: 'mathematics', name: 'Mathematics' },
   { id: 'psychology', name: 'Psychology' },
   { id: 'economics', name: 'Economics' },

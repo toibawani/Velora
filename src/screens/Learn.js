@@ -9,6 +9,8 @@ import { Compass } from '@phosphor-icons/react/dist/csr/Compass';
 import { Disc } from '@phosphor-icons/react/dist/csr/Disc';
 import { Dna } from '@phosphor-icons/react/dist/csr/Dna';
 import { FileText } from '@phosphor-icons/react/dist/csr/FileText';
+import { GlobeHemisphereWest } from '@phosphor-icons/react/dist/csr/GlobeHemisphereWest';
+import { Scales } from '@phosphor-icons/react/dist/csr/Scales';
 import { Flask as FlaskConical } from '@phosphor-icons/react/dist/csr/Flask';
 import { Headphones } from '@phosphor-icons/react/dist/csr/Headphones';
 import { Hourglass } from '@phosphor-icons/react/dist/csr/Hourglass';
@@ -112,7 +114,22 @@ function Learn({ setScreen, selectedSubject, setSelectedSubject, initialView = '
 
   const subjectId = selectedSubject || 'physics';
   const subjectRecord = measurePerformance('resolve_subject_data', () => CURRICULUM[subjectId]);
-  const subjectIcons = { physics: Atom, philosophy: Brain, history: Landmark, chemistry: FlaskConical, biology: Dna, literature: BookOpen };
+  // Every subject in CURRICULUM needs an icon here. The overview renders
+  // <SubjectIconHeader /> from this map, so a missing entry is not a blank
+  // space: an undefined component throws and the whole subject page is gone.
+  // Literature, Political Science and Geography were added to the curriculum
+  // and two of the three had no icon, which is the kind of crash a data test
+  // cannot see.
+  const subjectIcons = {
+    physics: Atom,
+    philosophy: Brain,
+    history: Landmark,
+    chemistry: FlaskConical,
+    biology: Dna,
+    literature: BookOpen,
+    'political-science': Scales,
+    geography: GlobeHemisphereWest,
+  };
   // Topic titles the learner has spent real time on in this subject.
   //
   // The match is on the title string, so a topic renamed in the curriculum would
