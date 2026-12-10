@@ -32,10 +32,14 @@ function LandingPage({ setScreen }) {
       discipline.modules.flatMap((moduleItem) => moduleItem.topics)
     );
     const coverage = fieldCoverageByDiscipline(field);
+    // status is read from the measured coverage, not from field.written, which
+    // does not exist on an Atlas field: undefined === 0 is false, so every
+    // non-science field reported itself as 'growing' whether it had one lesson
+    // or none. The three fields with nothing written said they were growing.
     const status =
       field.id === 'science'
         ? 'flagship'
-        : field.written === 0
+        : coverage.written === 0
         ? 'outline'
         : 'growing';
     return {
@@ -147,7 +151,8 @@ function LandingPage({ setScreen }) {
           <div>
             <span className="vl-kicker vl-kicker--rule">02 / By field</span>
             <h2 id="coverage-title" className="vl-heading">
-              Three fields are written. Three are an outline.
+              {fields.filter((field) => field.written > 0).length} fields have writing.{' '}
+              {emptyFields.length} are still an outline.
             </h2>
           </div>
         </div>
@@ -202,8 +207,8 @@ function LandingPage({ setScreen }) {
             else.</span>
           </li>
           <li>
-            <span>No lessons in Political Science, Geography or Literature yet. The topics are
-            listed so the gap is visible.</span>
+            <span>Most topics in the atlas have no lesson yet. They are listed and marked, so
+            the gap is visible rather than hidden behind a tap that does nothing.</span>
           </li>
         </ul>
       </section>

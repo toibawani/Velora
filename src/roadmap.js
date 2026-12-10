@@ -205,7 +205,7 @@ export const ROADMAP = [
         name: 'Lessons for the remaining fields',
         state: 'notstarted',
         detail:
-          'Partly started. Chemistry has seven physical chemistry lessons at the atlas topics Atomic Structure through Solutions, and Biology has eight across Cell Biology and Molecular Biology. Space science has the black hole deep read and computer science has eleven entries in its own deep read. The rest is not started: the other eight biology modules, Earth and environmental science, and Political Science, Geography and Literature, which appear as browsable topics with no curriculum behind them. Mathematics, Psychology and Economics have dictionary entries but no atlas field and no lessons.',
+          'Partly started, and every field now has something. Chemistry has seven physical chemistry lessons at the atlas topics Atomic Structure through Solutions, Biology has eight across Cell Biology and Molecular Biology, and Physics is written topic by topic. Space science has the black hole deep read, computer science has eleven entries in its own deep read, and philosophy and history have levels of their own. Literature, Political Science and Geography each have four lessons now, covering the sonnet, the novel, tragedy, statehood, democracy, constitutions, elections, rivers, monsoons, glaciers and cities. The rest is not started: the other eight biology modules, Earth and environmental science, and most topics in the three newest fields. Mathematics, Psychology and Economics have dictionary entries but no atlas field and no lessons.',
       },
     ],
   },
