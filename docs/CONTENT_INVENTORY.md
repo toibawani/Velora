@@ -17,17 +17,17 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 6 |
 | Disciplines | 34 |
 | Atlas topics | 572 |
-| Topics that open a read | 243 (42%) |
-| Lessons | 208 (208 done to the bar) |
+| Topics that open a read | 302 (53%) |
+| Lessons | 267 (267 done to the bar) |
 | Concept entries | 35 (35 done to the bar) |
 | Written but below the bar | 0 |
-| Empty (no read) | 329 |
+| Empty (no read) | 270 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 3 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 690 / 693 |
+| Inline glossary links, resolved / total | 808 / 811 |
 
 ## By field
 
@@ -35,7 +35,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Science | 188 | 103 (103) | 12 (12) | 0 | 73 | 861 | 754 | 115 | 115 | 8 |
 | Philosophy | 88 | 77 (77) | 11 (11) | 0 | 0 | 1168 | 1320 | 88 | 88 | 0 |
-| History | 78 | 7 (7) | 12 (12) | 0 | 59 | 736 | 320 | 19 | 19 | 0 |
+| History | 78 | 66 (66) | 12 (12) | 0 | 0 | 1182 | 1326 | 78 | 78 | 0 |
 | Political Science | 71 | 7 (7) | 0 (0) | 0 | 64 | 774 | 773 | 7 | 7 | 0 |
 | Geography | 55 | 7 (7) | 0 (0) | 0 | 48 | 754 | 746 | 7 | 7 | 0 |
 | Literature | 92 | 7 (7) | 0 (0) | 0 | 85 | 739 | 739 | 7 | 7 | 0 |
@@ -44,10 +44,6 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 | Discipline | topics | lessons (done) | entries (done) | thin | empty | avg words | median | sourced | linked | sim/game |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| History / Prehistory | 6 | 0 (0) | 0 (0) | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
-| History / Medieval History | 10 | 0 (0) | 0 (0) | 0 | 10 | 0 | 0 | 0 | 0 | 0 |
-| History / Regional History | 6 | 0 (0) | 0 (0) | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
-| History / History Themes | 10 | 0 (0) | 0 (0) | 0 | 10 | 0 | 0 | 0 | 0 | 0 |
 | Political Science / Comparative Politics | 7 | 0 (0) | 0 (0) | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
 | Political Science / Indian Politics | 14 | 0 (0) | 0 (0) | 0 | 14 | 0 | 0 | 0 | 0 | 0 |
 | Political Science / Public Administration & Policy | 8 | 0 (0) | 0 (0) | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
@@ -57,7 +53,6 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Literature / World Literature | 12 | 0 (0) | 0 (0) | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
 | Literature / Indian Literature | 12 | 0 (0) | 0 (0) | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
 | Literature / Literary Analysis | 13 | 0 (0) | 0 (0) | 0 | 13 | 0 | 0 | 0 | 0 | 0 |
-| History / Indian History | 16 | 1 (1) | 0 (0) | 0 | 15 | 1431 | 1431 | 1 | 1 | 0 |
 | Political Science / International Relations | 13 | 1 (1) | 0 (0) | 0 | 12 | 773 | 773 | 1 | 1 | 0 |
 | Geography / Human Geography | 9 | 1 (1) | 0 (0) | 0 | 8 | 762 | 762 | 1 | 1 | 0 |
 | Literature / Literary Movements | 15 | 1 (1) | 0 (0) | 0 | 14 | 739 | 739 | 1 | 1 | 0 |
@@ -65,14 +60,19 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Political Science / Political Theory | 19 | 3 (3) | 0 (0) | 0 | 16 | 774 | 756 | 3 | 3 | 0 |
 | Political Science / Political Institutions | 10 | 3 (3) | 0 (0) | 0 | 7 | 775 | 790 | 3 | 3 | 0 |
 | Science / Earth & Environmental Science | 16 | 4 (4) | 0 (0) | 0 | 12 | 703 | 704 | 4 | 4 | 0 |
-| History / Modern History | 12 | 0 (0) | 4 (4) | 0 | 8 | 285 | 276 | 4 | 4 | 0 |
 | Literature / Literary Forms | 22 | 5 (5) | 0 (0) | 0 | 17 | 735 | 726 | 5 | 5 | 0 |
 | Science / Space Science | 23 | 6 (6) | 0 (0) | 0 | 17 | 709 | 704 | 6 | 6 | 0 |
+| History / Prehistory | 6 | 6 (6) | 0 (0) | 0 | 0 | 1324 | 1326 | 6 | 6 | 0 |
+| History / Regional History | 6 | 6 (6) | 0 (0) | 0 | 0 | 1327 | 1326 | 6 | 6 | 0 |
 | Geography / Physical Geography | 20 | 6 (6) | 0 (0) | 0 | 14 | 752 | 746 | 6 | 6 | 0 |
-| History / Ancient History | 11 | 4 (4) | 3 (3) | 0 | 4 | 1082 | 1431 | 7 | 7 | 0 |
 | History / Early Modern History | 7 | 2 (2) | 5 (5) | 0 | 0 | 547 | 302 | 7 | 7 | 0 |
 | Science / Biology | 43 | 9 (9) | 0 (0) | 0 | 34 | 721 | 715 | 9 | 9 | 0 |
+| History / Medieval History | 10 | 10 (10) | 0 (0) | 0 | 0 | 1327 | 1326 | 10 | 10 | 0 |
+| History / History Themes | 10 | 10 (10) | 0 (0) | 0 | 0 | 1328 | 1326 | 10 | 10 | 0 |
 | Science / Computer Science | 19 | 0 (0) | 11 (11) | 0 | 8 | 378 | 388 | 11 | 11 | 0 |
+| History / Ancient History | 11 | 8 (8) | 3 (3) | 0 | 0 | 1171 | 1326 | 11 | 11 | 0 |
+| History / Modern History | 12 | 8 (8) | 4 (4) | 0 | 0 | 978 | 1321 | 12 | 12 | 0 |
+| History / Indian History | 16 | 16 (16) | 0 (0) | 0 | 0 | 1332 | 1326 | 16 | 16 | 0 |
 | Philosophy / Philosophical Traditions | 25 | 24 (24) | 1 (1) | 0 | 0 | 1231 | 1320 | 25 | 25 | 0 |
 | Philosophy / Major Philosophers | 26 | 26 (26) | 0 (0) | 0 | 0 | 1321 | 1320 | 26 | 26 | 0 |
 | Science / Chemistry | 32 | 32 (32) | 0 (0) | 0 | 0 | 1157 | 957 | 32 | 32 | 0 |
@@ -81,7 +81,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 243 rows.
+Every topic that opens a read, with its measured length. 302 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -92,25 +92,84 @@ Every topic that opens a read, with its measured length. 243 rows.
 | Geography / Physical Geography | Rivers | lesson | 744 | 7 | 3 | 9 | 0 | done |
 | Geography / Physical Geography | Tides | lesson | 734 | 7 | 3 | 8 | 0 | done |
 | Geography / Human Geography | Urban Geography | lesson | 762 | 8 | 3 | 12 | 0 | done |
+| History / Medieval History | Abbasid Caliphate | lesson | 1326 | 8 | 2 | 2 | 0 | done |
 | History / Early Modern History | Age of Exploration | deep-read | 302 | 4 | 1 | 1 | 1 | done |
+| History / Modern History | American Revolution | lesson | 1326 | 8 | 2 | 2 | 0 | done |
 | History / Ancient History | Ancient China | lesson | 1791 | 9 | 5 | 4 | 2 | done |
 | History / Ancient History | Ancient Egypt | deep-read | 341 | 4 | 1 | 1 | 1 | done |
 | History / Ancient History | Ancient Greece | deep-read | 310 | 4 | 1 | 4 | 1 | done |
+| History / Ancient History | Ancient India | lesson | 1326 | 8 | 2 | 2 | 0 | done |
 | History / Ancient History | Ancient Rome | deep-read | 320 | 4 | 1 | 1 | 0 | done |
+| History / Ancient History | Aztec Civilization | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Indian History | British Rule | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Prehistory | Bronze Age | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Medieval History | Byzantine Empire | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Regional History | Central Asian History | lesson | 1331 | 8 | 2 | 2 | 0 | done |
+| History / Modern History | Civil Rights Movements | lesson | 1331 | 8 | 2 | 2 | 0 | done |
 | History / Modern History | Cold War | deep-read | 265 | 4 | 1 | 3 | 2 | done |
 | History / Early Modern History | Colonialism | deep-read | 314 | 4 | 1 | 2 | 0 | done |
+| History / History Themes | Cultural History | lesson | 1326 | 8 | 2 | 2 | 0 | done |
 | History / Modern History | Decolonization | deep-read | 269 | 4 | 1 | 1 | 2 | done |
+| History / Medieval History | Delhi Sultanate | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Indian History | Delhi Sultanate | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / History Themes | Economic History | lesson | 1326 | 8 | 2 | 2 | 0 | done |
 | History / Early Modern History | Enlightenment | deep-read | 272 | 4 | 1 | 3 | 3 | done |
 | History / Modern History | French Revolution | deep-read | 330 | 4 | 1 | 1 | 2 | done |
+| History / Modern History | Globalization | lesson | 1321 | 8 | 2 | 2 | 0 | done |
+| History / Indian History | Gupta Empire | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Regional History | Himalayan History | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / History Themes | History of Art | lesson | 1331 | 8 | 2 | 2 | 0 | done |
+| History / History Themes | History of Science | lesson | 1331 | 8 | 2 | 2 | 0 | done |
+| History / History Themes | History of Technology | lesson | 1331 | 8 | 2 | 2 | 0 | done |
+| History / Modern History | Holocaust | lesson | 1321 | 8 | 2 | 2 | 0 | done |
+| History / Modern History | Imperialism | lesson | 1321 | 8 | 2 | 2 | 0 | done |
+| History / Ancient History | Inca Civilization | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Indian History | Independence | lesson | 1321 | 8 | 2 | 2 | 0 | done |
+| History / Indian History | Indian National Movement | lesson | 1331 | 8 | 2 | 2 | 0 | done |
+| History / Indian History | Indian Rebellion of 1857 | lesson | 1336 | 8 | 2 | 2 | 0 | done |
 | History / Ancient History | Indus Valley Civilization | lesson | 1431 | 9 | 6 | 4 | 1 | done |
 | History / Indian History | Indus Valley Civilization | lesson | 1431 | 9 | 6 | 4 | 1 | done |
 | History / Early Modern History | Industrial Revolution | lesson | 1147 | 9 | 4 | 5 | 3 | done |
+| History / History Themes | Intellectual History | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Prehistory | Iron Age | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Medieval History | Islamic Golden Age | lesson | 1331 | 8 | 2 | 2 | 0 | done |
+| History / Regional History | Jammu History | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Regional History | Kashmir History | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Regional History | Ladakh History | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Indian History | Mahajanapadas | lesson | 1321 | 8 | 2 | 2 | 0 | done |
+| History / Indian History | Marathas | lesson | 1321 | 8 | 2 | 2 | 0 | done |
+| History / Indian History | Mauryan Empire | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Ancient History | Maya Civilization | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Medieval History | Medieval China | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Medieval History | Medieval Europe | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Medieval History | Medieval India | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Indian History | Medieval India | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Medieval History | Medieval Japan | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Prehistory | Mesolithic | lesson | 1321 | 8 | 2 | 2 | 0 | done |
 | History / Ancient History | Mesopotamia | lesson | 1715 | 9 | 5 | 5 | 2 | done |
+| History / History Themes | Military History | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Medieval History | Mughal Empire | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Indian History | Mughal Empire | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Modern History | Nationalism | lesson | 1321 | 8 | 2 | 2 | 0 | done |
+| History / Prehistory | Neolithic | lesson | 1321 | 8 | 2 | 2 | 0 | done |
+| History / Medieval History | Ottoman Empire | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Prehistory | Paleolithic | lesson | 1321 | 8 | 2 | 2 | 0 | done |
+| History / Indian History | Partition | lesson | 1321 | 8 | 2 | 2 | 0 | done |
 | History / Ancient History | Persian Empires | lesson | 1669 | 9 | 5 | 4 | 0 | done |
+| History / Indian History | Post-Independence India | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Regional History | Punjab History | lesson | 1326 | 8 | 2 | 2 | 0 | done |
 | History / Early Modern History | Reformation | deep-read | 298 | 4 | 1 | 2 | 2 | done |
+| History / History Themes | Religious History | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Modern History | Russian Revolution | lesson | 1326 | 8 | 2 | 2 | 0 | done |
 | History / Early Modern History | Scientific Revolution | deep-read | 272 | 4 | 1 | 1 | 0 | done |
+| History / Indian History | Sikh Empire | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / History Themes | Social History | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Prehistory | Stone Age | lesson | 1326 | 8 | 2 | 2 | 0 | done |
 | History / Early Modern History | The Renaissance | lesson | 1223 | 9 | 5 | 6 | 2 | done |
+| History / Indian History | Vedic Period | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / History Themes | Women's History | lesson | 1326 | 8 | 2 | 2 | 0 | done |
 | History / Modern History | World War I | deep-read | 276 | 4 | 1 | 1 | 0 | done |
+| History / Modern History | World War II | lesson | 1331 | 8 | 2 | 2 | 0 | done |
 | Literature / Literary Forms | Ghazal | lesson | 703 | 7 | 3 | 6 | 0 | done |
 | Literature / Literary Movements | Magical Realism | lesson | 739 | 7 | 3 | 4 | 0 | done |
 | Literature / Literary Forms | Novel | lesson | 742 | 7 | 3 | 6 | 0 | done |
