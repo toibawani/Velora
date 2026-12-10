@@ -236,10 +236,14 @@ function StepView({ step, lang, showTranslit }) {
         <p className="lang-target" dir="auto">{step.target}</p>
         {showTranslit && step.translit ? <p className="lang-translit">{step.translit}</p> : null}
         {step.english ? <p className="lang-english">{step.english}</p> : null}
+        {speechSupported() && availableVoice(lang.speechLocale) ? (
+          <button type="button" className="lang-audio-btn" onClick={() => speak(step.target, lang.speechLocale)}>Hear it</button>
+        ) : null}
         <div className="lang-row">
           <input type="text" value={text} onChange={(e) => setText(e.target.value)} placeholder="Type the word" dir={lang.dir} style={{ flex: 1, minWidth: 0, minHeight: 40, padding: '0 12px', border: '1px solid var(--line)', borderRadius: 4, background: 'var(--raised)', color: 'var(--ink)', fontFamily: 'var(--font-sans)' }} />
           <button type="button" className="lang-primary-btn" onClick={check} disabled={checked || !text.trim()}>Check</button>
         </div>
+        {accepted.length ? <p className="lang-note" style={{ marginTop: 'var(--space-2)' }}>Accepted: {accepted.join(', ')}</p> : null}
         {checked && <p className={`lang-feedback ${correct ? 'ok' : 'no'}`}>{correct ? 'Yes — ' : 'Here is how it works — '}{step.explanation}</p>}
       </section>
     );
