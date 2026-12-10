@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { findLanguage } from '../languages/registry';
-import { isLessonComplete, inferLevel, loadLanguageProgress } from '../languages/progress';
+import { isLessonComplete, inferLevel, loadLanguageProgress, wordsDueForReview } from '../languages/progress';
 import { speechSupported, availableVoice, speak } from '../languages/audio';
 import '../styles/Languages.css';
 
@@ -47,6 +47,7 @@ export default function LanguageHome() {
   else if (allLessons[0]?.items?.[0]) featured = allLessons[0].items[0];
 
   const savedWords = progress.savedWords || [];
+  const dueWords = wordsDueForReview(langId);
 
   return (
     <div className="ui-page" dir="ltr" lang={lang.isoCode}>
@@ -119,12 +120,25 @@ export default function LanguageHome() {
         </section>
       ) : null}
 
+      {dueWords.length > 0 ? (
+        <section className="lang-next" aria-label="Review due words" style={{ marginTop: 'var(--space-4)' }}>
+          <span className="lang-next-label">Review</span>
+          <h2 className="lang-next-title">{dueWords.length} word{dueWords.length === 1 ? '' : 's'} due for review</h2>
+          <p className="lang-next-can">Spaced repetition keeps words in long-term memory.</p>
+          <div className="lang-next-actions">
+            <Link to={`/languages/${langId}/revision`} className="lang-primary-btn">
+              Review now
+            </Link>
+          </div>
+        </section>
+      ) : null}
+
       <div className="lang-quick-links">
         <Link to={`/languages/${langId}/words`} className="lang-chip-btn">
           Common words
         </Link>
         <Link to={`/languages/${langId}/revision`} className="lang-chip-btn">
-          Revision
+          Revision{dueWords.length ? ` (${dueWords.length} due)` : ''}
         </Link>
         <Link to={`/languages/${langId}/dictionary`} className="lang-chip-btn">
           Dictionary
