@@ -163,7 +163,7 @@ export default function LanguagePartner() {
           <div className="lang-empty">
             Say salaam, or pick a topic. You are never stuck on a blank box.
             <div className="lang-chips" style={{ justifyContent: 'center', marginTop: 'var(--space-4)' }}>
-              {['Hello, how are you?', 'Teach me a greeting', 'Let us talk about tea'].map((s) => (
+              {['Hello, how are you?', 'Let us order tea', 'I am lost, where is the metro?', 'Roleplay: buying bread at the bakery', 'Teach me a greeting'].map((s) => (
                 <button key={s} type="button" className="lang-chip-btn" onClick={() => send(s)} disabled={streaming}>
                   {s}
                 </button>
