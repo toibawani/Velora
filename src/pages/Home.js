@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from '@phosphor-icons/react';
+import { ArrowRight, Translate } from '@phosphor-icons/react';
 import FieldCover from '../components/covers/FieldCover';
 import GlossaryText from '../components/GlossaryText';
 import { useAuth } from '../auth/AuthContext';
@@ -219,6 +219,16 @@ export default function Home() {
         </div>
         <Link className="ui-textlink" to="/learn/dialogues">
           Listen in
+        </Link>
+      </section>
+
+      <section className="home-section dialogue-row" aria-labelledby="languages-title">
+        <div>
+          <h2 id="languages-title">Languages</h2>
+          <p>Learn a language, from first sounds to poetry. Persian is ready; more are coming.</p>
+        </div>
+        <Link className="ui-textlink" to="/languages">
+          Open <Translate size={14} aria-hidden="true" />
         </Link>
       </section>
     </div>
