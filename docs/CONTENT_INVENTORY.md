@@ -17,23 +17,23 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 6 |
 | Disciplines | 34 |
 | Atlas topics | 572 |
-| Topics that open a read | 173 (30%) |
-| Lessons | 138 (138 done to the bar) |
+| Topics that open a read | 181 (32%) |
+| Lessons | 146 (146 done to the bar) |
 | Concept entries | 35 (35 done to the bar) |
 | Written but below the bar | 0 |
-| Empty (no read) | 399 |
+| Empty (no read) | 391 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 3 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 550 / 553 |
+| Inline glossary links, resolved / total | 566 / 569 |
 
 ## By field
 
 | Field | topics | lessons (done) | entries (done) | thin | empty | avg words | median | sourced | linked | sim/game |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Science | 188 | 95 (95) | 12 (12) | 0 | 81 | 827 | 738 | 107 | 107 | 8 |
+| Science | 188 | 103 (103) | 12 (12) | 0 | 73 | 861 | 754 | 115 | 115 | 8 |
 | Philosophy | 88 | 15 (15) | 11 (11) | 0 | 62 | 801 | 702 | 26 | 26 | 0 |
 | History | 78 | 7 (7) | 12 (12) | 0 | 59 | 736 | 320 | 19 | 19 | 0 |
 | Political Science | 71 | 7 (7) | 0 (0) | 0 | 64 | 774 | 773 | 7 | 7 | 0 |
@@ -77,11 +77,11 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Science / Computer Science | 19 | 0 (0) | 11 (11) | 0 | 8 | 378 | 388 | 11 | 11 | 0 |
 | Philosophy / Branches | 37 | 13 (13) | 10 (10) | 0 | 14 | 832 | 702 | 23 | 23 | 0 |
 | Science / Chemistry | 32 | 32 (32) | 0 (0) | 0 | 0 | 1157 | 957 | 32 | 32 | 0 |
-| Science / Physics | 55 | 44 (44) | 1 (1) | 0 | 10 | 750 | 732 | 45 | 45 | 8 |
+| Science / Physics | 55 | 52 (52) | 1 (1) | 0 | 2 | 836 | 754 | 53 | 53 | 8 |
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 173 rows.
+Every topic that opens a read, with its measured length. 181 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -170,6 +170,7 @@ Every topic that opens a read, with its measured length. 173 rows.
 | Science / Chemistry | Chromatography | lesson | 925 | 8 | 2 | 2 | 1 | done |
 | Science / Earth & Environmental Science | Climate Change | lesson | 705 | 7 | 3 | 2 | 3 | done |
 | Science / Chemistry | Computational Chemistry | lesson | 1583 | 8 | 3 | 6 | 6 | done |
+| Science / Physics | Computational Physics | lesson | 1323 | 8 | 2 | 2 | 1 | done |
 | Science / Computer Science | Computer Architecture | deep-read | 399 | 4 | 1 | 2 | 1 | done |
 | Science / Computer Science | Computer Networks | deep-read | 347 | 4 | 1 | 1 | 0 | done |
 | Science / Chemistry | Coordination Chemistry | lesson | 916 | 8 | 2 | 2 | 2 | done |
@@ -219,6 +220,7 @@ Every topic that opens a read, with its measured length. 173 rows.
 | Science / Physics | Mirrors | lesson | 709 | 8 | 3 | 2 | 0 | done |
 | Science / Physics | Momentum | lesson | 778 | 8 | 3 | 2 | 2 | done |
 | Science / Physics | Motion | lesson | 893 | 7 | 4 | 2 | 2 | done |
+| Science / Physics | Nanophysics | lesson | 1318 | 8 | 2 | 2 | 1 | done |
 | Science / Biology | Natural Selection | lesson | 739 | 7 | 3 | 2 | 2 | done |
 | Science / Space Science | Neutron Stars | lesson | 721 | 7 | 3 | 2 | 2 | done |
 | Science / Chemistry | Non-metals | lesson | 946 | 8 | 2 | 2 | 1 | done |
@@ -238,6 +240,9 @@ Every topic that opens a read, with its measured length. 173 rows.
 | Science / Physics | Quantum Computing | deep-read | 402 | 4 | 1 | 3 | 1 | done |
 | Science / Computer Science | Quantum Computing | deep-read | 402 | 4 | 1 | 3 | 1 | done |
 | Science / Physics | Quantum Entanglement | lesson | 700 | 7 | 3 | 2 | 2 | done |
+| Science / Physics | Quantum Field Theory | lesson | 1328 | 8 | 2 | 2 | 1 | done |
+| Science / Physics | Quantum Information | lesson | 1323 | 8 | 2 | 2 | 1 | done |
+| Science / Physics | Quantum States | lesson | 1323 | 8 | 2 | 2 | 1 | done |
 | Science / Physics | Quantum Tunneling | lesson | 716 | 7 | 3 | 2 | 3 | done |
 | Science / Chemistry | Reactions | lesson | 935 | 8 | 2 | 2 | 1 | done |
 | Science / Physics | Reflection | lesson | 852 | 7 | 3 | 2 | 0 | done |
@@ -245,15 +250,18 @@ Every topic that opens a read, with its measured length. 173 rows.
 | Science / Physics | Resonance | lesson | 707 | 8 | 4 | 2 | 0 | done |
 | Science / Biology | RNA | lesson | 713 | 8 | 3 | 3 | 2 | done |
 | Science / Physics | Rotational Motion | lesson | 777 | 7 | 4 | 2 | 2 | done |
+| Science / Physics | Semiconductors | lesson | 1318 | 8 | 2 | 2 | 1 | done |
 | Science / Physics | Solids | lesson | 708 | 7 | 3 | 2 | 2 | done |
 | Science / Chemistry | Solutions | lesson | 1274 | 8 | 3 | 2 | 3 | done |
 | Science / Physics | Sound | lesson | 718 | 8 | 4 | 3 | 2 | done |
 | Science / Chemistry | Spectroscopy | lesson | 900 | 8 | 2 | 2 | 2 | done |
 | Science / Space Science | Stars | lesson | 720 | 7 | 3 | 2 | 0 | done |
 | Science / Physics | Superconductivity | lesson | 700 | 7 | 3 | 2 | 2 | done |
+| Science / Physics | Superposition | lesson | 1318 | 8 | 2 | 2 | 2 | done |
 | Science / Physics | Temperature | lesson | 859 | 7 | 3 | 6 | 1 | done |
 | Science / Chemistry | Thermodynamics | lesson | 1284 | 8 | 3 | 2 | 3 | done |
 | Science / Earth & Environmental Science | Tsunamis | lesson | 704 | 7 | 3 | 2 | 1 | done |
+| Science / Physics | Uncertainty Principle | lesson | 1323 | 8 | 2 | 2 | 1 | done |
 | Science / Earth & Environmental Science | Volcanoes | lesson | 702 | 7 | 3 | 2 | 1 | done |
 | Science / Physics | Wave Motion | lesson | 755 | 8 | 3 | 3 | 2 | done |
 | Science / Physics | Wave-Particle Duality | lesson | 702 | 7 | 3 | 3 | 5 | done |
