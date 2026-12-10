@@ -186,9 +186,6 @@ export type AtlasResolution =
  */
 const DEEP_READS: Record<string, { readId: string; title: string; levelId?: string }> = {
   // Keyed by slug of the Atlas topic name.
-  'black-holes': { readId: 'black-holes', title: 'Black Holes' },
-  'general-relativity': { readId: 'black-holes', title: 'Black Holes' },
-  'special-relativity': { readId: 'black-holes', title: 'Black Holes' },
 
   // Philosophy: the ten topics with entries written, each pointing at the level
   // it lives in. Topics left off this list stay 'unwritten', which is the honest
