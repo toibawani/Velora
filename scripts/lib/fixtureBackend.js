@@ -465,7 +465,10 @@ const handle = ({ method, url, headers = {}, body }) => {
     let row = (state.rows.minds_quota || []).find((item) => item.user_id === userId && item.day === day);
     const userCap = Number(data?.p_user_cap) || 40;
     const globalCap = Number(data?.p_global_cap) || 1000;
-    const limit = userCap;
+    // The database function takes both caps. This fixture cannot count across
+    // users without a shared table, so it applies the tighter of the two rather
+    // than quietly ignoring one of the parameters it was handed.
+    const limit = Math.min(userCap, globalCap);
     if (!row) {
       row = { user_id: userId, day, used: 1 };
       state.rows.minds_quota.push(row);

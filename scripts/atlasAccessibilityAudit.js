@@ -10,7 +10,7 @@ const path = require('path');
 const http = require('http');
 
 const puppeteer = require('puppeteer-core');
-const { installFixture, assertNoUnmatched } = require('./lib/fixtureBackend');
+const { installFixture } = require('./lib/fixtureBackend');
 
 const ROOT = path.join(__dirname, '..', 'build');
 const PORT = Number(process.env.PORT || 4176);

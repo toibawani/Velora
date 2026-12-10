@@ -91,7 +91,7 @@ const OWNER_COL = {
 const uid = () => 'live-' + Math.random().toString(36).slice(2, 10) + '@example.test';
 const password = 'LiveTest!Pass123';
 
-let userA, userB, tokenA, tokenB;
+let userA, tokenA, tokenB;
 const created = [];
 
 async function createConfirmedUser(email) {
@@ -189,16 +189,20 @@ process.on('SIGINT', async () => { await cleanup(); process.exit(1); });
 
     // RLS: as user B, try to read/write user A's rows on every table
     let rlsViolations = 0;
+    // Hoisted out of the loop so the per-table callbacks close over a constant.
+    // Closing over the mutable userA inside a loop is the shape that later made
+    // every table report the last user's id when the loop was refactored.
+    const ownerId = userA.id;
     for (const t of TABLES_WITH_USER_ID) {
       const col = OWNER_COL[t];
       const cb = anon(tokenB);
       // read A's rows
-      const { data: readRows } = await cb.from(t).select('*').eq(col, userA.id);
+      const { data: readRows } = await cb.from(t).select('*').eq(col, ownerId);
       if (readRows && readRows.length > 0) { console.error('  RLS leak read', t, readRows.length); rlsViolations++; }
       // attempt insert owned by A while authenticated as B
       if (t !== 'profiles') {
-        const { data: insData, error: insE } = await cb.from(t).insert({ [col]: userA.id }).select();
-        const leakedInsert = !insE && Array.isArray(insData) && insData.some((r) => String(r[col]) === String(userA.id));
+        const { data: insData, error: insE } = await cb.from(t).insert({ [col]: ownerId }).select();
+        const leakedInsert = !insE && Array.isArray(insData) && insData.some((r) => String(r[col]) === String(ownerId));
         if (leakedInsert) { console.error('  RLS allow insert', t); rlsViolations++; }
       }
       // attempt update of A's rows

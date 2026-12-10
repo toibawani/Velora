@@ -70,10 +70,7 @@ const fail = (route, rule, detail) => {
   console.log(`FAIL  ${route}  ${rule}${detail ? ` — ${detail}` : ''}`);
 };
 const pass = (route, rule) => console.log(`PASS  ${route}  ${rule}`);
-const skip = (route, rule, why) => {
-  skips.push({ route, rule, why });
-  console.log(`SKIP  ${route}  ${rule} — ${why}`);
-};
+
 
 const PUBLIC = new Set(['/', '/login', '/signup', '/forgot-password', '/reset-password', '/auth/callback', '/privacy', '/terms']);
 

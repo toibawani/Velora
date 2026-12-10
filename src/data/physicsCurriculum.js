@@ -865,9 +865,9 @@ export const PHYSICS_CURRICULUM = {
         uncertainty: 'High-temperature superconductivity and the exact behaviour of glasses are not fully understood. Why some materials become superconducting and others do not remains an open problem.',
         career: 'Materials engineering, semiconductor fabrication, metallurgy, and the design of new alloys and ceramics.',
         sources: [
-          { label: 'Wikipedia, \"Crystal\"', url: 'https://en.wikipedia.org/wiki/Crystal' },
-          { label: 'Wikipedia, \"Band structure\"', url: 'https://en.wikipedia.org/wiki/Electronic_band_structure' },
-          { label: 'Wikipedia, \"Amorphous solid\"', url: 'https://en.wikipedia.org/wiki/Amorphous_solid' }
+          { label: 'Wikipedia, "Crystal"', url: 'https://en.wikipedia.org/wiki/Crystal' },
+          { label: 'Wikipedia, "Band structure"', url: 'https://en.wikipedia.org/wiki/Electronic_band_structure' },
+          { label: 'Wikipedia, "Amorphous solid"', url: 'https://en.wikipedia.org/wiki/Amorphous_solid' }
         ]
       }]
     },
@@ -890,9 +890,9 @@ export const PHYSICS_CURRICULUM = {
         uncertainty: 'The exact mechanism of core-collapse supernovae is not fully solved: simulations struggle to make the star actually explode, and neutrino heating is thought to be the key. The deaths of the most massive stars are still debated.',
         career: 'Astronomy, astrophysics, telescope engineering, and the data science that handles sky surveys of billions of stars.',
         sources: [
-          { label: 'Wikipedia, \"Star\"', url: 'https://en.wikipedia.org/wiki/Star' },
-          { label: 'Wikipedia, \"Stellar evolution\"', url: 'https://en.wikipedia.org/wiki/Stellar_evolution' },
-          { label: 'Wikipedia, \"Supernova\"', url: 'https://en.wikipedia.org/wiki/Supernova' }
+          { label: 'Wikipedia, "Star"', url: 'https://en.wikipedia.org/wiki/Star' },
+          { label: 'Wikipedia, "Stellar evolution"', url: 'https://en.wikipedia.org/wiki/Stellar_evolution' },
+          { label: 'Wikipedia, "Supernova"', url: 'https://en.wikipedia.org/wiki/Supernova' }
         ]
       }]
     },
@@ -916,8 +916,8 @@ export const PHYSICS_CURRICULUM = {
         uncertainty: 'Whether any exoplanet hosts life is unknown. Biosignatures in atmospheres are debated, and a false positive is as likely as a true one with current data. The James Webb Space Telescope is beginning to test some candidates.',
         career: 'Exoplanet science, telescope operations, data analysis for space missions, and the design of future observatories.',
         sources: [
-          { label: 'Wikipedia, \"Exoplanet\"', url: 'https://en.wikipedia.org/wiki/Exoplanet' },
-          { label: 'Wikipedia, \"Methods of detecting exoplanets\"', url: 'https://en.wikipedia.org/wiki/Methods_of_detecting_exoplanets' },
+          { label: 'Wikipedia, "Exoplanet"', url: 'https://en.wikipedia.org/wiki/Exoplanet' },
+          { label: 'Wikipedia, "Methods of detecting exoplanets"', url: 'https://en.wikipedia.org/wiki/Methods_of_detecting_exoplanets' },
           { label: 'NASA Exoplanet Archive', url: 'https://exoplanetarchive.ipac.caltech.edu/' }
         ]
       }]
@@ -941,8 +941,8 @@ export const PHYSICS_CURRICULUM = {
         uncertainty: 'Whether life exists beyond Earth is unknown. We do not know how life began even on Earth, so we cannot say how likely it is elsewhere. The search is in its early stages.',
         career: 'Astrobiology research, planetary protection, mission design for life-detection, and the interpretation of atmospheric data from telescopes.',
         sources: [
-          { label: 'Wikipedia, \"Astrobiology\"', url: 'https://en.wikipedia.org/wiki/Astrobiology' },
-          { label: 'Wikipedia, \"Biosignature\"', url: 'https://en.wikipedia.org/wiki/Biosignature' },
+          { label: 'Wikipedia, "Astrobiology"', url: 'https://en.wikipedia.org/wiki/Astrobiology' },
+          { label: 'Wikipedia, "Biosignature"', url: 'https://en.wikipedia.org/wiki/Biosignature' },
           { label: 'NASA Astrobiology', url: 'https://astrobiology.nasa.gov/' }
         ]
       }]
@@ -966,9 +966,9 @@ export const PHYSICS_CURRICULUM = {
         uncertainty: 'Earthquake prediction is not possible with current science: we can forecast long-term probabilities but not the time, place and size of the next event. Whether precursors exist is still debated.',
         career: 'Seismology, earthquake engineering, disaster risk management, and the geophysical surveying that maps faults.',
         sources: [
-          { label: 'Wikipedia, \"Earthquake\"', url: 'https://en.wikipedia.org/wiki/Earthquake' },
-          { label: 'Wikipedia, \"Moment magnitude scale\"', url: 'https://en.wikipedia.org/wiki/Moment_magnitude_scale' },
-          { label: 'USGS, \"Earthquake Hazards Program\"', url: 'https://www.usgs.gov/programs/earthquake-hazards' }
+          { label: 'Wikipedia, "Earthquake"', url: 'https://en.wikipedia.org/wiki/Earthquake' },
+          { label: 'Wikipedia, "Moment magnitude scale"', url: 'https://en.wikipedia.org/wiki/Moment_magnitude_scale' },
+          { label: 'USGS, "Earthquake Hazards Program"', url: 'https://www.usgs.gov/programs/earthquake-hazards' }
         ]
       }]
     },
@@ -991,9 +991,9 @@ export const PHYSICS_CURRICULUM = {
         uncertainty: 'The timing of eruptions is hard to predict. We can monitor signs such as earthquakes, gas emissions and ground deformation, but the exact moment of eruption remains uncertain, and some volcanoes give little warning.',
         career: 'Volcanology, hazard assessment, geothermal energy development, and the monitoring of active volcanoes worldwide.',
         sources: [
-          { label: 'Wikipedia, \"Volcano\"', url: 'https://en.wikipedia.org/wiki/Volcano' },
-          { label: 'Wikipedia, \"Eruption column\"', url: 'https://en.wikipedia.org/wiki/Eruption_column' },
-          { label: 'USGS, \"Volcano Hazards Program\"', url: 'https://www.usgs.gov/programs/volcano-hazards' }
+          { label: 'Wikipedia, "Volcano"', url: 'https://en.wikipedia.org/wiki/Volcano' },
+          { label: 'Wikipedia, "Eruption column"', url: 'https://en.wikipedia.org/wiki/Eruption_column' },
+          { label: 'USGS, "Volcano Hazards Program"', url: 'https://www.usgs.gov/programs/volcano-hazards' }
         ]
       }]
     },
@@ -1016,9 +1016,9 @@ export const PHYSICS_CURRICULUM = {
         uncertainty: 'The exact sensitivity of the climate to carbon dioxide is still refined, and regional impacts such as rainfall changes are harder to predict than global temperature. Tipping points, such as ice sheet collapse, are possible but their thresholds are uncertain.',
         career: 'Climate science, environmental policy, renewable energy, and the engineering of low-carbon systems.',
         sources: [
-          { label: 'Wikipedia, \"Climate change\"', url: 'https://en.wikipedia.org/wiki/Climate_change' },
-          { label: 'IPCC, \"Climate Change 2021: The Physical Science Basis\"', url: 'https://www.ipcc.ch/report/ar6/wg1/' },
-          { label: 'NASA, \"Climate Change: How Do We Know?\"', url: 'https://climate.nasa.gov/evidence/' }
+          { label: 'Wikipedia, "Climate change"', url: 'https://en.wikipedia.org/wiki/Climate_change' },
+          { label: 'IPCC, "Climate Change 2021: The Physical Science Basis"', url: 'https://www.ipcc.ch/report/ar6/wg1/' },
+          { label: 'NASA, "Climate Change: How Do We Know?"', url: 'https://climate.nasa.gov/evidence/' }
         ]
       }]
     },
@@ -1042,9 +1042,9 @@ export const PHYSICS_CURRICULUM = {
         uncertainty: 'The equation of state of neutron star matter is unknown: we do not know what happens at the centre, or whether quarks deconfine. The maximum mass a neutron star can support is measured but not explained from first principles.',
         career: 'Pulsar timing, gravitational-wave astronomy, and the nuclear physics of dense matter.',
         sources: [
-          { label: 'Wikipedia, \"Neutron star\"', url: 'https://en.wikipedia.org/wiki/Neutron_star' },
-          { label: 'Wikipedia, \"Pulsar\"', url: 'https://en.wikipedia.org/wiki/Pulsar' },
-          { label: 'Wikipedia, \"GW170817\"', url: 'https://en.wikipedia.org/wiki/GW170817' }
+          { label: 'Wikipedia, "Neutron star"', url: 'https://en.wikipedia.org/wiki/Neutron_star' },
+          { label: 'Wikipedia, "Pulsar"', url: 'https://en.wikipedia.org/wiki/Pulsar' },
+          { label: 'Wikipedia, "GW170817"', url: 'https://en.wikipedia.org/wiki/GW170817' }
         ]
       }]
     },
@@ -1067,9 +1067,9 @@ export const PHYSICS_CURRICULUM = {
         uncertainty: 'The nature of dark matter is unknown, and alternative explanations such as modified gravity have not been ruled out conclusively. How supermassive black holes grew so quickly in the early universe is also not understood.',
         career: 'Galaxy evolution research, observational astronomy, and the data analysis of sky surveys containing billions of galaxies.',
         sources: [
-          { label: 'Wikipedia, \"Galaxy\"', url: 'https://en.wikipedia.org/wiki/Galaxy' },
-          { label: 'Wikipedia, \"Milky Way\"', url: 'https://en.wikipedia.org/wiki/Milky_Way' },
-          { label: 'Wikipedia, \"Andromeda Galaxy\"', url: 'https://en.wikipedia.org/wiki/Andromeda_Galaxy' }
+          { label: 'Wikipedia, "Galaxy"', url: 'https://en.wikipedia.org/wiki/Galaxy' },
+          { label: 'Wikipedia, "Milky Way"', url: 'https://en.wikipedia.org/wiki/Milky_Way' },
+          { label: 'Wikipedia, "Andromeda Galaxy"', url: 'https://en.wikipedia.org/wiki/Andromeda_Galaxy' }
         ]
       }]
     },
@@ -1092,9 +1092,9 @@ export const PHYSICS_CURRICULUM = {
         uncertainty: 'The nature of dark matter is unknown, and no experiment has detected it directly. Whether it is a particle, a field or something else entirely is open. Modified gravity remains a minority alternative. The debate is healthy: a good theory must make predictions that can be tested, and both sides are working on new tests. The answer, when it comes, will reshape physics.',
         career: 'Astroparticle physics, underground experiment design, and the data analysis of sky surveys.',
         sources: [
-          { label: 'Wikipedia, \"Dark matter\"', url: 'https://en.wikipedia.org/wiki/Dark_matter' },
-          { label: 'Wikipedia, \"Vera Rubin\"', url: 'https://en.wikipedia.org/wiki/Vera_Rubin' },
-          { label: 'Wikipedia, \"Bullet Cluster\"', url: 'https://en.wikipedia.org/wiki/Bullet_Cluster' }
+          { label: 'Wikipedia, "Dark matter"', url: 'https://en.wikipedia.org/wiki/Dark_matter' },
+          { label: 'Wikipedia, "Vera Rubin"', url: 'https://en.wikipedia.org/wiki/Vera_Rubin' },
+          { label: 'Wikipedia, "Bullet Cluster"', url: 'https://en.wikipedia.org/wiki/Bullet_Cluster' }
         ]
       }]
     },
@@ -1118,9 +1118,9 @@ export const PHYSICS_CURRICULUM = {
         uncertainty: 'Whether quasicrystals are thermodynamically stable or just kinetically trapped is still debated. The exact atomic structure of some complex crystals remains hard to solve.',
         career: 'Crystallography, materials science, semiconductor fabrication, and the design of new alloys and ceramics.',
         sources: [
-          { label: 'Wikipedia, \"Crystal\"', url: 'https://en.wikipedia.org/wiki/Crystal' },
-          { label: 'Wikipedia, \"X-ray crystallography\"', url: 'https://en.wikipedia.org/wiki/X-ray_crystallography' },
-          { label: 'Wikipedia, \"Quasicrystal\"', url: 'https://en.wikipedia.org/wiki/Quasicrystal' }
+          { label: 'Wikipedia, "Crystal"', url: 'https://en.wikipedia.org/wiki/Crystal' },
+          { label: 'Wikipedia, "X-ray crystallography"', url: 'https://en.wikipedia.org/wiki/X-ray_crystallography' },
+          { label: 'Wikipedia, "Quasicrystal"', url: 'https://en.wikipedia.org/wiki/Quasicrystal' }
         ]
       }]
     },
@@ -1143,9 +1143,9 @@ export const PHYSICS_CURRICULUM = {
         uncertainty: 'The exact boundary between quantum and classical behaviour is not sharp, and whether macroscopic tunneling can occur is still tested. The interpretation of the wave function remains debated.',
         career: 'Nanotechnology, semiconductor device physics, nuclear medicine, and the design of quantum sensors.',
         sources: [
-          { label: 'Wikipedia, \"Quantum tunnelling\"', url: 'https://en.wikipedia.org/wiki/Quantum_tunnelling' },
-          { label: 'Wikipedia, \"Scanning tunneling microscope\"', url: 'https://en.wikipedia.org/wiki/Scanning_tunneling_microscope' },
-          { label: 'Wikipedia, \"Proton-proton chain reaction\"', url: 'https://en.wikipedia.org/wiki/Proton%E2%80%93proton_chain_reaction' }
+          { label: 'Wikipedia, "Quantum tunnelling"', url: 'https://en.wikipedia.org/wiki/Quantum_tunnelling' },
+          { label: 'Wikipedia, "Scanning tunneling microscope"', url: 'https://en.wikipedia.org/wiki/Scanning_tunneling_microscope' },
+          { label: 'Wikipedia, "Proton-proton chain reaction"', url: 'https://en.wikipedia.org/wiki/Proton%E2%80%93proton_chain_reaction' }
         ]
       }]
     },
@@ -1168,9 +1168,9 @@ export const PHYSICS_CURRICULUM = {
         uncertainty: 'Predicting the exact height and arrival time at every location is difficult, because coastal shape and seafloor topography amplify or reduce the wave. Run-up can vary dramatically over short distances.',
         career: 'Tsunami modelling, ocean monitoring, coastal engineering, and disaster risk management.',
         sources: [
-          { label: 'Wikipedia, \"Tsunami\"', url: 'https://en.wikipedia.org/wiki/Tsunami' },
-          { label: 'Wikipedia, \"2004 Indian Ocean earthquake and tsunami\"', url: 'https://en.wikipedia.org/wiki/2004_Indian_Ocean_earthquake_and_tsunami' },
-          { label: 'NOAA, \"Tsunami\"', url: 'https://www.noaa.gov/education/resource-collections/ocean-coasts/tsunami' }
+          { label: 'Wikipedia, "Tsunami"', url: 'https://en.wikipedia.org/wiki/Tsunami' },
+          { label: 'Wikipedia, "2004 Indian Ocean earthquake and tsunami"', url: 'https://en.wikipedia.org/wiki/2004_Indian_Ocean_earthquake_and_tsunami' },
+          { label: 'NOAA, "Tsunami"', url: 'https://www.noaa.gov/education/resource-collections/ocean-coasts/tsunami' }
         ]
       }]
     },

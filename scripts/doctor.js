@@ -11,7 +11,6 @@
  */
 const fs = require('fs');
 const path = require('path');
-const http = require('http');
 const { execSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');

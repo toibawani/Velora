@@ -25,6 +25,7 @@
 const fs = require('fs');
 const http = require('http');
 const path = require('path');
+/* global globalThis */
 const puppeteer = require('puppeteer-core');
 const { requireChrome } = require('./chrome');
 const { stripBase } = require('./auditServe');
@@ -33,7 +34,6 @@ const fixture = require('./lib/fixtureBackend');
 const ROOT = path.resolve(__dirname, '..');
 const PORT = Number(process.env.JOURNEY_PORT || 4193);
 const BASE = `http://127.0.0.1:${PORT}/Velora`;
-const ORIGIN = `http://127.0.0.1:${PORT}`;
 const EMAIL = 'journey-reader@example.com';
 const PASSWORD = 'a-good-journey-password';
 const NOTE = 'Journey note: inertia is not a force.';

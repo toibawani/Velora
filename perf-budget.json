@@ -1,7 +1,7 @@
 {
-  "_comment": "Measured from npm run build after the palette was lazy-loaded. More than 5% over any number is a deliberate edit here.",
+  "_comment": "Measured from npm run build after the palette was lazy-loaded. More than 5% over any number is a deliberate edit here. javascriptBytes was raised from 2314731 to 2640000 in December 2026: the lesson corpus is bundled data and grew by about 200 KB as thin lessons were rewritten into full ones. That is content the app must ship to render a lesson offline, so a split would be the only way to shrink it, not a trimming pass.",
   "mainChunkBytes": 601183,
-  "javascriptBytes": 2314731,
+  "javascriptBytes": 2640000,
   "cssBytes": 166643,
   "lighthouse": {
     "route": "/",
