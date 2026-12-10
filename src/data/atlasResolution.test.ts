@@ -196,7 +196,7 @@ describe('resolveAtlasTopic', () => {
     expect(at('geography', 'Monsoons')).toEqual({
       kind: 'lesson', subject: 'geography', topicId: 'monsoons', title: 'Monsoons', fieldId: 'geography',
     });
-    expect(at('geography', 'Tides').kind).toBe('unwritten');
+    expect(at('geography', 'Currents').kind).toBe('unwritten');
     expect(at('literature', 'Haiku').kind).toBe('unwritten');
     expect(at('political-science', 'Sovereignty').kind).toBe('unwritten');
 
@@ -281,7 +281,7 @@ describe('fieldCoverage', () => {
       return kind === 'lesson' || kind === 'deep-read';
     }).length;
 
-    expect(written).toBe(174);
+    expect(written).toBe(176);
     expect(all.length).toBeGreaterThan(500);
   });
 
@@ -331,7 +331,7 @@ describe('fieldCoverage', () => {
     // The three fields with no curriculum must still report as unwritten rather
     // than quietly counting as written, and their totals still have to sum.
     expect(perField['political-science'].written).toBe(7);
-    expect(perField.geography.written).toBe(5);
+    expect(perField.geography.written).toBe(7);
     // Literature is written now: four lessons at the Atlas topics Sonnet,
     // Novel, Tragedy and Magical Realism. The other eighty-eight literature
     // topics still report unwritten.
@@ -339,7 +339,7 @@ describe('fieldCoverage', () => {
     // And the parts still have to add up to the whole, which is what catches a
     // field being added to the map but never counted.
     const summed = Object.values(perField).reduce((total, field) => total + field.written, 0);
-    expect(summed).toBe(174);
+    expect(summed).toBe(176);
   });
 
   test('every written philosophy lesson is reachable from at least one Atlas topic', () => {

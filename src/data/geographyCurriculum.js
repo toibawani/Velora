@@ -127,6 +127,127 @@ export const GEOGRAPHY_CURRICULUM = {
       ],
     },
     {
+      id: 'water-and-height',
+      title: 'Water and height',
+      intro: 'High flat ground, and the sea moving twice a day across every coast in the world.',
+      topics: [
+        {
+          id: 'plateaus',
+          title: 'Plateaus',
+          kicker: 'High ground that is flat because something lifted it',
+          minutes: 15,
+          story: 'A plateau is what happens when a large piece of the Earth’s surface is raised without being crumpled. The result is ground that stands thousands of metres above the sea and still looks like a table for hundreds of kilometres. Tibet is the extreme case: about two and a half million square kilometres at an average height near 4,500 metres, which is a country-sized piece of the planet pushed upward.',
+          sections: [
+            {
+              heading: 'Two ways to build one',
+              body: 'Most plateaus come from uplift. Where two plates collide, the crust thickens, and thick crust floats higher on the mantle because of {{isostasy}}: the crust beneath Tibet is roughly twice its normal thickness, so it stands roughly twice as high as ordinary crust would. The other route is volcanic: {{flood basalt}} pours out of long fissures and builds a broad, layered {{plateau}} of its own. The Deccan Traps in western India are the standard example, roughly half a million square kilometres of lava up to about two kilometres thick, erupted around the same time as the end of the dinosaurs.',
+            },
+            {
+              heading: 'Flat on top, steep at the edge',
+              body: 'A plateau has a sharp edge because the uplift is bounded by faults or by the line where the crust steps down. That edge is where the drama is. Rivers cutting into soft horizontal layers produce the stepped country of mesas and buttes, which is what the Colorado Plateau looks like: the Grand Canyon is the Colorado River sawing through a stack of flat-lying rocks that were lifted as one block. Nothing in the canyon’s layers is tilted, which is how a reader can tell uplift from folding with no more than a photograph.',
+            },
+            {
+              heading: 'Why a plateau changes the weather',
+              body: 'A plateau the size of Tibet heats and cools like a continent sitting in the middle of the atmosphere, and it forces the monsoon winds to rise over its southern rim. That combination is why the plateau is treated as a driver of the Asian monsoon rather than a bystander. The height also decides what can live there: the {{lapse rate}} drops the temperature about 6.5 degrees per kilometre, so Lhasa sits at the same latitude as Cairo and has the climate of a cold mountain town. Thin air, intense sun and frost at night are the ordinary conditions of a high plateau.',
+            },
+            {
+              heading: 'The one idea',
+              body: 'A plateau is broad high ground raised as a block or built by lava, and its height comes from thick crust floating in balance.',
+            },
+            {
+              heading: 'Worked example',
+              body: 'Estimate the Deccan Traps by multiplying area by thickness: 500,000 square kilometres at an average of two kilometres gives about one million cubic kilometres of lava. That is a number worth carrying around, because it is large enough to explain why the eruption is discussed as a possible contributor to a mass extinction, and it shows how a plateau is a volume of rock rather than a shape on a map. Now do the same for Tibet’s uplift: it is not a volume added, it is a volume thickened, which is why the plateau has a root and rises when erosion removes weight.',
+            },
+            {
+              heading: 'Common mistake',
+              body: 'People picture a plateau as a flat mountain and expect it to be small. The Tibetan Plateau is about four times the area of France, and the Colorado Plateau covers parts of four American states, so the scale is regional and the map is the wrong size to see it. The second mistake is to think a plateau is always high in absolute terms. The definition is relative: ground can be a plateau at 300 metres if it stands above its surroundings, and some plateaus are barely above sea level.',
+            },
+            {
+              heading: 'Remember it',
+              body: 'Uplift or lava, flat top, steep edge. Three checks: (1) Why does thick crust stand high? (2) What makes a canyon’s flat layers evidence of uplift? (3) Why does a plateau the size of Tibet affect the monsoon?',
+            },
+            {
+              heading: 'Go deeper',
+              body: 'Read about the Colorado Plateau and the argument over when it was lifted, which is a live dispute because the river’s history and the rock’s history disagree. Then read about the Deccan Traps and the end-Cretaceous extinction, where the honest position is that a large impact and a large eruption happened close together in time and the argument is about which did how much. For the human side, read how the Tibetan Plateau’s altitude shapes farming, grazing and settlement.',
+            },
+            {
+              heading: 'Difficult words',
+              body: '{{plateau}}: broad elevated flat ground. {{flood basalt}}: lava spread in sheets from fissures. {{isostasy}}: the float that holds a thickened crust high. {{lapse rate}}: the cooling of rising air.',
+            },
+          ],
+          connections: [
+            'Mountains and plateaus are the same collision seen at different scales.',
+            'The Tibetan Plateau is the reason the monsoon has the strength it has.',
+            'A canyon cuts a plateau, so rivers and plateaus are read together.',
+          ],
+          uncertainty: 'When the Colorado Plateau was uplifted is still disputed, with estimates spread across tens of millions of years, because the evidence from the rocks and the evidence from the river do not agree. How much of Tibet’s height comes from crustal thickening and how much from the mantle pushing from below is also modelled rather than settled.',
+          career: 'Mineral and hydrocarbon exploration, hydropower, high-altitude engineering, tourism and hazard planning all read plateau geology directly.',
+          sources: [
+            { label: 'Encyclopaedia Britannica, “Plateau” (formation and landforms)', url: 'https://www.britannica.com/science/plateau-landform' },
+            { label: 'Wikipedia, “Plateau” (uplift, volcanism and dissection)', url: 'https://en.wikipedia.org/wiki/Plateau' },
+            { label: 'Wikipedia, “Deccan Traps” (the flood basalt province and its age)', url: 'https://en.wikipedia.org/wiki/Deccan_Traps' },
+          ],
+        },
+        {
+          id: 'tides',
+          title: 'Tides',
+          kicker: 'Two bulges of water that the planet turns through',
+          minutes: 15,
+          story: 'The Moon does not pull the sea up like a bucket on a rope. It pulls the near side of the Earth slightly more than the middle and the far side slightly less, and that difference stretches the ocean into two bulges, one facing the Moon and one facing away. The Earth turns through those bulges every day, which is why the sea comes in twice, about twelve and a half hours apart, at almost every coast.',
+          sections: [
+            {
+              heading: 'Why there are two tides, not one',
+              body: 'Gravity weakens with distance, so the Moon pulls hardest on the water nearest it and least on the water farthest away. The whole Earth is also being pulled, so what matters is the difference. The near side is pulled away from the Earth’s centre and the far side is left behind, and the result is a pair of bulges on opposite sides. A place on the coast passes under both bulges in one rotation, giving two high tides in roughly 24 hours 50 minutes, which is the lunar day. That is why high tide arrives about 50 minutes later each day.',
+            },
+            {
+              heading: 'Springs and neaps, and what the coast does to them',
+              body: 'The Sun pulls too, with about half the Moon’s effect. At new and full moon the two line up and their pulls add, giving a {{spring tide}}, named from the old word for rising rather than from the season. At the quarter moons they pull at right angles and partly cancel, giving a {{neap tide}} with roughly half the range. The {{tidal range}} then depends on the shape of the coast: the Bay of Fundy reaches about sixteen metres because the bay’s length resonates with the tide, while the Mediterranean is nearly tideless because it is almost closed. Every coast has its own answer, which is why tide tables are local documents.',
+            },
+            {
+              heading: 'What the tide does to the Earth',
+              body: 'Tidal friction slows the planet and pushes the Moon away. The day is lengthening by roughly two milliseconds per century, which is why leap seconds exist, and the Moon is receding at about 3.8 centimetres a year, measured by firing lasers at reflectors left by the Apollo missions. The same friction locked the Moon’s rotation so that it keeps one face towards us. Closer to home, tides mix estuaries, expose mudflats twice a day for wading birds, and in a few places arrive as a {{tidal bore}} travelling up a river, as on the Qiantang in China.',
+            },
+            {
+              heading: 'The one idea',
+              body: 'Tides are the stretch of the ocean by the Moon’s gravity, and the coast decides how big that stretch looks.',
+            },
+            {
+              heading: 'Worked example',
+              body: 'Work out when the second high tide comes. A lunar day is 24 hours 50 minutes, and two high tides fit in it, so they are 12 hours 25 minutes apart. If high tide is at 06:00 today, tomorrow’s first high tide is at about 06:50, and the pattern drifts by nearly an hour a day for the whole month. That single number explains why a tide table is not a fixed schedule, and why a harbour with a shallow entrance has a different usable window every day.',
+            },
+            {
+              heading: 'Common mistake',
+              body: 'People say the Moon pulls the sea towards it, which explains one bulge and leaves the other one unexplained. The far-side bulge is the part that needs the differential argument, and it is the part most explanations skip. The second mistake is to assume the tide is the same everywhere on a coast: the range can change by metres across a bay, and an amphidromic point, where there is almost no tide at all, can sit in the middle of a sea.',
+            },
+            {
+              heading: 'Remember it',
+              body: 'Two bulges, 12 hours 25 minutes, coast decides the size. Three checks: (1) Why is there a high tide on the side facing away from the Moon? (2) What is the range difference between spring and neap? (3) Why does high tide arrive later each day?',
+            },
+            {
+              heading: 'Go deeper',
+              body: 'Read a tide table for a coast you know and find the spring and neap dates without being told, which is the fastest way to see the lunar month in the data. Then read about the Bay of Fundy and resonance, and about the amphidromic points of the North Sea. For the long view, read about the laser ranging to the Moon’s reflectors, which measures the recession directly rather than inferring it.',
+            },
+            {
+              heading: 'Difficult words',
+              body: '{{tidal range}}: the height between high and low. {{spring tide}}: the big tide when Sun and Moon line up. {{neap tide}}: the small tide at the quarters. {{tidal bore}}: a wave running up a river on the incoming tide.',
+            },
+          ],
+          connections: [
+            'The Moon and its orbit belong to astronomy, and tidal locking is the same physics as the tides here.',
+            'Estuaries and mudflats are ecosystems timed by the tide, which is biogeography.',
+            'Tidal power is an energy resource with a schedule nobody can change.',
+          ],
+          uncertainty: 'How much of the tide at a given coast comes from resonance, from the shape of the sea floor and from the deep ocean is computed with models rather than measured directly, and the models are sensitive to details nobody can map everywhere. Predicting a storm surge on top of a tide is harder still, which is why coastal flood warnings are probabilistic.',
+          career: 'Port operations, coastal engineering, flood forecasting, tidal energy and marine ecology all work to a tide table, and all of them have to know how uncertain it is.',
+          sources: [
+            { label: 'Encyclopaedia Britannica, “Tide” (the two bulges and the lunar month)', url: 'https://www.britannica.com/science/tide' },
+            { label: 'Wikipedia, “Tide” (spring and neap tides, range and resonance)', url: 'https://en.wikipedia.org/wiki/Tide' },
+            { label: 'Wikipedia, “Tidal acceleration” (the lengthening day and the receding Moon)', url: 'https://en.wikipedia.org/wiki/Tidal_acceleration' },
+          ],
+        },
+      ],
+    },
+    {
       id: 'ice-and-cities',
       title: 'Ice and cities',
       intro: 'Two systems that store the past and spend it: a glacier, and a city that keeps the shape of decisions nobody remembers making.',

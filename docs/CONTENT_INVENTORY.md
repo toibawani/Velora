@@ -17,17 +17,17 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 6 |
 | Disciplines | 34 |
 | Atlas topics | 572 |
-| Topics that open a read | 171 (30%) |
-| Lessons | 136 (52 done to the bar) |
+| Topics that open a read | 173 (30%) |
+| Lessons | 138 (54 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
 | Written but below the bar | 88 |
-| Empty (no read) | 401 |
+| Empty (no read) | 399 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 3 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 336 / 336 |
+| Inline glossary links, resolved / total | 352 / 352 |
 
 ## By field
 
@@ -37,7 +37,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Philosophy | 88 | 15 (4) | 11 (10) | 12 | 62 | 686 | 428 | 26 | 15 | 0 |
 | History | 78 | 7 (7) | 12 (12) | 0 | 59 | 736 | 320 | 19 | 19 | 0 |
 | Political Science | 71 | 7 (7) | 0 (0) | 0 | 64 | 774 | 773 | 7 | 7 | 0 |
-| Geography | 55 | 5 (5) | 0 (0) | 0 | 50 | 762 | 752 | 5 | 5 | 0 |
+| Geography | 55 | 7 (7) | 0 (0) | 0 | 48 | 754 | 746 | 7 | 7 | 0 |
 | Literature | 92 | 7 (7) | 0 (0) | 0 | 85 | 739 | 739 | 7 | 7 | 0 |
 
 ## By discipline (thinnest first)
@@ -68,9 +68,9 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Political Science / Political Institutions | 10 | 3 (3) | 0 (0) | 0 | 7 | 775 | 790 | 3 | 3 | 0 |
 | Science / Earth & Environmental Science | 16 | 4 (4) | 0 (0) | 0 | 12 | 703 | 704 | 4 | 4 | 0 |
 | History / Modern History | 12 | 0 (0) | 4 (4) | 0 | 8 | 285 | 276 | 4 | 4 | 0 |
-| Geography / Physical Geography | 20 | 4 (4) | 0 (0) | 0 | 16 | 762 | 752 | 4 | 4 | 0 |
 | Literature / Literary Forms | 22 | 5 (5) | 0 (0) | 0 | 17 | 735 | 726 | 5 | 5 | 0 |
 | Science / Space Science | 23 | 6 (6) | 0 (0) | 0 | 17 | 709 | 704 | 6 | 6 | 0 |
+| Geography / Physical Geography | 20 | 6 (6) | 0 (0) | 0 | 14 | 752 | 746 | 6 | 6 | 0 |
 | History / Ancient History | 11 | 4 (4) | 3 (3) | 0 | 4 | 1082 | 1431 | 7 | 7 | 0 |
 | History / Early Modern History | 7 | 2 (2) | 5 (5) | 0 | 0 | 547 | 302 | 7 | 7 | 0 |
 | Science / Biology | 43 | 9 (1) | 0 (0) | 8 | 34 | 616 | 629 | 9 | 1 | 0 |
@@ -81,14 +81,16 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 171 rows.
+Every topic that opens a read, with its measured length. 173 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
 | Geography / Physical Geography | Glaciers | lesson | 752 | 7 | 3 | 9 | 0 | done |
 | Geography / Physical Geography | Monsoons | lesson | 746 | 7 | 3 | 7 | 0 | done |
 | Geography / Physical Geography | Mountains | lesson | 807 | 7 | 3 | 10 | 0 | done |
+| Geography / Physical Geography | Plateaus | lesson | 730 | 7 | 3 | 8 | 0 | done |
 | Geography / Physical Geography | Rivers | lesson | 744 | 7 | 3 | 9 | 0 | done |
+| Geography / Physical Geography | Tides | lesson | 734 | 7 | 3 | 8 | 0 | done |
 | Geography / Human Geography | Urban Geography | lesson | 762 | 8 | 3 | 12 | 0 | done |
 | History / Early Modern History | Age of Exploration | deep-read | 302 | 4 | 1 | 1 | 1 | done |
 | History / Ancient History | Ancient China | lesson | 1791 | 9 | 5 | 4 | 2 | done |

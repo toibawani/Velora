@@ -306,6 +306,42 @@ const TERMS: GlossaryEntry[] = [
 
   // --- Geography: water, wind, ice, cities ------------------------------
   {
+    term: 'plateau',
+    definition:
+      'A large area of high, mostly flat ground with steep edges, lifted by a collision or built by lava rather than left behind by erosion. A plateau is a region, not a feature: the Tibetan Plateau is about four times the size of France.',
+    see: 'orogeny',
+  },
+  {
+    term: 'flood basalt',
+    definition:
+      'Lava that pours out of long cracks rather than a single cone, spreading in sheets over hundreds of thousands of square kilometres. The Deccan Traps in India are flood basalt about two kilometres thick in places, and they erupted around the time the dinosaurs died out.',
+    see: 'plateau',
+  },
+  {
+    term: 'tidal range',
+    definition:
+      'The height difference between high and low tide at one place. It is a few centimetres in parts of the Mediterranean and about sixteen metres in the Bay of Fundy, because the shape of a coastline amplifies what the Moon starts.',
+    see: 'spring tide',
+  },
+  {
+    term: 'spring tide',
+    definition:
+      'The twice-monthly big tide at new and full moon, when the Sun and Moon pull along the same line and their effects add. It is called spring from the old sense of the word meaning to rise, not from the season.',
+    see: 'neap tide',
+  },
+  {
+    term: 'neap tide',
+    definition:
+      'The twice-monthly small tide at the quarter moons, when the Sun and Moon pull at right angles and their effects partly cancel. The range is roughly half that of a spring tide.',
+    see: 'spring tide',
+  },
+  {
+    term: 'tidal bore',
+    definition:
+      'A wave that travels up a river when an incoming tide meets the current. The Qiantang in China has one that is watched by crowds, and the Severn in England had one strong enough to be discussed for power generation.',
+    see: 'tidal range',
+  },
+  {
     term: 'orogeny',
     definition:
       'The process that builds a mountain range, usually by the collision of two plates or by volcanic activity above a sinking plate. The word is Greek for mountain birth, and the range keeps growing for millions of years after the collision starts.',
