@@ -17,17 +17,17 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 6 |
 | Disciplines | 34 |
 | Atlas topics | 572 |
-| Topics that open a read | 162 (28%) |
-| Lessons | 127 (43 done to the bar) |
+| Topics that open a read | 164 (29%) |
+| Lessons | 129 (45 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
 | Written but below the bar | 88 |
-| Empty (no read) | 410 |
+| Empty (no read) | 408 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 3 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 271 / 271 |
+| Inline glossary links, resolved / total | 292 / 292 |
 
 ## By field
 
@@ -37,7 +37,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Philosophy | 88 | 15 (4) | 11 (10) | 12 | 62 | 686 | 428 | 26 | 15 | 0 |
 | History | 78 | 7 (7) | 12 (12) | 0 | 59 | 736 | 320 | 19 | 19 | 0 |
 | Political Science | 71 | 4 (4) | 0 (0) | 0 | 67 | 771 | 790 | 4 | 4 | 0 |
-| Geography | 55 | 2 (2) | 0 (0) | 0 | 53 | 745 | 746 | 2 | 2 | 0 |
+| Geography | 55 | 4 (4) | 0 (0) | 0 | 51 | 751 | 752 | 4 | 4 | 0 |
 | Literature | 92 | 4 (4) | 0 (0) | 0 | 88 | 746 | 742 | 4 | 4 | 0 |
 
 ## By discipline (thinnest first)
@@ -53,7 +53,6 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Political Science / Indian Politics | 14 | 0 (0) | 0 (0) | 0 | 14 | 0 | 0 | 0 | 0 | 0 |
 | Political Science / International Relations | 13 | 0 (0) | 0 (0) | 0 | 13 | 0 | 0 | 0 | 0 | 0 |
 | Political Science / Public Administration & Policy | 8 | 0 (0) | 0 (0) | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
-| Geography / Human Geography | 9 | 0 (0) | 0 (0) | 0 | 9 | 0 | 0 | 0 | 0 | 0 |
 | Geography / Economic Geography | 8 | 0 (0) | 0 (0) | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
 | Geography / Regional Geography | 12 | 0 (0) | 0 (0) | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
 | Geography / Geospatial Science | 6 | 0 (0) | 0 (0) | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
@@ -62,11 +61,12 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Literature / Literary Analysis | 13 | 0 (0) | 0 (0) | 0 | 13 | 0 | 0 | 0 | 0 | 0 |
 | Literature / Major Authors | 18 | 0 (0) | 0 (0) | 0 | 18 | 0 | 0 | 0 | 0 | 0 |
 | History / Indian History | 16 | 1 (1) | 0 (0) | 0 | 15 | 1431 | 1431 | 1 | 1 | 0 |
+| Geography / Human Geography | 9 | 1 (1) | 0 (0) | 0 | 8 | 762 | 762 | 1 | 1 | 0 |
 | Literature / Literary Movements | 15 | 1 (1) | 0 (0) | 0 | 14 | 739 | 739 | 1 | 1 | 0 |
 | Political Science / Political Theory | 19 | 2 (2) | 0 (0) | 0 | 17 | 748 | 756 | 2 | 2 | 0 |
 | Political Science / Political Institutions | 10 | 2 (2) | 0 (0) | 0 | 8 | 795 | 799 | 2 | 2 | 0 |
-| Geography / Physical Geography | 20 | 2 (2) | 0 (0) | 0 | 18 | 745 | 746 | 2 | 2 | 0 |
 | Philosophy / Philosophical Traditions | 25 | 2 (0) | 1 (1) | 2 | 22 | 374 | 418 | 3 | 1 | 0 |
+| Geography / Physical Geography | 20 | 3 (3) | 0 (0) | 0 | 17 | 747 | 746 | 3 | 3 | 0 |
 | Literature / Literary Forms | 22 | 3 (3) | 0 (0) | 0 | 19 | 748 | 742 | 3 | 3 | 0 |
 | Science / Earth & Environmental Science | 16 | 4 (4) | 0 (0) | 0 | 12 | 703 | 704 | 4 | 4 | 0 |
 | History / Modern History | 12 | 0 (0) | 4 (4) | 0 | 8 | 285 | 276 | 4 | 4 | 0 |
@@ -81,12 +81,14 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 162 rows.
+Every topic that opens a read, with its measured length. 164 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
+| Geography / Physical Geography | Glaciers | lesson | 752 | 7 | 3 | 9 | 0 | done |
 | Geography / Physical Geography | Monsoons | lesson | 746 | 7 | 3 | 7 | 0 | done |
 | Geography / Physical Geography | Rivers | lesson | 744 | 7 | 3 | 9 | 0 | done |
+| Geography / Human Geography | Urban Geography | lesson | 762 | 8 | 3 | 12 | 0 | done |
 | History / Early Modern History | Age of Exploration | deep-read | 302 | 4 | 1 | 1 | 1 | done |
 | History / Ancient History | Ancient China | lesson | 1791 | 9 | 5 | 4 | 2 | done |
 | History / Ancient History | Ancient Egypt | deep-read | 341 | 4 | 1 | 1 | 1 | done |

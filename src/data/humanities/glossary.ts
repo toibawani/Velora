@@ -300,6 +300,12 @@ const TERMS: GlossaryEntry[] = [
     see: 'gentrification',
   },
   {
+    term: 'central place',
+    definition:
+      'A town whose main job is supplying the farms and villages around it. Walter Christaller argued in 1933 that these towns space themselves in a hexagonal pattern, because each one serves a trade area bounded by how far people will travel.',
+    see: 'rank-size rule',
+  },
+  {
     term: 'primate city',
     definition:
       'A city several times larger than the second city in its country, and dominant in politics, finance and culture. Bangkok and Lima are examples, and the pattern is common where one port or capital took everything.',

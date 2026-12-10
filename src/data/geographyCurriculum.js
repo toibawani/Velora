@@ -126,5 +126,126 @@ export const GEOGRAPHY_CURRICULUM = {
         },
       ],
     },
+    {
+      id: 'ice-and-cities',
+      title: 'Ice and cities',
+      intro: 'Two systems that store the past and spend it: a glacier, and a city that keeps the shape of decisions nobody remembers making.',
+      topics: [
+        {
+          id: 'glaciers',
+          title: 'Glaciers',
+          kicker: 'A river of ice that files the landscape down and leaves the receipts',
+          minutes: 16,
+          story: 'Snow that survives one summer becomes {{firn}}, and firn that survives enough summers is squeezed into ice so dense that a cubic metre of it weighs about 900 kilograms. Pile enough of that on a slope and it moves, under its own weight, downhill. A glacier is the slowest river most people will ever stand next to, and it is also a bank: snow in, melt out, and the difference is a number that tells you what the climate did.',
+          sections: [
+            {
+              heading: 'The account: accumulation against ablation',
+              body: 'A glacier gains mass as snow, avalanches and wind-blown drift, and loses it as melt, calving into water, and sublimation. The loss side is {{ablation}}, and the line where gain equals loss is the {{equilibrium line}}. Above that line the glacier is adding ice; below it, the glacier is spending it, and the ice is flowing downhill precisely because more is arriving than leaving. When the climate warms, the equilibrium line climbs, which shrinks the accumulation area without shrinking the melting area: the imbalance is small in metres per year and enormous in cubic kilometres.',
+            },
+            {
+              heading: 'How something solid moves',
+              body: 'Ice deforms. Under its own weight it creeps, fastest at the surface and slowest at the bed, and where meltwater reaches the base it slides as well, which is why summer speeds are higher than winter speeds on the same glacier. Ordinary glaciers move tens to hundreds of metres a year. A few surge, advancing kilometres in months, and then stop for decades, and the mechanism is still being worked out because the observations are rare and the plumbing under the ice is hard to see.',
+            },
+            {
+              heading: 'What it leaves behind',
+              body: 'A glacier erodes by plucking blocks of bedrock loose where meltwater gets into cracks, and by dragging its own debris across the bed like sandpaper. The result is a valley with steep sides and a flat floor, a U rather than the V a river cuts, and where the ice met the sea those valleys are drowned as fjords. Everything it drops is {{moraine}}: ridges across a valley where the ice stopped, lines down the middle where two glaciers joined, and boulders carried far from the rock they came from and left standing in a field.',
+            },
+            {
+              heading: 'The one idea',
+              body: 'A glacier is a budget of snow in and melt out, and the ice flows because the budget is not balanced at the top.',
+            },
+            {
+              heading: 'Worked example',
+              body: 'Take a glacier of 100 square kilometres. It gains 1.2 metres of water equivalent across the whole area in a year and loses 1.5 metres. The net balance is minus 0.3 metres over 100 square kilometres, which is 30 million cubic metres of water, or about 30 million tonnes of ice lost in one year. That is a small number against the ice sheet it belongs to and a large number in a reservoir. Now scale it: one millimetre of global sea level takes about 360 gigatonnes of ice, so a thousand glaciers each losing 30 megatonnes a year is under a tenth of a millimetre. This is why the ice sheets, not the mountain glaciers, set the size of the problem.',
+            },
+            {
+              heading: 'Common mistake',
+              body: 'People believe melting sea ice raises sea level. It does not, because sea ice is already floating and already displacing its own weight, exactly as an ice cube does in a glass. What raises sea level is land ice: glaciers, the Greenland ice sheet and Antarctica. The second mistake is that glaciers need extreme cold. They need more snow than they lose, which is why there are glaciers on the equator in the Andes, and why a warmer world can still have a growing glacier where snowfall rises faster than melt.',
+            },
+            {
+              heading: 'Remember it',
+              body: 'Snow in, melt out, ice flows. Three checks: (1) What turns snow into firn, and firn into ice? (2) Why does the equilibrium line matter more than the glacier’s length? (3) Explain why calving sea ice does not raise the sea level but calving glaciers do.',
+            },
+            {
+              heading: 'Go deeper',
+              body: 'Read the glacier mass balance pages from the National Snow and Ice Data Center, then look up Jakobshavn in Greenland, which has sped up and thinned since the 1990s and is one of the clearest single records. Then read the IPCC’s chapter on the cryosphere for the numbers behind the sea-level estimates, and notice how wide the uncertainty on ice sheets still is compared with the uncertainty on thermal expansion.',
+            },
+            {
+              heading: 'Difficult words',
+              body: '{{firn}}: old snow on its way to becoming ice. {{ablation}}: everything that removes ice. {{equilibrium line}}: where gain equals loss. {{moraine}}: the debris a glacier drops. {{permafrost}}: ground frozen for two years or more, which is what a warming Arctic loses first.',
+            },
+          ],
+          connections: [
+            'Glaciers are the clearest physical record of a changing climate, which is why they are measured and photographed.',
+            'Sea level is a geography topic with a political budget attached to it.',
+            'River valleys and glacial valleys are different shapes made by different processes, and reading the shape is how the past is reconstructed.',
+          ],
+          uncertainty: 'How fast the Greenland and Antarctic ice sheets will lose mass is the largest single uncertainty in sea-level projections, and the models disagree because the processes at the base of an ice sheet happen at a scale nobody can observe directly. Whether a glacier surges are predictable is also unresolved.',
+          career: 'Water resource management, hydropower, hazard assessment, sea-level planning and climate adaptation all read glacier mass balance as an early warning.',
+          sources: [
+            { label: 'Encyclopaedia Britannica, “Glacier” (formation, flow and landforms)', url: 'https://www.britannica.com/science/glacier' },
+            { label: 'Wikipedia, “Glacier” (ice sheets, valley glaciers and their movement)', url: 'https://en.wikipedia.org/wiki/Glacier' },
+            { label: 'Wikipedia, “Glacier mass balance” (accumulation, ablation and the equilibrium line)', url: 'https://en.wikipedia.org/wiki/Glacier_mass_balance' },
+          ],
+        },
+        {
+          id: 'urban-geography',
+          title: 'Urban Geography',
+          kicker: 'Why the rich live upwind and the shops sit on the corner',
+          minutes: 16,
+          story: 'A city is a machine for putting things close together, and the price of closeness is rent. That single pressure, competition for accessible land, explains more of a city’s shape than any plan does: who lives near the centre, where the factories went, why the poor are often on the floodplain and the wealthy on the hill, and why a neighbourhood can change character in a decade without a single new building.',
+          sections: [
+            {
+              heading: 'Rent, and the curve that sorts the city',
+              body: 'Every use of land will pay a maximum for a site, and that maximum falls with distance from the centre at different rates. Shops, which depend on footfall, bid high near the middle and drop steeply. Housing bids less and falls more slowly, because a household will trade a longer journey for a garden. The {{bid-rent}} curves cross, and where they cross is where the shops stop and the houses begin. Change transport, and the slope of the curves changes: a new motorway flattens the housing curve and pushes the city outwards, which is sprawl described as a line on a graph.',
+            },
+            {
+              heading: 'Four models, one argument',
+              body: 'The Chicago school produced three classic descriptions and each one was a correction of the last. Burgess drew concentric rings in 1925, with a business core, a zone of transition and rings of housing by income. Hoyt proposed sectors in 1939, because cities grow along transport lines like wedges of cake. Harris and Ullman proposed multiple nuclei in 1945, because a modern city has several centres, an airport, a university, an industrial estate, and land use organises around each. Christaller, working in southern Germany in 1933, asked a different question entirely: why towns of different sizes are spaced the way they are, and answered with {{central place}} hexagons.',
+            },
+            {
+              heading: 'The city as a heat and water machine',
+              body: 'Replace soil and trees with tarmac and roofs and two things change immediately. Water runs off instead of soaking in, so the same rainfall produces a higher, faster flood peak downstream. And the surface stores heat, so the city stays several degrees warmer than the fields around it, which is the {{urban heat island}}. Both effects are strongest at night and in calm weather, and both are worse in the poor parts of a city where there is least shade and most hard surface, which is why heat deaths follow income.',
+            },
+            {
+              heading: 'The one idea',
+              body: 'A city’s shape is competition for accessible land, and every change in transport redraws that competition.',
+            },
+            {
+              heading: 'Worked example',
+              body: 'Use the rank-size rule as a check on a country’s urban system. If the largest city has 20 million people, the rule predicts a second city of 10 million, a third of about 6.7 million and a fourth of 5 million. When a country’s second city is a tenth the size of its first, the rule fails and the pattern has a name instead: a {{primate city}}. Bangkok and Lima are examples, and the reason is usually that one port or one capital captured the functions that would otherwise have spread.',
+            },
+            {
+              heading: 'Common mistake',
+              body: 'People describe urbanisation as a rich-world story and picture suburbs. Most future urban growth is in Asia and Africa, and a large share of it is in {{informal settlement}}s built outside planning law: about a billion people, including roughly a million in Dharavi, a district of roughly two square kilometres inside Mumbai. The second mistake is to treat {{gentrification}} as a matter of taste, of coffee shops and bicycles. It is a rent process: Ruth Glass named it in 1964 for what was happening in Islington, and the mechanism is that wealthier arrivals raise the value of the land under everyone, including the people who cannot pay it.',
+            },
+            {
+              heading: 'Remember it',
+              body: 'Rent, transport, and who can afford the difference. Three checks: (1) Why do shops outbid housing in the centre? (2) What does a flat bid-rent curve do to city size? (3) Explain the urban heat island in terms of what replaced what.',
+            },
+            {
+              heading: 'Go deeper',
+              body: 'Read Burgess on the concentric zone and then read the criticisms, because the model describes Chicago in 1925 and is taught everywhere as if it described everywhere. Then read about the urban heat island measurement in a city you know, which is usually a map of tree cover. For the rent argument in full, Alonso’s work on location and land use is the origin, and it is more readable than its reputation.',
+            },
+            {
+              heading: 'Difficult words',
+              body: '{{bid-rent}}: the most a use will pay for a site. {{central place}}: a town whose job is serving the area around it. {{urban heat island}}: the extra warmth a city holds. {{gentrification}}: rising rents as wealthier residents arrive. {{rank-size rule}}: the size of the second city compared with the first. {{primate city}}: one city many times larger than the rest.',
+            },
+          ],
+          connections: [
+            'Migration is what fills a city, and population geography is the account of it.',
+            'Flood risk and heat are physical geography arriving in a built-up place.',
+            'Housing policy is where land rent becomes a political argument.',
+          ],
+          uncertainty: 'Whether a city converges on any of the classic models is disputed, and most modern urban geography treats them as ideal types to argue with rather than descriptions. How much of the urban heat island is preventable at reasonable cost is measured more confidently than it is agreed on.',
+          career: 'Urban planning, transport modelling, property analysis, public health and disaster risk all read the same map: who is where, and what it costs them to be there.',
+          sources: [
+            { label: 'Wikipedia, “Urban geography” (the field and its classic models)', url: 'https://en.wikipedia.org/wiki/Urban_geography' },
+            { label: 'Wikipedia, “Concentric zone model” (Burgess, 1925)', url: 'https://en.wikipedia.org/wiki/Concentric_zone_model' },
+            { label: 'Wikipedia, “Gentrification” (Ruth Glass and the rent argument)', url: 'https://en.wikipedia.org/wiki/Gentrification' },
+          ],
+        },
+      ],
+    },
   ],
 };
