@@ -61,7 +61,7 @@ export const slugify = (value: string): string =>
  * array. The stub is still useful, because it keeps the Atlas order honest,
  * but it must resolve to 'unwritten' until someone writes it.
  */
-const hasLessonContent = (topic: unknown): boolean => {
+const hasLessonContent = (topic: unknown): topic is { id: string; title: string; story: string; sections: unknown[] } => {
   const candidate = topic as { story?: unknown; sections?: unknown } | null;
   return typeof candidate?.story === 'string'
     && candidate.story.trim().length > 0
@@ -75,10 +75,10 @@ const LESSON_INDEX: Array<{
   title: string;
   titleSlug: string;
 }> = Object.entries(CURRICULUM).flatMap(([subject, curriculum]) =>
-  (curriculum?.modules ?? []).flatMap((module) =>
+  ((curriculum as any)?.modules ?? []).flatMap((module: any) =>
     (module?.topics ?? [])
       .filter(hasLessonContent)
-      .map((topic) => ({
+      .map((topic: any) => ({
         subject,
         topicId: topic.id,
         title: topic.title,
