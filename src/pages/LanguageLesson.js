@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { findLanguage } from '../languages/registry';
 import { loadLanguageProgress, saveLanguageProgress, markLessonComplete, isLessonComplete } from '../languages/progress';
-import { speak, speechSupported, availableVoice } from '../languages/audio';
+import { speak, speechSupported, availableVoice, speakVariation } from '../languages/audio';
 import '../styles/Languages.css';
 
 /* ---------- Legacy exercise card (items/exercises format) ---------- */
@@ -217,8 +217,15 @@ function StepView({ step, lang, showTranslit }) {
         {showTranslit && step.translit ? <p className="lang-translit">{step.translit}</p> : null}
         {step.english ? <p className="lang-english">{step.english}</p> : null}
         {speechSupported() && availableVoice(lang.speechLocale) ? (
-          <button type="button" className="lang-audio-btn" onClick={() => speak(step.target, lang.speechLocale)}>Hear it</button>
+          <div className="lang-row" style={{ flexWrap: 'wrap' }}>
+            <button type="button" className="lang-audio-btn" onClick={() => speak(step.target, lang.speechLocale)}>Hear it</button>
+            <button type="button" className="lang-audio-btn" onClick={() => speak(step.target, lang.speechLocale, { voiceIndex: 1 })}>Another speaker</button>
+            <button type="button" className="lang-audio-btn" onClick={() => speakVariation(step.target, lang.speechLocale, 3)}>Hear 3 times</button>
+          </div>
         ) : null}
+        <p className="lang-note" style={{ marginTop: 'var(--space-2)' }}>
+          Listening to several speakers builds real-world understanding.
+        </p>
       </section>
     );
   }
