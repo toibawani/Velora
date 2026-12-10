@@ -1142,6 +1142,39 @@
               "explanation": "These are everyday words."
             },
             {
+              "type": "pick",
+              "title": "Vowel contrast",
+              "prompt": "Which word has the LONG vowel ā?",
+              "options": [
+                {
+                  "id": "a",
+                  "target": "باب",
+                  "translit": "bāb",
+                  "english": "door (long ā)"
+                },
+                {
+                  "id": "b",
+                  "target": "بب",
+                  "translit": "bab",
+                  "english": "no (short a)"
+                },
+                {
+                  "id": "c",
+                  "target": "تار",
+                  "translit": "tār",
+                  "english": "string (long ā)"
+                },
+                {
+                  "id": "d",
+                  "target": "تر",
+                  "translit": "tar",
+                  "english": "fresh (short a)"
+                }
+              ],
+              "answerId": "a",
+              "explanation": "Long ā is written (ا); short a is not. Listen and look for the written vowel."
+            },
+            {
               "type": "keepsake",
               "title": "Keep these",
               "text": "You can now read five real Persian words. They are yours.",

@@ -5,6 +5,16 @@ import { isLessonComplete, inferLevel, loadLanguageProgress, wordsDueForReview }
 import { speechSupported, availableVoice, speak } from '../languages/audio';
 import '../styles/Languages.css';
 
+const LEVEL_DESC = {
+  A0: 'Recognition and formulaic phrases.',
+  A1: 'Simple isolated phrases and sentences.',
+  A2: 'Short connected sentences on familiar topics.',
+  B1: 'Main points of clear standard speech.',
+  B2: 'Complex text and interaction.',
+  C1: 'Flexible, effective use.',
+  C2: 'Mastery.',
+};
+
 export default function LanguageHome() {
   const { langId } = useParams();
   const lang = findLanguage(langId);
@@ -79,6 +89,7 @@ export default function LanguageHome() {
 
         <div className="lang-level-row">
           <span className="lang-level">Level {level}</span>
+          <span className="lang-progress-text">{LEVEL_DESC[level] || ''}</span>
           <span className="lang-progress-text">
             {completedCount} of {allLessons.length} lessons
           </span>
