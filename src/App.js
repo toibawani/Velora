@@ -25,6 +25,10 @@ const LessonPage = lazy(() => import('./pages/LessonPage'));
 const DeepReadPage = lazy(() => import('./pages/DeepReadPage'));
 const Dialogues = lazy(() => import('./pages/Dialogues'));
 const MindsPage = lazy(() => import('./pages/Minds'));
+const LanguagesPage = lazy(() => import('./pages/Languages'));
+const LanguageHome = lazy(() => import('./pages/LanguageHome'));
+const LanguageLesson = lazy(() => import('./pages/LanguageLesson'));
+const LanguagePartner = lazy(() => import('./pages/LanguagePartner'));
 const DictionaryList = lazy(() => import('./pages/DictionaryList'));
 const DictionaryEntry = lazy(() => import('./pages/DictionaryEntry'));
 const Practice = lazy(() => import('./pages/Practice'));
@@ -166,6 +170,11 @@ export default function App() {
                 <Route path="/learn/dialogues/:figureId" element={<Dialogues />} />
                 <Route path="/minds" element={<MindsPage />} />
                 <Route path="/minds/:slug" element={<MindsPage />} />
+
+                <Route path="/languages" element={<LanguagesPage />} />
+                <Route path="/languages/:langId" element={<LanguageHome />} />
+                <Route path="/languages/:langId/lesson/:lessonId" element={<LanguageLesson />} />
+                <Route path="/languages/:langId/partner" element={<LanguagePartner />} />
                 <Route path="/learn/:fieldId" element={<LearnField />} />
                 <Route path="/learn/:fieldId/:disciplineId" element={<LearnDiscipline />} />
                 <Route path="/learn/:fieldId/:disciplineId/:topicSlug" element={<LessonPage />} />

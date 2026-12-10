@@ -1,0 +1,14 @@
+{
+  "id": "spanish",
+  "name": "Spanish",
+  "nativeName": "Español",
+  "isoCode": "es",
+  "speechLocale": "es-ES",
+  "dir": "ltr",
+  "requiresTranslit": false,
+  "status": "coming_soon",
+  "reviewed": false,
+  "reviewNote": "This pack is empty and has not been written or reviewed by a native speaker.",
+  "comingSoonNote": "Spanish is registered in VELORA's language shelf, with no lessons written yet. Persian is the full path in this release.",
+  "units": []
+}

@@ -99,6 +99,8 @@ export const KEYS = {
   // conversation. Registered and namespaced like everything else now.
   MIND_CHAT_PREFIX: 'velora_mindchat_',
   MIND_SUMMARY_PREFIX: 'velora_mindsummary_',
+  LANGUAGE_PROGRESS: 'velora_language_progress',
+  LANGUAGE_REVIEW_WORDS: 'velora_language_review_words',
 };
 
 /**

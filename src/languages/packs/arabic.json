@@ -1,0 +1,14 @@
+{
+  "id": "arabic",
+  "name": "Arabic",
+  "nativeName": "العربية",
+  "isoCode": "ar",
+  "speechLocale": "ar-SA",
+  "dir": "rtl",
+  "requiresTranslit": true,
+  "status": "coming_soon",
+  "reviewed": false,
+  "reviewNote": "This pack is empty and has not been written or reviewed by a native speaker.",
+  "comingSoonNote": "Arabic is registered in VELORA's language shelf, with no lessons written yet. Persian is the full path in this release.",
+  "units": []
+}
