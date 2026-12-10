@@ -248,5 +248,69 @@ export const LITERATURE_CURRICULUM = {
         },
       ],
     },
+    {
+      id: 'major-authors',
+      title: 'Major authors',
+      intro: 'One writer whose working conditions explain most of what is strange about the plays.',
+      topics: [
+        {
+          id: 'shakespeare',
+          title: 'Shakespeare',
+          kicker: 'Half the plays would be gone without one book, printed after he died',
+          minutes: 16,
+          story: 'Eighteen of Shakespeare’s plays survived only because two of his fellow actors collected them into one large book seven years after he died. Without that book there is no Macbeth, no Julius Caesar, no Tempest. The most famous writer in English is also a writer whose text we have by accident, and knowing how the plays reached us changes what a reader can claim about them.',
+          sections: [
+            {
+              heading: 'The working conditions',
+              body: 'Shakespeare wrote for a company, not for a bookshop. The Lord Chamberlain’s Men, later the King’s Men, needed a stock of plays that could be performed in repertory, which is why the histories come in sequence and why the same actor could be given a different part each week. The Globe opened in 1599: an open-air theatre with a yard for standing spectators, a capacity of roughly three thousand, and no artificial light, which is why so much of the dialogue tells you it is night. The parts for women were written for boys, and every one of them was played by a male actor.',
+            },
+            {
+              heading: 'Verse for power, prose for the rest',
+              body: 'Most of a play is in {{blank verse}}, and the exceptions are signals. Nobles, lovers and anyone making a case speak in unrhymed ten-syllable lines. Servants, clowns, letters, proclamations and madness often arrive in prose. In Hamlet the prince speaks verse to his mother and prose to the gravedigger, and the shift is not decoration: it marks who is being formal with whom. When a character’s metre breaks down entirely, the character is breaking down with it, which is why Ophelia’s fragmentary songs do so much work in a play about a mind coming apart.',
+            },
+            {
+              heading: 'Two texts, one play',
+              body: 'The plays reached print in two forms, and they do not agree. A {{quarto}} was a small book, cheap to make and often made without the company’s permission; some are evidently assembled from memory by actors, which is why Hamlet exists in a 1603 quarto that is half the length of the version read today. The {{first folio}} of 1623 was the authorised collection, and even it differs from the quartos in places. An editor therefore has to choose, and every edition of Hamlet you have read is an argument about which text is the play. That is not a scandal. It is what happens to work written for performance and printed by other hands.',
+            },
+            {
+              heading: 'The one idea',
+              body: 'Shakespeare wrote for a working theatre, and the surviving text is a reconstruction, so both the plays and their form are the product of a specific job.',
+            },
+            {
+              heading: 'Worked example',
+              body: 'Open any scene and count who speaks verse and who speaks prose. In the first act of Hamlet the soldiers on the battlements speak verse because the scene is serious, and the gravedigger in act five speaks prose because he is a common man making jokes about death, which turns out to be the most serious scene in the play. Now watch what happens when Hamlet joins him: he drops into prose too, and the drop is him setting aside rank in order to talk to a man who is digging his own kind of grave. Two lines of metre do more than a stage direction could.',
+            },
+            {
+              heading: 'Common mistake',
+              body: 'People call the language Old English. It is early modern English, the English of the King James Bible and of the first English newspapers, and a reader who pronounces it aloud finds most of it familiar. Old English is the language of Beowulf, and it is effectively a foreign tongue. The second mistake is the authorship question, which is a small minority position and rests on the assumption that a glove-maker’s son could not have written the plays; the title pages, the company records, Ben Jonson’s poem in the Folio and the Stratford will all point the other way. Disbelief is not evidence.',
+            },
+            {
+              heading: 'Remember it',
+              body: 'A company, a metre, and a book printed after his death. Three checks: (1) Why would a playwright write so much of the setting into the dialogue? (2) What does a switch from verse to prose tell you in a scene? (3) Name the edition that saved eighteen plays.',
+            },
+            {
+              heading: 'Go deeper',
+              body: 'Read the Folger edition of a play you know and its note on the text, which explains which quarto the editor followed and why. Then read the 1603 Hamlet beside the familiar one for twenty lines, and the difference between a remembered play and a written one becomes concrete. For the theatre, read about the Globe’s reconstruction, which was built from archaeological evidence and a contract, not from a picture.',
+            },
+            {
+              heading: 'Difficult words',
+              body: '{{blank verse}}: unrhymed ten-syllable lines. {{quarto}}: the small printed play, often unauthorised. {{first folio}}: the 1623 collection that preserved the canon.',
+            },
+          ],
+          connections: [
+            'Tragedy is the genre most of the great plays work in, and the Poetics explains why.',
+            'The printing history is a case study in how a text survives, which literary criticism has to know.',
+            'The Globe is social history as much as literary history: who could afford to stand, and who could not.',
+          ],
+          uncertainty: 'How much of each play is Shakespeare’s own is argued case by case, and several are known collaborations: Pericles with George Wilkins, and The Two Noble Kinsmen with John Fletcher. Editors also disagree about which quarto readings are errors and which are revisions, so a line can change between editions for reasons no reader can see.',
+          career: 'Theatre direction, dramaturgy, editing and publishing all involve the same decision an editor of Shakespeare makes: which text is the text, and what do you tell the reader about it.',
+          sources: [
+            { label: 'Folger Shakespeare Library, Shakespeare’s works and the First Folio', url: 'https://www.folger.edu/explore/shakespeares-works/' },
+            { label: 'Encyclopaedia Britannica, “William Shakespeare” (life, company and texts)', url: 'https://www.britannica.com/biography/William-Shakespeare' },
+            { label: 'Wikipedia, “First Folio” (1623, thirty-six plays, eighteen new)', url: 'https://en.wikipedia.org/wiki/First_Folio' },
+          ],
+        },
+      ],
+    },
   ],
 };

@@ -247,5 +247,69 @@ export const GEOGRAPHY_CURRICULUM = {
         },
       ],
     },
+    {
+      id: 'geomorphology',
+      title: 'Geomorphology',
+      intro: 'The shapes the ground makes, and the balance that keeps them standing.',
+      topics: [
+        {
+          id: 'mountains',
+          title: 'Mountains',
+          kicker: 'Ground that is rising as fast as it wears away',
+          minutes: 16,
+          story: 'A mountain range is not a heap of rock that happens to be tall. It is a collision that has not finished, held up by a root of light rock floating in denser rock below, and worn down at the same time as it is pushed up. Everest is a marine limestone summit, which means the top of the world is made of the floor of an ancient sea. That single fact contains the whole argument of the subject.',
+          sections: [
+            {
+              heading: 'How a range is built',
+              body: 'Most great ranges are the product of {{orogeny}}: two plates meeting, and one refusing to sink quietly. The Himalaya began when the Indian plate struck Eurasia roughly fifty million years ago and kept going, and it is still rising at a few millimetres a year, which is roughly the rate at which fingernails grow. The Andes are built by an oceanic plate sinking beneath a continent, which melts and feeds volcanoes. Some ranges, such as the Basin and Range in the western United States, are formed by the crust stretching and breaking into blocks that tilt as they rise, which is the opposite of a collision and makes the same kind of mountain.',
+            },
+            {
+              heading: 'Why they do not sink',
+              body: 'A mountain range floats. The crust is lighter than the mantle beneath it, so a thick pile of crust sinks into the mantle until the weight balances, exactly as a block of wood settles in water. The result is a deep root beneath every large range, and the balance is called {{isostasy}}. It explains two things that otherwise look odd. Erosion removes weight from the top, and the range rises in response, which is why old, heavily worn mountains can still be high. And a growing ice cap can push a whole landmass down and let it rebound when the ice melts, which is still happening in Scandinavia.',
+            },
+            {
+              heading: 'Height makes its own weather and its own limits',
+              body: 'Air cools as it rises at the {{lapse rate}}, about 6.5 degrees Celsius per kilometre while it is dry. A mountain therefore carries the climates of several latitudes stacked on top of each other, and the treeline and the snowline are simply the heights at which the summer temperature stops cooperating. The same lift wrings the water out of the air, so the windward slope is wet and the far side is in a {{rain shadow}}: the Atacama is the driest desert on Earth partly because the Andes have already taken its water. Everything that lives on a mountain is sorted by altitude rather than by distance, which is why a valley can grow rice at the bottom and keep yaks at the top.',
+            },
+            {
+              heading: 'The one idea',
+              body: 'A mountain is a balance between uplift and erosion, floating on a root of light rock, and its height is set by both.',
+            },
+            {
+              heading: 'Worked example',
+              body: 'Take a coast at 25 degrees Celsius and a peak 3,000 metres above it. Applying 6.5 degrees per kilometre gives a drop of about 19.5 degrees, so the summit is around 5.5 degrees before any wind or sun is considered. Now ask where the snowline is: it sits near the height where summer temperatures hover around freezing, which on this profile is above the summit, so this mountain has no permanent snow. Raise the peak to 5,000 metres and the summit falls to about minus 7.5 degrees, and permanent snow becomes possible. Two numbers, one division, and you have explained why the Himalaya has glaciers and the Appalachians do not.',
+            },
+            {
+              heading: 'Common mistake',
+              body: 'People treat old mountains as finished and geologically dead. The Appalachians are worn down and still rising slowly as the crust rebounds, and the Himalaya is being eroded as fast as it grows in places, which is why the two numbers are always quoted together. The second mistake is thinking the highest mountain is the tallest mountain. Everest is highest above sea level at 8,848.86 metres, a figure agreed by China and Nepal in 2020. Mauna Kea rises about 10,200 metres from its base on the sea floor, and Chimborazo’s summit is the farthest point from the Earth’s centre, because the planet bulges at the equator.',
+            },
+            {
+              heading: 'Remember it',
+              body: 'Collision, root, lapse rate. Three checks: (1) Why does eroding a mountain make it rise? (2) Compute the temperature drop over 2,000 metres. (3) Explain the difference between the highest and the tallest mountain.',
+            },
+            {
+              heading: 'Go deeper',
+              body: 'Read about the India-Eurasia collision and the way GPS now measures the movement of the plates directly, which turned a theory into a rate. Then read about a {{glof}}: a lake held back by ice or a loose moraine that fails, and sends a wall of water down a valley with very little warning. Imja Lake in Nepal is the standard case, and it is why mountain hazard work is mostly engineering now.',
+            },
+            {
+              heading: 'Difficult words',
+              body: '{{orogeny}}: the building of a range. {{isostasy}}: the float that keeps a range standing. {{lapse rate}}: the cooling of rising air. {{rain shadow}}: the dry side of a ridge. {{glof}}: a glacial lake bursting through its dam.',
+            },
+          ],
+          connections: [
+            'Glaciers live at altitude because of the lapse rate, which is the same arithmetic in another lesson.',
+            'Rivers begin on mountains, and their discharge and sediment load are set by what the slopes deliver.',
+            'Earthquakes follow the faults that build ranges, so the hazard and the landscape come from one process.',
+          ],
+          uncertainty: 'How much of a range’s height is set by climate rather than by tectonics is an active argument, and a recent line of work proposes that erosion can speed up uplift by removing weight. The rate at which the Himalaya is rising is measured well and explained less well, because the deep process is inferred rather than seen.',
+          career: 'Civil engineering in mountain regions, avalanche and landslide forecasting, hydropower, tourism management and climate adaptation all depend on reading the slope and the snowline correctly.',
+          sources: [
+            { label: 'Encyclopaedia Britannica, “Mountain” (formation, climate and landforms)', url: 'https://www.britannica.com/science/mountain-landform' },
+            { label: 'Wikipedia, “Orogeny” (collision, subduction and the building of ranges)', url: 'https://en.wikipedia.org/wiki/Orogeny' },
+            { label: 'Wikipedia, “Isostasy” (why a range has a root and rises when eroded)', url: 'https://en.wikipedia.org/wiki/Isostasy' },
+          ],
+        },
+      ],
+    },
   ],
 };

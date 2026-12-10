@@ -248,5 +248,69 @@ export const POLITICAL_SCIENCE_CURRICULUM = {
         },
       ],
     },
+    {
+      id: 'political-theory-contested',
+      title: 'Political theory, contested',
+      intro: 'A body of argument that began by asking who was left out of the word citizen.',
+      topics: [
+        {
+          id: 'feminism',
+          title: 'Feminism',
+          kicker: 'A political argument that started with a question about who counts',
+          minutes: 16,
+          story: 'In 1792 a woman published an argument that the rights being claimed for men in France and America belonged to women too, and that the reason they did not have them was education rather than nature. Mary Wollstonecraft’s Vindication was not the first thing written on the subject and it was the first to make the political case in public. Two centuries later, the argument has split into schools that disagree about almost everything except the premise: the arrangements that distribute power between men and women are political, and therefore changeable.',
+          sections: [
+            {
+              heading: 'The first demand was legal, not personal',
+              body: 'The nineteenth-century movement organised around specific legal incapacities. A married woman in England could not own property separately from her husband until the Married Women’s Property Acts of 1870 and 1882. The vote came later and unevenly: New Zealand in 1893, most of the United Kingdom in 1918 with a property qualification and equal franchise in 1928, the United States in 1920 through the Nineteenth Amendment, Switzerland in 1971, and Saudi Arabia at municipal level in 2015. The dates are the argument: {{suffrage}} was not granted at a natural moment in the development of democracy. It was won, repeatedly, against people who said the time was not right.',
+            },
+            {
+              heading: 'The second wave moves the boundary of the political',
+              body: 'Simone de Beauvoir’s The Second Sex (1949) made the philosophical move that everything after it had to answer: one is not born a woman, one becomes one, and the becoming is done by a society with an interest in the result. Betty Friedan’s The Feminine Mystique (1963) named the unhappiness of educated housewives as a political problem rather than a private failing. Carol Hanisch’s 1970 essay put the slogan on it: the personal is political. The claim is not that everything is a state matter. It is that the distribution of labour inside a household is a distribution of power, and that a question nobody counted as political was being settled without argument.',
+            },
+            {
+              heading: 'The critique that changed the subject',
+              body: 'Kimberlé Crenshaw’s 1989 paper on {{intersectionality}} showed that disadvantages do not add. In DeGraffenreid v General Motors in 1976, Black women argued that the company’s hiring practices discriminated against them; the court rejected the claim on the reasoning that the company hired women, and hired Black men, so there was no discrimination against a protected class. The category the law offered could not see the position the women were in. That is the general point: a movement that speaks for women as a single group will represent the most advantaged women in it, and the same is true of any movement that speaks for a class or a race.',
+            },
+            {
+              heading: 'The one idea',
+              body: 'Feminism is the argument that the distribution of power between men and women is political, and the correction that no single category captures how that distribution falls on everyone.',
+            },
+            {
+              heading: 'Worked example',
+              body: 'Take a policy that looks neutral: a workplace requirement to be available for overtime at short notice. Now trace it twice. For a worker with no caring responsibilities it is a scheduling inconvenience. For a worker who is the default carer for a child or a parent, it is a filter that removes her from promotion, and it does so without anyone deciding to exclude her. Crenshaw’s point adds the next step: the carer who is also a recent immigrant, or the only person of her ethnicity on the floor, faces the same filter plus a set of others that do not combine arithmetically. The policy did not mention gender or race, and it still sorted people by both.',
+            },
+            {
+              heading: 'Common mistake',
+              body: 'The first mistake is to treat feminism as a single position. It contains arguments between radical, liberal, socialist, Black, postcolonial and {{patriarchy}}-sceptical traditions that disagree about causes and remedies, and Judith Butler’s Gender Trouble (1990) goes as far as questioning the category of woman that the movement had been built on. The second mistake is to think it finished with the vote. The gaps that remain are measurable: pay, unpaid care, political representation and violence, each documented annually and each disputed annually. The third is to read the word as a claim about men rather than about a structure.',
+            },
+            {
+              heading: 'Remember it',
+              body: 'Legal exclusion, then the private as political, then the correction. Three checks: (1) What did the property acts of 1870 and 1882 change, and why did it matter before the vote? (2) State Crenshaw’s argument without using the word intersectionality. (3) Why does the wave metaphor mislead?',
+            },
+            {
+              heading: 'Go deeper',
+              body: 'Read Wollstonecraft’s dedication and first three chapters, which are angrier and more concrete than their reputation. Then Beauvoir’s introduction to The Second Sex, where the philosophical claim is set out, and Crenshaw’s 1989 paper, which is short and does the work with cases rather than abstractions. For the contemporary argument, read about the #MeToo movement, which began with Tarana Burke in 2006 and became a mass event in 2017, and note how quickly it moved from testimony to legal change and back.',
+            },
+            {
+              heading: 'Difficult words',
+              body: '{{suffrage}}: the right to vote, and the record of who was denied it. {{patriarchy}}: authority held by men by default. {{intersectionality}}: Crenshaw’s argument that disadvantages combine rather than add.',
+            },
+          ],
+          connections: [
+            'Democracy is the theory this argument holds to its own promises about who counts.',
+            'Rights and equality are the two concepts in political philosophy it works through most often.',
+            'The history of suffrage is a case study in how law changes, which is the history field beside it.',
+          ],
+          uncertainty: 'Whether the wave metaphor describes anything real is disputed, and many historians now treat it as a story that flattens a continuous argument. Whether legal equality is the right target, given how much disadvantage is produced by arrangements nobody legislated, is the live disagreement between the liberal and structural traditions.',
+          career: 'Policy analysis, human resources, international development, law and journalism all run into the same questions about who a rule actually fits.',
+          sources: [
+            { label: 'Encyclopaedia Britannica, “Feminism” (the movement and its schools)', url: 'https://www.britannica.com/topic/feminism' },
+            { label: 'Wikipedia, “Intersectionality” (Crenshaw, 1989, and the General Motors case)', url: 'https://en.wikipedia.org/wiki/Intersectionality' },
+            { label: 'Wikipedia, “Women’s suffrage” (the dates by country)', url: 'https://en.wikipedia.org/wiki/Women%27s_suffrage' },
+          ],
+        },
+      ],
+    },
   ],
 };

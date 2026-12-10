@@ -89,6 +89,24 @@ const TERMS: GlossaryEntry[] = [
       'The recognition: the moment a character learns what the audience already knew. Aristotle pairs it with peripeteia, and the strongest tragedy puts both in the same line of dialogue.',
   },
   {
+    term: 'blank verse',
+    definition:
+      'Unrhymed iambic pentameter: ten syllables a line with five beats, no rhyme at the ends. It is close enough to English speech to carry an argument and formal enough to lift it, which is why Shakespeare used it for anyone with power and prose for anyone without.',
+    see: 'iambic pentameter',
+  },
+  {
+    term: 'quarto',
+    definition:
+      'A small printed book, made from sheets folded twice, about the size of a modern paperback. Shakespeare’s plays reached print in quartos during his lifetime, some of them badly, which is why the same play can survive in two different texts.',
+    see: 'first folio',
+  },
+  {
+    term: 'first folio',
+    definition:
+      'The 1623 collected edition of Shakespeare’s plays, assembled by two of his fellow actors. It printed thirty-six plays, eighteen of them for the first time, and without it half the canon would have been lost.',
+    see: 'quarto',
+  },
+  {
     term: 'magical realism',
     definition:
       'Fiction that reports impossible events in the same flat tone as the weather, and whose characters accept them. The magic is not explained or doubted, which is what separates it from fantasy, where a system of rules is built for it.',
@@ -102,6 +120,18 @@ const TERMS: GlossaryEntry[] = [
   },
 
   // --- Political science: power, legitimacy, procedure --------------------
+  {
+    term: 'patriarchy',
+    definition:
+      'A social order in which positions of authority are held by men by default. The word describes a structure, not a conspiracy: it holds whether or not any individual man intends to keep it, which is why it survives arguments about individuals.',
+    see: 'intersectionality',
+  },
+  {
+    term: 'intersectionality',
+    definition:
+      'Kimberlé Crenshaw’s argument that disadvantages do not simply add up. A Black woman facing discrimination is not experiencing racism plus sexism but a combined position that neither law nor analysis built a category for, and courts have dismissed claims for exactly that reason.',
+    see: 'patriarchy',
+  },
   {
     term: 'sovereignty',
     definition:
@@ -209,6 +239,30 @@ const TERMS: GlossaryEntry[] = [
   },
 
   // --- Geography: water, wind, ice, cities ------------------------------
+  {
+    term: 'orogeny',
+    definition:
+      'The process that builds a mountain range, usually by the collision of two plates or by volcanic activity above a sinking plate. The word is Greek for mountain birth, and the range keeps growing for millions of years after the collision starts.',
+    see: 'isostasy',
+  },
+  {
+    term: 'isostasy',
+    definition:
+      'The balance in which a mountain range floats on the denser rock beneath it, the way a block of wood floats in water. The range has a deep root, so removing weight from the top makes the whole mass rise, which is why eroded mountains can still stand tall.',
+    see: 'orogeny',
+  },
+  {
+    term: 'lapse rate',
+    definition:
+      'The rate at which air cools as it rises, about 6.5 degrees Celsius per kilometre while it is dry. It is the reason a mountain has a snowline and a treeline at all: height does the work of latitude.',
+    see: 'orographic rainfall',
+  },
+  {
+    term: 'glof',
+    definition:
+      'A glacial lake outburst flood: the sudden release of water when a lake held back by ice or a loose moraine dam gives way. It arrives with little warning and carries boulders and debris, which is why it is a hazard far downstream of the mountain.',
+    see: 'moraine',
+  },
   {
     term: 'discharge',
     definition:

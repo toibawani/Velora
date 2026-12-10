@@ -17,17 +17,17 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 6 |
 | Disciplines | 34 |
 | Atlas topics | 572 |
-| Topics that open a read | 164 (29%) |
-| Lessons | 129 (45 done to the bar) |
+| Topics that open a read | 167 (29%) |
+| Lessons | 132 (48 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
 | Written but below the bar | 88 |
-| Empty (no read) | 408 |
+| Empty (no read) | 405 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 3 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 292 / 292 |
+| Inline glossary links, resolved / total | 314 / 314 |
 
 ## By field
 
@@ -36,9 +36,9 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Science | 188 | 95 (22) | 12 (9) | 76 | 81 | 445 | 409 | 107 | 48 | 8 |
 | Philosophy | 88 | 15 (4) | 11 (10) | 12 | 62 | 686 | 428 | 26 | 15 | 0 |
 | History | 78 | 7 (7) | 12 (12) | 0 | 59 | 736 | 320 | 19 | 19 | 0 |
-| Political Science | 71 | 4 (4) | 0 (0) | 0 | 67 | 771 | 790 | 4 | 4 | 0 |
-| Geography | 55 | 4 (4) | 0 (0) | 0 | 51 | 751 | 752 | 4 | 4 | 0 |
-| Literature | 92 | 4 (4) | 0 (0) | 0 | 88 | 746 | 742 | 4 | 4 | 0 |
+| Political Science | 71 | 5 (5) | 0 (0) | 0 | 66 | 782 | 790 | 5 | 5 | 0 |
+| Geography | 55 | 5 (5) | 0 (0) | 0 | 50 | 762 | 752 | 5 | 5 | 0 |
+| Literature | 92 | 5 (5) | 0 (0) | 0 | 87 | 748 | 742 | 5 | 5 | 0 |
 
 ## By discipline (thinnest first)
 
@@ -59,17 +59,17 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Literature / World Literature | 12 | 0 (0) | 0 (0) | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
 | Literature / Indian Literature | 12 | 0 (0) | 0 (0) | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
 | Literature / Literary Analysis | 13 | 0 (0) | 0 (0) | 0 | 13 | 0 | 0 | 0 | 0 | 0 |
-| Literature / Major Authors | 18 | 0 (0) | 0 (0) | 0 | 18 | 0 | 0 | 0 | 0 | 0 |
 | History / Indian History | 16 | 1 (1) | 0 (0) | 0 | 15 | 1431 | 1431 | 1 | 1 | 0 |
 | Geography / Human Geography | 9 | 1 (1) | 0 (0) | 0 | 8 | 762 | 762 | 1 | 1 | 0 |
 | Literature / Literary Movements | 15 | 1 (1) | 0 (0) | 0 | 14 | 739 | 739 | 1 | 1 | 0 |
-| Political Science / Political Theory | 19 | 2 (2) | 0 (0) | 0 | 17 | 748 | 756 | 2 | 2 | 0 |
+| Literature / Major Authors | 18 | 1 (1) | 0 (0) | 0 | 17 | 758 | 758 | 1 | 1 | 0 |
 | Political Science / Political Institutions | 10 | 2 (2) | 0 (0) | 0 | 8 | 795 | 799 | 2 | 2 | 0 |
 | Philosophy / Philosophical Traditions | 25 | 2 (0) | 1 (1) | 2 | 22 | 374 | 418 | 3 | 1 | 0 |
-| Geography / Physical Geography | 20 | 3 (3) | 0 (0) | 0 | 17 | 747 | 746 | 3 | 3 | 0 |
+| Political Science / Political Theory | 19 | 3 (3) | 0 (0) | 0 | 16 | 774 | 756 | 3 | 3 | 0 |
 | Literature / Literary Forms | 22 | 3 (3) | 0 (0) | 0 | 19 | 748 | 742 | 3 | 3 | 0 |
 | Science / Earth & Environmental Science | 16 | 4 (4) | 0 (0) | 0 | 12 | 703 | 704 | 4 | 4 | 0 |
 | History / Modern History | 12 | 0 (0) | 4 (4) | 0 | 8 | 285 | 276 | 4 | 4 | 0 |
+| Geography / Physical Geography | 20 | 4 (4) | 0 (0) | 0 | 16 | 762 | 752 | 4 | 4 | 0 |
 | Science / Space Science | 23 | 6 (6) | 0 (0) | 0 | 17 | 709 | 704 | 6 | 6 | 0 |
 | History / Ancient History | 11 | 4 (4) | 3 (3) | 0 | 4 | 1082 | 1431 | 7 | 7 | 0 |
 | History / Early Modern History | 7 | 2 (2) | 5 (5) | 0 | 0 | 547 | 302 | 7 | 7 | 0 |
@@ -81,12 +81,13 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 164 rows.
+Every topic that opens a read, with its measured length. 167 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
 | Geography / Physical Geography | Glaciers | lesson | 752 | 7 | 3 | 9 | 0 | done |
 | Geography / Physical Geography | Monsoons | lesson | 746 | 7 | 3 | 7 | 0 | done |
+| Geography / Physical Geography | Mountains | lesson | 807 | 7 | 3 | 10 | 0 | done |
 | Geography / Physical Geography | Rivers | lesson | 744 | 7 | 3 | 9 | 0 | done |
 | Geography / Human Geography | Urban Geography | lesson | 762 | 8 | 3 | 12 | 0 | done |
 | History / Early Modern History | Age of Exploration | deep-read | 302 | 4 | 1 | 1 | 1 | done |
@@ -110,6 +111,7 @@ Every topic that opens a read, with its measured length. 164 rows.
 | History / Modern History | World War I | deep-read | 276 | 4 | 1 | 1 | 0 | done |
 | Literature / Literary Movements | Magical Realism | lesson | 739 | 7 | 3 | 4 | 0 | done |
 | Literature / Literary Forms | Novel | lesson | 742 | 7 | 3 | 6 | 0 | done |
+| Literature / Major Authors | Shakespeare | lesson | 758 | 7 | 3 | 6 | 0 | done |
 | Literature / Literary Forms | Sonnet | lesson | 779 | 7 | 3 | 8 | 0 | done |
 | Literature / Literary Forms | Tragedy | lesson | 724 | 8 | 3 | 8 | 0 | done |
 | Philosophy / Branches | Aesthetics | lesson | 2436 | 9 | 6 | 6 | 1 | done |
@@ -141,6 +143,7 @@ Every topic that opens a read, with its measured length. 164 rows.
 | Political Science / Political Institutions | Constitution | lesson | 790 | 7 | 3 | 10 | 3 | done |
 | Political Science / Political Theory | Democracy | lesson | 740 | 7 | 3 | 8 | 1 | done |
 | Political Science / Political Institutions | Electoral Systems | lesson | 799 | 7 | 3 | 10 | 4 | done |
+| Political Science / Political Theory | Feminism | lesson | 826 | 7 | 3 | 6 | 0 | done |
 | Political Science / Political Theory | State | lesson | 756 | 7 | 3 | 6 | 1 | done |
 | Science / Computer Science | Algorithms & Data Structures | deep-read | 356 | 4 | 1 | 2 | 0 | done |
 | Science / Computer Science | Artificial Intelligence | deep-read | 382 | 4 | 1 | 0 | 0 | thin |
