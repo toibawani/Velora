@@ -127,5 +127,126 @@ export const LITERATURE_CURRICULUM = {
         },
       ],
     },
+    {
+      id: 'drama-and-movements',
+      title: 'Drama and movements',
+      intro: 'Two ways of breaking the ordinary: a play that ends in recognition, and a fiction that reports the impossible as weather.',
+      topics: [
+        {
+          id: 'tragedy',
+          title: 'Tragedy',
+          kicker: 'A story that ends in the moment of knowing',
+          minutes: 15,
+          story: 'A man is told he has escaped a prophecy, and the telling is what destroys him. That is tragedy in its oldest surviving form, and it is not really about sadness. It is about a structure in which a character’s own action produces the opposite of what they intended, and then they see it. Aristotle wrote the first surviving analysis of that structure around 335 BCE, and every playwright since has either used it or argued with it.',
+          sections: [
+            {
+              heading: 'What Aristotle actually said',
+              body: 'The Poetics ranks the parts of tragedy and puts plot first, above character, thought, language, music and spectacle. That order is a claim: what makes a tragedy work is the arrangement of events, not the nobility of the hero. Aristotle’s word for the hero’s error is {{hamartia}}, which means missing a mark, and translators have been turning it into “tragic flaw” for two centuries, which is why readers expect a character defect and find Oedipus instead, a man guilty of nothing except not knowing who he is.',
+            },
+            {
+              heading: 'The two hinges',
+              body: 'Aristotle singles out two moments. One is {{peripeteia}}, a reversal of fortune produced by the action itself. The other is {{anagnorisis}}, a recognition: a character learns what the audience already knew. The strongest tragedy puts both in the same scene, so the reversal and the knowledge arrive together and the character sees the trap at the moment it closes. In Sophocles’ Oedipus Rex a messenger arrives to reassure Oedipus that he did not kill his father, and by answering one more question he proves that he did.',
+            },
+            {
+              heading: 'Catharsis, and the argument about it',
+              body: 'Aristotle says tragedy works its audience through pity and fear, and calls the result {{catharsis}}. He never defines it, and the argument has run for two thousand years. One reading is medical: pity and fear are purged, like a fever. Another is moral: the audience rehearses both emotions in safety and leaves with better judgement. A third says the emotions are clarified rather than removed, which is the least tidy and best fits what actors report. Anyone who tells you the word means “feeling better afterwards” is choosing one of these and not saying so.',
+            },
+            {
+              heading: 'The one idea',
+              body: 'Tragedy is a plot in which a character’s own action brings about the opposite of their intention, and they come to know it.',
+            },
+            {
+              heading: 'Worked example',
+              body: 'Track Oedipus in three sentences, because the whole engine is there. A plague, and the oracle says the killer of the previous king must be found. Oedipus, the king, curses the killer and promises exile, which makes the punishment his own. The messenger who comes to tell him he need not fear a prophecy turns out to prove it, and Oedipus blinds himself with the brooches from his mother’s robe. The promise of exile was made by the man it applies to, which is the reversal; the rest is recognition catching up.',
+            },
+            {
+              heading: 'Common mistake',
+              body: 'People treat tragedy as a word for anything that ends badly, then wonder why a sad film with a kind hero does not feel tragic. Aristotle rules out that hero in the same chapter: the change to misfortune should come about because of a serious mistake, not through villainy, and the character should be neither wholly good nor wholly bad. Otherwise the audience feels injustice rather than recognition. The other mistake is to think tragedy means kings, which Arthur Miller demolished in a 1949 essay: the common man is as apt a subject for tragedy as kings were, and he knew because he was writing Death of a Salesman at the time.',
+            },
+            {
+              heading: 'Remember it',
+              body: 'Plot before character, reversal and recognition, and an error rather than a crime. Three checks: (1) What does hamartia literally mean, and why does “flaw” mislead? (2) Find a film whose hero ruins their own plan and sees it. (3) Argue for one reading of catharsis and name what would count against it.',
+            },
+            {
+              heading: 'Go deeper',
+              body: 'Read the Poetics, chapters 6 to 13, which is a short afternoon, then Aristotle’s treatment of a play you know. Read Hegel on Antigone, where both sides are right and the collision is between two duties rather than between good and evil, and you will find the modern version of the form. Then read Miller’s essay for the opposite move: tragedy brought down the social ladder on purpose.',
+            },
+            {
+              heading: 'Difficult words',
+              body: '{{hamartia}}: the error that starts the fall. {{peripeteia}}: the reversal. {{anagnorisis}}: the recognition. {{catharsis}}: the relief the form is said to produce, and the word nobody has finished defining.',
+            },
+          ],
+          connections: [
+            'The sonnet and the tragedy both turn on a single hinge, one in fourteen lines and one in five acts.',
+            'Catharsis sits beside the philosophy of emotion and moral education.',
+            'Greek theatre is a primary source for Athenian civic life, which political science still reads.',
+          ],
+          uncertainty: 'Whether catharsis is medical, moral or clarificatory is not settled, and the disagreement is about a sentence Aristotle never finished. Whether the Poetics describes rules tragedy must follow or patterns that successful tragedies happen to share is argued for the same reason.',
+          career: 'Screenwriting, playwriting, game narrative and public storytelling all use the reversal-recognition pair, because it is the cheapest way to make an audience feel that an ending was earned.',
+          sources: [
+            { label: 'Encyclopaedia Britannica, “Tragedy” (the Greek form and its afterlives)', url: 'https://www.britannica.com/art/tragedy-literature' },
+            { label: 'Wikipedia, “Poetics (Aristotle)” (the six parts and the chapter on plot)', url: 'https://en.wikipedia.org/wiki/Poetics_(Aristotle)' },
+            { label: 'Wikipedia, “Hamartia” (why “tragic flaw” is a mistranslation)', url: 'https://en.wikipedia.org/wiki/Hamartia' },
+          ],
+        },
+        {
+          id: 'magical-realism',
+          title: 'Magical Realism',
+          kicker: 'The impossible, reported in the same voice as the weather',
+          minutes: 15,
+          story: 'In a novel published in Buenos Aires in 1967, a young woman is folding sheets in a garden, rises into the air, and is never seen again. Nobody in the book finds this remarkable. Her family loses the sheets. That flatness is the whole technique: {{magical realism}} is not magic explained, and it is not magic doubted. It is the impossible narrated as a fact in a place where facts are already strange.',
+          sections: [
+            {
+              heading: 'A term from painting, not from fiction',
+              body: 'The German critic Franz Roh coined “Magischer Realismus” in 1925 for a strand of Post-Expressionist painting, and meant something closer to mystery inside ordinary objects than to anything supernatural. Latin American writers picked the phrase up later. Alejo Carpentier gave the idea its own name in 1949, calling it lo real maravilloso: the marvellous real, which he said was not manufactured but found in the history of the Americas, where a nineteenth-century dictator could order an entire city state, and did.',
+            },
+            {
+              heading: 'The opening that taught the century how to do it',
+              body: 'Gabriel García Márquez begins One Hundred Years of Solitude with a sentence in three times at once: many years later, a colonel facing a firing squad remembers a distant afternoon when his father took him to see ice. The future is the frame, the present is the memory, and the distant afternoon holds a marvel, and all three are delivered in one breath. Ice is a marvel because Macondo has never seen it. The voice does not wink. That is the technical rule the book set: the miracle and the household errand get identical grammar.',
+            },
+            {
+              heading: 'Why it is not fantasy',
+              body: 'Fantasy builds a second world with rules a reader can learn, and the pleasure is consistency. Magical realism keeps this world, this history, and this village, and lets one impossibility sit inside it without a system to contain it. Nobody explains how Remedios the Beauty rises. Nobody can. In Salman Rushdie’s Midnight’s Children the children born at the hour of Indian independence have powers, and the novel is as interested in the Emergency as in the powers. The magic is a way of stating a political and historical condition, not an escape from one. Isabel Allende does the same in The House of the Spirits (1982): Clara predicts deaths and moves the salt cellars without touching them, and the family’s story still runs straight into the coup of 1973, because the marvels are how the book says what happened.',
+            },
+            {
+              heading: 'The one idea',
+              body: 'Magical realism reports the impossible without surprise, inside a real place and a real history, and refuses to build a system that explains it.',
+            },
+            {
+              heading: 'Worked example',
+              body: 'Take the insomnia plague in One Hundred Years of Solitude. The town stops sleeping, and because memory depends on sleep, the people begin labelling everything: cow, goat, clock, door. The plague is impossible, and the response is a practical bureaucratic one. Now rewrite the same scene as fantasy and you would get a cause, a rule and probably a cure. Keep it as it is and you get the novel’s real subject, which is a town losing its history while writing labels to keep it. The technique is what makes the second reading available.',
+            },
+            {
+              heading: 'Common mistake',
+              body: 'The usual error is to use the label for any story containing magic, which makes it a genre of furniture rather than a technique. A second error is to call it escapist. The {{boom}} that carried these novels to the world was intensely political: the banana massacre in García Márquez is the 1928 strike in Ciénaga, and Rushdie’s Midnight’s Children is inseparable from Partition and the Emergency. A reader who takes the floating girl as decoration has read the sentence and missed why the family only notices the lost sheets.',
+            },
+            {
+              heading: 'Remember it',
+              body: 'No explanation, no surprise, real history. Three checks: (1) Who coined the term, and what was he describing? (2) What does Carpentier say is marvellous about the Americas? (3) Name one thing a fantasy novel would owe you that this form refuses to give.',
+            },
+            {
+              heading: 'Go deeper',
+              body: 'Read Carpentier’s prologue to The Kingdom of This World, which is the manifesto, then the first chapter of One Hundred Years of Solitude three times: once for the story, once for the tenses, once for how many adjectives the marvel gets. Then read Toni Morrison’s Beloved, where the ghost is not described as a marvel at all, which is the same technique arriving from a different tradition.',
+            },
+            {
+              heading: 'Difficult words',
+              body: '{{magical realism}}: the impossible told flatly inside real history. {{boom}}: the 1960s and 1970s surge of Latin American fiction into world translation. Tap either in the text above for the full definition.',
+            },
+          ],
+          connections: [
+            'The free indirect style that carries the novel also carries the magic, without commentary.',
+            'Colonial and postcolonial history is the ground these novels stand on.',
+            'The Boom is a case study in how translation and publishing make a literature.',
+          ],
+          uncertainty: 'There is no agreed test for the label, and critics have proposed at least five families of feature without settling which are necessary. Whether the mode belongs to Latin America specifically, or was merely named there first, is still argued, and the argument is partly about who gets to define a technique.',
+          career: 'Novelists, screenwriters and game writers use the flat delivery of the impossible to smuggle history past a reader’s defences, which is why the technique shows up wherever a violent past has to be told slant.',
+          sources: [
+            { label: 'Encyclopaedia Britannica, “Magic realism” (Roh’s 1925 coinage and the later fiction)', url: 'https://www.britannica.com/art/magic-realism' },
+            { label: 'Wikipedia, “Magical realism” (Carpentier, the Boom, and the definition dispute)', url: 'https://en.wikipedia.org/wiki/Magical_realism' },
+            { label: 'Wikipedia, “Latin American Boom” (the 1960s-70s readership and its politics)', url: 'https://en.wikipedia.org/wiki/Latin_American_Boom' },
+          ],
+        },
+      ],
+    },
   ],
 };

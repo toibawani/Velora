@@ -267,7 +267,7 @@ describe('fieldCoverage', () => {
       return kind === 'lesson' || kind === 'deep-read';
     }).length;
 
-    expect(written).toBe(157);
+    expect(written).toBe(159);
     expect(all.length).toBeGreaterThan(500);
   });
 
@@ -318,13 +318,14 @@ describe('fieldCoverage', () => {
     // than quietly counting as written, and their totals still have to sum.
     expect(perField['political-science'].written).toBe(0);
     expect(perField.geography.written).toBe(0);
-    // Literature is written now: two lessons at the Atlas topics Sonnet and
-    // Novel. The other fifty-four literature topics still report unwritten.
-    expect(perField.literature.written).toBe(2);
+    // Literature is written now: four lessons at the Atlas topics Sonnet,
+    // Novel, Tragedy and Magical Realism. The other eighty-eight literature
+    // topics still report unwritten.
+    expect(perField.literature.written).toBe(4);
     // And the parts still have to add up to the whole, which is what catches a
     // field being added to the map but never counted.
     const summed = Object.values(perField).reduce((total, field) => total + field.written, 0);
-    expect(summed).toBe(157);
+    expect(summed).toBe(159);
   });
 
   test('every written philosophy lesson is reachable from at least one Atlas topic', () => {
