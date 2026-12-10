@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { findLanguage } from '../languages/registry';
 import { loadLanguageProgress, saveLanguageProgress, markLessonComplete, isLessonComplete } from '../languages/progress';
-import { speak, speechSupported, availableVoice, speakVariation } from '../languages/audio';
+import { speak, speechSupported, availableVoice, speakVariation, hasMultipleVoices } from '../languages/audio';
 import '../styles/Languages.css';
 
 /* ---------- Legacy exercise card (items/exercises format) ---------- */
@@ -219,12 +219,18 @@ function StepView({ step, lang, showTranslit }) {
         {speechSupported() && availableVoice(lang.speechLocale) ? (
           <div className="lang-row" style={{ flexWrap: 'wrap' }}>
             <button type="button" className="lang-audio-btn" onClick={() => speak(step.target, lang.speechLocale)}>Hear it</button>
-            <button type="button" className="lang-audio-btn" onClick={() => speak(step.target, lang.speechLocale, { voiceIndex: 1 })}>Another speaker</button>
-            <button type="button" className="lang-audio-btn" onClick={() => speakVariation(step.target, lang.speechLocale, 3)}>Hear 3 times</button>
+            {hasMultipleVoices(lang.speechLocale) ? (
+              <>
+                <button type="button" className="lang-audio-btn" onClick={() => speak(step.target, lang.speechLocale, { voiceIndex: 1 })}>Another speaker</button>
+                <button type="button" className="lang-audio-btn" onClick={() => speakVariation(step.target, lang.speechLocale, 3)}>Hear 3 times</button>
+              </>
+            ) : null}
           </div>
         ) : null}
         <p className="lang-note" style={{ marginTop: 'var(--space-2)' }}>
-          Listening to several speakers builds real-world understanding.
+          {hasMultipleVoices(lang.speechLocale)
+            ? 'Listening to several speakers builds real-world understanding.'
+            : 'This device provides one Persian voice, so multi-speaker practice is not available here. Transliteration is shown instead.'}
         </p>
       </section>
     );

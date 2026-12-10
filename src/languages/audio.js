@@ -11,6 +11,14 @@ export function availableVoices(locale) {
   return primary.length ? primary : voices.slice(0, 4);
 }
 
+export function voiceCount(locale) {
+  return availableVoices(locale).length;
+}
+
+export function hasMultipleVoices(locale) {
+  return voiceCount(locale) >= 2;
+}
+
 export function availableVoice(locale) {
   const list = availableVoices(locale);
   return list.length ? list[0] : null;
