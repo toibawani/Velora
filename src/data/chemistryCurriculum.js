@@ -196,14 +196,46 @@ export const CHEMISTRY_CURRICULUM = {
           { label: "Wikipedia, \"Polymer\"", url: "https://en.wikipedia.org/wiki/Polymer" }
         ]
       },
-      { id: "biomolecules", title: "Biomolecules", kicker: "The molecules that make organisms work", minutes: 13,
-        story: "Biomolecules are the organic molecules of living systems: proteins, nucleic acids, carbohydrates and lipids. Each class is built from a small set of monomers and does a distinct job, and the division of labour between them is one of the organising principles of biology.",
+      { id: "biomolecules", title: "Biomolecules", kicker: "The sequence decides the shape, and the shape decides the job", minutes: 16,
+        story: "In 1961 Christian Anfinsen took an enzyme, ribonuclease, and destroyed its shape with urea and a reagent that broke its sulphur bridges. The protein unfolded into a floppy chain with no activity. When he removed the chemicals, it folded back into the same shape and worked again. Nothing outside the chain had told it where to go. The order of the amino acids is the whole instruction, and that result is why a single-letter change in a gene can be enough to cause a disease.",
         sections: [
-          { heading: "Proteins", body: "Proteins are polymers of 20 amino acids, folded into structures that catalyse reactions, provide structure and carry signals. The sequence determines the fold, and the fold determines the function. Denaturation by heat or pH destroys the function without breaking the chain." },
-          { heading: "Nucleic acids", body: "DNA and RNA are polymers of nucleotides, each with a sugar, a phosphate and a base. DNA stores information in its sequence; RNA carries it to the ribosome. The double helix, with complementary base pairing, is how the information is copied." },
-          { heading: "Carbohydrates", body: "Carbohydrates are sugars and their polymers. Glucose is the immediate fuel; glycogen and starch store it; cellulose gives plant cell walls their strength. They also modify proteins, which changes where the protein goes and how it is recognised." },
-          { heading: "Lipids", body: "Lipids are not polymers. They include fats, oils, phospholipids and steroids. Fats store energy; phospholipids form the membranes that define cells; steroids such as cholesterol and the sex hormones are signalling molecules. Their common feature is insolubility in water." }
-        ], connections: ["Biochemistry studies these molecules in the cell.", "Functional groups explain their reactivity.", "Proteins and nucleic acids are polymers."], uncertainty: "How the first biomolecules formed from simple chemistry on the early Earth is still open, and several plausible routes compete.", career: "Biochemistry, drug discovery, and biotechnology.",
+          {
+            heading: "Four classes, one kind of chemistry",
+            body: "Proteins are polymers of 20 amino acids, nucleic acids are polymers of four nucleotides, and carbohydrates are polymers of a handful of sugars. All three are built by condensation, which releases water, and all three are broken by hydrolysis, which takes it back. Lipids are the exception: they are not polymers at all, but small molecules defined by their refusal to dissolve in water. That difference in construction is why a protein has a defined length and a fat does not.",
+          },
+          {
+            heading: "Proteins: the fold is the message",
+            body: "An amino acid has an amine end, an acid end and a side chain, and the side chain is what makes 20 of them chemically different. When they join, the backbone is identical in every protein; only the side chains differ, and those differences are what fold the chain. Water-loving side chains stay out, oily ones hide inside, and sulphur-containing ones can bond to each other. The fold creates a surface with a shape, and that shape is what binds a substrate, a drug or another protein. Heat or the wrong pH unfolds the chain without breaking a single bond, which is why a boiled egg cannot be unboiled but a denatured enzyme can sometimes refold.",
+          },
+          {
+            heading: "Nucleic acids: a copy and a worker",
+            body: "A nucleotide is a sugar, a phosphate and a base. DNA uses deoxyribose and the bases A, T, G and C, and the two strands pair A with T and G with C, which is what makes copying possible: each strand is the template for the other. RNA uses ribose and uracil in place of thymine, and it is single-stranded and short-lived, which suits a working copy. The chemistry has one more twist that matters for the origin of life: RNA can fold into shapes that catalyse reactions, so a single molecule can both store information and do work, which is why the RNA world is the leading hypothesis for how chemistry became biology.",
+          },
+          {
+            heading: "The one idea",
+            body: "Biomolecules are polymers whose sequence is the information and whose folded shape is the function.",
+          },
+          {
+            heading: "Worked example",
+            body: "Estimate how much DNA one body contains. A human genome is about 3.2 billion base pairs, and in the double helix each pair adds about 0.34 nanometres of length, so one copy is about 1.1 metres of DNA. A diploid cell carries two copies, about 2.2 metres, and an adult has on the order of tens of trillions of cells. Multiply 2.2 metres by 37 trillion and you get roughly 8 times 10 to the 13 metres, which is 80 billion kilometres. That is several times the distance from the Sun to Pluto, packed into a body that is under two metres tall, which is why the packing problem, not the writing, is the impressive part.",
+          },
+          {
+            heading: "Common mistake",
+            body: "People call DNA the blueprint. A blueprint specifies a building completely; a genome specifies a sequence of amino acids and almost nothing about what happens next, because folding, modification and localisation depend on the cell and its conditions. The second mistake is to assume a mutation always changes a protein: most of the genome does not code for protein, and a change in a coding region can be silent because the genetic code is redundant, which is why the same disease can come from very different molecular changes.",
+          },
+          {
+            heading: "Remember it",
+            body: "Sequence, shape, function. Three checks: (1) Why did Anfinsen's experiment matter? (2) What makes RNA a candidate for the first self-replicating molecule? (3) Which of the four classes is not a polymer?",
+          },
+          {
+            heading: "Go deeper",
+            body: "Read Anfinsen's work and then read about chaperones, the proteins that help other proteins fold, which shows how much the pure sequence-is-destiny picture needed qualifying. Then read about prions, where a misfolded protein converts the normal version and the disease spreads without any nucleic acid, which is the strangest counterexample in the field. For the modern end, read about AlphaFold and then read a paper that tests its predictions against an experimentally determined structure.",
+          },
+          {
+            heading: "Difficult words",
+            body: "Condensation is a joining reaction that releases water; hydrolysis is the reverse. Denaturation is the loss of folded shape without breaking the chain. {{Internal-energy}} is what a calorie count estimates, and {{entropy}} is part of why a folded protein is stable: the oily side chains hide and the water around them gains freedom.",
+          },
+        ], connections: ["Carbohydrates, lipids and proteins each have their own lesson.", "Metabolism is the chemistry that builds and breaks these molecules.", "Genes are the parts of DNA that code for proteins."], uncertainty: "How the first biomolecules formed on the early Earth is still open, and several routes compete. How a protein finds its fold in a cell full of other proteins is partly understood, and the misfolding diseases show how badly it can go wrong.", career: "Biochemistry, drug discovery and biotechnology rest on knowing which shape does which job.",
         sources: [
           { label: "OpenStax Biology 2e, 3.1 Synthesis of Biological Macromolecules", url: "https://openstax.org/books/biology-2e/pages/3-1-synthesis-of-biological-macromolecules" },
           { label: "Wikipedia, \"Biomolecule\"", url: "https://en.wikipedia.org/wiki/Biomolecule" }
@@ -278,14 +310,46 @@ export const CHEMISTRY_CURRICULUM = {
       }
     ] },
     { id: "analytical-chemistry", title: "Analytical Chemistry", intro: "What is in a sample, and how much.", topics: [
-      { id: "chemical-analysis", title: "Chemical Analysis", kicker: "Separating the question of what from how much", minutes: 13,
-        story: "Analytical chemistry answers two questions about a sample: what is in it, and in what amount. The methods range from simple titrations to mass spectrometry, and the choice depends on the concentration, the matrix and the accuracy needed.",
+      { id: "chemical-analysis", title: "Chemical Analysis", kicker: "Two questions, and the sample decides both", minutes: 16,
+        story: "In 2012 a rover on Mars tipped a scoop of soil into a small oven and read the gases that came off. The instrument, a gas chromatograph and mass spectrometer the size of a microwave, was doing what a laboratory does: heat a sample, separate what comes out, and identify it by mass. It found perchlorates, salts that had gone unnoticed in earlier tests because nobody had baked the soil hot enough. The lesson was not about Mars. It was that a result is only as good as the sample and the method that produced it.",
         sections: [
-          { heading: "Qualitative and quantitative", body: "Qualitative analysis identifies the components; quantitative analysis measures their amounts. A flame test identifies sodium by its yellow colour; a titration measures how much acid is present. Modern instruments often do both at once." },
-          { heading: "Titration", body: "A titration adds a reagent of known concentration until the reaction is complete, detected by an indicator or a pH meter. The equivalence point is where the reactants are in stoichiometric ratio. It is precise, cheap and still widely used." },
-          { heading: "Gravimetric and volumetric", body: "Gravimetric analysis weighs a product of known composition to find the amount of analyte. Volumetric analysis measures volumes of solutions. Both are classical methods that need no expensive instrument and are still the reference for calibrating instruments." },
-          { heading: "Sampling and preparation", body: "The result is only as good as the sample. A sample must be representative, and it usually must be dissolved, filtered or extracted before analysis. Contamination and loss during preparation are the largest sources of error in most analyses." }
-        ], connections: ["Spectroscopy and chromatography are the instrumental methods.", "Chemical equilibrium underlies titrations.", "Environmental chemistry depends on analysis."], uncertainty: "How to validate a method for a new matrix, and how to estimate uncertainty honestly, are ongoing practical problems rather than solved ones.", career: "Analytical chemistry, quality control, and forensic science.",
+          {
+            heading: "What is in it, and how much",
+            body: "Every analysis answers one of two questions or both: identity and amount. A flame test that turns yellow tells you sodium is present and nothing about how much. A titration tells you the amount of acid in a sample but assumes you know it is acid. Modern instruments often do both at once, which hides the distinction without removing it, and the method is always chosen from three facts: how dilute the analyte is, what else is in the sample, and how accurate the answer has to be.",
+          },
+          {
+            heading: "Titration, the method that refuses to die",
+            body: "Titration adds a reagent of exactly known concentration until the reaction is complete. The end point is where the indicator changes colour; the equivalence point is where the amounts are in stoichiometric ratio, and the whole craft is choosing conditions where the two coincide. The method survives because it is cheap, transparent and traceable to a weighed standard, and because a balance and a burette can be calibrated in any country. It is also the reference against which instruments are checked, which is why a lab with a mass spectrometer still runs titrations. Karl Fischer titration, which measures water content by a specific reaction, is the only practical way to certify the dryness of a solvent.",
+          },
+          {
+            heading: "The sample is the analysis",
+            body: "A perfectly calibrated instrument given a bad sample produces a confident wrong number, and bad samples are ordinary: a grab sample from one corner of a tank, a bottle rinsed with the wrong solvent, an extraction that left a tenth of the analyte behind, a matrix that suppresses the signal. Good practice is unglamorous and specific. Take a sample that is representative by design, run a blank through the whole procedure, spike a duplicate with a known amount and see how much comes back, and report the recovery. That recovery figure is often the most useful number in the report, because it tells a reader how much of the truth the method let through.",
+          },
+          {
+            heading: "The one idea",
+            body: "An analytical result is a claim with an uncertainty attached, and the uncertainty comes as much from the sample and the procedure as from the instrument.",
+          },
+          {
+            heading: "Worked example",
+            body: "Titrate 25.00 millilitres of hydrochloric acid of unknown concentration against sodium hydroxide of 0.1000 moles per litre, and the burette delivers 24.60 millilitres to the end point. The moles of base are 0.02460 litres times 0.1000, which is 2.460 thousandths of a mole, and since the reaction is one to one the acid concentration is that divided by 0.02500 litres, or 0.09840 moles per litre. Now the honest part: a burette reading is good to about plus or minus 0.05 millilitres, which is 0.2 per cent of 24.60, so the answer is 0.0984 with an uncertainty of about 0.0002. Writing 0.0984037 would be arithmetically correct and scientifically false.",
+          },
+          {
+            heading: "Common mistake",
+            body: "People read a non-detection as an absence. Every method has a limit of detection, usually the concentration that gives a signal three times the noise of a blank, and below it the honest answer is that the substance was not found at that level. The second mistake is to trust precision as accuracy: five decimal places from a badly calibrated instrument are five decimal places of the wrong number, and the two failure modes look identical on the printout until someone runs a certified reference material.",
+          },
+          {
+            heading: "Remember it",
+            body: "Identity, amount, uncertainty. Three checks: (1) What is the difference between an end point and an equivalence point? (2) Why does a blank matter? (3) Why is a result below the detection limit not a zero?",
+          },
+          {
+            heading: "Go deeper",
+            body: "Read about mass spectrometry, where molecules are ionised, sorted by mass-to-charge ratio and counted, and notice that the isotope pattern alone can suggest a formula. Then read about isotope ratio analysis, which can tell you where a sample of honey or heroin was made, because the carbon and nitrogen ratios of a region are written into the material. For the statistical side, read a method validation guide and see how much of it is about proving what the method cannot do.",
+          },
+          {
+            heading: "Difficult words",
+            body: "The matrix is everything in the sample other than the analyte, and it is usually what interferes. A blank is a sample carried through the whole procedure with no analyte, so the contamination of the method itself is visible. {{Benchmark}} is the reference material used to prove a method is right, and {{half-life}} matters when a sample decays between collection and analysis.",
+          },
+        ], connections: ["Chemical equilibrium is what a titration is measuring.", "Spectroscopy and chromatography are the instrument families.", "Environmental and clinical decisions depend on these numbers."], uncertainty: "How to validate a method for a new matrix, and how to state uncertainty honestly, remain practical problems rather than solved ones. Interlaboratory comparisons still find disagreements larger than the reported uncertainties, which is the uncomfortable result in the field.", career: "Analytical chemistry, quality control, forensic science and clinical laboratories run on these procedures.",
         sources: [
           { label: "OpenStax Chemistry 2e, 4.5 Quantitative Chemical Analysis", url: "https://openstax.org/books/chemistry-2e/pages/4-5-quantitative-chemical-analysis" },
           { label: "Wikipedia, \"Analytical chemistry\"", url: "https://en.wikipedia.org/wiki/Analytical_chemistry" }
@@ -332,14 +396,46 @@ export const CHEMISTRY_CURRICULUM = {
           { label: "Wikipedia, \"Protein\"", url: "https://en.wikipedia.org/wiki/Protein" }
         ]
       },
-      { id: "carbohydrates", title: "Carbohydrates", kicker: "Sugars and their polymers", minutes: 12,
-        story: "Carbohydrates are compounds of carbon, hydrogen and oxygen, usually in the ratio 1:2:1. They range from single sugars to vast structural polymers, and they are the most abundant organic molecules on Earth.",
+      { id: "carbohydrates", title: "Carbohydrates", kicker: "One flipped bond decides whether you can eat it", minutes: 16,
+        story: "Starch and cellulose are both polymers of glucose, built from the same atoms in the same order. The only difference is which side of the chain one hydrogen and one oxygen sit on at each link. You can digest a potato. You cannot digest a tree, and neither can a cow without a barrel of microbes in front of its stomach. The entire difference between food and fibre is the geometry of a single bond, repeated a few thousand times.",
         sections: [
-          { heading: "Monosaccharides", body: "Glucose, fructose and galactose are hexoses with formula C6H12O6. They exist in linear and ring forms, and the ring form has anomers, alpha and beta, that differ in the orientation of the hydroxyl on carbon 1. This small difference has large consequences." },
-          { heading: "Disaccharides and polysaccharides", body: "Two monosaccharides join by a glycosidic bond to form a disaccharide: sucrose, lactose, maltose. Many join to form polysaccharides: starch and glycogen for energy storage, cellulose and chitin for structure." },
-          { heading: "Structure and digestibility", body: "Starch has alpha-1,4 linkages that human enzymes can break; cellulose has beta-1,4 linkages that we cannot, so it passes through as fibre. The difference is the orientation of one bond, which is why cows need a rumen full of microbes." },
-          { heading: "Other roles", body: "Carbohydrates attached to proteins and lipids form glycoproteins and glycolipids, which are involved in cell recognition and signalling. Blood groups are determined by the sugar attached to a lipid on red blood cells." }
-        ], connections: ["Biomolecules includes carbohydrates.", "Metabolism breaks them down for energy.", "Enzymes digest them."], uncertainty: "The role of dietary fibre and of specific sugars in metabolic disease is still being worked out, and advice has changed more than once.", career: "Nutrition, food science, and biochemistry.",
+          {
+            heading: "Same atoms, one flipped bond",
+            body: "Glucose has the formula C6H12O6, and in solution it closes into a ring where carbon 1 carries a hydroxyl group that can point down or up. Down is alpha, up is beta, and the two forms are called anomers. Because the ring can open and close, they slowly interconvert in water, which is why a glucose solution ends up as a mixture. The consequence is not abstract: when glucose units join, the anomer decides the shape of the link, and the shape of the link decides which enzyme can cut it.",
+          },
+          {
+            heading: "Bonds, and who has the scissors",
+            body: "A glycosidic bond forms when two sugars condense and a water molecule leaves. Starch is alpha-1,4 linked with occasional alpha-1,6 branches, and human amylase cuts the alpha links easily. Cellulose is beta-1,4 linked, and the beta link makes each glucose unit flip over, so the chain runs straight and flat, and neighbouring chains hydrogen-bond into tough microfibrils. Humans have no enzyme for the beta link, so cellulose passes through and is what we call fibre. Ruminants and termites do not have the enzyme either; they have microbes that do. Glycogen is the animal storage form and is more branched than starch, which matters because every branch end is a place where an enzyme can start, so a branched store empties faster.",
+          },
+          {
+            heading: "Sugars that carry information",
+            body: "Carbohydrates are not only fuel and structure. Attached to proteins and lipids they form glycoproteins and glycolipids, and those sugar chains are read as labels. Your ABO blood group is a sugar chain on the surface of red blood cells: the A and B versions differ by one terminal sugar and its linkage, and group O lacks the added sugar entirely. That is why a transfusion with the wrong group is an immune event and not a chemistry inconvenience, and why the same sugar tags are used by viruses and by immune cells to decide what to attach to.",
+          },
+          {
+            heading: "The one idea",
+            body: "Carbohydrate chemistry is linkage chemistry: the monomers are boring and the bond geometry carries all the information.",
+          },
+          {
+            heading: "Worked example",
+            body: "Count the water. A chain of 1,000 glucose units is built by 999 condensation reactions, each releasing one water molecule, so the polymer weighs 999 waters less than its monomers: about 18 kilograms per kilomole of chain. Digesting it back reverses every one of those steps and consumes the same 999 waters. That bookkeeping is why a food label's carbohydrate figure and the mass of the starch are not the same number, and why hydrolysis is written as a reaction with water on the left rather than as a simple breaking of bonds.",
+          },
+          {
+            heading: "Common mistake",
+            body: "People assume cellulose must be made of a different sugar, because it behaves so differently from starch. It is glucose. The other common error is to treat fibre as inert bulk: the gut bacteria ferment it into short-chain fatty acids that the colon absorbs and uses, so it is food for the microbiome rather than for you, which is a real metabolic contribution and not a figure of speech.",
+          },
+          {
+            heading: "Remember it",
+            body: "Alpha you can eat, beta you cannot. Three checks: (1) What exactly differs between starch and cellulose? (2) Why does branching make glycogen a faster store than starch? (3) What determines ABO blood group at the molecular level?",
+          },
+          {
+            heading: "Go deeper",
+            body: "Read about the glycosidic bond and then about cellulose microfibrils, and notice how a bond that is only a few tenths of a nanometre different produces a material strong enough for cotton, paper and wood. Then read about glycobiology, the study of the sugar chains on cell surfaces, which is where a great deal of current immunology and drug design now works. On the food side, read a trial of fibre and glycaemic response rather than a diet book; the effect sizes are smaller and more conditional than the confident advice suggests.",
+          },
+          {
+            heading: "Difficult words",
+            body: "An anomer is one of two ring forms of a sugar that differ only at carbon 1. A glycosidic bond is the link between two sugars, named by the anomer and the carbons it joins. {{Internal-energy}} is what a nutrition label is estimating when it counts a gram of carbohydrate at four kilocalories, and {{entropy}} is part of why the hydrolysis reaction runs in the direction it does inside a cell.",
+          },
+        ], connections: ["Lipids and proteins are the other macromolecule classes.", "Metabolism breaks these down for energy.", "Enzymes are what make the alpha and beta distinction matter."], uncertainty: "How dietary fibre and specific sugars affect metabolic disease is still being worked out, and official advice has changed more than once. The role of the gut microbiome in that story is real but hard to quantify, and the popular claims run well ahead of the trials.", career: "Nutrition, food science, glycobiology and biotechnology all read the same bonds.",
         sources: [
           { label: "OpenStax Biology 2e, 3.2 Carbohydrates", url: "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates" },
           { label: "Wikipedia, \"Carbohydrate\"", url: "https://en.wikipedia.org/wiki/Carbohydrate" }
