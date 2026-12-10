@@ -18,22 +18,22 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Disciplines | 34 |
 | Atlas topics | 572 |
 | Topics that open a read | 173 (30%) |
-| Lessons | 138 (63 done to the bar) |
+| Lessons | 138 (67 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
-| Written but below the bar | 79 |
+| Written but below the bar | 75 |
 | Empty (no read) | 399 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 3 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 374 / 374 |
+| Inline glossary links, resolved / total | 383 / 383 |
 
 ## By field
 
 | Field | topics | lessons (done) | entries (done) | thin | empty | avg words | median | sourced | linked | sim/game |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Science | 188 | 95 (31) | 12 (9) | 67 | 81 | 499 | 429 | 107 | 57 | 8 |
+| Science | 188 | 95 (35) | 12 (9) | 63 | 81 | 515 | 511 | 107 | 60 | 8 |
 | Philosophy | 88 | 15 (4) | 11 (10) | 12 | 62 | 686 | 428 | 26 | 15 | 0 |
 | History | 78 | 7 (7) | 12 (12) | 0 | 59 | 736 | 320 | 19 | 19 | 0 |
 | Political Science | 71 | 7 (7) | 0 (0) | 0 | 64 | 774 | 773 | 7 | 7 | 0 |
@@ -77,7 +77,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Science / Computer Science | 19 | 0 (0) | 11 (8) | 3 | 8 | 377 | 387 | 11 | 8 | 0 |
 | Philosophy / Branches | 37 | 13 (4) | 10 (9) | 10 | 14 | 726 | 428 | 23 | 14 | 0 |
 | Science / Chemistry | 32 | 32 (10) | 0 (0) | 22 | 0 | 454 | 511 | 32 | 10 | 0 |
-| Science / Physics | 55 | 44 (10) | 1 (1) | 34 | 10 | 491 | 418 | 45 | 28 | 8 |
+| Science / Physics | 55 | 44 (14) | 1 (1) | 30 | 10 | 529 | 429 | 45 | 31 | 8 |
 
 ## Written topics
 
@@ -155,7 +155,7 @@ Every topic that opens a read, with its measured length. 173 rows.
 | Science / Computer Science | Artificial Intelligence | deep-read | 382 | 4 | 1 | 0 | 0 | thin |
 | Science / Space Science | Astrobiology | lesson | 704 | 7 | 3 | 2 | 1 | done |
 | Science / Physics | Astrophysics | lesson | 701 | 7 | 3 | 2 | 0 | done |
-| Science / Physics | Atomic Physics | lesson | 376 | 1 | 4 | 0 | 1 | thin |
+| Science / Physics | Atomic Physics | lesson | 875 | 7 | 4 | 2 | 2 | done |
 | Science / Chemistry | Atomic Structure | lesson | 511 | 5 | 3 | 0 | 1 | thin |
 | Science / Chemistry | Biomolecules | lesson | 774 | 7 | 2 | 2 | 2 | done |
 | Science / Physics | Biophysics | lesson | 707 | 7 | 3 | 2 | 4 | done |
@@ -203,7 +203,7 @@ Every topic that opens a read, with its measured length. 173 rows.
 | Science / Physics | Heat Engines | lesson | 436 | 1 | 3 | 1 | 1 | thin |
 | Science / Chemistry | Hydrocarbons | lesson | 233 | 1 | 2 | 0 | 0 | thin |
 | Science / Chemistry | Industrial Chemistry | lesson | 809 | 7 | 3 | 2 | 1 | done |
-| Science / Physics | Interference | lesson | 412 | 2 | 3 | 0 | 0 | thin |
+| Science / Physics | Interference | lesson | 831 | 8 | 3 | 2 | 1 | done |
 | Science / Physics | Laws of Thermodynamics | lesson | 386 | 1 | 3 | 4 | 3 | thin |
 | Science / Physics | Lenses | lesson | 419 | 2 | 3 | 0 | 0 | thin |
 | Science / Chemistry | Lipids | lesson | 764 | 7 | 2 | 3 | 2 | done |
@@ -226,9 +226,9 @@ Every topic that opens a read, with its measured length. 173 rows.
 | Science / Physics | Nuclear Physics | lesson | 379 | 1 | 4 | 1 | 0 | thin |
 | Science / Biology | Organelles | lesson | 568 | 5 | 3 | 0 | 2 | thin |
 | Science / Physics | Oscillations | lesson | 579 | 5 | 3 | 0 | 0 | thin |
-| Science / Physics | Particle Physics | lesson | 386 | 1 | 4 | 0 | 0 | thin |
+| Science / Physics | Particle Physics | lesson | 800 | 7 | 4 | 2 | 0 | done |
 | Science / Chemistry | Periodic Table | lesson | 221 | 1 | 2 | 0 | 2 | thin |
-| Science / Physics | Photoelectric Effect | lesson | 353 | 1 | 3 | 1 | 1 | thin |
+| Science / Physics | Photoelectric Effect | lesson | 718 | 7 | 3 | 4 | 1 | done |
 | Science / Physics | Plasma Physics | lesson | 700 | 7 | 2 | 2 | 3 | done |
 | Science / Physics | Polarization | lesson | 404 | 1 | 3 | 0 | 0 | thin |
 | Science / Chemistry | Polymers | lesson | 225 | 1 | 2 | 0 | 0 | thin |
@@ -280,7 +280,7 @@ Every topic that opens a read, with its measured length. 173 rows.
 - Hydrocarbons (Science / Chemistry): 233 words, 1 parts, 2 sources, 0 links
 - Rotational Motion (Science / Physics): 333 words, 1 parts, 4 sources, 0 links
 - Computer Networks (Science / Computer Science): 344 words, 4 parts, 1 sources, 0 links
-- Photoelectric Effect (Science / Physics): 353 words, 1 parts, 3 sources, 1 links
+- Reflection (Science / Physics): 376 words, 1 parts, 3 sources, 0 links
 
 ## Reads that name a dictionary term but link to no entry
 
@@ -292,7 +292,6 @@ The dictionary has entries for these words, and the read mentions them without a
 - Political Philosophy: Veil of Ignorance, Pragmatism, Civil Disobedience
 - Political Philosophy: Veil of Ignorance, Pragmatism, Civil Disobedience
 - Stoicism: Stoicism
-- Atomic Physics: Probability
 - Atomic Structure: Probability
 - Cell Division: Mitosis, Meiosis
 - Cell Structure: Limit
@@ -301,5 +300,6 @@ The dictionary has entries for these words, and the read mentions them without a
 - Coordination Chemistry: Catalysis
 - Diffraction: Limit
 - DNA: Function
+- Electric Fields: Momentum, Infinity
 
 Measured from src/data + src/minds + src/games by `scripts/inventory.js`. No counts are typed by hand.
