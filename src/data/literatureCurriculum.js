@@ -128,6 +128,127 @@ export const LITERATURE_CURRICULUM = {
       ],
     },
     {
+      id: 'short-forms',
+      title: 'Short forms',
+      intro: 'Two shapes that do a lot in a small space: the story read in one sitting, and the poem built from separate couplets.',
+      topics: [
+        {
+          id: 'short-story',
+          title: 'Short Story',
+          kicker: 'A form built to be read without stopping',
+          minutes: 15,
+          story: 'A novel can afford to lose you for twenty pages and win you back. A short story cannot, which is why it is not a small novel but a different machine. Edgar Allan Poe said the whole thing in 1842: a tale should be read at a single sitting, because any interruption breaks the spell it is trying to work. Everything about the form follows from that one constraint.',
+          sections: [
+            {
+              heading: 'Poe’s rule, and what it costs',
+              body: 'Poe’s review of Hawthorne’s tales argued for {{unity of effect}}: a story should aim at one impression and let nothing distract from it. That rules out subplots, most of a childhood, and the kind of detail a novel uses to build a world. What is left is compression, and compression is the form’s whole pleasure. A story can begin after the argument has started and end before the consequences arrive, which is why the best ones feel like a window opened on something already in progress.',
+            },
+            {
+              heading: 'Where the form came from',
+              body: 'The short story has two parents. One is the oral tale, and its written descendant is Boccaccio’s Decameron of 1353, a hundred stories told by ten people hiding from a plague. The other is the nineteenth-century magazine. Cheap printing created a market for fiction that would fit between advertisements, and writers wrote to that size: Maupassant in France, Chekhov in Russia, and in the twentieth century Katherine Mansfield, whose “The Garden Party” is about a party and a death and does not raise its voice once. The form is a product of its market as much as of its art.',
+            },
+            {
+              heading: 'The ending that is not a twist',
+              body: 'Twist endings are the form’s cheapest trick and its most imitated. The more durable modern ending is the {{epiphany}}: a character realises something the story has quietly been arranging, and nothing else happens. Joyce built Dubliners out of these moments, and “The Dead” ends with snow falling over Ireland while Gabriel Conroy understands something about himself that he cannot use. The reader gets the understanding and the character gets it a second too late, which is the effect no longer fiction can reach as cleanly. Alice Munro, who won the Nobel Prize in 2013, worked at this scale for fifty years and arranged her collections so that separate stories share a town, a family and a history, which is how a writer of stories ends up with a body of work that reads like one long book about a place.',
+            },
+            {
+              heading: 'The one idea',
+              body: 'A short story is built to produce one effect in one sitting, and its craft is the removal of everything that would dilute that effect.',
+            },
+            {
+              heading: 'Worked example',
+              body: 'Take Chekhov’s “The Lady with the Dog” and notice what he refuses to explain. Two people meet in Yalta, begin an affair, and the story follows them back to their ordinary lives, where each is married and neither can leave. The final paragraph does not resolve anything: it says they see that the hardest part is only beginning. Now imagine the same material as a novel and you would get the marriages, the negotiations, the children, the money. Chekhov gives you the moment when the possibility is understood and stops. The stopping is the form.',
+            },
+            {
+              heading: 'Common mistake',
+              body: 'People treat a short story as a novel that ran out of material. It is more useful to think of the opposite: the story is the form that can only do one thing, and does it completely. The second mistake is to read flash fiction, which is usually anything under a thousand words, as a stunt. It is the same discipline taken to a smaller budget, and the six-word story attributed to Hemingway is a reminder that the constraint is the point, not a party trick.',
+            },
+            {
+              heading: 'Remember it',
+              body: 'One sitting, one effect. Three checks: (1) What does Poe’s rule forbid, and why? (2) Find an epiphany ending and say what the character now knows. (3) Name the two parents of the form: the tale and the magazine.',
+            },
+            {
+              heading: 'Go deeper',
+              body: 'Read Poe’s review of Hawthorne, which is short and still the clearest statement of the form’s rules. Then read Dubliners in order, because Joyce arranged the stories so that childhood gives way to public life and public life to death, which is a unity of effect built across a whole book. Then read a contemporary story from a magazine and count how much it assumes you already know.',
+            },
+            {
+              heading: 'Difficult words',
+              body: '{{unity of effect}}: one impression, nothing wasted. {{epiphany}}: the quiet moment of understanding that ends a modern story.',
+            },
+          ],
+          connections: [
+            'The novel is the same material at a different scale, and the two forms borrow endings from each other.',
+            'Magazine publishing is the economic history behind the form, which is literary history with numbers in it.',
+            'The epiphany is a narrative device, so it belongs with point of view and characterization.',
+          ],
+          uncertainty: 'What separates a short story from a novella is a matter of convention rather than of length, and the boundaries move with the market. Whether the modern story is in decline, as the collapse of the paying magazine market suggests, or merely moved online, is a question nobody can answer yet with data.',
+          career: 'Journalism, screenwriting, game narrative and advertising all work inside the same discipline: say one thing completely in the space you are given.',
+          sources: [
+            { label: 'Encyclopaedia Britannica, “Short story” (the form and its history)', url: 'https://www.britannica.com/art/short-story' },
+            { label: 'Wikipedia, “Short story” (Poe, the magazine market and the modern form)', url: 'https://en.wikipedia.org/wiki/Short_story' },
+            { label: 'Wikipedia, “Epiphany (narrative)” (Joyce and the modern ending)', url: 'https://en.wikipedia.org/wiki/Epiphany_(narrative)' },
+          ],
+        },
+        {
+          id: 'ghazal',
+          title: 'Ghazal',
+          kicker: 'A poem of separate couplets that all end the same way',
+          minutes: 16,
+          story: 'A ghazal does not build. Each couplet stands on its own, and the poem is held together by two things at the end of every line: a rhyme, and then a word or phrase repeated exactly. That repeated phrase is the form’s signature, and it is why a ghazal can jump from longing to wine to God in five couplets without feeling broken. It is not one argument. It is a set of rooms with the same door.',
+          sections: [
+            {
+              heading: 'The architecture, named',
+              body: 'A ghazal is built from couplets, usually five to fifteen. Every couplet ends with the {{radif}}: a word or short phrase repeated identically. Immediately before the radif comes the {{qafiya}}, the rhyme. In the opening couplet, the {{matla}}, both lines carry the rhyme and the radif; in every couplet after it, only the second line does. The last couplet traditionally names the poet, often in a way that turns the poem back on its maker. That is the whole structure, and it is strict enough that a reader can hear a mistake.',
+            },
+            {
+              heading: 'Where it came from and how it travelled',
+              body: 'The form grew out of Arabic poetry in the seventh and eighth centuries, matured in Persian with Hafiz and Rumi, and became the dominant lyric shape in Urdu, where Mir and Ghalib are the names every reader knows. In the twentieth century it came into English, most deliberately through Agha Shahid Ali, who wrote ghazals in English and insisted on the radif rather than the loose imitation that had been passing for the form. The travel is the interesting part: a form built for one language’s rhymes was carried into a language with different ones, and it survived because the repeated phrase is the load-bearing wall.',
+            },
+            {
+              heading: 'Why the couplets do not have to connect',
+              body: 'In a Western lyric, a jump from a lover to a wine cup to a prayer needs a transition. In a ghazal it does not, because the couplet is the unit and each one is expected to stand alone. That is also why the beloved is so often ambiguous: the same couplet can be read as a person, as the divine, or as both at once, and the tradition treats that ambiguity as an achievement rather than a vagueness. Ghalib’s couplets are quoted individually for exactly this reason. A couplet is a complete thought that happens to have company.',
+            },
+            {
+              heading: 'The one idea',
+              body: 'A ghazal is a sequence of independent couplets held together by a rhyme and a repeated phrase, not by an argument.',
+            },
+            {
+              heading: 'Worked example',
+              body: 'Build one in English and the structure becomes obvious. Choose the radif “again”, so every couplet’s second line ends with that word. Choose a qafiya such as “rain”, “pain”, “chain”. The first couplet must end both lines with the pattern, so line one ends “rain, again” and line two ends “pain, again”. Every later couplet ends only its second line that way. You now have the skeleton of the whole form, and any couplet you write can be about something else entirely, which is the freedom it gives and the demand it makes.',
+            },
+            {
+              heading: 'Common mistake',
+              body: 'People call any love poem in Urdu a ghazal, and then wonder why the strict ones feel repetitive. The repetition is the form. The second mistake is to assume the couplets must connect, so a reader spends the poem looking for a story that was never promised. The third is the loose English “ghazal” that keeps the word and drops the radif, which Agha Shahid Ali objected to in public: a ghazal without the repeated phrase is a set of unrelated couplets with a foreign name.',
+            },
+            {
+              heading: 'Remember it',
+              body: 'Couplets, rhyme, repeated phrase. Three checks: (1) Name the three parts: matla, qafiya, radif. (2) Which line of a later couplet carries the rhyme? (3) Why can two adjacent couplets be about different things?',
+            },
+            {
+              heading: 'Go deeper',
+              body: 'Read a single Ghalib couplet in two different translations and notice how much of the ambiguity each one keeps, which is the fastest way to see what translation can and cannot carry. Then read Agha Shahid Ali’s English ghazals, where the radif is doing audible work, and his essays on the form. For the music, listen to a ghazal sung rather than read: the radif is where the singer returns, and hearing it makes the architecture plain.',
+            },
+            {
+              heading: 'Difficult words',
+              body: '{{radif}}: the repeated phrase. {{qafiya}}: the rhyme before it. {{matla}}: the opening couplet that sets the pattern.',
+            },
+          ],
+          connections: [
+            'The sonnet fixes a length; the ghazal fixes an ending, which is a different way to constrain a poem.',
+            'Urdu and Persian literature are world literature with their own history of translation into English.',
+            'Reading a poem aloud is the test both forms were built for.',
+          ],
+          uncertainty: 'How strictly the form should be kept in English is argued by poets rather than settled by rule, and Ali’s insistence on the radif is a position in that argument rather than the whole tradition. How much of a ghazal’s effect survives translation is the older and larger question.',
+          career: 'Songwriting, translation, literary editing and any work that has to keep a pattern while changing the content all use the same craft.',
+          sources: [
+            { label: 'Encyclopaedia Britannica, “Ghazal” (the form and its Persian and Urdu history)', url: 'https://www.britannica.com/art/ghazal' },
+            { label: 'Wikipedia, “Ghazal” (radif, qafiya and the matla)', url: 'https://en.wikipedia.org/wiki/Ghazal' },
+            { label: 'Wikipedia, “Agha Shahid Ali” (the English ghazal and his insistence on the form)', url: 'https://en.wikipedia.org/wiki/Agha_Shahid_Ali' },
+          ],
+        },
+      ],
+    },
+    {
       id: 'drama-and-movements',
       title: 'Drama and movements',
       intro: 'Two ways of breaking the ordinary: a play that ends in recognition, and a fiction that reports the impossible as weather.',

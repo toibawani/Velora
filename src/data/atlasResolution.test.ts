@@ -172,12 +172,12 @@ describe('resolveAtlasTopic', () => {
 
     // Literature is a field rather than a discipline inside one, so it resolves
     // through the field map. 'Sonnet' opens the lesson written for it and
-    // 'Ghazal' is honestly still unwritten, which is the pair that shows the
+    // 'Haiku' is honestly still unwritten, which is the pair that shows the
     // field now has a curriculum without claiming it is finished.
     expect(at('literature', 'Sonnet')).toEqual({
       kind: 'lesson', subject: 'literature', topicId: 'sonnet', title: 'Sonnet', fieldId: 'literature',
     });
-    expect(at('literature', 'Ghazal').kind).toBe('unwritten');
+    expect(at('literature', 'Haiku').kind).toBe('unwritten');
 
     // The same topic name under the physics discipline stays unwritten. That is
     // what proves the discipline decides the subject rather than the field.
@@ -197,7 +197,7 @@ describe('resolveAtlasTopic', () => {
       kind: 'lesson', subject: 'geography', topicId: 'monsoons', title: 'Monsoons', fieldId: 'geography',
     });
     expect(at('geography', 'Tides').kind).toBe('unwritten');
-    expect(at('literature', 'Ghazal').kind).toBe('unwritten');
+    expect(at('literature', 'Haiku').kind).toBe('unwritten');
     expect(at('political-science', 'Sovereignty').kind).toBe('unwritten');
 
     const unmapped = KNOWLEDGE_FIELDS.flatMap((field) =>
@@ -281,7 +281,7 @@ describe('fieldCoverage', () => {
       return kind === 'lesson' || kind === 'deep-read';
     }).length;
 
-    expect(written).toBe(170);
+    expect(written).toBe(172);
     expect(all.length).toBeGreaterThan(500);
   });
 
@@ -335,11 +335,11 @@ describe('fieldCoverage', () => {
     // Literature is written now: four lessons at the Atlas topics Sonnet,
     // Novel, Tragedy and Magical Realism. The other eighty-eight literature
     // topics still report unwritten.
-    expect(perField.literature.written).toBe(5);
+    expect(perField.literature.written).toBe(7);
     // And the parts still have to add up to the whole, which is what catches a
     // field being added to the map but never counted.
     const summed = Object.values(perField).reduce((total, field) => total + field.written, 0);
-    expect(summed).toBe(170);
+    expect(summed).toBe(172);
   });
 
   test('every written philosophy lesson is reachable from at least one Atlas topic', () => {

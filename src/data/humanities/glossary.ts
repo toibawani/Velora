@@ -107,6 +107,36 @@ const TERMS: GlossaryEntry[] = [
     see: 'quarto',
   },
   {
+    term: 'unity of effect',
+    definition:
+      'Edgar Allan Poe’s rule for short fiction: every sentence should serve one intended impression on the reader. It explains why a story can carry a single feeling at full strength where a novel has to move between several.',
+    see: 'epiphany',
+  },
+  {
+    term: 'epiphany',
+    definition:
+      'The moment of sudden understanding a character reaches, often at the end of a story. James Joyce used the word for the ordinary object that reveals a whole life, and it is now the standard ending for a modern short story.',
+    see: 'unity of effect',
+  },
+  {
+    term: 'radif',
+    definition:
+      'In a ghazal, the word or short phrase repeated at the end of every couplet, after the rhyme. English readers often notice the radif first because it is the one thing translation keeps: in a ghazal with the radif “even the rain”, every couplet ends with those words.',
+    see: 'qafiya',
+  },
+  {
+    term: 'qafiya',
+    definition:
+      'The rhyme that comes immediately before the radif in a ghazal, shared by both lines of the first couplet and by the second line of every couplet after it. The pattern of rhyme then repeated phrase is what makes a ghazal audible.',
+    see: 'radif',
+  },
+  {
+    term: 'matla',
+    definition:
+      'The opening couplet of a ghazal, the one place where both lines carry the rhyme and the radif. It sets the pattern the rest of the poem has to keep, which is why it is often the most quoted couplet in the poem.',
+    see: 'radif',
+  },
+  {
     term: 'magical realism',
     definition:
       'Fiction that reports impossible events in the same flat tone as the weather, and whose characters accept them. The magic is not explained or doubted, which is what separates it from fantasy, where a system of rules is built for it.',
