@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
 import { findLanguage } from '../languages/registry';
-import { loadLanguageProgress, saveLanguageProgress, markLessonComplete, isLessonComplete, saveWord } from '../languages/progress';
+import { loadLanguageProgress, saveLanguageProgress, markLessonComplete, isLessonComplete, saveWord, recordMistake } from '../languages/progress';
 import { speak, speechSupported, availableVoice } from '../languages/audio';
 import AudioButton from '../components/AudioButton';
 import '../styles/Languages.css';
@@ -22,7 +22,9 @@ function ExerciseCard({ exercise, lang }) {
   const checkListen = (id) => {
     setPicked(id);
     setChecked(true);
-    setCorrect(id === exercise.answerId);
+    const ok = id === exercise.answerId;
+    setCorrect(ok);
+    if (!ok) recordMistake(lang.id, { lessonId: exercise.id, type: 'listen_pick', target: exercise.audioText });
   };
 
   const checkBuild = () => {
@@ -31,18 +33,23 @@ function ExerciseCard({ exercise, lang }) {
       built.length === exercise.answerIds.length &&
       built.every((id, i) => id === exercise.answerIds[i]);
     setCorrect(ok);
+    if (!ok) recordMistake(lang.id, { lessonId: exercise.id, type: 'build_sentence', target: exercise.english });
   };
 
   const checkReadAloud = () => {
     setChecked(true);
     const normalized = text.trim().toLowerCase();
-    setCorrect(exercise.acceptedVariants.map((v) => v.toLowerCase()).includes(normalized));
+    const ok = exercise.acceptedVariants.map((v) => v.toLowerCase()).includes(normalized);
+    setCorrect(ok);
+    if (!ok) recordMistake(lang.id, { lessonId: exercise.id, type: 'read_aloud', target: exercise.target });
   };
 
   const checkDialogue = (id) => {
     setPicked(id);
     setChecked(true);
-    setCorrect(id === exercise.answerId);
+    const ok = id === exercise.answerId;
+    setCorrect(ok);
+    if (!ok) recordMistake(lang.id, { lessonId: exercise.id, type: 'dialogue_complete', target: exercise.context });
   };
 
   const showTranslit = translitVisible('always');
@@ -289,7 +296,9 @@ function StepLesson({ lang, langId, lessonId, lesson, showTranslit, onBack }) {
   const checkPick = (id, answerId, explanation) => {
     setPicked(id);
     setChecked(true);
-    setCorrect(id === answerId);
+    const ok = id === answerId;
+    setCorrect(ok);
+    if (!ok) recordMistake(langId, { lessonId, type: current.type, target: current.target || current.prompt });
   };
 
   const renderStep = () => {
@@ -337,7 +346,7 @@ function StepLesson({ lang, langId, lessonId, lesson, showTranslit, onBack }) {
             <AudioButton text={current.target} locale={lang.speechLocale} audioPath={current.audioPath} audioUrl={current.audioUrl} />
             <div className="lang-row">
               <input type="text" value={text} onChange={(e) => setText(e.target.value)} placeholder="Type what you heard" />
-              <button type="button" onClick={() => { setChecked(true); const n = text.trim().toLowerCase(); setCorrect((current.acceptedVariants || [current.target]).map((v) => v.toLowerCase()).includes(n)); }} disabled={checked || !text.trim()}>Check</button>
+              <button type="button" onClick={() => { setChecked(true); const n = text.trim().toLowerCase(); const ok = (current.acceptedVariants || [current.target]).map((v) => v.toLowerCase()).includes(n); setCorrect(ok); if (!ok) recordMistake(langId, { lessonId, type: 'say', target: current.target }); }} disabled={checked || !text.trim()}>Check</button>
             </div>
             {checked && (
               <p className={`lang-feedback ${correct ? 'ok' : 'no'}`}>{correct ? 'Yes — ' : 'Close. Here is how it works — '}{current.explanation || ''}</p>
@@ -366,7 +375,7 @@ function StepLesson({ lang, langId, lessonId, lesson, showTranslit, onBack }) {
             {!checked && (
               <div className="lang-row">
                 <button type="button" onClick={() => setBuilt([])}>Clear</button>
-                <button type="button" onClick={() => { setChecked(true); const ok = built.length === (current.answerIds || []).length && built.every((id, i) => id === current.answerIds[i]); setCorrect(ok); }} disabled={built.length === 0}>Check</button>
+                <button type="button" onClick={() => { setChecked(true); const ok = built.length === (current.answerIds || []).length && built.every((id, i) => id === current.answerIds[i]); setCorrect(ok); if (!ok) recordMistake(langId, { lessonId, type: 'build', target: current.prompt }); }} disabled={built.length === 0}>Check</button>
               </div>
             )}
             {checked && (

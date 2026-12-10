@@ -39,7 +39,7 @@ export function saveWord(langId, word) {
   const current = loadLanguageProgress(langId);
   const exists = current.savedWords.some((item) => item.word === word.word);
   if (!exists) {
-    current.savedWords = [...current.savedWords, { ...word, savedAt: Date.now() }];
+    current.savedWords = [...current.savedWords, { ...word, savedAt: Date.now(), status: 'new', reviews: 0 }];
   }
   saveLanguageProgress(langId, { savedWords: current.savedWords });
   return current.savedWords;
