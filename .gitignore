@@ -42,3 +42,4 @@ audit-artifacts/
 
 # live eval results (may contain model output)
 evals-minds-results.json
+evals/results/
