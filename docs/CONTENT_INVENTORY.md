@@ -18,23 +18,23 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Disciplines | 34 |
 | Atlas topics | 572 |
 | Topics that open a read | 173 (30%) |
-| Lessons | 138 (108 done to the bar) |
-| Concept entries | 35 (31 done to the bar) |
-| Written but below the bar | 34 |
+| Lessons | 138 (116 done to the bar) |
+| Concept entries | 35 (35 done to the bar) |
+| Written but below the bar | 22 |
 | Empty (no read) | 399 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 3 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 471 / 471 |
+| Inline glossary links, resolved / total | 488 / 491 |
 
 ## By field
 
 | Field | topics | lessons (done) | entries (done) | thin | empty | avg words | median | sourced | linked | sim/game |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Science | 188 | 95 (65) | 12 (9) | 33 | 81 | 608 | 702 | 107 | 74 | 8 |
-| Philosophy | 88 | 15 (15) | 11 (10) | 1 | 62 | 800 | 702 | 26 | 26 | 0 |
+| Science | 188 | 95 (73) | 12 (12) | 22 | 81 | 616 | 704 | 107 | 85 | 8 |
+| Philosophy | 88 | 15 (15) | 11 (11) | 0 | 62 | 801 | 702 | 26 | 26 | 0 |
 | History | 78 | 7 (7) | 12 (12) | 0 | 59 | 736 | 320 | 19 | 19 | 0 |
 | Political Science | 71 | 7 (7) | 0 (0) | 0 | 64 | 774 | 773 | 7 | 7 | 0 |
 | Geography | 55 | 7 (7) | 0 (0) | 0 | 48 | 754 | 746 | 7 | 7 | 0 |
@@ -73,9 +73,9 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Geography / Physical Geography | 20 | 6 (6) | 0 (0) | 0 | 14 | 752 | 746 | 6 | 6 | 0 |
 | History / Ancient History | 11 | 4 (4) | 3 (3) | 0 | 4 | 1082 | 1431 | 7 | 7 | 0 |
 | History / Early Modern History | 7 | 2 (2) | 5 (5) | 0 | 0 | 547 | 302 | 7 | 7 | 0 |
-| Science / Biology | 43 | 9 (1) | 0 (0) | 8 | 34 | 616 | 629 | 9 | 1 | 0 |
-| Science / Computer Science | 19 | 0 (0) | 11 (8) | 3 | 8 | 377 | 387 | 11 | 8 | 0 |
-| Philosophy / Branches | 37 | 13 (13) | 10 (9) | 1 | 14 | 831 | 702 | 23 | 23 | 0 |
+| Science / Biology | 43 | 9 (9) | 0 (0) | 0 | 34 | 712 | 706 | 9 | 9 | 0 |
+| Science / Computer Science | 19 | 0 (0) | 11 (11) | 0 | 8 | 378 | 388 | 11 | 11 | 0 |
+| Philosophy / Branches | 37 | 13 (13) | 10 (10) | 0 | 14 | 832 | 702 | 23 | 23 | 0 |
 | Science / Chemistry | 32 | 32 (10) | 0 (0) | 22 | 0 | 454 | 511 | 32 | 10 | 0 |
 | Science / Physics | 55 | 44 (44) | 1 (1) | 0 | 10 | 750 | 732 | 45 | 45 | 8 |
 
@@ -127,7 +127,7 @@ Every topic that opens a read, with its measured length. 173 rows.
 | Philosophy / Branches | Epistemology | lesson | 718 | 7 | 4 | 3 | 1 | done |
 | Philosophy / Branches | Ethics | lesson | 703 | 7 | 4 | 3 | 0 | done |
 | Philosophy / Branches | Ethics | lesson | 703 | 7 | 4 | 3 | 0 | done |
-| Philosophy / Branches | Existence | deep-read | 228 | 4 | 1 | 1 | 0 | thin |
+| Philosophy / Branches | Existence | deep-read | 253 | 4 | 1 | 1 | 0 | done |
 | Philosophy / Philosophical Traditions | Existentialism | lesson | 700 | 7 | 3 | 2 | 0 | done |
 | Philosophy / Branches | Free Will | deep-read | 441 | 4 | 1 | 5 | 0 | done |
 | Philosophy / Branches | Identity | deep-read | 473 | 4 | 1 | 1 | 0 | done |
@@ -152,7 +152,7 @@ Every topic that opens a read, with its measured length. 173 rows.
 | Political Science / Political Theory | Feminism | lesson | 826 | 7 | 3 | 6 | 0 | done |
 | Political Science / Political Theory | State | lesson | 756 | 7 | 3 | 6 | 1 | done |
 | Science / Computer Science | Algorithms & Data Structures | deep-read | 356 | 4 | 1 | 2 | 0 | done |
-| Science / Computer Science | Artificial Intelligence | deep-read | 382 | 4 | 1 | 0 | 0 | thin |
+| Science / Computer Science | Artificial Intelligence | deep-read | 388 | 4 | 1 | 1 | 0 | done |
 | Science / Space Science | Astrobiology | lesson | 704 | 7 | 3 | 2 | 1 | done |
 | Science / Physics | Astrophysics | lesson | 701 | 7 | 3 | 2 | 0 | done |
 | Science / Physics | Atomic Physics | lesson | 875 | 7 | 4 | 2 | 2 | done |
@@ -160,9 +160,9 @@ Every topic that opens a read, with its measured length. 173 rows.
 | Science / Chemistry | Biomolecules | lesson | 774 | 7 | 2 | 2 | 2 | done |
 | Science / Physics | Biophysics | lesson | 707 | 7 | 3 | 2 | 4 | done |
 | Science / Chemistry | Carbohydrates | lesson | 771 | 7 | 2 | 2 | 1 | done |
-| Science / Biology | Cell Division | lesson | 629 | 5 | 4 | 0 | 2 | thin |
-| Science / Biology | Cell Signaling | lesson | 638 | 5 | 3 | 0 | 0 | thin |
-| Science / Biology | Cell Structure | lesson | 656 | 5 | 3 | 0 | 1 | thin |
+| Science / Biology | Cell Division | lesson | 706 | 7 | 4 | 2 | 4 | done |
+| Science / Biology | Cell Signaling | lesson | 710 | 7 | 3 | 2 | 0 | done |
+| Science / Biology | Cell Structure | lesson | 731 | 7 | 3 | 2 | 2 | done |
 | Science / Chemistry | Chemical Analysis | lesson | 813 | 7 | 2 | 2 | 4 | done |
 | Science / Chemistry | Chemical Bonding | lesson | 712 | 8 | 4 | 2 | 6 | done |
 | Science / Chemistry | Chemical Equilibrium | lesson | 519 | 5 | 3 | 0 | 2 | thin |
@@ -171,7 +171,7 @@ Every topic that opens a read, with its measured length. 173 rows.
 | Science / Earth & Environmental Science | Climate Change | lesson | 705 | 7 | 3 | 2 | 3 | done |
 | Science / Chemistry | Computational Chemistry | lesson | 855 | 7 | 3 | 4 | 5 | done |
 | Science / Computer Science | Computer Architecture | deep-read | 399 | 4 | 1 | 2 | 1 | done |
-| Science / Computer Science | Computer Networks | deep-read | 344 | 4 | 1 | 0 | 0 | thin |
+| Science / Computer Science | Computer Networks | deep-read | 347 | 4 | 1 | 1 | 0 | done |
 | Science / Chemistry | Coordination Chemistry | lesson | 188 | 1 | 2 | 0 | 1 | thin |
 | Science / Physics | Cosmology | lesson | 707 | 7 | 3 | 2 | 1 | done |
 | Science / Physics | Crystals | lesson | 702 | 7 | 3 | 2 | 2 | done |
@@ -179,10 +179,10 @@ Every topic that opens a read, with its measured length. 173 rows.
 | Science / Computer Science | Cybersecurity | deep-read | 412 | 4 | 1 | 3 | 1 | done |
 | Science / Space Science | Dark Matter | lesson | 701 | 7 | 3 | 2 | 0 | done |
 | Science / Computer Science | Databases | deep-read | 337 | 4 | 1 | 2 | 0 | done |
-| Science / Computer Science | Deep Learning | deep-read | 389 | 4 | 1 | 0 | 0 | thin |
+| Science / Computer Science | Deep Learning | deep-read | 391 | 4 | 1 | 1 | 0 | done |
 | Science / Physics | Diffraction | lesson | 732 | 8 | 4 | 2 | 1 | done |
 | Science / Computer Science | Distributed Systems | deep-read | 341 | 4 | 1 | 1 | 0 | done |
-| Science / Biology | DNA | lesson | 660 | 5 | 4 | 0 | 1 | thin |
+| Science / Biology | DNA | lesson | 725 | 7 | 4 | 2 | 2 | done |
 | Science / Chemistry | DNA & RNA | lesson | 179 | 1 | 2 | 0 | 0 | thin |
 | Science / Earth & Environmental Science | Earthquakes | lesson | 700 | 7 | 3 | 2 | 2 | done |
 | Science / Physics | Electric Charge | lesson | 778 | 7 | 3 | 2 | 0 | done |
@@ -197,7 +197,7 @@ Every topic that opens a read, with its measured length. 173 rows.
 | Science / Physics | Force | lesson | 754 | 7 | 3 | 2 | 1 | done |
 | Science / Chemistry | Functional Groups | lesson | 220 | 1 | 2 | 0 | 1 | thin |
 | Science / Space Science | Galaxies | lesson | 701 | 7 | 3 | 2 | 0 | done |
-| Science / Biology | Gene Expression | lesson | 623 | 5 | 3 | 0 | 2 | thin |
+| Science / Biology | Gene Expression | lesson | 700 | 7 | 3 | 2 | 3 | done |
 | Science / Physics | Gravitation | lesson | 732 | 7 | 3 | 3 | 1 | done |
 | Science / Physics | Heat | lesson | 876 | 7 | 3 | 5 | 0 | done |
 | Science / Physics | Heat Engines | lesson | 870 | 7 | 3 | 3 | 2 | done |
@@ -224,7 +224,7 @@ Every topic that opens a read, with its measured length. 173 rows.
 | Science / Chemistry | Non-metals | lesson | 218 | 1 | 2 | 0 | 0 | thin |
 | Science / Chemistry | Nuclear Chemistry | lesson | 182 | 1 | 2 | 0 | 2 | thin |
 | Science / Physics | Nuclear Physics | lesson | 715 | 8 | 4 | 3 | 2 | done |
-| Science / Biology | Organelles | lesson | 568 | 5 | 3 | 0 | 2 | thin |
+| Science / Biology | Organelles | lesson | 703 | 7 | 3 | 2 | 3 | done |
 | Science / Physics | Oscillations | lesson | 770 | 7 | 3 | 2 | 0 | done |
 | Science / Physics | Particle Physics | lesson | 801 | 7 | 4 | 2 | 0 | done |
 | Science / Chemistry | Periodic Table | lesson | 221 | 1 | 2 | 0 | 2 | thin |
@@ -233,7 +233,7 @@ Every topic that opens a read, with its measured length. 173 rows.
 | Science / Physics | Polarization | lesson | 716 | 8 | 3 | 2 | 0 | done |
 | Science / Chemistry | Polymers | lesson | 225 | 1 | 2 | 0 | 0 | thin |
 | Science / Computer Science | Programming | deep-read | 402 | 4 | 1 | 2 | 0 | done |
-| Science / Biology | Protein Synthesis | lesson | 466 | 1 | 4 | 0 | 0 | thin |
+| Science / Biology | Protein Synthesis | lesson | 702 | 7 | 4 | 2 | 2 | done |
 | Science / Chemistry | Proteins | lesson | 189 | 1 | 2 | 0 | 3 | thin |
 | Science / Physics | Quantum Computing | deep-read | 402 | 4 | 1 | 3 | 1 | done |
 | Science / Computer Science | Quantum Computing | deep-read | 402 | 4 | 1 | 3 | 1 | done |
@@ -243,7 +243,7 @@ Every topic that opens a read, with its measured length. 173 rows.
 | Science / Physics | Reflection | lesson | 852 | 7 | 3 | 2 | 0 | done |
 | Science / Physics | Refraction | lesson | 849 | 7 | 4 | 3 | 0 | done |
 | Science / Physics | Resonance | lesson | 707 | 8 | 4 | 2 | 0 | done |
-| Science / Biology | RNA | lesson | 577 | 5 | 3 | 0 | 1 | thin |
+| Science / Biology | RNA | lesson | 704 | 7 | 3 | 3 | 2 | done |
 | Science / Physics | Rotational Motion | lesson | 777 | 7 | 4 | 2 | 2 | done |
 | Science / Physics | Solids | lesson | 708 | 7 | 3 | 2 | 2 | done |
 | Science / Chemistry | Solutions | lesson | 549 | 5 | 3 | 0 | 3 | thin |
@@ -276,30 +276,30 @@ Every topic that opens a read, with its measured length. 173 rows.
 - Functional Groups (Science / Chemistry): 220 words, 1 parts, 2 sources, 0 links
 - Periodic Table (Science / Chemistry): 221 words, 1 parts, 2 sources, 0 links
 - Polymers (Science / Chemistry): 225 words, 1 parts, 2 sources, 0 links
-- Existence (Philosophy / Branches): 228 words, 4 parts, 1 sources, 1 links
 - Hydrocarbons (Science / Chemistry): 233 words, 1 parts, 2 sources, 0 links
-- Computer Networks (Science / Computer Science): 344 words, 4 parts, 1 sources, 0 links
-- Artificial Intelligence (Science / Computer Science): 382 words, 4 parts, 1 sources, 0 links
-- Deep Learning (Science / Computer Science): 389 words, 4 parts, 1 sources, 0 links
+- Atomic Structure (Science / Chemistry): 511 words, 5 parts, 3 sources, 0 links
+- Chemical Equilibrium (Science / Chemistry): 519 words, 5 parts, 3 sources, 0 links
+- Electrochemistry (Science / Chemistry): 537 words, 5 parts, 3 sources, 0 links
+- Chemical Kinetics (Science / Chemistry): 549 words, 5 parts, 3 sources, 0 links
 
 ## Reads that name a dictionary term but link to no entry
 
 The dictionary has entries for these words, and the read mentions them without a link.
 
 - Atomic Structure: Probability
-- Cell Division: Mitosis, Meiosis
-- Cell Structure: Limit
 - Chemical Equilibrium: Concentration, Logarithm
 - Chemical Kinetics: Activation Energy, Concentration, Enzymes
 - Coordination Chemistry: Catalysis
-- DNA: Function
 - Electrochemistry: Mole, Zero
 - Enzymes: Activation Energy, Concentration, Enzymes
 - Functional Groups: Function
-- Gene Expression: Epigenetics, Enzymes
 - Metals: Electrolysis
 - Minerals: Concentration
 - Nuclear Chemistry: Radioactivity, Isotopes
-- Organelles: Enzymes, Photosynthesis
+- Periodic Table: Electronegativity, Valence Electrons
+- Proteins: Catalysis, Enzymes, Function
+- Solutions: Entropy, Mole, Osmosis
+- Spectroscopy: Concentration
+- Thermodynamics: Entropy, Mole, Enthalpy
 
 Measured from src/data + src/minds + src/games by `scripts/inventory.js`. No counts are typed by hand.
