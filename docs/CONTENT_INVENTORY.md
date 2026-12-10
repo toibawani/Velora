@@ -17,17 +17,17 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 6 |
 | Disciplines | 34 |
 | Atlas topics | 572 |
-| Topics that open a read | 302 (53%) |
-| Lessons | 267 (267 done to the bar) |
+| Topics that open a read | 366 (64%) |
+| Lessons | 331 (331 done to the bar) |
 | Concept entries | 35 (35 done to the bar) |
 | Written but below the bar | 0 |
-| Empty (no read) | 270 |
+| Empty (no read) | 206 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 3 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 808 / 811 |
+| Inline glossary links, resolved / total | 936 / 939 |
 
 ## By field
 
@@ -36,7 +36,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Science | 188 | 103 (103) | 12 (12) | 0 | 73 | 861 | 754 | 115 | 115 | 8 |
 | Philosophy | 88 | 77 (77) | 11 (11) | 0 | 0 | 1168 | 1320 | 88 | 88 | 0 |
 | History | 78 | 66 (66) | 12 (12) | 0 | 0 | 1182 | 1326 | 78 | 78 | 0 |
-| Political Science | 71 | 7 (7) | 0 (0) | 0 | 64 | 774 | 773 | 7 | 7 | 0 |
+| Political Science | 71 | 71 (71) | 0 (0) | 0 | 0 | 1698 | 1801 | 71 | 71 | 0 |
 | Geography | 55 | 7 (7) | 0 (0) | 0 | 48 | 754 | 746 | 7 | 7 | 0 |
 | Literature | 92 | 7 (7) | 0 (0) | 0 | 85 | 739 | 739 | 7 | 7 | 0 |
 
@@ -44,21 +44,15 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 | Discipline | topics | lessons (done) | entries (done) | thin | empty | avg words | median | sourced | linked | sim/game |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Political Science / Comparative Politics | 7 | 0 (0) | 0 (0) | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
-| Political Science / Indian Politics | 14 | 0 (0) | 0 (0) | 0 | 14 | 0 | 0 | 0 | 0 | 0 |
-| Political Science / Public Administration & Policy | 8 | 0 (0) | 0 (0) | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
 | Geography / Economic Geography | 8 | 0 (0) | 0 (0) | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
 | Geography / Regional Geography | 12 | 0 (0) | 0 (0) | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
 | Geography / Geospatial Science | 6 | 0 (0) | 0 (0) | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | Literature / World Literature | 12 | 0 (0) | 0 (0) | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
 | Literature / Indian Literature | 12 | 0 (0) | 0 (0) | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
 | Literature / Literary Analysis | 13 | 0 (0) | 0 (0) | 0 | 13 | 0 | 0 | 0 | 0 | 0 |
-| Political Science / International Relations | 13 | 1 (1) | 0 (0) | 0 | 12 | 773 | 773 | 1 | 1 | 0 |
 | Geography / Human Geography | 9 | 1 (1) | 0 (0) | 0 | 8 | 762 | 762 | 1 | 1 | 0 |
 | Literature / Literary Movements | 15 | 1 (1) | 0 (0) | 0 | 14 | 739 | 739 | 1 | 1 | 0 |
 | Literature / Major Authors | 18 | 1 (1) | 0 (0) | 0 | 17 | 758 | 758 | 1 | 1 | 0 |
-| Political Science / Political Theory | 19 | 3 (3) | 0 (0) | 0 | 16 | 774 | 756 | 3 | 3 | 0 |
-| Political Science / Political Institutions | 10 | 3 (3) | 0 (0) | 0 | 7 | 775 | 790 | 3 | 3 | 0 |
 | Science / Earth & Environmental Science | 16 | 4 (4) | 0 (0) | 0 | 12 | 703 | 704 | 4 | 4 | 0 |
 | Literature / Literary Forms | 22 | 5 (5) | 0 (0) | 0 | 17 | 735 | 726 | 5 | 5 | 0 |
 | Science / Space Science | 23 | 6 (6) | 0 (0) | 0 | 17 | 709 | 704 | 6 | 6 | 0 |
@@ -66,13 +60,19 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | History / Regional History | 6 | 6 (6) | 0 (0) | 0 | 0 | 1327 | 1326 | 6 | 6 | 0 |
 | Geography / Physical Geography | 20 | 6 (6) | 0 (0) | 0 | 14 | 752 | 746 | 6 | 6 | 0 |
 | History / Early Modern History | 7 | 2 (2) | 5 (5) | 0 | 0 | 547 | 302 | 7 | 7 | 0 |
+| Political Science / Comparative Politics | 7 | 7 (7) | 0 (0) | 0 | 0 | 1802 | 1801 | 7 | 7 | 0 |
+| Political Science / Public Administration & Policy | 8 | 8 (8) | 0 (0) | 0 | 0 | 1800 | 1801 | 8 | 8 | 0 |
 | Science / Biology | 43 | 9 (9) | 0 (0) | 0 | 34 | 721 | 715 | 9 | 9 | 0 |
 | History / Medieval History | 10 | 10 (10) | 0 (0) | 0 | 0 | 1327 | 1326 | 10 | 10 | 0 |
 | History / History Themes | 10 | 10 (10) | 0 (0) | 0 | 0 | 1328 | 1326 | 10 | 10 | 0 |
+| Political Science / Political Institutions | 10 | 10 (10) | 0 (0) | 0 | 0 | 1491 | 1796 | 10 | 10 | 0 |
 | Science / Computer Science | 19 | 0 (0) | 11 (11) | 0 | 8 | 378 | 388 | 11 | 11 | 0 |
 | History / Ancient History | 11 | 8 (8) | 3 (3) | 0 | 0 | 1171 | 1326 | 11 | 11 | 0 |
 | History / Modern History | 12 | 8 (8) | 4 (4) | 0 | 0 | 978 | 1321 | 12 | 12 | 0 |
+| Political Science / International Relations | 13 | 13 (13) | 0 (0) | 0 | 0 | 1722 | 1801 | 13 | 13 | 0 |
+| Political Science / Indian Politics | 14 | 14 (14) | 0 (0) | 0 | 0 | 1802 | 1801 | 14 | 14 | 0 |
 | History / Indian History | 16 | 16 (16) | 0 (0) | 0 | 0 | 1332 | 1326 | 16 | 16 | 0 |
+| Political Science / Political Theory | 19 | 19 (19) | 0 (0) | 0 | 0 | 1635 | 1796 | 19 | 19 | 0 |
 | Philosophy / Philosophical Traditions | 25 | 24 (24) | 1 (1) | 0 | 0 | 1231 | 1320 | 25 | 25 | 0 |
 | Philosophy / Major Philosophers | 26 | 26 (26) | 0 (0) | 0 | 0 | 1321 | 1320 | 26 | 26 | 0 |
 | Science / Chemistry | 32 | 32 (32) | 0 (0) | 0 | 0 | 1157 | 957 | 32 | 32 | 0 |
@@ -81,7 +81,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 302 rows.
+Every topic that opens a read, with its measured length. 366 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -265,13 +265,77 @@ Every topic that opens a read, with its measured length. 302 rows.
 | Philosophy / Philosophical Traditions | Taoism | lesson | 1320 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Time | lesson | 1320 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Major Philosophers | Wittgenstein | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Theory | Anarchism | lesson | 1796 | 8 | 2 | 2 | 0 | done |
+| Political Science / Comparative Politics | Authoritarian Systems | lesson | 1801 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Theory | Authority | lesson | 1796 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Institutions | Bureaucracy | lesson | 1796 | 8 | 2 | 2 | 0 | done |
+| Political Science / Indian Politics | Centre-State Relations | lesson | 1801 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Theory | Citizenship | lesson | 1796 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Theory | Conservatism | lesson | 1796 | 8 | 2 | 2 | 0 | done |
 | Political Science / Political Institutions | Constitution | lesson | 790 | 7 | 3 | 10 | 3 | done |
+| Political Science / Public Administration & Policy | Corruption & Accountability | lesson | 1806 | 8 | 2 | 2 | 0 | done |
+| Political Science / Comparative Politics | Democracies | lesson | 1796 | 8 | 2 | 2 | 0 | done |
 | Political Science / Political Theory | Democracy | lesson | 740 | 7 | 3 | 8 | 1 | done |
+| Political Science / Public Administration & Policy | Development | lesson | 1796 | 8 | 2 | 2 | 0 | done |
 | Political Science / International Relations | Diplomacy | lesson | 773 | 7 | 3 | 6 | 0 | done |
+| Political Science / Indian Politics | Directive Principles | lesson | 1801 | 8 | 2 | 2 | 0 | done |
+| Political Science / Indian Politics | Election Commission | lesson | 1801 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Institutions | Elections | lesson | 1796 | 8 | 2 | 2 | 0 | done |
 | Political Science / Political Institutions | Electoral Systems | lesson | 799 | 7 | 3 | 10 | 4 | done |
+| Political Science / Political Theory | Equality | lesson | 1796 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Institutions | Executive | lesson | 1796 | 8 | 2 | 2 | 0 | done |
+| Political Science / Comparative Politics | Federal Systems | lesson | 1801 | 8 | 2 | 2 | 0 | done |
 | Political Science / Political Institutions | Federalism | lesson | 735 | 7 | 3 | 6 | 2 | done |
 | Political Science / Political Theory | Feminism | lesson | 826 | 7 | 3 | 6 | 0 | done |
+| Political Science / International Relations | Foreign Policy | lesson | 1801 | 8 | 2 | 2 | 0 | done |
+| Political Science / Indian Politics | Fundamental Rights | lesson | 1801 | 8 | 2 | 2 | 0 | done |
+| Political Science / International Relations | Geopolitics | lesson | 1796 | 8 | 2 | 2 | 0 | done |
+| Political Science / International Relations | Globalization | lesson | 1796 | 8 | 2 | 2 | 0 | done |
+| Political Science / Public Administration & Policy | Governance | lesson | 1796 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Theory | Government | lesson | 1796 | 8 | 2 | 2 | 0 | done |
+| Political Science / Indian Politics | High Courts | lesson | 1801 | 8 | 2 | 2 | 0 | done |
+| Political Science / International Relations | Human Rights | lesson | 1801 | 8 | 2 | 2 | 0 | done |
+| Political Science / Indian Politics | Indian Constitution | lesson | 1801 | 8 | 2 | 2 | 0 | done |
+| Political Science / International Relations | International Law | lesson | 1801 | 8 | 2 | 2 | 0 | done |
+| Political Science / International Relations | International Organizations | lesson | 1801 | 8 | 2 | 2 | 0 | done |
+| Political Science / International Relations | International Security | lesson | 1801 | 8 | 2 | 2 | 0 | done |
+| Political Science / International Relations | International Trade | lesson | 1801 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Institutions | Judiciary | lesson | 1796 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Theory | Justice | lesson | 1796 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Institutions | Legislature | lesson | 1796 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Theory | Liberalism | lesson | 1796 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Theory | Liberty | lesson | 1796 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Institutions | Local Government | lesson | 1801 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Theory | Marxism | lesson | 1796 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Theory | Nationalism | lesson | 1796 | 8 | 2 | 2 | 0 | done |
+| Political Science / International Relations | Nuclear Politics | lesson | 1801 | 8 | 2 | 2 | 0 | done |
+| Political Science / Indian Politics | Panchayati Raj | lesson | 1801 | 8 | 2 | 2 | 0 | done |
+| Political Science / Indian Politics | Parliament | lesson | 1796 | 8 | 2 | 2 | 0 | done |
+| Political Science / Comparative Politics | Parliamentary Systems | lesson | 1801 | 8 | 2 | 2 | 0 | done |
+| Political Science / Public Administration & Policy | Policy Analysis | lesson | 1801 | 8 | 2 | 2 | 0 | done |
+| Political Science / Comparative Politics | Political Institutions Across Countries | lesson | 1811 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Institutions | Political Parties | lesson | 1801 | 8 | 2 | 2 | 0 | done |
+| Political Science / Indian Politics | Political Parties | lesson | 1801 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Theory | Power | lesson | 1796 | 8 | 2 | 2 | 0 | done |
+| Political Science / Indian Politics | President | lesson | 1796 | 8 | 2 | 2 | 0 | done |
+| Political Science / Comparative Politics | Presidential Systems | lesson | 1801 | 8 | 2 | 2 | 0 | done |
+| Political Science / Indian Politics | Prime Minister & Council of Ministers | lesson | 1821 | 8 | 2 | 2 | 0 | done |
+| Political Science / Public Administration & Policy | Public Administration | lesson | 1801 | 8 | 2 | 2 | 0 | done |
+| Political Science / Public Administration & Policy | Public Finance | lesson | 1801 | 8 | 2 | 2 | 0 | done |
+| Political Science / Indian Politics | Public Policy | lesson | 1801 | 8 | 2 | 2 | 0 | done |
+| Political Science / Public Administration & Policy | Public Policy | lesson | 1801 | 8 | 2 | 2 | 0 | done |
+| Political Science / International Relations | Regional Organizations | lesson | 1801 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Theory | Rights | lesson | 1796 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Theory | Secularism | lesson | 1796 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Theory | Socialism | lesson | 1796 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Theory | Sovereignty | lesson | 1796 | 8 | 2 | 2 | 0 | done |
 | Political Science / Political Theory | State | lesson | 756 | 7 | 3 | 6 | 1 | done |
+| Political Science / Indian Politics | State Governments | lesson | 1801 | 8 | 2 | 2 | 0 | done |
+| Political Science / Indian Politics | Supreme Court | lesson | 1801 | 8 | 2 | 2 | 0 | done |
+| Political Science / Comparative Politics | Unitary Systems | lesson | 1801 | 8 | 2 | 2 | 0 | done |
+| Political Science / International Relations | United Nations | lesson | 1801 | 8 | 2 | 2 | 0 | done |
+| Political Science / International Relations | War & Peace | lesson | 1806 | 8 | 2 | 2 | 0 | done |
+| Political Science / Public Administration & Policy | Welfare State | lesson | 1801 | 8 | 2 | 2 | 0 | done |
 | Science / Computer Science | Algorithms & Data Structures | deep-read | 356 | 4 | 1 | 2 | 0 | done |
 | Science / Computer Science | Artificial Intelligence | deep-read | 388 | 4 | 1 | 1 | 0 | done |
 | Science / Space Science | Astrobiology | lesson | 704 | 7 | 3 | 2 | 1 | done |
