@@ -186,17 +186,28 @@ describe('resolveAtlasTopic', () => {
     ).toBe('unwritten');
   });
 
-  test('distinguishes a field with no curriculum from a topic with no lesson', () => {
-    // These are different failures and the UI says different things about them.
-    expect(at('geography', 'Monsoons').kind).toBe('unmapped-field');
-    // Literature and Political Science used to be examples here. Both now have
-    // curricula, so both moved to the test above and this one keeps only the
-    // field that still has nothing written behind it at all.
+  test('every field now resolves, and an unwritten topic still says so', () => {
+    // This test used to assert the opposite: three fields had no curriculum,
+    // and 'unmapped-field' was the honest answer for every tap in them. All
+    // three now have writing, so the check flips to the condition that
+    // matters today - no field falls through to the unmapped branch - while a
+    // topic inside a written field that has no lesson still reports itself as
+    // unwritten rather than borrowing a neighbour's content.
+    expect(at('geography', 'Monsoons')).toEqual({
+      kind: 'lesson', subject: 'geography', topicId: 'monsoons', title: 'Monsoons', fieldId: 'geography',
+    });
+    expect(at('geography', 'Tides').kind).toBe('unwritten');
     expect(at('literature', 'Shakespeare').kind).toBe('unwritten');
     expect(at('political-science', 'Sovereignty').kind).toBe('unwritten');
-    expect(at('political-science', 'State')).toEqual({
-      kind: 'lesson', subject: 'political-science', topicId: 'state', title: 'State', fieldId: 'political-science',
-    });
+
+    const unmapped = KNOWLEDGE_FIELDS.flatMap((field) =>
+      field.disciplines.flatMap((discipline) =>
+        discipline.modules.flatMap((moduleItem) =>
+          moduleItem.topics.map((topic) => at(field.id, discipline.id, topic).kind)
+        )
+      )
+    ).filter((kind) => kind === 'unmapped-field');
+    expect(unmapped).toEqual([]);
   });
 
   test('no topic in the whole atlas resolves to nothing at all', () => {
@@ -210,7 +221,7 @@ describe('resolveAtlasTopic', () => {
         });
       });
     });
-    expect(Array.from(kinds).sort()).toEqual(['deep-read', 'lesson', 'unmapped-field', 'unwritten']);
+    expect(Array.from(kinds).sort()).toEqual(['deep-read', 'lesson', 'unwritten']);
   });
 });
 
@@ -270,7 +281,7 @@ describe('fieldCoverage', () => {
       return kind === 'lesson' || kind === 'deep-read';
     }).length;
 
-    expect(written).toBe(163);
+    expect(written).toBe(165);
     expect(all.length).toBeGreaterThan(500);
   });
 
@@ -320,7 +331,7 @@ describe('fieldCoverage', () => {
     // The three fields with no curriculum must still report as unwritten rather
     // than quietly counting as written, and their totals still have to sum.
     expect(perField['political-science'].written).toBe(4);
-    expect(perField.geography.written).toBe(0);
+    expect(perField.geography.written).toBe(2);
     // Literature is written now: four lessons at the Atlas topics Sonnet,
     // Novel, Tragedy and Magical Realism. The other eighty-eight literature
     // topics still report unwritten.
@@ -328,7 +339,7 @@ describe('fieldCoverage', () => {
     // And the parts still have to add up to the whole, which is what catches a
     // field being added to the map but never counted.
     const summed = Object.values(perField).reduce((total, field) => total + field.written, 0);
-    expect(summed).toBe(163);
+    expect(summed).toBe(165);
   });
 
   test('every written philosophy lesson is reachable from at least one Atlas topic', () => {

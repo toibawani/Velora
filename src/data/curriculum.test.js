@@ -2,7 +2,7 @@ import { CURRICULUM, getTopic } from './curriculum';
 
 describe('VELORA curriculum', () => {
   test('contains the core subjects and requested topics', () => {
-    expect(Object.keys(CURRICULUM)).toEqual(['physics', 'philosophy', 'history', 'chemistry', 'biology', 'literature', 'political-science']);
+    expect(Object.keys(CURRICULUM)).toEqual(['physics', 'philosophy', 'history', 'chemistry', 'biology', 'literature', 'political-science', 'geography']);
     expect(getTopic('physics', 'black-holes').title).toBe('Black Holes');
     expect(getTopic('philosophy', 'stoicism').title).toBe('Stoicism');
     expect(getTopic('history', 'renaissance').title).toBe('The Renaissance');
@@ -13,6 +13,8 @@ describe('VELORA curriculum', () => {
     expect(getTopic('literature', 'novel').title).toBe('Novel');
     expect(getTopic('political-science', 'state').title).toBe('State');
     expect(getTopic('political-science', 'democracy').title).toBe('Democracy');
+    expect(getTopic('geography', 'rivers').title).toBe('Rivers');
+    expect(getTopic('geography', 'monsoons').title).toBe('Monsoons');
   });
 
   // A lesson that cannot say what it was checked against is asking to be
