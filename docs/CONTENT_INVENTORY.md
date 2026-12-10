@@ -217,7 +217,7 @@ Every topic that opens a read, with its measured length. 152 rows.
 | Science / Physics | Quantum Computing | deep-read | 402 | 4 | 1 | 3 | 1 | done |
 | Science / Computer Science | Quantum Computing | deep-read | 402 | 4 | 1 | 3 | 1 | done |
 | Science / Physics | Quantum Entanglement | lesson | 700 | 7 | 3 | 2 | 2 | done |
-| Science / Physics | Quantum Tunneling | lesson | 702 | 7 | 3 | 2 | 4 | done |
+| Science / Physics | Quantum Tunneling | lesson | 716 | 7 | 3 | 2 | 3 | done |
 | Science / Chemistry | Reactions | lesson | 211 | 1 | 2 | 0 | 0 | thin |
 | Science / Physics | Reflection | lesson | 376 | 1 | 3 | 0 | 0 | thin |
 | Science / Physics | Refraction | lesson | 401 | 1 | 4 | 2 | 0 | thin |
