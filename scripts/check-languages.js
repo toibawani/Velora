@@ -80,6 +80,17 @@ async function main() {
       }
     }
 
+    if (pack.id === 'persian' || (pack.dir === 'rtl' && pack.status === 'available')) {
+      const { lintPersianPack } = await import(pathToFileURL(path.join(ROOT, 'src', 'languages', 'lint.js')).href);
+      const lint = lintPersianPack(pack);
+      for (const issue of lint.errors) {
+        errors.push(`${file}: ${issue.path ? issue.path + ' — ' : ''}${issue.message}`);
+      }
+      for (const issue of lint.warnings) {
+        warnings.push(`${file}: ${issue.path ? issue.path + ' — ' : ''}${issue.message}`);
+      }
+    }
+
     if (pack.status === 'available') {
       const unitCount = pack.units.length;
       const lessonCount = pack.units.reduce((total, u) => total + u.lessons.length, 0);

@@ -41,8 +41,16 @@
               "translit": "salām",
               "english": "Hello / peace",
               "register": "both",
-              "spoken": { "target": "سلام!", "translit": "salām!", "note": "Used at every time of day, casual or polite." },
-              "formal": { "target": "سلام، درود بر شما", "translit": "salām, dorūd bar shomā", "note": "Formal or literary greeting." },
+              "spoken": {
+                "target": "سلام!",
+                "translit": "salām!",
+                "note": "Used at every time of day, casual or polite."
+              },
+              "formal": {
+                "target": "سلام، درود بر شما",
+                "translit": "salām, dorūd bar shomā",
+                "note": "Formal or literary greeting."
+              },
               "audioUrl": null
             },
             {
@@ -74,8 +82,16 @@
               "translit": "pāy-jāmeh",
               "english": "Leg-garment / pajamas",
               "register": "formal",
-              "spoken": { "target": "پاجامه / پیژامه", "translit": "pā-jāmeh / pīzhāmeh", "note": "Modern Iranian Persian also uses پیژامه (re-borrowed via French)." },
-              "formal": { "target": "پای‌جامه", "translit": "pāy-jāmeh", "note": "Classical compound: pāy (foot/leg) + jāmeh (garment)." },
+              "spoken": {
+                "target": "پاجامه / پیژامه",
+                "translit": "pā-jāmeh / pīzhāmeh",
+                "note": "Modern Iranian Persian also uses پیژامه (re-borrowed via French)."
+              },
+              "formal": {
+                "target": "پای‌جامه",
+                "translit": "pāy-jāmeh",
+                "note": "Classical compound: pāy (foot/leg) + jāmeh (garment)."
+              },
               "etymology": "Persian pāy-jāmeh → Urdu/Hindustani pāyjāma → English 'pajamas'.",
               "sourceNote": "Compound pāy + jāmeh.",
               "audioUrl": null
@@ -121,8 +137,15 @@
               "translit": "yāsaman",
               "english": "Jasmine flower",
               "register": "both",
-              "spoken": { "target": "یاس", "translit": "yās", "note": "In everyday Tehran speech people simply say yās." },
-              "formal": { "target": "یاسمن / یاسمین", "translit": "yāsaman / yāsamīn" },
+              "spoken": {
+                "target": "یاس",
+                "translit": "yās",
+                "note": "In everyday Tehran speech people simply say yās."
+              },
+              "formal": {
+                "target": "یاسمن / یاسمی‌ن",
+                "translit": "yāsaman / yāsamīn"
+              },
               "etymology": "Persian yāsaman → Arabic yāsamīn → French jasmin → English 'jasmine'.",
               "sourceNote": "Persian yāsaman.",
               "audioUrl": null
@@ -134,8 +157,16 @@
               "translit": "nīlak",
               "english": "Bluish / lilac",
               "register": "formal",
-              "spoken": { "target": "یاسی", "translit": "yāsī", "note": "Today Iranian speakers usually call the color yāsī ('jasmine-colored')." },
-              "formal": { "target": "نیلک", "translit": "nīlak", "note": "Derived from nīl (indigo) + diminutive -ak." },
+              "spoken": {
+                "target": "یاسی",
+                "translit": "yāsī",
+                "note": "Today Iranian speakers usually call the color yāsī ('jasmine-colored')."
+              },
+              "formal": {
+                "target": "نیلک",
+                "translit": "nīlak",
+                "note": "Derived from nīl (indigo) + diminutive -ak."
+              },
               "etymology": "Persian nīlak ('bluish') → Arabic līlak → Ottoman Turkish leylak → English 'lilac'.",
               "sourceNote": "Persian nīlak via Arabic and Turkish.",
               "audioUrl": null
@@ -216,9 +247,24 @@
               "audioTranslit": "salām",
               "audioUrl": null,
               "options": [
-                { "id": "a", "target": "سلام", "translit": "salām", "english": "Hello / peace" },
-                { "id": "b", "target": "بازار", "translit": "bāzār", "english": "Market" },
-                { "id": "c", "target": "پسته", "translit": "pesteh", "english": "Pistachio" }
+                {
+                  "id": "a",
+                  "target": "سلام",
+                  "translit": "salām",
+                  "english": "Hello / peace"
+                },
+                {
+                  "id": "b",
+                  "target": "بازار",
+                  "translit": "bāzār",
+                  "english": "Market"
+                },
+                {
+                  "id": "c",
+                  "target": "پسته",
+                  "translit": "pesteh",
+                  "english": "Pistachio"
+                }
               ],
               "answerId": "a",
               "explanation": "سلام (salām) literally means 'peace' and is the everyday greeting in Iran, Afghanistan, and across South and Central Asia."
@@ -228,10 +274,30 @@
               "type": "match",
               "prompt": "Match each Persian word to the English word that grew out of it.",
               "pairs": [
-                { "id": "m1", "target": "پردیس", "translit": "pardīs", "english": "Paradise (walled garden)" },
-                { "id": "m2", "target": "کوشک", "translit": "kūshk", "english": "Kiosk (pavilion)" },
-                { "id": "m3", "target": "لاجورد", "translit": "lājvard", "english": "Azure (lapis blue)" },
-                { "id": "m4", "target": "شاه مات", "translit": "shāh māt", "english": "Checkmate (king helpless)" }
+                {
+                  "id": "m1",
+                  "target": "پردیس",
+                  "translit": "pardīs",
+                  "english": "Paradise (walled garden)"
+                },
+                {
+                  "id": "m2",
+                  "target": "کوشک",
+                  "translit": "kūshk",
+                  "english": "Kiosk (pavilion)"
+                },
+                {
+                  "id": "m3",
+                  "target": "لاجورد",
+                  "translit": "lājvard",
+                  "english": "Azure (lapis blue)"
+                },
+                {
+                  "id": "m4",
+                  "target": "شاه مات",
+                  "translit": "shāh māt",
+                  "english": "Checkmate (king helpless)"
+                }
               ],
               "explanation": "These words traveled along trade routes through Greek, Arabic, Turkish, and Urdu—carrying their Persian roots into everyday English."
             },
@@ -242,7 +308,12 @@
               "target": "سلام",
               "translit": "salām",
               "english": "Hello",
-              "acceptedVariants": ["سلام", "salam", "salām", "salaam"],
+              "acceptedVariants": [
+                "سلام",
+                "salam",
+                "salām",
+                "salaam"
+              ],
               "audioUrl": null,
               "explanation": "Stress falls gently on the second syllable: sa-LĀM, with a warm, open ā as in 'father'."
             }
@@ -268,8 +339,16 @@
               "translit": "nān / spoken: nūn",
               "english": "Bread",
               "register": "both",
-              "spoken": { "target": "نون", "translit": "nūn", "note": "What you say at the bakery" },
-              "formal": { "target": "نان", "translit": "nān", "note": "What is written on the bakery sign" },
+              "spoken": {
+                "target": "نون",
+                "translit": "nūn",
+                "note": "What you say at the bakery"
+              },
+              "formal": {
+                "target": "نان",
+                "translit": "nān",
+                "note": "What is written on the bakery sign"
+              },
               "audioUrl": null
             },
             {
@@ -279,8 +358,16 @@
               "translit": "khāneh / spoken: khūneh",
               "english": "House / home",
               "register": "both",
-              "spoken": { "target": "خونه", "translit": "khūneh", "note": "Everyday spoken Tehran form" },
-              "formal": { "target": "خانه", "translit": "khāneh", "note": "Standard written spelling" },
+              "spoken": {
+                "target": "خونه",
+                "translit": "khūneh",
+                "note": "Everyday spoken Tehran form"
+              },
+              "formal": {
+                "target": "خانه",
+                "translit": "khāneh",
+                "note": "Standard written spelling"
+              },
               "audioUrl": null
             },
             {
@@ -290,8 +377,16 @@
               "translit": "khūb ast / spoken: khūb-e",
               "english": "It is good",
               "register": "both",
-              "spoken": { "target": "خوبه", "translit": "khūb-e", "note": "est/ast contracts to -e in speech" },
-              "formal": { "target": "خوب است", "translit": "khūb ast", "note": "Written prose and news" },
+              "spoken": {
+                "target": "خوبه",
+                "translit": "khūb-e",
+                "note": "est/ast contracts to -e in speech"
+              },
+              "formal": {
+                "target": "خوب است",
+                "translit": "khūb ast",
+                "note": "Written prose and news"
+              },
               "audioUrl": null
             },
             {
@@ -301,8 +396,16 @@
               "translit": "che khabar? / spoken: chi khabar-e?",
               "english": "What's new?",
               "register": "both",
-              "spoken": { "target": "چی خبره؟", "translit": "chī khabar-e?", "note": "Warm, casual greeting among friends" },
-              "formal": { "target": "چه خبر است؟", "translit": "che khabar ast?", "note": "Careful written form" },
+              "spoken": {
+                "target": "چی خبره؟",
+                "translit": "chī khabar-e?",
+                "note": "Warm, casual greeting among friends"
+              },
+              "formal": {
+                "target": "چه خبر است؟",
+                "translit": "che khabar ast?",
+                "note": "Careful written form"
+              },
               "audioUrl": null
             }
           ],
@@ -313,11 +416,29 @@
               "prompt": "A friend greets you in Tehran and asks how the tea is. Pick the natural spoken reply.",
               "context": "Casual afternoon tea",
               "lines": [
-                { "speaker": "Dārā", "target": "سلام! چای خوبه؟", "translit": "salām! chāy khūb-e?", "english": "Hi! Is the tea good?", "register": "spoken" }
+                {
+                  "speaker": "Dārā",
+                  "target": "سلام! چای خوبه؟",
+                  "translit": "salām! chāy khūb-e?",
+                  "english": "Hi! Is the tea good?",
+                  "register": "spoken"
+                }
               ],
               "options": [
-                { "id": "a", "target": "آره، خیلی خوبه!", "translit": "āreh, kheili khūb-e!", "english": "Yeah, it's really good!", "register": "spoken" },
-                { "id": "b", "target": "نان کاروان است.", "translit": "nān kārvān ast.", "english": "The bread is a caravan.", "register": "formal" }
+                {
+                  "id": "a",
+                  "target": "آره، خیلی خوبه!",
+                  "translit": "āreh, kheili khūb-e!",
+                  "english": "Yeah, it's really good!",
+                  "register": "spoken"
+                },
+                {
+                  "id": "b",
+                  "target": "نان کاروان است.",
+                  "translit": "nān kārvān ast.",
+                  "english": "The bread is a caravan.",
+                  "register": "formal"
+                }
               ],
               "answerId": "a",
               "explanation": "In spoken Tehran Persian, آره (āreh, 'yeah') and خوبه (khūb-e, 'is good') mirror the friend's relaxed tone; in writing you would write بله، خیلی خوب است."
@@ -327,9 +448,24 @@
               "type": "match",
               "prompt": "Connect each spoken Tehrani form to its formal written partner.",
               "pairs": [
-                { "id": "r1", "target": "نون", "translit": "nūn (spoken)", "english": "نان (nān — formal)" },
-                { "id": "r2", "target": "خونه", "translit": "khūneh (spoken)", "english": "خانه (khāneh — formal)" },
-                { "id": "r3", "target": "خوبه", "translit": "khūb-e (spoken)", "english": "خوب است (khūb ast — formal)" }
+                {
+                  "id": "r1",
+                  "target": "نون",
+                  "translit": "nūn (spoken)",
+                  "english": "نان (nān — formal)"
+                },
+                {
+                  "id": "r2",
+                  "target": "خونه",
+                  "translit": "khūneh (spoken)",
+                  "english": "خانه (khāneh — formal)"
+                },
+                {
+                  "id": "r3",
+                  "target": "خوبه",
+                  "translit": "khūb-e (spoken)",
+                  "english": "خوب است (khūb ast — formal)"
+                }
               ],
               "explanation": "Notice the pattern: written ān often sounds like ūn in Tehran speech, and written ast ('is') softens into -e."
             }
@@ -364,7 +500,17 @@
               "target": "ب",
               "translit": "b (be)",
               "english": "Like 'b' in 'boat' — one dot below the boat",
-              "letterMeta": { "name": "ب (be)", "translit": "b", "isolated": "ب", "initial": "بـ", "medial": "ـبـ", "final": "ـب", "joinsAfter": true, "family": "Boat family", "sound": "b as in book" },
+              "letterMeta": {
+                "name": "ب (be)",
+                "translit": "b",
+                "isolated": "ب",
+                "initial": "ب",
+                "medial": "ب",
+                "final": "ب",
+                "joinsAfter": true,
+                "family": "Boat family",
+                "sound": "b as in book"
+              },
               "audioUrl": null
             },
             {
@@ -373,7 +519,17 @@
               "target": "پ",
               "translit": "p (pe)",
               "english": "Like 'p' in 'park' — three dots below (Persian-specific!)",
-              "letterMeta": { "name": "پ (pe)", "translit": "p", "isolated": "پ", "initial": "پـ", "medial": "ـپـ", "final": "ـپ", "joinsAfter": true, "family": "Boat family", "sound": "p as in pistachio" },
+              "letterMeta": {
+                "name": "پ (pe)",
+                "translit": "p",
+                "isolated": "پ",
+                "initial": "پ",
+                "medial": "پ",
+                "final": "پ",
+                "joinsAfter": true,
+                "family": "Boat family",
+                "sound": "p as in pistachio"
+              },
               "audioUrl": null
             },
             {
@@ -382,7 +538,17 @@
               "target": "ت",
               "translit": "t (te)",
               "english": "Like crisp 't' — two dots above the boat",
-              "letterMeta": { "name": "ت (te)", "translit": "t", "isolated": "ت", "initial": "تـ", "medial": "ـتـ", "final": "ـت", "joinsAfter": true, "family": "Boat family", "sound": "t as in tea" },
+              "letterMeta": {
+                "name": "ت (te)",
+                "translit": "t",
+                "isolated": "ت",
+                "initial": "ت",
+                "medial": "ت",
+                "final": "ت",
+                "joinsAfter": true,
+                "family": "Boat family",
+                "sound": "t as in tea"
+              },
               "audioUrl": null
             },
             {
@@ -391,7 +557,17 @@
               "target": "ن",
               "translit": "n (nūn)",
               "english": "Like 'n' in 'noon' — one dot above; deep bowl at the end",
-              "letterMeta": { "name": "ن (nūn)", "translit": "n", "isolated": "ن", "initial": "نـ", "medial": "ـنـ", "final": "ـن", "joinsAfter": true, "family": "Boat family", "sound": "n as in name" },
+              "letterMeta": {
+                "name": "ن (nūn)",
+                "translit": "n",
+                "isolated": "ن",
+                "initial": "ن",
+                "medial": "ن",
+                "final": "ن",
+                "joinsAfter": true,
+                "family": "Boat family",
+                "sound": "n as in name"
+              },
               "audioUrl": null
             },
             {
@@ -400,7 +576,17 @@
               "target": "ی",
               "translit": "y / ī (ye)",
               "english": "Like 'y' in 'yes' or long 'ee' in 'see' — two dots below when joined",
-              "letterMeta": { "name": "ی (ye)", "translit": "y / ī", "isolated": "ی", "initial": "یـ", "medial": "ـیـ", "final": "ـی", "joinsAfter": true, "family": "Boat family", "sound": "y or long ī" },
+              "letterMeta": {
+                "name": "ی (ye)",
+                "translit": "y / ī",
+                "isolated": "ی",
+                "initial": "ی",
+                "medial": "ی",
+                "final": "ی",
+                "joinsAfter": true,
+                "family": "Boat family",
+                "sound": "y or long ī"
+              },
               "audioUrl": null
             },
             {
@@ -409,7 +595,17 @@
               "target": "چ",
               "translit": "ch (che)",
               "english": "Like 'ch' in 'chai' — three dots inside the curve (Persian-specific)",
-              "letterMeta": { "name": "چ (che)", "translit": "ch", "isolated": "چ", "initial": "چـ", "medial": "ـچـ", "final": "ـچ", "joinsAfter": true, "family": "Jim family", "sound": "ch as in chair" },
+              "letterMeta": {
+                "name": "چ (che)",
+                "translit": "ch",
+                "isolated": "چ",
+                "initial": "چ",
+                "medial": "چ",
+                "final": "چ",
+                "joinsAfter": true,
+                "family": "Jim family",
+                "sound": "ch as in chair"
+              },
               "audioUrl": null
             },
             {
@@ -418,7 +614,17 @@
               "target": "گ",
               "translit": "g (gāf)",
               "english": "Hard 'g' as in 'garden' — ک with an extra top stroke (Persian-specific)",
-              "letterMeta": { "name": "گ (gāf)", "translit": "g", "isolated": "گ", "initial": "گـ", "medial": "ـگـ", "final": "ـگ", "joinsAfter": true, "family": "Kāf family", "sound": "g as in go" },
+              "letterMeta": {
+                "name": "گ (gāf)",
+                "translit": "g",
+                "isolated": "گ",
+                "initial": "گ",
+                "medial": "گ",
+                "final": "گ",
+                "joinsAfter": true,
+                "family": "Kāf family",
+                "sound": "g as in go"
+              },
               "audioUrl": null
             }
           ],
@@ -433,7 +639,13 @@
               "english": "The letter b",
               "traceGlyph": "ب",
               "letters": [
-                { "char": "ب", "name": "be", "sound": "b", "isolated": "ب", "joinsAfter": true }
+                {
+                  "char": "ب",
+                  "name": "be",
+                  "sound": "b",
+                  "isolated": "ب",
+                  "joinsAfter": true
+                }
               ],
               "explanation": "Start on the right shoulder, sweep along the baseline toward the left, and curve slightly up—then place one dot underneath."
             },
@@ -442,10 +654,30 @@
               "type": "match",
               "prompt": "Match each Persian-only or boat-family letter to its sound.",
               "pairs": [
-                { "id": "l1", "target": "پ", "translit": "pe", "english": "p (three dots below)" },
-                { "id": "l2", "target": "ت", "translit": "te", "english": "t (two dots above)" },
-                { "id": "l3", "target": "چ", "translit": "che", "english": "ch (like chai)" },
-                { "id": "l4", "target": "گ", "translit": "gāf", "english": "hard g (like gol 'flower')" }
+                {
+                  "id": "l1",
+                  "target": "پ",
+                  "translit": "pe",
+                  "english": "p (three dots below)"
+                },
+                {
+                  "id": "l2",
+                  "target": "ت",
+                  "translit": "te",
+                  "english": "t (two dots above)"
+                },
+                {
+                  "id": "l3",
+                  "target": "چ",
+                  "translit": "che",
+                  "english": "ch (like chai)"
+                },
+                {
+                  "id": "l4",
+                  "target": "گ",
+                  "translit": "gāf",
+                  "english": "hard g (like gol 'flower')"
+                }
               ],
               "explanation": "Dots and the extra stroke on گ do all the work—once you see the base shape, four letters come at once."
             }
@@ -469,7 +701,17 @@
               "target": "ا / آ",
               "translit": "ā / a / e / o (alef)",
               "english": "Tall vertical line; holds initial vowels or writes long ā (آ at word start)",
-              "letterMeta": { "name": "ا (alef)", "translit": "ā", "isolated": "ا", "initial": "آ / ا", "medial": "ـا", "final": "ـا", "joinsAfter": false, "family": "Stubborn seven", "sound": "long ā or vowel seat" },
+              "letterMeta": {
+                "name": "ا (alef)",
+                "translit": "ā",
+                "isolated": "ا",
+                "initial": "آ / ا",
+                "medial": "ا",
+                "final": "ا",
+                "joinsAfter": false,
+                "family": "Stubborn seven",
+                "sound": "long ā or vowel seat"
+              },
               "audioUrl": null
             },
             {
@@ -478,7 +720,17 @@
               "target": "د",
               "translit": "d (dāl)",
               "english": "Like 'd' in 'door' — refuses to connect to the left",
-              "letterMeta": { "name": "د (dāl)", "translit": "d", "isolated": "د", "initial": "د", "medial": "ـد", "final": "ـد", "joinsAfter": false, "family": "Stubborn seven", "sound": "d as in dar" },
+              "letterMeta": {
+                "name": "د (dāl)",
+                "translit": "d",
+                "isolated": "د",
+                "initial": "د",
+                "medial": "د",
+                "final": "د",
+                "joinsAfter": false,
+                "family": "Stubborn seven",
+                "sound": "d as in dar"
+              },
               "audioUrl": null
             },
             {
@@ -487,7 +739,17 @@
               "target": "ر",
               "translit": "r (re)",
               "english": "Lightly tapped 'r' — drops cleanly below the line",
-              "letterMeta": { "name": "ر (re)", "translit": "r", "isolated": "ر", "initial": "ر", "medial": "ـر", "final": "ـر", "joinsAfter": false, "family": "Stubborn seven", "sound": "tapped r" },
+              "letterMeta": {
+                "name": "ر (re)",
+                "translit": "r",
+                "isolated": "ر",
+                "initial": "ر",
+                "medial": "ر",
+                "final": "ر",
+                "joinsAfter": false,
+                "family": "Stubborn seven",
+                "sound": "tapped r"
+              },
               "audioUrl": null
             },
             {
@@ -496,7 +758,17 @@
               "target": "و",
               "translit": "v / ū / o (vāv)",
               "english": "Writes consonant 'v', long vowel 'ū' (as in dūst), or short 'o' in 'to' (you)",
-              "letterMeta": { "name": "و (vāv)", "translit": "v / ū", "isolated": "و", "initial": "و", "medial": "ـو", "final": "ـو", "joinsAfter": false, "family": "Stubborn seven", "sound": "v or long ū" },
+              "letterMeta": {
+                "name": "و (vāv)",
+                "translit": "v / ū",
+                "isolated": "و",
+                "initial": "و",
+                "medial": "و",
+                "final": "و",
+                "joinsAfter": false,
+                "family": "Stubborn seven",
+                "sound": "v or long ū"
+              },
               "audioUrl": null
             },
             {
@@ -506,8 +778,16 @@
               "translit": "dar (door) vs del (heart)",
               "english": "Short vowels a / e / o are usually unwritten in everyday Persian: در (dar) and دل (del)",
               "breakdown": [
-                { "part": "دَر", "translit": "dar", "gloss": "door (written simply در)" },
-                { "part": "دِل", "translit": "del", "gloss": "heart (written simply دل)" }
+                {
+                  "part": "دَر",
+                  "translit": "dar",
+                  "gloss": "door (written simply در)"
+                },
+                {
+                  "part": "دِل",
+                  "translit": "del",
+                  "gloss": "heart (written simply دل)"
+                }
               ],
               "audioUrl": null
             }
@@ -519,14 +799,38 @@
               "mode": "vowel_contrast",
               "prompt": "Compare Persian's long vs short vowel pairs, then pick which word contains the long written vowel ā (ا / آ).",
               "pattern": [
-                { "label": "short a", "kind": "short", "syllable": "dar (دَر)" },
-                { "label": "long ā", "kind": "long", "syllable": "dār (دار)" },
-                { "label": "short e", "kind": "short", "syllable": "del (دِل)" },
-                { "label": "long ī", "kind": "long", "syllable": "dīr (دیر)" }
+                {
+                  "label": "short a",
+                  "kind": "short",
+                  "syllable": "dar (دَر)"
+                },
+                {
+                  "label": "long ā",
+                  "kind": "long",
+                  "syllable": "dār (دار)"
+                },
+                {
+                  "label": "short e",
+                  "kind": "short",
+                  "syllable": "del (دِل)"
+                },
+                {
+                  "label": "long ī",
+                  "kind": "long",
+                  "syllable": "dīr (دیر)"
+                }
               ],
               "choices": [
-                { "id": "c1", "label": "آب (āb — water)", "detail": "Starts with آ (long ā)" },
-                { "id": "c2", "label": "دل (del — heart)", "detail": "Contains unwritten short e" }
+                {
+                  "id": "c1",
+                  "label": "آب (āb — water)",
+                  "detail": "Starts with آ (long ā)"
+                },
+                {
+                  "id": "c2",
+                  "label": "دل (del — heart)",
+                  "detail": "Contains unwritten short e"
+                }
               ],
               "answerId": "c1",
               "explanation": "آب (āb) writes its long ā right on the line with آ, while دل (del) leaves its short e unwritten between د and ل."
@@ -539,9 +843,24 @@
               "audioTranslit": "dar",
               "audioUrl": null,
               "options": [
-                { "id": "o1", "target": "در", "translit": "dar", "english": "door / in" },
-                { "id": "o2", "target": "دار", "translit": "dār", "english": "tree / gallows / verb stem 'have'" },
-                { "id": "o3", "target": "دیر", "translit": "dīr", "english": "late" }
+                {
+                  "id": "o1",
+                  "target": "در",
+                  "translit": "dar",
+                  "english": "door / in"
+                },
+                {
+                  "id": "o2",
+                  "target": "دار",
+                  "translit": "dār",
+                  "english": "tree / gallows / verb stem 'have'"
+                },
+                {
+                  "id": "o3",
+                  "target": "دیر",
+                  "translit": "dīr",
+                  "english": "late"
+                }
               ],
               "answerId": "o1",
               "explanation": "در (dar) uses an unwritten short 'a' between د and ر. Adding ا turns it into دار (dār)."
@@ -567,8 +886,16 @@
               "translit": "āb",
               "english": "Water",
               "breakdown": [
-                { "part": "آ", "translit": "ā", "gloss": "initial long ā (non-connecting)" },
-                { "part": "ب", "translit": "b", "gloss": "isolated b because آ does not join left" }
+                {
+                  "part": "آ",
+                  "translit": "ā",
+                  "gloss": "initial long ā (non-connecting)"
+                },
+                {
+                  "part": "ب",
+                  "translit": "b",
+                  "gloss": "isolated b because آ does not join left"
+                }
               ],
               "audioUrl": null
             },
@@ -578,12 +905,30 @@
               "target": "نان",
               "translit": "nān",
               "english": "Bread",
-              "spoken": { "target": "نون", "translit": "nūn" },
-              "formal": { "target": "نان", "translit": "nān" },
+              "spoken": {
+                "target": "نون",
+                "translit": "nūn"
+              },
+              "formal": {
+                "target": "نان",
+                "translit": "nān"
+              },
               "breakdown": [
-                { "part": "نـ", "translit": "n", "gloss": "initial n" },
-                { "part": "ـا", "translit": "ā", "gloss": "medial ā (breaks after)" },
-                { "part": "ن", "translit": "n", "gloss": "final deep-bowl n" }
+                {
+                  "part": "ن",
+                  "translit": "n",
+                  "gloss": "initial n"
+                },
+                {
+                  "part": "ا",
+                  "translit": "ā",
+                  "gloss": "medial ā (breaks after)"
+                },
+                {
+                  "part": "ن",
+                  "translit": "n",
+                  "gloss": "final deep-bowl n"
+                }
               ],
               "audioUrl": null
             },
@@ -594,8 +939,16 @@
               "translit": "shab",
               "english": "Night",
               "breakdown": [
-                { "part": "شـ", "translit": "sh", "gloss": "initial sh (three dots above)" },
-                { "part": "ـب", "translit": "b", "gloss": "final b (unwritten short a between them)" }
+                {
+                  "part": "ش",
+                  "translit": "sh",
+                  "gloss": "initial sh (three dots above)"
+                },
+                {
+                  "part": "ب",
+                  "translit": "b",
+                  "gloss": "final b (unwritten short a between them)"
+                }
               ],
               "audioUrl": null
             },
@@ -606,9 +959,21 @@
               "translit": "chāy",
               "english": "Tea",
               "breakdown": [
-                { "part": "چـ", "translit": "ch", "gloss": "initial ch" },
-                { "part": "ـا", "translit": "ā", "gloss": "medial ā (breaks after)" },
-                { "part": "ی", "translit": "y", "gloss": "isolated y" }
+                {
+                  "part": "چ",
+                  "translit": "ch",
+                  "gloss": "initial ch"
+                },
+                {
+                  "part": "ا",
+                  "translit": "ā",
+                  "gloss": "medial ā (breaks after)"
+                },
+                {
+                  "part": "ی",
+                  "translit": "y",
+                  "gloss": "isolated y"
+                }
               ],
               "audioUrl": null
             },
@@ -619,10 +984,26 @@
               "translit": "dūst",
               "english": "Friend",
               "breakdown": [
-                { "part": "د", "translit": "d", "gloss": "non-connector" },
-                { "part": "و", "translit": "ū", "gloss": "non-connector long ū" },
-                { "part": "سـ", "translit": "s", "gloss": "initial s" },
-                { "part": "ـت", "translit": "t", "gloss": "final t" }
+                {
+                  "part": "د",
+                  "translit": "d",
+                  "gloss": "non-connector"
+                },
+                {
+                  "part": "و",
+                  "translit": "ū",
+                  "gloss": "non-connector long ū"
+                },
+                {
+                  "part": "س",
+                  "translit": "s",
+                  "gloss": "initial s"
+                },
+                {
+                  "part": "ت",
+                  "translit": "t",
+                  "gloss": "final t"
+                }
               ],
               "audioUrl": null
             },
@@ -633,10 +1014,26 @@
               "translit": "ketāb",
               "english": "Book",
               "breakdown": [
-                { "part": "کـ", "translit": "k", "gloss": "initial k (with unwritten short e)" },
-                { "part": "ـتـ", "translit": "t", "gloss": "medial boat t" },
-                { "part": "ـا", "translit": "ā", "gloss": "medial ā (breaks after)" },
-                { "part": "ب", "translit": "b", "gloss": "final isolated b" }
+                {
+                  "part": "ک",
+                  "translit": "k",
+                  "gloss": "initial k (with unwritten short e)"
+                },
+                {
+                  "part": "ت",
+                  "translit": "t",
+                  "gloss": "medial boat t"
+                },
+                {
+                  "part": "ا",
+                  "translit": "ā",
+                  "gloss": "medial ā (breaks after)"
+                },
+                {
+                  "part": "ب",
+                  "translit": "b",
+                  "gloss": "final isolated b"
+                }
               ],
               "audioUrl": null
             }
@@ -651,11 +1048,29 @@
               "translit": "nān",
               "english": "Bread",
               "letters": [
-                { "char": "ن", "name": "nūn", "sound": "n", "isolated": "ن", "joinsAfter": true },
-                { "char": "ا", "name": "alef", "sound": "ā", "isolated": "ا", "joinsAfter": false },
-                { "char": "ن", "name": "nūn", "sound": "n", "isolated": "ن", "joinsAfter": true }
+                {
+                  "char": "ن",
+                  "name": "nūn",
+                  "sound": "n",
+                  "isolated": "ن",
+                  "joinsAfter": true
+                },
+                {
+                  "char": "ا",
+                  "name": "alef",
+                  "sound": "ā",
+                  "isolated": "ا",
+                  "joinsAfter": false
+                },
+                {
+                  "char": "ن",
+                  "name": "nūn",
+                  "sound": "n",
+                  "isolated": "ن",
+                  "joinsAfter": true
+                }
               ],
-              "explanation": "نـ connects to ـا (نا), then ا refuses to join left—leaving the final ن standing proud in its full bowl shape: نان."
+              "explanation": "ن connects to ا (نا), then ا refuses to join left—leaving the final ن standing proud in its full bowl shape: نان."
             },
             {
               "id": "ex-1-3-read",
@@ -664,7 +1079,12 @@
               "target": "نان و آب",
               "translit": "nān o āb",
               "english": "Bread and water",
-              "acceptedVariants": ["نان و آب", "nan o ab", "nān o āb", "nun o ab"],
+              "acceptedVariants": [
+                "نان و آب",
+                "nan o ab",
+                "nān o āb",
+                "nun o ab"
+              ],
               "audioUrl": null,
               "explanation": "The small connector و between two words is pronounced 'o' (and) rather than 'va' in natural speech: nān-o āb."
             },
@@ -675,11 +1095,26 @@
               "english": "Hot tea",
               "register": "both",
               "tokens": [
-                { "id": "t1", "target": "چای", "translit": "chāy-e" },
-                { "id": "t2", "target": "گرم", "translit": "garm" },
-                { "id": "t3", "target": "سرد", "translit": "sard" }
+                {
+                  "id": "t1",
+                  "target": "چای",
+                  "translit": "chāy-e"
+                },
+                {
+                  "id": "t2",
+                  "target": "گرم",
+                  "translit": "garm"
+                },
+                {
+                  "id": "t3",
+                  "target": "سرد",
+                  "translit": "sard"
+                }
               ],
-              "answerIds": ["t1", "t2"],
+              "answerIds": [
+                "t1",
+                "t2"
+              ],
               "explanation": "Persian puts the described noun first (چای chāy) and links the adjective (گرم garm, 'hot') with a spoken -e sound: chāy-e garm."
             }
           ]
@@ -713,8 +1148,14 @@
               "translit": "hāletūn chetor-e?",
               "english": "How are you? (polite spoken)",
               "register": "both",
-              "spoken": { "target": "چطوری؟ / حالتون چطوره؟", "translit": "chetor-ī? (casual) / hāletūn chetor-e? (polite)" },
-              "formal": { "target": "حال شما چطور است؟", "translit": "hāl-e shomā chetor ast?" },
+              "spoken": {
+                "target": "چطوری؟ / حالتون چطوره؟",
+                "translit": "chetor-ī? (casual) / hāletūn chetor-e? (polite)"
+              },
+              "formal": {
+                "target": "حال شما چطور است؟",
+                "translit": "hāl-e shomā chetor ast?"
+              },
               "audioUrl": null
             },
             {
@@ -724,19 +1165,32 @@
               "translit": "khūbam, mamnūn",
               "english": "I'm well, thank you",
               "register": "both",
-              "spoken": { "target": "خوبم، مرسی", "translit": "khūbam, mersī", "note": "Both ممنون (mamnūn) and مرسی (mersī) are heard constantly in Tehran." },
-              "formal": { "target": "خوب هستم، متشکرم", "translit": "khūb hastam, motashakkeram" },
+              "spoken": {
+                "target": "خوبم، مرسی",
+                "translit": "khūbam, mersī",
+                "note": "Both ممنون (mamnūn) and مرسی (mersī) are heard constantly in Tehran."
+              },
+              "formal": {
+                "target": "خوب هستم، متشکرم",
+                "translit": "khūb hastam, motashakkeram"
+              },
               "audioUrl": null
             },
             {
               "id": "my-name",
               "kind": "phrase",
-              "target": "اسم من میناست",
+              "target": "اسم من می‌ناست",
               "translit": "esm-e man Mīnā-st",
               "english": "My name is Mina",
               "register": "both",
-              "spoken": { "target": "اسمم میناست", "translit": "esmam Mīnā-st" },
-              "formal": { "target": "نام من مینا است", "translit": "nām-e man Mīnā ast" },
+              "spoken": {
+                "target": "اسمم می‌ناست",
+                "translit": "esmam Mīnā-st"
+              },
+              "formal": {
+                "target": "نام من می‌نا است",
+                "translit": "nām-e man Mīnā ast"
+              },
               "audioUrl": null
             },
             {
@@ -747,8 +1201,14 @@
               "english": "Wish you were here (lit. your place is empty)",
               "literalGloss": "place-of you empty",
               "register": "both",
-              "spoken": { "target": "جاتون خالی", "translit": "jātūn khālī" },
-              "formal": { "target": "جای شما خالی است", "translit": "jā-ye shomā khālī ast" },
+              "spoken": {
+                "target": "جاتون خالی",
+                "translit": "jātūn khālī"
+              },
+              "formal": {
+                "target": "جای شما خالی است",
+                "translit": "jā-ye shomā khālī ast"
+              },
               "audioUrl": null
             }
           ],
@@ -759,11 +1219,29 @@
               "prompt": "You meet an elder neighbor in the courtyard. Choose the warm, respectful reply.",
               "context": "Courtyard morning greeting",
               "lines": [
-                { "speaker": "Neighbor", "target": "سلام! حالتون چطوره؟", "translit": "salām! hāletūn chetor-e?", "english": "Hello! How are you?", "register": "spoken" }
+                {
+                  "speaker": "Neighbor",
+                  "target": "سلام! حالتون چطوره؟",
+                  "translit": "salām! hāletūn chetor-e?",
+                  "english": "Hello! How are you?",
+                  "register": "spoken"
+                }
               ],
               "options": [
-                { "id": "a", "target": "سلام، خوبم ممنون! شما چطورید؟", "translit": "salām, khūbam mamnūn! shomā chetor-īd?", "english": "Hello, I'm well thanks! How are you?", "register": "spoken" },
-                { "id": "b", "target": "چطوری؟", "translit": "chetor-ī?", "english": "How are ya? (singular intimate)", "register": "spoken" }
+                {
+                  "id": "a",
+                  "target": "سلام، خوبم ممنون! شما چطورید؟",
+                  "translit": "salām, khūbam mamnūn! shomā chetor-īd?",
+                  "english": "Hello, I'm well thanks! How are you?",
+                  "register": "spoken"
+                },
+                {
+                  "id": "b",
+                  "target": "چطوری؟",
+                  "translit": "chetor-ī?",
+                  "english": "How are ya? (singular intimate)",
+                  "register": "spoken"
+                }
               ],
               "answerId": "a",
               "explanation": "Use شما (shomā) and plural verb endings (-īd / -īn) when replying respectfully to elders or new acquaintances."
@@ -775,11 +1253,26 @@
               "english": "I'm well, thank you",
               "register": "both",
               "tokens": [
-                { "id": "t1", "target": "خوبم،", "translit": "khūbam," },
-                { "id": "t2", "target": "ممنون", "translit": "mamnūn" },
-                { "id": "t3", "target": "چای", "translit": "chāy" }
+                {
+                  "id": "t1",
+                  "target": "خوبم،",
+                  "translit": "khūbam,"
+                },
+                {
+                  "id": "t2",
+                  "target": "ممنون",
+                  "translit": "mamnūn"
+                },
+                {
+                  "id": "t3",
+                  "target": "چای",
+                  "translit": "chāy"
+                }
               ],
-              "answerIds": ["t1", "t2"],
+              "answerIds": [
+                "t1",
+                "t2"
+              ],
               "explanation": "خوبم (khūbam) folds 'good' + 'I am' (-am) into one compact word."
             }
           ]
@@ -795,10 +1288,26 @@
             "story": "Persian writes letters from right to left, yet writes numbers from left to right—just like English (۱۴۰۵ = 1405, ۲۵ = 25). Why? Because modern positional digits flow most-significant digit first, so your eye switches direction effortlessly when hitting price tags in the bazaar."
           },
           "canDo": "Count from 1 to 10, recognize Persian digits (۰–۹), and ask prices in a bazaar.",
-          "registerNote": "Note the shape of Persian ۴ (4), ۵ (5), and ۶ (6)—they differ slightly from Arabic ٤، ٥، ٦.",
+          "registerNote": "Note the shape of Persian ۴ (4), ۵ (5), and ۶ (6)—they differ slightly from Arabic ۴، ۵، ۶.",
           "items": [
-            { "id": "num-1-5", "kind": "word", "target": "۱ یک · ۲ دو · ۳ سه · ۴ چهار · ۵ پنج", "translit": "1 yek · 2 do · 3 se · 4 chahār · 5 panj", "english": "Numbers 1 to 5", "register": "both", "audioUrl": null },
-            { "id": "num-6-10", "kind": "word", "target": "۶ شش · ۷ هفت · ۸ هشت · ۹ نه · ۱۰ ده", "translit": "6 shesh · 7 haft · 8 hasht · 9 noh · 10 dah", "english": "Numbers 6 to 10", "register": "both", "audioUrl": null },
+            {
+              "id": "num-1-5",
+              "kind": "word",
+              "target": "۱ یک · ۲ دو · ۳ سه · ۴ چهار · ۵ پنج",
+              "translit": "1 yek · 2 do · 3 se · 4 chahār · 5 panj",
+              "english": "Numbers 1 to 5",
+              "register": "both",
+              "audioUrl": null
+            },
+            {
+              "id": "num-6-10",
+              "kind": "word",
+              "target": "۶ شش · ۷ هفت · ۸ هشت · ۹ نه · ۱۰ ده",
+              "translit": "6 shesh · 7 haft · 8 hasht · 9 noh · 10 dah",
+              "english": "Numbers 6 to 10",
+              "register": "both",
+              "audioUrl": null
+            },
             {
               "id": "how-much",
               "kind": "phrase",
@@ -806,8 +1315,14 @@
               "translit": "īn chand-e?",
               "english": "How much is this?",
               "register": "both",
-              "spoken": { "target": "این چنده؟", "translit": "īn chand-e?" },
-              "formal": { "target": "قیمت این چند است؟", "translit": "qeymat-e īn chand ast?" },
+              "spoken": {
+                "target": "این چنده؟",
+                "translit": "īn chand-e?"
+              },
+              "formal": {
+                "target": "قیمت این چند است؟",
+                "translit": "qeymat-e īn chand ast?"
+              },
               "audioUrl": null
             },
             {
@@ -830,9 +1345,24 @@
               "audioTranslit": "īn chand-e?",
               "audioUrl": null,
               "options": [
-                { "id": "a", "target": "این چنده؟", "translit": "īn chand-e?", "english": "How much is this?" },
-                { "id": "b", "target": "اسمم چنده؟", "translit": "esmam chand-e?", "english": "How much is my name?" },
-                { "id": "c", "target": "جای شما خالی", "translit": "jā-ye shomā khālī", "english": "Your place is empty" }
+                {
+                  "id": "a",
+                  "target": "این چنده؟",
+                  "translit": "īn chand-e?",
+                  "english": "How much is this?"
+                },
+                {
+                  "id": "b",
+                  "target": "اسمم چنده؟",
+                  "translit": "esmam chand-e?",
+                  "english": "How much is my name?"
+                },
+                {
+                  "id": "c",
+                  "target": "جای شما خالی",
+                  "translit": "jā-ye shomā khālī",
+                  "english": "Your place is empty"
+                }
               ],
               "answerId": "a",
               "explanation": "چنده (chand-e) combines چند (how much/many) with the spoken -e ('is')."
@@ -842,10 +1372,30 @@
               "type": "match",
               "prompt": "Match the Persian digits and words to their English numbers.",
               "pairs": [
-                { "id": "n1", "target": "دو (۲)", "translit": "do", "english": "2" },
-                { "id": "n2", "target": "چهار (۴)", "translit": "chahār", "english": "4" },
-                { "id": "n3", "target": "پنج (۵)", "translit": "panj", "english": "5" },
-                { "id": "n4", "target": "ده (۱۰)", "translit": "dah", "english": "10" }
+                {
+                  "id": "n1",
+                  "target": "دو (۲)",
+                  "translit": "do",
+                  "english": "2"
+                },
+                {
+                  "id": "n2",
+                  "target": "چهار (۴)",
+                  "translit": "chahār",
+                  "english": "4"
+                },
+                {
+                  "id": "n3",
+                  "target": "پنج (۵)",
+                  "translit": "panj",
+                  "english": "5"
+                },
+                {
+                  "id": "n4",
+                  "target": "ده (۱۰)",
+                  "translit": "dah",
+                  "english": "10"
+                }
               ],
               "explanation": "Notice how پنج (panj, 5) shares its Indo-European root with Punjab ('five waters') and Greek penta-!"
             }
@@ -879,8 +1429,14 @@
               "translit": "metro kojā-st?",
               "english": "Where is the metro?",
               "register": "both",
-              "spoken": { "target": "مترو کجاست؟", "translit": "metro kojā-st?" },
-              "formal": { "target": "ایستگاه مترو کجا است؟", "translit": "īstgāh-e metro kojā ast?" },
+              "spoken": {
+                "target": "مترو کجاست؟",
+                "translit": "metro kojā-st?"
+              },
+              "formal": {
+                "target": "ایستگاه مترو کجا است؟",
+                "translit": "īstgāh-e metro kojā ast?"
+              },
               "audioUrl": null
             },
             {
@@ -890,8 +1446,14 @@
               "translit": "mostaqīm, dast-e rāst, dast-e chap",
               "english": "Straight ahead, on the right, on the left",
               "register": "both",
-              "spoken": { "target": "راست برو، بعد بپیچ چپ", "translit": "rāst boro, ba'd bepīch chap" },
-              "formal": { "target": "مستقیم بروید، سپس به چپ بپیچید", "translit": "mostaqīm beravīd, sepas be chap bepīchīd" },
+              "spoken": {
+                "target": "راست برو، بعد بپیچ چپ",
+                "translit": "rāst boro, ba'd bepīch chap"
+              },
+              "formal": {
+                "target": "مستقیم بروید، سپس به چپ بپیچید",
+                "translit": "mostaqīm beravīd, sepas be chap bepīchīd"
+              },
               "audioUrl": null
             }
           ],
@@ -902,11 +1464,29 @@
               "prompt": "You step up to a street corner and want to ask politely where the bazaar is.",
               "context": "Asking a passerby",
               "lines": [
-                { "speaker": "Passerby", "target": "بفرمایید؟", "translit": "befarmāyīd?", "english": "Yes, how can I help?", "register": "both" }
+                {
+                  "speaker": "Passerby",
+                  "target": "بفرمایید؟",
+                  "translit": "befarmāyīd?",
+                  "english": "Yes, how can I help?",
+                  "register": "both"
+                }
               ],
               "options": [
-                { "id": "a", "target": "ببخشید، بازار کجاست؟", "translit": "bebakhshīd, bāzār kojā-st?", "english": "Excuse me, where is the bazaar?", "register": "both" },
-                { "id": "b", "target": "دربست چنده؟", "translit": "darbast chand-e?", "english": "How much for a private taxi?", "register": "spoken" }
+                {
+                  "id": "a",
+                  "target": "ببخشید، بازار کجاست؟",
+                  "translit": "bebakhshīd, bāzār kojā-st?",
+                  "english": "Excuse me, where is the bazaar?",
+                  "register": "both"
+                },
+                {
+                  "id": "b",
+                  "target": "دربست چنده؟",
+                  "translit": "darbast chand-e?",
+                  "english": "How much for a private taxi?",
+                  "register": "spoken"
+                }
               ],
               "answerId": "a",
               "explanation": "Start with ببخشید (bebakhshīd) and follow with [place] کجاست؟ (kojā-st?, 'where is...?')."
@@ -918,11 +1498,27 @@
               "english": "Excuse me, go straight ahead.",
               "register": "spoken",
               "tokens": [
-                { "id": "d1", "target": "ببخشید،", "translit": "bebakhshīd," },
-                { "id": "d2", "target": "مستقیم", "translit": "mostaqīm" },
-                { "id": "d3", "target": "بروید", "translit": "beravīd" }
+                {
+                  "id": "d1",
+                  "target": "ببخشید،",
+                  "translit": "bebakhshīd,"
+                },
+                {
+                  "id": "d2",
+                  "target": "مستقیم",
+                  "translit": "mostaqīm"
+                },
+                {
+                  "id": "d3",
+                  "target": "بروید",
+                  "translit": "beravīd"
+                }
               ],
-              "answerIds": ["d1", "d2", "d3"],
+              "answerIds": [
+                "d1",
+                "d2",
+                "d3"
+              ],
               "explanation": "Notice the verb بروید (beravīd, polite 'go') sits calmly at the very end of the sentence."
             }
           ]
@@ -947,8 +1543,14 @@
               "translit": "qābel nadāreh",
               "english": "It's nothing / it's on the house (polite offer; insist on paying!)",
               "register": "spoken",
-              "spoken": { "target": "قابل نداره", "translit": "qābel nadāreh" },
-              "formal": { "target": "قابل شما را ندارد", "translit": "qābel-e shomā rā nadārad" },
+              "spoken": {
+                "target": "قابل نداره",
+                "translit": "qābel nadāreh"
+              },
+              "formal": {
+                "target": "قابل شما را ندارد",
+                "translit": "qābel-e shomā rā nadārad"
+              },
               "audioUrl": null
             },
             {
@@ -976,8 +1578,14 @@
               "translit": "kheili zahmat keshīdīd",
               "english": "You went to so much trouble (thank you to a host)",
               "register": "both",
-              "spoken": { "target": "خیلی زحمت کشیدین", "translit": "kheili zahmat keshīdīn" },
-              "formal": { "target": "بسیار زحمت کشیدید", "translit": "besyār zahmat keshīdīd" },
+              "spoken": {
+                "target": "خیلی زحمت کشیدین",
+                "translit": "kheili zahmat keshīdīn"
+              },
+              "formal": {
+                "target": "بسیار زحمت کشیدید",
+                "translit": "besyār zahmat keshīdīd"
+              },
               "audioUrl": null
             }
           ],
@@ -988,11 +1596,29 @@
               "prompt": "A baker hands you fresh sangak bread and smiles: 'قابل نداره!' How do you reply warmly while paying?",
               "context": "Taarof at a Tehran bakery",
               "lines": [
-                { "speaker": "Baker", "target": "بفرمایید، قابل نداره!", "translit": "befarmāyīd, qābel nadāreh!", "english": "Here you are—it's nothing!", "register": "spoken" }
+                {
+                  "speaker": "Baker",
+                  "target": "بفرمایید، قابل نداره!",
+                  "translit": "befarmāyīd, qābel nadāreh!",
+                  "english": "Here you are—it's nothing!",
+                  "register": "spoken"
+                }
               ],
               "options": [
-                { "id": "a", "target": "خواهش می‌کنم، اختیار دارید، بفرمایید.", "translit": "khāhesh mīkonam, ekhtiyār dārīd, befarmāyīd.", "english": "Please, you're too kind—here you go (handing money).", "register": "both" },
-                { "id": "b", "target": "ممنون، خداحافظ!", "translit": "mamnūn, khodāhāfez!", "english": "Thanks, bye! (walking out without paying)", "register": "both" }
+                {
+                  "id": "a",
+                  "target": "خواهش می‌کنم، اختیار دارید، بفرمایید.",
+                  "translit": "khāhesh mīkonam, ekhtiyār dārīd, befarmāyīd.",
+                  "english": "Please, you're too kind—here you go (handing money).",
+                  "register": "both"
+                },
+                {
+                  "id": "b",
+                  "target": "ممنون، خداحافظ!",
+                  "translit": "mamnūn, khodāhāfez!",
+                  "english": "Thanks, bye! (walking out without paying)",
+                  "register": "both"
+                }
               ],
               "answerId": "a",
               "explanation": "خواهش می‌کنم (please, don't mention it) + handing over the fare while saying بفرمایید completes the respectful exchange."
@@ -1002,9 +1628,24 @@
               "type": "match",
               "prompt": "Match each taarof phrase to what it signals socially.",
               "pairs": [
-                { "id": "t1", "target": "بفرمایید", "translit": "befarmāyīd", "english": "After you / please take a seat / here you are" },
-                { "id": "t2", "target": "قابل نداره", "translit": "qābel nadāreh", "english": "Polite refusal of payment (insist warmly)" },
-                { "id": "t3", "target": "خیلی زحمت کشیدید", "translit": "kheili zahmat keshīdīd", "english": "Warm thanks for a host's effort" }
+                {
+                  "id": "t1",
+                  "target": "بفرمایید",
+                  "translit": "befarmāyīd",
+                  "english": "After you / please take a seat / here you are"
+                },
+                {
+                  "id": "t2",
+                  "target": "قابل نداره",
+                  "translit": "qābel nadāreh",
+                  "english": "Polite refusal of payment (insist warmly)"
+                },
+                {
+                  "id": "t3",
+                  "target": "خیلی زحمت کشیدید",
+                  "translit": "kheili zahmat keshīdīd",
+                  "english": "Warm thanks for a host's effort"
+                }
               ],
               "explanation": "Taarof phrases are flexible tools: بفرمایید alone works at doors, dinner tables, shops, and phones."
             }
@@ -1038,8 +1679,14 @@
               "target": "من، تو، او، ما، شما، آن‌ها",
               "translit": "man, to, ū, mā, shomā, ānhā",
               "english": "I, you (sg), he/she, we, you (pl/polite), they",
-              "spoken": { "target": "من، تو، اون، ما، شما، اونا", "translit": "man, to, ūn, mā, shomā, ūnā" },
-              "formal": { "target": "من، تو، او، ما، شما، آن‌ها", "translit": "man, to, ū, mā, shomā, ānhā" },
+              "spoken": {
+                "target": "من، تو، اون، ما، شما، اونا",
+                "translit": "man, to, ūn, mā, shomā, ūnā"
+              },
+              "formal": {
+                "target": "من، تو، او، ما، شما، آن‌ها",
+                "translit": "man, to, ū, mā, shomā, ānhā"
+              },
               "audioUrl": null
             },
             {
@@ -1048,8 +1695,14 @@
               "target": "من هستم / منم — او هست / اونه",
               "translit": "man hastam / man-am — ū ast / ūn-e",
               "english": "Full vs enclitic 'to be': -am, -ī, ast/-e, -īm, -īd, -and/-an",
-              "spoken": { "target": "من خوشحالم / اون خونه است", "translit": "man khoshhāl-am / ūn khūn-ast" },
-              "formal": { "target": "من خوشحال هستم / او در خانه است", "translit": "man khoshhāl hastam / ū dar khāneh ast" },
+              "spoken": {
+                "target": "من خوشحالم / اون خونه است",
+                "translit": "man khoshhāl-am / ūn khūn-ast"
+              },
+              "formal": {
+                "target": "من خوشحال هستم / او در خانه است",
+                "translit": "man khoshhāl hastam / ū dar khāneh ast"
+              },
               "audioUrl": null
             },
             {
@@ -1058,8 +1711,15 @@
               "target": "من چای می‌نوشم",
               "translit": "man chāy mīnūsham",
               "english": "I drink tea (lit. I tea drink)",
-              "spoken": { "target": "من چای می‌خورم", "translit": "man chāy mīkhoram", "note": "In everyday Tehran speech, خوردن (khor-dan, 'eat/consume') is used for tea and water too!" },
-              "formal": { "target": "من چای می‌نوشم", "translit": "man chāy mīnūsham" },
+              "spoken": {
+                "target": "من چای می‌خورم",
+                "translit": "man chāy mīkhoram",
+                "note": "In everyday Tehran speech, خوردن (khor-dan, 'eat/consume') is used for tea and water too!"
+              },
+              "formal": {
+                "target": "من چای می‌نوشم",
+                "translit": "man chāy mīnūsham"
+              },
               "audioUrl": null
             }
           ],
@@ -1071,11 +1731,27 @@
               "english": "I am at home",
               "register": "spoken",
               "tokens": [
-                { "id": "s1", "target": "من", "translit": "man" },
-                { "id": "s2", "target": "خونه", "translit": "khūneh" },
-                { "id": "s3", "target": "هستم", "translit": "hastam" }
+                {
+                  "id": "s1",
+                  "target": "من",
+                  "translit": "man"
+                },
+                {
+                  "id": "s2",
+                  "target": "خونه",
+                  "translit": "khūneh"
+                },
+                {
+                  "id": "s3",
+                  "target": "هستم",
+                  "translit": "hastam"
+                }
               ],
-              "answerIds": ["s1", "s2", "s3"],
+              "answerIds": [
+                "s1",
+                "s2",
+                "s3"
+              ],
               "explanation": "Subject (من) + place (خونه) + verb at the end (هستم): man khūneh hastam."
             },
             {
@@ -1083,10 +1759,30 @@
               "type": "match",
               "prompt": "Match each short 'to be' ending to its subject.",
               "pairs": [
-                { "id": "b1", "target": "خوبم", "translit": "khūb-am", "english": "I am good (-am)" },
-                { "id": "b2", "target": "خوبی", "translit": "khūb-ī", "english": "You (sg) are good (-ī)" },
-                { "id": "b3", "target": "خوبه", "translit": "khūb-e", "english": "He/she/it is good (-e spoken)" },
-                { "id": "b4", "target": "خوبیم", "translit": "khūb-īm", "english": "We are good (-īm)" }
+                {
+                  "id": "b1",
+                  "target": "خوبم",
+                  "translit": "khūb-am",
+                  "english": "I am good (-am)"
+                },
+                {
+                  "id": "b2",
+                  "target": "خوبی",
+                  "translit": "khūb-ī",
+                  "english": "You (sg) are good (-ī)"
+                },
+                {
+                  "id": "b3",
+                  "target": "خوبه",
+                  "translit": "khūb-e",
+                  "english": "He/she/it is good (-e spoken)"
+                },
+                {
+                  "id": "b4",
+                  "target": "خوبیم",
+                  "translit": "khūb-īm",
+                  "english": "We are good (-īm)"
+                }
               ],
               "explanation": "The endings (-am, -ī, -e/ast, -īm, -īd/-īn, -and/-an) attach right onto nouns and adjectives."
             }
@@ -1111,8 +1807,16 @@
               "translit": "ketāb-e man",
               "english": "My book (lit. book-of me)",
               "breakdown": [
-                { "part": "کتابِ", "translit": "ketāb-e", "gloss": "book + ezāfe (-e)" },
-                { "part": "من", "translit": "man", "gloss": "I / my" }
+                {
+                  "part": "کتابِ",
+                  "translit": "ketāb-e",
+                  "gloss": "book + ezāfe (-e)"
+                },
+                {
+                  "part": "من",
+                  "translit": "man",
+                  "gloss": "I / my"
+                }
               ],
               "audioUrl": null
             },
@@ -1122,8 +1826,14 @@
               "target": "خانهٔ بزرگ / خونهٔ بزرگ",
               "translit": "khāneh-ye bozorg / spoken: khūne-ye bozorg",
               "english": "The big house (after a vowel, ezāfe adds a smooth -ye)",
-              "spoken": { "target": "خونه بزرگ", "translit": "khūne-ye bozorg" },
-              "formal": { "target": "خانهٔ بزرگ", "translit": "khāneh-ye bozorg" },
+              "spoken": {
+                "target": "خونه بزرگ",
+                "translit": "khūne-ye bozorg"
+              },
+              "formal": {
+                "target": "خانهٔ بزرگ",
+                "translit": "khāneh-ye bozorg"
+              },
               "audioUrl": null
             },
             {
@@ -1132,8 +1842,15 @@
               "target": "کتاب‌ها — دوستان",
               "translit": "ketāb-hā (spoken: ketāb-ā) — dūst-ān",
               "english": "Books (-hā works on everything; -ān is literary/animate plural)",
-              "spoken": { "target": "کتابا", "translit": "ketāb-ā", "note": "The h of -hā softens away in Tehran speech." },
-              "formal": { "target": "کتاب‌ها / دوستان", "translit": "ketāb-hā / dūst-ān" },
+              "spoken": {
+                "target": "کتابا",
+                "translit": "ketāb-ā",
+                "note": "The h of -hā softens away in Tehran speech."
+              },
+              "formal": {
+                "target": "کتاب‌ها / دوستان",
+                "translit": "ketāb-hā / dūst-ān"
+              },
               "audioUrl": null
             }
           ],
@@ -1145,11 +1862,27 @@
               "english": "My friend's book",
               "register": "both",
               "tokens": [
-                { "id": "e1", "target": "کتاب", "translit": "ketāb-e" },
-                { "id": "e2", "target": "دوست", "translit": "dūst-e" },
-                { "id": "e3", "target": "من", "translit": "man" }
+                {
+                  "id": "e1",
+                  "target": "کتاب",
+                  "translit": "ketāb-e"
+                },
+                {
+                  "id": "e2",
+                  "target": "دوست",
+                  "translit": "dūst-e"
+                },
+                {
+                  "id": "e3",
+                  "target": "من",
+                  "translit": "man"
+                }
               ],
-              "answerIds": ["e1", "e2", "e3"],
+              "answerIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
               "explanation": "Persian chains ezafe backward compared to English: کتابِ دوستِ من = book-of friend-of me."
             },
             {
@@ -1160,8 +1893,18 @@
               "audioTranslit": "ketāb-hā",
               "audioUrl": null,
               "options": [
-                { "id": "p1", "target": "کتاب‌ها", "translit": "ketāb-hā (spoken: ketāb-ā)", "english": "Books" },
-                { "id": "p2", "target": "کتابم", "translit": "ketāb-am", "english": "My book" }
+                {
+                  "id": "p1",
+                  "target": "کتاب‌ها",
+                  "translit": "ketāb-hā (spoken: ketāb-ā)",
+                  "english": "Books"
+                },
+                {
+                  "id": "p2",
+                  "target": "کتابم",
+                  "translit": "ketāb-am",
+                  "english": "My book"
+                }
               ],
               "answerId": "p1",
               "explanation": "-hā (-ها) turns almost any noun into a plural; in fast speech it sounds like -ā."
@@ -1195,8 +1938,14 @@
               "target": "می‌روم ← می‌رم",
               "translit": "mīravam (formal) → mīram (spoken)",
               "english": "I go / I am going",
-              "spoken": { "target": "می‌رم", "translit": "mīram" },
-              "formal": { "target": "می‌روم", "translit": "mīravam" },
+              "spoken": {
+                "target": "می‌رم",
+                "translit": "mīram"
+              },
+              "formal": {
+                "target": "می‌روم",
+                "translit": "mīravam"
+              },
               "audioUrl": null
             },
             {
@@ -1205,8 +1954,15 @@
               "target": "می‌خوام برم / خواهم رفت",
               "translit": "mīkhām beram (spoken) / khāham raft (formal)",
               "english": "I'm going to go / I will go",
-              "spoken": { "target": "فردا می‌رم بازار", "translit": "fardā mīram bāzār", "note": "Present tense with a future time word ('tomorrow') is the most common spoken future." },
-              "formal": { "target": "فردا به بازار خواهم رفت", "translit": "fardā be bāzār khāham raft" },
+              "spoken": {
+                "target": "فردا می‌رم بازار",
+                "translit": "fardā mīram bāzār",
+                "note": "Present tense with a future time word ('tomorrow') is the most common spoken future."
+              },
+              "formal": {
+                "target": "فردا به بازار خواهم رفت",
+                "translit": "fardā be bāzār khāham raft"
+              },
               "audioUrl": null
             }
           ],
@@ -1216,9 +1972,24 @@
               "type": "match",
               "prompt": "Pair each formal present/future phrase with its natural spoken Tehrani contraction.",
               "pairs": [
-                { "id": "c1", "target": "می‌روم", "translit": "mīravam (formal)", "english": "می‌رم (mīram — spoken)" },
-                { "id": "c2", "target": "می‌خواهم", "translit": "mīkhāham (formal)", "english": "می‌خوام (mīkhām — spoken)" },
-                { "id": "c3", "target": "می‌آید", "translit": "mīāyad (formal)", "english": "میاد (mīād — spoken)" }
+                {
+                  "id": "c1",
+                  "target": "می‌روم",
+                  "translit": "mīravam (formal)",
+                  "english": "می‌رم (mīram — spoken)"
+                },
+                {
+                  "id": "c2",
+                  "target": "می‌خواهم",
+                  "translit": "mīkhāham (formal)",
+                  "english": "می‌خوام (mīkhām — spoken)"
+                },
+                {
+                  "id": "c3",
+                  "target": "می‌آید",
+                  "translit": "mīāyad (formal)",
+                  "english": "می‌اد (mīād — spoken)"
+                }
               ],
               "explanation": "Tehran speech smoothly drops medial v/h/y sounds in common high-frequency verbs—once you recognize the pattern, listening becomes effortless."
             },
@@ -1228,11 +1999,29 @@
               "prompt": "A friend asks what you did yesterday (دیروز چیکار کردی؟). Pick the past-tense answer.",
               "context": "Talking about yesterday",
               "lines": [
-                { "speaker": "Sārā", "target": "دیروز چیکار کردی؟", "translit": "dīrūz chīkār kardī?", "english": "What did you do yesterday?", "register": "spoken" }
+                {
+                  "speaker": "Sārā",
+                  "target": "دیروز چیکار کردی؟",
+                  "translit": "dīrūz chīkār kardī?",
+                  "english": "What did you do yesterday?",
+                  "register": "spoken"
+                }
               ],
               "options": [
-                { "id": "a", "target": "رفتم بازار و چای خریدم.", "translit": "raftam bāzār o chāy kharīdam.", "english": "I went to the bazaar and bought tea.", "register": "spoken" },
-                { "id": "b", "target": "فردا می‌رم بازار.", "translit": "fardā mīram bāzār.", "english": "Tomorrow I'm going to the bazaar.", "register": "spoken" }
+                {
+                  "id": "a",
+                  "target": "رفتم بازار و چای خریدم.",
+                  "translit": "raftam bāzār o chāy kharīdam.",
+                  "english": "I went to the bazaar and bought tea.",
+                  "register": "spoken"
+                },
+                {
+                  "id": "b",
+                  "target": "فردا می‌رم بازار.",
+                  "translit": "fardā mīram bāzār.",
+                  "english": "Tomorrow I'm going to the bazaar.",
+                  "register": "spoken"
+                }
               ],
               "answerId": "a",
               "explanation": "رفتم (raftam, 'I went') and خریدم (kharīdam, 'I bought') use the clean past stems raft and kharīd."
@@ -1257,8 +2046,14 @@
               "target": "کار کردن",
               "translit": "kār kardan",
               "english": "To work (lit. work to-do)",
-              "spoken": { "target": "کار می‌کنم", "translit": "kār mīkonam" },
-              "formal": { "target": "کار می‌کنم", "translit": "kār mīkonam" },
+              "spoken": {
+                "target": "کار می‌کنم",
+                "translit": "kār mīkonam"
+              },
+              "formal": {
+                "target": "کار می‌کنم",
+                "translit": "kār mīkonam"
+              },
               "audioUrl": null
             },
             {
@@ -1267,8 +2062,14 @@
               "target": "خوشحال شدن",
               "translit": "khoshhāl shodan",
               "english": "To become happy / pleased to meet you",
-              "spoken": { "target": "خیلی خوشحال شدم", "translit": "kheili khoshhāl shodam" },
-              "formal": { "target": "بسیار خوشوقت شدم", "translit": "besyār khoshvaqt shodam" },
+              "spoken": {
+                "target": "خیلی خوشحال شدم",
+                "translit": "kheili khoshhāl shodam"
+              },
+              "formal": {
+                "target": "بسیار خوشوقت شدم",
+                "translit": "besyār khoshvaqt shodam"
+              },
               "audioUrl": null
             },
             {
@@ -1277,8 +2078,15 @@
               "target": "تو ← شما ← ایشان",
               "translit": "to (intimate) → shomā (polite) → īshūn (respectful 3rd person)",
               "english": "Three everyday registers of politeness",
-              "spoken": { "target": "ایشون دوستم هستن", "translit": "īshūn dūstam hastan", "note": "Using plural ایشون (īshūn) for one respected person—parent, teacher, stranger—is normal Iranian courtesy." },
-              "formal": { "target": "ایشان دوست من هستند", "translit": "īshān dūst-e man hastand" },
+              "spoken": {
+                "target": "ایشون دوستم هستن",
+                "translit": "īshūn dūstam hastan",
+                "note": "Using plural ایشون (īshūn) for one respected person—parent, teacher, stranger—is normal Iranian courtesy."
+              },
+              "formal": {
+                "target": "ایشان دوست من هستند",
+                "translit": "īshān dūst-e man hastand"
+              },
               "audioUrl": null
             }
           ],
@@ -1290,11 +2098,27 @@
               "english": "I'm very glad",
               "register": "both",
               "tokens": [
-                { "id": "k1", "target": "خیلی", "translit": "kheili" },
-                { "id": "k2", "target": "خوشحال", "translit": "khoshhāl" },
-                { "id": "k3", "target": "شدم", "translit": "shodam" }
+                {
+                  "id": "k1",
+                  "target": "خیلی",
+                  "translit": "kheili"
+                },
+                {
+                  "id": "k2",
+                  "target": "خوشحال",
+                  "translit": "khoshhāl"
+                },
+                {
+                  "id": "k3",
+                  "target": "شدم",
+                  "translit": "shodam"
+                }
               ],
-              "answerIds": ["k1", "k2", "k3"],
+              "answerIds": [
+                "k1",
+                "k2",
+                "k3"
+              ],
               "explanation": "خوشحال + شدم (happy + I became) illustrates how شدن turns adjectives into natural everyday feelings."
             },
             {
@@ -1302,10 +2126,30 @@
               "type": "match",
               "prompt": "Match each kardan / shodan compound verb to its meaning.",
               "pairs": [
-                { "id": "v1", "target": "کار کردن", "translit": "kār kardan", "english": "To work" },
-                { "id": "v2", "target": "فکر کردن", "translit": "fekr kardan", "english": "To think" },
-                { "id": "v3", "target": "باز کردن", "translit": "bāz kardan", "english": "To open" },
-                { "id": "v4", "target": "آماده شدن", "translit": "āmādeh shodan", "english": "To get ready" }
+                {
+                  "id": "v1",
+                  "target": "کار کردن",
+                  "translit": "kār kardan",
+                  "english": "To work"
+                },
+                {
+                  "id": "v2",
+                  "target": "فکر کردن",
+                  "translit": "fekr kardan",
+                  "english": "To think"
+                },
+                {
+                  "id": "v3",
+                  "target": "باز کردن",
+                  "translit": "bāz kardan",
+                  "english": "To open"
+                },
+                {
+                  "id": "v4",
+                  "target": "آماده شدن",
+                  "translit": "āmādeh shodan",
+                  "english": "To get ready"
+                }
               ],
               "explanation": "Notice the pairing: کردن (kardan) expresses doing an action; شدن (shodan) expresses becoming or entering a state."
             }
@@ -1346,7 +2190,7 @@
             {
               "id": "story-1-line-2",
               "kind": "reading",
-              "target": "امین جلوی نانوایی سنگکی ایستاده و بوی نان تازه می‌آید.",
+              "target": "امی‌ن جلوی نانوایی سنگکی ایستاده و بوی نان تازه می‌آید.",
               "translit": "Amīn jelo-ye nānvāyī-ye sangakī īstādeh o bū-ye nān-e tāzeh mīāyad.",
               "english": "Amin is standing in front of the sangak bakery, and the scent of fresh bread drifts out.",
               "register": "formal",
@@ -1355,11 +2199,17 @@
             {
               "id": "story-1-line-3",
               "kind": "reading",
-              "target": "امین می‌گوید: «سلام، خسته نباشید! دو تا نون سنگک برشته می‌خوام، لطفاً.»",
+              "target": "امی‌ن می‌گوید: «سلام، خسته نباشید! دو تا نون سنگک برشته می‌خوام، لطفاً.»",
               "translit": "Amīn mīgūyad: 'salām, khasteh nabāshīd! do tā nūn sangak bereshteh mīkhām, lotfan.'",
               "english": "Amin says: 'Hello, may you not be tired! I'd like two crisp sangak loaves, please.'",
-              "spoken": { "target": "سلام، خسته نباشید! دو تا نون سنگک برشته می‌خوام، لطفاً.", "translit": "salām, khasteh nabāshīd! do tā nūn sangak bereshteh mīkhām, lotfan." },
-              "formal": { "target": "سلام، خسته نباشید! دو عدد نان سنگک برشته می‌خواهم، لطفاً.", "translit": "salām, khasteh nabāshīd! do adad nān-e sangak-e bereshteh mīkhāham, lotfan." },
+              "spoken": {
+                "target": "سلام، خسته نباشید! دو تا نون سنگک برشته می‌خوام، لطفاً.",
+                "translit": "salām, khasteh nabāshīd! do tā nūn sangak bereshteh mīkhām, lotfan."
+              },
+              "formal": {
+                "target": "سلام، خسته نباشید! دو عدد نان سنگک برشته می‌خواهم، لطفاً.",
+                "translit": "salām, khasteh nabāshīd! do adad nān-e sangak-e bereshteh mīkhāham, lotfan."
+              },
               "audioUrl": null
             },
             {
@@ -1379,11 +2229,29 @@
               "prompt": "Someone greets you warmly at work with 'خسته نباشید!' (May you not be tired!). What is the classic warm reply?",
               "context": "Replying to خسته نباشید",
               "lines": [
-                { "speaker": "Customer", "target": "سلام، خسته نباشید!", "translit": "salām, khasteh nabāshīd!", "english": "Hello, may you not be tired!", "register": "both" }
+                {
+                  "speaker": "Customer",
+                  "target": "سلام، خسته نباشید!",
+                  "translit": "salām, khasteh nabāshīd!",
+                  "english": "Hello, may you not be tired!",
+                  "register": "both"
+                }
               ],
               "options": [
-                { "id": "a", "target": "سلامت باشید، ممنون!", "translit": "salāmat bāshīd, mamnūn!", "english": "May you stay healthy, thank you!", "register": "both" },
-                { "id": "b", "target": "ساعت هفت است.", "translit": "sā'at haft ast.", "english": "It is seven o'clock.", "register": "formal" }
+                {
+                  "id": "a",
+                  "target": "سلامت باشید، ممنون!",
+                  "translit": "salāmat bāshīd, mamnūn!",
+                  "english": "May you stay healthy, thank you!",
+                  "register": "both"
+                },
+                {
+                  "id": "b",
+                  "target": "ساعت هفت است.",
+                  "translit": "sā'at haft ast.",
+                  "english": "It is seven o'clock.",
+                  "register": "formal"
+                }
               ],
               "answerId": "a",
               "explanation": "سلامت باشید (salāmat bāshīd, 'may you have health') or زنده باشید (zendeh bāshīd) is the natural answer whenever someone says خسته نباشید."
@@ -1396,8 +2264,18 @@
               "audioTranslit": "do tā nūn sangak bereshteh",
               "audioUrl": null,
               "options": [
-                { "id": "s1", "target": "دو تا نون برشته", "translit": "do tā nūn bereshteh", "english": "Two crisp/well-baked loaves" },
-                { "id": "s2", "target": "یک فنجان چای سرد", "translit": "yek fenjān chāy-e sard", "english": "One cup of cold tea" }
+                {
+                  "id": "s1",
+                  "target": "دو تا نون برشته",
+                  "translit": "do tā nūn bereshteh",
+                  "english": "Two crisp/well-baked loaves"
+                },
+                {
+                  "id": "s2",
+                  "target": "یک فنجان چای سرد",
+                  "translit": "yek fenjān chāy-e sard",
+                  "english": "One cup of cold tea"
+                }
               ],
               "answerId": "s1",
               "explanation": "برشته (bereshteh) means toasted/crisp—a magic word at any Iranian bakery!"
@@ -1441,8 +2319,14 @@
               "target": "می‌گم: «با هل لطفاً. هوا هم امروز واقعاً دلچسبه.»",
               "translit": "mīgam: 'bā hel lotfan. havā ham emrūz vāqe'an delchasb-e.'",
               "english": "I say: 'With cardamom please. And the weather today is truly cozy/delightful.'",
-              "spoken": { "target": "می‌گم با هل لطفاً", "translit": "mīgam bā hel lotfan" },
-              "formal": { "target": "می‌گویم با هل لطفاً", "translit": "mīgūyam bā hel lotfan" },
+              "spoken": {
+                "target": "می‌گم با هل لطفاً",
+                "translit": "mīgam bā hel lotfan"
+              },
+              "formal": {
+                "target": "می‌گویم با هل لطفاً",
+                "translit": "mīgūyam bā hel lotfan"
+              },
               "audioUrl": null
             }
           ],
@@ -1452,10 +2336,30 @@
               "type": "match",
               "prompt": "Match the Persian teahouse words from the story.",
               "pairs": [
-                { "id": "t1", "target": "چنار", "translit": "chenār", "english": "Plane tree (sycamore)" },
-                { "id": "t2", "target": "نبات", "translit": "nabāt", "english": "Saffron rock candy" },
-                { "id": "t3", "target": "هل", "translit": "hel", "english": "Cardamom" },
-                { "id": "t4", "target": "دلچسب", "translit": "delchasb", "english": "Heart-pleasing / cozy" }
+                {
+                  "id": "t1",
+                  "target": "چنار",
+                  "translit": "chenār",
+                  "english": "Plane tree (sycamore)"
+                },
+                {
+                  "id": "t2",
+                  "target": "نبات",
+                  "translit": "nabāt",
+                  "english": "Saffron rock candy"
+                },
+                {
+                  "id": "t3",
+                  "target": "هل",
+                  "translit": "hel",
+                  "english": "Cardamom"
+                },
+                {
+                  "id": "t4",
+                  "target": "دلچسب",
+                  "translit": "delchasb",
+                  "english": "Heart-pleasing / cozy"
+                }
               ],
               "explanation": "Notice دلچسب (del + chasb, 'sticks to the heart'): Persian loves warm compounds built with دل (del, heart)."
             },
@@ -1466,7 +2370,11 @@
               "target": "چای با هل می‌خوری؟",
               "translit": "chāy bā hel mīkhorī?",
               "english": "Do you take tea with cardamom?",
-              "acceptedVariants": ["چای با هل می‌خوری", "chay ba hel mikhori", "chāy bā hel mīkhorī"],
+              "acceptedVariants": [
+                "چای با هل می‌خوری",
+                "chay ba hel mikhori",
+                "chāy bā hel mīkhorī"
+              ],
               "audioUrl": null,
               "explanation": "In a yes/no question without a question word, Persian keeps the exact word order and simply lifts its voice at the end."
             }
@@ -1509,8 +2417,14 @@
               "target": "مسافر روبه‌رویم کتاب شعری باز کرد و پرسید: «تا حالا شیراز رفته‌اید؟»",
               "translit": "mosāfer-e rū-be-rūyam ketāb-e she'rī bāz kard o porsīd: 'tā hālā Shīrāz rafteh-īd?'",
               "english": "The passenger across from me opened a book of poetry and asked: 'Have you ever been to Shiraz?'",
-              "spoken": { "target": "تا حالا شیراز رفتین؟", "translit": "tā hālā Shīrāz raftīn?" },
-              "formal": { "target": "تا به حال به شیراز رفته‌اید؟", "translit": "tā be hāl be Shīrāz rafteh-īd?" },
+              "spoken": {
+                "target": "تا حالا شیراز رفتین؟",
+                "translit": "tā hālā Shīrāz raftīn?"
+              },
+              "formal": {
+                "target": "تا به حال به شیراز رفته‌اید؟",
+                "translit": "tā be hāl be Shīrāz rafteh-īd?"
+              },
               "audioUrl": null
             }
           ],
@@ -1522,11 +2436,27 @@
               "english": "Have you ever been to Shiraz?",
               "register": "spoken",
               "tokens": [
-                { "id": "z1", "target": "تا حالا", "translit": "tā hālā" },
-                { "id": "z2", "target": "شیراز", "translit": "Shīrāz" },
-                { "id": "z3", "target": "رفته‌اید؟", "translit": "rafteh-īd?" }
+                {
+                  "id": "z1",
+                  "target": "تا حالا",
+                  "translit": "tā hālā"
+                },
+                {
+                  "id": "z2",
+                  "target": "شیراز",
+                  "translit": "Shīrāz"
+                },
+                {
+                  "id": "z3",
+                  "target": "رفته‌اید؟",
+                  "translit": "rafteh-īd?"
+                }
               ],
-              "answerIds": ["z1", "z2", "z3"],
+              "answerIds": [
+                "z1",
+                "z2",
+                "z3"
+              ],
               "explanation": "تا حالا (tā hālā, 'until now / ever') + place + past participle رفته‌اید ('you have gone') asks naturally about life experience."
             },
             {
@@ -1535,11 +2465,29 @@
               "prompt": "Answer the traveler politely if you have not been to Shiraz yet, and add that you would love to go.",
               "context": "Conversation on the train",
               "lines": [
-                { "speaker": "Traveler", "target": "تا حالا شیراز رفته‌اید؟", "translit": "tā hālā Shīrāz rafteh-īd?", "english": "Have you ever been to Shiraz?", "register": "both" }
+                {
+                  "speaker": "Traveler",
+                  "target": "تا حالا شیراز رفته‌اید؟",
+                  "translit": "tā hālā Shīrāz rafteh-īd?",
+                  "english": "Have you ever been to Shiraz?",
+                  "register": "both"
+                }
               ],
               "options": [
-                { "id": "a", "target": "نه هنوز، ولی خیلی دوست دارم برم.", "translit": "na hanūz, valī kheili dūst dāram beram.", "english": "Not yet, though I'd really love to go.", "register": "spoken" },
-                { "id": "b", "target": "بله، کوه پنهان است.", "translit": "baleh, kūh penhān ast.", "english": "Yes, the mountain is hidden.", "register": "formal" }
+                {
+                  "id": "a",
+                  "target": "نه هنوز، ولی خیلی دوست دارم برم.",
+                  "translit": "na hanūz, valī kheili dūst dāram beram.",
+                  "english": "Not yet, though I'd really love to go.",
+                  "register": "spoken"
+                },
+                {
+                  "id": "b",
+                  "target": "بله، کوه پنهان است.",
+                  "translit": "baleh, kūh penhān ast.",
+                  "english": "Yes, the mountain is hidden.",
+                  "register": "formal"
+                }
               ],
               "answerId": "a",
               "explanation": "دوست دارم برم (dūst dāram beram, 'I would love to go') pairs دوست داشتن ('to like/love') with the subjunctive برم (be-ram)."
@@ -1579,9 +2527,21 @@
               "register": "formal",
               "sourceNote": "Saadi of Shiraz (13th c.), Golestān, Chapter 1, Story 10 (public domain). Literal gloss by VELORA.",
               "breakdown": [
-                { "part": "بنی‌آدم", "translit": "banī-ādam", "gloss": "children of Adam / humanity" },
-                { "part": "اعضای یکدیگرند", "translit": "a'zā-ye yekdīgar-and", "gloss": "are limbs of one another" },
-                { "part": "ز یک گوهرند", "translit": "ze yek gowhar-and", "gloss": "are from one jewel / essence (gowhar)" }
+                {
+                  "part": "بنی‌آدم",
+                  "translit": "banī-ādam",
+                  "gloss": "children of Adam / humanity"
+                },
+                {
+                  "part": "اعضای یکدیگرند",
+                  "translit": "a'zā-ye yekdīgar-and",
+                  "gloss": "are limbs of one another"
+                },
+                {
+                  "part": "ز یک گوهرند",
+                  "translit": "ze yek gowhar-and",
+                  "gloss": "are from one jewel / essence (gowhar)"
+                }
               ],
               "audioUrl": null
             },
@@ -1595,9 +2555,21 @@
               "register": "formal",
               "sourceNote": "Hafez of Shiraz (14th c.), Dīvān, Ghazal 1 ('Alā yā ayyohā s-sāqī...', couplet 5; public domain). Literal gloss by VELORA.",
               "breakdown": [
-                { "part": "شب تاریک", "translit": "shab-e tārīk", "gloss": "dark night (ezafe links noun + adjective)" },
-                { "part": "گردابی چنین هایل", "translit": "gerdāb-ī chenīn hāyel", "gloss": "a whirlpool so fearsome" },
-                { "part": "سبکباران ساحل‌ها", "translit": "sabok-bārān-e sāhel-hā", "gloss": "those traveling light along the shores" }
+                {
+                  "part": "شب تاریک",
+                  "translit": "shab-e tārīk",
+                  "gloss": "dark night (ezafe links noun + adjective)"
+                },
+                {
+                  "part": "گردابی چنین هایل",
+                  "translit": "gerdāb-ī chenīn hāyel",
+                  "gloss": "a whirlpool so fearsome"
+                },
+                {
+                  "part": "سبکباران ساحل‌ها",
+                  "translit": "sabok-bārān-e sāhel-hā",
+                  "gloss": "those traveling light along the shores"
+                }
               ],
               "audioUrl": null
             }
@@ -1608,9 +2580,24 @@
               "type": "match",
               "prompt": "Match these poetic words and images from Saadi and Hafez to their literal roots.",
               "pairs": [
-                { "id": "g1", "target": "گوهر", "translit": "gowhar", "english": "Jewel / essence / origin" },
-                { "id": "g2", "target": "گرداب", "translit": "gerdāb", "english": "Whirlpool (gerd 'round' + āb 'water')" },
-                { "id": "g3", "target": "سبکبار", "translit": "sabok-bār", "english": "Lightly-laden (unburdened)" }
+                {
+                  "id": "g1",
+                  "target": "گوهر",
+                  "translit": "gowhar",
+                  "english": "Jewel / essence / origin"
+                },
+                {
+                  "id": "g2",
+                  "target": "گرداب",
+                  "translit": "gerdāb",
+                  "english": "Whirlpool (gerd 'round' + āb 'water')"
+                },
+                {
+                  "id": "g3",
+                  "target": "سبکبار",
+                  "translit": "sabok-bār",
+                  "english": "Lightly-laden (unburdened)"
+                }
               ],
               "explanation": "Persian poetry loves transparent compounds: گرداب is literally 'turning water', and سبکبار is 'carrying a light load'."
             },
@@ -1620,11 +2607,29 @@
               "prompt": "Someone asks what word in Hafez's ghazal carries the repeating '-hā' echo at the end of couplets (دل‌ها، منزل‌ها، ساحل‌ها).",
               "context": "Talking about Persian ghazal structure",
               "lines": [
-                { "speaker": "Reader", "target": "این تکرار «ـها» در آخر بیت‌ها چیه؟", "translit": "īn tekrār-e '-hā' dar ākhar-e beyt-hā chī-ye?", "english": "What is that repeating '-hā' at the end of the couplets?", "register": "spoken" }
+                {
+                  "speaker": "Reader",
+                  "target": "این تکرار «ها» در آخر بیت‌ها چیه؟",
+                  "translit": "īn tekrār-e '-hā' dar ākhar-e beyt-hā chī-ye?",
+                  "english": "What is that repeating '-hā' at the end of the couplets?",
+                  "register": "spoken"
+                }
               ],
               "options": [
-                { "id": "a", "target": "قافیه همراه با ردیفِ جمع («ـها») که صدا را در شعر تکرار می‌کنه.", "translit": "qāfiyeh hamrāh bā radīf-e jam' ('-hā') ke sedā rā dar she'r tekrār mīkoneh.", "english": "The rhyme plus a plural echo giving the ghazal its musical return.", "register": "spoken" },
-                { "id": "b", "target": "ردیف همیشه فعل گذشته است.", "translit": "radīf hamīsheh fe'l-e gozashteh ast.", "english": "A radif is always a past-tense verb.", "register": "formal" }
+                {
+                  "id": "a",
+                  "target": "قافیه همراه با ردیفِ جمع («ها») که صدا را در شعر تکرار می‌کنه.",
+                  "translit": "qāfiyeh hamrāh bā radīf-e jam' ('-hā') ke sedā rā dar she'r tekrār mīkoneh.",
+                  "english": "The rhyme plus a plural echo giving the ghazal its musical return.",
+                  "register": "spoken"
+                },
+                {
+                  "id": "b",
+                  "target": "ردیف همی‌شه فعل گذشته است.",
+                  "translit": "radīf hamīsheh fe'l-e gozashteh ast.",
+                  "english": "A radif is always a past-tense verb.",
+                  "register": "formal"
+                }
               ],
               "answerId": "a",
               "explanation": "In Ghazal 1, words like دل‌ها (del-hā), منزل‌ها (manzel-hā), and ساحل‌ها (sāhel-hā) carry the -l rhyme into the repeating -hā ending."
@@ -1684,9 +2689,24 @@
               "type": "match",
               "prompt": "Match each poetic form and poet to how it is structured.",
               "pairs": [
-                { "id": "f1", "target": "رباعی (Rubā'ī)", "translit": "A-A-B-A", "english": "Four-line philosophical epigram (Khayyam)" },
-                { "id": "f2", "target": "مثنوی (Masnavī)", "translit": "A-A, B-B, C-C", "english": "Long storytelling in paired rhyming couplets (Rumi, Ferdowsi)" },
-                { "id": "f3", "target": "غزل (Ghazal)", "translit": "A-A, B-A, C-A", "english": "Lyric poem with returning rhyme/radif (Hafez, Saadi)" }
+                {
+                  "id": "f1",
+                  "target": "رباعی (Rubā'ī)",
+                  "translit": "A-A-B-A",
+                  "english": "Four-line philosophical epigram (Khayyam)"
+                },
+                {
+                  "id": "f2",
+                  "target": "مثنوی (Masnavī)",
+                  "translit": "A-A, B-B, C-C",
+                  "english": "Long storytelling in paired rhyming couplets (Rumi, Ferdowsi)"
+                },
+                {
+                  "id": "f3",
+                  "target": "غزل (Ghazal)",
+                  "translit": "A-A, B-A, C-A",
+                  "english": "Lyric poem with returning rhyme/radif (Hafez, Saadi)"
+                }
               ],
               "explanation": "Because a masnavī changes rhyme on every couplet (AA BB CC), a poet can write tens of thousands of lines without running out of rhymes!"
             },
@@ -1697,7 +2717,12 @@
               "target": "بشنو این نی چون شکایت می‌کند",
               "translit": "beshnov īn ney chūn shekāyat mīkonad",
               "english": "Listen to this reed flute as it complains",
-              "acceptedVariants": ["بشنو این نی", "بشنو از نی", "beshnov in ney", "beshnov az ney"],
+              "acceptedVariants": [
+                "بشنو این نی",
+                "بشنو از نی",
+                "beshnov in ney",
+                "beshnov az ney"
+              ],
               "audioUrl": null,
               "explanation": "Notice بشنو (beshnov, 'listen!')—built from شنیدن (shenīdan, 'to hear') with the imperative prefix be-."
             }
@@ -1719,7 +2744,7 @@
             {
               "id": "meter-motaqareb",
               "kind": "verse",
-              "target": "بَـنـی آ دَ مَـعْـضـا یِ یِکـدیـگَـرَنْد",
+              "target": "بَنی آ دَ مَعْضا یِ یِکدیگَرَنْد",
               "translit": "ba-nī ā-da-ma' zā-ye yek-dī-ga-rand (∪ — — | ∪ — — | ∪ — — | ∪ —)",
               "english": "Syllable-by-syllable scansion of Saadi's first half-line in motaqāreb meter",
               "literalGloss": "∪ ba | — nī | — ā | ∪ da | — ma' | — zā | ∪ ye | — yek | — dī | ∪ ga | — rand",
@@ -1730,7 +2755,7 @@
             {
               "id": "meter-ramal",
               "kind": "verse",
-              "target": "بِشْـنُـو اینْ نِیْ / چـونْ شِـکا یَتْ / می کُـنَدْ",
+              "target": "بِشْنُو اینْ نِیْ / چونْ شِکا یَتْ / می کُنَدْ",
               "translit": "besh-no-vīn ney / chūn she-kā-yat / mī-ko-nad (— ∪ — — | — ∪ — — | — ∪ —)",
               "english": "Rumi's Masnavī opening rides the flowing ramal meter (fā'elāton fā'elāton fā'elon)",
               "register": "formal",
@@ -1748,21 +2773,73 @@
               "verseTranslit": "be nā-mē kho-dā-van-de jā-nō khe-rad",
               "meterName": "Bahr-e Motaqāreb (∪ — — | ∪ — — | ∪ — — | ∪ —)",
               "pattern": [
-                { "label": "be", "kind": "short", "syllable": "∪" },
-                { "label": "nā", "kind": "long", "syllable": "—" },
-                { "label": "mē", "kind": "long", "syllable": "—" },
-                { "label": "kho", "kind": "short", "syllable": "∪" },
-                { "label": "dā", "kind": "long", "syllable": "—" },
-                { "label": "van", "kind": "long", "syllable": "—" },
-                { "label": "de", "kind": "short", "syllable": "∪" },
-                { "label": "jā", "kind": "long", "syllable": "—" },
-                { "label": "nō", "kind": "long", "syllable": "—" },
-                { "label": "khe", "kind": "short", "syllable": "∪" },
-                { "label": "rad", "kind": "long", "syllable": "—" }
+                {
+                  "label": "be",
+                  "kind": "short",
+                  "syllable": "∪"
+                },
+                {
+                  "label": "nā",
+                  "kind": "long",
+                  "syllable": "—"
+                },
+                {
+                  "label": "mē",
+                  "kind": "long",
+                  "syllable": "—"
+                },
+                {
+                  "label": "kho",
+                  "kind": "short",
+                  "syllable": "∪"
+                },
+                {
+                  "label": "dā",
+                  "kind": "long",
+                  "syllable": "—"
+                },
+                {
+                  "label": "van",
+                  "kind": "long",
+                  "syllable": "—"
+                },
+                {
+                  "label": "de",
+                  "kind": "short",
+                  "syllable": "∪"
+                },
+                {
+                  "label": "jā",
+                  "kind": "long",
+                  "syllable": "—"
+                },
+                {
+                  "label": "nō",
+                  "kind": "long",
+                  "syllable": "—"
+                },
+                {
+                  "label": "khe",
+                  "kind": "short",
+                  "syllable": "∪"
+                },
+                {
+                  "label": "rad",
+                  "kind": "long",
+                  "syllable": "—"
+                }
               ],
               "choices": [
-                { "id": "m1", "label": "Rumi's Masnavī ('Beshnov īn ney...')", "detail": "Uses ramal meter (— ∪ — —)" },
-                { "id": "m2", "label": "Ferdowsi's Shāhnāmeh ('Be nām-e khodāvand...')", "detail": "Uses motaqāreb meter (∪ — —)" }
+                {
+                  "id": "m1",
+                  "label": "Rumi's Masnavī ('Beshnov īn ney...')",
+                  "detail": "Uses ramal meter (— ∪ — —)"
+                },
+                {
+                  "id": "m2",
+                  "label": "Ferdowsi's Shāhnāmeh ('Be nām-e khodāvand...')",
+                  "detail": "Uses motaqāreb meter (∪ — —)"
+                }
               ],
               "answerId": "m1",
               "explanation": "Ferdowsi's Shāhnāmeh and Saadi's Bani Ādam both use motaqāreb (∪ — —), while Rumi's Masnavī uses the contemplative ramal meter (— ∪ — —)."
@@ -1774,11 +2851,27 @@
               "english": "In the name of the Lord of life and wisdom",
               "register": "formal",
               "tokens": [
-                { "id": "sh1", "target": "به نام", "translit": "be nām-e" },
-                { "id": "sh2", "target": "خداوند", "translit": "khodāvand-e" },
-                { "id": "sh3", "target": "جان و خرد", "translit": "jān o kherad" }
+                {
+                  "id": "sh1",
+                  "target": "به نام",
+                  "translit": "be nām-e"
+                },
+                {
+                  "id": "sh2",
+                  "target": "خداوند",
+                  "translit": "khodāvand-e"
+                },
+                {
+                  "id": "sh3",
+                  "target": "جان و خرد",
+                  "translit": "jān o kherad"
+                }
               ],
-              "answerIds": ["sh1", "sh2", "sh3"],
+              "answerIds": [
+                "sh1",
+                "sh2",
+                "sh3"
+              ],
               "explanation": "Notice how two ezafe links—nām-e khodāvand-e—carry all the way into جان و خرد (life-breath and wisdom)."
             }
           ]
@@ -1815,8 +2908,14 @@
               "english": "Thank you! (lit. may your hand not ache)",
               "literalGloss": "hand-your pain may-not-do",
               "register": "spoken",
-              "spoken": { "target": "دستتون درد نکنه", "translit": "dastetūn dard nakoneh (polite)" },
-              "formal": { "target": "دست شما درد نکند", "translit": "dast-e shomā dard nakonad" },
+              "spoken": {
+                "target": "دستتون درد نکنه",
+                "translit": "dastetūn dard nakoneh (polite)"
+              },
+              "formal": {
+                "target": "دست شما درد نکند",
+                "translit": "dast-e shomā dard nakonad"
+              },
               "audioUrl": null
             },
             {
@@ -1838,8 +2937,14 @@
               "english": "I miss you (lit. my heart has grown narrow for you)",
               "literalGloss": "heart-my for-you tight has-become",
               "register": "spoken",
-              "spoken": { "target": "دلم برات تنگ شده", "translit": "delam barāt tang shodeh" },
-              "formal": { "target": "دلم برایت تنگ شده است", "translit": "delam barāyat tang shodeh ast" },
+              "spoken": {
+                "target": "دلم برات تنگ شده",
+                "translit": "delam barāt tang shodeh"
+              },
+              "formal": {
+                "target": "دلم برایت تنگ شده است",
+                "translit": "delam barāyat tang shodeh ast"
+              },
               "audioUrl": null
             },
             {
@@ -1860,9 +2965,24 @@
               "type": "match",
               "prompt": "Match each Persian idiom to its literal picture and real meaning.",
               "pairs": [
-                { "id": "i1", "target": "دستت درد نکنه", "translit": "dastet dard nakoneh", "english": "Thank you (lit. may your hand not ache)" },
-                { "id": "i2", "target": "چشم", "translit": "chashm", "english": "Gladly / consider it done (lit. eye)" },
-                { "id": "i3", "target": "دلم برات تنگ شده", "translit": "delam barāt tang shodeh", "english": "I miss you (lit. my heart grew tight for you)" }
+                {
+                  "id": "i1",
+                  "target": "دستت درد نکنه",
+                  "translit": "dastet dard nakoneh",
+                  "english": "Thank you (lit. may your hand not ache)"
+                },
+                {
+                  "id": "i2",
+                  "target": "چشم",
+                  "translit": "chashm",
+                  "english": "Gladly / consider it done (lit. eye)"
+                },
+                {
+                  "id": "i3",
+                  "target": "دلم برات تنگ شده",
+                  "translit": "delam barāt tang shodeh",
+                  "english": "I miss you (lit. my heart grew tight for you)"
+                }
               ],
               "explanation": "Learning Persian idioms reveals a warm habit of expression—gratitude honors effort, and longing is felt physically in the heart."
             },
@@ -1872,11 +2992,29 @@
               "prompt": "You bump into an old friend unexpectedly in a completely different city. Which proverb fits the moment?",
               "context": "Unexpected reunion",
               "lines": [
-                { "speaker": "Friend", "target": "واای، باورت می‌شه اینجا همو دیدیم؟", "translit": "vāy, bāvaret mīsheh īnjā ham-o dīdīm?", "english": "Whoa, can you believe we ran into each other here?", "register": "spoken" }
+                {
+                  "speaker": "Friend",
+                  "target": "واای، باورت می‌شه اینجا همو دیدیم؟",
+                  "translit": "vāy, bāvaret mīsheh īnjā ham-o dīdīm?",
+                  "english": "Whoa, can you believe we ran into each other here?",
+                  "register": "spoken"
+                }
               ],
               "options": [
-                { "id": "a", "target": "راست گفتن کوه به کوه نمی‌رسه، آدم به آدم می‌رسه!", "translit": "rāst goftan kūh be kūh nemīreseh, ādam be ādam mīreseh!", "english": "Truly, mountains don't meet mountains, people meet people!", "register": "spoken" },
-                { "id": "b", "target": "قابل نداره، بفرمایید!", "translit": "qābel nadāreh, befarmāyīd!", "english": "It's nothing, go ahead!", "register": "spoken" }
+                {
+                  "id": "a",
+                  "target": "راست گفتن کوه به کوه نمی‌رسه، آدم به آدم می‌رسه!",
+                  "translit": "rāst goftan kūh be kūh nemīreseh, ādam be ādam mīreseh!",
+                  "english": "Truly, mountains don't meet mountains, people meet people!",
+                  "register": "spoken"
+                },
+                {
+                  "id": "b",
+                  "target": "قابل نداره، بفرمایید!",
+                  "translit": "qābel nadāreh, befarmāyīd!",
+                  "english": "It's nothing, go ahead!",
+                  "register": "spoken"
+                }
               ],
               "answerId": "a",
               "explanation": "کوه به کوه نمی‌رسه، آدم به آدم می‌رسه is the beloved proverb for every surprise reunion."
@@ -1902,8 +3040,14 @@
               "target": "بر اساس گزارش جدید، نمایشگاه کتاب تهران هفتهٔ آینده در حالی آغاز می‌شود که بیش از هزار ناشر در آن شرکت کرده‌اند.",
               "translit": "bar asās-e gozāresh-e jadīd, namāyeshgāh-e ketāb-e Tehrān hafteh-ye āyandeh dar hāl-ī āghāz mīshavad ke bīsh az hezār nāsher dar ān sherkat kardeh-and.",
               "english": "According to a new report, the Tehran Book Fair opens next week as more than a thousand publishers are taking part in it.",
-              "spoken": { "target": "هفتهٔ دیگه نمایشگاه کتاب تهران شروع می‌شه و بیش از هزار تا ناشر توش هستن.", "translit": "hafteh-ye dīgeh namāyeshgāh-e ketāb-e Tehrān shorū' mīsheh o bīsh az hezār tā nāsher tūsh hastan." },
-              "formal": { "target": "نمایشگاه کتاب تهران هفتهٔ آینده آغاز می‌شود.", "translit": "namāyeshgāh-e ketāb-e Tehrān hafteh-ye āyandeh āghāz mīshavad." },
+              "spoken": {
+                "target": "هفتهٔ دیگه نمایشگاه کتاب تهران شروع می‌شه و بیش از هزار تا ناشر توش هستن.",
+                "translit": "hafteh-ye dīgeh namāyeshgāh-e ketāb-e Tehrān shorū' mīsheh o bīsh az hezār tā nāsher tūsh hastan."
+              },
+              "formal": {
+                "target": "نمایشگاه کتاب تهران هفتهٔ آینده آغاز می‌شود.",
+                "translit": "namāyeshgāh-e ketāb-e Tehrān hafteh-ye āyandeh āghāz mīshavad."
+              },
               "audioUrl": null
             },
             {
@@ -1922,9 +3066,24 @@
               "type": "match",
               "prompt": "Match each formal news phrase with its plain spoken counterpart.",
               "pairs": [
-                { "id": "nw1", "target": "آغاز می‌شود", "translit": "āghāz mīshavad (formal)", "english": "شروع می‌شه (shorū' mīsheh — spoken)" },
-                { "id": "nw2", "target": "هفتهٔ آینده", "translit": "hafteh-ye āyandeh (formal)", "english": "هفتهٔ دیگه (hafteh-ye dīgeh — spoken)" },
-                { "id": "nw3", "target": "بر اساس گزارش", "translit": "bar asās-e gozāresh-e", "english": "According to the report" }
+                {
+                  "id": "nw1",
+                  "target": "آغاز می‌شود",
+                  "translit": "āghāz mīshavad (formal)",
+                  "english": "شروع می‌شه (shorū' mīsheh — spoken)"
+                },
+                {
+                  "id": "nw2",
+                  "target": "هفتهٔ آینده",
+                  "translit": "hafteh-ye āyandeh (formal)",
+                  "english": "هفتهٔ دیگه (hafteh-ye dīgeh — spoken)"
+                },
+                {
+                  "id": "nw3",
+                  "target": "بر اساس گزارش",
+                  "translit": "bar asās-e gozāresh-e",
+                  "english": "According to the report"
+                }
               ],
               "explanation": "Persian formal prose often picks a more literary noun (آغاز 'beginning' instead of شروع; آینده 'coming' instead of دیگه 'other/next'), while keeping the exact same grammar."
             },
@@ -1935,11 +3094,27 @@
               "english": "According to a new report, it begins next week.",
               "register": "formal",
               "tokens": [
-                { "id": "nw4", "target": "بر اساس گزارش جدید،", "translit": "bar asās-e gozāresh-e jadīd," },
-                { "id": "nw5", "target": "هفتهٔ آینده", "translit": "hafteh-ye āyandeh" },
-                { "id": "nw6", "target": "آغاز می‌شود.", "translit": "āghāz mīshavad." }
+                {
+                  "id": "nw4",
+                  "target": "بر اساس گزارش جدید،",
+                  "translit": "bar asās-e gozāresh-e jadīd,"
+                },
+                {
+                  "id": "nw5",
+                  "target": "هفتهٔ آینده",
+                  "translit": "hafteh-ye āyandeh"
+                },
+                {
+                  "id": "nw6",
+                  "target": "آغاز می‌شود.",
+                  "translit": "āghāz mīshavad."
+                }
               ],
-              "answerIds": ["nw4", "nw5", "nw6"],
+              "answerIds": [
+                "nw4",
+                "nw5",
+                "nw6"
+              ],
               "explanation": "برگزاری / آغاز شدن (bargozār shodan / āghāz shodan) are staples of news and academic Persian."
             }
           ]
@@ -1990,9 +3165,24 @@
               "type": "match",
               "prompt": "Match each regional feature to Tehran (Farsi), Kabul (Dari), or Dushanbe (Tajik).",
               "pairs": [
-                { "id": "d1", "target": "نون / خونه", "translit": "nūn / khūneh", "english": "Spoken Tehrani (Iranian Persian) ā → ū shift" },
-                { "id": "d2", "target": "تشکر / روز (rōz)", "translit": "tashakor / rōz", "english": "Dari (Afghanistan) preserving classical ō & ē" },
-                { "id": "d3", "target": "Салом, дӯсти ман", "translit": "salom, dūsti man", "english": "Tajik (Tajikistan) written in Cyrillic script" }
+                {
+                  "id": "d1",
+                  "target": "نون / خونه",
+                  "translit": "nūn / khūneh",
+                  "english": "Spoken Tehrani (Iranian Persian) ā → ū shift"
+                },
+                {
+                  "id": "d2",
+                  "target": "تشکر / روز (rōz)",
+                  "translit": "tashakor / rōz",
+                  "english": "Dari (Afghanistan) preserving classical ō & ē"
+                },
+                {
+                  "id": "d3",
+                  "target": "Салом, дӯсти ман",
+                  "translit": "salom, dūsti man",
+                  "english": "Tajik (Tajikistan) written in Cyrillic script"
+                }
               ],
               "explanation": "All three read classical poets together—hearing Dari and Tajik actually lets you hear how medieval Persian vowels sounded!"
             },
@@ -2002,11 +3192,29 @@
               "prompt": "A Tajik friend writes 'Салом! Шумо чӣ хел?' in Cyrillic. What are they asking?",
               "context": "Reading across scripts",
               "lines": [
-                { "speaker": "Tajik friend", "target": "Салом! Шумо чӣ хел?", "translit": "salom! shumo chī khel?", "english": "Hello! How are you?", "register": "spoken" }
+                {
+                  "speaker": "Tajik friend",
+                  "target": "Салом! Шумо чӣ хел?",
+                  "translit": "salom! shumo chī khel?",
+                  "english": "Hello! How are you?",
+                  "register": "spoken"
+                }
               ],
               "options": [
-                { "id": "a", "target": "سلام! شما چطور هستید؟ — خوبم، ممنون!", "translit": "salām! shomā chetor hastīd? — khūbam, mamnūn!", "english": "Hello! How are you? — I'm well, thank you!", "register": "both" },
-                { "id": "b", "target": "این چنده؟", "translit": "īn chand-e?", "english": "How much is this?", "register": "spoken" }
+                {
+                  "id": "a",
+                  "target": "سلام! شما چطور هستید؟ — خوبم، ممنون!",
+                  "translit": "salām! shomā chetor hastīd? — khūbam, mamnūn!",
+                  "english": "Hello! How are you? — I'm well, thank you!",
+                  "register": "both"
+                },
+                {
+                  "id": "b",
+                  "target": "این چنده؟",
+                  "translit": "īn chand-e?",
+                  "english": "How much is this?",
+                  "register": "spoken"
+                }
               ],
               "answerId": "a",
               "explanation": "Шумо is شما (shomā), and чӣ хел means 'how/what kind'—putting Tajik right next to Tehran's حالتون چطوره!"
