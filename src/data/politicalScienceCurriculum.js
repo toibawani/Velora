@@ -312,5 +312,126 @@ export const POLITICAL_SCIENCE_CURRICULUM = {
         },
       ],
     },
+    {
+      id: 'between-states',
+      title: 'Between states, and inside them',
+      intro: 'Two ways a system of separate powers is held together: by negotiation, and by a written division of authority.',
+      topics: [
+        {
+          id: 'diplomacy',
+          title: 'Diplomacy',
+          kicker: 'The work of getting an agreement without a war',
+          minutes: 16,
+          story: 'The word comes from the Greek for a folded document, and the practice is older than the word: states have sent people to talk to other states for as long as there have been states to send them. What is modern is the machinery. Resident ambassadors, immunity written into treaty law, a bag that cannot be opened, and a convention that a message can be delivered without the messenger being arrested. Without that machinery, most agreements between unfriendly governments would have no channel to travel down.',
+          sections: [
+            {
+              heading: 'What the job actually is',
+              body: 'Four tasks, and only the first one is famous. A mission negotiates on instructions from its capital, it represents its state in public as well as in private, it reports back on what the host government is thinking, which is often the most valuable product, and it protects its citizens when they are arrested, stranded or bereaved abroad. Reporting is the part the public never sees and the part capitals most depend on, because a good embassy knows what a government is going to do before it does it.',
+            },
+            {
+              heading: 'The rules that make it possible',
+              body: 'Congress of Vienna in 1815 sorted out the ranks of diplomats because the negotiators could not agree who went into a room first, which sounds petty until you notice that precedence was a real claim about status between states. The modern framework is the 1961 Vienna Convention on Diplomatic Relations: the mission is inviolable, the {{diplomatic immunity}} of the staff protects them from prosecution, and the diplomatic bag cannot be opened. The escape valve is {{persona non grata}}: a host government may declare any diplomat unwelcome and require them to leave, without giving a reason. Immunity protects a person from the courts, not from being sent home.',
+            },
+            {
+              heading: 'Leverage is what you would do next',
+              body: 'Negotiation theory gives the useful word {{batna}}: your best alternative to a negotiated agreement. It is the thing you would do if the talks failed, and it sets the floor of any deal, because no agreement is better than your next best option. A country with a good BATNA can walk away and mean it. A country with a bad one signs what it can get. The 1962 Cuban missile crisis is the standard case: both sides’ alternatives were war, which made the alternatives terrible and the agreement urgent, and the channel that carried it was a private conversation between the American attorney general and the Soviet ambassador rather than a public exchange of notes.',
+            },
+            {
+              heading: 'The one idea',
+              body: 'Diplomacy is the management of relations between states by negotiation, and its power comes from having a protected channel and a real alternative.',
+            },
+            {
+              heading: 'Worked example',
+              body: 'Take two countries arguing about a tariff. Country A wants the tariff removed and threatens to raise its own. Before any meeting, each side should write down its BATNA. For A it might be a subsidy to its exporters, which costs money but keeps the market. For B it might be nothing, because the exports are its only foreign currency. B cannot walk away, and both delegations know it. The negotiation is not decided by the arguments made in the room; it is set by the two alternatives written down before anyone entered it. That is why preparation is the job and the meeting is only the delivery.',
+            },
+            {
+              heading: 'Common mistake',
+              body: 'People treat diplomacy as politeness, then conclude it is weak. It is the opposite: it is the machinery for making threats legible without having to carry them out, which is cheaper than war and often more effective. The second mistake is to think ambassadors decide policy. They carry instructions, and a diplomat who invents a position is in more trouble at home than abroad. The third is to think the channels disappear when relations break: they usually go quiet rather than closed, and the quiet channel is often the one that ends a crisis.',
+            },
+            {
+              heading: 'Remember it',
+              body: 'A channel, a set of rules, and a BATNA. Three checks: (1) Name the four tasks of a mission. (2) What can a host government do to a diplomat it cannot prosecute? (3) Write your own BATNA for a negotiation you are actually in.',
+            },
+            {
+              heading: 'Go deeper',
+              body: 'Read the Vienna Convention, which is short and reads like a contract, then read the public record of the 1962 crisis: the ExComm transcripts and Robert Kennedy’s own account, Thirteen Days, written from inside the room. For the theory, Fisher and Ury’s Getting to Yes is thirty years old and still the clearest account of interests against positions. Then look at how sanctions replaced much of the negotiating in the last two decades, and ask what that does to a profession built on talking.',
+            },
+            {
+              heading: 'Difficult words',
+              body: '{{diplomatic immunity}}: protection from prosecution, not from expulsion. {{persona non grata}}: declared unwelcome, told to leave. {{batna}}: the deal you would take instead.',
+            },
+          ],
+          connections: [
+            'International law is the frame diplomacy works inside, and the conventions are its statute book.',
+            'War and peace is the outcome the channel exists to avoid, which is why the two topics sit beside each other.',
+            'Negotiation is also how coalition governments and committees work, which makes BATNA a general tool.',
+          ],
+          uncertainty: 'Whether the resident embassy is being replaced by summits, sanctions and social media is debated, and the honest answer is that the reporting function has not been replaced by anything. How much immunity should cover, given the abuses the convention has permitted, is a live argument in international law.',
+          career: 'Foreign services, trade negotiation, humanitarian access, conflict mediation and corporate government affairs all run on the same four tasks.',
+          sources: [
+            { label: 'Encyclopaedia Britannica, “Diplomacy” (the practice and its history)', url: 'https://www.britannica.com/topic/diplomacy' },
+            { label: 'Wikipedia, “Vienna Convention on Diplomatic Relations” (1961, immunity and inviolability)', url: 'https://en.wikipedia.org/wiki/Vienna_Convention_on_Diplomatic_Relations' },
+            { label: 'Wikipedia, “Best alternative to a negotiated agreement” (Fisher and Ury, 1981)', url: 'https://en.wikipedia.org/wiki/Best_alternative_to_a_negotiated_agreement' },
+          ],
+        },
+        {
+          id: 'federalism',
+          title: 'Federalism',
+          kicker: 'Two governments, each with its own claim to decide',
+          minutes: 16,
+          story: 'In a federal country, the state or province is not an office of the national government. It has its own constitutional authority over its own list of subjects, and the centre cannot abolish it by passing a law. That is the difference between a federation and a country with a habit of local administration, and it is why federal systems argue so much about lists.',
+          sections: [
+            {
+              heading: 'The word, and the three arrangements',
+              body: '{{Federalism}} divides power between a central government and regional ones, each with authority the other cannot simply take away. Confederalism is looser: the centre is a creature of the regions. Unitarism is tighter: the centre may create and abolish regional powers. There are about twenty-five federations, holding a large share of the world’s people, and they include the United States, India, Germany, Canada, Australia, Switzerland, Brazil and Nigeria. The interesting thing is that one word covers all of them, and no two of those constitutions divide power the same way.',
+            },
+            {
+              heading: 'India’s three lists',
+              body: 'The Indian Constitution puts subjects on the Union List, the State List and the Concurrent List. Defence and currency are Union; police and public health are State; criminal law and, since the 42nd Amendment in 1976, education and forests are Concurrent, which means both may legislate and a central law prevails if they clash. The constitution calls the country a Union of States, and Kenneth Wheare described the arrangement as {{quasi-federal}}, because the centre has powers that a textbook federation would not give it. Article 356, under which the President may take over a state’s administration, is the clearest example of that tilt.',
+            },
+            {
+              heading: 'Why the details decide the outcomes',
+              body: 'Germany gives the states little independent legislative space and a large role in administration: most federal law is carried out by the Länder, and their governments sit in the Bundesrat and can block parts of it. The United States reserves undeclared powers to the states through the Tenth Amendment and then lets the Supreme Court arbitrate, which is why American federalism fights happen in court rather than in cabinets. India added the Goods and Services Tax Council by amendment in 2016, which makes tax a shared decision. None of these details is decoration. Each one decides who has to be persuaded.',
+            },
+            {
+              heading: 'The one idea',
+              body: 'Federalism is a division of power that neither level can end by itself, and the allocation of subjects is where the real politics happens.',
+            },
+            {
+              heading: 'Worked example',
+              body: 'Ask who legislates on schooling in India. Education is on the Concurrent List, so Parliament may set a national standard, which it did with the Right to Education Act of 2009, while a state may legislate on its own syllabus, language policy and school recognition. Both acts of legislation are valid, and the central one prevails only where the two conflict. Now ask the same question in the United States: education is not an enumerated federal power at all, so federal influence works through money attached to conditions rather than through a national act. Same question, two institutional answers, two completely different political fights.',
+            },
+            {
+              heading: 'Common mistake',
+              body: 'People use federalism for any decentralisation, which erases the thing that makes it interesting. A {{devolution}} settlement, such as the one Scotland and Wales received in 1998, hands power to regional institutions by ordinary law that Westminster can change, because Parliament remains sovereign. Federalism is a limit, devolution is a delegation. The second mistake is to assume federal systems are created by splitting an existing state. Some come together from separate units, as the American and Swiss did, and some hold together a diverse country by agreeing to share power, as India and Nigeria did, and the difference shapes what the system can survive.',
+            },
+            {
+              heading: 'Remember it',
+              body: 'Two governments, neither dismissible by the other. Three checks: (1) Which list would a new subject most likely land on, and who decides? (2) Why is the United Kingdom not a federation? (3) Name one thing a court decides in a federation that a cabinet decides in a unitary state.',
+            },
+            {
+              heading: 'Go deeper',
+              body: 'Read the Seventh Schedule of the Indian Constitution, which is a list of the country’s arguments written in advance, and then find one central and one state law that both touch a subject on it. Read Wheare for the definition and for the phrase quasi-federal. Then read Alfred Stepan on coming-together and holding-together federations, which is the clearest short argument for why two countries with the same design behave differently.',
+            },
+            {
+              heading: 'Difficult words',
+              body: '{{federalism}}: two levels, neither removable by the other. {{devolution}}: power lent by law and revocable by law. {{quasi-federal}}: federal in form, centralised in practice.',
+            },
+          ],
+          connections: [
+            'The constitution is the document the lists live in, and the amendment rule decides whether they can change.',
+            'Electoral systems decide who controls each level, which is why federal and state election results can differ sharply.',
+            'Federalism is the standard answer to a country with many languages, which makes it a question for political theory too.',
+          ],
+          uncertainty: 'Whether India is federal, quasi-federal or something the vocabulary has not named is still argued, and the argument turns on how much weight the emergency powers carry. Whether federal systems hold large countries together better than unitary ones is a question the evidence does not answer cleanly, because the countries that choose federation are not a random sample.',
+          career: 'Constitutional law, intergovernmental relations, tax policy, urban planning and any organisation with regional units all run into the same design question.',
+          sources: [
+            { label: 'Encyclopaedia Britannica, “Federalism” (the form and its variants)', url: 'https://www.britannica.com/topic/federalism' },
+            { label: 'Wikipedia, “Federalism in India” (the three lists and the 42nd Amendment)', url: 'https://en.wikipedia.org/wiki/Federalism_in_India' },
+            { label: 'Wikipedia, “Seventh Schedule to the Constitution of India” (the lists themselves)', url: 'https://en.wikipedia.org/wiki/Seventh_Schedule_to_the_Constitution_of_India' },
+          ],
+        },
+      ],
+    },
   ],
 };

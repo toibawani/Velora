@@ -192,6 +192,42 @@ const TERMS: GlossaryEntry[] = [
       'A state that keeps its seat at the United Nations and loses the thing the seat was for: control of its territory, a working tax system, and a court that decides disputes. The label is contested, because it is usually applied from outside.',
   },
   {
+    term: 'diplomatic immunity',
+    definition:
+      'The rule, written down in the 1961 Vienna Convention, that a diplomat may not be arrested or prosecuted in the country they are posted to. It exists so that a government cannot pressure a messenger, and it is withdrawn by sending the person home as persona non grata.',
+    see: 'persona non grata',
+  },
+  {
+    term: 'persona non grata',
+    definition:
+      'Latin for an unwelcome person: the formal declaration that a diplomat is no longer acceptable and must leave. It needs no reason and no trial, which is why expulsions come in pairs and are read as a message rather than a legal finding.',
+    see: 'diplomatic immunity',
+  },
+  {
+    term: 'batna',
+    definition:
+      'Your best alternative to a negotiated agreement, the term Roger Fisher and William Ury gave it in 1981. It is what you would do if talks failed, and it sets the real floor of any deal: no agreement is worth more than your next best option.',
+    see: 'social contract',
+  },
+  {
+    term: 'federalism',
+    definition:
+      'A constitution that divides power between a central government and regional ones, each with its own authority that the other cannot simply abolish. The regional units are not local offices of the centre; they are governments in their own right.',
+    see: 'devolution',
+  },
+  {
+    term: 'devolution',
+    definition:
+      'Handing powers to a regional body by ordinary law, which can be taken back the same way. Scotland, Wales and Northern Ireland have devolved institutions inside a state that remains legally unitary, which is why it is not federalism.',
+    see: 'federalism',
+  },
+  {
+    term: 'quasi-federal',
+    definition:
+      'Kenneth Wheare’s description of a constitution that is federal in form but centralised in practice, with strong central powers over the states. He applied it to India, and the word is a judgement about how the system works rather than about what it says.',
+    see: 'federalism',
+  },
+  {
     term: 'sortition',
     definition:
       'Choosing officials by lottery rather than election. Athens filled most of its council and courts this way, and it is the one democratic device that cannot be bought, which is why it keeps being proposed again.',
