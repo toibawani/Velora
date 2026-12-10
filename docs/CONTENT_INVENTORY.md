@@ -18,22 +18,22 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Disciplines | 34 |
 | Atlas topics | 572 |
 | Topics that open a read | 173 (30%) |
-| Lessons | 138 (81 done to the bar) |
+| Lessons | 138 (97 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
-| Written but below the bar | 61 |
+| Written but below the bar | 45 |
 | Empty (no read) | 399 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 3 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 410 / 410 |
+| Inline glossary links, resolved / total | 443 / 443 |
 
 ## By field
 
 | Field | topics | lessons (done) | entries (done) | thin | empty | avg words | median | sourced | linked | sim/game |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Science | 188 | 95 (49) | 12 (9) | 49 | 81 | 561 | 623 | 107 | 66 | 8 |
+| Science | 188 | 95 (65) | 12 (9) | 33 | 81 | 608 | 702 | 107 | 74 | 8 |
 | Philosophy | 88 | 15 (4) | 11 (10) | 12 | 62 | 686 | 428 | 26 | 15 | 0 |
 | History | 78 | 7 (7) | 12 (12) | 0 | 59 | 736 | 320 | 19 | 19 | 0 |
 | Political Science | 71 | 7 (7) | 0 (0) | 0 | 64 | 774 | 773 | 7 | 7 | 0 |
@@ -77,7 +77,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Science / Computer Science | 19 | 0 (0) | 11 (8) | 3 | 8 | 377 | 387 | 11 | 8 | 0 |
 | Philosophy / Branches | 37 | 13 (4) | 10 (9) | 10 | 14 | 726 | 428 | 23 | 14 | 0 |
 | Science / Chemistry | 32 | 32 (10) | 0 (0) | 22 | 0 | 454 | 511 | 32 | 10 | 0 |
-| Science / Physics | 55 | 44 (28) | 1 (1) | 16 | 10 | 638 | 702 | 45 | 37 | 8 |
+| Science / Physics | 55 | 44 (44) | 1 (1) | 0 | 10 | 750 | 732 | 45 | 45 | 8 |
 
 ## Written topics
 
@@ -175,21 +175,21 @@ Every topic that opens a read, with its measured length. 173 rows.
 | Science / Chemistry | Coordination Chemistry | lesson | 188 | 1 | 2 | 0 | 1 | thin |
 | Science / Physics | Cosmology | lesson | 707 | 7 | 3 | 2 | 1 | done |
 | Science / Physics | Crystals | lesson | 702 | 7 | 3 | 2 | 2 | done |
-| Science / Physics | Current Electricity | lesson | 408 | 1 | 4 | 2 | 1 | thin |
+| Science / Physics | Current Electricity | lesson | 738 | 8 | 4 | 5 | 1 | done |
 | Science / Computer Science | Cybersecurity | deep-read | 412 | 4 | 1 | 3 | 1 | done |
 | Science / Space Science | Dark Matter | lesson | 701 | 7 | 3 | 2 | 0 | done |
 | Science / Computer Science | Databases | deep-read | 337 | 4 | 1 | 2 | 0 | done |
 | Science / Computer Science | Deep Learning | deep-read | 389 | 4 | 1 | 0 | 0 | thin |
-| Science / Physics | Diffraction | lesson | 429 | 1 | 4 | 0 | 1 | thin |
+| Science / Physics | Diffraction | lesson | 732 | 8 | 4 | 2 | 1 | done |
 | Science / Computer Science | Distributed Systems | deep-read | 341 | 4 | 1 | 1 | 0 | done |
 | Science / Biology | DNA | lesson | 660 | 5 | 4 | 0 | 1 | thin |
 | Science / Chemistry | DNA & RNA | lesson | 179 | 1 | 2 | 0 | 0 | thin |
 | Science / Earth & Environmental Science | Earthquakes | lesson | 700 | 7 | 3 | 2 | 2 | done |
-| Science / Physics | Electric Charge | lesson | 426 | 1 | 3 | 0 | 0 | thin |
-| Science / Physics | Electric Fields | lesson | 396 | 1 | 3 | 0 | 2 | thin |
-| Science / Physics | Electric Potential | lesson | 382 | 1 | 3 | 1 | 2 | thin |
+| Science / Physics | Electric Charge | lesson | 778 | 7 | 3 | 2 | 0 | done |
+| Science / Physics | Electric Fields | lesson | 707 | 7 | 3 | 3 | 3 | done |
+| Science / Physics | Electric Potential | lesson | 703 | 7 | 3 | 3 | 2 | done |
 | Science / Chemistry | Electrochemistry | lesson | 537 | 5 | 3 | 0 | 2 | thin |
-| Science / Physics | Electromagnetic Induction | lesson | 418 | 1 | 3 | 1 | 2 | thin |
+| Science / Physics | Electromagnetic Induction | lesson | 702 | 7 | 3 | 3 | 2 | done |
 | Science / Physics | Entropy | lesson | 823 | 7 | 4 | 2 | 2 | done |
 | Science / Chemistry | Environmental Chemistry | lesson | 858 | 7 | 3 | 2 | 4 | done |
 | Science / Chemistry | Enzymes | lesson | 180 | 1 | 2 | 0 | 3 | thin |
@@ -203,34 +203,34 @@ Every topic that opens a read, with its measured length. 173 rows.
 | Science / Physics | Heat Engines | lesson | 870 | 7 | 3 | 3 | 2 | done |
 | Science / Chemistry | Hydrocarbons | lesson | 233 | 1 | 2 | 0 | 0 | thin |
 | Science / Chemistry | Industrial Chemistry | lesson | 809 | 7 | 3 | 2 | 1 | done |
-| Science / Physics | Interference | lesson | 831 | 8 | 3 | 2 | 1 | done |
+| Science / Physics | Interference | lesson | 866 | 9 | 3 | 2 | 1 | done |
 | Science / Physics | Laws of Thermodynamics | lesson | 826 | 7 | 3 | 7 | 3 | done |
-| Science / Physics | Lenses | lesson | 730 | 7 | 3 | 2 | 1 | done |
+| Science / Physics | Lenses | lesson | 777 | 8 | 3 | 2 | 1 | done |
 | Science / Chemistry | Lipids | lesson | 764 | 7 | 2 | 3 | 2 | done |
 | Science / Computer Science | Machine Learning | deep-read | 387 | 4 | 1 | 5 | 0 | done |
-| Science / Physics | Magnetism | lesson | 382 | 1 | 4 | 0 | 2 | thin |
+| Science / Physics | Magnetism | lesson | 754 | 8 | 4 | 2 | 2 | done |
 | Science / Chemistry | Materials Chemistry | lesson | 861 | 7 | 3 | 2 | 0 | done |
-| Science / Physics | Maxwell’s Equations | lesson | 396 | 1 | 4 | 0 | 1 | thin |
-| Science / Physics | Mechanical Waves | lesson | 427 | 1 | 3 | 0 | 0 | thin |
+| Science / Physics | Maxwell’s Equations | lesson | 700 | 7 | 4 | 2 | 2 | done |
+| Science / Physics | Mechanical Waves | lesson | 759 | 8 | 3 | 2 | 1 | done |
 | Science / Chemistry | Medicinal Chemistry | lesson | 181 | 1 | 2 | 0 | 0 | thin |
 | Science / Chemistry | Metabolism | lesson | 888 | 7 | 3 | 3 | 2 | done |
 | Science / Chemistry | Metals | lesson | 208 | 1 | 2 | 0 | 1 | thin |
 | Science / Chemistry | Minerals | lesson | 187 | 1 | 2 | 0 | 1 | thin |
-| Science / Physics | Mirrors | lesson | 412 | 1 | 3 | 0 | 0 | thin |
+| Science / Physics | Mirrors | lesson | 709 | 8 | 3 | 2 | 0 | done |
 | Science / Physics | Momentum | lesson | 778 | 8 | 3 | 2 | 2 | done |
 | Science / Physics | Motion | lesson | 893 | 7 | 4 | 2 | 2 | done |
 | Science / Biology | Natural Selection | lesson | 730 | 7 | 3 | 2 | 2 | done |
 | Science / Space Science | Neutron Stars | lesson | 721 | 7 | 3 | 2 | 2 | done |
 | Science / Chemistry | Non-metals | lesson | 218 | 1 | 2 | 0 | 0 | thin |
 | Science / Chemistry | Nuclear Chemistry | lesson | 182 | 1 | 2 | 0 | 2 | thin |
-| Science / Physics | Nuclear Physics | lesson | 379 | 1 | 4 | 1 | 0 | thin |
+| Science / Physics | Nuclear Physics | lesson | 715 | 8 | 4 | 3 | 2 | done |
 | Science / Biology | Organelles | lesson | 568 | 5 | 3 | 0 | 2 | thin |
 | Science / Physics | Oscillations | lesson | 770 | 7 | 3 | 2 | 0 | done |
 | Science / Physics | Particle Physics | lesson | 801 | 7 | 4 | 2 | 0 | done |
 | Science / Chemistry | Periodic Table | lesson | 221 | 1 | 2 | 0 | 2 | thin |
 | Science / Physics | Photoelectric Effect | lesson | 718 | 7 | 3 | 4 | 1 | done |
 | Science / Physics | Plasma Physics | lesson | 700 | 7 | 2 | 2 | 3 | done |
-| Science / Physics | Polarization | lesson | 404 | 1 | 3 | 0 | 0 | thin |
+| Science / Physics | Polarization | lesson | 716 | 8 | 3 | 2 | 0 | done |
 | Science / Chemistry | Polymers | lesson | 225 | 1 | 2 | 0 | 0 | thin |
 | Science / Computer Science | Programming | deep-read | 402 | 4 | 1 | 2 | 0 | done |
 | Science / Biology | Protein Synthesis | lesson | 466 | 1 | 4 | 0 | 0 | thin |
@@ -242,12 +242,12 @@ Every topic that opens a read, with its measured length. 173 rows.
 | Science / Chemistry | Reactions | lesson | 211 | 1 | 2 | 0 | 0 | thin |
 | Science / Physics | Reflection | lesson | 852 | 7 | 3 | 2 | 0 | done |
 | Science / Physics | Refraction | lesson | 849 | 7 | 4 | 3 | 0 | done |
-| Science / Physics | Resonance | lesson | 400 | 1 | 4 | 1 | 0 | thin |
+| Science / Physics | Resonance | lesson | 707 | 8 | 4 | 2 | 0 | done |
 | Science / Biology | RNA | lesson | 577 | 5 | 3 | 0 | 1 | thin |
 | Science / Physics | Rotational Motion | lesson | 777 | 7 | 4 | 2 | 2 | done |
 | Science / Physics | Solids | lesson | 708 | 7 | 3 | 2 | 2 | done |
 | Science / Chemistry | Solutions | lesson | 549 | 5 | 3 | 0 | 3 | thin |
-| Science / Physics | Sound | lesson | 400 | 1 | 4 | 1 | 2 | thin |
+| Science / Physics | Sound | lesson | 718 | 8 | 4 | 3 | 2 | done |
 | Science / Chemistry | Spectroscopy | lesson | 176 | 1 | 2 | 0 | 1 | thin |
 | Science / Space Science | Stars | lesson | 720 | 7 | 3 | 2 | 0 | done |
 | Science / Physics | Superconductivity | lesson | 700 | 7 | 3 | 2 | 2 | done |
@@ -255,9 +255,9 @@ Every topic that opens a read, with its measured length. 173 rows.
 | Science / Chemistry | Thermodynamics | lesson | 560 | 5 | 3 | 0 | 3 | thin |
 | Science / Earth & Environmental Science | Tsunamis | lesson | 704 | 7 | 3 | 2 | 1 | done |
 | Science / Earth & Environmental Science | Volcanoes | lesson | 702 | 7 | 3 | 2 | 1 | done |
-| Science / Physics | Wave Motion | lesson | 413 | 1 | 3 | 1 | 1 | thin |
+| Science / Physics | Wave Motion | lesson | 755 | 8 | 3 | 3 | 2 | done |
 | Science / Physics | Wave-Particle Duality | lesson | 702 | 7 | 3 | 3 | 5 | done |
-| Science / Physics | Work, Energy & Power | lesson | 584 | 5 | 3 | 1 | 2 | thin |
+| Science / Physics | Work, Energy & Power | lesson | 701 | 7 | 3 | 3 | 2 | done |
 
 ## Thinnest written topics
 
@@ -279,8 +279,8 @@ Every topic that opens a read, with its measured length. 173 rows.
 - Existence (Philosophy / Branches): 228 words, 4 parts, 1 sources, 1 links
 - Hydrocarbons (Science / Chemistry): 233 words, 1 parts, 2 sources, 0 links
 - Computer Networks (Science / Computer Science): 344 words, 4 parts, 1 sources, 0 links
-- Nuclear Physics (Science / Physics): 379 words, 1 parts, 4 sources, 1 links
 - Artificial Intelligence (Science / Computer Science): 382 words, 4 parts, 1 sources, 0 links
+- Deep Learning (Science / Computer Science): 389 words, 4 parts, 1 sources, 0 links
 
 ## Reads that name a dictionary term but link to no entry
 
@@ -298,8 +298,8 @@ The dictionary has entries for these words, and the read mentions them without a
 - Chemical Equilibrium: Concentration, Logarithm
 - Chemical Kinetics: Activation Energy, Concentration, Enzymes
 - Coordination Chemistry: Catalysis
-- Diffraction: Limit
 - DNA: Function
-- Electric Fields: Momentum, Infinity
+- Electrochemistry: Mole, Zero
+- Enzymes: Activation Energy, Concentration, Enzymes
 
 Measured from src/data + src/minds + src/games by `scripts/inventory.js`. No counts are typed by hand.
