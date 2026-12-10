@@ -140,6 +140,12 @@ export default function LanguageHome() {
         <Link to={`/languages/${langId}/words`} className="lang-chip-btn">
           Word bank
         </Link>
+        <Link to={`/languages/${langId}/revision`} className="lang-chip-btn">
+          Revision
+        </Link>
+        <Link to={`/languages/${langId}/dictionary`} className="lang-chip-btn">
+          Dictionary
+        </Link>
       </div>
 
       {draftOpen ? (

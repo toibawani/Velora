@@ -52,6 +52,47 @@ export function removeWord(langId, word) {
   return current.savedWords;
 }
 
+export function loadMistakes(langId) {
+  const all = readValue('velora_language_mistakes', {}) || {};
+  return all[langId] || [];
+}
+
+export function recordMistake(langId, entry) {
+  const all = readValue('velora_language_mistakes', {}) || {};
+  const current = all[langId] || [];
+  const next = [...current, { ...entry, at: Date.now() }];
+  all[langId] = next.slice(-200);
+  writeValue('velora_language_mistakes', all);
+  return all[langId];
+}
+
+export function updateWordReview(langId, word, remembered) {
+  const current = loadLanguageProgress(langId);
+  const saved = (current.savedWords || []).map((item) => {
+    if (item.word !== word) return item;
+    const reviews = (item.reviews || 0) + 1;
+    const status = remembered
+      ? (reviews >= 3 ? 'mastered' : reviews >= 2 ? 'familiar' : 'learning')
+      : 'learning';
+    const days = remembered ? Math.min(14, Math.pow(2, reviews)) : 1;
+    return {
+      ...item,
+      status,
+      reviews,
+      lastReviewed: Date.now(),
+      nextReview: Date.now() + days * 24 * 60 * 60 * 1000,
+    };
+  });
+  saveLanguageProgress(langId, { savedWords: saved });
+  return saved;
+}
+
+export function wordsDueForReview(langId) {
+  const now = Date.now();
+  const progress = loadLanguageProgress(langId);
+  return (progress.savedWords || []).filter((item) => !item.nextReview || item.nextReview <= now);
+}
+
 export function inferLevel(langId, pack) {
   const completed = loadLanguageProgress(langId).completedLessons;
   if (!completed.length) return 'A0';
