@@ -188,12 +188,15 @@ describe('resolveAtlasTopic', () => {
 
   test('distinguishes a field with no curriculum from a topic with no lesson', () => {
     // These are different failures and the UI says different things about them.
-    expect(at('political-science', 'State').kind).toBe('unmapped-field');
     expect(at('geography', 'Monsoons').kind).toBe('unmapped-field');
-    // Literature used to be the third example here. It now has a curriculum, so
-    // it moved to the test above and this one keeps only the two fields that
-    // still have nothing written behind them at all.
+    // Literature and Political Science used to be examples here. Both now have
+    // curricula, so both moved to the test above and this one keeps only the
+    // field that still has nothing written behind it at all.
     expect(at('literature', 'Shakespeare').kind).toBe('unwritten');
+    expect(at('political-science', 'Sovereignty').kind).toBe('unwritten');
+    expect(at('political-science', 'State')).toEqual({
+      kind: 'lesson', subject: 'political-science', topicId: 'state', title: 'State', fieldId: 'political-science',
+    });
   });
 
   test('no topic in the whole atlas resolves to nothing at all', () => {
@@ -267,7 +270,7 @@ describe('fieldCoverage', () => {
       return kind === 'lesson' || kind === 'deep-read';
     }).length;
 
-    expect(written).toBe(159);
+    expect(written).toBe(161);
     expect(all.length).toBeGreaterThan(500);
   });
 
@@ -316,7 +319,7 @@ describe('fieldCoverage', () => {
     expect(perField.history.total).toBe(78);
     // The three fields with no curriculum must still report as unwritten rather
     // than quietly counting as written, and their totals still have to sum.
-    expect(perField['political-science'].written).toBe(0);
+    expect(perField['political-science'].written).toBe(2);
     expect(perField.geography.written).toBe(0);
     // Literature is written now: four lessons at the Atlas topics Sonnet,
     // Novel, Tragedy and Magical Realism. The other eighty-eight literature
@@ -325,7 +328,7 @@ describe('fieldCoverage', () => {
     // And the parts still have to add up to the whole, which is what catches a
     // field being added to the map but never counted.
     const summed = Object.values(perField).reduce((total, field) => total + field.written, 0);
-    expect(summed).toBe(159);
+    expect(summed).toBe(161);
   });
 
   test('every written philosophy lesson is reachable from at least one Atlas topic', () => {

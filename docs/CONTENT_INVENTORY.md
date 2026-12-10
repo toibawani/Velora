@@ -17,17 +17,17 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 6 |
 | Disciplines | 34 |
 | Atlas topics | 572 |
-| Topics that open a read | 156 (27%) |
-| Lessons | 121 (37 done to the bar) |
+| Topics that open a read | 158 (28%) |
+| Lessons | 123 (39 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
 | Written but below the bar | 88 |
-| Empty (no read) | 416 |
+| Empty (no read) | 414 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 3 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 221 / 221 |
+| Inline glossary links, resolved / total | 235 / 235 |
 
 ## By field
 
@@ -36,7 +36,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Science | 188 | 95 (22) | 12 (9) | 76 | 81 | 445 | 409 | 107 | 48 | 8 |
 | Philosophy | 88 | 15 (4) | 11 (10) | 12 | 62 | 686 | 428 | 26 | 15 | 0 |
 | History | 78 | 7 (7) | 12 (12) | 0 | 59 | 736 | 320 | 19 | 19 | 0 |
-| Political Science | 71 | 0 (0) | 0 (0) | 0 | 71 | 0 | 0 | 0 | 0 | 0 |
+| Political Science | 71 | 2 (2) | 0 (0) | 0 | 69 | 748 | 756 | 2 | 2 | 0 |
 | Geography | 55 | 0 (0) | 0 (0) | 0 | 55 | 0 | 0 | 0 | 0 | 0 |
 | Literature | 92 | 4 (4) | 0 (0) | 0 | 88 | 746 | 742 | 4 | 4 | 0 |
 
@@ -49,7 +49,6 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | History / Medieval History | 10 | 0 (0) | 0 (0) | 0 | 10 | 0 | 0 | 0 | 0 | 0 |
 | History / Regional History | 6 | 0 (0) | 0 (0) | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | History / History Themes | 10 | 0 (0) | 0 (0) | 0 | 10 | 0 | 0 | 0 | 0 | 0 |
-| Political Science / Political Theory | 19 | 0 (0) | 0 (0) | 0 | 19 | 0 | 0 | 0 | 0 | 0 |
 | Political Science / Political Institutions | 10 | 0 (0) | 0 (0) | 0 | 10 | 0 | 0 | 0 | 0 | 0 |
 | Political Science / Comparative Politics | 7 | 0 (0) | 0 (0) | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
 | Political Science / Indian Politics | 14 | 0 (0) | 0 (0) | 0 | 14 | 0 | 0 | 0 | 0 | 0 |
@@ -66,6 +65,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Literature / Major Authors | 18 | 0 (0) | 0 (0) | 0 | 18 | 0 | 0 | 0 | 0 | 0 |
 | History / Indian History | 16 | 1 (1) | 0 (0) | 0 | 15 | 1431 | 1431 | 1 | 1 | 0 |
 | Literature / Literary Movements | 15 | 1 (1) | 0 (0) | 0 | 14 | 739 | 739 | 1 | 1 | 0 |
+| Political Science / Political Theory | 19 | 2 (2) | 0 (0) | 0 | 17 | 748 | 756 | 2 | 2 | 0 |
 | Philosophy / Philosophical Traditions | 25 | 2 (0) | 1 (1) | 2 | 22 | 374 | 418 | 3 | 1 | 0 |
 | Literature / Literary Forms | 22 | 3 (3) | 0 (0) | 0 | 19 | 748 | 742 | 3 | 3 | 0 |
 | Science / Earth & Environmental Science | 16 | 4 (4) | 0 (0) | 0 | 12 | 703 | 704 | 4 | 4 | 0 |
@@ -81,7 +81,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 156 rows.
+Every topic that opens a read, with its measured length. 158 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -134,6 +134,8 @@ Every topic that opens a read, with its measured length. 156 rows.
 | Philosophy / Branches | Skepticism | deep-read | 285 | 4 | 1 | 2 | 0 | done |
 | Philosophy / Philosophical Traditions | Skepticism | deep-read | 285 | 4 | 1 | 2 | 0 | done |
 | Philosophy / Philosophical Traditions | Stoicism | lesson | 418 | 3 | 3 | 0 | 1 | thin |
+| Political Science / Political Theory | Democracy | lesson | 740 | 7 | 3 | 8 | 1 | done |
+| Political Science / Political Theory | State | lesson | 756 | 7 | 3 | 6 | 1 | done |
 | Science / Computer Science | Algorithms & Data Structures | deep-read | 356 | 4 | 1 | 2 | 0 | done |
 | Science / Computer Science | Artificial Intelligence | deep-read | 382 | 4 | 1 | 0 | 0 | thin |
 | Science / Space Science | Astrobiology | lesson | 704 | 7 | 3 | 2 | 1 | done |
