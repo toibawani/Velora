@@ -33,51 +33,51 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 | Field | topics | lessons (done) | entries (done) | thin | empty | avg words | median | sourced | linked | sim/game |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Science | 188 | 176 (176) | 12 (12) | 0 | 0 | 1173 | 1243 | 188 | 188 | 9 |
-| Philosophy | 88 | 77 (77) | 11 (11) | 0 | 0 | 1168 | 1320 | 88 | 88 | 0 |
-| History | 78 | 66 (66) | 12 (12) | 0 | 0 | 1182 | 1326 | 78 | 78 | 0 |
-| Political Science | 71 | 71 (71) | 0 (0) | 0 | 0 | 1698 | 1801 | 71 | 71 | 0 |
-| Geography | 55 | 55 (55) | 0 (0) | 0 | 0 | 1249 | 1319 | 55 | 55 | 0 |
-| Literature | 92 | 92 (92) | 0 (0) | 0 | 0 | 1502 | 1566 | 92 | 92 | 0 |
+| Science | 188 | 176 (176) | 12 (12) | 0 | 0 | 1232 | 1243 | 188 | 188 | 9 |
+| Philosophy | 88 | 77 (77) | 11 (11) | 0 | 0 | 1406 | 1656 | 88 | 88 | 0 |
+| History | 78 | 66 (66) | 12 (12) | 0 | 0 | 1429 | 1653 | 78 | 78 | 0 |
+| Political Science | 71 | 71 (71) | 0 (0) | 0 | 0 | 1822 | 1939 | 71 | 71 | 0 |
+| Geography | 55 | 55 (55) | 0 (0) | 0 | 0 | 1466 | 1565 | 55 | 55 | 0 |
+| Literature | 92 | 92 (92) | 0 (0) | 0 | 0 | 1632 | 1708 | 92 | 92 | 0 |
 
 ## By discipline (thinnest first)
 
 | Discipline | topics | lessons (done) | entries (done) | thin | empty | avg words | median | sourced | linked | sim/game |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| History / Prehistory | 6 | 6 (6) | 0 (0) | 0 | 0 | 1324 | 1326 | 6 | 6 | 0 |
-| History / Regional History | 6 | 6 (6) | 0 (0) | 0 | 0 | 1327 | 1326 | 6 | 6 | 0 |
-| Geography / Geospatial Science | 6 | 6 (6) | 0 (0) | 0 | 0 | 1322 | 1324 | 6 | 6 | 0 |
+| History / Prehistory | 6 | 6 (6) | 0 (0) | 0 | 0 | 1649 | 1653 | 6 | 6 | 0 |
+| History / Regional History | 6 | 6 (6) | 0 (0) | 0 | 0 | 1655 | 1653 | 6 | 6 | 0 |
+| Geography / Geospatial Science | 6 | 6 (6) | 0 (0) | 0 | 0 | 1572 | 1575 | 6 | 6 | 0 |
 | History / Early Modern History | 7 | 2 (2) | 5 (5) | 0 | 0 | 547 | 302 | 7 | 7 | 0 |
-| Political Science / Comparative Politics | 7 | 7 (7) | 0 (0) | 0 | 0 | 1802 | 1801 | 7 | 7 | 0 |
-| Political Science / Public Administration & Policy | 8 | 8 (8) | 0 (0) | 0 | 0 | 1800 | 1801 | 8 | 8 | 0 |
-| Geography / Economic Geography | 8 | 8 (8) | 0 (0) | 0 | 0 | 1319 | 1319 | 8 | 8 | 0 |
-| Geography / Human Geography | 9 | 9 (9) | 0 (0) | 0 | 0 | 1260 | 1324 | 9 | 9 | 0 |
-| History / Medieval History | 10 | 10 (10) | 0 (0) | 0 | 0 | 1327 | 1326 | 10 | 10 | 0 |
-| History / History Themes | 10 | 10 (10) | 0 (0) | 0 | 0 | 1328 | 1326 | 10 | 10 | 0 |
-| Political Science / Political Institutions | 10 | 10 (10) | 0 (0) | 0 | 0 | 1491 | 1796 | 10 | 10 | 0 |
-| History / Ancient History | 11 | 8 (8) | 3 (3) | 0 | 0 | 1171 | 1326 | 11 | 11 | 0 |
-| History / Modern History | 12 | 8 (8) | 4 (4) | 0 | 0 | 978 | 1321 | 12 | 12 | 0 |
-| Geography / Regional Geography | 12 | 12 (12) | 0 (0) | 0 | 0 | 1323 | 1324 | 12 | 12 | 0 |
-| Literature / World Literature | 12 | 12 (12) | 0 (0) | 0 | 0 | 1566 | 1566 | 12 | 12 | 0 |
-| Literature / Indian Literature | 12 | 12 (12) | 0 (0) | 0 | 0 | 1566 | 1566 | 12 | 12 | 0 |
-| Political Science / International Relations | 13 | 13 (13) | 0 (0) | 0 | 0 | 1722 | 1801 | 13 | 13 | 0 |
-| Literature / Literary Analysis | 13 | 13 (13) | 0 (0) | 0 | 0 | 1564 | 1561 | 13 | 13 | 0 |
-| Political Science / Indian Politics | 14 | 14 (14) | 0 (0) | 0 | 0 | 1802 | 1801 | 14 | 14 | 0 |
-| Literature / Literary Movements | 15 | 15 (15) | 0 (0) | 0 | 0 | 1509 | 1561 | 15 | 15 | 0 |
-| Science / Earth & Environmental Science | 16 | 16 (16) | 0 (0) | 0 | 0 | 1525 | 1798 | 16 | 16 | 0 |
-| History / Indian History | 16 | 16 (16) | 0 (0) | 0 | 0 | 1332 | 1326 | 16 | 16 | 0 |
-| Literature / Major Authors | 18 | 18 (18) | 0 (0) | 0 | 0 | 1520 | 1566 | 18 | 18 | 0 |
-| Science / Computer Science | 19 | 8 (8) | 11 (11) | 0 | 0 | 978 | 402 | 19 | 19 | 0 |
-| Political Science / Political Theory | 19 | 19 (19) | 0 (0) | 0 | 0 | 1635 | 1796 | 19 | 19 | 0 |
-| Geography / Physical Geography | 20 | 20 (20) | 0 (0) | 0 | 0 | 1150 | 1319 | 20 | 20 | 0 |
-| Literature / Literary Forms | 22 | 22 (22) | 0 (0) | 0 | 0 | 1375 | 1561 | 22 | 22 | 0 |
-| Science / Space Science | 23 | 23 (23) | 0 (0) | 0 | 0 | 1477 | 1798 | 23 | 23 | 1 |
-| Philosophy / Philosophical Traditions | 25 | 24 (24) | 1 (1) | 0 | 0 | 1231 | 1320 | 25 | 25 | 0 |
-| Philosophy / Major Philosophers | 26 | 26 (26) | 0 (0) | 0 | 0 | 1321 | 1320 | 26 | 26 | 0 |
+| Political Science / Comparative Politics | 7 | 7 (7) | 0 (0) | 0 | 0 | 1940 | 1939 | 7 | 7 | 0 |
+| Political Science / Public Administration & Policy | 8 | 8 (8) | 0 (0) | 0 | 0 | 1938 | 1939 | 8 | 8 | 0 |
+| Geography / Economic Geography | 8 | 8 (8) | 0 (0) | 0 | 0 | 1565 | 1565 | 8 | 8 | 0 |
+| Geography / Human Geography | 9 | 9 (9) | 0 (0) | 0 | 0 | 1482 | 1575 | 9 | 9 | 0 |
+| History / Medieval History | 10 | 10 (10) | 0 (0) | 0 | 0 | 1654 | 1653 | 10 | 10 | 0 |
+| History / History Themes | 10 | 10 (10) | 0 (0) | 0 | 0 | 1656 | 1653 | 10 | 10 | 0 |
+| Political Science / Political Institutions | 10 | 10 (10) | 0 (0) | 0 | 0 | 1585 | 1930 | 10 | 10 | 0 |
+| History / Ancient History | 11 | 8 (8) | 3 (3) | 0 | 0 | 1290 | 1653 | 11 | 11 | 0 |
+| History / Modern History | 12 | 8 (8) | 4 (4) | 0 | 0 | 1196 | 1644 | 12 | 12 | 0 |
+| Geography / Regional Geography | 12 | 12 (12) | 0 (0) | 0 | 0 | 1573 | 1575 | 12 | 12 | 0 |
+| Literature / World Literature | 12 | 12 (12) | 0 (0) | 0 | 0 | 1709 | 1708 | 12 | 12 | 0 |
+| Literature / Indian Literature | 12 | 12 (12) | 0 (0) | 0 | 0 | 1708 | 1708 | 12 | 12 | 0 |
+| Political Science / International Relations | 13 | 13 (13) | 0 (0) | 0 | 0 | 1849 | 1939 | 13 | 13 | 0 |
+| Literature / Literary Analysis | 13 | 13 (13) | 0 (0) | 0 | 0 | 1704 | 1699 | 13 | 13 | 0 |
+| Political Science / Indian Politics | 14 | 14 (14) | 0 (0) | 0 | 0 | 1940 | 1939 | 14 | 14 | 0 |
+| Literature / Literary Movements | 15 | 15 (15) | 0 (0) | 0 | 0 | 1639 | 1699 | 15 | 15 | 0 |
+| Science / Earth & Environmental Science | 16 | 16 (16) | 0 (0) | 0 | 0 | 1598 | 1894 | 16 | 16 | 0 |
+| History / Indian History | 16 | 16 (16) | 0 (0) | 0 | 0 | 1639 | 1653 | 16 | 16 | 0 |
+| Literature / Major Authors | 18 | 18 (18) | 0 (0) | 0 | 0 | 1653 | 1708 | 18 | 18 | 0 |
+| Science / Computer Science | 19 | 8 (8) | 11 (11) | 0 | 0 | 1020 | 402 | 19 | 19 | 0 |
+| Political Science / Political Theory | 19 | 19 (19) | 0 (0) | 0 | 0 | 1747 | 1930 | 19 | 19 | 0 |
+| Geography / Physical Geography | 20 | 20 (20) | 0 (0) | 0 | 0 | 1323 | 1565 | 20 | 20 | 0 |
+| Literature / Literary Forms | 22 | 22 (22) | 0 (0) | 0 | 0 | 1482 | 1699 | 22 | 22 | 0 |
+| Science / Space Science | 23 | 23 (23) | 0 (0) | 0 | 0 | 1549 | 1894 | 23 | 23 | 1 |
+| Philosophy / Philosophical Traditions | 25 | 24 (24) | 1 (1) | 0 | 0 | 1528 | 1656 | 25 | 25 | 0 |
+| Philosophy / Major Philosophers | 26 | 26 (26) | 0 (0) | 0 | 0 | 1658 | 1656 | 26 | 26 | 0 |
 | Science / Chemistry | 32 | 32 (32) | 0 (0) | 0 | 0 | 1157 | 957 | 32 | 32 | 0 |
-| Philosophy / Branches | 37 | 27 (27) | 10 (10) | 0 | 0 | 1017 | 723 | 37 | 37 | 0 |
-| Science / Biology | 43 | 43 (43) | 0 (0) | 0 | 0 | 1385 | 1558 | 43 | 43 | 0 |
-| Science / Physics | 55 | 54 (54) | 1 (1) | 0 | 0 | 854 | 755 | 55 | 55 | 8 |
+| Philosophy / Branches | 37 | 27 (27) | 10 (10) | 0 | 0 | 1145 | 723 | 37 | 37 | 0 |
+| Science / Biology | 43 | 43 (43) | 0 (0) | 0 | 0 | 1484 | 1681 | 43 | 43 | 0 |
+| Science / Physics | 55 | 54 (54) | 1 (1) | 0 | 0 | 913 | 755 | 55 | 55 | 8 |
 
 ## Written topics
 
@@ -85,410 +85,410 @@ Every topic that opens a read, with its measured length. 572 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
-| Geography / Regional Geography | Africa | lesson | 1319 | 8 | 2 | 2 | 0 | done |
-| Geography / Economic Geography | Agriculture | lesson | 1319 | 8 | 2 | 2 | 0 | done |
-| Geography / Regional Geography | Antarctica | lesson | 1319 | 8 | 2 | 2 | 0 | done |
-| Geography / Regional Geography | Asia | lesson | 1319 | 8 | 2 | 2 | 0 | done |
-| Geography / Physical Geography | Atmospheric Circulation | lesson | 1324 | 8 | 2 | 2 | 0 | done |
-| Geography / Regional Geography | Australia & Oceania | lesson | 1329 | 8 | 2 | 2 | 0 | done |
-| Geography / Physical Geography | Biodiversity | lesson | 1319 | 8 | 2 | 2 | 0 | done |
-| Geography / Physical Geography | Biomes | lesson | 1319 | 8 | 2 | 2 | 0 | done |
-| Geography / Geospatial Science | Cartography | lesson | 1319 | 8 | 2 | 2 | 0 | done |
-| Geography / Physical Geography | Caves | lesson | 1319 | 8 | 2 | 2 | 0 | done |
-| Geography / Regional Geography | Central Asia | lesson | 1324 | 8 | 2 | 2 | 0 | done |
-| Geography / Physical Geography | Climate | lesson | 1319 | 8 | 2 | 2 | 0 | done |
-| Geography / Physical Geography | Climate Change | lesson | 1324 | 8 | 2 | 2 | 0 | done |
-| Geography / Human Geography | Cultural Geography | lesson | 1324 | 8 | 2 | 2 | 0 | done |
-| Geography / Physical Geography | Currents | lesson | 1319 | 8 | 2 | 2 | 0 | done |
-| Geography / Human Geography | Economic Geography | lesson | 1324 | 8 | 2 | 2 | 0 | done |
-| Geography / Physical Geography | Ecosystems | lesson | 1319 | 8 | 2 | 2 | 0 | done |
-| Geography / Economic Geography | Energy | lesson | 1319 | 8 | 2 | 2 | 0 | done |
-| Geography / Regional Geography | Europe | lesson | 1319 | 8 | 2 | 2 | 0 | done |
-| Geography / Geospatial Science | Geographic Data Science | lesson | 1329 | 8 | 2 | 2 | 0 | done |
-| Geography / Geospatial Science | GIS | lesson | 1319 | 8 | 2 | 2 | 0 | done |
+| Geography / Regional Geography | Africa | lesson | 1565 | 8 | 2 | 2 | 0 | done |
+| Geography / Economic Geography | Agriculture | lesson | 1565 | 8 | 2 | 2 | 0 | done |
+| Geography / Regional Geography | Antarctica | lesson | 1565 | 8 | 2 | 2 | 0 | done |
+| Geography / Regional Geography | Asia | lesson | 1565 | 8 | 2 | 2 | 0 | done |
+| Geography / Physical Geography | Atmospheric Circulation | lesson | 1575 | 8 | 2 | 2 | 0 | done |
+| Geography / Regional Geography | Australia & Oceania | lesson | 1585 | 8 | 2 | 2 | 0 | done |
+| Geography / Physical Geography | Biodiversity | lesson | 1565 | 8 | 2 | 2 | 0 | done |
+| Geography / Physical Geography | Biomes | lesson | 1565 | 8 | 2 | 2 | 0 | done |
+| Geography / Geospatial Science | Cartography | lesson | 1565 | 8 | 2 | 2 | 0 | done |
+| Geography / Physical Geography | Caves | lesson | 1565 | 8 | 2 | 2 | 0 | done |
+| Geography / Regional Geography | Central Asia | lesson | 1575 | 8 | 2 | 2 | 0 | done |
+| Geography / Physical Geography | Climate | lesson | 1565 | 8 | 2 | 2 | 0 | done |
+| Geography / Physical Geography | Climate Change | lesson | 1575 | 8 | 2 | 2 | 0 | done |
+| Geography / Human Geography | Cultural Geography | lesson | 1575 | 8 | 2 | 2 | 0 | done |
+| Geography / Physical Geography | Currents | lesson | 1565 | 8 | 2 | 2 | 0 | done |
+| Geography / Human Geography | Economic Geography | lesson | 1575 | 8 | 2 | 2 | 0 | done |
+| Geography / Physical Geography | Ecosystems | lesson | 1565 | 8 | 2 | 2 | 0 | done |
+| Geography / Economic Geography | Energy | lesson | 1565 | 8 | 2 | 2 | 0 | done |
+| Geography / Regional Geography | Europe | lesson | 1565 | 8 | 2 | 2 | 0 | done |
+| Geography / Geospatial Science | Geographic Data Science | lesson | 1585 | 8 | 2 | 2 | 0 | done |
+| Geography / Geospatial Science | GIS | lesson | 1565 | 8 | 2 | 2 | 0 | done |
 | Geography / Physical Geography | Glaciers | lesson | 752 | 7 | 3 | 9 | 0 | done |
-| Geography / Geospatial Science | GPS | lesson | 1319 | 8 | 2 | 2 | 0 | done |
-| Geography / Physical Geography | Hydrology | lesson | 1319 | 8 | 2 | 2 | 0 | done |
-| Geography / Regional Geography | India | lesson | 1319 | 8 | 2 | 2 | 0 | done |
-| Geography / Economic Geography | Industry | lesson | 1319 | 8 | 2 | 2 | 0 | done |
-| Geography / Regional Geography | Jammu & Kashmir | lesson | 1329 | 8 | 2 | 2 | 0 | done |
-| Geography / Regional Geography | Middle East | lesson | 1324 | 8 | 2 | 2 | 0 | done |
-| Geography / Human Geography | Migration | lesson | 1319 | 8 | 2 | 2 | 0 | done |
-| Geography / Economic Geography | Mining | lesson | 1319 | 8 | 2 | 2 | 0 | done |
+| Geography / Geospatial Science | GPS | lesson | 1565 | 8 | 2 | 2 | 0 | done |
+| Geography / Physical Geography | Hydrology | lesson | 1565 | 8 | 2 | 2 | 0 | done |
+| Geography / Regional Geography | India | lesson | 1565 | 8 | 2 | 2 | 0 | done |
+| Geography / Economic Geography | Industry | lesson | 1565 | 8 | 2 | 2 | 0 | done |
+| Geography / Regional Geography | Jammu & Kashmir | lesson | 1585 | 8 | 2 | 2 | 0 | done |
+| Geography / Regional Geography | Middle East | lesson | 1575 | 8 | 2 | 2 | 0 | done |
+| Geography / Human Geography | Migration | lesson | 1565 | 8 | 2 | 2 | 0 | done |
+| Geography / Economic Geography | Mining | lesson | 1565 | 8 | 2 | 2 | 0 | done |
 | Geography / Physical Geography | Monsoons | lesson | 746 | 7 | 3 | 7 | 0 | done |
 | Geography / Physical Geography | Mountains | lesson | 807 | 7 | 3 | 10 | 0 | done |
-| Geography / Regional Geography | North America | lesson | 1324 | 8 | 2 | 2 | 0 | done |
-| Geography / Physical Geography | Oceans | lesson | 1319 | 8 | 2 | 2 | 0 | done |
-| Geography / Physical Geography | Plains | lesson | 1319 | 8 | 2 | 2 | 0 | done |
+| Geography / Regional Geography | North America | lesson | 1575 | 8 | 2 | 2 | 0 | done |
+| Geography / Physical Geography | Oceans | lesson | 1565 | 8 | 2 | 2 | 0 | done |
+| Geography / Physical Geography | Plains | lesson | 1565 | 8 | 2 | 2 | 0 | done |
 | Geography / Physical Geography | Plateaus | lesson | 730 | 7 | 3 | 8 | 0 | done |
-| Geography / Human Geography | Political Geography | lesson | 1324 | 8 | 2 | 2 | 0 | done |
-| Geography / Human Geography | Population Geography | lesson | 1324 | 8 | 2 | 2 | 0 | done |
-| Geography / Geospatial Science | Remote Sensing | lesson | 1324 | 8 | 2 | 2 | 0 | done |
-| Geography / Economic Geography | Resources | lesson | 1319 | 8 | 2 | 2 | 0 | done |
+| Geography / Human Geography | Political Geography | lesson | 1575 | 8 | 2 | 2 | 0 | done |
+| Geography / Human Geography | Population Geography | lesson | 1575 | 8 | 2 | 2 | 0 | done |
+| Geography / Geospatial Science | Remote Sensing | lesson | 1575 | 8 | 2 | 2 | 0 | done |
+| Geography / Economic Geography | Resources | lesson | 1565 | 8 | 2 | 2 | 0 | done |
 | Geography / Physical Geography | Rivers | lesson | 744 | 7 | 3 | 9 | 0 | done |
-| Geography / Human Geography | Rural Geography | lesson | 1324 | 8 | 2 | 2 | 0 | done |
-| Geography / Geospatial Science | Satellite Geography | lesson | 1324 | 8 | 2 | 2 | 0 | done |
-| Geography / Human Geography | Settlements | lesson | 1319 | 8 | 2 | 2 | 0 | done |
-| Geography / Human Geography | Social Geography | lesson | 1324 | 8 | 2 | 2 | 0 | done |
-| Geography / Physical Geography | Soil Geography | lesson | 1324 | 8 | 2 | 2 | 0 | done |
-| Geography / Regional Geography | South America | lesson | 1324 | 8 | 2 | 2 | 0 | done |
-| Geography / Regional Geography | South Asia | lesson | 1324 | 8 | 2 | 2 | 0 | done |
+| Geography / Human Geography | Rural Geography | lesson | 1575 | 8 | 2 | 2 | 0 | done |
+| Geography / Geospatial Science | Satellite Geography | lesson | 1575 | 8 | 2 | 2 | 0 | done |
+| Geography / Human Geography | Settlements | lesson | 1565 | 8 | 2 | 2 | 0 | done |
+| Geography / Human Geography | Social Geography | lesson | 1575 | 8 | 2 | 2 | 0 | done |
+| Geography / Physical Geography | Soil Geography | lesson | 1575 | 8 | 2 | 2 | 0 | done |
+| Geography / Regional Geography | South America | lesson | 1575 | 8 | 2 | 2 | 0 | done |
+| Geography / Regional Geography | South Asia | lesson | 1575 | 8 | 2 | 2 | 0 | done |
 | Geography / Physical Geography | Tides | lesson | 734 | 7 | 3 | 8 | 0 | done |
-| Geography / Economic Geography | Tourism | lesson | 1319 | 8 | 2 | 2 | 0 | done |
-| Geography / Economic Geography | Trade | lesson | 1319 | 8 | 2 | 2 | 0 | done |
-| Geography / Economic Geography | Transportation | lesson | 1319 | 8 | 2 | 2 | 0 | done |
+| Geography / Economic Geography | Tourism | lesson | 1565 | 8 | 2 | 2 | 0 | done |
+| Geography / Economic Geography | Trade | lesson | 1565 | 8 | 2 | 2 | 0 | done |
+| Geography / Economic Geography | Transportation | lesson | 1565 | 8 | 2 | 2 | 0 | done |
 | Geography / Human Geography | Urban Geography | lesson | 762 | 8 | 3 | 12 | 0 | done |
-| Geography / Physical Geography | Waves | lesson | 1319 | 8 | 2 | 2 | 0 | done |
-| Geography / Physical Geography | Weather | lesson | 1319 | 8 | 2 | 2 | 0 | done |
-| History / Medieval History | Abbasid Caliphate | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| Geography / Physical Geography | Waves | lesson | 1565 | 8 | 2 | 2 | 0 | done |
+| Geography / Physical Geography | Weather | lesson | 1565 | 8 | 2 | 2 | 0 | done |
+| History / Medieval History | Abbasid Caliphate | lesson | 1653 | 8 | 2 | 2 | 0 | done |
 | History / Early Modern History | Age of Exploration | deep-read | 302 | 4 | 1 | 1 | 1 | done |
-| History / Modern History | American Revolution | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Modern History | American Revolution | lesson | 1653 | 8 | 2 | 2 | 0 | done |
 | History / Ancient History | Ancient China | lesson | 1791 | 9 | 5 | 4 | 2 | done |
 | History / Ancient History | Ancient Egypt | deep-read | 341 | 4 | 1 | 1 | 1 | done |
 | History / Ancient History | Ancient Greece | deep-read | 310 | 4 | 1 | 4 | 1 | done |
-| History / Ancient History | Ancient India | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Ancient History | Ancient India | lesson | 1653 | 8 | 2 | 2 | 0 | done |
 | History / Ancient History | Ancient Rome | deep-read | 320 | 4 | 1 | 1 | 0 | done |
-| History / Ancient History | Aztec Civilization | lesson | 1326 | 8 | 2 | 2 | 0 | done |
-| History / Indian History | British Rule | lesson | 1326 | 8 | 2 | 2 | 0 | done |
-| History / Prehistory | Bronze Age | lesson | 1326 | 8 | 2 | 2 | 0 | done |
-| History / Medieval History | Byzantine Empire | lesson | 1326 | 8 | 2 | 2 | 0 | done |
-| History / Regional History | Central Asian History | lesson | 1331 | 8 | 2 | 2 | 0 | done |
-| History / Modern History | Civil Rights Movements | lesson | 1331 | 8 | 2 | 2 | 0 | done |
+| History / Ancient History | Aztec Civilization | lesson | 1653 | 8 | 2 | 2 | 0 | done |
+| History / Indian History | British Rule | lesson | 1653 | 8 | 2 | 2 | 0 | done |
+| History / Prehistory | Bronze Age | lesson | 1653 | 8 | 2 | 2 | 0 | done |
+| History / Medieval History | Byzantine Empire | lesson | 1653 | 8 | 2 | 2 | 0 | done |
+| History / Regional History | Central Asian History | lesson | 1662 | 8 | 2 | 2 | 0 | done |
+| History / Modern History | Civil Rights Movements | lesson | 1662 | 8 | 2 | 2 | 0 | done |
 | History / Modern History | Cold War | deep-read | 265 | 4 | 1 | 3 | 2 | done |
 | History / Early Modern History | Colonialism | deep-read | 314 | 4 | 1 | 2 | 0 | done |
-| History / History Themes | Cultural History | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / History Themes | Cultural History | lesson | 1653 | 8 | 2 | 2 | 0 | done |
 | History / Modern History | Decolonization | deep-read | 269 | 4 | 1 | 1 | 2 | done |
-| History / Medieval History | Delhi Sultanate | lesson | 1326 | 8 | 2 | 2 | 0 | done |
-| History / Indian History | Delhi Sultanate | lesson | 1326 | 8 | 2 | 2 | 0 | done |
-| History / History Themes | Economic History | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Medieval History | Delhi Sultanate | lesson | 1653 | 8 | 2 | 2 | 0 | done |
+| History / Indian History | Delhi Sultanate | lesson | 1653 | 8 | 2 | 2 | 0 | done |
+| History / History Themes | Economic History | lesson | 1653 | 8 | 2 | 2 | 0 | done |
 | History / Early Modern History | Enlightenment | deep-read | 272 | 4 | 1 | 3 | 3 | done |
 | History / Modern History | French Revolution | deep-read | 330 | 4 | 1 | 1 | 2 | done |
-| History / Modern History | Globalization | lesson | 1321 | 8 | 2 | 2 | 0 | done |
-| History / Indian History | Gupta Empire | lesson | 1326 | 8 | 2 | 2 | 0 | done |
-| History / Regional History | Himalayan History | lesson | 1326 | 8 | 2 | 2 | 0 | done |
-| History / History Themes | History of Art | lesson | 1331 | 8 | 2 | 2 | 0 | done |
-| History / History Themes | History of Science | lesson | 1331 | 8 | 2 | 2 | 0 | done |
-| History / History Themes | History of Technology | lesson | 1331 | 8 | 2 | 2 | 0 | done |
-| History / Modern History | Holocaust | lesson | 1321 | 8 | 2 | 2 | 0 | done |
-| History / Modern History | Imperialism | lesson | 1321 | 8 | 2 | 2 | 0 | done |
-| History / Ancient History | Inca Civilization | lesson | 1326 | 8 | 2 | 2 | 0 | done |
-| History / Indian History | Independence | lesson | 1321 | 8 | 2 | 2 | 0 | done |
-| History / Indian History | Indian National Movement | lesson | 1331 | 8 | 2 | 2 | 0 | done |
-| History / Indian History | Indian Rebellion of 1857 | lesson | 1336 | 8 | 2 | 2 | 0 | done |
+| History / Modern History | Globalization | lesson | 1644 | 8 | 2 | 2 | 0 | done |
+| History / Indian History | Gupta Empire | lesson | 1653 | 8 | 2 | 2 | 0 | done |
+| History / Regional History | Himalayan History | lesson | 1653 | 8 | 2 | 2 | 0 | done |
+| History / History Themes | History of Art | lesson | 1662 | 8 | 2 | 2 | 0 | done |
+| History / History Themes | History of Science | lesson | 1662 | 8 | 2 | 2 | 0 | done |
+| History / History Themes | History of Technology | lesson | 1662 | 8 | 2 | 2 | 0 | done |
+| History / Modern History | Holocaust | lesson | 1644 | 8 | 2 | 2 | 0 | done |
+| History / Modern History | Imperialism | lesson | 1644 | 8 | 2 | 2 | 0 | done |
+| History / Ancient History | Inca Civilization | lesson | 1653 | 8 | 2 | 2 | 0 | done |
+| History / Indian History | Independence | lesson | 1644 | 8 | 2 | 2 | 0 | done |
+| History / Indian History | Indian National Movement | lesson | 1662 | 8 | 2 | 2 | 0 | done |
+| History / Indian History | Indian Rebellion of 1857 | lesson | 1671 | 8 | 2 | 2 | 0 | done |
 | History / Ancient History | Indus Valley Civilization | lesson | 1431 | 9 | 6 | 4 | 1 | done |
 | History / Indian History | Indus Valley Civilization | lesson | 1431 | 9 | 6 | 4 | 1 | done |
 | History / Early Modern History | Industrial Revolution | lesson | 1147 | 9 | 4 | 5 | 3 | done |
-| History / History Themes | Intellectual History | lesson | 1326 | 8 | 2 | 2 | 0 | done |
-| History / Prehistory | Iron Age | lesson | 1326 | 8 | 2 | 2 | 0 | done |
-| History / Medieval History | Islamic Golden Age | lesson | 1331 | 8 | 2 | 2 | 0 | done |
-| History / Regional History | Jammu History | lesson | 1326 | 8 | 2 | 2 | 0 | done |
-| History / Regional History | Kashmir History | lesson | 1326 | 8 | 2 | 2 | 0 | done |
-| History / Regional History | Ladakh History | lesson | 1326 | 8 | 2 | 2 | 0 | done |
-| History / Indian History | Mahajanapadas | lesson | 1321 | 8 | 2 | 2 | 0 | done |
-| History / Indian History | Marathas | lesson | 1321 | 8 | 2 | 2 | 0 | done |
-| History / Indian History | Mauryan Empire | lesson | 1326 | 8 | 2 | 2 | 0 | done |
-| History / Ancient History | Maya Civilization | lesson | 1326 | 8 | 2 | 2 | 0 | done |
-| History / Medieval History | Medieval China | lesson | 1326 | 8 | 2 | 2 | 0 | done |
-| History / Medieval History | Medieval Europe | lesson | 1326 | 8 | 2 | 2 | 0 | done |
-| History / Medieval History | Medieval India | lesson | 1326 | 8 | 2 | 2 | 0 | done |
-| History / Indian History | Medieval India | lesson | 1326 | 8 | 2 | 2 | 0 | done |
-| History / Medieval History | Medieval Japan | lesson | 1326 | 8 | 2 | 2 | 0 | done |
-| History / Prehistory | Mesolithic | lesson | 1321 | 8 | 2 | 2 | 0 | done |
+| History / History Themes | Intellectual History | lesson | 1653 | 8 | 2 | 2 | 0 | done |
+| History / Prehistory | Iron Age | lesson | 1653 | 8 | 2 | 2 | 0 | done |
+| History / Medieval History | Islamic Golden Age | lesson | 1662 | 8 | 2 | 2 | 0 | done |
+| History / Regional History | Jammu History | lesson | 1653 | 8 | 2 | 2 | 0 | done |
+| History / Regional History | Kashmir History | lesson | 1653 | 8 | 2 | 2 | 0 | done |
+| History / Regional History | Ladakh History | lesson | 1653 | 8 | 2 | 2 | 0 | done |
+| History / Indian History | Mahajanapadas | lesson | 1644 | 8 | 2 | 2 | 0 | done |
+| History / Indian History | Marathas | lesson | 1644 | 8 | 2 | 2 | 0 | done |
+| History / Indian History | Mauryan Empire | lesson | 1653 | 8 | 2 | 2 | 0 | done |
+| History / Ancient History | Maya Civilization | lesson | 1653 | 8 | 2 | 2 | 0 | done |
+| History / Medieval History | Medieval China | lesson | 1653 | 8 | 2 | 2 | 0 | done |
+| History / Medieval History | Medieval Europe | lesson | 1653 | 8 | 2 | 2 | 0 | done |
+| History / Medieval History | Medieval India | lesson | 1653 | 8 | 2 | 2 | 0 | done |
+| History / Indian History | Medieval India | lesson | 1653 | 8 | 2 | 2 | 0 | done |
+| History / Medieval History | Medieval Japan | lesson | 1653 | 8 | 2 | 2 | 0 | done |
+| History / Prehistory | Mesolithic | lesson | 1644 | 8 | 2 | 2 | 0 | done |
 | History / Ancient History | Mesopotamia | lesson | 1715 | 9 | 5 | 5 | 2 | done |
-| History / History Themes | Military History | lesson | 1326 | 8 | 2 | 2 | 0 | done |
-| History / Medieval History | Mughal Empire | lesson | 1326 | 8 | 2 | 2 | 0 | done |
-| History / Indian History | Mughal Empire | lesson | 1326 | 8 | 2 | 2 | 0 | done |
-| History / Modern History | Nationalism | lesson | 1321 | 8 | 2 | 2 | 0 | done |
-| History / Prehistory | Neolithic | lesson | 1321 | 8 | 2 | 2 | 0 | done |
-| History / Medieval History | Ottoman Empire | lesson | 1326 | 8 | 2 | 2 | 0 | done |
-| History / Prehistory | Paleolithic | lesson | 1321 | 8 | 2 | 2 | 0 | done |
-| History / Indian History | Partition | lesson | 1321 | 8 | 2 | 2 | 0 | done |
+| History / History Themes | Military History | lesson | 1653 | 8 | 2 | 2 | 0 | done |
+| History / Medieval History | Mughal Empire | lesson | 1653 | 8 | 2 | 2 | 0 | done |
+| History / Indian History | Mughal Empire | lesson | 1653 | 8 | 2 | 2 | 0 | done |
+| History / Modern History | Nationalism | lesson | 1644 | 8 | 2 | 2 | 0 | done |
+| History / Prehistory | Neolithic | lesson | 1644 | 8 | 2 | 2 | 0 | done |
+| History / Medieval History | Ottoman Empire | lesson | 1653 | 8 | 2 | 2 | 0 | done |
+| History / Prehistory | Paleolithic | lesson | 1644 | 8 | 2 | 2 | 0 | done |
+| History / Indian History | Partition | lesson | 1644 | 8 | 2 | 2 | 0 | done |
 | History / Ancient History | Persian Empires | lesson | 1669 | 9 | 5 | 4 | 0 | done |
-| History / Indian History | Post-Independence India | lesson | 1326 | 8 | 2 | 2 | 0 | done |
-| History / Regional History | Punjab History | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Indian History | Post-Independence India | lesson | 1653 | 8 | 2 | 2 | 0 | done |
+| History / Regional History | Punjab History | lesson | 1653 | 8 | 2 | 2 | 0 | done |
 | History / Early Modern History | Reformation | deep-read | 298 | 4 | 1 | 2 | 2 | done |
-| History / History Themes | Religious History | lesson | 1326 | 8 | 2 | 2 | 0 | done |
-| History / Modern History | Russian Revolution | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / History Themes | Religious History | lesson | 1653 | 8 | 2 | 2 | 0 | done |
+| History / Modern History | Russian Revolution | lesson | 1653 | 8 | 2 | 2 | 0 | done |
 | History / Early Modern History | Scientific Revolution | deep-read | 272 | 4 | 1 | 1 | 0 | done |
-| History / Indian History | Sikh Empire | lesson | 1326 | 8 | 2 | 2 | 0 | done |
-| History / History Themes | Social History | lesson | 1326 | 8 | 2 | 2 | 0 | done |
-| History / Prehistory | Stone Age | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Indian History | Sikh Empire | lesson | 1653 | 8 | 2 | 2 | 0 | done |
+| History / History Themes | Social History | lesson | 1653 | 8 | 2 | 2 | 0 | done |
+| History / Prehistory | Stone Age | lesson | 1653 | 8 | 2 | 2 | 0 | done |
 | History / Early Modern History | The Renaissance | lesson | 1223 | 9 | 5 | 6 | 2 | done |
-| History / Indian History | Vedic Period | lesson | 1326 | 8 | 2 | 2 | 0 | done |
-| History / History Themes | Women's History | lesson | 1326 | 8 | 2 | 2 | 0 | done |
+| History / Indian History | Vedic Period | lesson | 1653 | 8 | 2 | 2 | 0 | done |
+| History / History Themes | Women's History | lesson | 1653 | 8 | 2 | 2 | 0 | done |
 | History / Modern History | World War I | deep-read | 276 | 4 | 1 | 1 | 0 | done |
-| History / Modern History | World War II | lesson | 1331 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Forms | Absurdist Drama | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Movements | Absurdist Literature | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / World Literature | African Literature | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Major Authors | Albert Camus | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Analysis | Allegory | lesson | 1561 | 8 | 2 | 2 | 0 | done |
-| Literature / World Literature | American Literature | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / World Literature | Arabic Literature | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Forms | Autobiography | lesson | 1561 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Movements | Beat Literature | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Indian Literature | Bengali Literature | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Forms | Biography | lesson | 1561 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Analysis | Characterization | lesson | 1561 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Analysis | Characters | lesson | 1561 | 8 | 2 | 2 | 0 | done |
-| Literature / World Literature | Chinese Literature | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Movements | Classical Literature | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Forms | Comedy | lesson | 1561 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Analysis | Context & Interpretation | lesson | 1571 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Forms | Diaries | lesson | 1561 | 8 | 2 | 2 | 0 | done |
-| Literature / Major Authors | Dostoevsky | lesson | 1561 | 8 | 2 | 2 | 0 | done |
-| Literature / World Literature | English Literature | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Forms | Epic | lesson | 1561 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Forms | Essays | lesson | 1561 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Movements | Existentialist Literature | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Major Authors | Faiz Ahmed Faiz | lesson | 1571 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Movements | Feminist Literature | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Forms | Flash Fiction | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Major Authors | Franz Kafka | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Forms | Free Verse | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / World Literature | French Literature | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Major Authors | Fyodor Dostoevsky | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Major Authors | Gabriel García Márquez | lesson | 1571 | 8 | 2 | 2 | 0 | done |
-| Literature / Major Authors | George Orwell | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / World Literature | German Literature | lesson | 1566 | 8 | 2 | 2 | 0 | done |
+| History / Modern History | World War II | lesson | 1662 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Forms | Absurdist Drama | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Movements | Absurdist Literature | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / World Literature | African Literature | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Major Authors | Albert Camus | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Analysis | Allegory | lesson | 1699 | 8 | 2 | 2 | 0 | done |
+| Literature / World Literature | American Literature | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / World Literature | Arabic Literature | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Forms | Autobiography | lesson | 1699 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Movements | Beat Literature | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Indian Literature | Bengali Literature | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Forms | Biography | lesson | 1699 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Analysis | Characterization | lesson | 1699 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Analysis | Characters | lesson | 1699 | 8 | 2 | 2 | 0 | done |
+| Literature / World Literature | Chinese Literature | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Movements | Classical Literature | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Forms | Comedy | lesson | 1699 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Analysis | Context & Interpretation | lesson | 1717 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Forms | Diaries | lesson | 1699 | 8 | 2 | 2 | 0 | done |
+| Literature / Major Authors | Dostoevsky | lesson | 1699 | 8 | 2 | 2 | 0 | done |
+| Literature / World Literature | English Literature | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Forms | Epic | lesson | 1699 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Forms | Essays | lesson | 1699 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Movements | Existentialist Literature | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Major Authors | Faiz Ahmed Faiz | lesson | 1717 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Movements | Feminist Literature | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Forms | Flash Fiction | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Major Authors | Franz Kafka | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Forms | Free Verse | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / World Literature | French Literature | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Major Authors | Fyodor Dostoevsky | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Major Authors | Gabriel García Márquez | lesson | 1717 | 8 | 2 | 2 | 0 | done |
+| Literature / Major Authors | George Orwell | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / World Literature | German Literature | lesson | 1708 | 8 | 2 | 2 | 0 | done |
 | Literature / Literary Forms | Ghazal | lesson | 703 | 7 | 3 | 6 | 0 | done |
-| Literature / Major Authors | Gibran | lesson | 1561 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Movements | Gothic Literature | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Indian Literature | Gujarati Literature | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Forms | Haiku | lesson | 1561 | 8 | 2 | 2 | 0 | done |
-| Literature / Indian Literature | Hindi Literature | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Forms | Historical Drama | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / World Literature | Indian Literature | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / World Literature | Japanese Literature | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Major Authors | Kafka | lesson | 1561 | 8 | 2 | 2 | 0 | done |
-| Literature / Indian Literature | Kannada Literature | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Indian Literature | Kashmiri Literature | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Analysis | Language & Style | lesson | 1571 | 8 | 2 | 2 | 0 | done |
-| Literature / World Literature | Latin American Literature | lesson | 1571 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Forms | Letters | lesson | 1561 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Forms | Literary Criticism | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Analysis | Literary Devices | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Forms | Literary Theory | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Forms | Lyric | lesson | 1561 | 8 | 2 | 2 | 0 | done |
+| Literature / Major Authors | Gibran | lesson | 1699 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Movements | Gothic Literature | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Indian Literature | Gujarati Literature | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Forms | Haiku | lesson | 1699 | 8 | 2 | 2 | 0 | done |
+| Literature / Indian Literature | Hindi Literature | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Forms | Historical Drama | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / World Literature | Indian Literature | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / World Literature | Japanese Literature | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Major Authors | Kafka | lesson | 1699 | 8 | 2 | 2 | 0 | done |
+| Literature / Indian Literature | Kannada Literature | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Indian Literature | Kashmiri Literature | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Analysis | Language & Style | lesson | 1717 | 8 | 2 | 2 | 0 | done |
+| Literature / World Literature | Latin American Literature | lesson | 1717 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Forms | Letters | lesson | 1699 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Forms | Literary Criticism | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Analysis | Literary Devices | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Forms | Literary Theory | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Forms | Lyric | lesson | 1699 | 8 | 2 | 2 | 0 | done |
 | Literature / Literary Movements | Magical Realism | lesson | 739 | 7 | 3 | 4 | 0 | done |
-| Literature / Indian Literature | Malayalam Literature | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Indian Literature | Marathi Literature | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Forms | Memoir | lesson | 1561 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Analysis | Metaphor | lesson | 1561 | 8 | 2 | 2 | 0 | done |
-| Literature / Major Authors | Mirza Ghalib | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Movements | Modernism | lesson | 1561 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Analysis | Narrative | lesson | 1561 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Movements | Naturalism | lesson | 1561 | 8 | 2 | 2 | 0 | done |
-| Literature / Major Authors | Nietzsche | lesson | 1561 | 8 | 2 | 2 | 0 | done |
+| Literature / Indian Literature | Malayalam Literature | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Indian Literature | Marathi Literature | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Forms | Memoir | lesson | 1699 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Analysis | Metaphor | lesson | 1699 | 8 | 2 | 2 | 0 | done |
+| Literature / Major Authors | Mirza Ghalib | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Movements | Modernism | lesson | 1699 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Analysis | Narrative | lesson | 1699 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Movements | Naturalism | lesson | 1699 | 8 | 2 | 2 | 0 | done |
+| Literature / Major Authors | Nietzsche | lesson | 1699 | 8 | 2 | 2 | 0 | done |
 | Literature / Literary Forms | Novel | lesson | 742 | 7 | 3 | 6 | 0 | done |
-| Literature / Literary Forms | Novella | lesson | 1561 | 8 | 2 | 2 | 0 | done |
-| Literature / World Literature | Persian Literature | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Analysis | Plot | lesson | 1561 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Analysis | Point of View | lesson | 1571 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Movements | Postcolonial Literature | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Movements | Postmodernism | lesson | 1561 | 8 | 2 | 2 | 0 | done |
-| Literature / Major Authors | Premchand | lesson | 1561 | 8 | 2 | 2 | 0 | done |
-| Literature / Indian Literature | Punjabi Literature | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Major Authors | Rabindranath Tagore | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Movements | Realism | lesson | 1561 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Movements | Romanticism | lesson | 1561 | 8 | 2 | 2 | 0 | done |
-| Literature / Major Authors | Rumi | lesson | 1561 | 8 | 2 | 2 | 0 | done |
-| Literature / World Literature | Russian Literature | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Indian Literature | Sanskrit Literature | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Analysis | Setting | lesson | 1561 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Forms | Novella | lesson | 1699 | 8 | 2 | 2 | 0 | done |
+| Literature / World Literature | Persian Literature | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Analysis | Plot | lesson | 1699 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Analysis | Point of View | lesson | 1717 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Movements | Postcolonial Literature | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Movements | Postmodernism | lesson | 1699 | 8 | 2 | 2 | 0 | done |
+| Literature / Major Authors | Premchand | lesson | 1699 | 8 | 2 | 2 | 0 | done |
+| Literature / Indian Literature | Punjabi Literature | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Major Authors | Rabindranath Tagore | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Movements | Realism | lesson | 1699 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Movements | Romanticism | lesson | 1699 | 8 | 2 | 2 | 0 | done |
+| Literature / Major Authors | Rumi | lesson | 1699 | 8 | 2 | 2 | 0 | done |
+| Literature / World Literature | Russian Literature | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Indian Literature | Sanskrit Literature | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Analysis | Setting | lesson | 1699 | 8 | 2 | 2 | 0 | done |
 | Literature / Major Authors | Shakespeare | lesson | 758 | 7 | 3 | 6 | 0 | done |
 | Literature / Literary Forms | Short Story | lesson | 726 | 7 | 3 | 4 | 0 | done |
 | Literature / Literary Forms | Sonnet | lesson | 779 | 7 | 3 | 8 | 0 | done |
-| Literature / Literary Movements | Surrealism | lesson | 1561 | 8 | 2 | 2 | 0 | done |
-| Literature / Major Authors | Sylvia Plath | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Movements | Symbolism | lesson | 1561 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Analysis | Symbolism | lesson | 1561 | 8 | 2 | 2 | 0 | done |
-| Literature / Indian Literature | Tamil Literature | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Indian Literature | Telugu Literature | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Literary Analysis | Themes | lesson | 1561 | 8 | 2 | 2 | 0 | done |
-| Literature / Major Authors | Tolstoy | lesson | 1561 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Movements | Surrealism | lesson | 1699 | 8 | 2 | 2 | 0 | done |
+| Literature / Major Authors | Sylvia Plath | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Movements | Symbolism | lesson | 1699 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Analysis | Symbolism | lesson | 1699 | 8 | 2 | 2 | 0 | done |
+| Literature / Indian Literature | Tamil Literature | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Indian Literature | Telugu Literature | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Literary Analysis | Themes | lesson | 1699 | 8 | 2 | 2 | 0 | done |
+| Literature / Major Authors | Tolstoy | lesson | 1699 | 8 | 2 | 2 | 0 | done |
 | Literature / Literary Forms | Tragedy | lesson | 724 | 8 | 3 | 8 | 0 | done |
-| Literature / Indian Literature | Urdu Literature | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Literature / Major Authors | Virginia Woolf | lesson | 1566 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Philosophical Traditions | Absurdism | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Literature / Indian Literature | Urdu Literature | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Literature / Major Authors | Virginia Woolf | lesson | 1708 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Absurdism | lesson | 1656 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Aesthetics | lesson | 2436 | 9 | 6 | 6 | 1 | done |
 | Philosophy / Branches | Aesthetics | lesson | 2436 | 9 | 6 | 6 | 1 | done |
 | Philosophy / Branches | Aesthetics | lesson | 2436 | 9 | 6 | 6 | 1 | done |
-| Philosophy / Major Philosophers | Al-Ghazali | lesson | 1320 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Philosophical Traditions | Analytic Philosophy | lesson | 1325 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Philosophical Traditions | Ancient Greek Philosophy | lesson | 1330 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Branches | Applied Ethics | lesson | 1325 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Philosophical Traditions | Aristotle | lesson | 1320 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Major Philosophers | Aristotle | lesson | 1320 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Branches | Artificial Consciousness | lesson | 1325 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Major Philosophers | Augustine | lesson | 1320 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Major Philosophers | Avicenna | lesson | 1320 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Branches | Being | lesson | 1320 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Branches | Belief | lesson | 1320 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Philosophical Traditions | Buddhist Philosophy | lesson | 1325 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Major Philosophers | Camus | lesson | 1320 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Philosophical Traditions | Chinese Philosophy | lesson | 1325 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Philosophical Traditions | Confucianism | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Al-Ghazali | lesson | 1656 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Analytic Philosophy | lesson | 1665 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Ancient Greek Philosophy | lesson | 1674 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Branches | Applied Ethics | lesson | 1665 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Aristotle | lesson | 1656 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Aristotle | lesson | 1656 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Branches | Artificial Consciousness | lesson | 1665 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Augustine | lesson | 1656 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Avicenna | lesson | 1656 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Branches | Being | lesson | 1656 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Branches | Belief | lesson | 1656 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Buddhist Philosophy | lesson | 1665 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Camus | lesson | 1656 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Chinese Philosophy | lesson | 1665 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Confucianism | lesson | 1656 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Consciousness | deep-read | 367 | 4 | 1 | 3 | 1 | done |
 | Philosophy / Branches | Consequentialism | deep-read | 315 | 4 | 1 | 2 | 1 | done |
-| Philosophy / Philosophical Traditions | Continental Philosophy | lesson | 1325 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Major Philosophers | Descartes | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Continental Philosophy | lesson | 1665 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Descartes | lesson | 1656 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Determinism | deep-read | 302 | 4 | 1 | 1 | 1 | done |
-| Philosophy / Major Philosophers | Dostoevsky | lesson | 1320 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Philosophical Traditions | Empiricism | lesson | 1320 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Major Philosophers | Epictetus | lesson | 1320 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Philosophical Traditions | Epicureanism | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Dostoevsky | lesson | 1656 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Empiricism | lesson | 1656 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Epictetus | lesson | 1656 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Epicureanism | lesson | 1656 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Epistemology | lesson | 718 | 7 | 4 | 3 | 1 | done |
-| Philosophy / Branches | Equality | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Branches | Equality | lesson | 1656 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Ethics | lesson | 703 | 7 | 4 | 3 | 0 | done |
 | Philosophy / Branches | Ethics | lesson | 703 | 7 | 4 | 3 | 0 | done |
 | Philosophy / Branches | Existence | deep-read | 253 | 4 | 1 | 1 | 0 | done |
 | Philosophy / Philosophical Traditions | Existentialism | lesson | 700 | 7 | 3 | 2 | 0 | done |
-| Philosophy / Branches | Fallacies | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Branches | Fallacies | lesson | 1656 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Free Will | deep-read | 441 | 4 | 1 | 5 | 0 | done |
-| Philosophy / Major Philosophers | Hannah Arendt | lesson | 1325 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Major Philosophers | Hegel | lesson | 1320 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Philosophical Traditions | Hindu Philosophy | lesson | 1325 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Major Philosophers | Hume | lesson | 1320 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Major Philosophers | Ibn Rushd | lesson | 1325 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Philosophical Traditions | Idealism | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Hannah Arendt | lesson | 1665 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Hegel | lesson | 1656 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Hindu Philosophy | lesson | 1665 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Hume | lesson | 1656 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Ibn Rushd | lesson | 1665 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Idealism | lesson | 1656 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Identity | deep-read | 473 | 4 | 1 | 1 | 0 | done |
-| Philosophy / Philosophical Traditions | Indian Philosophy | lesson | 1325 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Branches | Inductive Reasoning | lesson | 1325 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Philosophical Traditions | Islamic Philosophy | lesson | 1325 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Philosophical Traditions | Jain Philosophy | lesson | 1325 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Major Philosophers | Kant | lesson | 1320 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Major Philosophers | Kierkegaard | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Indian Philosophy | lesson | 1665 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Branches | Inductive Reasoning | lesson | 1665 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Islamic Philosophy | lesson | 1665 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Jain Philosophy | lesson | 1665 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Kant | lesson | 1656 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Kierkegaard | lesson | 1656 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Knowledge | deep-read | 348 | 4 | 1 | 3 | 1 | done |
-| Philosophy / Major Philosophers | Locke | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Locke | lesson | 1656 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Logic | lesson | 703 | 7 | 3 | 2 | 0 | done |
 | Philosophy / Branches | Logic | lesson | 703 | 7 | 3 | 2 | 0 | done |
-| Philosophy / Major Philosophers | Marcus Aurelius | lesson | 1325 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Major Philosophers | Marx | lesson | 1320 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Philosophical Traditions | Materialism | lesson | 1320 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Major Philosophers | Michel Foucault | lesson | 1325 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Marcus Aurelius | lesson | 1665 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Marx | lesson | 1656 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Materialism | lesson | 1656 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Michel Foucault | lesson | 1665 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Morality | deep-read | 402 | 4 | 1 | 2 | 0 | done |
-| Philosophy / Major Philosophers | Nietzsche | lesson | 1320 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Philosophical Traditions | Nihilism | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Nietzsche | lesson | 1656 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Nihilism | lesson | 1656 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Philosophy of Language | lesson | 2014 | 9 | 7 | 6 | 0 | done |
-| Philosophy / Branches | Philosophy of Mathematics | lesson | 1330 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Branches | Philosophy of Mathematics | lesson | 1674 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Philosophy of Mind | lesson | 723 | 7 | 3 | 3 | 3 | done |
-| Philosophy / Branches | Philosophy of Religion | lesson | 1330 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Branches | Philosophy of Religion | lesson | 1674 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Philosophy of Science | lesson | 701 | 7 | 4 | 2 | 1 | done |
-| Philosophy / Philosophical Traditions | Plato | lesson | 1320 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Major Philosophers | Plato | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Plato | lesson | 1656 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Plato | lesson | 1656 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Political Philosophy | lesson | 702 | 7 | 3 | 3 | 3 | done |
 | Philosophy / Branches | Political Philosophy | lesson | 702 | 7 | 3 | 3 | 3 | done |
-| Philosophy / Philosophical Traditions | Pragmatism | lesson | 1320 | 8 | 2 | 2 | 1 | done |
-| Philosophy / Philosophical Traditions | Rationalism | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Pragmatism | lesson | 1656 | 8 | 2 | 2 | 1 | done |
+| Philosophy / Philosophical Traditions | Rationalism | lesson | 1656 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Reality | deep-read | 264 | 4 | 1 | 2 | 0 | done |
-| Philosophy / Branches | Reason | lesson | 1320 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Branches | Rights | lesson | 1320 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Major Philosophers | Sartre | lesson | 1320 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Major Philosophers | Seneca | lesson | 1320 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Major Philosophers | Simone de Beauvoir | lesson | 1330 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Branches | Reason | lesson | 1656 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Branches | Rights | lesson | 1656 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Sartre | lesson | 1656 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Seneca | lesson | 1656 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Simone de Beauvoir | lesson | 1674 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Skepticism | deep-read | 285 | 4 | 1 | 2 | 0 | done |
 | Philosophy / Philosophical Traditions | Skepticism | deep-read | 285 | 4 | 1 | 2 | 0 | done |
-| Philosophy / Philosophical Traditions | Socrates | lesson | 1320 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Major Philosophers | Socrates | lesson | 1320 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Branches | Space | lesson | 1320 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Major Philosophers | Spinoza | lesson | 1320 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Branches | State | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Socrates | lesson | 1656 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Socrates | lesson | 1656 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Branches | Space | lesson | 1656 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Spinoza | lesson | 1656 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Branches | State | lesson | 1656 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Philosophical Traditions | Stoicism | lesson | 703 | 7 | 3 | 2 | 1 | done |
-| Philosophy / Philosophical Traditions | Taoism | lesson | 1320 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Branches | Time | lesson | 1320 | 8 | 2 | 2 | 0 | done |
-| Philosophy / Major Philosophers | Wittgenstein | lesson | 1320 | 8 | 2 | 2 | 0 | done |
-| Political Science / Political Theory | Anarchism | lesson | 1796 | 8 | 2 | 2 | 0 | done |
-| Political Science / Comparative Politics | Authoritarian Systems | lesson | 1801 | 8 | 2 | 2 | 0 | done |
-| Political Science / Political Theory | Authority | lesson | 1796 | 8 | 2 | 2 | 0 | done |
-| Political Science / Political Institutions | Bureaucracy | lesson | 1796 | 8 | 2 | 2 | 0 | done |
-| Political Science / Indian Politics | Centre-State Relations | lesson | 1801 | 8 | 2 | 2 | 0 | done |
-| Political Science / Political Theory | Citizenship | lesson | 1796 | 8 | 2 | 2 | 0 | done |
-| Political Science / Political Theory | Conservatism | lesson | 1796 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Taoism | lesson | 1656 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Branches | Time | lesson | 1656 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Wittgenstein | lesson | 1656 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Theory | Anarchism | lesson | 1930 | 8 | 2 | 2 | 0 | done |
+| Political Science / Comparative Politics | Authoritarian Systems | lesson | 1939 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Theory | Authority | lesson | 1930 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Institutions | Bureaucracy | lesson | 1930 | 8 | 2 | 2 | 0 | done |
+| Political Science / Indian Politics | Centre-State Relations | lesson | 1939 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Theory | Citizenship | lesson | 1930 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Theory | Conservatism | lesson | 1930 | 8 | 2 | 2 | 0 | done |
 | Political Science / Political Institutions | Constitution | lesson | 790 | 7 | 3 | 10 | 3 | done |
-| Political Science / Public Administration & Policy | Corruption & Accountability | lesson | 1806 | 8 | 2 | 2 | 0 | done |
-| Political Science / Comparative Politics | Democracies | lesson | 1796 | 8 | 2 | 2 | 0 | done |
+| Political Science / Public Administration & Policy | Corruption & Accountability | lesson | 1948 | 8 | 2 | 2 | 0 | done |
+| Political Science / Comparative Politics | Democracies | lesson | 1930 | 8 | 2 | 2 | 0 | done |
 | Political Science / Political Theory | Democracy | lesson | 740 | 7 | 3 | 8 | 1 | done |
-| Political Science / Public Administration & Policy | Development | lesson | 1796 | 8 | 2 | 2 | 0 | done |
+| Political Science / Public Administration & Policy | Development | lesson | 1930 | 8 | 2 | 2 | 0 | done |
 | Political Science / International Relations | Diplomacy | lesson | 773 | 7 | 3 | 6 | 0 | done |
-| Political Science / Indian Politics | Directive Principles | lesson | 1801 | 8 | 2 | 2 | 0 | done |
-| Political Science / Indian Politics | Election Commission | lesson | 1801 | 8 | 2 | 2 | 0 | done |
-| Political Science / Political Institutions | Elections | lesson | 1796 | 8 | 2 | 2 | 0 | done |
+| Political Science / Indian Politics | Directive Principles | lesson | 1939 | 8 | 2 | 2 | 0 | done |
+| Political Science / Indian Politics | Election Commission | lesson | 1939 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Institutions | Elections | lesson | 1930 | 8 | 2 | 2 | 0 | done |
 | Political Science / Political Institutions | Electoral Systems | lesson | 799 | 7 | 3 | 10 | 4 | done |
-| Political Science / Political Theory | Equality | lesson | 1796 | 8 | 2 | 2 | 0 | done |
-| Political Science / Political Institutions | Executive | lesson | 1796 | 8 | 2 | 2 | 0 | done |
-| Political Science / Comparative Politics | Federal Systems | lesson | 1801 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Theory | Equality | lesson | 1930 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Institutions | Executive | lesson | 1930 | 8 | 2 | 2 | 0 | done |
+| Political Science / Comparative Politics | Federal Systems | lesson | 1939 | 8 | 2 | 2 | 0 | done |
 | Political Science / Political Institutions | Federalism | lesson | 735 | 7 | 3 | 6 | 2 | done |
 | Political Science / Political Theory | Feminism | lesson | 826 | 7 | 3 | 6 | 0 | done |
-| Political Science / International Relations | Foreign Policy | lesson | 1801 | 8 | 2 | 2 | 0 | done |
-| Political Science / Indian Politics | Fundamental Rights | lesson | 1801 | 8 | 2 | 2 | 0 | done |
-| Political Science / International Relations | Geopolitics | lesson | 1796 | 8 | 2 | 2 | 0 | done |
-| Political Science / International Relations | Globalization | lesson | 1796 | 8 | 2 | 2 | 0 | done |
-| Political Science / Public Administration & Policy | Governance | lesson | 1796 | 8 | 2 | 2 | 0 | done |
-| Political Science / Political Theory | Government | lesson | 1796 | 8 | 2 | 2 | 0 | done |
-| Political Science / Indian Politics | High Courts | lesson | 1801 | 8 | 2 | 2 | 0 | done |
-| Political Science / International Relations | Human Rights | lesson | 1801 | 8 | 2 | 2 | 0 | done |
-| Political Science / Indian Politics | Indian Constitution | lesson | 1801 | 8 | 2 | 2 | 0 | done |
-| Political Science / International Relations | International Law | lesson | 1801 | 8 | 2 | 2 | 0 | done |
-| Political Science / International Relations | International Organizations | lesson | 1801 | 8 | 2 | 2 | 0 | done |
-| Political Science / International Relations | International Security | lesson | 1801 | 8 | 2 | 2 | 0 | done |
-| Political Science / International Relations | International Trade | lesson | 1801 | 8 | 2 | 2 | 0 | done |
-| Political Science / Political Institutions | Judiciary | lesson | 1796 | 8 | 2 | 2 | 0 | done |
-| Political Science / Political Theory | Justice | lesson | 1796 | 8 | 2 | 2 | 0 | done |
-| Political Science / Political Institutions | Legislature | lesson | 1796 | 8 | 2 | 2 | 0 | done |
-| Political Science / Political Theory | Liberalism | lesson | 1796 | 8 | 2 | 2 | 0 | done |
-| Political Science / Political Theory | Liberty | lesson | 1796 | 8 | 2 | 2 | 0 | done |
-| Political Science / Political Institutions | Local Government | lesson | 1801 | 8 | 2 | 2 | 0 | done |
-| Political Science / Political Theory | Marxism | lesson | 1796 | 8 | 2 | 2 | 0 | done |
-| Political Science / Political Theory | Nationalism | lesson | 1796 | 8 | 2 | 2 | 0 | done |
-| Political Science / International Relations | Nuclear Politics | lesson | 1801 | 8 | 2 | 2 | 0 | done |
-| Political Science / Indian Politics | Panchayati Raj | lesson | 1801 | 8 | 2 | 2 | 0 | done |
-| Political Science / Indian Politics | Parliament | lesson | 1796 | 8 | 2 | 2 | 0 | done |
-| Political Science / Comparative Politics | Parliamentary Systems | lesson | 1801 | 8 | 2 | 2 | 0 | done |
-| Political Science / Public Administration & Policy | Policy Analysis | lesson | 1801 | 8 | 2 | 2 | 0 | done |
-| Political Science / Comparative Politics | Political Institutions Across Countries | lesson | 1811 | 8 | 2 | 2 | 0 | done |
-| Political Science / Political Institutions | Political Parties | lesson | 1801 | 8 | 2 | 2 | 0 | done |
-| Political Science / Indian Politics | Political Parties | lesson | 1801 | 8 | 2 | 2 | 0 | done |
-| Political Science / Political Theory | Power | lesson | 1796 | 8 | 2 | 2 | 0 | done |
-| Political Science / Indian Politics | President | lesson | 1796 | 8 | 2 | 2 | 0 | done |
-| Political Science / Comparative Politics | Presidential Systems | lesson | 1801 | 8 | 2 | 2 | 0 | done |
-| Political Science / Indian Politics | Prime Minister & Council of Ministers | lesson | 1821 | 8 | 2 | 2 | 0 | done |
-| Political Science / Public Administration & Policy | Public Administration | lesson | 1801 | 8 | 2 | 2 | 0 | done |
-| Political Science / Public Administration & Policy | Public Finance | lesson | 1801 | 8 | 2 | 2 | 0 | done |
-| Political Science / Indian Politics | Public Policy | lesson | 1801 | 8 | 2 | 2 | 0 | done |
-| Political Science / Public Administration & Policy | Public Policy | lesson | 1801 | 8 | 2 | 2 | 0 | done |
-| Political Science / International Relations | Regional Organizations | lesson | 1801 | 8 | 2 | 2 | 0 | done |
-| Political Science / Political Theory | Rights | lesson | 1796 | 8 | 2 | 2 | 0 | done |
-| Political Science / Political Theory | Secularism | lesson | 1796 | 8 | 2 | 2 | 0 | done |
-| Political Science / Political Theory | Socialism | lesson | 1796 | 8 | 2 | 2 | 0 | done |
-| Political Science / Political Theory | Sovereignty | lesson | 1796 | 8 | 2 | 2 | 0 | done |
+| Political Science / International Relations | Foreign Policy | lesson | 1939 | 8 | 2 | 2 | 0 | done |
+| Political Science / Indian Politics | Fundamental Rights | lesson | 1939 | 8 | 2 | 2 | 0 | done |
+| Political Science / International Relations | Geopolitics | lesson | 1930 | 8 | 2 | 2 | 0 | done |
+| Political Science / International Relations | Globalization | lesson | 1930 | 8 | 2 | 2 | 0 | done |
+| Political Science / Public Administration & Policy | Governance | lesson | 1930 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Theory | Government | lesson | 1930 | 8 | 2 | 2 | 0 | done |
+| Political Science / Indian Politics | High Courts | lesson | 1939 | 8 | 2 | 2 | 0 | done |
+| Political Science / International Relations | Human Rights | lesson | 1939 | 8 | 2 | 2 | 0 | done |
+| Political Science / Indian Politics | Indian Constitution | lesson | 1939 | 8 | 2 | 2 | 0 | done |
+| Political Science / International Relations | International Law | lesson | 1939 | 8 | 2 | 2 | 0 | done |
+| Political Science / International Relations | International Organizations | lesson | 1939 | 8 | 2 | 2 | 0 | done |
+| Political Science / International Relations | International Security | lesson | 1939 | 8 | 2 | 2 | 0 | done |
+| Political Science / International Relations | International Trade | lesson | 1939 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Institutions | Judiciary | lesson | 1930 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Theory | Justice | lesson | 1930 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Institutions | Legislature | lesson | 1930 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Theory | Liberalism | lesson | 1930 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Theory | Liberty | lesson | 1930 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Institutions | Local Government | lesson | 1939 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Theory | Marxism | lesson | 1930 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Theory | Nationalism | lesson | 1930 | 8 | 2 | 2 | 0 | done |
+| Political Science / International Relations | Nuclear Politics | lesson | 1939 | 8 | 2 | 2 | 0 | done |
+| Political Science / Indian Politics | Panchayati Raj | lesson | 1939 | 8 | 2 | 2 | 0 | done |
+| Political Science / Indian Politics | Parliament | lesson | 1930 | 8 | 2 | 2 | 0 | done |
+| Political Science / Comparative Politics | Parliamentary Systems | lesson | 1939 | 8 | 2 | 2 | 0 | done |
+| Political Science / Public Administration & Policy | Policy Analysis | lesson | 1939 | 8 | 2 | 2 | 0 | done |
+| Political Science / Comparative Politics | Political Institutions Across Countries | lesson | 1957 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Institutions | Political Parties | lesson | 1939 | 8 | 2 | 2 | 0 | done |
+| Political Science / Indian Politics | Political Parties | lesson | 1939 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Theory | Power | lesson | 1930 | 8 | 2 | 2 | 0 | done |
+| Political Science / Indian Politics | President | lesson | 1930 | 8 | 2 | 2 | 0 | done |
+| Political Science / Comparative Politics | Presidential Systems | lesson | 1939 | 8 | 2 | 2 | 0 | done |
+| Political Science / Indian Politics | Prime Minister & Council of Ministers | lesson | 1975 | 8 | 2 | 2 | 0 | done |
+| Political Science / Public Administration & Policy | Public Administration | lesson | 1939 | 8 | 2 | 2 | 0 | done |
+| Political Science / Public Administration & Policy | Public Finance | lesson | 1939 | 8 | 2 | 2 | 0 | done |
+| Political Science / Indian Politics | Public Policy | lesson | 1939 | 8 | 2 | 2 | 0 | done |
+| Political Science / Public Administration & Policy | Public Policy | lesson | 1939 | 8 | 2 | 2 | 0 | done |
+| Political Science / International Relations | Regional Organizations | lesson | 1939 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Theory | Rights | lesson | 1930 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Theory | Secularism | lesson | 1930 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Theory | Socialism | lesson | 1930 | 8 | 2 | 2 | 0 | done |
+| Political Science / Political Theory | Sovereignty | lesson | 1930 | 8 | 2 | 2 | 0 | done |
 | Political Science / Political Theory | State | lesson | 756 | 7 | 3 | 6 | 1 | done |
-| Political Science / Indian Politics | State Governments | lesson | 1801 | 8 | 2 | 2 | 0 | done |
-| Political Science / Indian Politics | Supreme Court | lesson | 1801 | 8 | 2 | 2 | 0 | done |
-| Political Science / Comparative Politics | Unitary Systems | lesson | 1801 | 8 | 2 | 2 | 0 | done |
-| Political Science / International Relations | United Nations | lesson | 1801 | 8 | 2 | 2 | 0 | done |
-| Political Science / International Relations | War & Peace | lesson | 1806 | 8 | 2 | 2 | 0 | done |
-| Political Science / Public Administration & Policy | Welfare State | lesson | 1801 | 8 | 2 | 2 | 0 | done |
-| Science / Biology | Adaptation | lesson | 1558 | 8 | 2 | 2 | 1 | done |
+| Political Science / Indian Politics | State Governments | lesson | 1939 | 8 | 2 | 2 | 0 | done |
+| Political Science / Indian Politics | Supreme Court | lesson | 1939 | 8 | 2 | 2 | 0 | done |
+| Political Science / Comparative Politics | Unitary Systems | lesson | 1939 | 8 | 2 | 2 | 0 | done |
+| Political Science / International Relations | United Nations | lesson | 1939 | 8 | 2 | 2 | 0 | done |
+| Political Science / International Relations | War & Peace | lesson | 1948 | 8 | 2 | 2 | 0 | done |
+| Political Science / Public Administration & Policy | Welfare State | lesson | 1939 | 8 | 2 | 2 | 0 | done |
+| Science / Biology | Adaptation | lesson | 1681 | 8 | 2 | 2 | 1 | done |
 | Science / Computer Science | Algorithms & Data Structures | deep-read | 356 | 4 | 1 | 2 | 0 | done |
-| Science / Biology | Anatomy | lesson | 1558 | 8 | 2 | 2 | 1 | done |
-| Science / Biology | Animal Anatomy | lesson | 1563 | 8 | 2 | 2 | 1 | done |
-| Science / Biology | Animal Behaviour | lesson | 1563 | 8 | 2 | 2 | 1 | done |
-| Science / Biology | Animal Physiology | lesson | 1563 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Anatomy | lesson | 1681 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Animal Anatomy | lesson | 1690 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Animal Behaviour | lesson | 1690 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Animal Physiology | lesson | 1690 | 8 | 2 | 2 | 1 | done |
 | Science / Computer Science | Artificial Intelligence | deep-read | 388 | 4 | 1 | 1 | 0 | done |
-| Science / Space Science | Asteroids | lesson | 1798 | 8 | 2 | 2 | 1 | done |
+| Science / Space Science | Asteroids | lesson | 1894 | 8 | 2 | 2 | 1 | done |
 | Science / Space Science | Astrobiology | lesson | 704 | 7 | 3 | 2 | 1 | done |
 | Science / Physics | Astrophysics | lesson | 701 | 7 | 3 | 2 | 0 | done |
 | Science / Physics | Atomic Physics | lesson | 875 | 7 | 4 | 2 | 2 | done |
 | Science / Chemistry | Atomic Structure | lesson | 1236 | 8 | 3 | 2 | 2 | done |
-| Science / Biology | Bacteria | lesson | 1558 | 8 | 2 | 2 | 1 | done |
-| Science / Space Science | Big Bang | lesson | 1803 | 8 | 2 | 2 | 1 | done |
-| Science / Biology | Biodiversity | lesson | 1558 | 8 | 2 | 2 | 1 | done |
-| Science / Biology | Bioinformatics | lesson | 1558 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Bacteria | lesson | 1681 | 8 | 2 | 2 | 1 | done |
+| Science / Space Science | Big Bang | lesson | 1903 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Biodiversity | lesson | 1681 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Bioinformatics | lesson | 1681 | 8 | 2 | 2 | 1 | done |
 | Science / Chemistry | Biomolecules | lesson | 1498 | 8 | 2 | 4 | 2 | done |
 | Science / Physics | Biophysics | lesson | 707 | 7 | 3 | 2 | 4 | done |
-| Science / Biology | Biotechnology | lesson | 1558 | 8 | 2 | 2 | 1 | done |
-| Science / Space Science | Black Holes | lesson | 904 | 6 | 3 | 2 | 2 | done |
+| Science / Biology | Biotechnology | lesson | 1681 | 8 | 2 | 2 | 1 | done |
+| Science / Space Science | Black Holes | lesson | 992 | 6 | 3 | 2 | 2 | done |
 | Science / Chemistry | Carbohydrates | lesson | 1495 | 8 | 2 | 4 | 1 | done |
 | Science / Biology | Cell Division | lesson | 715 | 8 | 4 | 2 | 4 | done |
 | Science / Biology | Cell Signaling | lesson | 719 | 8 | 3 | 2 | 0 | done |
@@ -498,164 +498,164 @@ Every topic that opens a read, with its measured length. 572 rows.
 | Science / Chemistry | Chemical Equilibrium | lesson | 1243 | 8 | 3 | 2 | 3 | done |
 | Science / Chemistry | Chemical Kinetics | lesson | 1274 | 8 | 3 | 2 | 4 | done |
 | Science / Chemistry | Chromatography | lesson | 925 | 8 | 2 | 2 | 1 | done |
-| Science / Biology | Circulatory System | lesson | 1563 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Circulatory System | lesson | 1690 | 8 | 2 | 2 | 1 | done |
 | Science / Earth & Environmental Science | Climate Change | lesson | 705 | 7 | 3 | 2 | 3 | done |
-| Science / Earth & Environmental Science | Climatology | lesson | 1798 | 8 | 2 | 2 | 1 | done |
-| Science / Computer Science | Cloud Computing | lesson | 1803 | 8 | 2 | 2 | 1 | done |
-| Science / Space Science | Comets | lesson | 1798 | 8 | 2 | 2 | 1 | done |
+| Science / Earth & Environmental Science | Climatology | lesson | 1894 | 8 | 2 | 2 | 1 | done |
+| Science / Computer Science | Cloud Computing | lesson | 1903 | 8 | 2 | 2 | 1 | done |
+| Science / Space Science | Comets | lesson | 1894 | 8 | 2 | 2 | 1 | done |
 | Science / Chemistry | Computational Chemistry | lesson | 1583 | 8 | 3 | 6 | 6 | done |
-| Science / Physics | Computational Physics | lesson | 1323 | 8 | 2 | 2 | 1 | done |
+| Science / Physics | Computational Physics | lesson | 1651 | 8 | 2 | 2 | 1 | done |
 | Science / Computer Science | Computer Architecture | deep-read | 399 | 4 | 1 | 2 | 1 | done |
 | Science / Computer Science | Computer Networks | deep-read | 347 | 4 | 1 | 1 | 0 | done |
-| Science / Computer Science | Computer Vision | lesson | 1803 | 8 | 2 | 2 | 1 | done |
-| Science / Biology | Conservation | lesson | 1558 | 8 | 2 | 2 | 1 | done |
-| Science / Earth & Environmental Science | Conservation | lesson | 1798 | 8 | 2 | 2 | 1 | done |
+| Science / Computer Science | Computer Vision | lesson | 1903 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Conservation | lesson | 1681 | 8 | 2 | 2 | 1 | done |
+| Science / Earth & Environmental Science | Conservation | lesson | 1894 | 8 | 2 | 2 | 1 | done |
 | Science / Chemistry | Coordination Chemistry | lesson | 916 | 8 | 2 | 2 | 2 | done |
 | Science / Physics | Cosmology | lesson | 707 | 7 | 3 | 2 | 1 | done |
 | Science / Physics | Crystals | lesson | 702 | 7 | 3 | 2 | 2 | done |
 | Science / Physics | Current Electricity | lesson | 738 | 8 | 4 | 5 | 1 | done |
 | Science / Computer Science | Cybersecurity | deep-read | 412 | 4 | 1 | 3 | 1 | done |
-| Science / Space Science | Dark Energy | lesson | 1803 | 8 | 2 | 2 | 1 | done |
+| Science / Space Science | Dark Energy | lesson | 1903 | 8 | 2 | 2 | 1 | done |
 | Science / Space Science | Dark Matter | lesson | 701 | 7 | 3 | 2 | 0 | done |
 | Science / Computer Science | Databases | deep-read | 337 | 4 | 1 | 2 | 0 | done |
 | Science / Computer Science | Deep Learning | deep-read | 391 | 4 | 1 | 1 | 0 | done |
 | Science / Physics | Diffraction | lesson | 732 | 8 | 4 | 2 | 1 | done |
-| Science / Biology | Digestive System | lesson | 1563 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Digestive System | lesson | 1690 | 8 | 2 | 2 | 1 | done |
 | Science / Computer Science | Distributed Systems | deep-read | 341 | 4 | 1 | 1 | 0 | done |
 | Science / Biology | DNA | lesson | 734 | 8 | 4 | 2 | 2 | done |
 | Science / Chemistry | DNA & RNA | lesson | 907 | 8 | 2 | 2 | 1 | done |
 | Science / Earth & Environmental Science | Earthquakes | lesson | 700 | 7 | 3 | 2 | 2 | done |
-| Science / Biology | Ecosystems | lesson | 1558 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Ecosystems | lesson | 1681 | 8 | 2 | 2 | 1 | done |
 | Science / Physics | Electric Charge | lesson | 778 | 7 | 3 | 2 | 0 | done |
 | Science / Physics | Electric Fields | lesson | 707 | 7 | 3 | 3 | 3 | done |
 | Science / Physics | Electric Potential | lesson | 703 | 7 | 3 | 3 | 2 | done |
 | Science / Chemistry | Electrochemistry | lesson | 1262 | 8 | 3 | 2 | 3 | done |
 | Science / Physics | Electromagnetic Induction | lesson | 702 | 7 | 3 | 3 | 2 | done |
-| Science / Biology | Endocrine System | lesson | 1563 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Endocrine System | lesson | 1690 | 8 | 2 | 2 | 1 | done |
 | Science / Physics | Entropy | lesson | 823 | 7 | 4 | 2 | 2 | done |
 | Science / Chemistry | Environmental Chemistry | lesson | 1586 | 8 | 3 | 4 | 4 | done |
-| Science / Earth & Environmental Science | Environmental Science | lesson | 1803 | 8 | 2 | 2 | 1 | done |
+| Science / Earth & Environmental Science | Environmental Science | lesson | 1903 | 8 | 2 | 2 | 1 | done |
 | Science / Chemistry | Enzymes | lesson | 904 | 8 | 2 | 2 | 4 | done |
 | Science / Space Science | Exoplanets | lesson | 704 | 7 | 3 | 2 | 1 | done |
-| Science / Space Science | Expansion of Universe | lesson | 1808 | 8 | 2 | 2 | 1 | done |
-| Science / Biology | Food Chains | lesson | 1563 | 8 | 2 | 2 | 1 | done |
+| Science / Space Science | Expansion of Universe | lesson | 1912 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Food Chains | lesson | 1690 | 8 | 2 | 2 | 1 | done |
 | Science / Physics | Force | lesson | 754 | 7 | 3 | 2 | 1 | done |
 | Science / Chemistry | Functional Groups | lesson | 948 | 8 | 2 | 2 | 2 | done |
-| Science / Biology | Fungi | lesson | 1558 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Fungi | lesson | 1681 | 8 | 2 | 2 | 1 | done |
 | Science / Space Science | Galaxies | lesson | 701 | 7 | 3 | 2 | 0 | done |
 | Science / Biology | Gene Expression | lesson | 711 | 8 | 3 | 2 | 3 | done |
-| Science / Physics | General Relativity | lesson | 1323 | 8 | 2 | 2 | 1 | done |
-| Science / Biology | Genetic Disorders | lesson | 1563 | 8 | 2 | 2 | 1 | done |
-| Science / Biology | Genetics & Genomics | lesson | 1568 | 8 | 2 | 2 | 1 | done |
-| Science / Biology | Genomics | lesson | 1558 | 8 | 2 | 2 | 1 | done |
-| Science / Earth & Environmental Science | Geology | lesson | 1798 | 8 | 2 | 2 | 1 | done |
-| Science / Earth & Environmental Science | Geophysics | lesson | 1798 | 8 | 2 | 2 | 1 | done |
+| Science / Physics | General Relativity | lesson | 1651 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Genetic Disorders | lesson | 1690 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Genetics & Genomics | lesson | 1699 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Genomics | lesson | 1681 | 8 | 2 | 2 | 1 | done |
+| Science / Earth & Environmental Science | Geology | lesson | 1894 | 8 | 2 | 2 | 1 | done |
+| Science / Earth & Environmental Science | Geophysics | lesson | 1894 | 8 | 2 | 2 | 1 | done |
 | Science / Physics | Gravitation | lesson | 732 | 7 | 3 | 3 | 1 | done |
 | Science / Physics | Heat | lesson | 876 | 7 | 3 | 5 | 0 | done |
 | Science / Physics | Heat Engines | lesson | 870 | 7 | 3 | 3 | 2 | done |
-| Science / Biology | Heredity | lesson | 1558 | 8 | 2 | 2 | 1 | done |
-| Science / Computer Science | Human-Computer Interaction | lesson | 1803 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Heredity | lesson | 1681 | 8 | 2 | 2 | 1 | done |
+| Science / Computer Science | Human-Computer Interaction | lesson | 1903 | 8 | 2 | 2 | 1 | done |
 | Science / Chemistry | Hydrocarbons | lesson | 957 | 8 | 2 | 2 | 1 | done |
-| Science / Earth & Environmental Science | Hydrology | lesson | 1798 | 8 | 2 | 2 | 1 | done |
-| Science / Biology | Immunology | lesson | 1558 | 8 | 2 | 2 | 1 | done |
+| Science / Earth & Environmental Science | Hydrology | lesson | 1894 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Immunology | lesson | 1681 | 8 | 2 | 2 | 1 | done |
 | Science / Chemistry | Industrial Chemistry | lesson | 1537 | 8 | 3 | 4 | 2 | done |
 | Science / Physics | Interference | lesson | 866 | 9 | 3 | 2 | 1 | done |
-| Science / Earth & Environmental Science | Landslides | lesson | 1798 | 8 | 2 | 2 | 1 | done |
+| Science / Earth & Environmental Science | Landslides | lesson | 1894 | 8 | 2 | 2 | 1 | done |
 | Science / Physics | Laws of Thermodynamics | lesson | 826 | 7 | 3 | 7 | 3 | done |
 | Science / Physics | Lenses | lesson | 777 | 8 | 3 | 2 | 1 | done |
 | Science / Chemistry | Lipids | lesson | 1488 | 8 | 2 | 5 | 2 | done |
 | Science / Computer Science | Machine Learning | deep-read | 387 | 4 | 1 | 5 | 0 | done |
 | Science / Physics | Magnetism | lesson | 754 | 8 | 4 | 2 | 2 | done |
-| Science / Biology | Marine Biology | lesson | 1563 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Marine Biology | lesson | 1690 | 8 | 2 | 2 | 1 | done |
 | Science / Chemistry | Materials Chemistry | lesson | 1589 | 8 | 3 | 4 | 1 | done |
 | Science / Physics | Maxwell’s Equations | lesson | 700 | 7 | 4 | 2 | 2 | done |
 | Science / Physics | Mechanical Waves | lesson | 759 | 8 | 3 | 2 | 1 | done |
 | Science / Chemistry | Medicinal Chemistry | lesson | 909 | 8 | 2 | 2 | 1 | done |
 | Science / Chemistry | Metabolism | lesson | 1612 | 8 | 3 | 5 | 2 | done |
 | Science / Chemistry | Metals | lesson | 932 | 8 | 2 | 2 | 2 | done |
-| Science / Earth & Environmental Science | Meteorology | lesson | 1798 | 8 | 2 | 2 | 1 | done |
-| Science / Space Science | Meteors | lesson | 1798 | 8 | 2 | 2 | 1 | done |
+| Science / Earth & Environmental Science | Meteorology | lesson | 1894 | 8 | 2 | 2 | 1 | done |
+| Science / Space Science | Meteors | lesson | 1894 | 8 | 2 | 2 | 1 | done |
 | Science / Chemistry | Minerals | lesson | 911 | 8 | 2 | 2 | 2 | done |
 | Science / Physics | Mirrors | lesson | 709 | 8 | 3 | 2 | 0 | done |
 | Science / Physics | Momentum | lesson | 778 | 8 | 3 | 2 | 2 | done |
-| Science / Space Science | Moons | lesson | 1798 | 8 | 2 | 2 | 1 | done |
+| Science / Space Science | Moons | lesson | 1894 | 8 | 2 | 2 | 1 | done |
 | Science / Physics | Motion | lesson | 893 | 7 | 4 | 2 | 2 | done |
-| Science / Space Science | Multiverse Theories | lesson | 1803 | 8 | 2 | 2 | 1 | done |
-| Science / Biology | Mutations | lesson | 1558 | 8 | 2 | 2 | 1 | done |
-| Science / Physics | Nanophysics | lesson | 1318 | 8 | 2 | 2 | 1 | done |
-| Science / Computer Science | Natural Language Processing | lesson | 1808 | 8 | 2 | 2 | 1 | done |
-| Science / Earth & Environmental Science | Natural Resources | lesson | 1803 | 8 | 2 | 2 | 1 | done |
+| Science / Space Science | Multiverse Theories | lesson | 1903 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Mutations | lesson | 1681 | 8 | 2 | 2 | 1 | done |
+| Science / Physics | Nanophysics | lesson | 1642 | 8 | 2 | 2 | 1 | done |
+| Science / Computer Science | Natural Language Processing | lesson | 1912 | 8 | 2 | 2 | 1 | done |
+| Science / Earth & Environmental Science | Natural Resources | lesson | 1903 | 8 | 2 | 2 | 1 | done |
 | Science / Biology | Natural Selection | lesson | 739 | 7 | 3 | 2 | 2 | done |
-| Science / Biology | Nervous System | lesson | 1563 | 8 | 2 | 2 | 1 | done |
-| Science / Biology | Neuroscience | lesson | 1558 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Nervous System | lesson | 1690 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Neuroscience | lesson | 1681 | 8 | 2 | 2 | 1 | done |
 | Science / Space Science | Neutron Stars | lesson | 721 | 7 | 3 | 2 | 2 | done |
 | Science / Chemistry | Non-metals | lesson | 946 | 8 | 2 | 2 | 1 | done |
 | Science / Chemistry | Nuclear Chemistry | lesson | 910 | 8 | 2 | 2 | 3 | done |
 | Science / Physics | Nuclear Physics | lesson | 715 | 8 | 4 | 3 | 2 | done |
-| Science / Earth & Environmental Science | Oceanography | lesson | 1798 | 8 | 2 | 2 | 1 | done |
-| Science / Computer Science | Operating Systems | lesson | 1803 | 8 | 2 | 2 | 1 | done |
+| Science / Earth & Environmental Science | Oceanography | lesson | 1894 | 8 | 2 | 2 | 1 | done |
+| Science / Computer Science | Operating Systems | lesson | 1903 | 8 | 2 | 2 | 1 | done |
 | Science / Biology | Organelles | lesson | 721 | 8 | 3 | 2 | 3 | done |
 | Science / Physics | Oscillations | lesson | 770 | 7 | 3 | 2 | 0 | done |
 | Science / Physics | Particle Physics | lesson | 801 | 7 | 4 | 2 | 0 | done |
 | Science / Chemistry | Periodic Table | lesson | 949 | 8 | 2 | 2 | 3 | done |
 | Science / Physics | Photoelectric Effect | lesson | 718 | 7 | 3 | 4 | 1 | done |
-| Science / Biology | Physiology | lesson | 1558 | 8 | 2 | 2 | 1 | done |
-| Science / Space Science | Planetary Science | lesson | 1803 | 8 | 2 | 2 | 1 | done |
-| Science / Space Science | Planets | lesson | 1798 | 8 | 2 | 2 | 1 | done |
-| Science / Biology | Plant Evolution | lesson | 1563 | 8 | 2 | 2 | 1 | done |
-| Science / Biology | Plant Physiology | lesson | 1563 | 8 | 2 | 2 | 1 | done |
-| Science / Biology | Plant Structure | lesson | 1563 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Physiology | lesson | 1681 | 8 | 2 | 2 | 1 | done |
+| Science / Space Science | Planetary Science | lesson | 1903 | 8 | 2 | 2 | 1 | done |
+| Science / Space Science | Planets | lesson | 1894 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Plant Evolution | lesson | 1690 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Plant Physiology | lesson | 1690 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Plant Structure | lesson | 1690 | 8 | 2 | 2 | 1 | done |
 | Science / Physics | Plasma Physics | lesson | 700 | 7 | 2 | 2 | 3 | done |
 | Science / Physics | Polarization | lesson | 716 | 8 | 3 | 2 | 0 | done |
-| Science / Earth & Environmental Science | Pollution | lesson | 1798 | 8 | 2 | 2 | 1 | done |
+| Science / Earth & Environmental Science | Pollution | lesson | 1894 | 8 | 2 | 2 | 1 | done |
 | Science / Chemistry | Polymers | lesson | 949 | 8 | 2 | 2 | 1 | done |
 | Science / Computer Science | Programming | deep-read | 402 | 4 | 1 | 2 | 0 | done |
 | Science / Biology | Protein Synthesis | lesson | 713 | 8 | 4 | 2 | 2 | done |
 | Science / Chemistry | Proteins | lesson | 913 | 8 | 2 | 2 | 4 | done |
-| Science / Biology | Protozoa | lesson | 1558 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Protozoa | lesson | 1681 | 8 | 2 | 2 | 1 | done |
 | Science / Physics | Quantum Computing | deep-read | 402 | 4 | 1 | 3 | 1 | done |
 | Science / Computer Science | Quantum Computing | deep-read | 402 | 4 | 1 | 3 | 1 | done |
 | Science / Physics | Quantum Entanglement | lesson | 700 | 7 | 3 | 2 | 2 | done |
-| Science / Physics | Quantum Field Theory | lesson | 1328 | 8 | 2 | 2 | 1 | done |
-| Science / Physics | Quantum Information | lesson | 1323 | 8 | 2 | 2 | 1 | done |
-| Science / Physics | Quantum States | lesson | 1323 | 8 | 2 | 2 | 1 | done |
+| Science / Physics | Quantum Field Theory | lesson | 1660 | 8 | 2 | 2 | 1 | done |
+| Science / Physics | Quantum Information | lesson | 1651 | 8 | 2 | 2 | 1 | done |
+| Science / Physics | Quantum States | lesson | 1651 | 8 | 2 | 2 | 1 | done |
 | Science / Physics | Quantum Tunneling | lesson | 716 | 7 | 3 | 2 | 3 | done |
 | Science / Chemistry | Reactions | lesson | 935 | 8 | 2 | 2 | 1 | done |
 | Science / Physics | Reflection | lesson | 852 | 7 | 3 | 2 | 0 | done |
 | Science / Physics | Refraction | lesson | 849 | 7 | 4 | 3 | 0 | done |
-| Science / Biology | Reproduction | lesson | 1558 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Reproduction | lesson | 1681 | 8 | 2 | 2 | 1 | done |
 | Science / Physics | Resonance | lesson | 707 | 8 | 4 | 2 | 0 | done |
-| Science / Biology | Respiratory System | lesson | 1563 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Respiratory System | lesson | 1690 | 8 | 2 | 2 | 1 | done |
 | Science / Biology | RNA | lesson | 720 | 8 | 3 | 3 | 2 | done |
-| Science / Computer Science | Robotics | lesson | 1798 | 8 | 2 | 2 | 1 | done |
-| Science / Space Science | Rockets | lesson | 1798 | 8 | 2 | 2 | 1 | done |
+| Science / Computer Science | Robotics | lesson | 1894 | 8 | 2 | 2 | 1 | done |
+| Science / Space Science | Rockets | lesson | 1894 | 8 | 2 | 2 | 1 | done |
 | Science / Physics | Rotational Motion | lesson | 777 | 7 | 4 | 2 | 2 | done |
-| Science / Space Science | Satellites | lesson | 1798 | 8 | 2 | 2 | 1 | done |
-| Science / Physics | Semiconductors | lesson | 1318 | 8 | 2 | 2 | 1 | done |
-| Science / Computer Science | Software Engineering | lesson | 1803 | 8 | 2 | 2 | 1 | done |
-| Science / Earth & Environmental Science | Soil Science | lesson | 1803 | 8 | 2 | 2 | 1 | done |
+| Science / Space Science | Satellites | lesson | 1894 | 8 | 2 | 2 | 1 | done |
+| Science / Physics | Semiconductors | lesson | 1642 | 8 | 2 | 2 | 1 | done |
+| Science / Computer Science | Software Engineering | lesson | 1903 | 8 | 2 | 2 | 1 | done |
+| Science / Earth & Environmental Science | Soil Science | lesson | 1903 | 8 | 2 | 2 | 1 | done |
 | Science / Physics | Solids | lesson | 708 | 7 | 3 | 2 | 2 | done |
 | Science / Chemistry | Solutions | lesson | 1274 | 8 | 3 | 2 | 3 | done |
 | Science / Physics | Sound | lesson | 718 | 8 | 4 | 3 | 2 | done |
-| Science / Space Science | Space Missions | lesson | 1803 | 8 | 2 | 2 | 1 | done |
-| Science / Space Science | Space Stations | lesson | 1803 | 8 | 2 | 2 | 1 | done |
-| Science / Space Science | Space Technology | lesson | 1803 | 8 | 2 | 2 | 1 | done |
-| Science / Physics | Special Relativity | lesson | 1323 | 8 | 2 | 2 | 1 | done |
-| Science / Biology | Speciation | lesson | 1558 | 8 | 2 | 2 | 1 | done |
+| Science / Space Science | Space Missions | lesson | 1903 | 8 | 2 | 2 | 1 | done |
+| Science / Space Science | Space Stations | lesson | 1903 | 8 | 2 | 2 | 1 | done |
+| Science / Space Science | Space Technology | lesson | 1903 | 8 | 2 | 2 | 1 | done |
+| Science / Physics | Special Relativity | lesson | 1651 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Speciation | lesson | 1681 | 8 | 2 | 2 | 1 | done |
 | Science / Chemistry | Spectroscopy | lesson | 900 | 8 | 2 | 2 | 2 | done |
 | Science / Space Science | Stars | lesson | 720 | 7 | 3 | 2 | 0 | done |
-| Science / Space Science | Stellar Physics | lesson | 1803 | 8 | 2 | 2 | 1 | done |
+| Science / Space Science | Stellar Physics | lesson | 1903 | 8 | 2 | 2 | 1 | done |
 | Science / Physics | Superconductivity | lesson | 700 | 7 | 3 | 2 | 2 | done |
-| Science / Physics | Superposition | lesson | 1318 | 8 | 2 | 2 | 2 | done |
+| Science / Physics | Superposition | lesson | 1642 | 8 | 2 | 2 | 2 | done |
 | Science / Physics | Temperature | lesson | 859 | 7 | 3 | 6 | 1 | done |
 | Science / Chemistry | Thermodynamics | lesson | 1284 | 8 | 3 | 2 | 3 | done |
 | Science / Earth & Environmental Science | Tsunamis | lesson | 704 | 7 | 3 | 2 | 1 | done |
-| Science / Physics | Uncertainty Principle | lesson | 1323 | 8 | 2 | 2 | 1 | done |
-| Science / Biology | Viruses | lesson | 1558 | 8 | 2 | 2 | 1 | done |
+| Science / Physics | Uncertainty Principle | lesson | 1651 | 8 | 2 | 2 | 1 | done |
+| Science / Biology | Viruses | lesson | 1681 | 8 | 2 | 2 | 1 | done |
 | Science / Earth & Environmental Science | Volcanoes | lesson | 702 | 7 | 3 | 2 | 1 | done |
 | Science / Physics | Wave Motion | lesson | 755 | 8 | 3 | 3 | 2 | done |
 | Science / Physics | Wave-Particle Duality | lesson | 702 | 7 | 3 | 3 | 5 | done |
-| Science / Computer Science | Web Development | lesson | 1803 | 8 | 2 | 2 | 1 | done |
+| Science / Computer Science | Web Development | lesson | 1903 | 8 | 2 | 2 | 1 | done |
 | Science / Physics | Work, Energy & Power | lesson | 701 | 7 | 3 | 3 | 2 | done |
 
 ## Thinnest written topics
