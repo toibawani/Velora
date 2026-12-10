@@ -127,5 +127,126 @@ export const POLITICAL_SCIENCE_CURRICULUM = {
         },
       ],
     },
+    {
+      id: 'institutional-foundations',
+      title: 'Institutional foundations',
+      intro: 'The rules that decide who may do what, and the counting rule that decides who wins.',
+      topics: [
+        {
+          id: 'constitution',
+          title: 'Constitution',
+          kicker: 'The rulebook that the rulers cannot rewrite when they lose',
+          minutes: 16,
+          story: 'A constitution is not a description of how a country is governed. It is an attempt to make some of those arrangements hard to change, and to make the ones that are easy to change go through a process that takes longer than a temper. The United States wrote one in 1787 that has been amended twenty-seven times in more than two centuries. India wrote one that took three years and is now the longest in the world. The United Kingdom never wrote one at all, and still runs on rules that bind ministers as tightly as any document.',
+          sections: [
+            {
+              heading: 'What a constitution actually does',
+              body: 'Three jobs, and only the first is obvious. It constitutes: it creates offices and says who fills them and how. It limits: it says what those offices may not do, which is the part that makes it worth the paper. And it preserves: it sets out how it can be changed, usually in a way that a single election cannot achieve. {{Constitutionalism}} is the name for the second job, and a document that does only the first is a description of power, not a limit on it.',
+            },
+            {
+              heading: 'Rigid and flexible, and the price of each',
+              body: 'The American amendment rule is the standard example of {{entrenchment}}: two-thirds of both houses of Congress propose, and three-quarters of the state legislatures ratify. That is 290 representatives, 67 senators and 38 states, which is why the Equal Rights Amendment passed Congress in 1972 and still failed, because too few states ratified before the deadline. A flexible constitution, which the United Kingdom has by convention, can change with an ordinary act of Parliament and therefore responds quickly. The trade is real in both directions: rigidity protects a minority from a temporary majority and also protects a bad rule from a good one.',
+            },
+            {
+              heading: 'Who decides what the words mean',
+              body: 'A written limit is only a limit if someone can enforce it, and in most systems that someone is a court exercising {{judicial review}}. The United States established the power in Marbury v. Madison in 1803, when Chief Justice Marshall struck down part of a law in a case he had been asked to decide the other way. India wrote the power in more cautiously and then made it permanent in Kesavananda Bharati in 1973, where a thirteen-judge bench held that Parliament may amend the Constitution but may not destroy its {{basic structure}}. The United Kingdom takes the opposite position, called {{parliamentary sovereignty}}: courts apply statutes and cannot set them aside.',
+            },
+            {
+              heading: 'The one idea',
+              body: 'A constitution is a set of rules about power that is deliberately harder to change than ordinary law, enforced by someone other than the people it limits.',
+            },
+            {
+              heading: 'Worked example',
+              body: 'Follow a proposed amendment in the United States. It needs 290 votes in the House and 67 in the Senate, which is a supermajority no party has held comfortably in decades. Then it goes to the states, and 38 must ratify, which means the thirteen least enthusiastic states effectively hold a veto. Now compare India: an amendment needs a special majority in each house, and only amendments touching federalism or the courts need half the states. Two countries, both calling the result a constitution, with different arithmetic deciding what is possible. That arithmetic is the constitution, more than the prose is.',
+            },
+            {
+              heading: 'Common mistake',
+              body: 'People assume a written constitution means protected rights, and cite the document rather than the enforcement. The Weimar Constitution of 1919 had an unusually generous bill of rights and was suspended by emergency decree in 1933. The second mistake is to say Britain has no constitution. It has one, spread across statutes, common law, conventions and works of authority, and it is not written down in one place, which is a different claim. The third is to think the text settles disputes by itself: every hard case is a fight over a sentence that both sides can quote.',
+            },
+            {
+              heading: 'Remember it',
+              body: 'Constitute, limit, preserve. Three checks: (1) Why is an amendment rule more important than a bill of rights? (2) What did Kesavananda Bharati decide, and why was it 7 to 6? (3) Explain how the United Kingdom limits power without a written constitution.',
+            },
+            {
+              heading: 'Go deeper',
+              body: 'Read Federalist 78, where Hamilton argues for judicial review in a few pages and does it better than most textbooks. Then read a summary of Kesavananda Bharati and notice how narrowly the doctrine survived: seven judges to six, and a case that has been cited in dozens of countries since. For the opposite view, read Dicey on parliamentary sovereignty, which is a defence of a system without review rather than an attack on one.',
+            },
+            {
+              heading: 'Difficult words',
+              body: '{{constitutionalism}}: power limited by rules the powerful cannot rewrite. {{judicial review}}: courts striking down unconstitutional law. {{entrenchment}}: change requires more than a majority. {{basic structure}}: the Indian limit on what an amendment may destroy. {{parliamentary sovereignty}}: Parliament may pass any law, and no court may set it aside.',
+            },
+          ],
+          connections: [
+            'Democracy is the theory a constitution tries to make durable.',
+            'Electoral systems are fixed in the same documents, and the choice is often the contested part.',
+            'Rights in a constitution are a branch of political philosophy before they are a branch of law.',
+          ],
+          uncertainty: 'Whether judges or legislatures should have the last word on rights is one of the live arguments of the subject, and it does not resolve, because the two answers protect different things. Whether the Indian basic structure doctrine is legitimate, given that no article of the Constitution names it, is still argued inside India.',
+          career: 'Constitutional drafting, legislative counsel, election administration and rights litigation all begin with the same skill: reading a clause and asking who can enforce it.',
+          sources: [
+            { label: 'Encyclopaedia Britannica, “Constitution” (codified and uncodified forms)', url: 'https://www.britannica.com/topic/constitution-politics-and-law' },
+            { label: 'Wikipedia, “Constitution of India” (adopted 1949, in force 1950)', url: 'https://en.wikipedia.org/wiki/Constitution_of_India' },
+            { label: 'Wikipedia, “Basic structure doctrine” (Kesavananda Bharati, 1973)', url: 'https://en.wikipedia.org/wiki/Basic_structure_doctrine' },
+          ],
+        },
+        {
+          id: 'electoral-systems',
+          title: 'Electoral Systems',
+          kicker: 'The counting rule decides who wins before anyone votes',
+          minutes: 16,
+          story: 'Two countries can hold a free and fair election on the same day and produce parliaments that look nothing alike. The difference is not the voters. It is the counting rule, chosen years earlier, usually by people who expected to benefit from it. A voting system is a machine that takes a pile of preferences and turns it into seats, and every machine of that kind has a bias built into its shape.',
+          sections: [
+            {
+              heading: 'The plurality machine',
+              body: '{{First-past-the-post}} divides the country into single-member districts and gives each to whoever has the most votes, majority or not. Three candidates on 40, 35 and 25 per cent produce a winner opposed by 60 per cent of the people in that seat. Its defenders say the arithmetic is transparent and that it produces one-party government with a clear mandate. Its critics say the 25 per cent is not represented at all, which is true, and that the party with fewer votes nationwide can win more seats, which has happened in the United Kingdom more than once.',
+            },
+            {
+              heading: 'The proportional machines',
+              body: '{{Proportional representation}} starts from the other end: a party’s share of seats should roughly match its share of votes. List systems do this by electing several members per district from a published list. The single transferable vote does it by letting voters rank candidates in multi-member districts and transferring surplus votes until every seat is filled by a quota, usually the Droop quota: total votes divided by seats plus one, plus one vote. Mixed systems, such as Germany’s and New Zealand’s, elect half the house by district and then top up from a list until the total is proportional, which is why a party below a threshold can be shut out entirely.',
+            },
+            {
+              heading: 'Why the rule shapes the party system',
+              body: 'Maurice Duverger observed in 1951 that plurality districts tend towards two parties and proportional systems towards several, and the observation is now called {{duverger law}}, though it is a tendency rather than a law. The mechanism is psychological as much as mechanical: if your preferred candidate cannot win in your district, you vote for the least bad of the two who can, which is {{tactical voting}}, and the party you actually wanted never gets the vote that would have kept it alive. The exceptions matter: India uses plurality districts and has a genuinely multi-party system, which is the standard counterexample and the reason the word “law” is contested.',
+            },
+            {
+              heading: 'The one idea',
+              body: 'An electoral system is a counting rule with a built-in bias, and choosing it is a political act, not a technical one.',
+            },
+            {
+              heading: 'Worked example',
+              body: 'Run a three-seat election under a list system with 100,000 valid votes and four parties on 45,000, 30,000, 15,000 and 10,000. The Droop quota is 100,000 divided by four, plus one, which is 25,001. The first party elects one member and has 19,999 left over. The second elects one and has 4,999 left. The third and fourth have less than a quota, so the last seat goes to whoever has the largest remainder, which is the first party’s surplus. Final result: two seats to the largest party, one to the second. Now run the same votes through three single-member districts of equal size and the answer could be three seats to the first party, because a plurality in every district is not the same as a majority of the country.',
+            },
+            {
+              heading: 'Common mistake',
+              body: 'People assume proportional means fair and stop there. Every proportional system has a threshold, a district size or a rounding rule that can exclude a minority entirely, which is why a five per cent cut-off decides more outcomes in Germany than most voters realise. The second mistake is to think {{gerrymandering}} is an American curiosity. Drawing boundaries to favour a party was named after Elbridge Gerry in Massachusetts in 1812 and has been practised wherever the line-drawer also benefits from the line. The third is to believe one person one vote means one person one influence: district size, boundary and threshold all break the equality that sentence implies.',
+            },
+            {
+              heading: 'Remember it',
+              body: 'Rules produce outcomes before votes do. Three checks: (1) How can a party lose the vote and win the most seats? (2) Compute a Droop quota for 60,000 votes and four seats. (3) Name the psychological mechanism Duverger uses, not just the mechanical one.',
+            },
+            {
+              heading: 'Go deeper',
+              body: 'Read Duverger on the two-party tendency, then look up the Gallagher index and calculate disproportionality for one election you followed. For an experiment that worked, read how New Zealand replaced first-past-the-post with a mixed system after a 1993 referendum, and what happened to the number of parties afterwards. For the defences of plurality, read anything by its defenders on the value of a single party being able to govern alone.',
+            },
+            {
+              heading: 'Difficult words',
+              body: '{{first-past-the-post}}: most votes wins, majority not needed. {{proportional representation}}: seats follow vote share. {{tactical voting}}: voting for who can win, not who you want. {{duverger law}}: plurality tends to two parties. {{gerrymandering}}: boundaries drawn to win.',
+            },
+          ],
+          connections: [
+            'The party system a country gets is largely set by the counting rule written into its constitution.',
+            'Turnout and representation are the two measurements that make these differences visible.',
+            'Comparative politics is built on exactly this comparison, system against system.',
+          ],
+          uncertainty: 'Which system produces better government is unresolved, and the studies that claim an answer usually measure one thing and infer another. Turnout, representation, stability and accountability pull in different directions, and no rule wins on all four, which is why the argument is really about which of the four a country values.',
+          career: 'Election administration, boundary review, political risk analysis and campaign strategy all rest on knowing precisely how the counting rule converts votes into power.',
+          sources: [
+            { label: 'Encyclopaedia Britannica, “Proportional representation” (list systems and quotas)', url: 'https://www.britannica.com/topic/proportional-representation' },
+            { label: 'Wikipedia, “First-past-the-post voting” (the plurality rule and its criticism)', url: 'https://en.wikipedia.org/wiki/First-past-the-post_voting' },
+            { label: 'Wikipedia, “Duverger’s law” (the 1951 observation and its exceptions)', url: 'https://en.wikipedia.org/wiki/Duverger%27s_law' },
+          ],
+        },
+      ],
+    },
   ],
 };
