@@ -17,17 +17,17 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 6 |
 | Disciplines | 34 |
 | Atlas topics | 572 |
-| Topics that open a read | 152 (27%) |
-| Lessons | 117 (33 done to the bar) |
+| Topics that open a read | 154 (27%) |
+| Lessons | 119 (35 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
 | Written but below the bar | 88 |
-| Empty (no read) | 420 |
+| Empty (no read) | 418 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 3 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 195 / 195 |
+| Inline glossary links, resolved / total | 209 / 209 |
 
 ## By field
 
@@ -38,7 +38,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | History | 78 | 7 (7) | 12 (12) | 0 | 59 | 736 | 320 | 19 | 19 | 0 |
 | Political Science | 71 | 0 (0) | 0 (0) | 0 | 71 | 0 | 0 | 0 | 0 | 0 |
 | Geography | 55 | 0 (0) | 0 (0) | 0 | 55 | 0 | 0 | 0 | 0 | 0 |
-| Literature | 92 | 0 (0) | 0 (0) | 0 | 92 | 0 | 0 | 0 | 0 | 0 |
+| Literature | 92 | 2 (2) | 0 (0) | 0 | 90 | 761 | 779 | 2 | 2 | 0 |
 
 ## By discipline (thinnest first)
 
@@ -60,13 +60,13 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Geography / Economic Geography | 8 | 0 (0) | 0 (0) | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
 | Geography / Regional Geography | 12 | 0 (0) | 0 (0) | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
 | Geography / Geospatial Science | 6 | 0 (0) | 0 (0) | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
-| Literature / Literary Forms | 22 | 0 (0) | 0 (0) | 0 | 22 | 0 | 0 | 0 | 0 | 0 |
 | Literature / Literary Movements | 15 | 0 (0) | 0 (0) | 0 | 15 | 0 | 0 | 0 | 0 | 0 |
 | Literature / World Literature | 12 | 0 (0) | 0 (0) | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
 | Literature / Indian Literature | 12 | 0 (0) | 0 (0) | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
 | Literature / Literary Analysis | 13 | 0 (0) | 0 (0) | 0 | 13 | 0 | 0 | 0 | 0 | 0 |
 | Literature / Major Authors | 18 | 0 (0) | 0 (0) | 0 | 18 | 0 | 0 | 0 | 0 | 0 |
 | History / Indian History | 16 | 1 (1) | 0 (0) | 0 | 15 | 1431 | 1431 | 1 | 1 | 0 |
+| Literature / Literary Forms | 22 | 2 (2) | 0 (0) | 0 | 20 | 761 | 779 | 2 | 2 | 0 |
 | Philosophy / Philosophical Traditions | 25 | 2 (0) | 1 (1) | 2 | 22 | 374 | 418 | 3 | 1 | 0 |
 | Science / Earth & Environmental Science | 16 | 4 (4) | 0 (0) | 0 | 12 | 703 | 704 | 4 | 4 | 0 |
 | History / Modern History | 12 | 0 (0) | 4 (4) | 0 | 8 | 285 | 276 | 4 | 4 | 0 |
@@ -81,7 +81,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 152 rows.
+Every topic that opens a read, with its measured length. 154 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -104,6 +104,8 @@ Every topic that opens a read, with its measured length. 152 rows.
 | History / Early Modern History | Scientific Revolution | deep-read | 272 | 4 | 1 | 1 | 0 | done |
 | History / Early Modern History | The Renaissance | lesson | 1223 | 9 | 5 | 6 | 2 | done |
 | History / Modern History | World War I | deep-read | 276 | 4 | 1 | 1 | 0 | done |
+| Literature / Literary Forms | Novel | lesson | 742 | 7 | 3 | 6 | 0 | done |
+| Literature / Literary Forms | Sonnet | lesson | 779 | 7 | 3 | 8 | 0 | done |
 | Philosophy / Branches | Aesthetics | lesson | 2436 | 9 | 6 | 6 | 1 | done |
 | Philosophy / Branches | Aesthetics | lesson | 2436 | 9 | 6 | 6 | 1 | done |
 | Philosophy / Branches | Aesthetics | lesson | 2436 | 9 | 6 | 6 | 1 | done |

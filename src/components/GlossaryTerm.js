@@ -8,6 +8,7 @@ import { lookupTerm as lookupPhysicsTerm } from '../data/blackholes/glossary';
 import { lookupTerm as lookupPhilosophyTerm } from '../data/philosophy/glossary';
 import { lookupTerm as lookupHistoryTerm } from '../data/history/glossary';
 import { lookupTerm as lookupCsTerm } from '../data/computerscience/glossary';
+import { lookupTerm as lookupHumanitiesTerm } from '../data/humanities/glossary';
 import '../styles/GlossaryTerm.css';
 
 /**
@@ -33,7 +34,8 @@ export const lookupTerm = (term) => {
     lookupPhysicsTerm(key) ||
     lookupPhilosophyTerm(key) ||
     lookupHistoryTerm(key) ||
-    lookupCsTerm(key)
+    lookupCsTerm(key) ||
+    lookupHumanitiesTerm(key)
   );
 };
 

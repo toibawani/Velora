@@ -1,0 +1,338 @@
+/**
+ * Difficult words from the literature, political science and geography lessons.
+ *
+ * The other four fields each carry a glossary beside their content. These three
+ * fields arrive later and share one file, because the words they need overlap:
+ * a lesson on constitutions and a lesson on the state both lean on
+ * {{sovereignty}}, and two files defining it twice is the drift the one-lookup
+ * rule exists to prevent. <GlossaryTerm> reads this file through the same
+ * lookup as the other four, so a tap behaves identically wherever a reader met
+ * the word.
+ *
+ * The contract is the one the earlier glossaries set: a definition a reader can
+ * finish inside the sentence they left, 30 to 400 characters, ending in a full
+ * stop. Terms carry no apostrophes, because the inline markup in
+ * <GlossaryTerm> only recognises letters, spaces, hyphens and slashes, and a
+ * term that cannot be marked up is a term nobody can tap.
+ *
+ * `see` chains a word to the simpler one it rests on, followed one level deep.
+ */
+
+export interface GlossaryEntry {
+  /** Matches what is written inside {{double braces}} in the lesson text. */
+  term: string;
+  definition: string;
+  /** A simpler term to point at, when this one rests on another. */
+  see?: string;
+}
+
+const TERMS: GlossaryEntry[] = [
+  // --- Literature: the machinery of verse --------------------------------
+  {
+    term: 'iambic pentameter',
+    definition:
+      'A line of ten syllables in five pairs, with the beat landing on the second syllable of each pair: da-DUM da-DUM da-DUM da-DUM da-DUM. English falls into it easily, which is why it became the default line for four centuries of plays and poems.',
+    see: 'quatrain',
+  },
+  {
+    term: 'quatrain',
+    definition:
+      'A group of four lines that rhymes as a unit. Three quatrains plus a closing couplet is the English sonnet; two quatrains make the eight-line octave of the Italian one.',
+  },
+  {
+    term: 'volta',
+    definition:
+      'The turn: the line where a sonnet stops doing one thing and starts doing another. In an Italian sonnet it usually arrives at line nine; in an English one it can wait for the final couplet. The word is Italian for a turning.',
+  },
+  {
+    term: 'petrarchan',
+    definition:
+      'The Italian sonnet shape that Francesco Petrarca fixed in the fourteenth century: eight lines rhyming abbaabba, then six that rhyme cdecde or cdcdcd. English poets imported it in the 1530s and immediately began bending it.',
+    see: 'volta',
+  },
+  {
+    term: 'free indirect style',
+    definition:
+      'Narration that reports a character’s thoughts in the narrator’s voice, without quotation marks or “she thought”. The reader hears the character and the narrator at once, which is why it is the standard tool for irony in the novel.',
+  },
+  {
+    term: 'epistolary',
+    definition:
+      'Told through letters, diaries or documents rather than a narrator looking back. Samuel Richardson’s Pamela (1740) and Clarissa (1748) made the form a bestseller, and it survives in novels built from emails and messages.',
+    see: 'free indirect style',
+  },
+  {
+    term: 'novella',
+    definition:
+      'A prose fiction too long to be a short story and too short to be a novel, roughly 20,000 to 50,000 words. Conrad’s Heart of Darkness and Kafka’s The Metamorphosis are novellas, and both are tighter for it.',
+  },
+  {
+    term: 'hamartia',
+    definition:
+      'The mistake that starts a tragedy. Aristotle’s word means missing a mark, not a moral defect, which is why Oedipus is undone by not knowing who he is rather than by being wicked.',
+    see: 'catharsis',
+  },
+  {
+    term: 'catharsis',
+    definition:
+      'The relief Aristotle says tragedy produces by working pity and fear through to the end. He never explains the mechanism, and two thousand years of argument have not agreed on one, which is why the word is still quoted more often than defined.',
+  },
+  {
+    term: 'peripeteia',
+    definition:
+      'The reversal of fortune inside a plot: the moment an action produces the opposite of what the actor intended. The messenger who comes to reassure Oedipus about his parentage is the standard example.',
+    see: 'anagnorisis',
+  },
+  {
+    term: 'anagnorisis',
+    definition:
+      'The recognition: the moment a character learns what the audience already knew. Aristotle pairs it with peripeteia, and the strongest tragedy puts both in the same line of dialogue.',
+  },
+  {
+    term: 'magical realism',
+    definition:
+      'Fiction that reports impossible events in the same flat tone as the weather, and whose characters accept them. The magic is not explained or doubted, which is what separates it from fantasy, where a system of rules is built for it.',
+    see: 'boom',
+  },
+  {
+    term: 'boom',
+    definition:
+      'The explosion of Latin American fiction in the 1960s and 1970s that carried García Márquez, Vargas Llosa, Cortázar and Fuentes into translation and world readership. It is a publishing event as much as a literary one.',
+    see: 'magical realism',
+  },
+
+  // --- Political science: power, legitimacy, procedure --------------------
+  {
+    term: 'sovereignty',
+    definition:
+      'The claim that a state answers to no higher authority inside its own territory. It is a legal fiction that has to be maintained: every treaty, border and seat at the United Nations is a payment towards it.',
+    see: 'legitimacy',
+  },
+  {
+    term: 'legitimacy',
+    definition:
+      'The belief that a ruler has the right to rule, held by enough people that obedience does not need to be forced every time. Max Weber named three sources: tradition, charisma, and legal rules.',
+    see: 'social contract',
+  },
+  {
+    term: 'social contract',
+    definition:
+      'The idea that political obligation rests on an agreement rather than on birth or divine right. Hobbes, Locke and Rousseau each imagined a different bargain, and the differences are what modern arguments about the state are still made of.',
+    see: 'legitimacy',
+  },
+  {
+    term: 'monopoly of violence',
+    definition:
+      'Weber’s test of a state: only it may use physical force legitimately within a territory. Police, courts and prisons are the ordinary form; a militia that answers to no one is the failure of the test.',
+    see: 'sovereignty',
+  },
+  {
+    term: 'failed state',
+    definition:
+      'A state that keeps its seat at the United Nations and loses the thing the seat was for: control of its territory, a working tax system, and a court that decides disputes. The label is contested, because it is usually applied from outside.',
+  },
+  {
+    term: 'sortition',
+    definition:
+      'Choosing officials by lottery rather than election. Athens filled most of its council and courts this way, and it is the one democratic device that cannot be bought, which is why it keeps being proposed again.',
+  },
+  {
+    term: 'polyarchy',
+    definition:
+      'Robert Dahl’s word for the real thing that passes for democracy: repeated elections, opposition that can win, and freedoms of speech and association wide enough for that to mean something. He invented it because “democracy” was being used for systems that had none of it.',
+    see: 'legitimacy',
+  },
+  {
+    term: 'oligarchy',
+    definition:
+      'Rule by a small group. Aristotle used it for rule by the rich in their own interest, as against aristocracy, which he reserved for rule by the few he thought best qualified.',
+  },
+  {
+    term: 'constitutionalism',
+    definition:
+      'The doctrine that government power is limited by rules that the government cannot change at will. A constitution without it is a description of how power is arranged, not a limit on it.',
+    see: 'entrenchment',
+  },
+  {
+    term: 'judicial review',
+    definition:
+      'The power of a court to strike down a law for exceeding the constitution. The United States established it in Marbury v. Madison in 1803; India wrote it into the basic structure doctrine in 1973.',
+    see: 'constitutionalism',
+  },
+  {
+    term: 'entrenchment',
+    definition:
+      'Writing a rule so that changing it takes more than an ordinary majority. Entrenchment is what turns a promise into a constraint, and its cost is that a bad rule is also hard to remove.',
+    see: 'constitutionalism',
+  },
+  {
+    term: 'basic structure',
+    definition:
+      'The Indian doctrine that Parliament may amend the Constitution but not destroy its essential features, such as judicial review and free elections. The Supreme Court set it out in Kesavananda Bharati in 1973.',
+    see: 'judicial review',
+  },
+  {
+    term: 'parliamentary sovereignty',
+    definition:
+      'The British rule that Parliament may pass any law it likes, and no court may set one aside. It is the opposite arrangement to a written constitution with judicial review, and it is why the United Kingdom has no single constitutional document.',
+    see: 'constitutionalism',
+  },
+  {
+    term: 'first-past-the-post',
+    definition:
+      'An election where the candidate with the most votes wins, whether or not they have a majority. It produces clear governments and throws away the votes of everyone who backed a loser in that seat.',
+    see: 'tactical voting',
+  },
+  {
+    term: 'proportional representation',
+    definition:
+      'Any system that gives a party a share of seats close to its share of votes, usually by electing several members from a larger district. It tends to produce coalitions, because few parties win a majority alone.',
+    see: 'duverger law',
+  },
+  {
+    term: 'duverger law',
+    definition:
+      'Maurice Duverger’s observation that single-member districts with plurality voting tend towards two parties, while proportional systems tend towards several. It is a tendency, not a law, and the exceptions are instructive.',
+    see: 'first-past-the-post',
+  },
+  {
+    term: 'gerrymandering',
+    definition:
+      'Drawing electoral boundaries to favour one party. The name comes from Elbridge Gerry, whose Massachusetts district in 1812 was said to look like a salamander, and it is why boundary commissions exist.',
+    see: 'first-past-the-post',
+  },
+  {
+    term: 'tactical voting',
+    definition:
+      'Voting for a candidate you do not most want, because the one you do want cannot win in your seat. The need for it is a property of the counting rule, not of the voter.',
+    see: 'first-past-the-post',
+  },
+
+  // --- Geography: water, wind, ice, cities ------------------------------
+  {
+    term: 'discharge',
+    definition:
+      'The volume of water a river carries past a point each second, measured in cubic metres per second. It is width times mean depth times speed, and it is the number that makes two rivers comparable.',
+    see: 'thalweg',
+  },
+  {
+    term: 'thalweg',
+    definition:
+      'The line of deepest and fastest water down a river channel. It wanders from bank to bank, and where it swings outward it cuts the bank away, which is how a bend starts to bend harder.',
+    see: 'meander',
+  },
+  {
+    term: 'meander',
+    definition:
+      'A loop in a river’s course. Water runs fastest on the outside of the bend and slowest on the inside, so the outside erodes and the inside silts up, and the loop grows until the river cuts it off.',
+    see: 'oxbow lake',
+  },
+  {
+    term: 'oxbow lake',
+    definition:
+      'The crescent of water left behind when a river abandons a meander loop and takes the shortcut. It silts up over decades, and its shape on a floodplain is a record of where the channel used to run.',
+    see: 'meander',
+  },
+  {
+    term: 'braided channel',
+    definition:
+      'A river that splits around bars of its own sediment into several shifting channels. It happens where the load is heavy and the banks are loose, and the channels move every flood.',
+    see: 'discharge',
+  },
+  {
+    term: 'itcz',
+    definition:
+      'The Intertropical Convergence Zone: the band near the equator where the trade winds from north and south meet and rise. It migrates with the seasons, and where it arrives, the rain arrives.',
+    see: 'orographic rainfall',
+  },
+  {
+    term: 'orographic rainfall',
+    definition:
+      'Rain forced out of air that has to climb a mountain. The air cools as it rises, its water condenses, and the far side of the range is left dry, which is why deserts sit behind mountains.',
+    see: 'rain shadow',
+  },
+  {
+    term: 'rain shadow',
+    definition:
+      'The dry side of a mountain range. Air that has already dropped its water on the windward slope descends, warms, and holds on to what is left, so the leeward slope gets a fraction of the rain.',
+    see: 'orographic rainfall',
+  },
+  {
+    term: 'ablation',
+    definition:
+      'Everything that removes ice from a glacier: melting, calving into the sea, evaporation, and snow blown away. A glacier grows when accumulation beats ablation and shrinks when the balance tips.',
+    see: 'equilibrium line',
+  },
+  {
+    term: 'equilibrium line',
+    definition:
+      'The height on a glacier where last year’s snowfall equals last year’s melt. Everything above it is gaining ice, everything below it is losing ice, and the line moves up or down with the climate.',
+    see: 'ablation',
+  },
+  {
+    term: 'firn',
+    definition:
+      'Old snow that has been pressed into a dense, granular state but is not yet glacier ice. Firn is the stage between a snowfield and a river of ice, and it still has air in it.',
+    see: 'ablation',
+  },
+  {
+    term: 'moraine',
+    definition:
+      'Rock and gravel carried by a glacier and dropped where it melts. A ridge across a valley marks where the ice stopped, and a line of debris down the middle marks where two glaciers joined.',
+    see: 'ablation',
+  },
+  {
+    term: 'permafrost',
+    definition:
+      'Ground that has stayed below freezing for at least two years. It holds soil together in the Arctic, and when it thaws the ground sinks, the roads buckle and the carbon inside it becomes available to rot.',
+    see: 'ablation',
+  },
+  {
+    term: 'gentrification',
+    definition:
+      'The arrival of wealthier residents in a poor neighbourhood, and the rent rise that follows. Ruth Glass coined the word in 1964 for what was happening in Islington, and the pattern has since been found in most large cities.',
+    see: 'bid-rent',
+  },
+  {
+    term: 'bid-rent',
+    definition:
+      'The most a household or business will pay for a site at a given distance from the centre. Rent curves for shops, housing and farming have different slopes, and where they cross is where the land use changes.',
+    see: 'gentrification',
+  },
+  {
+    term: 'primate city',
+    definition:
+      'A city several times larger than the second city in its country, and dominant in politics, finance and culture. Bangkok and Lima are examples, and the pattern is common where one port or capital took everything.',
+    see: 'rank-size rule',
+  },
+  {
+    term: 'rank-size rule',
+    definition:
+      'The rough pattern in which a country’s second city is half the size of its first, the third a third, and so on. It is a description of a mature urban system, not a target any planner set.',
+    see: 'primate city',
+  },
+  {
+    term: 'urban heat island',
+    definition:
+      'The few degrees of extra warmth a city holds compared with its surrounding countryside, from dark surfaces, trapped heat and the loss of shade and evaporation. It is why city nights stay warm after the fields have cooled.',
+    see: 'bid-rent',
+  },
+  {
+    term: 'informal settlement',
+    definition:
+      'Housing built outside planning law, often without secure title, water or drainage. The people living there are not outside the economy, which is the part the word “slum” usually gets wrong.',
+    see: 'gentrification',
+  },
+];
+
+/** Throws at import on a duplicate, the way the other four glossaries do. */
+export const GLOSSARY: Record<string, GlossaryEntry> = TERMS.reduce((all, entry) => {
+  if (all[entry.term]) throw new Error(`humanities glossary: "${entry.term}" is defined twice`);
+  return { ...all, [entry.term]: entry };
+}, {} as Record<string, GlossaryEntry>);
+
+export const GLOSSARY_TERMS = Object.keys(GLOSSARY);
+
+/** Lower-cased lookup, because prose capitalises a term at the start of a sentence. */
+export const lookupTerm = (term: string): GlossaryEntry | undefined =>
+  GLOSSARY[String(term || '').trim().toLowerCase()];

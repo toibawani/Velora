@@ -184,134 +184,76 @@ export const BIOLOGY_CURRICULUM = {
     ] },
 
     { id: 'genetics', title: 'Genetics', intro: 'How traits are passed from parents to offspring.', topics: [
-      { id: 'heredity', title: 'Heredity', kicker: 'The code passes from parent to child', minutes: 13, sources: [
-          { label: 'Wikipedia, "Heredity" (transmission of traits from parents to offspring)', url: 'https://en.wikipedia.org/wiki/Heredity' },
-          { label: 'Wikipedia, "Genetics" (the study of heredity)', url: 'https://en.wikipedia.org/wiki/Genetics' }
-        ] },
-      { id: 'mutations', title: 'Mutations', kicker: 'Changes in the DNA sequence', minutes: 13, sources: [
-          { label: 'Wikipedia, "Mutation" (changes in the DNA sequence)', url: 'https://en.wikipedia.org/wiki/Mutation' },
-          { label: 'Wikipedia, "Mutagenesis" (how mutations arise)', url: 'https://en.wikipedia.org/wiki/Mutagenesis' }
-        ] },
-      { id: 'genetic-disorders', title: 'Genetic Disorders', kicker: 'When genes go wrong', minutes: 13, sources: [
-          { label: 'Wikipedia, "Genetic disorder" (disease caused by an abnormality in DNA)', url: 'https://en.wikipedia.org/wiki/Genetic_disorder' },
-          { label: 'Wikipedia, "Congenital disorder" (conditions present from birth)', url: 'https://en.wikipedia.org/wiki/Congenital_disorder' }
-        ] },
-      { id: 'genomics', title: 'Genomics', kicker: 'Reading the whole genome', minutes: 12, sources: [
-          { label: 'Wikipedia, "Genomics" (study of whole genomes)', url: 'https://en.wikipedia.org/wiki/Genomics' },
-          { label: 'Wikipedia, "Genome" (the complete set of DNA)', url: 'https://en.wikipedia.org/wiki/Genome' }
-        ] }
+      { id: 'heredity', title: 'Heredity', kicker: 'The code passes from parent to child', minutes: 13
+      },
+      { id: 'mutations', title: 'Mutations', kicker: 'Changes in the DNA sequence', minutes: 13
+      },
+      { id: 'genetic-disorders', title: 'Genetic Disorders', kicker: 'When genes go wrong', minutes: 13
+      },
+      { id: 'genomics', title: 'Genomics', kicker: 'Reading the whole genome', minutes: 12
+      }
     ] },
     { id: 'microbiology', title: 'Microbiology', intro: 'The study of microscopic organisms.', topics: [
-      { id: 'bacteria', title: 'Bacteria', kicker: 'Single-celled organisms without a nucleus', minutes: 13, sources: [
-          { label: 'Wikipedia, "Bacteria" (prokaryotic microorganisms)', url: 'https://en.wikipedia.org/wiki/Bacteria' },
-          { label: 'Wikipedia, "Bacterium" (the single cell and its structure)', url: 'https://en.wikipedia.org/wiki/Bacterium' }
-        ] },
-      { id: 'viruses', title: 'Viruses', kicker: 'Genetic material wrapped in protein', minutes: 12, sources: [
-          { label: 'Wikipedia, "Virus" (acellular infectious agents)', url: 'https://en.wikipedia.org/wiki/Virus' },
-          { label: 'Wikipedia, "Viral replication" (how viruses reproduce)', url: 'https://en.wikipedia.org/wiki/Viral_replication' }
-        ] },
-      { id: 'fungi', title: 'Fungi', kicker: 'Organisms that include mushrooms and yeast', minutes: 12, sources: [
-          { label: 'Wikipedia, "Fungus" (the fungal kingdom)', url: 'https://en.wikipedia.org/wiki/Fungus' },
-          { label: 'Wikipedia, "Mycology" (the study of fungi)', url: 'https://en.wikipedia.org/wiki/Mycology' }
-        ] },
-      { id: 'protozoa', title: 'Protozoa', kicker: 'Single-celled organisms with a nucleus', minutes: 12, sources: [
-          { label: 'Wikipedia, "Protozoa" (single-celled eukaryotes)', url: 'https://en.wikipedia.org/wiki/Protozoa' },
-          { label: 'Wikipedia, "Protozoan" (the organism and its biology)', url: 'https://en.wikipedia.org/wiki/Protozoan' }
-        ] }
+      { id: 'bacteria', title: 'Bacteria', kicker: 'Single-celled organisms without a nucleus', minutes: 13
+      },
+      { id: 'viruses', title: 'Viruses', kicker: 'Genetic material wrapped in protein', minutes: 12
+      },
+      { id: 'fungi', title: 'Fungi', kicker: 'Organisms that include mushrooms and yeast', minutes: 12
+      },
+      { id: 'protozoa', title: 'Protozoa', kicker: 'Single-celled organisms with a nucleus', minutes: 12
+      }
     ] },
     { id: 'botany', title: 'Botany', intro: 'The study of plants.', topics: [
-      { id: 'plant-structure', title: 'Plant Structure', kicker: 'Roots, stems and leaves', minutes: 13, sources: [
-          { label: 'Wikipedia, "Plant" (the plant kingdom)', url: 'https://en.wikipedia.org/wiki/Plant' },
-          { label: 'Wikipedia, "Plant morphology" (form and structure)', url: 'https://en.wikipedia.org/wiki/Plant_morphology' }
-        ] },
-      { id: 'plant-physiology', title: 'Plant Physiology', kicker: 'Photosynthesis and transpiration', minutes: 13, sources: [
-          { label: 'Wikipedia, "Plant physiology" (function and processes)', url: 'https://en.wikipedia.org/wiki/Plant_physiology' },
-          { label: 'Wikipedia, "Photosynthesis" (light to chemical energy)', url: 'https://en.wikipedia.org/wiki/Photosynthesis' }
-        ] },
-      { id: 'reproduction', title: 'Reproduction', kicker: 'Flowers, seeds and fruit', minutes: 12, sources: [
-          { label: 'Wikipedia, "Plant reproduction" (sexual and asexual)', url: 'https://en.wikipedia.org/wiki/Plant_reproduction' },
-          { label: 'Wikipedia, "Pollination" (transfer of pollen)', url: 'https://en.wikipedia.org/wiki/Pollination' }
-        ] },
-      { id: 'plant-evolution', title: 'Plant Evolution', kicker: 'How plants changed the planet', minutes: 12, sources: [
-          { label: 'Wikipedia, "Plant evolution" (origin and diversification)', url: 'https://en.wikipedia.org/wiki/Plant_evolution' },
-          { label: 'Wikipedia, "Evolution of plants" (timeline and key events)', url: 'https://en.wikipedia.org/wiki/Evolution_of_plants' }
-        ] }
+      { id: 'plant-structure', title: 'Plant Structure', kicker: 'Roots, stems and leaves', minutes: 13
+      },
+      { id: 'plant-physiology', title: 'Plant Physiology', kicker: 'Photosynthesis and transpiration', minutes: 13
+      },
+      { id: 'reproduction', title: 'Reproduction', kicker: 'Flowers, seeds and fruit', minutes: 12
+      },
+      { id: 'plant-evolution', title: 'Plant Evolution', kicker: 'How plants changed the planet', minutes: 12
+      }
     ] },
     { id: 'zoology', title: 'Zoology', intro: 'The study of animals.', topics: [
-      { id: 'animal-anatomy', title: 'Animal Anatomy', kicker: 'Tissue types, body plans and homeostasis', minutes: 13, sources: [
-          { label: 'Wikipedia, "Animal anatomy" (structure of animals)', url: 'https://en.wikipedia.org/wiki/Animal_anatomy' },
-          { label: 'Wikipedia, "Anatomy" (the study of body structure)', url: 'https://en.wikipedia.org/wiki/Anatomy' }
-        ] },
-      { id: 'animal-physiology', title: 'Animal Physiology', kicker: 'Gas exchange, circulation, digestion and temperature', minutes: 13, sources: [
-          { label: 'Wikipedia, "Animal physiology" (function of animal bodies)', url: 'https://en.wikipedia.org/wiki/Animal_physiology' },
-          { label: 'Wikipedia, "Physiology" (how organisms function)', url: 'https://en.wikipedia.org/wiki/Physiology' }
-        ] },
-      { id: 'animal-behaviour', title: 'Animal Behaviour', kicker: 'Innate and learned communication and social behaviour', minutes: 12, sources: [
-          { label: 'Wikipedia, "Animal behavior" (ethology)', url: 'https://en.wikipedia.org/wiki/Animal_behavior' },
-          { label: 'Wikipedia, "Ethology" (the study of animal behaviour)', url: 'https://en.wikipedia.org/wiki/Ethology' }
-        ] }
+      { id: 'animal-anatomy', title: 'Animal Anatomy', kicker: 'Tissue types, body plans and homeostasis', minutes: 13
+      },
+      { id: 'animal-physiology', title: 'Animal Physiology', kicker: 'Gas exchange, circulation, digestion and temperature', minutes: 13
+      },
+      { id: 'animal-behaviour', title: 'Animal Behaviour', kicker: 'Innate and learned communication and social behaviour', minutes: 12
+      }
     ] },
     { id: 'human-biology', title: 'Human Biology', intro: 'The organ systems that keep the human body functioning.', topics: [
-      { id: 'anatomy', title: 'Anatomy', kicker: 'Body regions, systems and anatomical terms', minutes: 13, sources: [
-          { label: 'Wikipedia, "Human anatomy" (structure of the human body)', url: 'https://en.wikipedia.org/wiki/Human_anatomy' },
-          { label: 'Wikipedia, "Anatomy" (the study of body structure)', url: 'https://en.wikipedia.org/wiki/Anatomy' }
-        ] },
-      { id: 'physiology', title: 'Physiology', kicker: 'Homeostasis, negative feedback and energy', minutes: 13, sources: [
-          { label: 'Wikipedia, "Human physiology" (function of the human body)', url: 'https://en.wikipedia.org/wiki/Human_physiology' },
-          { label: 'Wikipedia, "Physiology" (how organisms function)', url: 'https://en.wikipedia.org/wiki/Physiology' }
-        ] },
-      { id: 'nervous-system', title: 'Nervous System', kicker: 'Neurons, brain and synapses', minutes: 12, sources: [
-          { label: 'Wikipedia, "Nervous system" (the body\'s signalling network)', url: 'https://en.wikipedia.org/wiki/Nervous_system' },
-          { label: 'Wikipedia, "Human nervous system" (structure and function)', url: 'https://en.wikipedia.org/wiki/Human_nervous_system' }
-        ] },
-      { id: 'circulatory-system', title: 'Circulatory System', kicker: 'Heart chambers, vessels and blood', minutes: 12, sources: [
-          { label: 'Wikipedia, "Circulatory system" (blood and vessels)', url: 'https://en.wikipedia.org/wiki/Circulatory_system' },
-          { label: 'Wikipedia, "Human circulatory system" (heart and blood flow)', url: 'https://en.wikipedia.org/wiki/Human_circulatory_system' }
-        ] },
-      { id: 'respiratory-system', title: 'Respiratory System', kicker: 'Lungs, alveoli and breathing mechanics', minutes: 12, sources: [
-          { label: 'Wikipedia, "Respiratory system" (gas exchange)', url: 'https://en.wikipedia.org/wiki/Respiratory_system' },
-          { label: 'Wikipedia, "Human respiratory system" (lungs and breathing)', url: 'https://en.wikipedia.org/wiki/Human_respiratory_system' }
-        ] },
-      { id: 'digestive-system', title: 'Digestive System', kicker: 'Alimentary canal, absorption and liver', minutes: 12, sources: [
-          { label: 'Wikipedia, "Digestive system" (breaking down food)', url: 'https://en.wikipedia.org/wiki/Digestive_system' },
-          { label: 'Wikipedia, "Human digestive system" (organs and absorption)', url: 'https://en.wikipedia.org/wiki/Human_digestive_system' }
-        ] },
-      { id: 'endocrine-system', title: 'Endocrine System', kicker: 'Glands, hormones and feedback', minutes: 12, sources: [
-          { label: 'Wikipedia, "Endocrine system" (glands and hormones)', url: 'https://en.wikipedia.org/wiki/Endocrine_system' },
-          { label: 'Wikipedia, "Hormone" (chemical messengers)', url: 'https://en.wikipedia.org/wiki/Hormone' }
-        ] }
+      { id: 'anatomy', title: 'Anatomy', kicker: 'Body regions, systems and anatomical terms', minutes: 13
+      },
+      { id: 'physiology', title: 'Physiology', kicker: 'Homeostasis, negative feedback and energy', minutes: 13
+      },
+      { id: 'nervous-system', title: 'Nervous System', kicker: 'Neurons, brain and synapses', minutes: 12
+      },
+      { id: 'circulatory-system', title: 'Circulatory System', kicker: 'Heart chambers, vessels and blood', minutes: 12
+      },
+      { id: 'respiratory-system', title: 'Respiratory System', kicker: 'Lungs, alveoli and breathing mechanics', minutes: 12
+      },
+      { id: 'digestive-system', title: 'Digestive System', kicker: 'Alimentary canal, absorption and liver', minutes: 12
+      },
+      { id: 'endocrine-system', title: 'Endocrine System', kicker: 'Glands, hormones and feedback', minutes: 12
+      }
     ] },
     { id: 'ecology', title: 'Ecology', intro: 'How organisms interact with each other and with the planet.', topics: [
-      { id: 'ecosystems', title: 'Ecosystems', kicker: 'Communities and the physical environment they share', minutes: 13, sources: [
-          { label: 'Wikipedia, "Ecosystem" (communities and their environment)', url: 'https://en.wikipedia.org/wiki/Ecosystem' },
-          { label: 'Wikipedia, "Ecology" (the study of organisms and environments)', url: 'https://en.wikipedia.org/wiki/Ecology' }
-        ] },
-      { id: 'food-chains', title: 'Food Chains', kicker: 'Energy flows through ecosystems in networks', minutes: 12, sources: [
-          { label: 'Wikipedia, "Food chain" (energy transfer between organisms)', url: 'https://en.wikipedia.org/wiki/Food_chain' },
-          { label: 'Wikipedia, "Food web" (interconnected feeding relationships)', url: 'https://en.wikipedia.org/wiki/Food_web' }
-        ] },
-      { id: 'biodiversity', title: 'Biodiversity', kicker: 'The variety of life at every scale', minutes: 12, sources: [
-          { label: 'Wikipedia, "Biodiversity" (variety of life)', url: 'https://en.wikipedia.org/wiki/Biodiversity' },
-          { label: 'Wikipedia, "Conservation biology" (protecting biodiversity)', url: 'https://en.wikipedia.org/wiki/Conservation_biology' }
-        ] },
-      { id: 'conservation', title: 'Conservation', kicker: 'Protecting species and the places they need', minutes: 12, sources: [
-          { label: 'Wikipedia, "Conservation biology" (protecting species and habitats)', url: 'https://en.wikipedia.org/wiki/Conservation_biology' },
-          { label: 'Wikipedia, "Biodiversity" (the variety being protected)', url: 'https://en.wikipedia.org/wiki/Biodiversity' }
-        ] }
+      { id: 'ecosystems', title: 'Ecosystems', kicker: 'Communities and the physical environment they share', minutes: 13
+      },
+      { id: 'food-chains', title: 'Food Chains', kicker: 'Energy flows through ecosystems in networks', minutes: 12
+      },
+      { id: 'biodiversity', title: 'Biodiversity', kicker: 'The variety of life at every scale', minutes: 12
+      },
+      { id: 'conservation', title: 'Conservation', kicker: 'Protecting species and the places they need', minutes: 12
+      }
     ] },
     { id: 'evolution', title: 'Evolution', intro: 'How life changes over time, and how every organism is related.', topics: [
-      { id: 'natural-selection', title: 'Natural Selection', kicker: 'Differential survival and reproduction', minutes: 13, sources: [
-          { label: 'Wikipedia, "Natural selection" (differential survival and reproduction)', url: 'https://en.wikipedia.org/wiki/Natural_selection' },
-          { label: 'Wikipedia, "Evolution" (change in heritable traits over generations)', url: 'https://en.wikipedia.org/wiki/Evolution' }
-        ] },
-      { id: 'adaptation', title: 'Adaptation', kicker: 'Traits shaped by the problems an organism faces', minutes: 12, sources: [
-          { label: 'Wikipedia, "Adaptation" (traits shaped by selection)', url: 'https://en.wikipedia.org/wiki/Adaptation' },
-          { label: 'Wikipedia, "Natural selection" (the mechanism behind adaptation)', url: 'https://en.wikipedia.org/wiki/Natural_selection' }
-        ] },
-      { id: 'speciation', title: 'Speciation', kicker: 'How one lineage becomes two', minutes: 12, sources: [
-          { label: 'Wikipedia, "Speciation" (formation of new species)', url: 'https://en.wikipedia.org/wiki/Speciation' },
-          { label: 'Wikipedia, "Evolution" (the process that drives speciation)', url: 'https://en.wikipedia.org/wiki/Evolution' }
-        ] },
+      { id: 'natural-selection', title: 'Natural Selection', kicker: 'Differential survival and reproduction', minutes: 13
+      },
+      { id: 'adaptation', title: 'Adaptation', kicker: 'Traits shaped by the problems an organism faces', minutes: 12
+      },
+      { id: 'speciation', title: 'Speciation', kicker: 'How one lineage becomes two', minutes: 12
+      },
       { id: 'natural-selection', title: 'Natural Selection', kicker: 'Differential survival and reproduction', minutes: 15,
         story: 'Natural selection is the mechanism by which populations change over generations: individuals vary, those variations are heritable, and the variants that leave more offspring become more common. Proposed independently by Charles Darwin and Alfred Russel Wallace in 1858, it is the central mechanism of evolution and is supported by evidence from fossils, genetics, anatomy and biogeography. It requires no conscious choice or goal, only variation, inheritance and differential reproduction.',
         sections: [
@@ -332,30 +274,18 @@ export const BIOLOGY_CURRICULUM = {
         ] },
     ] },
     { id: 'specialized-fields', title: 'Specialized Fields', intro: 'Advanced biology topics at the frontiers of research.', topics: [
-      { id: 'biotechnology', title: 'Biotechnology', kicker: 'Using living systems to make useful things', minutes: 13, sources: [
-          { label: 'Wikipedia, "Biotechnology" (using living systems for useful products)', url: 'https://en.wikipedia.org/wiki/Biotechnology' },
-          { label: 'Wikipedia, "Genetics" (the basis of much biotechnology)', url: 'https://en.wikipedia.org/wiki/Genetics' }
-        ] },
-      { id: 'bioinformatics', title: 'Bioinformatics', kicker: 'Making sense of biological data at scale', minutes: 12, sources: [
-          { label: 'Wikipedia, "Bioinformatics" (computational biology)', url: 'https://en.wikipedia.org/wiki/Bioinformatics' },
-          { label: 'Wikipedia, "Genomics" (the data bioinformatics works on)', url: 'https://en.wikipedia.org/wiki/Genomics' }
-        ] },
-      { id: 'neuroscience', title: 'Neuroscience', kicker: 'How nervous systems produce behaviour', minutes: 12, sources: [
-          { label: 'Wikipedia, "Neuroscience" (study of the nervous system)', url: 'https://en.wikipedia.org/wiki/Neuroscience' },
-          { label: 'Wikipedia, "Nervous system" (the system being studied)', url: 'https://en.wikipedia.org/wiki/Nervous_system' }
-        ] },
-      { id: 'immunology', title: 'Immunology', kicker: 'How bodies tell self from invader', minutes: 12, sources: [
-          { label: 'Wikipedia, "Immunology" (the immune system and its study)', url: 'https://en.wikipedia.org/wiki/Immunology' },
-          { label: 'Wikipedia, "Immune system" (defence against invaders)', url: 'https://en.wikipedia.org/wiki/Immune_system' }
-        ] },
-      { id: 'marine-biology', title: 'Marine Biology', kicker: 'Life in salt water, from plankton to whales', minutes: 12, sources: [
-          { label: 'Wikipedia, "Marine biology" (life in the ocean)', url: 'https://en.wikipedia.org/wiki/Marine_biology' },
-          { label: 'Wikipedia, "Marine ecosystem" (ocean communities)', url: 'https://en.wikipedia.org/wiki/Marine_ecosystem' }
-        ] },
-      { id: 'genetics-and-genomics', title: 'Genetics & Genomics', kicker: 'The whole genome, not one gene at a time', minutes: 12, sources: [
-          { label: 'Wikipedia, "Genetics" (heredity and variation)', url: 'https://en.wikipedia.org/wiki/Genetics' },
-          { label: 'Wikipedia, "Genomics" (whole-genome study)', url: 'https://en.wikipedia.org/wiki/Genomics' }
-        ] }
+      { id: 'biotechnology', title: 'Biotechnology', kicker: 'Using living systems to make useful things', minutes: 13
+      },
+      { id: 'bioinformatics', title: 'Bioinformatics', kicker: 'Making sense of biological data at scale', minutes: 12
+      },
+      { id: 'neuroscience', title: 'Neuroscience', kicker: 'How nervous systems produce behaviour', minutes: 12
+      },
+      { id: 'immunology', title: 'Immunology', kicker: 'How bodies tell self from invader', minutes: 12
+      },
+      { id: 'marine-biology', title: 'Marine Biology', kicker: 'Life in salt water, from plankton to whales', minutes: 12
+      },
+      { id: 'genetics-and-genomics', title: 'Genetics & Genomics', kicker: 'The whole genome, not one gene at a time', minutes: 12
+      }
     ] }
   ]
 };

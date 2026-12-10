@@ -112,7 +112,7 @@ function Learn({ setScreen, selectedSubject, setSelectedSubject, initialView = '
 
   const subjectId = selectedSubject || 'physics';
   const subjectRecord = measurePerformance('resolve_subject_data', () => CURRICULUM[subjectId]);
-  const subjectIcons = { physics: Atom, philosophy: Brain, history: Landmark, chemistry: FlaskConical, biology: Dna };
+  const subjectIcons = { physics: Atom, philosophy: Brain, history: Landmark, chemistry: FlaskConical, biology: Dna, literature: BookOpen };
   // Topic titles the learner has spent real time on in this subject.
   //
   // The match is on the title string, so a topic renamed in the curriculum would

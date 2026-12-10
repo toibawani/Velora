@@ -266,6 +266,10 @@ const FIELD_SUBJECT: Record<string, string> = {
   science: 'physics',
   philosophy: 'philosophy',
   history: 'history',
+  // Literature arrived with its own writing, so its topics stop reporting
+  // themselves as a field with no curriculum. Political Science and Geography
+  // still have none, and still say so.
+  literature: 'literature',
 };
 
 /**
