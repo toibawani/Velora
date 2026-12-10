@@ -3,7 +3,7 @@ import path from 'path';
 
 const COLUMNS = [
   'id', 'unit', 'lesson', 'type', 'persian', 'transliteration', 'english',
-  'register', 'claim_to_verify', 'reviewer_status', 'reviewer_correction',
+  'register', 'claim_to_verify', 'audio_reviewed', 'reviewer_status', 'reviewer_correction',
   'reviewer_comment',
 ];
 

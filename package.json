@@ -73,7 +73,8 @@
     "inventory": "node scripts/inventory.js",
     "inventory:check": "node scripts/inventory.js --check",
     "test:env": "node scripts/check-env.js",
-    "review": "node scripts/review.js"
+    "review": "node scripts/review.js",
+    "languages:audio": "node scripts/languages-audio.mjs"
   },
   "jest": {
     "moduleNameMapper": {

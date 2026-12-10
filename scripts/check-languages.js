@@ -95,7 +95,7 @@ async function main() {
       const unitCount = pack.units.length;
       const lessonCount = pack.units.reduce((total, u) => total + u.lessons.length, 0);
       const itemCount = pack.units.reduce(
-        (total, u) => total + u.lessons.reduce((lSum, l) => lSum + l.items.length, 0),
+        (total, u) => total + u.lessons.reduce((lSum, l) => lSum + (l.items || []).length, 0),
         0
       );
       if (lessonCount === 0) {

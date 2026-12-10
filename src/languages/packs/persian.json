@@ -25,299 +25,200 @@
           "cefr": "A0",
           "minutes": 5,
           "reviewed": false,
-          "curiosity": {
-            "title": "A walled garden became paradise",
-            "story": "Long before modern dictionaries, travelers carried Old Persian paridaida ('an enclosed garden') into Greek paradeisos, Latin paradisus, and finally English 'paradise'. Along the Silk Road and through Mughal India, Persian also lent English words for markets, flowers, clothes, and the king in chess. And if you grew up around Urdu, Hindi, or Kashmiri, you already carry hundreds of Persian words—friends like dūst (friend), mehmān (guest), bāgh (garden), āsmān (sky), and khush (happy)."
-          },
-          "canDo": "Recognize fourteen Persian loanwords in English and greet someone warmly with salām.",
-          "registerNote": "سلام (salām) works everywhere—formal speeches and street cafés alike. You will also hear درود (dorūd, pure Persian 'greetings') in literary or cultural settings.",
-          "culturalNote": "Learners from Urdu, Hindi, or Kashmiri backgrounds often recognize Persian verbs and nouns by ear immediately—watch for subtle vowel shifts in Iranian Persian, especially ā sounding slightly rounded before n or m.",
-          "sourceNote": "Loanword paths checked against standard historical etymology (Old/Middle Persian via Greek, Arabic, Ottoman Turkish, and Hindustani/Urdu).",
-          "items": [
+          "canDo": "You can spot Persian words hiding in English.",
+          "sourceNote": "Etymologies: Wikipedia 'List of English words of Persian origin'; Encyclopaedia Iranica.",
+          "steps": [
             {
-              "id": "salam",
-              "kind": "phrase",
-              "target": "سلام",
-              "translit": "salām",
-              "english": "Hello / peace",
-              "register": "both",
-              "spoken": {
-                "target": "سلام!",
-                "translit": "salām!",
-                "note": "Used at every time of day, casual or polite."
-              },
-              "formal": {
-                "target": "سلام، درود بر شما",
-                "translit": "salām, dorūd bar shomā",
-                "note": "Formal or literary greeting."
-              },
-              "audioUrl": null
+              "type": "hook",
+              "text": "You already speak a little Persian. These words moved in long ago.",
+              "persian": "سلام"
             },
             {
-              "id": "bazaar",
-              "kind": "word",
+              "type": "see",
+              "title": "Words you already know",
+              "items": [
+                {
+                  "target": "بازار",
+                  "translit": "bāzār",
+                  "english": "bazaar (market)"
+                },
+                {
+                  "target": "کاروان",
+                  "translit": "kārvān",
+                  "english": "caravan"
+                },
+                {
+                  "target": "شال",
+                  "translit": "shāl",
+                  "english": "shawl"
+                },
+                {
+                  "target": "خاکی",
+                  "translit": "khāki",
+                  "english": "khaki"
+                },
+                {
+                  "target": "پیژامه",
+                  "translit": "peyjāmeh",
+                  "english": "pajamas"
+                },
+                {
+                  "target": "پردیس",
+                  "translit": "pardis",
+                  "english": "paradise"
+                },
+                {
+                  "target": "شاه مات",
+                  "translit": "shāh māt",
+                  "english": "checkmate"
+                },
+                {
+                  "target": "لیمو",
+                  "translit": "limū",
+                  "english": "lemon"
+                },
+                {
+                  "target": "اسفناج",
+                  "translit": "esfenāj",
+                  "english": "spinach"
+                }
+              ]
+            },
+            {
+              "type": "hear",
+              "title": "Hear one",
               "target": "بازار",
               "translit": "bāzār",
-              "english": "Market / bazaar",
-              "register": "both",
-              "etymology": "Middle Persian wāzār → Modern Persian bāzār → Turkish/Italian → English 'bazaar'.",
-              "sourceNote": "Middle Persian wāzār ('market').",
+              "english": "bazaar",
               "audioUrl": null
             },
             {
-              "id": "pardis",
-              "kind": "word",
-              "target": "پردیس",
-              "translit": "pardīs",
-              "english": "Walled garden / paradise",
-              "register": "both",
-              "etymology": "Old Persian paridaida ('walled enclosure') → Greek parádeisos → English 'paradise'.",
-              "sourceNote": "Old Persian paridaida.",
-              "audioUrl": null
+              "type": "say",
+              "title": "Say it",
+              "target": "بازار",
+              "translit": "bāzār",
+              "english": "bazaar",
+              "acceptedVariants": [
+                "بازار",
+                "bazar",
+                "bazaar"
+              ],
+              "explanation": "بازار is bāzār: a market that has been a market for centuries."
             },
             {
-              "id": "payjama",
-              "kind": "word",
-              "target": "پای‌جامه",
-              "translit": "pāy-jāmeh",
-              "english": "Leg-garment / pajamas",
-              "register": "formal",
-              "spoken": {
-                "target": "پاجامه / پیژامه",
-                "translit": "pā-jāmeh / pīzhāmeh",
-                "note": "Modern Iranian Persian also uses پیژامه (re-borrowed via French)."
-              },
-              "formal": {
-                "target": "پای‌جامه",
-                "translit": "pāy-jāmeh",
-                "note": "Classical compound: pāy (foot/leg) + jāmeh (garment)."
-              },
-              "etymology": "Persian pāy-jāmeh → Urdu/Hindustani pāyjāma → English 'pajamas'.",
-              "sourceNote": "Compound pāy + jāmeh.",
-              "audioUrl": null
+              "type": "build",
+              "title": "Build the word",
+              "prompt": "Put the letters in order.",
+              "tiles": [
+                {
+                  "id": "b",
+                  "target": "ب",
+                  "translit": "b"
+                },
+                {
+                  "id": "a1",
+                  "target": "ا",
+                  "translit": "ā"
+                },
+                {
+                  "id": "z",
+                  "target": "ز",
+                  "translit": "z"
+                },
+                {
+                  "id": "a2",
+                  "target": "ا",
+                  "translit": "ā"
+                },
+                {
+                  "id": "r",
+                  "target": "ر",
+                  "translit": "r"
+                }
+              ],
+              "answerIds": [
+                "b",
+                "a1",
+                "z",
+                "a2",
+                "r"
+              ],
+              "explanation": "ب + ا + ز + ا + ر = بازار."
             },
             {
-              "id": "karvan",
-              "kind": "word",
-              "target": "کاروان",
-              "translit": "kārvān",
-              "english": "Traveling company / caravan",
-              "register": "both",
-              "etymology": "Persian kārwān → Italian carovana → French caravane → English 'caravan'.",
-              "sourceNote": "Persian kārwān.",
-              "audioUrl": null
-            },
-            {
-              "id": "kushk",
-              "kind": "word",
-              "target": "کوشک",
-              "translit": "kūshk",
-              "english": "Garden pavilion / kiosk",
-              "register": "both",
-              "etymology": "Persian kūshk ('palace/pavilion') → Ottoman Turkish köşk → French kiosque → English 'kiosk'.",
-              "sourceNote": "Persian kūshk.",
-              "audioUrl": null
-            },
-            {
-              "id": "shahmat",
-              "kind": "phrase",
-              "target": "شاه مات",
-              "translit": "shāh māt",
-              "english": "The king is stumped (checkmate)",
-              "register": "both",
-              "literalGloss": "king + confounded/helpless",
-              "etymology": "Persian shāh ('king') + Arabic/Persian māt ('helpless, at a loss') → Old French eschec mat → English 'checkmate'.",
-              "sourceNote": "Chess term carried via Arabic and Old French.",
-              "audioUrl": null
-            },
-            {
-              "id": "yasaman",
-              "kind": "word",
-              "target": "یاسمن",
-              "translit": "yāsaman",
-              "english": "Jasmine flower",
-              "register": "both",
-              "spoken": {
-                "target": "یاس",
-                "translit": "yās",
-                "note": "In everyday Tehran speech people simply say yās."
-              },
-              "formal": {
-                "target": "یاسمن / یاسمی‌ن",
-                "translit": "yāsaman / yāsamīn"
-              },
-              "etymology": "Persian yāsaman → Arabic yāsamīn → French jasmin → English 'jasmine'.",
-              "sourceNote": "Persian yāsaman.",
-              "audioUrl": null
-            },
-            {
-              "id": "nilak",
-              "kind": "word",
-              "target": "نیلک",
-              "translit": "nīlak",
-              "english": "Bluish / lilac",
-              "register": "formal",
-              "spoken": {
-                "target": "یاسی",
-                "translit": "yāsī",
-                "note": "Today Iranian speakers usually call the color yāsī ('jasmine-colored')."
-              },
-              "formal": {
-                "target": "نیلک",
-                "translit": "nīlak",
-                "note": "Derived from nīl (indigo) + diminutive -ak."
-              },
-              "etymology": "Persian nīlak ('bluish') → Arabic līlak → Ottoman Turkish leylak → English 'lilac'.",
-              "sourceNote": "Persian nīlak via Arabic and Turkish.",
-              "audioUrl": null
-            },
-            {
-              "id": "esfenaj",
-              "kind": "word",
-              "target": "اسفناج",
-              "translit": "esfenāj",
-              "english": "Spinach",
-              "register": "both",
-              "etymology": "Persian aspanākh / esfenāj → Arabic isfānākh → Old Spanish espinaca → English 'spinach'.",
-              "sourceNote": "Persian aspanākh via Arabic and Old Spanish.",
-              "audioUrl": null
-            },
-            {
-              "id": "naranj",
-              "kind": "word",
-              "target": "نارنج",
-              "translit": "nāranj",
-              "english": "Bitter orange",
-              "register": "both",
-              "etymology": "Sanskrit nāraṅga → Persian nārang/nāranj → Arabic nāranj → Italian arancia / Old French orenge → English 'orange'.",
-              "sourceNote": "Sanskrit via Persian nārang and Arabic.",
-              "audioUrl": null
-            },
-            {
-              "id": "lajvard",
-              "kind": "word",
-              "target": "لاجورد",
-              "translit": "lājvard",
-              "english": "Lapis lazuli / azure blue",
-              "register": "both",
-              "etymology": "Persian lājvard → Arabic lāzaward → Old French l'azur → English 'azure'.",
-              "sourceNote": "Persian lājvard.",
-              "audioUrl": null
-            },
-            {
-              "id": "pesteh",
-              "kind": "word",
-              "target": "پسته",
-              "translit": "pesteh",
-              "english": "Pistachio",
-              "register": "both",
-              "etymology": "Middle Persian pistak → Greek pistákion → Italian pistacchio → English 'pistachio'.",
-              "sourceNote": "Middle Persian pistak.",
-              "audioUrl": null
-            },
-            {
-              "id": "shal",
-              "kind": "word",
-              "target": "شال",
-              "translit": "shāl",
-              "english": "Shawl / scarf",
-              "register": "both",
-              "etymology": "Persian shāl → Urdu/Hindi shāl → English 'shawl'.",
-              "sourceNote": "Persian shāl.",
-              "audioUrl": null
-            },
-            {
-              "id": "dolband",
-              "kind": "word",
-              "target": "دلبند",
-              "translit": "dolband",
-              "english": "Turban / source of 'tulip'",
-              "register": "formal",
-              "etymology": "Persian dolband → Ottoman Turkish tülbend → English 'turban' and (from flower shape) 'tulip'.",
-              "sourceNote": "Persian dolband via Ottoman Turkish.",
-              "audioUrl": null
-            }
-          ],
-          "exercises": [
-            {
-              "id": "ex-0-1-listen",
-              "type": "listen_pick",
-              "prompt": "Listen (or read the transliteration) and pick the greeting you will use first in any Persian conversation.",
-              "audioText": "سلام",
-              "audioTranslit": "salām",
-              "audioUrl": null,
+              "type": "pick",
+              "title": "Pick",
+              "prompt": "Which English word comes from Persian \"shāh māt\"?",
               "options": [
                 {
                   "id": "a",
-                  "target": "سلام",
-                  "translit": "salām",
-                  "english": "Hello / peace"
+                  "target": "checkmate",
+                  "translit": "",
+                  "english": "the king is helpless"
                 },
                 {
                   "id": "b",
-                  "target": "بازار",
-                  "translit": "bāzār",
-                  "english": "Market"
+                  "target": "chess",
+                  "translit": "",
+                  "english": "the game"
                 },
                 {
                   "id": "c",
-                  "target": "پسته",
-                  "translit": "pesteh",
-                  "english": "Pistachio"
+                  "target": "champion",
+                  "translit": "",
+                  "english": "winner"
                 }
               ],
               "answerId": "a",
-              "explanation": "سلام (salām) literally means 'peace' and is the everyday greeting in Iran, Afghanistan, and across South and Central Asia."
+              "explanation": "Shāh māt means 'the king is at a loss'."
             },
             {
-              "id": "ex-0-1-match",
               "type": "match",
-              "prompt": "Match each Persian word to the English word that grew out of it.",
+              "title": "Match",
+              "prompt": "Match Persian to English.",
               "pairs": [
                 {
-                  "id": "m1",
-                  "target": "پردیس",
-                  "translit": "pardīs",
-                  "english": "Paradise (walled garden)"
+                  "target": "شال",
+                  "translit": "shāl",
+                  "english": "shawl"
                 },
                 {
-                  "id": "m2",
-                  "target": "کوشک",
-                  "translit": "kūshk",
-                  "english": "Kiosk (pavilion)"
+                  "target": "خاکی",
+                  "translit": "khāki",
+                  "english": "khaki"
                 },
                 {
-                  "id": "m3",
-                  "target": "لاجورد",
-                  "translit": "lājvard",
-                  "english": "Azure (lapis blue)"
-                },
-                {
-                  "id": "m4",
-                  "target": "شاه مات",
-                  "translit": "shāh māt",
-                  "english": "Checkmate (king helpless)"
+                  "target": "پیژامه",
+                  "translit": "peyjāmeh",
+                  "english": "pajamas"
                 }
               ],
-              "explanation": "These words traveled along trade routes through Greek, Arabic, Turkish, and Urdu—carrying their Persian roots into everyday English."
+              "explanation": "These three all came in through trade and empire."
             },
             {
-              "id": "ex-0-1-speak",
-              "type": "read_aloud",
-              "prompt": "Say your very first Persian word out loud (or type the transliteration if you prefer not to use a mic).",
-              "target": "سلام",
-              "translit": "salām",
-              "english": "Hello",
-              "acceptedVariants": [
-                "سلام",
-                "salam",
-                "salām",
-                "salaam"
-              ],
-              "audioUrl": null,
-              "explanation": "Stress falls gently on the second syllable: sa-LĀM, with a warm, open ā as in 'father'."
+              "type": "keepsake",
+              "title": "Keep these",
+              "text": "You now know nine Persian guests in English. They are yours.",
+              "words": [
+                {
+                  "target": "بازار",
+                  "translit": "bāzār",
+                  "english": "bazaar"
+                },
+                {
+                  "target": "کاروان",
+                  "translit": "kārvān",
+                  "english": "caravan"
+                },
+                {
+                  "target": "پردیس",
+                  "translit": "pardis",
+                  "english": "paradise"
+                }
+              ]
             }
-          ]
+          ],
+          "nodeLabel": "سلام"
         },
         {
           "id": "spoken-and-written-persian",
@@ -471,7 +372,8 @@
             }
           ]
         }
-      ]
+      ],
+      "nativeTitle": "کلماتی که می‌شناسی"
     },
     {
       "id": "sound-and-script",
@@ -487,201 +389,152 @@
           "cefr": "A0",
           "minutes": 7,
           "reviewed": false,
-          "curiosity": {
-            "title": "One curved boat, six different sounds",
-            "story": "Persian flows from right to left like cursive handwriting where letters hold hands. Better yet, you do not have to learn 32 unrelated shapes: six common letters—ب (b), پ (p), ت (t), ث (s), ن (n), ی (y)—share the exact same shallow boat shape at the start or middle of a word. Only the dots above or below tell them apart! And four letters in the Persian alphabet—پ (p), چ (ch), ژ (zh), گ (g)—were added specifically because Persian has sounds Arabic does not."
-          },
-          "canDo": "Recognize isolated, initial, medial, and final shapes of the boat family and the four Persian-only letters.",
-          "registerNote": "Script stays identical between spoken and formal Persian—only informal text messages sometimes spell spoken contractions differently.",
-          "items": [
+          "canDo": "You can read and build simple words with ب پ ت ث.",
+          "sourceNote": "Script shapes are standard Persian alphabet forms.",
+          "steps": [
             {
-              "id": "letter-be",
-              "kind": "letter",
+              "type": "hook",
+              "text": "Persian runs right to left. Watch letters hold hands and change shape.",
+              "persian": "بابا"
+            },
+            {
+              "type": "see",
+              "title": "The boat family",
+              "items": [
+                {
+                  "target": "ب",
+                  "translit": "b",
+                  "english": "isolated b"
+                },
+                {
+                  "target": "پ",
+                  "translit": "p",
+                  "english": "isolated p"
+                },
+                {
+                  "target": "ت",
+                  "translit": "t",
+                  "english": "isolated t"
+                },
+                {
+                  "target": "ث",
+                  "translit": "s",
+                  "english": "isolated th"
+                }
+              ]
+            },
+            {
+              "type": "hear",
+              "title": "Hear ba",
               "target": "ب",
-              "translit": "b (be)",
-              "english": "Like 'b' in 'boat' — one dot below the boat",
-              "letterMeta": {
-                "name": "ب (be)",
-                "translit": "b",
-                "isolated": "ب",
-                "initial": "ب",
-                "medial": "ب",
-                "final": "ب",
-                "joinsAfter": true,
-                "family": "Boat family",
-                "sound": "b as in book"
-              },
+              "translit": "b",
+              "english": "the letter be",
               "audioUrl": null
             },
             {
-              "id": "letter-pe",
-              "kind": "letter",
-              "target": "پ",
-              "translit": "p (pe)",
-              "english": "Like 'p' in 'park' — three dots below (Persian-specific!)",
-              "letterMeta": {
-                "name": "پ (pe)",
-                "translit": "p",
-                "isolated": "پ",
-                "initial": "پ",
-                "medial": "پ",
-                "final": "پ",
-                "joinsAfter": true,
-                "family": "Boat family",
-                "sound": "p as in pistachio"
-              },
-              "audioUrl": null
+              "type": "say",
+              "title": "Say it",
+              "target": "باب",
+              "translit": "bāb",
+              "english": "door/gate",
+              "acceptedVariants": [
+                "باب",
+                "bab",
+                "bāb"
+              ],
+              "explanation": "ب + ا + ب = باب."
             },
             {
-              "id": "letter-te",
-              "kind": "letter",
-              "target": "ت",
-              "translit": "t (te)",
-              "english": "Like crisp 't' — two dots above the boat",
-              "letterMeta": {
-                "name": "ت (te)",
-                "translit": "t",
-                "isolated": "ت",
-                "initial": "ت",
-                "medial": "ت",
-                "final": "ت",
-                "joinsAfter": true,
-                "family": "Boat family",
-                "sound": "t as in tea"
-              },
-              "audioUrl": null
+              "type": "build",
+              "title": "Build the word",
+              "prompt": "Join the letters into باب.",
+              "tiles": [
+                {
+                  "id": "b1",
+                  "target": "ب",
+                  "translit": "b"
+                },
+                {
+                  "id": "a",
+                  "target": "ا",
+                  "translit": "ā"
+                },
+                {
+                  "id": "b2",
+                  "target": "ب",
+                  "translit": "b"
+                }
+              ],
+              "answerIds": [
+                "b1",
+                "a",
+                "b2"
+              ],
+              "explanation": "The first ب stretches to hold hands; the last ب curls back. That is joining."
             },
             {
-              "id": "letter-nun",
-              "kind": "letter",
-              "target": "ن",
-              "translit": "n (nūn)",
-              "english": "Like 'n' in 'noon' — one dot above; deep bowl at the end",
-              "letterMeta": {
-                "name": "ن (nūn)",
-                "translit": "n",
-                "isolated": "ن",
-                "initial": "ن",
-                "medial": "ن",
-                "final": "ن",
-                "joinsAfter": true,
-                "family": "Boat family",
-                "sound": "n as in name"
-              },
-              "audioUrl": null
+              "type": "trace",
+              "title": "Trace",
+              "target": "بابا",
+              "translit": "bābā",
+              "english": "dad",
+              "explanation": "Trace right to left: ب ا ب ا."
             },
             {
-              "id": "letter-ye",
-              "kind": "letter",
-              "target": "ی",
-              "translit": "y / ī (ye)",
-              "english": "Like 'y' in 'yes' or long 'ee' in 'see' — two dots below when joined",
-              "letterMeta": {
-                "name": "ی (ye)",
-                "translit": "y / ī",
-                "isolated": "ی",
-                "initial": "ی",
-                "medial": "ی",
-                "final": "ی",
-                "joinsAfter": true,
-                "family": "Boat family",
-                "sound": "y or long ī"
-              },
-              "audioUrl": null
+              "type": "mini_dialogue",
+              "title": "A tiny moment",
+              "prompt": "Complete the greeting.",
+              "context": "You meet a friend's father.",
+              "lines": [
+                {
+                  "speaker": "You",
+                  "target": "سلام",
+                  "translit": "salām",
+                  "english": "hello",
+                  "register": "both"
+                }
+              ],
+              "options": [
+                {
+                  "id": "a",
+                  "target": "بابا",
+                  "translit": "bābā",
+                  "english": "dad"
+                },
+                {
+                  "id": "b",
+                  "target": "ممنون",
+                  "translit": "mamnūn",
+                  "english": "thanks"
+                }
+              ],
+              "answerId": "a",
+              "explanation": "بابا means dad; use it as a warm address."
             },
             {
-              "id": "letter-che",
-              "kind": "letter",
-              "target": "چ",
-              "translit": "ch (che)",
-              "english": "Like 'ch' in 'chai' — three dots inside the curve (Persian-specific)",
-              "letterMeta": {
-                "name": "چ (che)",
-                "translit": "ch",
-                "isolated": "چ",
-                "initial": "چ",
-                "medial": "چ",
-                "final": "چ",
-                "joinsAfter": true,
-                "family": "Jim family",
-                "sound": "ch as in chair"
-              },
-              "audioUrl": null
-            },
-            {
-              "id": "letter-gaf",
-              "kind": "letter",
-              "target": "گ",
-              "translit": "g (gāf)",
-              "english": "Hard 'g' as in 'garden' — ک with an extra top stroke (Persian-specific)",
-              "letterMeta": {
-                "name": "گ (gāf)",
-                "translit": "g",
-                "isolated": "گ",
-                "initial": "گ",
-                "medial": "گ",
-                "final": "گ",
-                "joinsAfter": true,
-                "family": "Kāf family",
-                "sound": "g as in go"
-              },
-              "audioUrl": null
+              "type": "keepsake",
+              "title": "Keep these",
+              "text": "You can now read باب and بابا. They are yours.",
+              "words": [
+                {
+                  "target": "ب",
+                  "translit": "b",
+                  "english": "be"
+                },
+                {
+                  "target": "باب",
+                  "translit": "bāb",
+                  "english": "door"
+                },
+                {
+                  "target": "بابا",
+                  "translit": "bābā",
+                  "english": "dad"
+                }
+              ]
             }
           ],
-          "exercises": [
-            {
-              "id": "ex-1-1-trace",
-              "type": "letter_connect",
-              "mode": "trace",
-              "prompt": "Trace the boat letter ب (be) from right to left, then add its single dot underneath.",
-              "targetWord": "ب",
-              "translit": "b (be)",
-              "english": "The letter b",
-              "traceGlyph": "ب",
-              "letters": [
-                {
-                  "char": "ب",
-                  "name": "be",
-                  "sound": "b",
-                  "isolated": "ب",
-                  "joinsAfter": true
-                }
-              ],
-              "explanation": "Start on the right shoulder, sweep along the baseline toward the left, and curve slightly up—then place one dot underneath."
-            },
-            {
-              "id": "ex-1-1-match",
-              "type": "match",
-              "prompt": "Match each Persian-only or boat-family letter to its sound.",
-              "pairs": [
-                {
-                  "id": "l1",
-                  "target": "پ",
-                  "translit": "pe",
-                  "english": "p (three dots below)"
-                },
-                {
-                  "id": "l2",
-                  "target": "ت",
-                  "translit": "te",
-                  "english": "t (two dots above)"
-                },
-                {
-                  "id": "l3",
-                  "target": "چ",
-                  "translit": "che",
-                  "english": "ch (like chai)"
-                },
-                {
-                  "id": "l4",
-                  "target": "گ",
-                  "translit": "gāf",
-                  "english": "hard g (like gol 'flower')"
-                }
-              ],
-              "explanation": "Dots and the extra stroke on گ do all the work—once you see the base shape, four letters come at once."
-            }
-          ]
+          "nodeLabel": "ب"
         },
         {
           "id": "stubborn-letters-and-vowels",
@@ -873,253 +726,187 @@
           "cefr": "A1",
           "minutes": 7,
           "reviewed": false,
-          "curiosity": {
-            "title": "Seven words unlock street signs across Tehran",
-            "story": "Even before learning all 32 letters, just a dozen familiar shapes let you read real bakeries, parks, and greetings: آب (water), نان (bread), شب (night), چای (tea), دوست (friend), کتاب (book), سلام (hello). Watch how the stubborn letters (ا، د، و) leave tiny clean breaks inside words like دوست (د-و-س-ت) and آب (آ-ب)."
-          },
-          "canDo": "Read and join real everyday Persian words from isolated letter tiles.",
-          "items": [
+          "canDo": "You can read short real Persian words.",
+          "sourceNote": "Common vocabulary; transliterations follow project convention.",
+          "steps": [
             {
-              "id": "word-ab",
-              "kind": "word",
-              "target": "آب",
-              "translit": "āb",
-              "english": "Water",
-              "breakdown": [
-                {
-                  "part": "آ",
-                  "translit": "ā",
-                  "gloss": "initial long ā (non-connecting)"
-                },
-                {
-                  "part": "ب",
-                  "translit": "b",
-                  "gloss": "isolated b because آ does not join left"
-                }
-              ],
-              "audioUrl": null
+              "type": "hook",
+              "text": "No more exercises. These are real words you will meet today.",
+              "persian": "دوست"
             },
             {
-              "id": "word-nan",
-              "kind": "word",
-              "target": "نان",
-              "translit": "nān",
-              "english": "Bread",
-              "spoken": {
-                "target": "نون",
-                "translit": "nūn"
-              },
-              "formal": {
-                "target": "نان",
-                "translit": "nān"
-              },
-              "breakdown": [
+              "type": "see",
+              "title": "Real words",
+              "items": [
                 {
-                  "part": "ن",
-                  "translit": "n",
-                  "gloss": "initial n"
+                  "target": "دوست",
+                  "translit": "dūst",
+                  "english": "friend"
                 },
                 {
-                  "part": "ا",
-                  "translit": "ā",
-                  "gloss": "medial ā (breaks after)"
+                  "target": "کتاب",
+                  "translit": "ketāb",
+                  "english": "book"
                 },
                 {
-                  "part": "ن",
-                  "translit": "n",
-                  "gloss": "final deep-bowl n"
+                  "target": "خانه",
+                  "translit": "khāneh",
+                  "english": "house"
+                },
+                {
+                  "target": "آب",
+                  "translit": "āb",
+                  "english": "water"
+                },
+                {
+                  "target": "نان",
+                  "translit": "nān",
+                  "english": "bread"
                 }
-              ],
-              "audioUrl": null
+              ]
             },
             {
-              "id": "word-shab",
-              "kind": "word",
-              "target": "شب",
-              "translit": "shab",
-              "english": "Night",
-              "breakdown": [
-                {
-                  "part": "ش",
-                  "translit": "sh",
-                  "gloss": "initial sh (three dots above)"
-                },
-                {
-                  "part": "ب",
-                  "translit": "b",
-                  "gloss": "final b (unwritten short a between them)"
-                }
-              ],
-              "audioUrl": null
-            },
-            {
-              "id": "word-chay",
-              "kind": "word",
-              "target": "چای",
-              "translit": "chāy",
-              "english": "Tea",
-              "breakdown": [
-                {
-                  "part": "چ",
-                  "translit": "ch",
-                  "gloss": "initial ch"
-                },
-                {
-                  "part": "ا",
-                  "translit": "ā",
-                  "gloss": "medial ā (breaks after)"
-                },
-                {
-                  "part": "ی",
-                  "translit": "y",
-                  "gloss": "isolated y"
-                }
-              ],
-              "audioUrl": null
-            },
-            {
-              "id": "word-dust",
-              "kind": "word",
+              "type": "hear",
+              "title": "Hear دوست",
               "target": "دوست",
               "translit": "dūst",
-              "english": "Friend",
-              "breakdown": [
-                {
-                  "part": "د",
-                  "translit": "d",
-                  "gloss": "non-connector"
-                },
-                {
-                  "part": "و",
-                  "translit": "ū",
-                  "gloss": "non-connector long ū"
-                },
-                {
-                  "part": "س",
-                  "translit": "s",
-                  "gloss": "initial s"
-                },
-                {
-                  "part": "ت",
-                  "translit": "t",
-                  "gloss": "final t"
-                }
-              ],
+              "english": "friend",
               "audioUrl": null
             },
             {
-              "id": "word-ketab",
-              "kind": "word",
-              "target": "کتاب",
-              "translit": "ketāb",
-              "english": "Book",
-              "breakdown": [
-                {
-                  "part": "ک",
-                  "translit": "k",
-                  "gloss": "initial k (with unwritten short e)"
-                },
-                {
-                  "part": "ت",
-                  "translit": "t",
-                  "gloss": "medial boat t"
-                },
-                {
-                  "part": "ا",
-                  "translit": "ā",
-                  "gloss": "medial ā (breaks after)"
-                },
-                {
-                  "part": "ب",
-                  "translit": "b",
-                  "gloss": "final isolated b"
-                }
-              ],
-              "audioUrl": null
-            }
-          ],
-          "exercises": [
-            {
-              "id": "ex-1-3-connect",
-              "type": "letter_connect",
-              "mode": "connect",
-              "prompt": "Join the isolated letters right-to-left to build the word نان (nān, 'bread').",
-              "targetWord": "نان",
-              "translit": "nān",
-              "english": "Bread",
-              "letters": [
-                {
-                  "char": "ن",
-                  "name": "nūn",
-                  "sound": "n",
-                  "isolated": "ن",
-                  "joinsAfter": true
-                },
-                {
-                  "char": "ا",
-                  "name": "alef",
-                  "sound": "ā",
-                  "isolated": "ا",
-                  "joinsAfter": false
-                },
-                {
-                  "char": "ن",
-                  "name": "nūn",
-                  "sound": "n",
-                  "isolated": "ن",
-                  "joinsAfter": true
-                }
-              ],
-              "explanation": "ن connects to ا (نا), then ا refuses to join left—leaving the final ن standing proud in its full bowl shape: نان."
-            },
-            {
-              "id": "ex-1-3-read",
-              "type": "read_aloud",
-              "prompt": "Read this everyday combination aloud: نان و آب ('bread and water').",
-              "target": "نان و آب",
-              "translit": "nān o āb",
-              "english": "Bread and water",
+              "type": "say",
+              "title": "Say it",
+              "target": "دوست",
+              "translit": "dūst",
+              "english": "friend",
               "acceptedVariants": [
-                "نان و آب",
-                "nan o ab",
-                "nān o āb",
-                "nun o ab"
+                "دوست",
+                "dust",
+                "dūst"
               ],
-              "audioUrl": null,
-              "explanation": "The small connector و between two words is pronounced 'o' (and) rather than 'va' in natural speech: nān-o āb."
+              "explanation": "دوست is dūst: friend."
             },
             {
-              "id": "ex-1-3-build",
-              "type": "build_sentence",
-              "prompt": "Build the phrase: 'hot tea' (remember in Persian the noun comes first!).",
-              "english": "Hot tea",
-              "register": "both",
-              "tokens": [
+              "type": "build",
+              "title": "Build خانه",
+              "prompt": "Build the word for house.",
+              "tiles": [
                 {
-                  "id": "t1",
-                  "target": "چای",
-                  "translit": "chāy-e"
+                  "id": "kh",
+                  "target": "خ",
+                  "translit": "kh"
                 },
                 {
-                  "id": "t2",
-                  "target": "گرم",
-                  "translit": "garm"
+                  "id": "a1",
+                  "target": "ا",
+                  "translit": "ā"
                 },
                 {
-                  "id": "t3",
-                  "target": "سرد",
-                  "translit": "sard"
+                  "id": "n",
+                  "target": "ن",
+                  "translit": "n"
+                },
+                {
+                  "id": "e",
+                  "target": "ه",
+                  "translit": "e"
                 }
               ],
               "answerIds": [
-                "t1",
-                "t2"
+                "kh",
+                "a1",
+                "n",
+                "e"
               ],
-              "explanation": "Persian puts the described noun first (چای chāy) and links the adjective (گرم garm, 'hot') with a spoken -e sound: chāy-e garm."
+              "explanation": "خ + ا + ن + ه = خانه."
+            },
+            {
+              "type": "pick",
+              "title": "Pick",
+              "prompt": "Which word means water?",
+              "options": [
+                {
+                  "id": "a",
+                  "target": "آب",
+                  "translit": "āb",
+                  "english": "water"
+                },
+                {
+                  "id": "b",
+                  "target": "نان",
+                  "translit": "nān",
+                  "english": "bread"
+                },
+                {
+                  "id": "c",
+                  "target": "کتاب",
+                  "translit": "ketāb",
+                  "english": "book"
+                }
+              ],
+              "answerId": "a",
+              "explanation": "آب means water."
+            },
+            {
+              "type": "match",
+              "title": "Match",
+              "prompt": "Match Persian to English.",
+              "pairs": [
+                {
+                  "target": "کتاب",
+                  "translit": "ketāb",
+                  "english": "book"
+                },
+                {
+                  "target": "خانه",
+                  "translit": "khāneh",
+                  "english": "house"
+                },
+                {
+                  "target": "نان",
+                  "translit": "nān",
+                  "english": "bread"
+                }
+              ],
+              "explanation": "These are everyday words."
+            },
+            {
+              "type": "keepsake",
+              "title": "Keep these",
+              "text": "You can now read five real Persian words. They are yours.",
+              "words": [
+                {
+                  "target": "دوست",
+                  "translit": "dūst",
+                  "english": "friend"
+                },
+                {
+                  "target": "کتاب",
+                  "translit": "ketāb",
+                  "english": "book"
+                },
+                {
+                  "target": "خانه",
+                  "translit": "khāneh",
+                  "english": "house"
+                },
+                {
+                  "target": "آب",
+                  "translit": "āb",
+                  "english": "water"
+                },
+                {
+                  "target": "نان",
+                  "translit": "nān",
+                  "english": "bread"
+                }
+              ]
             }
-          ]
+          ],
+          "nodeLabel": "دوست"
         }
-      ]
+      ],
+      "nativeTitle": "صدا و خط"
     },
     {
       "id": "first-conversations",
@@ -1651,7 +1438,8 @@
             }
           ]
         }
-      ]
+      ],
+      "nativeTitle": "گفتگوهای اول"
     },
     {
       "id": "grammar-through-use",
@@ -2155,7 +1943,8 @@
             }
           ]
         }
-      ]
+      ],
+      "nativeTitle": "دستور از راه استفاده"
     },
     {
       "id": "stories-and-real-life",
@@ -2494,7 +2283,8 @@
             }
           ]
         }
-      ]
+      ],
+      "nativeTitle": "داستان و زندگی"
     },
     {
       "id": "persian-poetry",
@@ -2876,7 +2666,8 @@
             }
           ]
         }
-      ]
+      ],
+      "nativeTitle": "شعر"
     },
     {
       "id": "advanced-idioms-dialects",
@@ -3221,7 +3012,8 @@
             }
           ]
         }
-      ]
+      ],
+      "nativeTitle": "اصطلاحات و نثر"
     }
   ],
   "wordBank": [

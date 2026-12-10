@@ -41,6 +41,8 @@ export const itemSchema = z.object({
   etymology: z.string().trim().optional(),
   breakdown: z.array(breakdownPartSchema).optional(),
   audioUrl: z.string().url().nullable().optional().default(null),
+  audioPath: z.string().trim().nullable().optional().default(null),
+  pronunciationHint: z.string().trim().optional(),
   sourceNote: z.string().trim().optional(),
   letterMeta: letterMetaSchema.optional(),
   reviewedBy: z.string().trim().optional(),
@@ -211,30 +213,61 @@ export const exerciseSchema = z.discriminatedUnion('type', [
   soundRhythmExercise,
 ]);
 
-export const lessonSchema = z.object({
-  id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
-  title: nonEmpty,
-  cefr: cefrEnum,
-  minutes: z.number().int().min(1).max(30),
-  reviewed: z.boolean(),
-  reviewedBy: z.string().trim().optional(),
-  reviewedAt: z.string().trim().optional(),
-  curiosity: z.object({
+export const stepType = z.enum([
+  'hook',
+  'see',
+  'hear',
+  'say',
+  'build',
+  'pick',
+  'match',
+  'trace',
+  'mini_dialogue',
+  'keepsake',
+]);
+
+export const stepSchema = z
+  .object({
+    type: stepType,
+  })
+  .passthrough();
+
+export const lessonSchema = z
+  .object({
+    id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
     title: nonEmpty,
-    story: nonEmpty,
-  }),
-  canDo: nonEmpty,
-  registerNote: z.string().trim().optional(),
-  culturalNote: z.string().trim().optional(),
-  sourceNote: z.string().trim().optional(),
-  items: z.array(itemSchema).min(1),
-  exercises: z.array(exerciseSchema).min(2),
-});
+    cefr: cefrEnum,
+    minutes: z.number().int().min(1).max(30),
+    reviewed: z.boolean(),
+    reviewedBy: z.string().trim().optional(),
+    reviewedAt: z.string().trim().optional(),
+    curiosity: z
+      .object({
+        title: nonEmpty,
+        story: nonEmpty,
+      })
+      .optional(),
+    canDo: nonEmpty,
+    nodeLabel: z.string().trim().optional(),
+    registerNote: z.string().trim().optional(),
+    culturalNote: z.string().trim().optional(),
+    sourceNote: z.string().trim().optional(),
+    items: z.array(itemSchema).default([]),
+    exercises: z.array(exerciseSchema).default([]),
+    steps: z.array(stepSchema).optional(),
+  })
+  .refine(
+    (lesson) =>
+      (Array.isArray(lesson.steps) && lesson.steps.length > 0) ||
+      (lesson.items.length > 0 && lesson.exercises.length >= 2),
+    { message: 'lesson needs steps or items plus at least two exercises' }
+  );
 
 export const unitSchema = z.object({
   id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
   number: z.number().int().min(0),
   title: nonEmpty,
+  nativeTitle: z.string().trim().optional(),
   cefr: cefrEnum,
   subtitle: nonEmpty,
   summary: nonEmpty,
