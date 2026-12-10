@@ -165,7 +165,7 @@ export default function LanguagePartner() {
   if (!lang) return <div className="ui-page"><p>Unknown language.</p></div>;
 
   return (
-    <div className="ui-page" dir={lang.dir}>
+    <div className="ui-page" dir={lang.dir} lang={lang.isoCode}>
       <PageHeader title={`${lang.name} partner`} description={lang.partner?.tagline} />
       <section className="ui-section">
         <Link to={`/languages/${langId}`}>Back to path</Link>

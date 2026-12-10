@@ -23,7 +23,7 @@ export default function LanguageHome() {
 
   if (lang.status !== 'available') {
     return (
-      <div className="ui-page" dir={lang.dir}>
+      <div className="ui-page" dir={lang.dir} lang={lang.isoCode}>
         <PageHeader title={lang.name} description={lang.description} />
         <p className="lang-coming-note">{lang.comingSoonNote || 'Coming soon.'}</p>
         <Link to="/languages">Back to languages</Link>
@@ -34,7 +34,7 @@ export default function LanguageHome() {
   const level = inferLevel(langId, pack || { units: [] });
 
   return (
-    <div className="ui-page" dir={lang.dir}>
+    <div className="ui-page" dir={lang.dir} lang={lang.isoCode}>
       <PageHeader title={`${lang.name} — ${lang.nativeName}`} description={lang.description} />
       <section className="ui-section">
         <p className="lang-level">Level: {level}</p>
@@ -63,7 +63,7 @@ export default function LanguageHome() {
                 <ListRow
                   to={`/languages/${langId}/lesson/${lesson.id}`}
                   title={lesson.title}
-                  note={lesson.canDo}
+                  note={lesson.reviewed ? `${lesson.canDo} · Reviewed by a native speaker` : lesson.canDo}
                   meta={isLessonComplete(langId, lesson.id) ? 'Done' : `${lesson.minutes} min`}
                 />
               </li>

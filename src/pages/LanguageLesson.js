@@ -48,7 +48,7 @@ function ExerciseCard({ exercise, lang }) {
 
   if (exercise.type === 'listen_pick') {
     return (
-      <div className="lang-exercise" dir={lang.dir}>
+      <div className="lang-exercise" dir={lang.dir} lang={lang.isoCode}>
         <p className="lang-exercise-prompt">{exercise.prompt}</p>
         <button
           type="button"
@@ -87,7 +87,7 @@ function ExerciseCard({ exercise, lang }) {
 
   if (exercise.type === 'build_sentence') {
     return (
-      <div className="lang-exercise" dir={lang.dir}>
+      <div className="lang-exercise" dir={lang.dir} lang={lang.isoCode}>
         <p className="lang-exercise-prompt">{exercise.prompt}</p>
         <p className="lang-english">{exercise.english}</p>
         <div className="lang-built">
@@ -129,7 +129,7 @@ function ExerciseCard({ exercise, lang }) {
 
   if (exercise.type === 'match') {
     return (
-      <div className="lang-exercise" dir={lang.dir}>
+      <div className="lang-exercise" dir={lang.dir} lang={lang.isoCode}>
         <p className="lang-exercise-prompt">{exercise.prompt}</p>
         <ul className="lang-match-list">
           {exercise.pairs.map((pair) => (
@@ -147,7 +147,7 @@ function ExerciseCard({ exercise, lang }) {
 
   if (exercise.type === 'read_aloud') {
     return (
-      <div className="lang-exercise" dir={lang.dir}>
+      <div className="lang-exercise" dir={lang.dir} lang={lang.isoCode}>
         <p className="lang-exercise-prompt">{exercise.prompt}</p>
         <p className="lang-target" dir="auto">{exercise.target}</p>
         {showTranslit && exercise.translit ? <p className="lang-translit">{exercise.translit}</p> : null}
@@ -181,7 +181,7 @@ function ExerciseCard({ exercise, lang }) {
 
   if (exercise.type === 'dialogue_complete') {
     return (
-      <div className="lang-exercise" dir={lang.dir}>
+      <div className="lang-exercise" dir={lang.dir} lang={lang.isoCode}>
         <p className="lang-exercise-prompt">{exercise.prompt}</p>
         <p className="lang-context">{exercise.context}</p>
         {exercise.lines.map((line) => (
@@ -218,7 +218,7 @@ function ExerciseCard({ exercise, lang }) {
 
   if (exercise.type === 'letter_connect') {
     return (
-      <div className="lang-exercise" dir={lang.dir}>
+      <div className="lang-exercise" dir={lang.dir} lang={lang.isoCode}>
         <p className="lang-exercise-prompt">{exercise.prompt}</p>
         <p className="lang-target" dir="auto">{exercise.targetWord}</p>
         {showTranslit && exercise.translit ? <p className="lang-translit">{exercise.translit}</p> : null}
@@ -237,7 +237,7 @@ function ExerciseCard({ exercise, lang }) {
 
   if (exercise.type === 'sound_rhythm') {
     return (
-      <div className="lang-exercise" dir={lang.dir}>
+      <div className="lang-exercise" dir={lang.dir} lang={lang.isoCode}>
         <p className="lang-exercise-prompt">{exercise.prompt}</p>
         {exercise.verseTarget ? (
           <p className="lang-target" dir="auto">{exercise.verseTarget}</p>
@@ -290,7 +290,7 @@ export default function LanguageLesson() {
   const showTranslit = mode !== 'hidden';
 
   return (
-    <div className="ui-page" dir={lang.dir}>
+    <div className="ui-page" dir={lang.dir} lang={lang.isoCode}>
       <PageHeader title={lesson.title} description={lesson.canDo} />
       <section className="ui-section lang-lesson-meta">
         <span>{lesson.cefr}</span>
@@ -316,6 +316,7 @@ export default function LanguageLesson() {
         </section>
       ) : null}
 
+      {lesson.reviewed ? <p className="lang-reviewed">Reviewed by a native speaker.</p> : null}
       {lesson.registerNote ? <p className="lang-note">{lesson.registerNote}</p> : null}
       {lesson.culturalNote ? <p className="lang-note">{lesson.culturalNote}</p> : null}
 
@@ -353,6 +354,7 @@ export default function LanguageLesson() {
                   {showTranslit && item.formal.translit ? ` (${item.formal.translit})` : ''}
                 </p>
               ) : null}
+              {item.reviewed ? <p className="lang-reviewed">Reviewed by a native speaker.</p> : null}
               {item.etymology ? <p className="lang-etymology">Etymology: {item.etymology}</p> : null}
               {item.literalGloss ? <p className="lang-gloss">Literal: {item.literalGloss}</p> : null}
             </li>

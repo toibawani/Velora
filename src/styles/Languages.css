@@ -5,7 +5,8 @@
 .lang-note,
 .lang-gloss,
 .lang-etymology,
-.lang-register {
+.lang-register,
+.lang-reviewed {
   color: var(--text-secondary, #555);
   font-size: 0.9rem;
 }
