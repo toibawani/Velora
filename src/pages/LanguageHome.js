@@ -23,7 +23,7 @@ export default function LanguageHome() {
 
   if (lang.status !== 'available') {
     return (
-      <div className="ui-page" dir={lang.dir} lang={lang.isoCode}>
+      <div className="ui-page" dir="ltr" lang={lang.isoCode}>
         <PageHeader title={lang.name} description={lang.description} />
         <p className="lang-coming-note">{lang.comingSoonNote || 'Coming soon.'}</p>
         <Link to="/languages">Back to languages</Link>
@@ -39,7 +39,7 @@ export default function LanguageHome() {
   const progressPercent = allLessons.length ? Math.round((completedCount / allLessons.length) * 100) : 0;
 
   return (
-    <div className="ui-page" dir={lang.dir} lang={lang.isoCode}>
+    <div className="ui-page" dir="ltr" lang={lang.isoCode}>
       <PageHeader title={`${lang.name} — ${lang.nativeName}`} description={lang.description} />
       <section className="ui-section lang-hero">
         <div className="lang-level-row">

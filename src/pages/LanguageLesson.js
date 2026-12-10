@@ -48,7 +48,7 @@ function ExerciseCard({ exercise, lang }) {
 
   if (exercise.type === 'listen_pick') {
     return (
-      <div className="lang-exercise" dir={lang.dir} lang={lang.isoCode}>
+      <div className="lang-exercise" dir="ltr" lang={lang.isoCode}>
         <p className="lang-exercise-prompt">{exercise.prompt}</p>
         <button
           type="button"
@@ -87,7 +87,7 @@ function ExerciseCard({ exercise, lang }) {
 
   if (exercise.type === 'build_sentence') {
     return (
-      <div className="lang-exercise" dir={lang.dir} lang={lang.isoCode}>
+      <div className="lang-exercise" dir="ltr" lang={lang.isoCode}>
         <p className="lang-exercise-prompt">{exercise.prompt}</p>
         <p className="lang-english">{exercise.english}</p>
         <div className="lang-built">
@@ -129,7 +129,7 @@ function ExerciseCard({ exercise, lang }) {
 
   if (exercise.type === 'match') {
     return (
-      <div className="lang-exercise" dir={lang.dir} lang={lang.isoCode}>
+      <div className="lang-exercise" dir="ltr" lang={lang.isoCode}>
         <p className="lang-exercise-prompt">{exercise.prompt}</p>
         <ul className="lang-match-list">
           {exercise.pairs.map((pair) => (
@@ -147,7 +147,7 @@ function ExerciseCard({ exercise, lang }) {
 
   if (exercise.type === 'read_aloud') {
     return (
-      <div className="lang-exercise" dir={lang.dir} lang={lang.isoCode}>
+      <div className="lang-exercise" dir="ltr" lang={lang.isoCode}>
         <p className="lang-exercise-prompt">{exercise.prompt}</p>
         <p className="lang-target" dir="auto">{exercise.target}</p>
         {showTranslit && exercise.translit ? <p className="lang-translit">{exercise.translit}</p> : null}
@@ -181,7 +181,7 @@ function ExerciseCard({ exercise, lang }) {
 
   if (exercise.type === 'dialogue_complete') {
     return (
-      <div className="lang-exercise" dir={lang.dir} lang={lang.isoCode}>
+      <div className="lang-exercise" dir="ltr" lang={lang.isoCode}>
         <p className="lang-exercise-prompt">{exercise.prompt}</p>
         <p className="lang-context">{exercise.context}</p>
         {exercise.lines.map((line) => (
@@ -218,7 +218,7 @@ function ExerciseCard({ exercise, lang }) {
 
   if (exercise.type === 'letter_connect') {
     return (
-      <div className="lang-exercise" dir={lang.dir} lang={lang.isoCode}>
+      <div className="lang-exercise" dir="ltr" lang={lang.isoCode}>
         <p className="lang-exercise-prompt">{exercise.prompt}</p>
         <p className="lang-target" dir="auto">{exercise.targetWord}</p>
         {showTranslit && exercise.translit ? <p className="lang-translit">{exercise.translit}</p> : null}
@@ -237,7 +237,7 @@ function ExerciseCard({ exercise, lang }) {
 
   if (exercise.type === 'sound_rhythm') {
     return (
-      <div className="lang-exercise" dir={lang.dir} lang={lang.isoCode}>
+      <div className="lang-exercise" dir="ltr" lang={lang.isoCode}>
         <p className="lang-exercise-prompt">{exercise.prompt}</p>
         {exercise.verseTarget ? (
           <p className="lang-target" dir="auto">{exercise.verseTarget}</p>
@@ -263,6 +263,7 @@ export default function LanguageLesson() {
   const lang = findLanguage(langId);
   const [lesson, setLesson] = useState(null);
   const [mode, setMode] = useState('always');
+  const [step, setStep] = useState('learn');
 
   useEffect(() => {
     if (!lang || lang.status !== 'available') return;
@@ -290,7 +291,7 @@ export default function LanguageLesson() {
   const showTranslit = mode !== 'hidden';
 
   return (
-    <div className="ui-page" dir={lang.dir} lang={lang.isoCode}>
+    <div className="ui-page" dir="ltr" lang={lang.isoCode}>
       <PageHeader title={lesson.title} description={lesson.canDo} />
       <nav className="lang-steps" aria-label="Lesson steps">
         <span className="lang-step is-active">1. Learn words</span>
@@ -314,17 +315,27 @@ export default function LanguageLesson() {
         </label>
       </section>
 
-      {lesson.curiosity ? (
+      <nav className="lang-steps" aria-label="Lesson steps">
+        <button type="button" className={`lang-step ${step === 'learn' ? 'is-active' : ''}`} onClick={() => setStep('learn')}>1. Learn</button>
+        <button type="button" className={`lang-step ${step === 'practice' ? 'is-active' : ''}`} onClick={() => setStep('practice')}>2. Practice</button>
+        <button type="button" className={`lang-step ${step === 'finish' ? 'is-active' : ''}`} onClick={() => setStep('finish')}>3. Finish</button>
+      </nav>
+
+      {step === 'learn' && lesson.curiosity ? (
         <section className="ui-section lang-curiosity">
           <h2>{lesson.curiosity.title}</h2>
           <p>{lesson.curiosity.story}</p>
         </section>
       ) : null}
 
-      {lesson.reviewed ? <p className="lang-reviewed">Reviewed by a native speaker.</p> : null}
-      {lesson.registerNote ? <p className="lang-note">{lesson.registerNote}</p> : null}
-      {lesson.culturalNote ? <p className="lang-note">{lesson.culturalNote}</p> : null}
+      {step === 'learn' && lesson.reviewed ? <p className="lang-reviewed">Reviewed by a native speaker.</p> : null}
+      {step === 'learn' && lesson.registerNote ? <p className="lang-note">{lesson.registerNote}</p> : null}
+      {step === 'learn' && lesson.culturalNote ? <p className="lang-note">{lesson.culturalNote}</p> : null}
 
+      {step === 'learn' && (
+      <p className="lang-note">Tip: listen, repeat out loud, then check the transliteration if needed.</p>
+      )}
+      {step === 'learn' && (
       <section className="ui-section" aria-label="Vocabulary">
         <h2>1. Learn these words</h2>
         <ul className="lang-item-list">
@@ -366,20 +377,25 @@ export default function LanguageLesson() {
           ))}
         </ul>
       </section>
+      )}
 
+      {step === 'practice' && (
       <section className="ui-section" aria-label="Exercises">
         <h2>2. Practice</h2>
         {lesson.exercises.map((ex) => (
           <ExerciseCard key={ex.id} exercise={ex} lang={lang} />
         ))}
       </section>
+      )}
 
+      {step === 'finish' && (
       <section className="ui-section">
         <button type="button" className="lang-complete-btn" onClick={handleComplete}>
           {isLessonComplete(langId, lessonId) ? 'Completed' : 'Mark lesson complete'}
         </button>
         <Link to={`/languages/${langId}`} className="lang-back">Back to path</Link>
       </section>
+      )}
     </div>
   );
 }

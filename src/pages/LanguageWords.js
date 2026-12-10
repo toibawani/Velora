@@ -20,7 +20,7 @@ export default function LanguageWords() {
   if (!lang) return <div className="ui-page"><p>Unknown language.</p></div>;
   if (lang.status !== 'available') {
     return (
-      <div className="ui-page" dir={lang.dir} lang={lang.isoCode}>
+      <div className="ui-page" dir="ltr" lang={lang.isoCode}>
         <PageHeader title={lang.name} description={lang.description} />
         <p className="lang-coming-note">{lang.comingSoonNote || 'Coming soon.'}</p>
         <Link to="/languages">Back to languages</Link>
@@ -31,7 +31,7 @@ export default function LanguageWords() {
   const categories = pack?.wordBank || [];
 
   return (
-    <div className="ui-page" dir={lang.dir} lang={lang.isoCode}>
+    <div className="ui-page" dir="ltr" lang={lang.isoCode}>
       <PageHeader
         title={`Common ${lang.name} words`}
         description="A separate word bank. Browse, hear, and save everyday words. These are not lessons."
