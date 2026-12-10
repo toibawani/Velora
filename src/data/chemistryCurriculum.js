@@ -345,14 +345,46 @@ export const CHEMISTRY_CURRICULUM = {
           { label: "Wikipedia, \"Carbohydrate\"", url: "https://en.wikipedia.org/wiki/Carbohydrate" }
         ]
       },
-      { id: "lipids", title: "Lipids", kicker: "Hydrophobic molecules: fats, membranes and signals", minutes: 12,
-        story: "Lipids are not polymers. They are a diverse group of hydrophobic molecules that include fats, oils, phospholipids and steroids, and they store energy, form membranes and carry signals.",
+      { id: "lipids", title: "Lipids", kicker: "The molecules that build their own walls", minutes: 16,
+        story: "Put a phospholipid in water and it will find other phospholipids and build a membrane. Nothing directs it. There is no template and no motor, only a molecule with one end that water likes and a tail that water pushes away, and the structure that follows from that is the boundary of every cell you have ever seen. The same awkwardness that makes the tail unwelcome in water is why a kilogram of fat stores more than twice the energy of a kilogram of sugar.",
         sections: [
-          { heading: "Fats and oils", body: "A triglyceride is three fatty acids esterified to glycerol. Saturated fats have no double bonds and are solid at room temperature; unsaturated fats have one or more double bonds and are liquid. The cis configuration of natural unsaturated fats gives kinks that prevent tight packing." },
-          { heading: "Phospholipids", body: "A phospholipid has two fatty acid tails and a phosphate head. It is amphipathic: the head is hydrophilic, the tails hydrophobic. In water they self-assemble into bilayers, which is the basis of all cell membranes." },
-          { heading: "Steroids", body: "Steroids have a characteristic four-ring structure. Cholesterol is a component of animal membranes and the precursor of steroid hormones such as testosterone and oestrogen. Plant steroids include the brassinosteroids that regulate growth." },
-          { heading: "Health", body: "The relationship between dietary fat and cardiovascular disease is more complicated than the simple story of saturated versus unsaturated. Trans fats, produced by partial hydrogenation, are clearly harmful and have been largely phased out." }
-        ], connections: ["Membranes are made of phospholipids.", "Metabolism stores energy as fat.", "Steroids are signalling molecules."], uncertainty: "The optimal dietary fat composition for long-term health is still debated, and recommendations have shifted as evidence has accumulated.", career: "Nutrition, lipidomics, and drug delivery.",
+          {
+            heading: "Three tails on a glycerol",
+            body: "A triglyceride is glycerol with three fatty acids attached by ester bonds, and that is the fat in a chip or an olive. Saturated fatty acids have no double bonds and pack flat, which is why butter is solid at room temperature. Unsaturated ones have a cis double bond that puts a kink in the chain, so the molecules cannot stack, which is why olive oil pours. The kink is not a detail: partial hydrogenation removes double bonds to make a spreadable solid, and it also flips some of what remains into the trans configuration, which is straight again and behaves in the body unlike anything natural.",
+          },
+          {
+            heading: "Why the membrane builds itself",
+            body: "A phospholipid has a phosphate head that hydrogen-bonds happily with water and two tails that cannot. In water the tails cluster away from it, and the shape that hides the most tails for the least distortion is a sheet two molecules thick, with the tails inside and the heads facing the water on both sides. The driving force is usually described as the {{entropy}} of water: ordered water cages around exposed tails are released when the tails hide, so the water gains freedom and the assembly costs almost nothing. That is why a membrane can be made, torn and repaired without a repair crew.",
+          },
+          {
+            heading: "Cholesterol, and the molecules made from it",
+            body: "Cholesterol sits in animal membranes and does two jobs that sound contradictory. It stiffens the membrane at warm temperatures by ordering the tails, and it keeps it fluid at cold temperatures by preventing tight packing. It is also the starting material for testosterone, oestrogen, cortisol and the bile acids, which is why a pathway that begins with a fat becomes the body's steroid signalling. Prostaglandins, which carry pain and inflammation signals, come from a different lipid, arachidonic acid, and that is the pathway aspirin interrupts.",
+          },
+          {
+            heading: "The one idea",
+            body: "A lipid is defined by what it will not mix with, and both the membrane and the energy store follow from that one property.",
+          },
+          {
+            heading: "Worked example",
+            body: "Compare the two ways to store a day of energy. Fat gives about nine kilocalories per gram and is stored with almost no water, so one kilogram holds around 9,000 kilocalories. Glycogen gives about four per gram, and each gram of glycogen binds roughly three grams of water, so a kilogram of glycogen in the body delivers nearer 1,000 kilocalories once the water is counted. That is why a marathon runner's glycogen runs out while their fat does not, and why the body keeps a small fast-access store and a large slow one.",
+          },
+          {
+            heading: "Common mistake",
+            body: "People talk about fat as one substance, then apply a rule learned about one kind to all of them. Saturated, unsaturated, trans and omega-3 fats behave differently, and the evidence that led to bans on industrial trans fats is much stronger than the evidence for most other claims in nutrition. The second mistake is that the cholesterol on your plate is the cholesterol in your blood: most of the cholesterol circulating is made by the liver, which is why dietary advice changed from a simple limit to a discussion of the fats that raise it.",
+          },
+          {
+            heading: "Remember it",
+            body: "A head that likes water, tails that do not. Three checks: (1) Why does a cis double bond stop a fat being solid? (2) What drives a bilayer to form without energy input? (3) Why is fat a denser energy store than glycogen, in one sentence?",
+          },
+          {
+            heading: "Go deeper",
+            body: "Read about the 1925 experiment that first showed a membrane is two molecules thick: Gorter and Grendel extracted lipids from red blood cells, measured the area they covered on water, and compared it with the cell surface area, finding a factor of two. Then read the 1972 fluid mosaic model, which replaced a picture of a rigid wall with one of a moving sea. For the modern end, read about lipid rafts, and notice how contested the evidence for them still is.",
+          },
+          {
+            heading: "Difficult words",
+            body: "Amphipathic means one part of a molecule loves water and another part avoids it. {{Entropy}} is the freedom of arrangement that drives the assembly, and {{internal-energy}} is what a food label is measuring when it counts a fat at nine kilocalories a gram.",
+          },
+        ], connections: ["Membranes are made of phospholipids.", "Metabolism stores surplus energy as fat, and oxidises it back when needed.", "Steroids are signalling molecules made from cholesterol."], uncertainty: "The optimal dietary fat composition for long-term health is still argued, and recommendations have changed more than once as evidence accumulated. How lipid rafts organise signalling in a real membrane is contested: they are clear in model systems and hard to see in a living cell.", career: "Nutrition, lipidomics, drug delivery and vaccine formulation all depend on how molecules behave at an oily boundary.",
         sources: [
           { label: "OpenStax Biology 2e, 3.3 Lipids", url: "https://openstax.org/books/biology-2e/pages/3-3-lipids" },
           { label: "Wikipedia, \"Lipid\"", url: "https://en.wikipedia.org/wiki/Lipid" }
@@ -420,31 +452,97 @@ export const CHEMISTRY_CURRICULUM = {
       }
     ] },
     { id: "environmental-chemistry", title: "Environmental Chemistry", intro: "Chemistry in the air, water and soil.", topics: [
-      { id: "environmental-chemistry", title: "Environmental Chemistry", kicker: "Pollution, cycles and remediation", minutes: 13,
-        story: "Environmental chemistry studies chemical processes in the environment: the cycles of carbon, nitrogen and sulfur, the pollutants that disrupt them, and the chemistry of cleaning up.",
+      { id: "environmental-chemistry", title: "Environmental Chemistry", kicker: "The one pollution problem the world actually solved", minutes: 16,
+        story: "In 1985 a team measuring ozone from the ground in Antarctica reported a hole where the instruments had previously found a stable layer. The chlorine chemistry that explained it had been published eleven years earlier and largely ignored. Within two years the world signed a treaty to stop making the chemicals, and that treaty now has universal participation. The ozone story is the rare case where the chemistry, the evidence and the politics lined up in time, and it is worth knowing in detail because most other environmental problems have not gone that way.",
         sections: [
-          { heading: "Cycles", body: "The carbon cycle moves carbon between the atmosphere, oceans, biosphere and rocks. Human combustion of fossil fuels has raised atmospheric CO2 from about 280 ppm to over 420 ppm. The nitrogen cycle is dominated by bacterial fixation and, increasingly, by the Haber process." },
-          { heading: "Air pollution", body: "Photochemical smog forms when nitrogen oxides and volatile organic compounds react in sunlight to make ozone. Acid rain forms when sulfur dioxide and nitrogen oxides dissolve in water. Both are now controlled in many countries by regulation and catalytic converters." },
-          { heading: "Water", body: "Water chemistry determines whether a water body can support life. Dissolved oxygen, pH, nutrients and pollutants are measured. Eutrophication, caused by excess nitrogen and phosphorus, produces algal blooms and dead zones." },
-          { heading: "Remediation", body: "Contaminated sites are cleaned by physical removal, chemical treatment or biological degradation. Bioremediation uses microbes to break down pollutants. The choice depends on the contaminant, the site and the cost." }
-        ], connections: ["Non-metals cycle through the environment.", "Analytical chemistry measures the pollutants.", "Industrial chemistry is the source of many of them."], uncertainty: "How the climate system will respond to continued emissions is the central uncertainty, and it is a question of physics and chemistry together.", career: "Environmental chemistry, regulation, and remediation.",
+          {
+            heading: "A cycle, and what it means to push one",
+            body: "Carbon moves between the atmosphere, the ocean, living things and rock, and the amounts are large enough that a small change in one reservoir moves the others. Burning fossil carbon has taken the atmosphere from about 280 parts per million of carbon dioxide before industrialisation to more than 420 today, and the ocean has absorbed a large share of it, which is why seawater is measurably less alkaline than it was. The nitrogen cycle has been changed in a different way: bacteria fix nitrogen slowly, and the Haber-Bosch process now fixes at least as much again for fertiliser, which is why nitrate reaches rivers and groundwater that never had it.",
+          },
+          {
+            heading: "Smog and acid, the two problems regulation fixed",
+            body: "Photochemical smog is made in sunlight, not in a chimney. Nitrogen oxides and volatile organic compounds react in the air to form ozone and a soup of irritants, and Arie Haagen-Smit worked out the mechanism in the 1950s by reproducing Los Angeles air in a laboratory. Acid rain is simpler: sulphur dioxide and nitrogen oxides dissolve in cloud droplets to make sulphuric and nitric acid, and the damage shows up in lakes and forests far from the source. The 1990 Acid Rain Program in the United States cut sulphur dioxide emissions with a cap-and-trade market, and the measured deposition fell, which is one of the few clean before-and-after results in the field.",
+          },
+          {
+            heading: "The ozone layer, and why the fix worked",
+            body: "Chlorofluorocarbons were ideal refrigerants: unreactive, non-toxic and cheap. That same inertness is why they rose into the stratosphere, where ultraviolet light breaks them apart and releases chlorine, and one chlorine atom can destroy thousands of ozone molecules in a chain reaction before it leaves. Mario Molina and Sherwood Rowland published that mechanism in 1974 and were attacked for it. The 1985 hole was the proof, and the 1987 Montreal Protocol phased the chemicals out. The layer is now recovering slowly, with the Antarctic hole expected to close around the middle of this century, and the 2016 Kigali amendment extended the treaty to the gases that replaced the CFCs.",
+          },
+          {
+            heading: "The one idea",
+            body: "An environmental problem is a chemical cycle being pushed faster than it can rebalance, and the fix is usually to stop pushing rather than to clean up afterwards.",
+          },
+          {
+            heading: "Worked example",
+            body: "Convert a concentration from parts per million, which is how the atmosphere is reported, into a mass per cubic metre, which is how a regulation is written. At 420 parts per million of carbon dioxide and a molar volume of about 24.45 litres at 25 degrees Celsius, the mass concentration is 420 multiplied by 44 grams per mole divided by 24.45 litres, which is about 756 milligrams per cubic metre. The same arithmetic on a trace pollutant at one part per billion gives a microgram per cubic metre, and that is the bridge between an atmospheric measurement and a legal limit.",
+          },
+          {
+            heading: "Common mistake",
+            body: "People say ozone is pollution, and mean both things at once. Stratospheric ozone is a shield that absorbs ultraviolet light; tropospheric ozone is an irritant made by sunlight acting on vehicle exhaust. Same molecule, opposite verdicts, and the confusion is why a headline saying ozone is increasing can be good news or bad. The second mistake is the dilution argument, which says a discharge is acceptable because the sea is large. A persistent substance accumulates wherever it is stable, which is why polychlorinated biphenyls were found in Arctic animals that had never been near a factory.",
+          },
+          {
+            heading: "Remember it",
+            body: "A cycle, a push, and a threshold. Three checks: (1) Why did the inertness of CFCs matter for the ozone layer? (2) What is the difference between stratospheric and tropospheric ozone? (3) Convert 100 parts per billion of a gas of molar mass 64 into milligrams per cubic metre.",
+          },
+          {
+            heading: "Go deeper",
+            body: "Read Molina and Rowland's 1974 paper, then read the Montreal Protocol itself, which is short and full of escape clauses that made agreement possible. Then read about the substances that replaced CFCs, the hydrofluorocarbons, which are harmless to ozone and powerful greenhouse gases, and the Kigali amendment that followed. For the unsolved end, read about PFAS: carbon-fluorine bonds are so strong that the compounds persist for decades, which is why they are called forever chemicals.",
+          },
+          {
+            heading: "Difficult words",
+            body: "Persistent means it does not break down in the environment, which is why a small discharge can become a global one. {{Half-life}} is the measure of how long that takes, and for some of these compounds it is measured in decades. Bioaccumulation means it concentrates in living tissue, so the animal at the top of a food chain carries more than the water it drank. {{Entropy}} is why a discharge spreads out from its source, and why spreading is not the same as being destroyed.",
+          },
+        ], connections: ["Non-metals cycle through the environment.", "Analytical chemistry is what makes a part per billion measurable.", "Industrial chemistry is the source of most of the substances concerned."], uncertainty: "How the climate system will respond to continued emissions is the central uncertainty, and it is a question of physics and chemistry together. How much of a legacy pollutant is stored in soil and sediment, waiting to move, is usually estimated rather than measured.", career: "Environmental regulation, water treatment, air quality monitoring and contaminated land assessment all run on these measurements.",
         sources: [
-          { label: "Wikipedia, \"Environmental chemistry\"", url: "https://en.wikipedia.org/wiki/Environmental_chemistry" },
-          { label: "EPA, air and water quality", url: "https://www.epa.gov" }
+          { label: "Wikipedia, \"Environmental chemistry\" (the cycles, pollutants and their measurement)", url: "https://en.wikipedia.org/wiki/Environmental_chemistry" },
+          { label: "Wikipedia, \"Ozone depletion\" (Molina and Rowland, and the chemistry of chlorine)", url: "https://en.wikipedia.org/wiki/Ozone_depletion" },
+          { label: "Wikipedia, \"Montreal Protocol\" (1987, and the Kigali amendment)", url: "https://en.wikipedia.org/wiki/Montreal_Protocol" }
         ]
       }
     ] },
     { id: "industrial-chemistry", title: "Industrial Chemistry", intro: "Chemistry at scale.", topics: [
-      { id: "industrial-chemistry", title: "Industrial Chemistry", kicker: "From laboratory reaction to factory process", minutes: 13,
-        story: "Industrial chemistry is the design and operation of chemical processes at scale. The challenges are not only making the reaction work but making it safe, efficient and economical, and disposing of the waste.",
+      { id: "industrial-chemistry", title: "Industrial Chemistry", kicker: "Half your nitrogen was made in a reactor", minutes: 16,
+        story: "Roughly half the nitrogen atoms in your body came out of a pressure vessel at about 450 degrees Celsius and 200 times atmospheric pressure, on an iron catalyst that costs almost nothing per tonne. Nitrogen from the air and hydrogen from natural gas, in the ratio the plants have used for a century. The reaction is energetically uphill at low pressure and destroys itself with heat at high pressure, and running it in the narrow window between those two facts is what feeds several billion people.",
         sections: [
-          { heading: "Flagship processes", body: "The Haber-Bosch process makes ammonia from nitrogen and hydrogen at high pressure and temperature with an iron catalyst, feeding half the world. The Contact process makes sulfuric acid. The Solvay process makes soda ash. These three underpin most of the chemical industry." },
-          { heading: "Scale-up", body: "A reaction that works in a flask may fail in a 100,000 litre reactor because of heat transfer, mixing and safety. Process engineers design reactors, heat exchangers and separation units. The economics often depend on energy and feedstock prices." },
-          { heading: "Catalysis", body: "Catalysts make reactions faster and more selective, and they are the heart of industrial chemistry. A good catalyst lasts years and is not consumed. Finding one is still partly empirical." },
-          { heading: "Waste and safety", body: "Green chemistry aims to reduce waste and hazard at the design stage. Process safety management prevents catastrophic releases. The Bhopal disaster in 1984 killed thousands and reshaped industrial safety regulation." }
-        ], connections: ["Thermodynamics and kinetics govern the processes.", "Catalysis is central.", "Environmental chemistry handles the waste."], uncertainty: "How to decarbonise the chemical industry, which relies on fossil feedstocks and high temperatures, is a major open problem.", career: "Chemical engineering, process design, and industrial safety.",
+          {
+            heading: "Three processes under everything",
+            body: "Ammonia comes from Haber-Bosch, which takes nitrogen from air and hydrogen from reforming natural gas over an iron catalyst promoted with potassium, at 400 to 500 degrees Celsius and 150 to 300 bar. Sulphuric acid comes from the Contact process: burn sulphur to sulphur dioxide, oxidise it to trioxide over a vanadium pentoxide catalyst, then absorb it in acid. Soda ash comes from the Solvay process, which passes ammonia and carbon dioxide through brine. Ammonia feeds fertiliser, sulphuric acid is the reagent behind phosphate fertiliser and metal processing, and soda ash goes into glass, soaps and detergents. Between them they are the reason modern chemical manufacture exists at all.",
+          },
+          {
+            heading: "Why scale changes the problem",
+            body: "A reaction that works in a flask can kill people in a thousand-cubic-metre reactor, and the reason is geometry. Heat generated by a reaction grows with volume, which scales as the cube of the vessel's size, while heat removed through its walls grows with surface area, which scales as the square. Double the reactor and the cooling capacity per unit of reaction volume halves. That is why stirred vessels, cooling coils, relief systems and the discipline of process safety exist, and why a runaway in a large vessel is not a slower version of a runaway in a small one.",
+          },
+          {
+            heading: "Bhopal, and what it changed",
+            body: "On the night of 2 December 1984, water entered a tank of methyl isocyanate at a pesticide plant in Bhopal, and the resulting reaction released a cloud over a crowded city. The immediate death toll was in the thousands and the injury toll in the hundreds of thousands. The components of the failure are taught to every chemical engineering student: a reaction whose heat is not removed, relief devices that could not cope, refrigeration that had been switched off to save money, instrumentation that did not alarm, staffing cut, and a community built against the fence. The lessons are the ordinary ones, which is why the disaster is still used as a case study rather than as history.",
+          },
+          {
+            heading: "The one idea",
+            body: "A working reaction is the easy part. The engineering question is whether it can be run in a big vessel without running away, and that is a question about heat, mixing and time.",
+          },
+          {
+            heading: "Worked example",
+            body: "A large ammonia plant makes about 1,000 tonnes a day, which is roughly 680 moles of ammonia per second. Each two moles of ammonia needs three of hydrogen, so the reactor consumes about 1,000 moles of hydrogen a second, which is about 2 kilograms of hydrogen, about 4 kilograms of methane once reforming is counted. That is why the plant is built next to a gas pipeline and why a gas price change moves the cost of fertiliser within a season, and it is the arithmetic behind every ammonia announcement: the process is cheap chemistry and expensive gas.",
+          },
+          {
+            heading: "Common mistake",
+            body: "People say a catalyst makes more product. It does not. A catalyst lowers the activation energy and so shortens the time to reach {{thermal-equilibrium}}, and it cannot move the equilibrium position itself. If a reaction is not favoured at a given pressure and temperature, the best catalyst in the world will give you the unfavourable amount faster. Haber-Bosch works because the equilibrium is favourable at high pressure, and the iron catalyst is what makes it happen in seconds instead of years.",
+          },
+          {
+            heading: "Remember it",
+            body: "Three processes, one geometry, one poison. Three checks: (1) Which process makes ammonia, and at what pressure? (2) Why does cooling get harder as a reactor gets bigger? (3) What can a catalyst change, and what can it not?",
+          },
+          {
+            heading: "Go deeper",
+            body: "Read about the Haber-Bosch process and then about Fritz Haber himself, who also led the development of chemical weapons, which is the uncomfortable part of the story that the fertiliser statistic tends to skip. Then read about green chemistry and atom economy, and notice how a process can be efficient at every step and still generate a mountain of salt. For the live question, read about ammonia as a hydrogen carrier and as a shipping fuel, where the same century-old reactor is being reconsidered as a way to move energy rather than nitrogen.",
+          },
+          {
+            heading: "Difficult words",
+            body: "{{Thermal-equilibrium}} is the balance point a reversible reaction reaches, where forward and reverse rates are equal. Atom economy is the fraction of the starting material's mass that ends up in the product you want. Process safety is the engineering discipline that treats a release as the design case rather than an accident.",
+          },
+        ], connections: ["Thermodynamics sets whether the equilibrium is favourable; kinetics sets how fast.", "Catalysis is where most industrial research money goes.", "Environmental chemistry is where the waste and the emissions end up."], uncertainty: "How to decarbonise the industry is unsolved. Ammonia and methanol can be made from green hydrogen, but the plants would need electricity at a scale and price that does not yet exist, and the high-temperature processes have few alternatives.", career: "Chemical engineering, process design, plant operation and process safety all sit between a laboratory and a tonne of product.",
         sources: [
-          { label: "Wikipedia, \"Chemical industry\"", url: "https://en.wikipedia.org/wiki/Chemical_industry" },
+          { label: "Wikipedia, \"Haber process\" (the catalyst, the pressure and the equilibrium)", url: "https://en.wikipedia.org/wiki/Haber_process" },
+          { label: "Wikipedia, \"Chemical industry\" (the processes and their scale)", url: "https://en.wikipedia.org/wiki/Chemical_industry" },
           { label: "OpenStax Chemistry 2e, 12.7 Catalysis", url: "https://openstax.org/books/chemistry-2e/pages/12-7-catalysis" }
         ]
       }

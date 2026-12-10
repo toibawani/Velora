@@ -18,22 +18,22 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Disciplines | 34 |
 | Atlas topics | 572 |
 | Topics that open a read | 173 (30%) |
-| Lessons | 138 (57 done to the bar) |
+| Lessons | 138 (60 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
-| Written but below the bar | 85 |
+| Written but below the bar | 82 |
 | Empty (no read) | 399 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 3 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 361 / 361 |
+| Inline glossary links, resolved / total | 368 / 368 |
 
 ## By field
 
 | Field | topics | lessons (done) | entries (done) | thin | empty | avg words | median | sourced | linked | sim/game |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Science | 188 | 95 (25) | 12 (9) | 73 | 81 | 464 | 412 | 107 | 51 | 8 |
+| Science | 188 | 95 (28) | 12 (9) | 70 | 81 | 482 | 419 | 107 | 54 | 8 |
 | Philosophy | 88 | 15 (4) | 11 (10) | 12 | 62 | 686 | 428 | 26 | 15 | 0 |
 | History | 78 | 7 (7) | 12 (12) | 0 | 59 | 736 | 320 | 19 | 19 | 0 |
 | Political Science | 71 | 7 (7) | 0 (0) | 0 | 64 | 774 | 773 | 7 | 7 | 0 |
@@ -76,7 +76,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Science / Biology | 43 | 9 (1) | 0 (0) | 8 | 34 | 616 | 629 | 9 | 1 | 0 |
 | Science / Computer Science | 19 | 0 (0) | 11 (8) | 3 | 8 | 377 | 387 | 11 | 8 | 0 |
 | Philosophy / Branches | 37 | 13 (4) | 10 (9) | 10 | 14 | 726 | 428 | 23 | 14 | 0 |
-| Science / Chemistry | 32 | 32 (4) | 0 (0) | 28 | 0 | 338 | 211 | 32 | 4 | 0 |
+| Science / Chemistry | 32 | 32 (7) | 0 (0) | 25 | 0 | 398 | 221 | 32 | 7 | 0 |
 | Science / Physics | 55 | 44 (10) | 1 (1) | 34 | 10 | 491 | 418 | 45 | 28 | 8 |
 
 ## Written topics
@@ -191,7 +191,7 @@ Every topic that opens a read, with its measured length. 173 rows.
 | Science / Chemistry | Electrochemistry | lesson | 537 | 5 | 3 | 0 | 2 | thin |
 | Science / Physics | Electromagnetic Induction | lesson | 418 | 1 | 3 | 1 | 2 | thin |
 | Science / Physics | Entropy | lesson | 394 | 1 | 4 | 1 | 1 | thin |
-| Science / Chemistry | Environmental Chemistry | lesson | 170 | 1 | 2 | 0 | 0 | thin |
+| Science / Chemistry | Environmental Chemistry | lesson | 858 | 7 | 3 | 2 | 4 | done |
 | Science / Chemistry | Enzymes | lesson | 180 | 1 | 2 | 0 | 3 | thin |
 | Science / Space Science | Exoplanets | lesson | 704 | 7 | 3 | 2 | 1 | done |
 | Science / Physics | Force | lesson | 559 | 5 | 3 | 1 | 1 | thin |
@@ -202,11 +202,11 @@ Every topic that opens a read, with its measured length. 173 rows.
 | Science / Physics | Heat | lesson | 437 | 1 | 3 | 2 | 0 | thin |
 | Science / Physics | Heat Engines | lesson | 436 | 1 | 3 | 1 | 1 | thin |
 | Science / Chemistry | Hydrocarbons | lesson | 233 | 1 | 2 | 0 | 0 | thin |
-| Science / Chemistry | Industrial Chemistry | lesson | 174 | 1 | 2 | 0 | 0 | thin |
+| Science / Chemistry | Industrial Chemistry | lesson | 809 | 7 | 3 | 2 | 1 | done |
 | Science / Physics | Interference | lesson | 412 | 2 | 3 | 0 | 0 | thin |
 | Science / Physics | Laws of Thermodynamics | lesson | 386 | 1 | 3 | 4 | 3 | thin |
 | Science / Physics | Lenses | lesson | 419 | 2 | 3 | 0 | 0 | thin |
-| Science / Chemistry | Lipids | lesson | 174 | 1 | 2 | 0 | 0 | thin |
+| Science / Chemistry | Lipids | lesson | 764 | 7 | 2 | 3 | 2 | done |
 | Science / Computer Science | Machine Learning | deep-read | 387 | 4 | 1 | 5 | 0 | done |
 | Science / Physics | Magnetism | lesson | 382 | 1 | 4 | 0 | 2 | thin |
 | Science / Chemistry | Materials Chemistry | lesson | 861 | 7 | 3 | 2 | 0 | done |
@@ -261,9 +261,6 @@ Every topic that opens a read, with its measured length. 173 rows.
 
 ## Thinnest written topics
 
-- Environmental Chemistry (Science / Chemistry): 170 words, 1 parts, 2 sources, 0 links
-- Industrial Chemistry (Science / Chemistry): 174 words, 1 parts, 2 sources, 0 links
-- Lipids (Science / Chemistry): 174 words, 1 parts, 2 sources, 0 links
 - Spectroscopy (Science / Chemistry): 176 words, 1 parts, 2 sources, 0 links
 - Carbohydrates (Science / Chemistry): 177 words, 1 parts, 2 sources, 0 links
 - DNA & RNA (Science / Chemistry): 179 words, 1 parts, 2 sources, 0 links
@@ -281,6 +278,9 @@ Every topic that opens a read, with its measured length. 173 rows.
 - Non-metals (Science / Chemistry): 218 words, 1 parts, 2 sources, 0 links
 - Functional Groups (Science / Chemistry): 220 words, 1 parts, 2 sources, 0 links
 - Periodic Table (Science / Chemistry): 221 words, 1 parts, 2 sources, 0 links
+- Polymers (Science / Chemistry): 225 words, 1 parts, 2 sources, 0 links
+- Existence (Philosophy / Branches): 228 words, 4 parts, 1 sources, 1 links
+- Hydrocarbons (Science / Chemistry): 233 words, 1 parts, 2 sources, 0 links
 
 ## Reads that name a dictionary term but link to no entry
 
