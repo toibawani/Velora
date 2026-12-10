@@ -3795,6 +3795,103 @@
           "audioUrl": null
         }
       ]
+    },
+    {
+      "id": "phrases",
+      "title": "Common phrases",
+      "description": "Short sentences to start a conversation.",
+      "items": [
+        {
+          "id": "wb-halet",
+          "kind": "phrase",
+          "target": "حالت چطوره؟",
+          "translit": "hālet chetore?",
+          "english": "How are you? (casual)",
+          "register": "spoken",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-khubam",
+          "kind": "phrase",
+          "target": "خوبم، ممنون",
+          "translit": "khūbam, mamnūn",
+          "english": "I'm fine, thanks",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-esm-shoma",
+          "kind": "phrase",
+          "target": "اسم شما چیه؟",
+          "translit": "esm-e shomā chiye?",
+          "english": "What is your name?",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-esm-man",
+          "kind": "phrase",
+          "target": "اسم من ... است",
+          "translit": "esm-e man ... ast",
+          "english": "My name is ...",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-koja",
+          "kind": "phrase",
+          "target": "... کجاست؟",
+          "translit": "... kojāst?",
+          "english": "Where is ...?",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-cheqadr",
+          "kind": "phrase",
+          "target": "چقدر است؟",
+          "translit": "cheqadr ast?",
+          "english": "How much is it?",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-nemifahmam",
+          "kind": "phrase",
+          "target": "نمی‌فهمم",
+          "translit": "nemifahmam",
+          "english": "I don't understand",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-takrar",
+          "kind": "phrase",
+          "target": "لطفاً تکرار کنید",
+          "translit": "lotfan takrār konid",
+          "english": "Please repeat",
+          "register": "formal",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-kheili",
+          "kind": "phrase",
+          "target": "خیلی ممنون",
+          "translit": "kheili mamnūn",
+          "english": "Thank you very much",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-dastshuyi",
+          "kind": "phrase",
+          "target": "ببخشید، دستشویی کجاست؟",
+          "translit": "bebakhshid, dastshūyi kojāst?",
+          "english": "Excuse me, where is the bathroom?",
+          "register": "both",
+          "audioUrl": null
+        }
+      ]
     }
   ]
 }
