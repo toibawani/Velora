@@ -25,7 +25,7 @@
           "cefr": "A0",
           "minutes": 5,
           "reviewed": false,
-          "canDo": "You can spot Persian words hiding in English.",
+          "canDo": "You can recognize Persian words inside English and say them with their Persian pronunciation.",
           "sourceNote": "Etymologies: Wikipedia 'List of English words of Persian origin'; Encyclopaedia Iranica.",
           "steps": [
             {
@@ -218,7 +218,11 @@
               ]
             }
           ],
-          "nodeLabel": "سلام"
+          "nodeLabel": "سلام",
+          "curiosity": {
+            "title": "Why Persian hides in English",
+            "story": "Persian travelled through trade, empire, and poetry. Words like bazaar, caravan, shawl, khaki, pajamas, paradise, checkmate, lemon, and spinach all came in through contact with Persian-speaking worlds. You already know them; now you can say them in Persian."
+          }
         },
         {
           "id": "spoken-and-written-persian",
@@ -389,7 +393,7 @@
           "cefr": "A0",
           "minutes": 7,
           "reviewed": false,
-          "canDo": "You can read and build simple words with ب پ ت ث.",
+          "canDo": "You can read and build simple words with ب پ ت ث, and tell ب from پ by their dots.",
           "sourceNote": "Script shapes are standard Persian alphabet forms.",
           "steps": [
             {
@@ -512,6 +516,39 @@
               "explanation": "بابا means dad; use it as a warm address."
             },
             {
+              "type": "pick",
+              "title": "Spot the letter",
+              "prompt": "Which letter makes the \"pa\" sound?",
+              "options": [
+                {
+                  "id": "b",
+                  "target": "ب",
+                  "translit": "b",
+                  "english": "b as in boat"
+                },
+                {
+                  "id": "p",
+                  "target": "پ",
+                  "translit": "p",
+                  "english": "p as in pen"
+                },
+                {
+                  "id": "t",
+                  "target": "ت",
+                  "translit": "t",
+                  "english": "t as in tea"
+                },
+                {
+                  "id": "s",
+                  "target": "ث",
+                  "translit": "s",
+                  "english": "s as in sun"
+                }
+              ],
+              "answerId": "p",
+              "explanation": "پ has one dot above the boat body and makes the \"p\" sound. ب (one dot below) is \"b\"."
+            },
+            {
               "type": "keepsake",
               "title": "Keep these",
               "text": "You can now read باب and بابا. They are yours.",
@@ -534,7 +571,11 @@
               ]
             }
           ],
-          "nodeLabel": "ب"
+          "nodeLabel": "ب",
+          "curiosity": {
+            "title": "Right to left, like a river",
+            "story": "Persian is written right to left. The letters ب پ ت ث share one boat-like body; only the dots change. Learning shapes in families lets you read real words within minutes."
+          }
         },
         {
           "id": "stubborn-letters-and-vowels",
@@ -726,7 +767,7 @@
           "cefr": "A1",
           "minutes": 7,
           "reviewed": false,
-          "canDo": "You can read short real Persian words.",
+          "canDo": "You can read short real Persian words, including ones with unwritten short vowels.",
           "sourceNote": "Common vocabulary; transliterations follow project convention.",
           "steps": [
             {
@@ -903,7 +944,11 @@
               ]
             }
           ],
-          "nodeLabel": "دوست"
+          "nodeLabel": "دوست",
+          "curiosity": {
+            "title": "Reading without all the vowels",
+            "story": "Persian writing shows long vowels but hides short ones. You infer them from context and memory. This is the main reading skill for new learners, and it gets easier with each word."
+          }
         }
       ],
       "nativeTitle": "صدا و خط"

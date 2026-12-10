@@ -480,6 +480,12 @@ export default function LanguageLesson() {
           </div>
         </header>
 
+        {lesson.curiosity ? (
+          <section className="lang-curiosity" style={{ marginBottom: 'var(--space-4)' }}>
+            <h2>{lesson.curiosity.title}</h2>
+            <p>{lesson.curiosity.story}</p>
+          </section>
+        ) : null}
         <nav className="lang-step-nav" aria-label="Lesson steps">
           <button type="button" className="lang-step-btn" onClick={() => setStepIndex((i) => Math.max(0, i - 1))} disabled={stepIndex === 0}>
             Previous
