@@ -3223,5 +3223,578 @@
         }
       ]
     }
+  ],
+  "wordBank": [
+    {
+      "id": "greetings",
+      "title": "Greetings and polite words",
+      "description": "Words you use every day to greet people and be polite.",
+      "items": [
+        {
+          "id": "wb-salam",
+          "kind": "phrase",
+          "target": "سلام",
+          "translit": "salām",
+          "english": "Hello / peace",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-sobh",
+          "kind": "phrase",
+          "target": "صبح بخیر",
+          "translit": "sobh bekheyr",
+          "english": "Good morning",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-shab",
+          "kind": "phrase",
+          "target": "شب بخیر",
+          "translit": "shab bekheyr",
+          "english": "Good night",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-khodahafez",
+          "kind": "phrase",
+          "target": "خداحافظ",
+          "translit": "khodā hāfez",
+          "english": "Goodbye",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-merci",
+          "kind": "phrase",
+          "target": "ممنون",
+          "translit": "mamnūn",
+          "english": "Thank you",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-lotfan",
+          "kind": "word",
+          "target": "لطفاً",
+          "translit": "lotfan",
+          "english": "Please",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-bebakhshid",
+          "kind": "phrase",
+          "target": "ببخشید",
+          "translit": "bebakhshid",
+          "english": "Excuse me / sorry",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-chetori",
+          "kind": "phrase",
+          "target": "چطوری؟",
+          "translit": "chetori?",
+          "english": "How are you? (casual)",
+          "register": "spoken",
+          "audioUrl": null
+        }
+      ]
+    },
+    {
+      "id": "essentials",
+      "title": "Everyday essentials",
+      "description": "Short answers and words you need in any conversation.",
+      "items": [
+        {
+          "id": "wb-bale",
+          "kind": "word",
+          "target": "بله",
+          "translit": "bale",
+          "english": "Yes",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-na",
+          "kind": "word",
+          "target": "نه",
+          "translit": "na",
+          "english": "No",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-man",
+          "kind": "word",
+          "target": "من",
+          "translit": "man",
+          "english": "I / me",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-to",
+          "kind": "word",
+          "target": "تو",
+          "translit": "to",
+          "english": "You (singular)",
+          "register": "spoken",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-shoma",
+          "kind": "word",
+          "target": "شما",
+          "translit": "shomā",
+          "english": "You (polite/plural)",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-in",
+          "kind": "word",
+          "target": "این",
+          "translit": "in",
+          "english": "This",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-an",
+          "kind": "word",
+          "target": "آن",
+          "translit": "ān",
+          "english": "That",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-chi",
+          "kind": "word",
+          "target": "چی",
+          "translit": "chi",
+          "english": "What",
+          "register": "spoken",
+          "audioUrl": null
+        }
+      ]
+    },
+    {
+      "id": "numbers",
+      "title": "Numbers",
+      "description": "Count from one to ten.",
+      "items": [
+        {
+          "id": "wb-yek",
+          "kind": "word",
+          "target": "یک",
+          "translit": "yek",
+          "english": "One",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-do",
+          "kind": "word",
+          "target": "دو",
+          "translit": "do",
+          "english": "Two",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-se",
+          "kind": "word",
+          "target": "سه",
+          "translit": "se",
+          "english": "Three",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-chahar",
+          "kind": "word",
+          "target": "چهار",
+          "translit": "chahār",
+          "english": "Four",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-panj",
+          "kind": "word",
+          "target": "پنج",
+          "translit": "panj",
+          "english": "Five",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-shesh",
+          "kind": "word",
+          "target": "شش",
+          "translit": "shesh",
+          "english": "Six",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-haft",
+          "kind": "word",
+          "target": "هفت",
+          "translit": "haft",
+          "english": "Seven",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-hasht",
+          "kind": "word",
+          "target": "هشت",
+          "translit": "hasht",
+          "english": "Eight",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-noh",
+          "kind": "word",
+          "target": "نه",
+          "translit": "noh",
+          "english": "Nine",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-dah",
+          "kind": "word",
+          "target": "ده",
+          "translit": "dah",
+          "english": "Ten",
+          "register": "both",
+          "audioUrl": null
+        }
+      ]
+    },
+    {
+      "id": "family",
+      "title": "Family",
+      "description": "Words for the people closest to you.",
+      "items": [
+        {
+          "id": "wb-madar",
+          "kind": "word",
+          "target": "مادر",
+          "translit": "mādar",
+          "english": "Mother",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-pedar",
+          "kind": "word",
+          "target": "پدر",
+          "translit": "pedar",
+          "english": "Father",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-khahar",
+          "kind": "word",
+          "target": "خواهر",
+          "translit": "khāhar",
+          "english": "Sister",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-baradar",
+          "kind": "word",
+          "target": "برادر",
+          "translit": "barādar",
+          "english": "Brother",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-farzand",
+          "kind": "word",
+          "target": "فرزند",
+          "translit": "farzand",
+          "english": "Child",
+          "register": "formal",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-bache",
+          "kind": "word",
+          "target": "بچه",
+          "translit": "bache",
+          "english": "Child (casual)",
+          "register": "spoken",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-khanevade",
+          "kind": "word",
+          "target": "خانواده",
+          "translit": "khānevāde",
+          "english": "Family",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-dost",
+          "kind": "word",
+          "target": "دوست",
+          "translit": "dūst",
+          "english": "Friend",
+          "register": "both",
+          "audioUrl": null
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Food and drink",
+      "description": "Common words for meals and daily life.",
+      "items": [
+        {
+          "id": "wb-ab",
+          "kind": "word",
+          "target": "آب",
+          "translit": "āb",
+          "english": "Water",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-chai",
+          "kind": "word",
+          "target": "چای",
+          "translit": "chāy",
+          "english": "Tea",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-ghaza",
+          "kind": "word",
+          "target": "غذا",
+          "translit": "ghazā",
+          "english": "Food / meal",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-nan",
+          "kind": "word",
+          "target": "نان",
+          "translit": "nān",
+          "english": "Bread",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-berenj",
+          "kind": "word",
+          "target": "برنج",
+          "translit": "berenj",
+          "english": "Rice",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-sib",
+          "kind": "word",
+          "target": "سیب",
+          "translit": "sib",
+          "english": "Apple",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-gosht",
+          "kind": "word",
+          "target": "گوشت",
+          "translit": "gūsht",
+          "english": "Meat",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-shirini",
+          "kind": "word",
+          "target": "شیرینی",
+          "translit": "shirini",
+          "english": "Sweets / pastry",
+          "register": "both",
+          "audioUrl": null
+        }
+      ]
+    },
+    {
+      "id": "directions",
+      "title": "Directions and places",
+      "description": "Words to find your way around.",
+      "items": [
+        {
+          "id": "wb-rast",
+          "kind": "word",
+          "target": "راست",
+          "translit": "rāst",
+          "english": "Right",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-chap",
+          "kind": "word",
+          "target": "چپ",
+          "translit": "chap",
+          "english": "Left",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-bala",
+          "kind": "word",
+          "target": "بالا",
+          "translit": "bālā",
+          "english": "Up",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-paeen",
+          "kind": "word",
+          "target": "پایین",
+          "translit": "pāyin",
+          "english": "Down",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-khiaban",
+          "kind": "word",
+          "target": "خیابان",
+          "translit": "khiyābān",
+          "english": "Street",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-bazar",
+          "kind": "word",
+          "target": "بازار",
+          "translit": "bāzār",
+          "english": "Market / bazaar",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-khane",
+          "kind": "word",
+          "target": "خانه",
+          "translit": "khāne",
+          "english": "Home / house",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-mahal",
+          "kind": "word",
+          "target": "محله",
+          "translit": "mahalle",
+          "english": "Neighborhood",
+          "register": "both",
+          "audioUrl": null
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "title": "Time",
+      "description": "Words to talk about when things happen.",
+      "items": [
+        {
+          "id": "wb-emruz",
+          "kind": "word",
+          "target": "امروز",
+          "translit": "emrūz",
+          "english": "Today",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-farda",
+          "kind": "word",
+          "target": "فردا",
+          "translit": "fardā",
+          "english": "Tomorrow",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-diroz",
+          "kind": "word",
+          "target": "دیروز",
+          "translit": "dirūz",
+          "english": "Yesterday",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-hala",
+          "kind": "word",
+          "target": "حالا",
+          "translit": "hālā",
+          "english": "Now",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-bad",
+          "kind": "word",
+          "target": "بعد",
+          "translit": "ba'd",
+          "english": "Later / after",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-zud",
+          "kind": "word",
+          "target": "زود",
+          "translit": "zūd",
+          "english": "Soon / early",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-saat",
+          "kind": "word",
+          "target": "ساعت",
+          "translit": "sā'at",
+          "english": "Hour / clock",
+          "register": "both",
+          "audioUrl": null
+        },
+        {
+          "id": "wb-ruz",
+          "kind": "word",
+          "target": "روز",
+          "translit": "rūz",
+          "english": "Day",
+          "register": "both",
+          "audioUrl": null
+        }
+      ]
+    }
   ]
 }

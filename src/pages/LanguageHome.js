@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
 import ListRow from '../components/ListRow';
 import { findLanguage } from '../languages/registry';
-import { isLessonComplete, inferLevel } from '../languages/progress';
+import { isLessonComplete, inferLevel, loadLanguageProgress } from '../languages/progress';
 import { speechSupported, availableVoice } from '../languages/audio';
 import '../styles/Languages.css';
 
@@ -32,12 +32,23 @@ export default function LanguageHome() {
   }
 
   const level = inferLevel(langId, pack || { units: [] });
+  const progress = loadLanguageProgress(langId);
+  const allLessons = (pack?.units || []).flatMap((unit) => unit.lessons || []);
+  const completedCount = allLessons.filter((lesson) => progress.completedLessons.includes(lesson.id)).length;
+  const nextLesson = allLessons.find((lesson) => !progress.completedLessons.includes(lesson.id));
+  const progressPercent = allLessons.length ? Math.round((completedCount / allLessons.length) * 100) : 0;
 
   return (
     <div className="ui-page" dir={lang.dir} lang={lang.isoCode}>
       <PageHeader title={`${lang.name} — ${lang.nativeName}`} description={lang.description} />
-      <section className="ui-section">
-        <p className="lang-level">Level: {level}</p>
+      <section className="ui-section lang-hero">
+        <div className="lang-level-row">
+          <span className="lang-level">Level: {level}</span>
+          <span className="lang-progress-text">{completedCount} of {allLessons.length} lessons complete</span>
+        </div>
+        <div className="lang-progress-bar" role="progressbar" aria-valuenow={progressPercent} aria-valuemin="0" aria-valuemax="100">
+          <span className="lang-progress-fill" style={{ width: `${progressPercent}%` }} />
+        </div>
         <p className="lang-review-note">
           Content not reviewed by a native speaker. All lessons are drafts.
         </p>
@@ -47,7 +58,18 @@ export default function LanguageHome() {
           </p>
         ) : null}
       </section>
-      <section className="ui-section">
+      {nextLesson ? (
+        <section className="ui-section lang-next">
+          <h2>Next step</h2>
+          <Link to={`/languages/${langId}/lesson/${nextLesson.id}`} className="lang-next-link">
+            {nextLesson.title} — {nextLesson.canDo}
+          </Link>
+        </section>
+      ) : null}
+      <section className="ui-section lang-quick-links">
+        <Link to={`/languages/${langId}/words`} className="lang-chip-btn">
+          Common words (word bank)
+        </Link>
         <Link to={`/languages/${langId}/partner`} className="lang-partner-link">
           Talk to your {lang.name} conversation partner
         </Link>

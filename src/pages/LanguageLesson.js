@@ -292,6 +292,11 @@ export default function LanguageLesson() {
   return (
     <div className="ui-page" dir={lang.dir} lang={lang.isoCode}>
       <PageHeader title={lesson.title} description={lesson.canDo} />
+      <nav className="lang-steps" aria-label="Lesson steps">
+        <span className="lang-step is-active">1. Learn words</span>
+        <span className="lang-step">2. Practice</span>
+        <span className="lang-step">3. Complete</span>
+      </nav>
       <section className="ui-section lang-lesson-meta">
         <span>{lesson.cefr}</span>
         <span>{lesson.minutes} min</span>
@@ -321,7 +326,7 @@ export default function LanguageLesson() {
       {lesson.culturalNote ? <p className="lang-note">{lesson.culturalNote}</p> : null}
 
       <section className="ui-section" aria-label="Vocabulary">
-        <h2>Words and phrases</h2>
+        <h2>1. Learn these words</h2>
         <ul className="lang-item-list">
           {lesson.items.map((item) => (
             <li key={item.id} className="lang-item">
@@ -363,7 +368,7 @@ export default function LanguageLesson() {
       </section>
 
       <section className="ui-section" aria-label="Exercises">
-        <h2>Practice</h2>
+        <h2>2. Practice</h2>
         {lesson.exercises.map((ex) => (
           <ExerciseCard key={ex.id} exercise={ex} lang={lang} />
         ))}

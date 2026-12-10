@@ -242,6 +242,13 @@ export const unitSchema = z.object({
   lessons: z.array(lessonSchema).min(1),
 });
 
+export const wordBankCategorySchema = z.object({
+  id: nonEmpty,
+  title: nonEmpty,
+  description: z.string().trim().optional(),
+  items: z.array(itemSchema).min(1),
+});
+
 export const languagePackSchema = z
   .object({
     id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
@@ -257,6 +264,7 @@ export const languagePackSchema = z
     comingSoonNote: z.string().trim().optional(),
     dialectSummary: z.string().trim().optional(),
     units: z.array(unitSchema),
+    wordBank: z.array(wordBankCategorySchema).optional().default([]),
   })
   .superRefine((pack, ctx) => {
     if (pack.status === 'coming_soon') {

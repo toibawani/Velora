@@ -181,3 +181,105 @@
     transition: none !important;
   }
 }
+/* Learning path and word bank UI */
+.lang-hero {
+  background: linear-gradient(135deg, var(--surface-1, #fafafa), var(--surface-2, #f2f2f2));
+  border: 1px solid var(--border, #ddd);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.lang-level-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.lang-progress-text {
+  color: var(--text-secondary, #555);
+  font-size: 0.9rem;
+}
+
+.lang-progress-bar {
+  height: 8px;
+  background: var(--surface-2, #e5e5e5);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0.5rem 0;
+}
+
+.lang-progress-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent, #2f6fed);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.lang-next {
+  border: 1px solid var(--border, #ddd);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.lang-next-link {
+  display: inline-block;
+  font-weight: 600;
+  color: var(--accent, #2f6fed);
+  text-decoration: none;
+}
+
+.lang-quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.lang-quick-links .lang-chip-btn,
+.lang-quick-links .lang-partner-link {
+  text-decoration: none;
+}
+
+.lang-steps {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 0.5rem 0 1rem;
+}
+
+.lang-step {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--border, #ccc);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: var(--text-secondary, #555);
+}
+
+.lang-step.is-active {
+  background: var(--accent, #2f6fed);
+  color: #fff;
+  border-color: var(--accent, #2f6fed);
+}
+
+.lang-word-category {
+  border: 1px solid var(--border, #eee);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+.lang-word-card {
+  background: var(--surface-1, #fafafa);
+  border: 1px solid var(--border, #eee);
+  border-radius: 8px;
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lang-progress-fill {
+    transition: none;
+  }
+}
