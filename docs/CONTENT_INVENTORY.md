@@ -37,7 +37,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Philosophy | 88 | 77 (77) | 11 (11) | 0 | 0 | 1406 | 1656 | 88 | 88 | 0 |
 | History | 78 | 66 (66) | 12 (12) | 0 | 0 | 1429 | 1653 | 78 | 78 | 0 |
 | Political Science | 71 | 71 (71) | 0 (0) | 0 | 0 | 1822 | 1939 | 71 | 71 | 0 |
-| Geography | 55 | 55 (55) | 0 (0) | 0 | 0 | 1466 | 1565 | 55 | 55 | 0 |
+| Geography | 55 | 55 (55) | 0 (0) | 0 | 0 | 1332 | 1406 | 55 | 55 | 0 |
 | Literature | 92 | 92 (92) | 0 (0) | 0 | 0 | 1632 | 1708 | 92 | 92 | 0 |
 
 ## By discipline (thinnest first)
@@ -46,18 +46,18 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | History / Prehistory | 6 | 6 (6) | 0 (0) | 0 | 0 | 1649 | 1653 | 6 | 6 | 0 |
 | History / Regional History | 6 | 6 (6) | 0 (0) | 0 | 0 | 1655 | 1653 | 6 | 6 | 0 |
-| Geography / Geospatial Science | 6 | 6 (6) | 0 (0) | 0 | 0 | 1572 | 1575 | 6 | 6 | 0 |
+| Geography / Geospatial Science | 6 | 6 (6) | 0 (0) | 0 | 0 | 1384 | 1382 | 6 | 6 | 0 |
 | History / Early Modern History | 7 | 2 (2) | 5 (5) | 0 | 0 | 547 | 302 | 7 | 7 | 0 |
 | Political Science / Comparative Politics | 7 | 7 (7) | 0 (0) | 0 | 0 | 1940 | 1939 | 7 | 7 | 0 |
 | Political Science / Public Administration & Policy | 8 | 8 (8) | 0 (0) | 0 | 0 | 1938 | 1939 | 8 | 8 | 0 |
-| Geography / Economic Geography | 8 | 8 (8) | 0 (0) | 0 | 0 | 1565 | 1565 | 8 | 8 | 0 |
-| Geography / Human Geography | 9 | 9 (9) | 0 (0) | 0 | 0 | 1482 | 1575 | 9 | 9 | 0 |
+| Geography / Economic Geography | 8 | 8 (8) | 0 (0) | 0 | 0 | 1406 | 1406 | 8 | 8 | 0 |
+| Geography / Human Geography | 9 | 9 (9) | 0 (0) | 0 | 0 | 1338 | 1406 | 9 | 9 | 0 |
 | History / Medieval History | 10 | 10 (10) | 0 (0) | 0 | 0 | 1654 | 1653 | 10 | 10 | 0 |
 | History / History Themes | 10 | 10 (10) | 0 (0) | 0 | 0 | 1656 | 1653 | 10 | 10 | 0 |
 | Political Science / Political Institutions | 10 | 10 (10) | 0 (0) | 0 | 0 | 1585 | 1930 | 10 | 10 | 0 |
 | History / Ancient History | 11 | 8 (8) | 3 (3) | 0 | 0 | 1290 | 1653 | 11 | 11 | 0 |
 | History / Modern History | 12 | 8 (8) | 4 (4) | 0 | 0 | 1196 | 1644 | 12 | 12 | 0 |
-| Geography / Regional Geography | 12 | 12 (12) | 0 (0) | 0 | 0 | 1573 | 1575 | 12 | 12 | 0 |
+| Geography / Regional Geography | 12 | 12 (12) | 0 (0) | 0 | 0 | 1403 | 1407 | 12 | 12 | 0 |
 | Literature / World Literature | 12 | 12 (12) | 0 (0) | 0 | 0 | 1709 | 1708 | 12 | 12 | 0 |
 | Literature / Indian Literature | 12 | 12 (12) | 0 (0) | 0 | 0 | 1708 | 1708 | 12 | 12 | 0 |
 | Political Science / International Relations | 13 | 13 (13) | 0 (0) | 0 | 0 | 1849 | 1939 | 13 | 13 | 0 |
@@ -69,7 +69,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Literature / Major Authors | 18 | 18 (18) | 0 (0) | 0 | 0 | 1653 | 1708 | 18 | 18 | 0 |
 | Science / Computer Science | 19 | 8 (8) | 11 (11) | 0 | 0 | 1020 | 402 | 19 | 19 | 0 |
 | Political Science / Political Theory | 19 | 19 (19) | 0 (0) | 0 | 0 | 1747 | 1930 | 19 | 19 | 0 |
-| Geography / Physical Geography | 20 | 20 (20) | 0 (0) | 0 | 0 | 1323 | 1565 | 20 | 20 | 0 |
+| Geography / Physical Geography | 20 | 20 (20) | 0 (0) | 0 | 0 | 1242 | 1437 | 20 | 20 | 0 |
 | Literature / Literary Forms | 22 | 22 (22) | 0 (0) | 0 | 0 | 1482 | 1699 | 22 | 22 | 0 |
 | Science / Space Science | 23 | 23 (23) | 0 (0) | 0 | 0 | 1549 | 1894 | 23 | 23 | 1 |
 | Philosophy / Philosophical Traditions | 25 | 24 (24) | 1 (1) | 0 | 0 | 1528 | 1656 | 25 | 25 | 0 |
@@ -85,61 +85,61 @@ Every topic that opens a read, with its measured length. 572 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
-| Geography / Regional Geography | Africa | lesson | 1565 | 8 | 2 | 2 | 0 | done |
-| Geography / Economic Geography | Agriculture | lesson | 1565 | 8 | 2 | 2 | 0 | done |
-| Geography / Regional Geography | Antarctica | lesson | 1565 | 8 | 2 | 2 | 0 | done |
-| Geography / Regional Geography | Asia | lesson | 1565 | 8 | 2 | 2 | 0 | done |
-| Geography / Physical Geography | Atmospheric Circulation | lesson | 1575 | 8 | 2 | 2 | 0 | done |
-| Geography / Regional Geography | Australia & Oceania | lesson | 1585 | 8 | 2 | 2 | 0 | done |
-| Geography / Physical Geography | Biodiversity | lesson | 1565 | 8 | 2 | 2 | 0 | done |
-| Geography / Physical Geography | Biomes | lesson | 1565 | 8 | 2 | 2 | 0 | done |
-| Geography / Geospatial Science | Cartography | lesson | 1565 | 8 | 2 | 2 | 0 | done |
-| Geography / Physical Geography | Caves | lesson | 1565 | 8 | 2 | 2 | 0 | done |
-| Geography / Regional Geography | Central Asia | lesson | 1575 | 8 | 2 | 2 | 0 | done |
-| Geography / Physical Geography | Climate | lesson | 1565 | 8 | 2 | 2 | 0 | done |
-| Geography / Physical Geography | Climate Change | lesson | 1575 | 8 | 2 | 2 | 0 | done |
-| Geography / Human Geography | Cultural Geography | lesson | 1575 | 8 | 2 | 2 | 0 | done |
-| Geography / Physical Geography | Currents | lesson | 1565 | 8 | 2 | 2 | 0 | done |
-| Geography / Human Geography | Economic Geography | lesson | 1575 | 8 | 2 | 2 | 0 | done |
-| Geography / Physical Geography | Ecosystems | lesson | 1565 | 8 | 2 | 2 | 0 | done |
-| Geography / Economic Geography | Energy | lesson | 1565 | 8 | 2 | 2 | 0 | done |
-| Geography / Regional Geography | Europe | lesson | 1565 | 8 | 2 | 2 | 0 | done |
-| Geography / Geospatial Science | Geographic Data Science | lesson | 1585 | 8 | 2 | 2 | 0 | done |
-| Geography / Geospatial Science | GIS | lesson | 1565 | 8 | 2 | 2 | 0 | done |
+| Geography / Regional Geography | Africa | lesson | 1398 | 8 | 2 | 2 | 0 | done |
+| Geography / Economic Geography | Agriculture | lesson | 1408 | 8 | 2 | 2 | 0 | done |
+| Geography / Regional Geography | Antarctica | lesson | 1414 | 8 | 2 | 2 | 0 | done |
+| Geography / Regional Geography | Asia | lesson | 1409 | 8 | 2 | 2 | 0 | done |
+| Geography / Physical Geography | Atmospheric Circulation | lesson | 1463 | 8 | 2 | 2 | 0 | done |
+| Geography / Regional Geography | Australia & Oceania | lesson | 1402 | 8 | 2 | 2 | 0 | done |
+| Geography / Physical Geography | Biodiversity | lesson | 1420 | 8 | 2 | 2 | 0 | done |
+| Geography / Physical Geography | Biomes | lesson | 1427 | 8 | 2 | 2 | 0 | done |
+| Geography / Geospatial Science | Cartography | lesson | 1396 | 8 | 2 | 2 | 0 | done |
+| Geography / Physical Geography | Caves | lesson | 1478 | 8 | 2 | 2 | 0 | done |
+| Geography / Regional Geography | Central Asia | lesson | 1387 | 8 | 2 | 2 | 1 | done |
+| Geography / Physical Geography | Climate | lesson | 1460 | 8 | 2 | 2 | 0 | done |
+| Geography / Physical Geography | Climate Change | lesson | 1465 | 8 | 2 | 2 | 2 | done |
+| Geography / Human Geography | Cultural Geography | lesson | 1402 | 8 | 2 | 2 | 1 | done |
+| Geography / Physical Geography | Currents | lesson | 1443 | 8 | 2 | 2 | 0 | done |
+| Geography / Human Geography | Economic Geography | lesson | 1401 | 8 | 2 | 2 | 0 | done |
+| Geography / Physical Geography | Ecosystems | lesson | 1418 | 8 | 2 | 2 | 1 | done |
+| Geography / Economic Geography | Energy | lesson | 1426 | 8 | 2 | 2 | 1 | done |
+| Geography / Regional Geography | Europe | lesson | 1409 | 8 | 2 | 2 | 1 | done |
+| Geography / Geospatial Science | Geographic Data Science | lesson | 1381 | 8 | 2 | 2 | 0 | done |
+| Geography / Geospatial Science | GIS | lesson | 1394 | 8 | 2 | 2 | 0 | done |
 | Geography / Physical Geography | Glaciers | lesson | 752 | 7 | 3 | 9 | 0 | done |
-| Geography / Geospatial Science | GPS | lesson | 1565 | 8 | 2 | 2 | 0 | done |
-| Geography / Physical Geography | Hydrology | lesson | 1565 | 8 | 2 | 2 | 0 | done |
-| Geography / Regional Geography | India | lesson | 1565 | 8 | 2 | 2 | 0 | done |
-| Geography / Economic Geography | Industry | lesson | 1565 | 8 | 2 | 2 | 0 | done |
-| Geography / Regional Geography | Jammu & Kashmir | lesson | 1585 | 8 | 2 | 2 | 0 | done |
-| Geography / Regional Geography | Middle East | lesson | 1575 | 8 | 2 | 2 | 0 | done |
-| Geography / Human Geography | Migration | lesson | 1565 | 8 | 2 | 2 | 0 | done |
-| Geography / Economic Geography | Mining | lesson | 1565 | 8 | 2 | 2 | 0 | done |
+| Geography / Geospatial Science | GPS | lesson | 1382 | 8 | 2 | 2 | 0 | done |
+| Geography / Physical Geography | Hydrology | lesson | 1437 | 8 | 2 | 2 | 0 | done |
+| Geography / Regional Geography | India | lesson | 1395 | 8 | 2 | 2 | 1 | done |
+| Geography / Economic Geography | Industry | lesson | 1401 | 8 | 2 | 2 | 1 | done |
+| Geography / Regional Geography | Jammu & Kashmir | lesson | 1407 | 8 | 2 | 2 | 0 | done |
+| Geography / Regional Geography | Middle East | lesson | 1409 | 8 | 2 | 2 | 0 | done |
+| Geography / Human Geography | Migration | lesson | 1408 | 8 | 2 | 2 | 0 | done |
+| Geography / Economic Geography | Mining | lesson | 1406 | 8 | 2 | 2 | 0 | done |
 | Geography / Physical Geography | Monsoons | lesson | 746 | 7 | 3 | 7 | 0 | done |
 | Geography / Physical Geography | Mountains | lesson | 807 | 7 | 3 | 10 | 0 | done |
-| Geography / Regional Geography | North America | lesson | 1575 | 8 | 2 | 2 | 0 | done |
-| Geography / Physical Geography | Oceans | lesson | 1565 | 8 | 2 | 2 | 0 | done |
-| Geography / Physical Geography | Plains | lesson | 1565 | 8 | 2 | 2 | 0 | done |
+| Geography / Regional Geography | North America | lesson | 1415 | 8 | 2 | 2 | 0 | done |
+| Geography / Physical Geography | Oceans | lesson | 1437 | 8 | 2 | 2 | 1 | done |
+| Geography / Physical Geography | Plains | lesson | 1529 | 8 | 2 | 2 | 1 | done |
 | Geography / Physical Geography | Plateaus | lesson | 730 | 7 | 3 | 8 | 0 | done |
-| Geography / Human Geography | Political Geography | lesson | 1575 | 8 | 2 | 2 | 0 | done |
-| Geography / Human Geography | Population Geography | lesson | 1575 | 8 | 2 | 2 | 0 | done |
-| Geography / Geospatial Science | Remote Sensing | lesson | 1575 | 8 | 2 | 2 | 0 | done |
-| Geography / Economic Geography | Resources | lesson | 1565 | 8 | 2 | 2 | 0 | done |
+| Geography / Human Geography | Political Geography | lesson | 1406 | 8 | 2 | 2 | 0 | done |
+| Geography / Human Geography | Population Geography | lesson | 1452 | 8 | 2 | 2 | 0 | done |
+| Geography / Geospatial Science | Remote Sensing | lesson | 1382 | 8 | 2 | 2 | 0 | done |
+| Geography / Economic Geography | Resources | lesson | 1388 | 8 | 2 | 2 | 0 | done |
 | Geography / Physical Geography | Rivers | lesson | 744 | 7 | 3 | 9 | 0 | done |
-| Geography / Human Geography | Rural Geography | lesson | 1575 | 8 | 2 | 2 | 0 | done |
-| Geography / Geospatial Science | Satellite Geography | lesson | 1575 | 8 | 2 | 2 | 0 | done |
-| Geography / Human Geography | Settlements | lesson | 1565 | 8 | 2 | 2 | 0 | done |
-| Geography / Human Geography | Social Geography | lesson | 1575 | 8 | 2 | 2 | 0 | done |
-| Geography / Physical Geography | Soil Geography | lesson | 1575 | 8 | 2 | 2 | 0 | done |
-| Geography / Regional Geography | South America | lesson | 1575 | 8 | 2 | 2 | 0 | done |
-| Geography / Regional Geography | South Asia | lesson | 1575 | 8 | 2 | 2 | 0 | done |
+| Geography / Human Geography | Rural Geography | lesson | 1393 | 8 | 2 | 2 | 0 | done |
+| Geography / Geospatial Science | Satellite Geography | lesson | 1369 | 8 | 2 | 2 | 0 | done |
+| Geography / Human Geography | Settlements | lesson | 1411 | 8 | 2 | 2 | 1 | done |
+| Geography / Human Geography | Social Geography | lesson | 1408 | 8 | 2 | 2 | 1 | done |
+| Geography / Physical Geography | Soil Geography | lesson | 1446 | 8 | 2 | 2 | 0 | done |
+| Geography / Regional Geography | South America | lesson | 1398 | 8 | 2 | 2 | 0 | done |
+| Geography / Regional Geography | South Asia | lesson | 1395 | 8 | 2 | 2 | 0 | done |
 | Geography / Physical Geography | Tides | lesson | 734 | 7 | 3 | 8 | 0 | done |
-| Geography / Economic Geography | Tourism | lesson | 1565 | 8 | 2 | 2 | 0 | done |
-| Geography / Economic Geography | Trade | lesson | 1565 | 8 | 2 | 2 | 0 | done |
-| Geography / Economic Geography | Transportation | lesson | 1565 | 8 | 2 | 2 | 0 | done |
+| Geography / Economic Geography | Tourism | lesson | 1394 | 8 | 2 | 2 | 0 | done |
+| Geography / Economic Geography | Trade | lesson | 1423 | 8 | 2 | 2 | 1 | done |
+| Geography / Economic Geography | Transportation | lesson | 1400 | 8 | 2 | 2 | 0 | done |
 | Geography / Human Geography | Urban Geography | lesson | 762 | 8 | 3 | 12 | 0 | done |
-| Geography / Physical Geography | Waves | lesson | 1565 | 8 | 2 | 2 | 0 | done |
-| Geography / Physical Geography | Weather | lesson | 1565 | 8 | 2 | 2 | 0 | done |
+| Geography / Physical Geography | Waves | lesson | 1443 | 8 | 2 | 2 | 0 | done |
+| Geography / Physical Geography | Weather | lesson | 1453 | 8 | 2 | 2 | 0 | done |
 | History / Medieval History | Abbasid Caliphate | lesson | 1653 | 8 | 2 | 2 | 0 | done |
 | History / Early Modern History | Age of Exploration | deep-read | 302 | 4 | 1 | 1 | 1 | done |
 | History / Modern History | American Revolution | lesson | 1653 | 8 | 2 | 2 | 0 | done |
