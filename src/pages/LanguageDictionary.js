@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import PageHeader from '../components/PageHeader';
 import { findLanguage } from '../languages/registry';
 import { speechSupported, availableVoice, speak } from '../languages/audio';
+import { saveWord } from '../languages/progress';
 import '../styles/Languages.css';
 
 function collect(pack) {
@@ -41,16 +41,28 @@ export default function LanguageDictionary() {
 
   return (
     <div className="ui-page" dir="ltr" lang={lang.isoCode}>
-      <PageHeader title="Dictionary" description="Search words in this language." />
+      <header className="lang-hero">
+        <p className="lang-hero-eyebrow">Dictionary</p>
+        <h1 className="lang-hero-title">{lang.name} dictionary</h1>
+        <p className="lang-hero-sentence">Search words in this language.</p>
+      </header>
+
       <p className="lang-back"><Link to={`/languages/${langId}`}>Back to path</Link></p>
-      <section className="ui-section">
+
+      <div className="lang-dict-search">
         <input
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search Persian, transliteration or English"
+          aria-label="Search dictionary"
         />
-      </section>
+      </div>
+
+      <p className="lang-progress-text" style={{ marginBottom: 'var(--space-4)' }}>
+        {q ? `${results.length} result${results.length === 1 ? '' : 's'}` : `Showing ${results.length} of ${items.length}`}
+      </p>
+
       <ul className="lang-item-list">
         {results.map((item, i) => (
           <li key={`${item.id}-${i}`} className="lang-item">
@@ -64,9 +76,23 @@ export default function LanguageDictionary() {
             </div>
             {item.translit ? <p className="lang-translit">{item.translit}</p> : null}
             <p className="lang-english">{item.english}</p>
+            {item.register && item.register !== 'both' ? (
+              <p className="lang-register">{item.register === 'spoken' ? 'Spoken' : 'Formal'}</p>
+            ) : null}
+            <div className="lang-row" style={{ marginTop: 'var(--space-2)' }}>
+              <button
+                type="button"
+                className="lang-chip-btn"
+                onClick={() => saveWord(langId, { word: item.target, translit: item.translit, meaning: item.english })}
+              >
+                Save to vocabulary
+              </button>
+            </div>
           </li>
         ))}
       </ul>
+
+      {results.length === 0 ? <p className="lang-quiet">No matches. Try another word.</p> : null}
     </div>
   );
 }

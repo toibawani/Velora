@@ -108,7 +108,7 @@ export const ROUTES = [
   { id: 'dictionary-term', name: 'Dictionary: entry', path: '/dictionary/momentum', pattern: '/dictionary/:termId', destination: 'dictionary' },
   { id: 'languages', name: 'Languages', path: '/languages', destination: 'languages' },
   { id: 'language-home', name: 'Language: home', path: '/languages/persian', pattern: '/languages/:langId', destination: 'languages' },
-  { id: 'language-lesson', name: 'Language: lesson', path: '/languages/persian/lesson/hook', pattern: '/languages/:langId/lesson/:lessonId', destination: 'languages' },
+  { id: 'language-lesson', name: 'Language: lesson', path: '/languages/persian/lesson/persian-words-you-know', pattern: '/languages/:langId/lesson/:lessonId', destination: 'languages' },
   { id: 'language-partner', name: 'Language: partner', path: '/languages/persian/partner', pattern: '/languages/:langId/partner', destination: 'languages' },
   { id: 'practice', name: 'Practice', path: '/practice', destination: 'practice' },
   { id: 'practice-game', name: 'Practice: game', path: '/practice/games/quiz', pattern: '/practice/games/:gameId', destination: 'practice' },

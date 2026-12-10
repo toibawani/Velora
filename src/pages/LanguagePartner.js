@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { z } from 'zod';
-import PageHeader from '../components/PageHeader';
 import { findLanguage } from '../languages/registry';
 import { loadLanguageProgress, inferLevel, recentCompletedLessons, saveWord } from '../languages/progress';
 import { streamLanguageReply, LanguageBotApiError } from '../languages/api';
@@ -11,10 +10,7 @@ import '../styles/Languages.css';
 const replySchema = z.object({
   reply: z.object({ target: z.string(), translit: z.string().default(''), english: z.string().default('') }),
   correction: z
-    .union([
-      z.null(),
-      z.object({ said: z.string(), better: z.string(), why: z.string() }),
-    ])
+    .union([z.null(), z.object({ said: z.string(), better: z.string(), why: z.string() })])
     .default(null),
   newWords: z.array(z.object({ word: z.string(), translit: z.string().default(''), meaning: z.string() })).default([]),
   suggestedReplies: z.array(z.string()).default([]),
@@ -29,16 +25,7 @@ function parseReply(text) {
   } catch {
     // fall through
   }
-  return {
-    reply: { target: text, translit: '', english: '' },
-    correction: null,
-    newWords: [],
-    suggestedReplies: [],
-  };
-}
-
-function showTranslitFor(mode) {
-  return mode !== 'hidden';
+  return { reply: { target: text, translit: '', english: '' }, correction: null, newWords: [], suggestedReplies: [] };
 }
 
 export default function LanguagePartner() {
@@ -50,7 +37,6 @@ export default function LanguagePartner() {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
   const [streaming, setStreaming] = useState(false);
-
   const [streamError, setStreamError] = useState(null);
   const abortRef = useRef(null);
   const threadRef = useRef(null);
@@ -74,7 +60,7 @@ export default function LanguagePartner() {
   }, [pack, langId, level]);
 
   const mode = progress.translitMode || 'always';
-  const showTranslit = showTranslitFor(mode);
+  const showTranslit = mode !== 'hidden';
   const showEnglish = progress.showEnglish !== false;
 
   const goals = useMemo(() => {
@@ -107,14 +93,7 @@ export default function LanguagePartner() {
     let acc = '';
 
     await streamLanguageReply(
-      {
-        language: lang.name,
-        level: inferredLevel || level,
-        message: content,
-        history,
-        goals,
-        idempotencyKey,
-      },
+      { language: lang.name, level: inferredLevel || level, message: content, history, goals, idempotencyKey },
       {
         signal: controller.signal,
         onDelta: (delta) => {
@@ -158,26 +137,39 @@ export default function LanguagePartner() {
     );
   };
 
-  const handleSuggested = (text) => {
-    send(text);
-  };
+  const handleSuggested = (text) => send(text);
 
   if (!lang) return <div className="ui-page"><p>Unknown language.</p></div>;
 
   return (
-    <div className="ui-page" dir="ltr" lang={lang.isoCode}>
-      <PageHeader title={`${lang.name} partner`} description={lang.partner?.tagline} />
-      <section className="ui-section">
-        <Link to={`/languages/${langId}`}>Back to path</Link>
-        <p className="lang-review-note">
-          Your partner is an AI, not a native speaker. It says so if asked.
-        </p>
-        <p className="lang-level">Level: {inferredLevel || level}</p>
-      </section>
+    <div className="lang-partner-shell" dir="ltr" lang={lang.isoCode}>
+      <header className="lang-partner-head">
+        <p className="lang-hero-eyebrow">{lang.partner?.nativeTitle || lang.name}</p>
+        <h1 className="lang-partner-title">{lang.partner?.name || `${lang.name} partner`}</h1>
+        <p className="lang-partner-tag">{lang.partner?.tagline}</p>
+        <div className="lang-partner-meta">
+          <span>Level <strong>{inferredLevel || level}</strong></span>
+          <span>Recent lessons: <strong>{goals}</strong></span>
+          <Link to={`/languages/${langId}`}>Back to path</Link>
+        </div>
+      </header>
+
+      <p className="lang-review-note">
+        Your partner is an AI, not a native speaker. It says so if asked.
+      </p>
 
       <section ref={threadRef} className="lang-chat-thread" aria-live="polite">
         {messages.length === 0 && (
-          <p className="lang-empty">Say salaam, or pick a topic. You are never stuck on a blank box.</p>
+          <div className="lang-empty">
+            Say salaam, or pick a topic. You are never stuck on a blank box.
+            <div className="lang-chips" style={{ justifyContent: 'center', marginTop: 'var(--space-4)' }}>
+              {['Hello, how are you?', 'Teach me a greeting', 'Let us talk about tea'].map((s) => (
+                <button key={s} type="button" className="lang-chip-btn" onClick={() => send(s)} disabled={streaming}>
+                  {s}
+                </button>
+              ))}
+            </div>
+          </div>
         )}
         {messages.map((m, i) => {
           const parsed = m.parsed;
@@ -197,7 +189,7 @@ export default function LanguagePartner() {
                   {showEnglish && parsed.reply.english ? <p className="lang-english">{parsed.reply.english}</p> : null}
                   {parsed.correction ? (
                     <div className="lang-correction">
-                      <p><strong>Said:</strong> {parsed.correction.said}</p>
+                      <p><strong>You said:</strong> {parsed.correction.said}</p>
                       <p><strong>Better:</strong> {parsed.correction.better}</p>
                       <p>{parsed.correction.why}</p>
                     </div>
@@ -207,13 +199,9 @@ export default function LanguagePartner() {
                       {parsed.newWords.map((w, j) => (
                         <div key={j} className="lang-newword">
                           <span dir="auto">{w.word}</span>
-                          {showTranslit && w.translit ? <span className="lang-translit"> ({w.translit})</span> : null}
-                          <span className="lang-english"> — {w.meaning}</span>
-                          <button
-                            type="button"
-                            className="lang-save-word"
-                            onClick={() => saveWord(langId, w)}
-                          >
+                          {showTranslit && w.translit ? <span className="lang-translit">({w.translit})</span> : null}
+                          <span className="lang-english">— {w.meaning}</span>
+                          <button type="button" className="lang-save-word" onClick={() => saveWord(langId, w)}>
                             Save
                           </button>
                         </div>
@@ -260,9 +248,14 @@ export default function LanguagePartner() {
         {speechSupported() && availableVoice(lang.speechLocale) && (
           <button
             type="button"
+            className="lang-audio-btn"
             onClick={() => {
-              const rec = getRecognition(lang.speechLocale);
-              if (!rec) return;
+              const Ctor = window.SpeechRecognition || window.webkitSpeechRecognition;
+              if (!Ctor) return;
+              const rec = new Ctor();
+              rec.lang = lang.speechLocale;
+              rec.interimResults = false;
+              rec.maxAlternatives = 1;
               rec.onresult = (event) => {
                 const transcript = event.results?.[0]?.[0]?.transcript;
                 if (transcript) setInput(transcript);
@@ -277,14 +270,4 @@ export default function LanguagePartner() {
       </form>
     </div>
   );
-}
-
-function getRecognition(locale) {
-  const Ctor = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!Ctor) return null;
-  const rec = new Ctor();
-  rec.lang = locale;
-  rec.interimResults = false;
-  rec.maxAlternatives = 1;
-  return rec;
 }

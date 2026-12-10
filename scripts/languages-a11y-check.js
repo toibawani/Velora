@@ -53,7 +53,7 @@ const check = (name, ok, detail = '') => {
   await fixture.installFixture(page, { mode: 'signed-in' });
   await page.setViewport({ width: 1280, height: 900 });
 
-  const routes = ['/languages', '/languages/persian', '/languages/persian/lesson/hook', '/languages/persian/partner'];
+  const routes = ['/languages', '/languages/persian', '/languages/persian/lesson/persian-words-you-know', '/languages/persian/partner'];
 
   // axe on every Languages page
   for (const route of routes) {
@@ -75,7 +75,7 @@ const check = (name, ok, detail = '') => {
   check('dir="rtl" present on Persian page', hasRtl);
 
   // direction isolation: target spans use dir
-  await page.goto(`${BASE}/languages/persian/lesson/hook`, { waitUntil: 'networkidle2' });
+  await page.goto(`${BASE}/languages/persian/lesson/persian-words-you-know`, { waitUntil: 'networkidle2' });
   const isolated = await page.evaluate(() => {
     const nodes = [...document.querySelectorAll('.lang-target')];
     return nodes.every((n) => n.hasAttribute('dir'));
@@ -83,7 +83,7 @@ const check = (name, ok, detail = '') => {
   check('Persian target spans have dir for isolation', isolated);
 
   // keyboard: tab through lesson and ensure no trap (focus moves)
-  await page.goto(`${BASE}/languages/persian/lesson/hook`, { waitUntil: 'networkidle2' });
+  await page.goto(`${BASE}/languages/persian/lesson/persian-words-you-know`, { waitUntil: 'networkidle2' });
   const focusMoves = await page.evaluate(async () => {
     const seen = new Set();
     for (let i = 0; i < 15; i += 1) {
