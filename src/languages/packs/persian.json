@@ -3159,6 +3159,42 @@
               "explanation": "Notice the pairing: کردن (kardan) expresses doing an action; شدن (shodan) expresses becoming or entering a state."
             },
             {
+              "type": "see",
+              "title": "Top light verbs",
+              "items": [
+                {
+                  "target": "کردن",
+                  "translit": "kardan",
+                  "english": "to do/make (most frequent)"
+                },
+                {
+                  "target": "شدن",
+                  "translit": "shodan",
+                  "english": "to become"
+                },
+                {
+                  "target": "داشتن",
+                  "translit": "dāshtan",
+                  "english": "to have"
+                },
+                {
+                  "target": "دادن",
+                  "translit": "dādan",
+                  "english": "to give"
+                },
+                {
+                  "target": "زدن",
+                  "translit": "zadan",
+                  "english": "to hit/strike"
+                },
+                {
+                  "target": "گرفتن",
+                  "translit": "gereftan",
+                  "english": "to take/get"
+                }
+              ]
+            },
+            {
               "type": "keepsake",
               "title": "Keep these",
               "text": "Form compound verbs with kardan and shodan and choose between intimate (to), polite (shomā), and respectful (īshūn) registers.",
@@ -4794,6 +4830,70 @@
               "explanation": "کوه به کوه نمی‌رسه، آدم به آدم می‌رسه is the beloved proverb for every surprise reunion."
             },
             {
+              "type": "see",
+              "title": "High-yield proverbs",
+              "items": [
+                {
+                  "target": "کار نیکو کردن از پر کردن است",
+                  "translit": "kār-e nikū kardan az por kardan ast",
+                  "english": "Do a job well; do not just finish it"
+                },
+                {
+                  "target": "با یک گل بهار نمی‌شود",
+                  "translit": "bā yek gol bahār nemī-shavad",
+                  "english": "One flower does not make spring"
+                },
+                {
+                  "target": "نابرده رنج گنج می‌سر نمی‌شود",
+                  "translit": "nāborde ranj ganj muyassar nemī-shavad",
+                  "english": "No pain, no gain"
+                },
+                {
+                  "target": "سنگ بزرگ علامت نزدن است",
+                  "translit": "sang-e bozorg alāmat-e nazadan ast",
+                  "english": "A big stone means it will not be thrown (idle boast)"
+                },
+                {
+                  "target": "از تو حرکت از خدا برکت",
+                  "translit": "az to harekat az khodā barakat",
+                  "english": "You move; God blesses"
+                },
+                {
+                  "target": "کوه به کوه نمی‌رسد، آدم به آدم می‌رسد",
+                  "translit": "kūh be kūh nemī-rasad, ādam be ādam mī-rasad",
+                  "english": "Mountains never meet; people do"
+                }
+              ]
+            },
+            {
+              "type": "match",
+              "title": "Match idiom to meaning",
+              "prompt": "Match Persian to English.",
+              "pairs": [
+                {
+                  "target": "دل به دریا زدن",
+                  "translit": "del be daryā zadan",
+                  "english": "to take the plunge"
+                },
+                {
+                  "target": "گوش به زنگ بودن",
+                  "translit": "gūsh be zang būdan",
+                  "english": "to be on alert"
+                },
+                {
+                  "target": "خون به جگر شدن",
+                  "translit": "khūn be jegar shodan",
+                  "english": "to be heartbroken"
+                },
+                {
+                  "target": "دست و پنجه نرم کردن",
+                  "translit": "dast o panje narm kardan",
+                  "english": "to struggle / wrestle"
+                }
+              ],
+              "explanation": "Idioms are chunks: learn them whole, then unpack."
+            },
+            {
               "type": "keepsake",
               "title": "Keep these",
               "text": "Use common Persian idioms and proverbs naturally in conversation.",
@@ -5000,6 +5100,70 @@
                 "nw6"
               ],
               "explanation": "برگزاری / آغاز شدن (bargozār shodan / āghāz shodan) are staples of news and academic Persian."
+            },
+            {
+              "type": "see",
+              "title": "News verbs",
+              "items": [
+                {
+                  "target": "اعلام کرد",
+                  "translit": "e'lām kard",
+                  "english": "announced (official)"
+                },
+                {
+                  "target": "تأکید کرد",
+                  "translit": "ta'kīd kard",
+                  "english": "stressed / insisted"
+                },
+                {
+                  "target": "هشدار داد",
+                  "translit": "hoshdār dād",
+                  "english": "warned"
+                },
+                {
+                  "target": "مدعی شد",
+                  "translit": "modda'i shod",
+                  "english": "claimed (distanced)"
+                },
+                {
+                  "target": "تکذیب کرد",
+                  "translit": "takzīb kard",
+                  "english": "denied / refuted"
+                },
+                {
+                  "target": "بازداشت شد",
+                  "translit": "bāzdāsht shod",
+                  "english": "was arrested"
+                }
+              ]
+            },
+            {
+              "type": "match",
+              "title": "Register pairs",
+              "prompt": "Match colloquial to formal.",
+              "pairs": [
+                {
+                  "target": "می‌گه",
+                  "translit": "mīge",
+                  "english": "formal: اعلام کرد / گفت"
+                },
+                {
+                  "target": "به خاطر اینکه",
+                  "translit": "be khāter-e inke",
+                  "english": "formal: به دلیل آنکه"
+                },
+                {
+                  "target": "خیلی",
+                  "translit": "kheyli",
+                  "english": "formal: بهشدت / چشمگیر"
+                },
+                {
+                  "target": "نمی‌خواد",
+                  "translit": "nemī-khād",
+                  "english": "formal: مخالفت خود را اعلام کرد"
+                }
+              ],
+              "explanation": "Same meaning, different register."
             },
             {
               "type": "keepsake",
@@ -5214,6 +5378,78 @@
               ],
               "answerId": "a",
               "explanation": "Шумо is شما (shomā), and чӣ хел means 'how/what kind'—putting Tajik right next to Tehran's حالتون چطوره!"
+            },
+            {
+              "type": "see",
+              "title": "Dari recognition rules",
+              "items": [
+                {
+                  "target": "شیر",
+                  "translit": "shēr / shīr",
+                  "english": "Dari keeps ē/ō distinct: milk vs lion"
+                },
+                {
+                  "target": "روز",
+                  "translit": "rōz (Dari) vs rūz (Iranian)",
+                  "english": "long ō preserved"
+                },
+                {
+                  "target": "می‌رود",
+                  "translit": "mē-ravad (Dari)",
+                  "english": "mē- prefix"
+                },
+                {
+                  "target": "می‌کند",
+                  "translit": "mē-kona (Dari 3sg)",
+                  "english": "-a ending"
+                },
+                {
+                  "target": "و → w (وای، پیوند، گاو)",
+                  "translit": "w",
+                  "english": "w in all positions"
+                },
+                {
+                  "target": "هفت",
+                  "translit": "aft",
+                  "english": "h deletion (هفت -> aft)"
+                }
+              ]
+            },
+            {
+              "type": "see",
+              "title": "Tajik recognition rules",
+              "items": [
+                {
+                  "target": "китоб",
+                  "translit": "kitob",
+                  "english": "Cyrillic: کتاب"
+                },
+                {
+                  "target": "хона",
+                  "translit": "khona",
+                  "english": "Cyrillic: خانه"
+                },
+                {
+                  "target": "-ҳо plural",
+                  "translit": "-ho",
+                  "english": "all nouns"
+                },
+                {
+                  "target": "-и ezafe (written)",
+                  "translit": "-i",
+                  "english": "ezafe written"
+                },
+                {
+                  "target": "истодан progressive",
+                  "translit": "istodan",
+                  "english": "Ман китоб хонда истодаам"
+                },
+                {
+                  "target": "ба = without",
+                  "translit": "ba",
+                  "english": "ба вай = بدون او"
+                }
+              ]
             },
             {
               "type": "keepsake",
