@@ -17,24 +17,24 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 6 |
 | Disciplines | 34 |
 | Atlas topics | 572 |
-| Topics that open a read | 181 (32%) |
-| Lessons | 146 (146 done to the bar) |
+| Topics that open a read | 243 (42%) |
+| Lessons | 208 (208 done to the bar) |
 | Concept entries | 35 (35 done to the bar) |
 | Written but below the bar | 0 |
-| Empty (no read) | 391 |
+| Empty (no read) | 329 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 3 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 566 / 569 |
+| Inline glossary links, resolved / total | 690 / 693 |
 
 ## By field
 
 | Field | topics | lessons (done) | entries (done) | thin | empty | avg words | median | sourced | linked | sim/game |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Science | 188 | 103 (103) | 12 (12) | 0 | 73 | 861 | 754 | 115 | 115 | 8 |
-| Philosophy | 88 | 15 (15) | 11 (11) | 0 | 62 | 801 | 702 | 26 | 26 | 0 |
+| Philosophy | 88 | 77 (77) | 11 (11) | 0 | 0 | 1168 | 1320 | 88 | 88 | 0 |
 | History | 78 | 7 (7) | 12 (12) | 0 | 59 | 736 | 320 | 19 | 19 | 0 |
 | Political Science | 71 | 7 (7) | 0 (0) | 0 | 64 | 774 | 773 | 7 | 7 | 0 |
 | Geography | 55 | 7 (7) | 0 (0) | 0 | 48 | 754 | 746 | 7 | 7 | 0 |
@@ -44,7 +44,6 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 | Discipline | topics | lessons (done) | entries (done) | thin | empty | avg words | median | sourced | linked | sim/game |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Philosophy / Major Philosophers | 26 | 0 (0) | 0 (0) | 0 | 26 | 0 | 0 | 0 | 0 | 0 |
 | History / Prehistory | 6 | 0 (0) | 0 (0) | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | History / Medieval History | 10 | 0 (0) | 0 (0) | 0 | 10 | 0 | 0 | 0 | 0 | 0 |
 | History / Regional History | 6 | 0 (0) | 0 (0) | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
@@ -63,7 +62,6 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Geography / Human Geography | 9 | 1 (1) | 0 (0) | 0 | 8 | 762 | 762 | 1 | 1 | 0 |
 | Literature / Literary Movements | 15 | 1 (1) | 0 (0) | 0 | 14 | 739 | 739 | 1 | 1 | 0 |
 | Literature / Major Authors | 18 | 1 (1) | 0 (0) | 0 | 17 | 758 | 758 | 1 | 1 | 0 |
-| Philosophy / Philosophical Traditions | 25 | 2 (2) | 1 (1) | 0 | 22 | 563 | 700 | 3 | 3 | 0 |
 | Political Science / Political Theory | 19 | 3 (3) | 0 (0) | 0 | 16 | 774 | 756 | 3 | 3 | 0 |
 | Political Science / Political Institutions | 10 | 3 (3) | 0 (0) | 0 | 7 | 775 | 790 | 3 | 3 | 0 |
 | Science / Earth & Environmental Science | 16 | 4 (4) | 0 (0) | 0 | 12 | 703 | 704 | 4 | 4 | 0 |
@@ -75,13 +73,15 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | History / Early Modern History | 7 | 2 (2) | 5 (5) | 0 | 0 | 547 | 302 | 7 | 7 | 0 |
 | Science / Biology | 43 | 9 (9) | 0 (0) | 0 | 34 | 721 | 715 | 9 | 9 | 0 |
 | Science / Computer Science | 19 | 0 (0) | 11 (11) | 0 | 8 | 378 | 388 | 11 | 11 | 0 |
-| Philosophy / Branches | 37 | 13 (13) | 10 (10) | 0 | 14 | 832 | 702 | 23 | 23 | 0 |
+| Philosophy / Philosophical Traditions | 25 | 24 (24) | 1 (1) | 0 | 0 | 1231 | 1320 | 25 | 25 | 0 |
+| Philosophy / Major Philosophers | 26 | 26 (26) | 0 (0) | 0 | 0 | 1321 | 1320 | 26 | 26 | 0 |
 | Science / Chemistry | 32 | 32 (32) | 0 (0) | 0 | 0 | 1157 | 957 | 32 | 32 | 0 |
+| Philosophy / Branches | 37 | 27 (27) | 10 (10) | 0 | 0 | 1017 | 723 | 37 | 37 | 0 |
 | Science / Physics | 55 | 52 (52) | 1 (1) | 0 | 2 | 836 | 754 | 53 | 53 | 8 |
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 181 rows.
+Every topic that opens a read, with its measured length. 243 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -118,32 +118,94 @@ Every topic that opens a read, with its measured length. 181 rows.
 | Literature / Literary Forms | Short Story | lesson | 726 | 7 | 3 | 4 | 0 | done |
 | Literature / Literary Forms | Sonnet | lesson | 779 | 7 | 3 | 8 | 0 | done |
 | Literature / Literary Forms | Tragedy | lesson | 724 | 8 | 3 | 8 | 0 | done |
+| Philosophy / Philosophical Traditions | Absurdism | lesson | 1320 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Aesthetics | lesson | 2436 | 9 | 6 | 6 | 1 | done |
 | Philosophy / Branches | Aesthetics | lesson | 2436 | 9 | 6 | 6 | 1 | done |
 | Philosophy / Branches | Aesthetics | lesson | 2436 | 9 | 6 | 6 | 1 | done |
+| Philosophy / Major Philosophers | Al-Ghazali | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Analytic Philosophy | lesson | 1325 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Ancient Greek Philosophy | lesson | 1330 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Branches | Applied Ethics | lesson | 1325 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Aristotle | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Aristotle | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Branches | Artificial Consciousness | lesson | 1325 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Augustine | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Avicenna | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Branches | Being | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Branches | Belief | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Buddhist Philosophy | lesson | 1325 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Camus | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Chinese Philosophy | lesson | 1325 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Confucianism | lesson | 1320 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Consciousness | deep-read | 367 | 4 | 1 | 3 | 1 | done |
 | Philosophy / Branches | Consequentialism | deep-read | 315 | 4 | 1 | 2 | 1 | done |
+| Philosophy / Philosophical Traditions | Continental Philosophy | lesson | 1325 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Descartes | lesson | 1320 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Determinism | deep-read | 302 | 4 | 1 | 1 | 1 | done |
+| Philosophy / Major Philosophers | Dostoevsky | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Empiricism | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Epictetus | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Epicureanism | lesson | 1320 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Epistemology | lesson | 718 | 7 | 4 | 3 | 1 | done |
+| Philosophy / Branches | Equality | lesson | 1320 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Ethics | lesson | 703 | 7 | 4 | 3 | 0 | done |
 | Philosophy / Branches | Ethics | lesson | 703 | 7 | 4 | 3 | 0 | done |
 | Philosophy / Branches | Existence | deep-read | 253 | 4 | 1 | 1 | 0 | done |
 | Philosophy / Philosophical Traditions | Existentialism | lesson | 700 | 7 | 3 | 2 | 0 | done |
+| Philosophy / Branches | Fallacies | lesson | 1320 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Free Will | deep-read | 441 | 4 | 1 | 5 | 0 | done |
+| Philosophy / Major Philosophers | Hannah Arendt | lesson | 1325 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Hegel | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Hindu Philosophy | lesson | 1325 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Hume | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Ibn Rushd | lesson | 1325 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Idealism | lesson | 1320 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Identity | deep-read | 473 | 4 | 1 | 1 | 0 | done |
+| Philosophy / Philosophical Traditions | Indian Philosophy | lesson | 1325 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Branches | Inductive Reasoning | lesson | 1325 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Islamic Philosophy | lesson | 1325 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Jain Philosophy | lesson | 1325 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Kant | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Kierkegaard | lesson | 1320 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Knowledge | deep-read | 348 | 4 | 1 | 3 | 1 | done |
+| Philosophy / Major Philosophers | Locke | lesson | 1320 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Logic | lesson | 703 | 7 | 3 | 2 | 0 | done |
 | Philosophy / Branches | Logic | lesson | 703 | 7 | 3 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Marcus Aurelius | lesson | 1325 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Marx | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Materialism | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Michel Foucault | lesson | 1325 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Morality | deep-read | 402 | 4 | 1 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Nietzsche | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Nihilism | lesson | 1320 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Philosophy of Language | lesson | 2014 | 9 | 7 | 6 | 0 | done |
+| Philosophy / Branches | Philosophy of Mathematics | lesson | 1330 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Philosophy of Mind | lesson | 723 | 7 | 3 | 3 | 3 | done |
+| Philosophy / Branches | Philosophy of Religion | lesson | 1330 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Philosophy of Science | lesson | 701 | 7 | 4 | 2 | 1 | done |
+| Philosophy / Philosophical Traditions | Plato | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Plato | lesson | 1320 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Political Philosophy | lesson | 702 | 7 | 3 | 3 | 3 | done |
 | Philosophy / Branches | Political Philosophy | lesson | 702 | 7 | 3 | 3 | 3 | done |
+| Philosophy / Philosophical Traditions | Pragmatism | lesson | 1320 | 8 | 2 | 2 | 1 | done |
+| Philosophy / Philosophical Traditions | Rationalism | lesson | 1320 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Reality | deep-read | 264 | 4 | 1 | 2 | 0 | done |
+| Philosophy / Branches | Reason | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Branches | Rights | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Sartre | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Seneca | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Simone de Beauvoir | lesson | 1330 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Branches | Skepticism | deep-read | 285 | 4 | 1 | 2 | 0 | done |
 | Philosophy / Philosophical Traditions | Skepticism | deep-read | 285 | 4 | 1 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Socrates | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Socrates | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Branches | Space | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Spinoza | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Branches | State | lesson | 1320 | 8 | 2 | 2 | 0 | done |
 | Philosophy / Philosophical Traditions | Stoicism | lesson | 703 | 7 | 3 | 2 | 1 | done |
+| Philosophy / Philosophical Traditions | Taoism | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Branches | Time | lesson | 1320 | 8 | 2 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Wittgenstein | lesson | 1320 | 8 | 2 | 2 | 0 | done |
 | Political Science / Political Institutions | Constitution | lesson | 790 | 7 | 3 | 10 | 3 | done |
 | Political Science / Political Theory | Democracy | lesson | 740 | 7 | 3 | 8 | 1 | done |
 | Political Science / International Relations | Diplomacy | lesson | 773 | 7 | 3 | 6 | 0 | done |
