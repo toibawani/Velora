@@ -114,4 +114,7 @@ Built as planned, with three deviations, all stated plainly:
 - **Read-story glosses whole lines, not single words.** The pack stores a line and its English, not per-word glosses, and inventing glosses would mean inventing Persian. Tapping a line shows its meaning; nothing is saved to Your words from a story.
 - **SmartRevision was not reused.** It schedules atlas lessons, not words, and has no answer loop. The word boxes live in `velora_language_tutor`, migrated from the old `velora_language_progress` once.
 
-Numbers from the final build: see the pull request description.
+Numbers from the final build: 331 steps across 22 lessons, 159 synthetic clips,
+main chunk 582 KB, CSS 207 KB. Scores before 1.7, after 2.8 (see
+`docs/LEARNER_AUDIT.md`). Not built: unit checkpoints, word-level story glosses,
+the reviewer page, recording, and the script skip test.

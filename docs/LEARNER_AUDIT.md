@@ -98,4 +98,61 @@ The next commits do these, in this order: real clips for all 159 words, a notice
 step that shows two or three words before they are tested, a spell exercise that
 makes the learner build a word from letters that include wrong ones, hand-built
 lessons 1 and 2, and grounded words for every other lesson so each teaches at
-least six. Scores after the pass are at the end of `docs/PERSIAN_TUTORIAL_PLAN.md`.
+least six.
+
+## After the pass
+
+Measured on the same build, same 390px browser, same script. All 22 lessons were
+driven twice again: once with correct answers, once with every third answer
+wrong.
+
+- All 22 lessons finished, both passes. No console error.
+- 159 of 159 words have a clip. 15 of 15 listening steps played a clip; 0 said
+  "No recording yet". The clip is synthetic and the UI says so on each hearing step.
+- Steps now: 43 notice, 122 spell, 26 tile-build, 9 type-in, 15 listen-pick, 41
+  read-pick, 20 teach, 5 letter-spot, 3 letter-join, 6 trace, 5 match-pairs, 3
+  scene. Production is 160 of 331 steps (48%) by the content gate's count; the
+  gate fails if any lesson is below one third or teaches fewer than six words.
+- Every lesson teaches at least six words; average is seven.
+
+Teacher score, same method as the table above:
+
+| Lesson | After | Was |
+| --- | --- | --- |
+| Guests in English | 4 | 3 |
+| Street and Page | 3 | 2 |
+| Boat Family | 3 | 2 |
+| Stubborn Seven | 3 | 2 |
+| Reading Real Words | 3 | 2 |
+| Tea, Names, Warm Greetings | 3 | 2 |
+| Numbers & Bazaar | 3 | 2 |
+| Directions & Taxi | 3 | 2 |
+| Taarof | 3 | 1 |
+| Verbs at the End | 3 | 2 |
+| Ezafe & Plurals | 3 | 2 |
+| Present, Past, Future | 3 | 2 |
+| Compound Verbs & Register | 3 | 2 |
+| Sangak Bakery | 2 | 1 |
+| Teahouse | 2 | 1 |
+| Train to Shiraz | 2 | 1 |
+| Ghazal | 2 | 1 |
+| Ruba'i & Masnavi | 2 | 1 |
+| Persian Meter | 2 | 1 |
+| Idioms | 3 | 2 |
+| Formal Prose | 3 | 2 |
+| Farsi, Dari & Tajik | 3 | 2 |
+
+Average **2.8 / 5**, up from 1.7.
+
+What is still weak, plainly:
+
+- **Stories and poems still gloss whole lines.** They now teach six words and ask
+  the learner to spell them, but the reading task is still "tap the line, read
+  the translation". Word-level glosses were not built in this pass.
+- **The clips are synthetic and unheard.** They are Piper's `fa_IR-amir-medium`
+  from a CC0 dataset. Short vowels, ezafe and colloquial forms are likely wrong
+  in places. `docs/AUDIO_SPOTCHECK.md` ranks the 159 by risk; nothing is approved.
+- **Type-in covers 9 steps in the last three units**, not every later lesson.
+- **No unit checkpoint** and no reviewer page yet, so a Persian speaker still
+  cannot sign off the strings from a phone.
+- **Trace is still self-checked**, and no story step saves a word to Your words.
