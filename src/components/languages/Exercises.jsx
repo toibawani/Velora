@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Fa, WordAudioButton } from './Fa';
-import { audioAvailable } from '../../languages/tutor/audio';
+import { canHear, isSynthetic } from '../../languages/tutor/audio';
 
 /**
  * One component per exercise type. Each is a controlled input: the component
@@ -37,17 +37,40 @@ export function Teach({ step, showTranslit = 'always' }) {
   );
 }
 
+/* ---------------- notice ---------------- */
+
+export function Notice({ step, showTranslit = 'always' }) {
+  return (
+    <div className="lt-exercise lt-notice">
+      <Prompt>{step.prompt}</Prompt>
+      <ul className="lt-notice-words">
+        {step.words.map((word) => (
+          <li key={`${word.target}-${word.english}`} className="lt-notice-word">
+            <Fa className="lt-big">{word.target}</Fa>
+            <WordAudioButton word={word} label="Hear" />
+            {showTranslit !== 'hidden' && word.translit ? <span className="lt-translit">{word.translit}</span> : null}
+            <span className="lt-meaning">{word.english}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="lt-why">{step.why}</p>
+    </div>
+  );
+}
+
 /* ---------------- listen-pick ---------------- */
 
 export function ListenPick({ step, value, onChange, locked, result, showTranslit }) {
   const [played, setPlayed] = useState(false);
-  const canHear = audioAvailable();
+  const heard = canHear(step.wordId);
+  const synthetic = isSynthetic(step.wordId);
   return (
     <div className="lt-exercise">
-      <Prompt>{canHear ? step.prompt : 'No recording yet. Read the word, then pick its meaning.'}</Prompt>
-      {canHear ? null : <Fa className="lt-big">{step.audioText}</Fa>}
+      <Prompt>{heard ? step.prompt : 'No recording yet. Read the word, then pick its meaning.'}</Prompt>
+      {heard ? null : <Fa className="lt-big">{step.audioText}</Fa>}
       <div className="lt-hear-row">
         <WordAudioButton word={{ id: step.wordId, target: step.audioText }} label="Play" />
+        {synthetic ? <span className="lt-synthetic">Synthetic voice</span> : null}
         {showTranslit !== 'hidden' && played && step.audioTranslit ? (
           <span className="lt-translit">{step.audioTranslit}</span>
         ) : null}
@@ -285,6 +308,98 @@ export function LetterJoin({ step, value, onChange, locked }) {
   );
 }
 
+/* ---------------- spell ---------------- */
+
+export function Spell({ step, value, onChange, locked, showTranslit }) {
+  const selected = value || [];
+  const [hint, setHint] = useState(false);
+  const remaining = step.tiles.filter((tile) => !selected.includes(tile.id));
+  const built = selected.map((id) => (step.tiles.find((tile) => tile.id === id) || {}).char).filter(Boolean).join('');
+  return (
+    <div className="lt-exercise">
+      <Prompt>{step.prompt}</Prompt>
+      <p className="lt-meaning">{step.english}</p>
+      <div className="lt-joined is-spell" aria-live="polite">
+        {built ? <Fa className="lt-big">{built}</Fa> : <span className="lt-placeholder">Tap the letters in order.</span>}
+      </div>
+      <div className="lt-tiles is-fa">
+        {remaining.map((tile) => (
+          <button
+            key={tile.id}
+            type="button"
+            className="lt-tile"
+            onClick={() => !locked && onChange([...selected, tile.id])}
+            disabled={locked}
+            aria-label={`Letter ${tile.char}`}
+          >
+            <Fa className="lt-letter-tile">{tile.char}</Fa>
+          </button>
+        ))}
+      </div>
+      <div className="lt-row">
+        {selected.length ? (
+          <>
+            <button type="button" className="lt-link" onClick={() => onChange(selected.slice(0, -1))} disabled={locked}>
+              Undo
+            </button>
+            <button type="button" className="lt-link" onClick={() => onChange([])} disabled={locked}>
+              Clear
+            </button>
+          </>
+        ) : (
+          <button type="button" className="lt-link" onClick={() => setHint(true)}>
+            {hint ? '' : 'A hint'}
+          </button>
+        )}
+        {hint && showTranslit !== 'hidden' && step.translit ? <span className="lt-translit">{step.translit}</span> : null}
+      </div>
+      <p className="lt-hint">These are separate letters. They join when they sit together.</p>
+    </div>
+  );
+}
+
+/* ---------------- type-in ---------------- */
+
+export function TypeIn({ step, value, onChange, locked }) {
+  const text = typeof value === 'string' ? value : '';
+  const type = (char) => {
+    if (locked) return;
+    onChange(`${text}${char}`);
+  };
+  return (
+    <div className="lt-exercise">
+      <Prompt>{step.prompt}</Prompt>
+      <p className="lt-meaning">{step.english}</p>
+      <div className="lt-typed">
+        <input
+          type="text"
+          lang="fa"
+          dir="rtl"
+          className="lt-typed-input fa"
+          value={text}
+          onChange={(event) => !locked && onChange(event.target.value)}
+          disabled={locked}
+          aria-label="Your answer in Persian"
+          autoComplete="off"
+          autoCorrect="off"
+          spellCheck={false}
+        />
+        <button type="button" className="lt-link" onClick={() => onChange(text.slice(0, -1))} disabled={locked || !text}>
+          Delete
+        </button>
+      </div>
+      <div className="lt-keys" role="group" aria-label="Persian letters">
+        {step.keyboard.map((char) => (
+          <button key={char} type="button" className="lt-key fa" lang="fa" onClick={() => type(char)} disabled={locked}>
+            {char}
+          </button>
+        ))}
+      </div>
+      <p className="lt-hint">Type with the keys here, or with a Persian keyboard.</p>
+    </div>
+  );
+}
+
 /* ---------------- letter-spot ---------------- */
 
 export function LetterSpot({ step, value, onChange, locked, result }) {
@@ -467,6 +582,7 @@ export function ReadStory({ step, value, onChange, locked, result, showTranslit 
 
 export const EXERCISES = {
   teach: Teach,
+  notice: Notice,
   'listen-pick': ListenPick,
   'read-pick': ReadPick,
   'match-pairs': MatchPairs,
@@ -474,6 +590,8 @@ export const EXERCISES = {
   'letter-spot': LetterSpot,
   scene: Scene,
   'letter-join': LetterJoin,
+  spell: Spell,
+  'type-in': TypeIn,
   trace: Trace,
   'read-story': ReadStory,
 };

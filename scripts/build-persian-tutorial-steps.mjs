@@ -100,13 +100,22 @@ function whyFor(lesson, word) {
 function makeOptions(answer, others, seed, lang = 'fa') {
   const pool = [answer, ...others].slice(0, 4);
   const shuffled = shuffle(pool, seed);
+  const targetOf = (entry) => (lang === 'fa' ? entry.target : entry.english || entry.target);
+  // Put the answer at a position that changes from step to step. The first
+  // version left it first half the time, which turned a quiz into a habit.
+  const at = hash(`${seed}-place`) % shuffled.length;
+  const answerAt = shuffled.findIndex((entry) => targetOf(entry) === targetOf(answer));
+  if (answerAt >= 0 && at !== answerAt) {
+    const [moved] = shuffled.splice(answerAt, 1);
+    shuffled.splice(at, 0, moved);
+  }
   const options = shuffled.map((entry, index) => ({
     id: `o${index + 1}`,
-    target: lang === 'fa' ? entry.target : entry.english || entry.target,
+    target: targetOf(entry),
     translit: lang === 'fa' ? entry.translit || '' : '',
     english: lang === 'fa' ? entry.english || '' : '',
   }));
-  const answerId = options.find((option) => option.target === (lang === 'fa' ? answer.target : answer.english || answer.target))?.id;
+  const answerId = options.find((option) => option.target === targetOf(answer))?.id;
   return { options, answerId: answerId || options[0].id };
 }
 
@@ -299,7 +308,16 @@ function build(lesson, lexicon, earlier, kind) {
         name: char,
       }));
       const pool = shuffle(letters, `${lesson.id}-lj-${index}`);
-      const answerIds = pieces.map((char) => pool.find((letter) => letter.char === char).id);
+      // A word can repeat a letter (ممنون has two م and two ن). Take each tile
+      // once, by position, or the same id answers for both and the word can
+      // never be assembled.
+      const taken = new Set();
+      const answerIds = pieces.map((char) => {
+        const letter = pool.find((item) => item.char === char && !taken.has(item.id));
+        if (!letter) throw new Error(`letter-join cannot spell ${word.target}`);
+        taken.add(letter.id);
+        return letter.id;
+      });
       return {
         type: 'letter-join',
         id: nextId('letter-join'),

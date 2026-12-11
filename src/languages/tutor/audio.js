@@ -4,21 +4,30 @@ import { speak, speechSupported } from '../audio';
 /**
  * Audio for Persian, honestly.
  *
- * Order: a recorded clip, then a real Persian system voice, then nothing. A
- * browser voice that is not Persian reads Persian as gibberish, and teaching a
- * wrong pronunciation is worse than saying "no audio yet".
+ * Order: a recorded or synthetic clip, then a real Persian system voice, then
+ * nothing. A browser voice that is not Persian reads Persian as gibberish, and
+ * teaching a wrong pronunciation is worse than saying "no audio yet".
+ *
+ * Clips are offline TTS (Piper, CC0 dataset) until a person records or approves
+ * them. The manifest says which, so the UI can say "synthetic voice" out loud.
  */
 
-const CLIPS = new Set(manifest.clips ? Object.keys(manifest.clips) : []);
+const CLIPS = manifest.clips || {};
+const CLIP_IDS = new Set(Object.keys(CLIPS));
 
 export function hasClip(wordId) {
-  return Boolean(wordId) && CLIPS.has(wordId);
+  return Boolean(wordId) && CLIP_IDS.has(wordId);
+}
+
+export function clipInfo(wordId) {
+  return hasClip(wordId) ? CLIPS[wordId] : null;
 }
 
 export function clipUrl(wordId) {
-  if (!hasClip(wordId)) return null;
+  const clip = clipInfo(wordId);
+  if (!clip) return null;
   const base = process.env.PUBLIC_URL || '';
-  return `${base}/audio/persian/${wordId}.mp3`;
+  return `${base}/${clip.file || `audio/persian/${wordId}.mp3`}`;
 }
 
 /** A voice whose lang actually starts with `fa`. No fallback, ever. */
@@ -32,8 +41,20 @@ export function persianVoice() {
   }
 }
 
+/** Can this particular word make a sound on this device? */
+export function canHear(wordId) {
+  return hasClip(wordId) || Boolean(persianVoice());
+}
+
+/** Any audio at all: drives the "No audio" summary, not a specific drill. */
 export function audioAvailable() {
-  return Boolean(persianVoice());
+  return CLIP_IDS.size > 0 || Boolean(persianVoice());
+}
+
+/** True when the clip that exists is a machine voice nobody has checked. */
+export function isSynthetic(wordId) {
+  const clip = clipInfo(wordId);
+  return Boolean(clip) && clip.status !== 'approved';
 }
 
 function playClip(url) {
@@ -72,7 +93,7 @@ export async function playWord(word, { locale = 'fa-IR' } = {}) {
 
   if (hasClip(id)) {
     const played = await playClip(clipUrl(id));
-    if (played) return { ok: true, source: 'clip' };
+    if (played) return { ok: true, source: 'clip', synthetic: isSynthetic(id) };
   }
   if (persianVoice()) {
     const result = speak(text, locale);
@@ -82,3 +103,4 @@ export async function playWord(word, { locale = 'fa-IR' } = {}) {
 }
 
 export const NO_AUDIO_MESSAGE = 'No recording yet, and this device has no Persian voice.';
+export const SYNTHETIC_NOTE = 'Synthetic voice. A person has not checked this recording.';

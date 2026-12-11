@@ -17,6 +17,8 @@ import {
 // flag from the audio module.
 jest.mock('../../languages/tutor/audio', () => ({
   audioAvailable: () => true,
+  canHear: () => true,
+  isSynthetic: () => false,
   playWord: jest.fn(),
   NO_AUDIO_MESSAGE: 'no audio',
 }));

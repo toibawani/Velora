@@ -34,6 +34,24 @@ export const teachStepSchema = z.object({
   why: whyField,
 });
 
+export const noticeSchema = z.object({
+  ...base,
+  type: z.literal('notice'),
+  prompt: nonEmpty,
+  words: z
+    .array(
+      z.object({
+        wordId: z.string().trim().optional(),
+        target: nonEmpty,
+        translit: z.string().trim().default(''),
+        english: nonEmpty,
+      })
+    )
+    .min(2)
+    .max(3),
+  why: z.string().trim().min(1),
+});
+
 export const listenPickSchema = z.object({
   ...base,
   type: z.literal('listen-pick'),
@@ -90,6 +108,38 @@ export const tileBuildSchema = z.object({
     .min(2)
     .max(9),
   answerIds: z.array(nonEmpty).min(2),
+  why: z.string().trim().min(1),
+});
+
+export const spellSchema = z.object({
+  ...base,
+  type: z.literal('spell'),
+  prompt: nonEmpty,
+  english: nonEmpty,
+  translit: z.string().trim().default(''),
+  audioText: z.string().trim().optional(),
+  tiles: z
+    .array(
+      z.object({
+        id: nonEmpty,
+        char: nonEmpty,
+      })
+    )
+    .min(3)
+    .max(14),
+  answerIds: z.array(nonEmpty).min(2),
+  why: z.string().trim().min(1),
+});
+
+export const typeInSchema = z.object({
+  ...base,
+  type: z.literal('type-in'),
+  prompt: nonEmpty,
+  english: nonEmpty,
+  translit: z.string().trim().default(''),
+  audioText: z.string().trim().optional(),
+  answer: nonEmpty,
+  keyboard: z.array(nonEmpty).min(4),
   why: z.string().trim().min(1),
 });
 
@@ -195,6 +245,7 @@ export const readStorySchema = z.object({
 
 export const stepSchema = z.discriminatedUnion('type', [
   teachStepSchema,
+  noticeSchema,
   listenPickSchema,
   readPickSchema,
   matchPairsSchema,
@@ -202,6 +253,8 @@ export const stepSchema = z.discriminatedUnion('type', [
   letterSpotSchema,
   sceneSchema,
   letterJoinSchema,
+  spellSchema,
+  typeInSchema,
   traceSchema,
   readStorySchema,
 ]);

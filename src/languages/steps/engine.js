@@ -1,4 +1,4 @@
-import { tilesMatch } from './normalize.js';
+import { tilesMatch, normalizePersianAnswer } from './normalize.js';
 
 /**
  * Checking an answer, and keeping a queue that returns mistakes.
@@ -16,6 +16,8 @@ export const GRADED_TYPES = new Set([
   'letter-spot',
   'scene',
   'letter-join',
+  'spell',
+  'type-in',
   'read-story',
 ]);
 
@@ -43,7 +45,10 @@ export function answerLabel(step) {
     }
     case 'match-pairs':
       return (step.pairs || []).map((pair) => pair.target).join(' · ');
-    case 'tile-build': {
+    case 'type-in':
+      return step.answer;
+    case 'tile-build':
+    case 'spell': {
       const tiles = step.tiles || [];
       return (step.answerIds || [])
         .map((id) => (tiles.find((tile) => tile.id === id) || {}).target || '')
@@ -70,8 +75,10 @@ export function checkStep(step, response) {
   if (!isGraded(step)) return { correct: true, answerText: answerLabel(step), why: step.why || '' };
 
   let correct = false;
-  if (step.type === 'tile-build' || step.type === 'letter-join') {
+  if (step.type === 'tile-build' || step.type === 'letter-join' || step.type === 'spell') {
     correct = tilesMatch(response, step.answerIds);
+  } else if (step.type === 'type-in') {
+    correct = normalizePersianAnswer(response) === normalizePersianAnswer(step.answer);
   } else if (step.type === 'match-pairs') {
     const matched = (response && response.matched) || {};
     correct =
