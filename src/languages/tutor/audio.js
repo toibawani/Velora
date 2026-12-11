@@ -59,7 +59,8 @@ export function clipInfo(wordId) {
 export function clipStatus(wordId) {
   const clip = clipInfo(wordId);
   if (!clip) return 'missing';
-  return clip.status === 'approved' ? 'approved' : 'synthetic';
+  if (clip.status === 'approved' || clip.status === 'human-recorded') return 'approved';
+  return 'synthetic';
 }
 
 export function canHear(wordId) {

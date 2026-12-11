@@ -166,6 +166,7 @@ export function Say({ step, value, onChange, locked }) {
       <p className="lt-kicker">Say it</p>
       <Prompt>{step.prompt}</Prompt>
       <p className="lt-meaning lt-say-meaning">{step.english}</p>
+      {step.why ? <p className="lt-why">{step.why}</p> : null}
       {revealed ? (
         <div className="lt-listen-word">
           <Fa className="lt-big">{step.target}</Fa>

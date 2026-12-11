@@ -48,6 +48,7 @@ export const saySchema = z.object({
   target: nonEmpty,
   translit: z.string().trim().default(''),
   english: nonEmpty,
+  why: z.string().trim().optional(),
 });
 
 export const understandSchema = z.object({

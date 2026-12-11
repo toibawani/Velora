@@ -237,6 +237,9 @@ export default function LanguageLesson() {
             Draft content, not yet checked by a native speaker.
             {audioAvailable() ? '' : ` ${NO_AUDIO_MESSAGE}`}
           </p>
+          <p className="lt-note">
+            Voice recordings are being added to this course. Read the transliteration and say the words aloud.
+          </p>
         </main>
       </div>
     );
@@ -346,7 +349,7 @@ export default function LanguageLesson() {
         </span>
       </header>
 
-      <main className="lt-main" ref={headingRef} tabIndex={-1}>
+      <main className="lt-main" ref={headingRef} tabIndex={-1} data-step-type={step?.type || ''}>
         {Component ? (
           <Component
             key={`${step.id}-${session.index}`}

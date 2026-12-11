@@ -168,7 +168,7 @@ for (const unit of pack.units) {
     };
     const sy = (i) => {
       const w = safePool[(i + 2) % safePool.length];
-      return { type: 'say', id: nextId('say'), wordId: wid(w), target: w.target, translit: w.translit || '', english: w.english, prompt: `Say this in Persian: ${w.english}` };
+      return { type: 'say', id: nextId('say'), wordId: wid(w), target: w.target, translit: w.translit || '', english: w.english, prompt: `Say this in Persian: ${w.english}`, why: whyFor(lesson, w) };
     };
     const un = (i) => {
       const w = safePool[(i + 1) % safePool.length];

@@ -41,7 +41,8 @@ for (const rec of recordings) {
   if (!id) continue;
   const base64 = rec.base64 || '';
   const buffer = Buffer.from(base64, 'base64');
-  const tmpIn = path.join(ROOT, `.tmp-${id}.webm`);
+  const ext = (rec.mimeType || '').includes('mp4') ? 'mp4' : 'webm';
+  const tmpIn = path.join(ROOT, `.tmp-${id}.${ext}`);
   fs.writeFileSync(tmpIn, buffer);
   const outPath = path.join(audioDir, `${id}.m4a`);
   if (!dryRun) {
@@ -57,6 +58,7 @@ for (const rec of recordings) {
     clips.clips[id].date = rec.recordedAt || new Date().toISOString().slice(0, 10);
     clips.clips[id].consent = Boolean(rec.consent);
     clips.clips[id].engine = 'human';
+    if (rec.checks?.wrongText && rec.correction) clips.clips[id].text = rec.correction;
   }
 
   // apply corrections / reviewed state per string
