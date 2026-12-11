@@ -82,6 +82,30 @@ Your words + warm-up → polish and gates. Each step: commit, push, run the gate
 - **Budget.** New CSS and exercise components grow the CSS chunk. Everything new is lazy-loaded per
   route; measure before and after with `npm run budget`.
 
+## Second pass: teaching first
+
+The first build passed its gates and taught too little. `docs/LEARNER_AUDIT.md`
+records the audit: average teacher score 1.7/5, 17 listening steps with no sound,
+stories translated line by line, and six lessons with no words of their own. This
+pass changes the teaching, not the shell:
+
+- **Notice, then produce.** A new `notice` step shows two or three words with
+  their transliteration and meaning. Every lesson now opens with one, then asks
+  for the words back: `spell` (loose letters, with wrong letters in the tray),
+  `tile-build`, `letter-join`, and `type-in` with an on-screen Persian keyboard
+  in the last three units.
+- **Six words per lesson, a third of steps produced.** A content gate fails the
+  build if a lesson teaches fewer than six words or asks for production in fewer
+  than a third of its steps. Words are drawn only from the lesson's own text.
+- **Lessons 1 and 2 are written by hand** around the pattern: notice, why,
+  recognise, produce, recall.
+- **Distractors share the answer's size and kind**, and every read-pick answer
+  position is spread; the first slot holds 18 of 67 answers, not 32.
+- **Letter-join can spell words with repeated letters** (ممنون, نان).
+- **Feedback names what was picked** and only promises a return when the step
+  really will come back. A "Flag this step" link copies one line for testers.
+- **Audio**: see `docs/AUDIO_SPOTCHECK.md` and `docs/AUDIO_TODO.md`.
+
 ## Outcome
 
 Built as planned, with three deviations, all stated plainly:

@@ -77,7 +77,9 @@
     "languages:audio": "node scripts/audio-manifest.js",
     "languages:content-lint": "node scripts/languages-content-lint.js",
     "languages:review-doc": "node scripts/persian-review-doc.mjs",
-    "languages:tutorial": "node scripts/build-persian-tutorial-steps.mjs"
+    "languages:tutorial": "node scripts/build-persian-tutorial-steps.mjs",
+    "languages:tts": "node scripts/tts-persian.mjs",
+    "languages:deepen": "node scripts/persian-deepen-lessons.mjs"
   },
   "jest": {
     "moduleNameMapper": {
