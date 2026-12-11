@@ -61,6 +61,7 @@ export default function LanguageLesson() {
   const [translit, setTranslitMode] = useState('always');
   const [sound, setSound] = useState(false);
   const [notYet, setNotYet] = useState(false);
+  const [flag, setFlag] = useState('');
   const continueRef = useRef(null);
   const headingRef = useRef(null);
 
@@ -182,6 +183,20 @@ export default function LanguageLesson() {
 
   const close = () => navigate(`/languages/${langId}`);
 
+  const flagStep = async () => {
+    if (!step) return;
+    const item =
+      step.target || step.audioText || step.targetWord || step.answer || step.question?.prompt || step.prompt || '';
+    const line = `lang=${langId} lesson=${lessonId} step=${step.id} type=${step.type} item=${item}`;
+    try {
+      await navigator.clipboard.writeText(line);
+      setFlag('Copied');
+    } catch {
+      setFlag('Select and copy: ' + line);
+    }
+    window.setTimeout(() => setFlag(''), 4000);
+  };
+
   if (phase === 'start') {
     const resumable = startAt > 0 && !loadState(langId).lessons?.[lessonId]?.done;
     return (
@@ -295,6 +310,11 @@ export default function LanguageLesson() {
     );
   }
 
+  const pickedOption =
+    !session.result?.correct && typeof value === 'string' && Array.isArray(step.options)
+      ? step.options.find((option) => option.id === value)
+      : null;
+  const willReturn = !session.result?.correct && !session.result?.revealed ? session.queue.includes(step.id) : false;
   const Component = EXERCISES[step.type];
   const graded = isGraded(step);
   const progress = sessionProgress(session);
@@ -341,6 +361,12 @@ export default function LanguageLesson() {
               <p className="lt-feedback-lead">
                 {session.result.correct ? 'That is right.' : session.result.revealed ? 'Here is the answer.' : 'Not this one.'}
               </p>
+              {!session.result.correct && pickedOption ? (
+                <p className="lt-feedback-picked">
+                  You chose {pickedOption.target}
+                  {pickedOption.english ? ` — ${pickedOption.english}` : ''}.
+                </p>
+              ) : null}
               {!session.result.correct && session.result.answerText ? (
                 <p className="lt-feedback-answer">
                   {session.result.answerText}
@@ -349,9 +375,13 @@ export default function LanguageLesson() {
               {session.result.why ? (
                 <p className="lt-feedback-why">
                   {session.result.why}
-                  {!session.result.correct ? ' It will come back once more before the end.' : ''}
+                  {willReturn ? ' It will come back once more before the end.' : ' That was its last turn in this lesson.'}
                 </p>
               ) : null}
+              <button type="button" className="lt-link lt-flag" onClick={flagStep}>
+                Flag this step
+              </button>
+              {flag ? <p className="lt-note lt-flag-note">{flag}</p> : null}
             </div>
           ) : null}
         </div>

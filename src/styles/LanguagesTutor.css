@@ -750,3 +750,122 @@
     transition: none !important;
   }
 }
+
+/* Notice, spell and type-in: the steps that ask for more than a tap. */
+
+.lt-notice-words {
+  list-style: none;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.lt-notice-word {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    'word audio meaning'
+    'translit translit meaning';
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.lt-notice-word .lt-big { grid-area: word; }
+.lt-notice-word .lt-audio,
+.lt-notice-word .lt-audio-off { grid-area: audio; justify-self: start; }
+.lt-notice-word .lt-translit { grid-area: translit; }
+.lt-notice-word .lt-meaning { grid-area: meaning; text-align: right; margin: 0; }
+
+.lt-why {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.lt-synthetic {
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  color: var(--text-secondary);
+}
+
+.lt-joined.is-spell {
+  justify-content: flex-end;
+  min-height: 92px;
+  padding: var(--space-2) 0;
+  border-bottom: 1px dashed var(--line-strong);
+}
+
+.lt-tile:nth-child(3n) { border-color: var(--line-strong); }
+
+.lt-typed {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-3) 0;
+}
+
+.lt-typed-input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line-strong);
+  background: var(--surface-1);
+  color: var(--text-primary);
+  font-size: 1.3rem;
+  line-height: 1.8;
+  border-radius: 2px;
+}
+
+.lt-typed-input:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+
+.lt-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.lt-key {
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--space-1);
+  border: 1px solid var(--line);
+  background: var(--surface-1);
+  color: var(--text-primary);
+  font-family: var(--font-persian);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.lt-key:hover { border-color: var(--accent-primary); }
+.lt-key:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+
+@media (max-width: 420px) {
+  .lt-notice-word { grid-template-columns: 1fr auto; grid-template-areas: 'word audio' 'translit meaning'; }
+  .lt-key { min-width: 40px; }
+}
+
+.lt-feedback-picked {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.lt-flag {
+  margin-top: var(--space-2);
+  font-size: var(--text-12);
+  color: var(--text-secondary);
+}
+
+.lt-flag-note {
+  margin: var(--space-1) 0 0;
+  word-break: break-word;
+}

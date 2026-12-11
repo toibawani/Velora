@@ -86,6 +86,44 @@ describe('queue', () => {
     expect(requeue(['a', 'b'], 'a', 3).queue).toEqual(['a', 'b']);
   });
 
+  it('checks a spelled word by tile order, including a repeated letter', () => {
+    const step = {
+      type: 'spell',
+      id: 'spell-1',
+      prompt: 'Spell “thanks”.',
+      english: 'thanks',
+      wordId: 'mamnun',
+      tiles: [
+        { id: 's1', char: 'م' },
+        { id: 's2', char: 'ن' },
+        { id: 's3', char: 'م' },
+        { id: 's4', char: 'ن' },
+        { id: 's5', char: 'و' },
+      ],
+      answerIds: ['s1', 's3', 's5', 's2', 's4'],
+      why: 'ممنون',
+    };
+    expect(checkStep(step, ['s1', 's3', 's5', 's2', 's4']).correct).toBe(true);
+    expect(checkStep(step, ['s1', 's3', 's5', 's4', 's2']).correct).toBe(false);
+    expect(checkStep(step, ['s1', 's3', 's5', 's2']).correct).toBe(false);
+  });
+
+  it('accepts an Arabic yeh and a missing half-space when the learner types', () => {
+    const step = {
+      type: 'type-in',
+      id: 'type-in-1',
+      prompt: 'Type the word for “house”.',
+      english: 'house',
+      translit: 'khāne',
+      answer: 'خانه',
+      keyboard: ['خ', 'ا', 'ن', 'ه'],
+      why: 'خانه',
+    };
+    expect(checkStep(step, 'خانه').correct).toBe(true);
+    expect(checkStep(step, ' خانه ').correct).toBe(true);
+    expect(checkStep(step, 'خان').correct).toBe(false);
+  });
+
   it('does not count one step twice in progress', () => {
     expect(lessonProgress(['a', 'b', 'c'], ['a', 'a'])).toBeCloseTo(1 / 3);
   });
