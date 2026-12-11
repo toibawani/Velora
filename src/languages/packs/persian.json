@@ -8422,43 +8422,23 @@
               "why": "Three more from the same lesson. Say them once, then keep going."
             },
             {
-              "type": "spell",
+              "type": "type-in",
               "id": "spell-1",
-              "prompt": "Spell “Hello / peace”.",
+              "prompt": "Type “Hello / peace”.",
               "english": "Hello / peace",
               "translit": "salām",
               "wordId": "wb-salam",
-              "tiles": [
-                {
-                  "id": "s1",
-                  "char": "و"
-                },
-                {
-                  "id": "s2",
-                  "char": "د"
-                },
-                {
-                  "id": "s3",
-                  "char": "س"
-                },
-                {
-                  "id": "s4",
-                  "char": "ل"
-                },
-                {
-                  "id": "s5",
-                  "char": "ا"
-                },
-                {
-                  "id": "s6",
-                  "char": "م"
-                }
-              ],
-              "answerIds": [
-                "s3",
-                "s4",
-                "s5",
-                "s6"
+              "answer": "سلام",
+              "keyboard": [
+                "ب",
+                "ت",
+                "ن",
+                "ر",
+                "د",
+                "س",
+                "ل",
+                "ا",
+                "م"
               ],
               "why": "سلام — salām. Two of these letters are not in the word."
             },
@@ -9038,48 +9018,24 @@
               "why": "Three more from the same lesson. Say them once, then keep going."
             },
             {
-              "type": "spell",
+              "type": "type-in",
               "id": "spell-1",
-              "prompt": "Spell “Please”.",
+              "prompt": "Type “Please”.",
               "english": "Please",
               "translit": "lotfan",
               "wordId": "wb-lotfan",
-              "tiles": [
-                {
-                  "id": "s1",
-                  "char": "و"
-                },
-                {
-                  "id": "s2",
-                  "char": "ا"
-                },
-                {
-                  "id": "s3",
-                  "char": "ف"
-                },
-                {
-                  "id": "s4",
-                  "char": "ط"
-                },
-                {
-                  "id": "s5",
-                  "char": "ل"
-                },
-                {
-                  "id": "s6",
-                  "char": "ً"
-                },
-                {
-                  "id": "s7",
-                  "char": "د"
-                }
-              ],
-              "answerIds": [
-                "s5",
-                "s4",
-                "s3",
-                "s2",
-                "s6"
+              "answer": "لطفاً",
+              "keyboard": [
+                "ب",
+                "ت",
+                "ن",
+                "م",
+                "ر",
+                "ل",
+                "ط",
+                "ف",
+                "ا",
+                "ً"
               ],
               "why": "لطفاً — lotfan. Two of these letters are not in the word."
             },
@@ -9635,48 +9591,22 @@
               "why": "Three more from the same lesson. Say them once, then keep going."
             },
             {
-              "type": "spell",
+              "type": "type-in",
               "id": "spell-1",
-              "prompt": "Spell “Thank you”.",
+              "prompt": "Type “Thank you”.",
               "english": "Thank you",
               "translit": "mamnūn",
               "wordId": "wb-merci",
-              "tiles": [
-                {
-                  "id": "s1",
-                  "char": "ر"
-                },
-                {
-                  "id": "s2",
-                  "char": "ن"
-                },
-                {
-                  "id": "s3",
-                  "char": "و"
-                },
-                {
-                  "id": "s4",
-                  "char": "م"
-                },
-                {
-                  "id": "s5",
-                  "char": "د"
-                },
-                {
-                  "id": "s6",
-                  "char": "م"
-                },
-                {
-                  "id": "s7",
-                  "char": "ن"
-                }
-              ],
-              "answerIds": [
-                "s4",
-                "s6",
-                "s2",
-                "s3",
-                "s7"
+              "answer": "ممنون",
+              "keyboard": [
+                "ا",
+                "ب",
+                "ت",
+                "ر",
+                "د",
+                "م",
+                "ن",
+                "و"
               ],
               "why": "ممنون — mamnūn. Two of these letters are not in the word."
             },
@@ -10254,38 +10184,22 @@
               "why": "Three more from the same lesson. Say them once, then keep going."
             },
             {
-              "type": "spell",
+              "type": "type-in",
               "id": "spell-1",
-              "prompt": "Spell “You (polite/plural)”.",
+              "prompt": "Type “You (polite/plural)”.",
               "english": "You (polite/plural)",
               "translit": "shomā",
               "wordId": "wb-shoma",
-              "tiles": [
-                {
-                  "id": "s1",
-                  "char": "ا"
-                },
-                {
-                  "id": "s2",
-                  "char": "و"
-                },
-                {
-                  "id": "s3",
-                  "char": "ر"
-                },
-                {
-                  "id": "s4",
-                  "char": "ش"
-                },
-                {
-                  "id": "s5",
-                  "char": "م"
-                }
-              ],
-              "answerIds": [
-                "s4",
-                "s5",
-                "s1"
+              "answer": "شما",
+              "keyboard": [
+                "ب",
+                "ت",
+                "ن",
+                "ر",
+                "د",
+                "ش",
+                "م",
+                "ا"
               ],
               "why": "شما — shomā. Two of these letters are not in the word."
             },
@@ -10843,48 +10757,24 @@
               "why": "Three more from the same lesson. Say them once, then keep going."
             },
             {
-              "type": "spell",
+              "type": "type-in",
               "id": "spell-1",
-              "prompt": "Spell “Please”.",
+              "prompt": "Type “Please”.",
               "english": "Please",
               "translit": "lotfan",
               "wordId": "wb-lotfan",
-              "tiles": [
-                {
-                  "id": "s1",
-                  "char": "ط"
-                },
-                {
-                  "id": "s2",
-                  "char": "د"
-                },
-                {
-                  "id": "s3",
-                  "char": "ا"
-                },
-                {
-                  "id": "s4",
-                  "char": "و"
-                },
-                {
-                  "id": "s5",
-                  "char": "ل"
-                },
-                {
-                  "id": "s6",
-                  "char": "ً"
-                },
-                {
-                  "id": "s7",
-                  "char": "ف"
-                }
-              ],
-              "answerIds": [
-                "s5",
-                "s1",
-                "s7",
-                "s3",
-                "s6"
+              "answer": "لطفاً",
+              "keyboard": [
+                "ب",
+                "ت",
+                "ن",
+                "م",
+                "ر",
+                "ل",
+                "ط",
+                "ف",
+                "ا",
+                "ً"
               ],
               "why": "لطفاً — lotfan. Two of these letters are not in the word."
             },
@@ -11482,43 +11372,23 @@
               "why": "Three more from the same lesson. Say them once, then keep going."
             },
             {
-              "type": "spell",
+              "type": "type-in",
               "id": "spell-1",
-              "prompt": "Spell “Hello / peace”.",
+              "prompt": "Type “Hello / peace”.",
               "english": "Hello / peace",
               "translit": "salām",
               "wordId": "wb-salam",
-              "tiles": [
-                {
-                  "id": "s1",
-                  "char": "س"
-                },
-                {
-                  "id": "s2",
-                  "char": "ل"
-                },
-                {
-                  "id": "s3",
-                  "char": "و"
-                },
-                {
-                  "id": "s4",
-                  "char": "د"
-                },
-                {
-                  "id": "s5",
-                  "char": "م"
-                },
-                {
-                  "id": "s6",
-                  "char": "ا"
-                }
-              ],
-              "answerIds": [
-                "s1",
-                "s2",
-                "s6",
-                "s5"
+              "answer": "سلام",
+              "keyboard": [
+                "ب",
+                "ت",
+                "ن",
+                "ر",
+                "د",
+                "س",
+                "ل",
+                "ا",
+                "م"
               ],
               "why": "سلام — salām. Two of these letters are not in the word."
             },
@@ -12215,43 +12085,23 @@
               "why": "Three more from the same lesson. Say them once, then keep going."
             },
             {
-              "type": "spell",
+              "type": "type-in",
               "id": "spell-1",
-              "prompt": "Spell “Hello / peace”.",
+              "prompt": "Type “Hello / peace”.",
               "english": "Hello / peace",
               "translit": "salām",
               "wordId": "wb-salam",
-              "tiles": [
-                {
-                  "id": "s1",
-                  "char": "س"
-                },
-                {
-                  "id": "s2",
-                  "char": "ا"
-                },
-                {
-                  "id": "s3",
-                  "char": "م"
-                },
-                {
-                  "id": "s4",
-                  "char": "د"
-                },
-                {
-                  "id": "s5",
-                  "char": "و"
-                },
-                {
-                  "id": "s6",
-                  "char": "ل"
-                }
-              ],
-              "answerIds": [
-                "s1",
-                "s6",
-                "s2",
-                "s3"
+              "answer": "سلام",
+              "keyboard": [
+                "ب",
+                "ت",
+                "ن",
+                "ر",
+                "د",
+                "س",
+                "ل",
+                "ا",
+                "م"
               ],
               "why": "سلام — salām. Two of these letters are not in the word."
             },
@@ -12863,43 +12713,23 @@
               "why": "Three more from the same lesson. Say them once, then keep going."
             },
             {
-              "type": "spell",
+              "type": "type-in",
               "id": "spell-1",
-              "prompt": "Spell “Gladly / right away / I'll see to it”.",
+              "prompt": "Type “Gladly / right away / I'll see to it”.",
               "english": "Gladly / right away / I'll see to it",
               "translit": "chashm!",
               "wordId": "chashm",
-              "tiles": [
-                {
-                  "id": "s1",
-                  "char": "ر"
-                },
-                {
-                  "id": "s2",
-                  "char": "و"
-                },
-                {
-                  "id": "s3",
-                  "char": "ش"
-                },
-                {
-                  "id": "s4",
-                  "char": "!"
-                },
-                {
-                  "id": "s5",
-                  "char": "م"
-                },
-                {
-                  "id": "s6",
-                  "char": "چ"
-                }
-              ],
-              "answerIds": [
-                "s6",
-                "s3",
-                "s5",
-                "s4"
+              "answer": "چشم!",
+              "keyboard": [
+                "ا",
+                "ب",
+                "ت",
+                "ن",
+                "ر",
+                "چ",
+                "ش",
+                "م",
+                "!"
               ],
               "why": "چشم! — chashm!. Two of these letters are not in the word."
             },
@@ -13418,43 +13248,23 @@
               "why": "Three more from the same lesson. Say them once, then keep going."
             },
             {
-              "type": "spell",
+              "type": "type-in",
               "id": "spell-1",
-              "prompt": "Spell “Hello / peace”.",
+              "prompt": "Type “Hello / peace”.",
               "english": "Hello / peace",
               "translit": "salām",
               "wordId": "wb-salam",
-              "tiles": [
-                {
-                  "id": "s1",
-                  "char": "ر"
-                },
-                {
-                  "id": "s2",
-                  "char": "س"
-                },
-                {
-                  "id": "s3",
-                  "char": "د"
-                },
-                {
-                  "id": "s4",
-                  "char": "ل"
-                },
-                {
-                  "id": "s5",
-                  "char": "ا"
-                },
-                {
-                  "id": "s6",
-                  "char": "م"
-                }
-              ],
-              "answerIds": [
-                "s2",
-                "s4",
-                "s5",
-                "s6"
+              "answer": "سلام",
+              "keyboard": [
+                "ب",
+                "ت",
+                "ن",
+                "ر",
+                "د",
+                "س",
+                "ل",
+                "ا",
+                "م"
               ],
               "why": "سلام — salām. Two of these letters are not in the word."
             },

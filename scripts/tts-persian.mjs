@@ -43,14 +43,19 @@ const force = args.includes('--force');
 const onlyAt = args.indexOf('--only');
 const only = onlyAt >= 0 ? args[onlyAt + 1] : null;
 
-if (!PIPER_BIN || !PIPER_MODEL) {
-  console.error('Set PIPER_BIN and PIPER_MODEL. See the comment at the top of this file.');
+if (!PIPER_MODEL || !fs.existsSync(PIPER_MODEL)) {
+  console.error('Set PIPER_MODEL to the fa_IR-amir-medium.onnx file. See the comment at the top of this file.');
   process.exit(1);
 }
-if (!fs.existsSync(PIPER_BIN) || !fs.existsSync(PIPER_MODEL)) {
-  console.error(`Piper or the voice is missing: ${PIPER_BIN} ${PIPER_MODEL}`);
+if (PIPER_BIN && !fs.existsSync(PIPER_BIN)) {
+  console.error(`PIPER_BIN is set but missing: ${PIPER_BIN}`);
   process.exit(1);
 }
+// Either a piper binary, or the pip package's module. The binary release for
+// macOS is missing its dylibs, so the pip wheel is the reliable route.
+const piperCommand = PIPER_BIN
+  ? { command: PIPER_BIN, args: ['--model', PIPER_MODEL, '--output_file', '{wav}', '--length_scale', '1.1'] }
+  : { command: 'python3', args: ['-m', 'piper', '-m', PIPER_MODEL, '-f', '{wav}', '--length-scale', '1.1'] };
 
 const { buildLexicon } = await import(pathToFileURL(path.join(ROOT, 'src/languages/steps/lexicon.js')).href);
 const pack = JSON.parse(fs.readFileSync(PACK, 'utf8'));
@@ -158,8 +163,8 @@ for (const word of lexicon) {
   const wav = path.join(AUDIO_DIR, `${word.id}.wav`);
   const m4a = path.join(AUDIO_DIR, `${word.id}.m4a`);
   const speak = spawnSync(
-    PIPER_BIN,
-    ['--model', PIPER_MODEL, '--output_file', wav, '--length_scale', '1.15', '--sentence_silence', '0.1'],
+    piperCommand.command,
+    piperCommand.args.map((arg) => (arg === '{wav}' ? wav : arg)),
     { input: `${word.target}\n`, encoding: 'buffer' }
   );
   if (speak.status !== 0 || !fs.existsSync(wav)) {

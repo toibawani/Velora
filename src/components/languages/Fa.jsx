@@ -1,5 +1,5 @@
 import React from 'react';
-import { playWord, audioAvailable, NO_AUDIO_MESSAGE } from '../../languages/tutor/audio';
+import { playWord, audioAvailable, canHear, NO_AUDIO_MESSAGE } from '../../languages/tutor/audio';
 
 /**
  * Persian text, always with its language and direction.
@@ -14,7 +14,8 @@ export function Fa({ children, className = '', block = false }) {
 }
 
 export function WordAudioButton({ word, label = 'Hear', className = '' }) {
-  const ready = audioAvailable();
+  const id = word?.id || word?.wordId;
+  const ready = id ? canHear(id) : audioAvailable();
   const onClick = (event) => {
     event.stopPropagation();
     playWord(word);
