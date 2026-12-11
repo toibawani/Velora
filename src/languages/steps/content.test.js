@@ -79,7 +79,7 @@ describe('Persian pack content', () => {
   });
 
   it('asks the learner to produce in at least a third of its steps', () => {
-    const production = new Set(['spell', 'tile-build', 'letter-join']);
+    const production = new Set(['spell', 'tile-build', 'letter-join', 'type-in']);
     lessons.forEach((lesson) => {
       const made = lesson.steps.filter((step) => production.has(step.type)).length;
       expect({ id: lesson.id, share: made / lesson.steps.length }).toEqual({

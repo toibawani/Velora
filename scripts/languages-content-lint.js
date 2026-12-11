@@ -50,6 +50,17 @@ async function main() {
       if (new Set(types).size < 3) fail(where, 'fewer than three step types');
 
       const teachCount = types.filter((type) => type === 'teach').length;
+      const productionTypes = new Set(['spell', 'tile-build', 'letter-join', 'type-in']);
+      const produced = types.filter((type) => productionTypes.has(type)).length;
+      if (produced / steps.length < 1 / 3) {
+        fail(where, `only ${produced} of ${steps.length} steps ask for production`);
+      }
+      const taught = new Set();
+      for (const step of steps) {
+        if (step.wordId) taught.add(step.wordId);
+        if (step.type === 'notice') for (const word of step.words || []) if (word.wordId) taught.add(word.wordId);
+      }
+      if (taught.size < 6) fail(where, `teaches ${taught.size} words; want at least six`);
       if (teachCount > 3) fail(where, `${teachCount} teach steps; at most three`);
 
       let run = 1;
