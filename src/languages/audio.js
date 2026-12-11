@@ -6,9 +6,9 @@ export function availableVoices(locale) {
   if (!speechSupported()) return [];
   const voices = window.speechSynthesis.getVoices() || [];
   const needle = String(locale).toLowerCase();
-  const primary = voices.filter((voice) => voice.lang && voice.lang.toLowerCase().startsWith(needle));
-  // Fall back to any voice if none match the locale exactly.
-  return primary.length ? primary : voices.slice(0, 4);
+  // Only voices for this language. An English voice reading Persian teaches a
+  // wrong pronunciation, which is worse than silence, so there is no fallback.
+  return voices.filter((voice) => voice.lang && voice.lang.toLowerCase().startsWith(needle));
 }
 
 export function voiceCount(locale) {

@@ -1,0 +1,4 @@
+{
+  "_comment": "Recorded Persian clips, keyed by lexicon word id. Regenerate with node scripts/audio-manifest.js. An id listed here must have a file at public/audio/persian/<id>.mp3.",
+  "clips": {}
+}
