@@ -1,5 +1,5 @@
 import React, { lazy, Suspense } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom';
 import ErrorBoundary from './components/ErrorBoundary';
 import AppShell from './components/AppShell';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -28,10 +28,13 @@ const MindsPage = lazy(() => import('./pages/Minds'));
 const LanguagesPage = lazy(() => import('./pages/Languages'));
 const LanguageHome = lazy(() => import('./pages/LanguageHome'));
 const LanguageLesson = lazy(() => import('./pages/LanguageLesson'));
+const LanguageWarmup = lazy(() => import('./pages/LanguageWarmup'));
 const LanguageWords = lazy(() => import('./pages/LanguageWords'));
 const LanguageRevision = lazy(() => import('./pages/LanguageRevision'));
 const LanguageDictionary = lazy(() => import('./pages/LanguageDictionary'));
 const LanguagePartner = lazy(() => import('./pages/LanguagePartner'));
+const LanguageAlphabet = lazy(() => import('./pages/LanguageAlphabet'));
+const LanguageStudio = lazy(() => import('./pages/LanguageStudio'));
 const DictionaryList = lazy(() => import('./pages/DictionaryList'));
 const DictionaryEntry = lazy(() => import('./pages/DictionaryEntry'));
 const Practice = lazy(() => import('./pages/Practice'));
@@ -47,6 +50,12 @@ const TermsPage = lazy(() => import('./pages/Legal').then((module) => ({ default
 const PrivacyPage = lazy(() => import('./pages/Legal').then((module) => ({ default: module.PrivacyPage })));
 const RoadmapPage = lazy(() => import('./pages/Legal').then((module) => ({ default: module.RoadmapPage })));
 const NotFound = lazy(() => import('./pages/NotFound'));
+
+/** The lesson URL moved so the player can sit outside the shell. */
+function OldLessonRedirect() {
+  const { langId, lessonId } = useParams();
+  return <Navigate to={`/languages/${langId}/lessons/${lessonId}`} replace />;
+}
 
 const Loading = () => (
   <div className="ui-page">
@@ -176,11 +185,12 @@ export default function App() {
 
                 <Route path="/languages" element={<LanguagesPage />} />
                 <Route path="/languages/:langId" element={<LanguageHome />} />
-                <Route path="/languages/:langId/lesson/:lessonId" element={<LanguageLesson />} />
+                <Route path="/languages/:langId/lesson/:lessonId" element={<OldLessonRedirect />} />
                 <Route path="/languages/:langId/words" element={<LanguageWords />} />
                 <Route path="/languages/:langId/revision" element={<LanguageRevision />} />
                 <Route path="/languages/:langId/dictionary" element={<LanguageDictionary />} />
                 <Route path="/languages/:langId/partner" element={<LanguagePartner />} />
+                <Route path="/languages/:langId/alphabet" element={<LanguageAlphabet />} />
                 <Route path="/learn/:fieldId" element={<LearnField />} />
                 <Route path="/learn/:fieldId/:disciplineId" element={<LearnDiscipline />} />
                 <Route path="/learn/:fieldId/:disciplineId/:topicSlug" element={<LessonPage />} />
@@ -201,6 +211,33 @@ export default function App() {
                 <Route path="/me/about" element={<About />} />
                 <Route path="/me/about/roadmap" element={<RoadmapPage />} />
               </Route>
+
+              {/* Focus mode: no shell, no bottom nav. A lesson is the whole
+                  screen, and closing it is a button, not a navigation hunt. */}
+              <Route
+                path="/languages/:langId/lessons/:lessonId"
+                element={
+                  <ProtectedRoute>
+                    <LanguageLesson />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/languages/:langId/warm-up"
+                element={
+                  <ProtectedRoute>
+                    <LanguageWarmup />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/languages/:langId/studio"
+                element={
+                  <ProtectedRoute>
+                    <LanguageStudio />
+                  </ProtectedRoute>
+                }
+              />
 
               <Route path="*" element={<NotFound />} />
             </Routes>

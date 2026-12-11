@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { stepsSchema } from './steps/schema.js';
 
 const nonEmpty = z.string().trim().min(1);
 
@@ -254,7 +255,7 @@ export const lessonSchema = z
     sourceNote: z.string().trim().optional(),
     items: z.array(itemSchema).default([]),
     exercises: z.array(exerciseSchema).default([]),
-    steps: z.array(stepSchema).optional(),
+    steps: stepsSchema.optional(),
   })
   .refine(
     (lesson) =>

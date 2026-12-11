@@ -101,6 +101,11 @@ export const KEYS = {
   MIND_SUMMARY_PREFIX: 'velora_mindsummary_',
   LANGUAGE_PROGRESS: 'velora_language_progress',
   LANGUAGE_REVIEW_WORDS: 'velora_language_review_words',
+  // Persian tutorial, version 2. Its own key so the v1 shape can be migrated
+  // once instead of being guessed at on every read.
+  LANGUAGE_TUTOR: 'velora_language_tutor',
+  LANGUAGE_MISTAKES: 'velora_language_mistakes',
+  LANGUAGE_SYNTHETIC_AUDIO: 'velora_language_synthetic_audio',
 };
 
 /**
@@ -182,6 +187,10 @@ const KEY_LABELS = {
   [KEYS.SYNC_OUTBOX]: 'Waiting to sync',
   [KEYS.SYNC_MERGED]: 'Accounts merged with this device',
   [KEYS.CHUNK_RECOVERY]: 'Last page refresh after an update',
+  [KEYS.LANGUAGE_PROGRESS]: 'Language progress',
+  [KEYS.LANGUAGE_TUTOR]: 'Persian lesson progress',
+  [KEYS.LANGUAGE_MISTAKES]: 'Persian mistakes',
+  [KEYS.LANGUAGE_SYNTHETIC_AUDIO]: 'Persian synthetic audio (testing)',
 };
 
 /**

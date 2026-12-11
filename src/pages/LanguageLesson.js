@@ -1,618 +1,428 @@
-import React, { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { findLanguage } from '../languages/registry';
-import { loadLanguageProgress, saveLanguageProgress, markLessonComplete, isLessonComplete } from '../languages/progress';
-import { speak, speechSupported, availableVoice, speakVariation, hasMultipleVoices } from '../languages/audio';
+import { buildLexicon, lessonWords } from '../languages/steps/lexicon';
+import { checkStep, answerLabel, isGraded } from '../languages/steps/engine';
+import {
+  easeWordForLanguage,
+  introduceWords,
+  loadState,
+  markLessonDone,
+  recordWordAnswer,
+  resumeAt,
+  saveResume,
+} from '../languages/tutor/store';
+import { startSession, recordCheck, proceed, reveal, isFinished, sessionProgress, currentId } from '../languages/tutor/session';
+import { playWord, audioAvailable, NO_AUDIO_MESSAGE } from '../languages/tutor/audio';
+import { toPersianNumber } from '../languages/tutor/numerals';
+import { tone } from '../languages/tutor/sound';
+import { Fa, WordAudioButton } from '../components/languages/Fa';
+import { EXERCISES } from '../components/languages/Exercises';
+import '../styles/persian-type.css';
 import '../styles/Languages.css';
+import '../styles/LanguagesTutor.css';
 
-/* ---------- Legacy exercise card (items/exercises format) ---------- */
 
-function LegacyExerciseCard({ exercise, lang, showTranslit }) {
-  const [picked, setPicked] = useState(null);
-  const [built, setBuilt] = useState([]);
-  const [text, setText] = useState('');
-  const [checked, setChecked] = useState(false);
-  const [correct, setCorrect] = useState(false);
-
-  const checkListen = (id) => { setPicked(id); setChecked(true); setCorrect(id === exercise.answerId); };
-  const checkBuild = () => {
-    setChecked(true);
-    const ok = built.length === exercise.answerIds.length && built.every((id, i) => id === exercise.answerIds[i]);
-    setCorrect(ok);
-  };
-  const checkReadAloud = () => {
-    setChecked(true);
-    const normalized = text.trim().toLowerCase();
-    setCorrect(exercise.acceptedVariants.map((v) => v.toLowerCase()).includes(normalized));
-  };
-  const checkDialogue = (id) => { setPicked(id); setChecked(true); setCorrect(id === exercise.answerId); };
-
-  if (exercise.type === 'listen_pick') {
-    return (
-      <div className="lang-exercise" dir="ltr" lang={lang.isoCode}>
-        <p className="lang-exercise-prompt">{exercise.prompt}</p>
-        <button type="button" className="lang-audio-btn" onClick={() => speak(exercise.audioText, lang.speechLocale)} disabled={!speechSupported() || !availableVoice(lang.speechLocale)}>Play audio</button>
-        {exercise.audioTranslit && showTranslit ? <p className="lang-translit">{exercise.audioTranslit}</p> : null}
-        <div className="lang-options">
-          {exercise.options.map((opt) => (
-            <button key={opt.id} type="button" className={`lang-option ${picked === opt.id ? 'is-picked' : ''}`} onClick={() => !checked && checkListen(opt.id)} disabled={checked}>
-              <span className="lang-target" dir="auto">{opt.target}</span>
-              {showTranslit && opt.translit ? <span className="lang-translit">{opt.translit}</span> : null}
-              <span className="lang-english">{opt.english}</span>
-            </button>
-          ))}
-        </div>
-        {checked && <p className={`lang-feedback ${correct ? 'ok' : 'no'}`}>{correct ? 'Yes — ' : 'Here is how it works — '}{exercise.explanation}</p>}
-      </div>
-    );
+export function findLesson(pack, lessonId) {
+  for (const unit of pack?.units || []) {
+    const lesson = (unit.lessons || []).find((item) => item.id === lessonId);
+    if (lesson) return { lesson, unit };
   }
-  if (exercise.type === 'build_sentence') {
-    return (
-      <div className="lang-exercise" dir="ltr" lang={lang.isoCode}>
-        <p className="lang-exercise-prompt">{exercise.prompt}</p>
-        <p className="lang-english">{exercise.english}</p>
-        <div className="lang-built">
-          {built.map((id, i) => { const tok = exercise.tokens.find((t) => t.id === id); return tok ? <span key={`${id}-${i}`} className="lang-chip" dir="auto">{tok.target}</span> : null; })}
-        </div>
-        <div className="lang-token-pool">
-          {exercise.tokens.map((tok) => (
-            <button key={tok.id} type="button" className="lang-chip-btn" onClick={() => !checked && setBuilt((prev) => [...prev, tok.id])} disabled={checked}>
-              <span dir="auto">{tok.target}</span>
-              {showTranslit && tok.translit ? <span className="lang-translit">{tok.translit}</span> : null}
-            </button>
-          ))}
-        </div>
-        {!checked && (
-          <div className="lang-row">
-            <button type="button" onClick={() => setBuilt([])}>Clear</button>
-            <button type="button" className="lang-primary-btn" onClick={checkBuild} disabled={built.length === 0}>Check</button>
-          </div>
-        )}
-        {checked && <p className={`lang-feedback ${correct ? 'ok' : 'no'}`}>{correct ? 'Yes — ' : 'Here is how it works — '}{exercise.explanation}</p>}
-      </div>
-    );
-  }
-  if (exercise.type === 'match') {
-    return (
-      <div className="lang-exercise" dir="ltr" lang={lang.isoCode}>
-        <p className="lang-exercise-prompt">{exercise.prompt}</p>
-        <ul className="lang-match-list">
-          {exercise.pairs.map((pair) => (
-            <li key={pair.id} className="lang-match-row">
-              <span className="lang-target" dir="auto">{pair.target}</span>
-              {showTranslit && pair.translit ? <span className="lang-translit">{pair.translit}</span> : null}
-              <span className="lang-english">{pair.english}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="lang-feedback ok">{exercise.explanation}</p>
-      </div>
-    );
-  }
-  if (exercise.type === 'read_aloud') {
-    return (
-      <div className="lang-exercise" dir="ltr" lang={lang.isoCode}>
-        <p className="lang-exercise-prompt">{exercise.prompt}</p>
-        <p className="lang-target" dir="auto">{exercise.target}</p>
-        {showTranslit && exercise.translit ? <p className="lang-translit">{exercise.translit}</p> : null}
-        <p className="lang-english">{exercise.english}</p>
-        <button type="button" className="lang-audio-btn" onClick={() => speak(exercise.target, lang.speechLocale)} disabled={!speechSupported() || !availableVoice(lang.speechLocale)}>Hear it</button>
-        <div className="lang-row">
-          <input type="text" value={text} onChange={(e) => setText(e.target.value)} placeholder="Type what you heard" dir={lang.dir} style={{ flex: 1, minWidth: 0, minHeight: 40, padding: '0 12px', border: '1px solid var(--line)', borderRadius: 4, background: 'var(--raised)', color: 'var(--ink)', fontFamily: 'var(--font-sans)' }} />
-          <button type="button" className="lang-primary-btn" onClick={checkReadAloud} disabled={checked || !text.trim()}>Check</button>
-        </div>
-        {checked && <p className={`lang-feedback ${correct ? 'ok' : 'no'}`}>{correct ? 'Yes — ' : 'Here is how it works — '}{exercise.explanation}</p>}
-      </div>
-    );
-  }
-  if (exercise.type === 'dialogue_complete') {
-    return (
-      <div className="lang-exercise" dir="ltr" lang={lang.isoCode}>
-        <p className="lang-exercise-prompt">{exercise.prompt}</p>
-        <p className="lang-context">{exercise.context}</p>
-        {exercise.lines.map((line) => (
-          <div key={line.speaker + line.target} className="lang-dialogue-line">
-            <strong>{line.speaker}:</strong>{' '}
-            <span dir="auto">{line.target}</span>
-            {showTranslit && line.translit ? <span className="lang-translit"> ({line.translit})</span> : null}
-            <span className="lang-english"> — {line.english}</span>
-          </div>
-        ))}
-        <div className="lang-options">
-          {exercise.options.map((opt) => (
-            <button key={opt.id} type="button" className={`lang-option ${picked === opt.id ? 'is-picked' : ''}`} onClick={() => !checked && checkDialogue(opt.id)} disabled={checked}>
-              <span className="lang-target" dir="auto">{opt.target}</span>
-              {showTranslit && opt.translit ? <span className="lang-translit">{opt.translit}</span> : null}
-              <span className="lang-english">{opt.english}</span>
-            </button>
-          ))}
-        </div>
-        {checked && <p className={`lang-feedback ${correct ? 'ok' : 'no'}`}>{correct ? 'Yes — ' : 'Here is how it works — '}{exercise.explanation}</p>}
-      </div>
-    );
-  }
-  if (exercise.type === 'letter_connect') {
-    return (
-      <div className="lang-exercise" dir="ltr" lang={lang.isoCode}>
-        <p className="lang-exercise-prompt">{exercise.prompt}</p>
-        <p className="lang-target" dir="auto">{exercise.targetWord}</p>
-        {showTranslit && exercise.translit ? <p className="lang-translit">{exercise.translit}</p> : null}
-        <p className="lang-english">{exercise.english}</p>
-        <div className="lang-letters">
-          {exercise.letters.map((letter) => (
-            <span key={letter.char} className="lang-letter-chip">
-              <span dir="auto">{letter.char}</span> {letter.name}
-            </span>
-          ))}
-        </div>
-        <p className="lang-feedback ok">{exercise.explanation}</p>
-      </div>
-    );
-  }
-  if (exercise.type === 'sound_rhythm') {
-    return (
-      <div className="lang-exercise" dir="ltr" lang={lang.isoCode}>
-        <p className="lang-exercise-prompt">{exercise.prompt}</p>
-        {exercise.verseTarget ? <p className="lang-target" dir="auto">{exercise.verseTarget}</p> : null}
-        {exercise.verseTranslit && showTranslit ? <p className="lang-translit">{exercise.verseTranslit}</p> : null}
-        <div className="lang-rhythm">
-          {exercise.pattern.map((p, i) => (
-            <span key={i} className={`lang-syllable ${p.kind}`}>{p.syllable}</span>
-          ))}
-        </div>
-        <p className="lang-feedback ok">{exercise.explanation}</p>
-      </div>
-    );
-  }
-  return null;
+  return { lesson: null, unit: null };
 }
 
-/* ---------- Step-based lesson player ---------- */
+export function nextLessonAfter(pack, lessonId) {
+  const flat = [];
+  for (const unit of pack?.units || []) for (const lesson of unit.lessons || []) flat.push({ lesson, unit });
+  const at = flat.findIndex((entry) => entry.lesson.id === lessonId);
+  return at >= 0 ? flat[at + 1] || null : null;
+}
 
-function StepView({ step, lang, showTranslit }) {
-  const [picked, setPicked] = useState(null);
-  const [checked, setChecked] = useState(false);
-  const [correct, setCorrect] = useState(false);
-  const [built, setBuilt] = useState([]);
-  const [text, setText] = useState('');
-
-  if (!step) return null;
-
-  if (step.type === 'hook') {
-    return (
-      <section className="lang-exercise" dir="ltr" lang={lang.isoCode}>
-        <p className="lang-note" style={{ fontSize: 'var(--text-18)', fontStyle: 'italic' }}>{step.text}</p>
-        {step.persian ? <p className="lang-target" dir="auto" style={{ marginTop: 'var(--space-3)' }}>{step.persian}</p> : null}
-      </section>
-    );
-  }
-
-  if (step.type === 'see') {
-    return (
-      <section className="lang-exercise" dir="ltr" lang={lang.isoCode}>
-        {step.title ? <h3 className="lang-section-title">{step.title}</h3> : null}
-        <ul className="lang-item-list">
-          {(step.items || []).map((item, i) => (
-            <li key={i} className="lang-item">
-              <div className="lang-item-head">
-                <span className="lang-target" dir="auto">{item.target}</span>
-                {speechSupported() && availableVoice(lang.speechLocale) ? (
-                  <button type="button" className="lang-audio-btn small" onClick={() => speak(item.target, lang.speechLocale)} aria-label="Hear">🔊</button>
-                ) : null}
-              </div>
-              {showTranslit && item.translit ? <p className="lang-translit">{item.translit}</p> : null}
-              <p className="lang-english">{item.english}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-    );
-  }
-
-  if (step.type === 'hear') {
-    return (
-      <section className="lang-exercise" dir="ltr" lang={lang.isoCode}>
-        {step.title ? <h3 className="lang-section-title">{step.title}</h3> : null}
-        <p className="lang-target" dir="auto">{step.target}</p>
-        {showTranslit && step.translit ? <p className="lang-translit">{step.translit}</p> : null}
-        {step.english ? <p className="lang-english">{step.english}</p> : null}
-        {speechSupported() && availableVoice(lang.speechLocale) ? (
-          <div className="lang-row" style={{ flexWrap: 'wrap' }}>
-            <button type="button" className="lang-audio-btn" onClick={() => speak(step.target, lang.speechLocale)}>Hear it</button>
-            {hasMultipleVoices(lang.speechLocale) ? (
-              <>
-                <button type="button" className="lang-audio-btn" onClick={() => speak(step.target, lang.speechLocale, { voiceIndex: 1 })}>Another speaker</button>
-                <button type="button" className="lang-audio-btn" onClick={() => speakVariation(step.target, lang.speechLocale, 3)}>Hear 3 times</button>
-              </>
-            ) : null}
-          </div>
-        ) : null}
-        <p className="lang-note" style={{ marginTop: 'var(--space-2)' }}>
-          {hasMultipleVoices(lang.speechLocale)
-            ? 'Listening to several speakers builds real-world understanding.'
-            : 'This device provides one Persian voice, so multi-speaker practice is not available here. Transliteration is shown instead.'}
-        </p>
-      </section>
-    );
-  }
-
-  if (step.type === 'say') {
-    const accepted = step.acceptedVariants || [];
-    const check = () => {
-      setChecked(true);
-      const normalized = text.trim().toLowerCase();
-      setCorrect(accepted.map((v) => v.toLowerCase()).includes(normalized));
-    };
-    return (
-      <section className="lang-exercise" dir="ltr" lang={lang.isoCode}>
-        {step.title ? <h3 className="lang-section-title">{step.title}</h3> : null}
-        <p className="lang-target" dir="auto">{step.target}</p>
-        {showTranslit && step.translit ? <p className="lang-translit">{step.translit}</p> : null}
-        {step.english ? <p className="lang-english">{step.english}</p> : null}
-        {speechSupported() && availableVoice(lang.speechLocale) ? (
-          <button type="button" className="lang-audio-btn" onClick={() => speak(step.target, lang.speechLocale)}>Hear it</button>
-        ) : null}
-        <div className="lang-row">
-          <input type="text" value={text} onChange={(e) => setText(e.target.value)} placeholder="Type the word" dir={lang.dir} style={{ flex: 1, minWidth: 0, minHeight: 40, padding: '0 12px', border: '1px solid var(--line)', borderRadius: 4, background: 'var(--raised)', color: 'var(--ink)', fontFamily: 'var(--font-sans)' }} />
-          <button type="button" className="lang-primary-btn" onClick={check} disabled={checked || !text.trim()}>Check</button>
-        </div>
-        {accepted.length ? <p className="lang-note" style={{ marginTop: 'var(--space-2)' }}>Accepted: {accepted.join(', ')}</p> : null}
-        {checked && <p className={`lang-feedback ${correct ? 'ok' : 'no'}`}>{correct ? 'Yes — ' : 'Here is how it works — '}{step.explanation}</p>}
-      </section>
-    );
-  }
-
-  if (step.type === 'build') {
-    const tiles = step.tiles || [];
-    const answerIds = step.answerIds || [];
-    const check = () => {
-      setChecked(true);
-      const ok = built.length === answerIds.length && built.every((id, i) => id === answerIds[i]);
-      setCorrect(ok);
-    };
-    return (
-      <section className="lang-exercise" dir="ltr" lang={lang.isoCode}>
-        {step.title ? <h3 className="lang-section-title">{step.title}</h3> : null}
-        {step.prompt ? <p className="lang-exercise-prompt">{step.prompt}</p> : null}
-        <div className="lang-built">
-          {built.map((id, i) => { const t = tiles.find((x) => x.id === id); return t ? <span key={`${id}-${i}`} className="lang-chip" dir="auto">{t.target}</span> : null; })}
-        </div>
-        <div className="lang-token-pool">
-          {tiles.map((t) => (
-            <button key={t.id} type="button" className="lang-chip-btn" onClick={() => !checked && setBuilt((prev) => [...prev, t.id])} disabled={checked}>
-              <span dir="auto">{t.target}</span>
-              {showTranslit && t.translit ? <span className="lang-translit">{t.translit}</span> : null}
-            </button>
-          ))}
-        </div>
-        {!checked && (
-          <div className="lang-row">
-            <button type="button" onClick={() => setBuilt([])}>Clear</button>
-            <button type="button" className="lang-primary-btn" onClick={check} disabled={built.length === 0}>Check</button>
-          </div>
-        )}
-        {checked && <p className={`lang-feedback ${correct ? 'ok' : 'no'}`}>{correct ? 'Yes — ' : 'Here is how it works — '}{step.explanation}</p>}
-      </section>
-    );
-  }
-
-  if (step.type === 'pick') {
-    const options = step.options || [];
-    const check = (id) => { setPicked(id); setChecked(true); setCorrect(id === step.answerId); };
-    return (
-      <section className="lang-exercise" dir="ltr" lang={lang.isoCode}>
-        {step.title ? <h3 className="lang-section-title">{step.title}</h3> : null}
-        {step.prompt ? <p className="lang-exercise-prompt">{step.prompt}</p> : null}
-        <div className="lang-options">
-          {options.map((opt) => (
-            <button key={opt.id} type="button" className={`lang-option ${picked === opt.id ? 'is-picked' : ''}`} onClick={() => !checked && check(opt.id)} disabled={checked}>
-              {opt.target ? <span className="lang-target" dir="auto">{opt.target}</span> : null}
-              {showTranslit && opt.translit ? <span className="lang-translit">{opt.translit}</span> : null}
-              {opt.english ? <span className="lang-english">{opt.english}</span> : null}
-            </button>
-          ))}
-        </div>
-        {checked && <p className={`lang-feedback ${correct ? 'ok' : 'no'}`}>{correct ? 'Yes — ' : 'Here is how it works — '}{step.explanation}</p>}
-      </section>
-    );
-  }
-
-  if (step.type === 'match') {
-    return (
-      <section className="lang-exercise" dir="ltr" lang={lang.isoCode}>
-        {step.title ? <h3 className="lang-section-title">{step.title}</h3> : null}
-        {step.prompt ? <p className="lang-exercise-prompt">{step.prompt}</p> : null}
-        <ul className="lang-match-list">
-          {(step.pairs || []).map((pair, i) => (
-            <li key={i} className="lang-match-row">
-              <span className="lang-target" dir="auto">{pair.target}</span>
-              {showTranslit && pair.translit ? <span className="lang-translit">{pair.translit}</span> : null}
-              <span className="lang-english">{pair.english}</span>
-            </li>
-          ))}
-        </ul>
-        {step.explanation ? <p className="lang-feedback ok">{step.explanation}</p> : null}
-      </section>
-    );
-  }
-
-  if (step.type === 'trace') {
-    return (
-      <section className="lang-exercise" dir="ltr" lang={lang.isoCode}>
-        {step.title ? <h3 className="lang-section-title">{step.title}</h3> : null}
-        {step.target ? <p className="lang-target" dir="auto">{step.target}</p> : null}
-        {showTranslit && step.translit ? <p className="lang-translit">{step.translit}</p> : null}
-        {step.english ? <p className="lang-english">{step.english}</p> : null}
-        {step.letters ? (
-          <div className="lang-letters">
-            {step.letters.map((l, i) => (
-              <span key={i} className="lang-letter-chip">
-                <span dir="auto">{l.char || l}</span> {l.name || ''}
-              </span>
-            ))}
-          </div>
-        ) : null}
-        {step.explanation ? <p className="lang-feedback ok">{step.explanation}</p> : null}
-      </section>
-    );
-  }
-
-  if (step.type === 'mini_dialogue') {
-    const options = step.options || [];
-    const check = (id) => { setPicked(id); setChecked(true); setCorrect(id === step.answerId); };
-    return (
-      <section className="lang-exercise" dir="ltr" lang={lang.isoCode}>
-        {step.title ? <h3 className="lang-section-title">{step.title}</h3> : null}
-        {step.context ? <p className="lang-context">{step.context}</p> : null}
-        {(step.lines || []).map((line, i) => (
-          <div key={i} className="lang-dialogue-line">
-            <strong>{line.speaker}:</strong>{' '}
-            <span dir="auto">{line.target}</span>
-            {showTranslit && line.translit ? <span className="lang-translit"> ({line.translit})</span> : null}
-            <span className="lang-english"> — {line.english}</span>
-          </div>
-        ))}
-        <div className="lang-options">
-          {options.map((opt) => (
-            <button key={opt.id} type="button" className={`lang-option ${picked === opt.id ? 'is-picked' : ''}`} onClick={() => !checked && check(opt.id)} disabled={checked}>
-              <span className="lang-target" dir="auto">{opt.target}</span>
-              {showTranslit && opt.translit ? <span className="lang-translit">{opt.translit}</span> : null}
-              <span className="lang-english">{opt.english}</span>
-            </button>
-          ))}
-        </div>
-        {checked && <p className={`lang-feedback ${correct ? 'ok' : 'no'}`}>{correct ? 'Yes — ' : 'Here is how it works — '}{step.explanation}</p>}
-      </section>
-    );
-  }
-
-  if (step.type === 'keepsake') {
-    return (
-      <section className="lang-exercise" dir="ltr" lang={lang.isoCode}>
-        {step.title ? <h3 className="lang-section-title">{step.title}</h3> : null}
-        {step.text ? <p className="lang-note" style={{ fontSize: 'var(--text-18)' }}>{step.text}</p> : null}
-        {step.words && step.words.length ? (
-          <ul className="lang-item-list" style={{ marginTop: 'var(--space-3)' }}>
-            {step.words.map((w, i) => (
-              <li key={i} className="lang-item">
-                <span className="lang-target" dir="auto">{w.target}</span>
-                {showTranslit && w.translit ? <span className="lang-translit"> {w.translit}</span> : null}
-                <span className="lang-english"> — {w.english}</span>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-      </section>
-    );
-  }
-
-  // fallback: render raw
+function Skeleton() {
   return (
-    <section className="lang-exercise" dir="ltr" lang={lang.isoCode}>
-      <pre style={{ whiteSpace: 'pre-wrap', fontFamily: 'var(--font-sans)', fontSize: 'var(--text-12)' }}>
-        {JSON.stringify(step, null, 2)}
-      </pre>
-    </section>
+    <div className="lt-focus" aria-busy="true">
+      <div className="lt-skeleton lt-skeleton-line" />
+      <div className="lt-skeleton lt-skeleton-block" />
+      <div className="lt-skeleton lt-skeleton-line short" />
+    </div>
   );
 }
 
-/* ---------- Main component ---------- */
-
 export default function LanguageLesson() {
   const { langId, lessonId } = useParams();
+  const navigate = useNavigate();
   const lang = findLanguage(langId);
-  const [lesson, setLesson] = useState(null);
-  const [mode, setMode] = useState('always');
-  const [notFound, setNotFound] = useState(false);
-  const [stepIndex, setStepIndex] = useState(0);
-  const [step, setStep] = useState('learn');
+  const [pack, setPack] = useState(null);
+  const [missing, setMissing] = useState(false);
+  const [session, setSession] = useState(null);
+  const [value, setValue] = useState(null);
+  const [phase, setPhase] = useState('start');
+  const [startAt, setStartAt] = useState(0);
+  const [translit, setTranslitMode] = useState('always');
+  const [sound, setSound] = useState(false);
+  const [notYet, setNotYet] = useState(false);
+  const [flag, setFlag] = useState('');
+  const continueRef = useRef(null);
+  const headingRef = useRef(null);
 
   useEffect(() => {
     if (!lang || lang.status !== 'available') return;
+    let alive = true;
     import(`../languages/packs/${langId}.json`)
-      .then((m) => {
-        const p = m.default || m;
-        let found = null;
-        for (const unit of p.units || []) {
-          const candidate = (unit.lessons || []).find((l) => l.id === lessonId);
-          if (candidate) { found = candidate; break; }
+      .then((module) => {
+        if (!alive) return;
+        const loaded = module.default || module;
+        const { lesson } = findLesson(loaded, lessonId);
+        if (!lesson) {
+          setMissing(true);
+          return;
         }
-        if (found) setLesson(found);
-        else setNotFound(true);
+        setPack(loaded);
+        const state = loadState(langId);
+        setTranslitMode(state.translit || 'always');
+        setSound(Boolean(state.sound));
+        setStartAt(resumeAt(state, lessonId));
       })
-      .catch(() => setNotFound(true));
-    const progress = loadLanguageProgress(langId);
-    setMode(progress.translitMode || 'always');
+      .catch(() => alive && setMissing(true));
+    return () => {
+      alive = false;
+    };
   }, [langId, lessonId, lang]);
 
-  const handleComplete = () => {
-    markLessonComplete(langId, lessonId);
+  const lexicon = useMemo(() => (pack ? buildLexicon(pack) : []), [pack]);
+  const entry = useMemo(() => (pack ? findLesson(pack, lessonId) : { lesson: null, unit: null }), [pack, lessonId]);
+  const lesson = entry.lesson;
+  const steps = useMemo(() => lesson?.steps || [], [lesson]);
+  const byId = useMemo(() => new Map(steps.map((step) => [step.id, step])), [steps]);
+  const step = session ? byId.get(currentId(session)) : null;
+
+  useEffect(() => {
+    if (phase !== 'drill' || !lesson) return;
+    saveResume(langId, lesson.id, session.index, steps.length);
+  }, [phase, langId, lesson, session, steps.length]);
+
+  const begin = (at = 0) => {
+    if (lesson.curiosity?.title) headingRef.current?.focus();
+    setSession(startSession(steps, at));
+    setValue(null);
+    setPhase('drill');
   };
 
+  const submit = useCallback(
+    (response) => {
+      if (!step) return;
+      let result;
+      if (step.type === 'say') {
+        const rating = response;
+        const correct = rating === 'up' || rating === 'keep';
+        result = { correct, answerText: answerLabel(step), why: '' };
+      } else {
+        result = checkStep(step, response);
+      }
+      setSession((previous) => recordCheck(previous, result));
+      if (step.wordId) recordWordAnswer(langId, step.wordId, result.correct);
+      if (!result.correct && result.revealed) return;
+      // A tone confirms a right answer. Nothing sounds on a miss.
+      if (result.correct) tone('check', sound);
+      window.setTimeout(() => continueRef.current?.focus({ preventScroll: true }), 30);
+    },
+    [step, langId, sound]
+  );
+
+  const settle = (next) => {
+    setSession(next);
+    setValue(null);
+    if (isFinished(next)) {
+      markLessonDone(langId, lesson);
+      introduceWords(langId, lessonWords(lesson, lexicon));
+      setPhase('done');
+      tone('done', sound);
+    }
+  };
+
+  const onContinue = () => settle(proceed(session));
+
+  // A teach card or a trace has nothing to check. One tap moves on.
+  const onSkip = () => settle(proceed({ ...session, result: { correct: true } }));
+
+  const onReveal = () => {
+    if (!step) return;
+    setSession((previous) => reveal(previous, { ...step, target: answerLabel(step), why: step.why || step.question?.why }));
+    if (step.wordId) recordWordAnswer(langId, step.wordId, false);
+  };
+
+  // Keyboard: 1-4 pick, Enter checks or continues, Space plays.
+  useEffect(() => {
+    if (phase !== 'drill' || !step) return undefined;
+    const onKey = (event) => {
+      const typing = ['INPUT', 'TEXTAREA'].includes(event.target?.tagName) || event.target?.isContentEditable;
+      if (typing) return;
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        if (session.result) onContinue();
+        else if (isGraded(step)) submit(value);
+        return;
+      }
+      if (event.key === ' ' && !event.target.closest('button')) {
+        event.preventDefault();
+        playWord({ id: step.wordId, target: step.audioText || step.target });
+        return;
+      }
+      if (/^[1-4]$/.test(event.key) && step.options) {
+        const option = step.options[Number(event.key) - 1];
+        if (option && !session.result) setValue(option.id);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
   if (!lang) return <div className="ui-page"><p>Unknown language.</p></div>;
-  if (notFound) {
+  if (missing) {
     return (
-      <div className="ui-page" dir="ltr" lang={lang.isoCode}>
-        <p>Lesson not found.</p>
-        <p className="lang-back"><Link to={`/languages/${langId}`}>Back to path</Link></p>
+      <div className="lt-focus">
+        <p>That lesson is not in this course.</p>
+        <Link className="lt-secondary" to={`/languages/${langId}`}>Back to the path</Link>
       </div>
     );
   }
-  if (!lesson) {
-    return <div className="ui-page"><p>Loading lesson…</p></div>;
-  }
+  if (!pack || !lesson) return <Skeleton />;
 
-  const showTranslit = mode !== 'hidden';
-  const hasSteps = Array.isArray(lesson.steps) && lesson.steps.length > 0;
+  const close = () => navigate(`/languages/${langId}`);
 
-  if (hasSteps) {
-    const steps = lesson.steps;
-    const current = steps[stepIndex];
-    const isLast = stepIndex === steps.length - 1;
+  const flagStep = async () => {
+    if (!step) return;
+    const item =
+      step.target || step.audioText || step.targetWord || step.answer || step.question?.prompt || step.prompt || '';
+    const line = `lang=${langId} lesson=${lessonId} step=${step.id} type=${step.type} item=${item}`;
+    try {
+      await navigator.clipboard.writeText(line);
+      setFlag('Copied');
+    } catch {
+      setFlag('Select and copy: ' + line);
+    }
+    window.setTimeout(() => setFlag(''), 4000);
+  };
+
+  if (phase === 'start') {
+    const resumable = startAt > 0 && !loadState(langId).lessons?.[lessonId]?.done;
     return (
-      <div className="lang-lesson-shell" dir="ltr" lang={lang.isoCode}>
-        <header className="lang-lesson-head">
-          <h1 className="lang-lesson-title">{lesson.title}</h1>
-          <p className="lang-lesson-cando">{lesson.canDo}</p>
-          <div className="lang-lesson-meta">
-            <span>{lesson.cefr}</span>
-            <span>{lesson.minutes} min</span>
-            <span>Step {stepIndex + 1} of {steps.length}</span>
-            <label className="lang-toggle">
-              <input
-                type="checkbox"
-                checked={showTranslit}
-                onChange={(e) => {
-                  const next = e.target.checked ? 'always' : 'hidden';
-                  setMode(next);
-                  saveLanguageProgress(langId, { translitMode: next });
-                }}
-              />
-              Show transliteration
-            </label>
-          </div>
+      <div className="lt-focus lt-start">
+        <header className="lt-focus-bar">
+          <button type="button" className="lt-close" onClick={close} aria-label="Close lesson">Close</button>
         </header>
-
-        {lesson.curiosity ? (
-          <section className="lang-curiosity" style={{ marginBottom: 'var(--space-4)' }}>
-            <h2>{lesson.curiosity.title}</h2>
-            <p>{lesson.curiosity.story}</p>
-          </section>
-        ) : null}
-        <nav className="lang-step-nav" aria-label="Lesson steps">
-          <button type="button" className="lang-step-btn" onClick={() => setStepIndex((i) => Math.max(0, i - 1))} disabled={stepIndex === 0}>
-            Previous
-          </button>
-          <span className="lang-step-btn is-active" style={{ cursor: 'default' }}>
-            {current?.title || `Step ${stepIndex + 1}`}
-          </span>
-          {!isLast ? (
-            <button type="button" className="lang-step-btn" onClick={() => setStepIndex((i) => Math.min(steps.length - 1, i + 1))}>
-              Next
-            </button>
+        <main className="lt-start-main">
+          <p className="lt-kicker">
+            {entry.unit?.title} · Draft
+          </p>
+          <h1 className="lt-start-title">{lesson.title}</h1>
+          <p className="lt-start-can">{lesson.canDo}</p>
+          <p className="lt-start-meta">
+            {lesson.minutes} min · {steps.length} steps · {lesson.cefr}
+          </p>
+          {lesson.curiosity ? (
+            <p className="lt-start-why">{lesson.curiosity.story}</p>
           ) : null}
-        </nav>
-
-        <StepView key={stepIndex} step={current} lang={lang} showTranslit={showTranslit} />
-
-        {isLast ? (
-          <section className="ui-section" style={{ marginTop: 'var(--space-6)' }}>
-            <button type="button" className="lang-complete-btn" onClick={handleComplete}>
-              {isLessonComplete(langId, lessonId) ? 'Completed' : 'Mark lesson complete'}
+          <div className="lt-start-actions">
+            <button type="button" className="lt-primary" onClick={() => begin(resumable ? startAt : 0)}>
+              {resumable ? `Resume at step ${toPersianNumber(startAt + 1)}` : 'Start'}
             </button>
-            <p className="lang-back" style={{ marginTop: '1rem' }}>
-              <Link to={`/languages/${langId}`}>Back to path</Link>
-            </p>
-          </section>
-        ) : null}
+            {resumable ? (
+              <button type="button" className="lt-link" onClick={() => begin(0)}>
+                Start from the beginning
+              </button>
+            ) : null}
+          </div>
+          <p className="lt-note">
+            Draft content, not yet checked by a native speaker.
+            {audioAvailable() ? '' : ` ${NO_AUDIO_MESSAGE}`}
+          </p>
+          <p className="lt-note">
+            Voice recordings are being added to this course. Read the transliteration and say the words aloud.
+          </p>
+          <p className="lt-note"><Link to={`/languages/${langId}/alphabet`}>Open the alphabet</Link></p>
+        </main>
       </div>
     );
   }
 
-  // Legacy (items + exercises)
-  return (
-    <div className="lang-lesson-shell" dir="ltr" lang={lang.isoCode}>
-      <header className="lang-lesson-head">
-        <h1 className="lang-lesson-title">{lesson.title}</h1>
-        <p className="lang-lesson-cando">{lesson.canDo}</p>
-        <div className="lang-lesson-meta">
-          <span>{lesson.cefr}</span>
-          <span>{lesson.minutes} min</span>
-          <label className="lang-toggle">
-            <input
-              type="checkbox"
-              checked={showTranslit}
-              onChange={(e) => {
-                const next = e.target.checked ? 'always' : 'hidden';
-                setMode(next);
-                saveLanguageProgress(langId, { translitMode: next });
-              }}
-            />
-            Show transliteration
-          </label>
-        </div>
-      </header>
-
-      <nav className="lang-step-nav" aria-label="Lesson steps">
-        <button type="button" className={`lang-step-btn ${step === 'learn' ? 'is-active' : ''}`} onClick={() => setStep('learn')}>1. Learn</button>
-        <button type="button" className={`lang-step-btn ${step === 'practice' ? 'is-active' : ''}`} onClick={() => setStep('practice')}>2. Practice</button>
-        <button type="button" className={`lang-step-btn ${step === 'finish' ? 'is-active' : ''}`} onClick={() => setStep('finish')}>3. Finish</button>
-      </nav>
-
-      {step === 'learn' && lesson.curiosity ? (
-        <section className="lang-curiosity">
-          <h2>{lesson.curiosity.title}</h2>
-          <p>{lesson.curiosity.story}</p>
-        </section>
-      ) : null}
-      {step === 'learn' && lesson.reviewed ? <p className="lang-reviewed">Reviewed by a native speaker.</p> : null}
-      {step === 'learn' && lesson.registerNote ? <p className="lang-note">{lesson.registerNote}</p> : null}
-      {step === 'learn' && lesson.culturalNote ? <p className="lang-note">{lesson.culturalNote}</p> : null}
-      {step === 'learn' ? <p className="lang-note">Tip: listen, repeat out loud, then check the transliteration if needed.</p> : null}
-
-      {step === 'learn' && (
-        <section className="ui-section" aria-label="Vocabulary">
-          <h2 className="lang-section-title">Learn these words</h2>
-          <ul className="lang-item-list">
-            {(lesson.items || []).map((item) => (
-              <li key={item.id} className="lang-item">
-                <div className="lang-item-head">
-                  <span className="lang-target" dir="auto">{item.target}</span>
-                  <button type="button" className="lang-audio-btn small" onClick={() => speak(item.target, lang.speechLocale)} disabled={!speechSupported() || !availableVoice(lang.speechLocale)} aria-label="Hear pronunciation">🔊</button>
-                </div>
-                {showTranslit && item.translit ? <p className="lang-translit">{item.translit}</p> : null}
-                <p className="lang-english">{item.english}</p>
-                {item.register && item.register !== 'both' ? <p className="lang-register">{item.register === 'spoken' ? 'Spoken' : 'Formal'}</p> : null}
-                {item.spoken ? <p className="lang-variant">Spoken: <span dir="auto">{item.spoken.target}</span>{showTranslit && item.spoken.translit ? ` (${item.spoken.translit})` : ''}</p> : null}
-                {item.formal ? <p className="lang-variant">Formal: <span dir="auto">{item.formal.target}</span>{showTranslit && item.formal.translit ? ` (${item.formal.translit})` : ''}</p> : null}
-                {item.reviewed ? <p className="lang-reviewed">Reviewed by a native speaker.</p> : null}
-                {item.etymology ? <p className="lang-etymology">Etymology: {item.etymology}</p> : null}
-                {item.literalGloss ? <p className="lang-gloss">Literal: {item.literalGloss}</p> : null}
+  if (phase === 'done') {
+    const words = lessonWords(lesson, lexicon);
+    const next = nextLessonAfter(pack, lesson.id);
+    return (
+      <div className="lt-focus lt-done">
+        <main className="lt-done-main">
+          <p className="lt-kicker">Lesson finished</p>
+          <h1 className="lt-done-title">{lesson.title}</h1>
+          <div className="lt-keepsake">
+            {words.slice(0, 1).map((word) => (
+              <div key={word.id} className="lt-keepsake-word">
+                <Fa className="lt-big">{word.target}</Fa>
+                <span className="lt-translit">{word.translit}</span>
+                <span className="lt-meaning">{word.english}</span>
+              </div>
+            ))}
+          </div>
+          <h2 className="lt-section-title">Words from this lesson</h2>
+          <ul className="lt-word-list">
+            {words.map((word) => (
+              <li key={word.id} className="lt-word-row">
+                <Fa>{word.target}</Fa>
+                <span className="lt-translit">{word.translit}</span>
+                <span className="lt-word-en">{word.english}</span>
+                <WordAudioButton word={word} label="Hear" />
               </li>
             ))}
           </ul>
-        </section>
-      )}
+          <section className="lt-check" aria-label="Self check">
+            <p className="lt-check-q">Can you now {lesson.canDo.replace(/^You can /i, '').replace(/[.?]$/, '')}?</p>
+            <div className="lt-row">
+              <button type="button" className="lt-secondary" onClick={() => setNotYet(false)} aria-pressed={!notYet}>
+                Yes
+              </button>
+              <button type="button" className="lt-secondary" onClick={() => setNotYet(true)} aria-pressed={notYet}>
+                Not yet
+              </button>
+            </div>
+            {notYet ? (
+              <p className="lt-note">
+                Those words come back sooner.{' '}
+                <button
+                  type="button"
+                  className="lt-link"
+                  onClick={() => {
+                    words.forEach((word) => easeWordForLanguage(langId, word.id));
+                    navigate(`/languages/${langId}/warm-up`);
+                  }}
+                >
+                  Warm them up now
+                </button>
+              </p>
+            ) : null}
+          </section>
+          {lesson.curiosity ? (
+            <section className="lt-worth">
+              <h2 className="lt-section-title">Worth knowing</h2>
+              <p>{lesson.curiosity.story}</p>
+            </section>
+          ) : null}
+          <div className="lt-done-actions">
+            {next ? (
+              <Link className="lt-primary" to={`/languages/${langId}/lessons/${next.lesson.id}`}>
+                Next: {next.lesson.title}
+              </Link>
+            ) : (
+              <Link className="lt-primary" to={`/languages/${langId}`}>Back to the path</Link>
+            )}
+            <Link className="lt-link" to={`/languages/${langId}`}>Course home</Link>
+          </div>
+        </main>
+      </div>
+    );
+  }
 
-      {step === 'practice' && (
-        <section className="ui-section" aria-label="Exercises">
-          <h2 className="lang-section-title">Practice</h2>
-          {(lesson.exercises || []).map((ex) => (
-            <LegacyExerciseCard key={ex.id} exercise={ex} lang={lang} showTranslit={showTranslit} />
-          ))}
-        </section>
-      )}
+  const pickedOption =
+    !session.result?.correct && typeof value === 'string' && Array.isArray(step.options)
+      ? step.options.find((option) => option.id === value)
+      : null;
+  const willReturn = !session.result?.correct && !session.result?.revealed ? session.queue.includes(step.id) : false;
+  const Component = EXERCISES[step.type];
+  const graded = isGraded(step);
+  const progress = sessionProgress(session);
+  const queuePosition = Math.min(session.index + 1, session.queue.length);
 
-      {step === 'finish' && (
-        <section className="ui-section">
-          <button type="button" className="lang-complete-btn" onClick={handleComplete}>
-            {isLessonComplete(langId, lessonId) ? 'Completed' : 'Mark lesson complete'}
+  return (
+    <div className="lt-focus">
+      <header className="lt-focus-bar">
+        <button type="button" className="lt-close" onClick={close} aria-label="Close lesson">Close</button>
+        <div
+          className="lt-progress"
+          role="progressbar"
+          aria-label="Lesson progress"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(progress * 100)}
+        >
+          <span className="lt-progress-fill" style={{ width: `${Math.max(4, progress * 100)}%` }} />
+        </div>
+        <span className="lt-count">
+          {toPersianNumber(queuePosition)} / {toPersianNumber(session.queue.length)}
+        </span>
+      </header>
+
+      <main className="lt-main" ref={headingRef} tabIndex={-1} data-step-type={step?.type || ''}>
+        {Component ? (
+          <Component
+            key={`${step.id}-${session.index}`}
+            step={step}
+            value={value}
+            onChange={setValue}
+            locked={Boolean(session.result)}
+            result={session.result}
+            showTranslit={translit}
+            onComplete={(response) => submit(response || value)}
+            onSelfCheck={() => submit(true)}
+          />
+        ) : (
+          <p>This step type is not supported yet.</p>
+        )}
+        <div className="lt-live" aria-live="polite">
+          {session.result ? (
+            <div className={`lt-feedback ${session.result.correct ? 'is-right' : 'is-miss'}`}>
+              <p className="lt-feedback-lead">
+                {session.result.correct ? 'That is right.' : session.result.revealed ? 'Here is the answer.' : 'Not this one.'}
+              </p>
+              {!session.result.correct && pickedOption ? (
+                <p className="lt-feedback-picked">
+                  You chose {pickedOption.target}
+                  {pickedOption.english ? ` — ${pickedOption.english}` : ''}.
+                </p>
+              ) : null}
+              {!session.result.correct && session.result.answerText ? (
+                <p className="lt-feedback-answer">
+                  {session.result.answerText}
+                </p>
+              ) : null}
+              {session.result.why ? (
+                <p className="lt-feedback-why">
+                  {session.result.why}
+                  {willReturn ? ' It will come back once more before the end.' : ' That was its last turn in this lesson.'}
+                </p>
+              ) : null}
+              <button type="button" className="lt-link lt-flag" onClick={flagStep}>
+                Flag this step
+              </button>
+              {flag ? <p className="lt-note lt-flag-note">{flag}</p> : null}
+            </div>
+          ) : null}
+        </div>
+      </main>
+
+      <footer className="lt-actions">
+        {session.result ? (
+          <button type="button" className="lt-primary lt-wide" onClick={onContinue} ref={continueRef}>
+            Continue
           </button>
-          <p className="lang-back" style={{ marginTop: '1rem' }}>
-            <Link to={`/languages/${langId}`}>Back to path</Link>
-          </p>
-        </section>
-      )}
+        ) : graded ? (
+          <div className="lt-action-row">
+            <button type="button" className="lt-link" onClick={onReveal}>
+              I don&rsquo;t know
+            </button>
+            <button
+              type="button"
+              className="lt-primary"
+              onClick={() => submit(value)}
+              disabled={value === null || value === undefined || (Array.isArray(value) && value.length === 0)}
+            >
+              Check
+            </button>
+          </div>
+        ) : (
+          <button type="button" className="lt-primary lt-wide" onClick={onSkip}>
+            Continue
+          </button>
+        )}
+      </footer>
     </div>
   );
 }

@@ -56,7 +56,7 @@ const auditScripts = fs
 
 const npmTestScripts = Object.entries(packageJson.scripts)
   .filter(([name, value]) => name.startsWith('test:') && value.includes('node scripts/'))
-  .map(([, value]) => path.basename(value.trim().split(/\s+/).pop()));
+  .flatMap(([, value]) => [...value.matchAll(/scripts\/([\w.-]+)/g)].map((match) => match[1]));
 
 const scriptsInvokedByCI = new Set(
   [...ci.matchAll(/npm run ([\w:-]+)/g)].map(([, name]) => name)
