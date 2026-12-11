@@ -1,37 +1,89 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { findLanguage } from '../languages/registry';
-import { isLessonComplete, inferLevel, loadLanguageProgress, wordsDueForReview } from '../languages/progress';
-import { speechSupported, availableVoice, speak } from '../languages/audio';
+import { buildLexicon } from '../languages/steps/lexicon';
+import {
+  loadState,
+  adoptLegacyWords,
+  courseStats,
+  lessonMastery,
+  unitMastery,
+  daysShownUp,
+  dueForLanguage,
+  setGoal,
+} from '../languages/tutor/store';
+import { toPersianNumber } from '../languages/tutor/numerals';
+import { audioAvailable, NO_AUDIO_MESSAGE } from '../languages/tutor/audio';
+import { Fa } from '../components/languages/Fa';
+import '../styles/persian-type.css';
 import '../styles/Languages.css';
 
-const LEVEL_DESC = {
-  A0: 'Recognition and formulaic phrases.',
-  A1: 'Simple isolated phrases and sentences.',
-  A2: 'Short connected sentences on familiar topics.',
-  B1: 'Main points of clear standard speech.',
-  B2: 'Complex text and interaction.',
-  C1: 'Flexible, effective use.',
-  C2: 'Mastery.',
-};
+const GOALS = [5, 10, 15];
+
+function Skeleton() {
+  return (
+    <div className="lt-home" aria-busy="true">
+      <div className="lt-skeleton lt-skeleton-line" />
+      <div className="lt-skeleton lt-skeleton-block" />
+      <div className="lt-skeleton lt-skeleton-line short" />
+      <div className="lt-skeleton lt-skeleton-block" />
+    </div>
+  );
+}
+
+function flatten(pack) {
+  const list = [];
+  for (const unit of pack.units || []) for (const lesson of unit.lessons || []) list.push({ lesson, unit });
+  return list;
+}
 
 export default function LanguageHome() {
   const { langId } = useParams();
   const lang = findLanguage(langId);
   const [pack, setPack] = useState(null);
+  const [state, setState] = useState(null);
+  const [openUnits, setOpenUnits] = useState({});
 
   useEffect(() => {
     if (!lang || lang.status !== 'available') return;
+    let alive = true;
     import(`../languages/packs/${langId}.json`)
-      .then((m) => setPack(m.default || m))
-      .catch(() => setPack(null));
+      .then((module) => {
+        if (!alive) return;
+        const loaded = module.default || module;
+        const lexicon = buildLexicon(loaded);
+        const next = adoptLegacyWords(loadState(langId), lexicon);
+        setState(next);
+        setPack(loaded);
+        const flat = flatten(loaded);
+        const firstOpen = flat.find(({ lesson }) => !next.completedLessons.includes(lesson.id));
+        if (firstOpen) setOpenUnits({ [firstOpen.unit.id]: true });
+      })
+      .catch(() => {
+        if (alive) setPack(false);
+      });
+    return () => {
+      alive = false;
+    };
   }, [langId, lang]);
+
+  const lexicon = useMemo(() => (pack ? buildLexicon(pack) : []), [pack]);
+  const flat = useMemo(() => (pack ? flatten(pack) : []), [pack]);
+  const upNext = useMemo(
+    () => (state ? flat.find(({ lesson }) => !state.completedLessons.includes(lesson.id)) || null : null),
+    [flat, state]
+  );
+  const stats = useMemo(
+    () => (state && pack ? courseStats(state, pack, lexicon) : null),
+    [state, pack, lexicon]
+  );
+  const due = useMemo(() => (state ? dueForLanguage(state, Date.now(), 10) : []), [state]);
 
   if (!lang) return <div className="ui-page"><p>Unknown language.</p></div>;
 
   if (lang.status !== 'available') {
     return (
-      <div className="ui-page" dir="ltr" lang={lang.isoCode}>
+      <div className="ui-page">
         <header className="lang-hero">
           <p className="lang-hero-eyebrow">Coming soon</p>
           <h1 className="lang-hero-title">{lang.name}</h1>
@@ -44,185 +96,179 @@ export default function LanguageHome() {
     );
   }
 
-  const level = inferLevel(langId, pack || { units: [] });
-  const progress = loadLanguageProgress(langId);
-  const allLessons = (pack?.units || []).flatMap((unit) => unit.lessons || []);
-  const completedCount = allLessons.filter((lesson) => progress.completedLessons.includes(lesson.id)).length;
-  const nextLesson = allLessons.find((lesson) => !progress.completedLessons.includes(lesson.id));
-  const progressPercent = allLessons.length ? Math.round((completedCount / allLessons.length) * 100) : 0;
+  if (!pack || !state || !stats) return <Skeleton />;
 
-  // Featured word: first word-bank item, else first lesson item.
-  let featured = null;
-  if (pack?.wordBank?.[0]?.items?.[0]) featured = pack.wordBank[0].items[0];
-  else if (allLessons[0]?.items?.[0]) featured = allLessons[0].items[0];
+  const action = upNext ? upNext.lesson : null;
+  const days = daysShownUp(state, 14);
+  const unitOf = (unit) => (openUnits[unit.id] ?? false);
 
-  const savedWords = progress.savedWords || [];
-  const dueWords = wordsDueForReview(langId);
+  const toggle = (unitId) =>
+    setOpenUnits((previous) => ({ ...previous, [unitId]: !previous[unitId] }));
+
+  const changeGoal = (minutes) => {
+    setState(setGoal(langId, minutes));
+  };
 
   return (
-    <div className="ui-page" dir="ltr" lang={lang.isoCode}>
-      <header className="lang-hero">
-        <p className="lang-hero-eyebrow">{lang.subtitle}</p>
-        <h1 className="lang-hero-title">{lang.name}</h1>
-        <p className="lang-hero-native" dir="rtl">{lang.nativeName}</p>
-        <p className="lang-hero-sentence">{lang.description}</p>
-
-        {featured ? (
-          <div className="lang-hero-word">
-            <span className="lang-hero-word-target" dir="rtl">{featured.target}</span>
-            <div className="lang-hero-word-meta">
-              <span className="lang-hero-word-translit">{featured.translit}</span>
-              <span className="lang-hero-word-meaning">{featured.english}</span>
-            </div>
-            {speechSupported() && availableVoice(lang.speechLocale) ? (
-              <button
-                type="button"
-                className="lang-audio-btn"
-                onClick={() => speak(featured.target, lang.speechLocale)}
-                aria-label="Hear featured word"
-              >
-                Hear
-              </button>
-            ) : null}
-          </div>
-        ) : null}
-
-        <div className="lang-level-row">
-          <span className="lang-level">Level {level}</span>
-          <span className="lang-progress-text">{LEVEL_DESC[level] || ''}</span>
-          <span className="lang-progress-text">
-            {completedCount} of {allLessons.length} lessons
-          </span>
+    <div className="lt-home">
+      <header className="lt-home-head">
+        <p className="lt-kicker">{lang.subtitle}</p>
+        <h1 className="lt-home-title">{lang.name}</h1>
+        <p className="lt-home-level">
+          Level {state.level || 'A0'} <span className="lt-dot-sep">·</span> about {state.goalMinutes} minutes a day
+        </p>
+        <div className="lt-home-cta">
+          {action ? (
+            <Link className="lt-primary" to={`/languages/${langId}/lessons/${action.id}`}>
+              {stats.lessonsDone === 0 ? `Start: ${action.title}` : `Continue: ${action.title}`} ·{' '}
+              {action.minutes} min
+            </Link>
+          ) : (
+            <Link className="lt-primary" to={`/languages/${langId}/warm-up`}>
+              Warm up your words
+            </Link>
+          )}
         </div>
-        <div className="lang-progress-bar" role="progressbar" aria-label="Course progress" aria-valuenow={progressPercent} aria-valuemin="0" aria-valuemax="100">
-          <span className="lang-progress-fill" style={{ width: `${progressPercent}%` }} />
-        </div>
-        <div className="lang-hero-stats">
-          <span><strong>{completedCount}</strong> lessons done</span>
-          <span><strong>{savedWords.length}</strong> words saved</span>
-          <span><strong>{level}</strong> level</span>
-        </div>
+        <p className="lt-home-numbers">
+          {stats.lessonsDone} of {stats.lessonsTotal} lessons
+          <span className="lt-dot-sep">·</span>
+          <Link to={`/languages/${langId}/words`}>{stats.wordsLearned} words learned</Link>
+          <span className="lt-dot-sep">·</span>
+          {stats.wordsSolid} solid
+        </p>
       </header>
 
-      {!speechSupported() || !availableVoice(lang.speechLocale) ? (
-        <p className="lang-audio-note">
-          No {lang.name} voice on this device. Transliteration is shown instead.
-        </p>
-      ) : null}
-
-      <p className="lang-review-note">
-        Content not reviewed by a native speaker. All lessons are drafts.
-      </p>
-
-      {nextLesson ? (
-        <section className="lang-next" aria-label="Continue learning">
-          <span className="lang-next-label">Continue</span>
-          <h2 className="lang-next-title">{nextLesson.title}</h2>
-          <p className="lang-next-can">{nextLesson.canDo}</p>
-          <p className="lang-next-meta">
-            {nextLesson.cefr} · {nextLesson.minutes} min
-            {isLessonComplete(langId, nextLesson.id) ? ' · Done' : ''}
-          </p>
-          <div className="lang-next-actions">
-            <Link to={`/languages/${langId}/lesson/${nextLesson.id}`} className="lang-primary-btn">
-              Continue lesson
-            </Link>
+      {due.length > 0 ? (
+        <section className="lt-warmup" aria-label="Warm-up">
+          <div>
+            <p className="lt-kicker">Warm-up</p>
+            <p className="lt-warmup-line">
+              {due.length} {due.length === 1 ? 'word is' : 'words are'} ready to come back. Two minutes.
+            </p>
           </div>
+          <Link className="lt-secondary" to={`/languages/${langId}/warm-up`}>
+            Begin
+          </Link>
         </section>
       ) : null}
 
-      {dueWords.length > 0 ? (
-        <section className="lang-next" aria-label="Review due words" style={{ marginTop: 'var(--space-4)' }}>
-          <span className="lang-next-label">Review</span>
-          <h2 className="lang-next-title">{dueWords.length} word{dueWords.length === 1 ? '' : 's'} due for review</h2>
-          <p className="lang-next-can">Spaced repetition keeps words in long-term memory.</p>
-          <div className="lang-next-actions">
-            <Link to={`/languages/${langId}/revision`} className="lang-primary-btn">
-              Review now
-            </Link>
-          </div>
-        </section>
-      ) : null}
-
-      <div className="lang-quick-links">
-        <Link to={`/languages/${langId}/words`} className="lang-chip-btn">
-          Common words
-        </Link>
-        <Link to={`/languages/${langId}/revision`} className="lang-chip-btn">
-          Revision{dueWords.length ? ` (${dueWords.length} due)` : ''}
-        </Link>
-        <Link to={`/languages/${langId}/dictionary`} className="lang-chip-btn">
-          Dictionary
-        </Link>
-        <Link to={`/languages/${langId}/partner`} className="lang-partner-link">
-          Talk to your {lang.name} partner
-        </Link>
-      </div>
-
-      {(pack?.units || []).map((unit, unitIndex) => (
-        <section key={unit.id} className="lang-path" aria-label={unit.title}>
-          <div className="lang-path-head">
-            <div>
-              <h2 className="lang-path-title">
-                {unitIndex + 1}. {unit.title}
-              </h2>
-              <p className="lang-path-sub">{unit.subtitle}</p>
-              {unit.dialectNote ? <p className="lang-dialect">{unit.dialectNote}</p> : null}
-            </div>
-            <span className="lang-path-meta">
-              {unit.lessons.filter((l) => isLessonComplete(langId, l.id)).length}/
-              {unit.lessons.length} done
-            </span>
-          </div>
-          <ul className="lang-lesson-list">
-            {unit.lessons.map((lesson, i) => (
-              <li key={lesson.id}>
-                <Link
-                  className={`lang-lesson-row ${isLessonComplete(langId, lesson.id) ? 'is-done' : ''}`}
-                  to={`/languages/${langId}/lesson/${lesson.id}`}
-                >
-                  <span className="lang-lesson-num">{i + 1}</span>
-                  <div className="lang-lesson-body">
-                    <span className="lang-lesson-name">{lesson.title}</span>
-                    <span className="lang-lesson-can">{lesson.canDo}</span>
-                  </div>
-                  <span className="lang-lesson-state">
-                    {isLessonComplete(langId, lesson.id) ? 'Done' : `${lesson.minutes} min`}
+      <section className="lt-path" aria-label="The course">
+        {(pack.units || []).map((unit) => {
+          const done = (unit.lessons || []).filter((lesson) => state.completedLessons.includes(lesson.id)).length;
+          const open = unitOf(unit);
+          const mastery = unitMastery(state, unit, lexicon);
+          return (
+            <section key={unit.id} className={`lt-chapter ${open ? 'is-open' : ''}`}>
+              <h2 className="lt-chapter-head">
+                <button type="button" className="lt-chapter-toggle" onClick={() => toggle(unit.id)} aria-expanded={open}>
+                  <span className="lt-emblem" aria-hidden="true">
+                    <Fa>{unit.emblem?.target || ''}</Fa>
                   </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+                  <span className="lt-chapter-text">
+                    <span className="lt-chapter-title">{unit.title}</span>
+                    <span className="lt-chapter-meta">
+                      {done} of {unit.lessons.length} lessons
+                      {done === unit.lessons.length ? ' · done' : ''}
+                    </span>
+                  </span>
+                  <span className="lt-chapter-ink" style={{ '--fill': mastery }} aria-hidden="true" />
+                  <span className="lt-chevron" aria-hidden="true">{open ? '–' : '+'}</span>
+                </button>
+              </h2>
 
-      {savedWords.length > 0 ? (
-        <section className="ui-section" aria-label="Saved vocabulary">
-          <h2 className="lang-section-title">Your words</h2>
-          <div className="lang-shelf">
-            {savedWords.slice(0, 8).map((w) => (
-              <div key={w.word} className="lang-word-card">
-                <span className="lang-word-card-target">{w.word}</span>
-                {w.translit ? <span className="lang-word-card-translit">{w.translit}</span> : null}
-                <span className="lang-word-card-meaning">{w.meaning}</span>
-                <div className="lang-word-card-foot">
-                  <span className="lang-word-card-status">{w.status || 'new'}</span>
-                  {speechSupported() && availableVoice(lang.speechLocale) ? (
-                    <button
-                      type="button"
-                      className="lang-audio-btn small"
-                      onClick={() => speak(w.word, lang.speechLocale)}
-                      aria-label="Hear word"
-                    >
-                      Hear
-                    </button>
+              {open ? (
+                <div className="lt-stops">
+                  <p className="lt-chapter-sub">{unit.subtitle}</p>
+                  <ol className="lt-stop-list">
+                    {unit.lessons.map((lesson, index) => {
+                      const isNext = upNext?.lesson.id === lesson.id;
+                      const isDone = state.completedLessons.includes(lesson.id);
+                      const saved = state.lessons?.[lesson.id];
+                      const resuming = saved && !saved.done && saved.stepIndex > 0;
+                      const masteryScore = lessonMastery(state, lesson, lexicon);
+                      return (
+                        <li key={lesson.id} className={`lt-stop ${isNext ? 'is-next' : ''}`}>
+                          <span className="lt-stop-num" aria-hidden="true">{toPersianNumber(index + 1)}</span>
+                          <div className="lt-stop-body">
+                            <Link className="lt-stop-title" to={`/languages/${langId}/lessons/${lesson.id}`}>
+                              {lesson.title}
+                            </Link>
+                            <p className="lt-stop-meta">
+                              {isNext ? 'Up next' : isDone ? 'Done' : resuming ? `Resumes at step ${toPersianNumber(saved.stepIndex + 1)}` : 'Not started'}
+                              {isDone ? null : <span className="lt-dot-sep">·</span>}
+                              {isDone ? null : `${lesson.minutes} min`}
+                            </p>
+                            {isNext ? (
+                              <>
+                                <p className="lt-stop-can">{lesson.canDo}</p>
+                                <Link className="lt-primary lt-small" to={`/languages/${langId}/lessons/${lesson.id}`}>
+                                  {resuming ? 'Resume' : 'Start'}
+                                </Link>
+                              </>
+                            ) : null}
+                            <span className="lt-stop-ink" style={{ '--fill': masteryScore }} aria-label={`Mastery ${Math.round(masteryScore * 100)} percent`}>
+                              <span />
+                            </span>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                  {unit.id === 'first-conversations' ? (
+                    <p className="lt-chapter-foot">
+                      <Link to={`/languages/${langId}/partner`}>Talk with the Persian partner</Link> when these
+                      greetings feel automatic.
+                    </p>
                   ) : null}
                 </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      ) : null}
+              ) : null}
+            </section>
+          );
+        })}
+      </section>
+
+      <section className="lt-days" aria-label="Days you showed up">
+        <h2 className="lt-section-title">Days you showed up</h2>
+        <div className="lt-dots">
+          {days.map((day) => (
+            <span
+              key={day.day}
+              className={`lt-day-dot ${day.shown ? 'is-shown' : ''}`}
+              title={day.day}
+              aria-label={`${day.day}: ${day.shown ? 'you were here' : 'no visit'}`}
+            />
+          ))}
+        </div>
+        <p className="lt-note">
+          Fourteen days, nothing that resets. Your goal:{' '}
+          {GOALS.map((minutes, index) => (
+            <React.Fragment key={minutes}>
+              {index > 0 ? ', ' : ''}
+              <button
+                type="button"
+                className={`lt-link ${state.goalMinutes === minutes ? 'is-active' : ''}`}
+                onClick={() => changeGoal(minutes)}
+                aria-pressed={state.goalMinutes === minutes}
+              >
+                {minutes} min
+              </button>
+            </React.Fragment>
+          ))}
+          . It changes this line only.
+        </p>
+        <p className="lt-note">
+          <Link to={`/languages/${langId}/words`}>Your words</Link>
+          <span className="lt-dot-sep">·</span>
+          <Link to={`/languages/${langId}/dictionary`}>Dictionary</Link>
+        </p>
+      </section>
+
+      <footer className="lt-home-foot">
+        {!audioAvailable() ? <p className="lt-note">{NO_AUDIO_MESSAGE}.</p> : null}
+        <p className="lt-note">
+          Written by the VELORA team. Not reviewed by a native speaker yet; every lesson is a draft.
+        </p>
+      </footer>
     </div>
   );
 }
