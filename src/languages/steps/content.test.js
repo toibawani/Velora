@@ -1,6 +1,7 @@
 import pack from '../packs/persian.json';
 import { parseSteps } from './schema';
 import { buildLexicon } from './lexicon';
+import clips from '../tutor/clips.json';
 
 const lessons = pack.units.flatMap((unit) => unit.lessons);
 const lexicon = buildLexicon(pack);
@@ -115,6 +116,13 @@ describe('Persian pack content', () => {
       expect({ word: entry.target, built }).toEqual({ word: entry.target, built: entry.target });
       expect(step.tiles.length).toBeGreaterThan(step.answerIds.length);
     });
+  });
+
+  it('has a clip for every word, and says it is synthetic', () => {
+    const missing = lexicon.filter((word) => !clips.clips[word.id]);
+    expect(missing.map((word) => word.id)).toEqual([]);
+    const unmarked = Object.values(clips.clips).filter((clip) => !clip.status || !clip.voice || !clip.license);
+    expect(unmarked).toEqual([]);
   });
 
   it('never offers the answer twice or an option that means the same', () => {

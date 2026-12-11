@@ -54,16 +54,17 @@ if (PIPER_BIN && !fs.existsSync(PIPER_BIN)) {
 // Either a piper binary, or the pip package's module. The binary release for
 // macOS is missing its dylibs, so the pip wheel is the reliable route.
 const piperCommand = PIPER_BIN
-  ? { command: PIPER_BIN, args: ['--model', PIPER_MODEL, '--output_file', '{wav}', '--length_scale', '1.1'] }
-  : { command: 'python3', args: ['-m', 'piper', '-m', PIPER_MODEL, '-f', '{wav}', '--length-scale', '1.1'] };
+  ? { command: PIPER_BIN, args: ['-m', PIPER_MODEL, '-f', '{wav}', '--length-scale', '1.1'] }
+  : { command: 'piper', args: ['-m', PIPER_MODEL, '-f', '{wav}', '--length-scale', '1.1'] };
 
 const { buildLexicon } = await import(pathToFileURL(path.join(ROOT, 'src/languages/steps/lexicon.js')).href);
 const pack = JSON.parse(fs.readFileSync(PACK, 'utf8'));
-const lexicon = buildLexicon(pack).filter((word) => word.kind !== 'letter');
+const lexicon = buildLexicon(pack);
 
 /* ---------- wav trim and level, no ffmpeg ---------- */
 
-function readWav(buffer) {
+function readWav(file) {
+  const buffer = fs.readFileSync(file);
   const riff = buffer.toString('ascii', 0, 4);
   if (riff !== 'RIFF') throw new Error('not a wav');
   let at = 12;
@@ -83,7 +84,9 @@ function readWav(buffer) {
 
 function trimAndLevel(input, output) {
   const { fmt, data } = readWav(input);
-  const samples = new Int16Array(data.buffer, data.byteOffset, Math.floor(data.length / 2));
+  const count = Math.floor(data.length / 2);
+  const samples = new Int16Array(count);
+  for (let index = 0; index < count; index += 1) samples[index] = data.readInt16LE(index * 2);
   const peakOf = (from, to) => {
     let peak = 0;
     for (let index = from; index < to; index += 1) peak = Math.max(peak, Math.abs(samples[index]));
@@ -165,7 +168,7 @@ for (const word of lexicon) {
   const speak = spawnSync(
     piperCommand.command,
     piperCommand.args.map((arg) => (arg === '{wav}' ? wav : arg)),
-    { input: `${word.target}\n`, encoding: 'buffer' }
+    { input: `${word.target}\n`, encoding: null }
   );
   if (speak.status !== 0 || !fs.existsSync(wav)) {
     failed += 1;
