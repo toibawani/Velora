@@ -12,6 +12,15 @@ import {
   ReadStory,
 } from './Exercises';
 
+// A device with a Persian voice, so the hearing exercise stays a hearing
+// exercise. The no-audio path is covered by the component reading the same
+// flag from the audio module.
+jest.mock('../../languages/tutor/audio', () => ({
+  audioAvailable: () => true,
+  playWord: jest.fn(),
+  NO_AUDIO_MESSAGE: 'no audio',
+}));
+
 const pickStep = {
   type: 'read-pick',
   id: 'read-pick-1',
@@ -67,8 +76,10 @@ describe('exercise components', () => {
         showTranslit="hidden"
       />
     );
-    fireEvent.click(screen.getByText('بازار'));
+    fireEvent.click(screen.getByText('market'));
     expect(onChange).toHaveBeenCalledWith('o1');
+    // The script stays hidden until the answer is checked.
+    expect(screen.queryByText('بازار')).toBeNull();
   });
 
   it('TileBuild adds tiles in order and undoes', () => {

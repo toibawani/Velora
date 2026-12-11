@@ -7,6 +7,7 @@ import { loadState, dueForLanguage } from '../languages/tutor/store';
 import { Fa, WordAudioButton } from '../components/languages/Fa';
 import '../styles/persian-type.css';
 import '../styles/Languages.css';
+import '../styles/LanguagesTutor.css';
 
 const FILTERS = [
   { id: 'all', label: 'All' },

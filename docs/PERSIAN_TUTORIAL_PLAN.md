@@ -81,3 +81,13 @@ Your words + warm-up → polish and gates. Each step: commit, push, run the gate
   signed-in paths, and the old `/lesson/` URL keeps working as a redirect.
 - **Budget.** New CSS and exercise components grow the CSS chunk. Everything new is lazy-loaded per
   route; measure before and after with `npm run budget`.
+
+## Outcome
+
+Built as planned, with three deviations, all stated plainly:
+
+- **Trace is a canvas with a faint model**, but it is self-checked ("I traced it"), not auto-graded, as the brief asks. The on-screen Persian keyboard, recording (`say-it`) and the "I already read Arabic script" skip test were not built; they are stretch items and the session ran out before them.
+- **Read-story glosses whole lines, not single words.** The pack stores a line and its English, not per-word glosses, and inventing glosses would mean inventing Persian. Tapping a line shows its meaning; nothing is saved to Your words from a story.
+- **SmartRevision was not reused.** It schedules atlas lessons, not words, and has no answer loop. The word boxes live in `velora_language_tutor`, migrated from the old `velora_language_progress` once.
+
+Numbers from the final build: see the pull request description.

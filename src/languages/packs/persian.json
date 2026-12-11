@@ -47,30 +47,30 @@
               "options": [
                 {
                   "id": "o1",
+                  "target": "محله",
+                  "translit": "mahalle",
+                  "english": "Neighborhood"
+                },
+                {
+                  "id": "o2",
                   "target": "کاروان",
                   "translit": "kārvān",
                   "english": "caravan"
                 },
                 {
-                  "id": "o2",
-                  "target": "بله، کوه پنهان است.",
-                  "translit": "baleh, kūh penhān ast.",
-                  "english": "Yes, the mountain is hidden."
-                },
-                {
                   "id": "o3",
-                  "target": "گوش به زنگ بودن",
-                  "translit": "gūsh be zang būdan",
-                  "english": "to be on alert"
+                  "target": "بازار",
+                  "translit": "bāzār",
+                  "english": "Market / bazaar"
                 },
                 {
                   "id": "o4",
-                  "target": "لطفاً",
-                  "translit": "lotfan",
-                  "english": "Please"
+                  "target": "خانه",
+                  "translit": "khāne",
+                  "english": "Home / house"
                 }
               ],
-              "answerId": "o1",
+              "answerId": "o2",
               "why": "Listen for the first sound: kārvān."
             },
             {
@@ -84,30 +84,30 @@
               "options": [
                 {
                   "id": "o1",
-                  "target": "بله، کوه پنهان است.",
-                  "translit": "baleh, kūh penhān ast.",
-                  "english": "Yes, the mountain is hidden."
-                },
-                {
-                  "id": "o2",
-                  "target": "لطفاً",
-                  "translit": "lotfan",
-                  "english": "Please"
-                },
-                {
-                  "id": "o3",
-                  "target": "گوش به زنگ بودن",
-                  "translit": "gūsh be zang būdan",
-                  "english": "to be on alert"
-                },
-                {
-                  "id": "o4",
                   "target": "کاروان",
                   "translit": "kārvān",
                   "english": "caravan"
+                },
+                {
+                  "id": "o2",
+                  "target": "خوبم",
+                  "translit": "khūb-am",
+                  "english": "I am good (-am)"
+                },
+                {
+                  "id": "o3",
+                  "target": "خوبی",
+                  "translit": "khūb-ī",
+                  "english": "You (sg) are good (-ī)"
+                },
+                {
+                  "id": "o4",
+                  "target": "خوبه",
+                  "translit": "khūb-e",
+                  "english": "He/she/it is good (-e spoken)"
                 }
               ],
-              "answerId": "o4",
+              "answerId": "o1",
               "why": "caravan is کاروان (kārvān)."
             },
             {
@@ -247,30 +247,30 @@
               "options": [
                 {
                   "id": "o1",
-                  "target": "صبح بخیر",
-                  "translit": "sobh bekheyr",
-                  "english": "Good morning"
-                },
-                {
-                  "id": "o2",
-                  "target": "برنج",
-                  "translit": "berenj",
-                  "english": "Rice"
-                },
-                {
-                  "id": "o3",
                   "target": "خاکی",
                   "translit": "khāki",
                   "english": "khaki"
                 },
                 {
+                  "id": "o2",
+                  "target": "ببخشید",
+                  "translit": "bebakhshid",
+                  "english": "Excuse me / sorry"
+                },
+                {
+                  "id": "o3",
+                  "target": "چطوری؟",
+                  "translit": "chetori?",
+                  "english": "How are you? (casual)"
+                },
+                {
                   "id": "o4",
-                  "target": "تأکید کرد",
-                  "translit": "ta'kīd kard",
-                  "english": "stressed / insisted"
+                  "target": "بله",
+                  "translit": "bale",
+                  "english": "Yes"
                 }
               ],
-              "answerId": "o3",
+              "answerId": "o1",
               "why": "khaki is خاکی (khāki)."
             },
             {
@@ -347,7 +347,13 @@
             "title": "Why Persian hides in English",
             "story": "Persian travelled through trade, empire, and poetry. Words like bazaar, caravan, shawl, khaki, pajamas, paradise, checkmate, lemon, and spinach all came in through contact with Persian-speaking worlds. You already know them; now you can say them in Persian."
           },
-          "unitId": "persian-you-already-know"
+          "unitId": "persian-you-already-know",
+          "wordIds": [
+            "karvan",
+            "shal",
+            "khaki",
+            "peyjameh"
+          ]
         },
         {
           "id": "spoken-and-written-persian",
@@ -520,30 +526,30 @@
               "options": [
                 {
                   "id": "o1",
+                  "target": "روز",
+                  "translit": "rūz",
+                  "english": "Day"
+                },
+                {
+                  "id": "o2",
                   "target": "خانه",
                   "translit": "khāne",
                   "english": "Home / house"
                 },
                 {
-                  "id": "o2",
-                  "target": "هشت",
-                  "translit": "hasht",
-                  "english": "Eight"
-                },
-                {
                   "id": "o3",
-                  "target": "لطفاً",
-                  "translit": "lotfan",
-                  "english": "Please"
+                  "target": "زود",
+                  "translit": "zūd",
+                  "english": "Soon / early"
                 },
                 {
                   "id": "o4",
-                  "target": "این چنده؟",
-                  "translit": "īn chand-e?",
-                  "english": "How much is this?"
+                  "target": "ساعت",
+                  "translit": "sā'at",
+                  "english": "Hour / clock"
                 }
               ],
-              "answerId": "o1",
+              "answerId": "o2",
               "why": "Listen for the first sound: khāne."
             },
             {
@@ -557,30 +563,30 @@
               "options": [
                 {
                   "id": "o1",
-                  "target": "لطفاً",
-                  "translit": "lotfan",
-                  "english": "Please"
-                },
-                {
-                  "id": "o2",
                   "target": "خانه",
                   "translit": "khāne",
                   "english": "Home / house"
                 },
                 {
+                  "id": "o2",
+                  "target": "اسفناج",
+                  "translit": "esfenāj",
+                  "english": "spinach"
+                },
+                {
                   "id": "o3",
-                  "target": "هشت",
-                  "translit": "hasht",
-                  "english": "Eight"
+                  "target": "ب",
+                  "translit": "b",
+                  "english": "isolated b"
                 },
                 {
                   "id": "o4",
-                  "target": "این چنده؟",
-                  "translit": "īn chand-e?",
-                  "english": "How much is this?"
+                  "target": "پ",
+                  "translit": "p",
+                  "english": "isolated p"
                 }
               ],
-              "answerId": "o2",
+              "answerId": "o1",
               "why": "Home / house is خانه (khāne)."
             },
             {
@@ -670,30 +676,30 @@
               "options": [
                 {
                   "id": "o1",
-                  "target": "حالتون چطوره؟",
-                  "translit": "hāletūn chetor-e?",
-                  "english": "How are you? (polite spoken)"
+                  "target": "بعد",
+                  "translit": "ba'd",
+                  "english": "Later / after"
                 },
                 {
                   "id": "o2",
-                  "target": "خوب است",
-                  "translit": "khūb ast / spoken: khūb-e",
-                  "english": "It is good"
+                  "target": "زود",
+                  "translit": "zūd",
+                  "english": "Soon / early"
                 },
                 {
                   "id": "o3",
-                  "target": "نان",
-                  "translit": "nān",
-                  "english": "Bread"
+                  "target": "ساعت",
+                  "translit": "sā'at",
+                  "english": "Hour / clock"
                 },
                 {
                   "id": "o4",
-                  "target": "مادر",
-                  "translit": "mādar",
-                  "english": "Mother"
+                  "target": "خوب است",
+                  "translit": "khūb ast / spoken: khūb-e",
+                  "english": "It is good"
                 }
               ],
-              "answerId": "o2",
+              "answerId": "o4",
               "why": "Listen for the first sound: khūb ast / spoken: khūb-e."
             },
             {
@@ -713,21 +719,21 @@
                 },
                 {
                   "id": "o2",
-                  "target": "زدن",
-                  "translit": "zadan",
-                  "english": "to hit/strike"
+                  "target": "ممنون",
+                  "translit": "mamnūn",
+                  "english": "Thank you"
                 },
                 {
                   "id": "o3",
-                  "target": "برنج",
-                  "translit": "berenj",
-                  "english": "Rice"
+                  "target": "لطفاً",
+                  "translit": "lotfan",
+                  "english": "Please"
                 },
                 {
                   "id": "o4",
-                  "target": "اسم من ... است",
-                  "translit": "esm-e man ... ast",
-                  "english": "My name is ..."
+                  "target": "ببخشید",
+                  "translit": "bebakhshid",
+                  "english": "Excuse me / sorry"
                 }
               ],
               "answerId": "o1",
@@ -796,7 +802,14 @@
               "why": "خوب است — khūb ast / spoken: khūb-e"
             }
           ],
-          "unitId": "persian-you-already-know"
+          "unitId": "persian-you-already-know",
+          "wordIds": [
+            "wb-khane",
+            "is-good",
+            "whats-new",
+            "a",
+            "karvan"
+          ]
         }
       ],
       "nativeTitle": "کلماتی که می‌شناسی",
@@ -927,30 +940,30 @@
               "options": [
                 {
                   "id": "o1",
-                  "target": "شیر",
-                  "translit": "shēr / shīr",
-                  "english": "Dari keeps ē/ō distinct: milk vs lion"
-                },
-                {
-                  "id": "o2",
-                  "target": "داشتن",
-                  "translit": "dāshtan",
-                  "english": "to have"
-                },
-                {
-                  "id": "o3",
                   "target": "ممنون",
                   "translit": "mamnūn",
                   "english": "Thank you"
                 },
                 {
+                  "id": "o2",
+                  "target": "این",
+                  "translit": "in",
+                  "english": "This"
+                },
+                {
+                  "id": "o3",
+                  "target": "آن",
+                  "translit": "ān",
+                  "english": "That"
+                },
+                {
                   "id": "o4",
-                  "target": "خوبه",
-                  "translit": "khūb-e",
-                  "english": "He/she/it is good (-e spoken)"
+                  "target": "چی",
+                  "translit": "chi",
+                  "english": "What"
                 }
               ],
-              "answerId": "o3",
+              "answerId": "o1",
               "why": "Thank you is ممنون (mamnūn)."
             },
             {
@@ -963,30 +976,30 @@
               "options": [
                 {
                   "id": "o1",
-                  "target": "شیر",
-                  "translit": "shēr / shīr",
-                  "english": "Dari keeps ē/ō distinct: milk vs lion"
+                  "target": "د",
+                  "translit": "d (dāl)",
+                  "english": "Like 'd' in 'door' — refuses to connect to the left"
                 },
                 {
                   "id": "o2",
-                  "target": "داشتن",
-                  "translit": "dāshtan",
-                  "english": "to have"
-                },
-                {
-                  "id": "o3",
-                  "target": "خوبه",
-                  "translit": "khūb-e",
-                  "english": "He/she/it is good (-e spoken)"
-                },
-                {
-                  "id": "o4",
                   "target": "ممنون",
                   "translit": "mamnūn",
                   "english": "Thank you"
+                },
+                {
+                  "id": "o3",
+                  "target": "باب",
+                  "translit": "bāb",
+                  "english": "door/gate"
+                },
+                {
+                  "id": "o4",
+                  "target": "بابا",
+                  "translit": "bābā",
+                  "english": "dad"
                 }
               ],
-              "answerId": "o4",
+              "answerId": "o2",
               "why": "Listen for the first sound: mamnūn."
             },
             {
@@ -1135,7 +1148,13 @@
             "title": "Right to left, like a river",
             "story": "Persian is written right to left. The letters ب پ ت ث share one boat-like body; only the dots change. Learning shapes in families lets you read real words within minutes."
           },
-          "unitId": "sound-and-script"
+          "unitId": "sound-and-script",
+          "wordIds": [
+            "wb-merci",
+            "b-2",
+            "p",
+            "t"
+          ]
         },
         {
           "id": "stubborn-letters-and-vowels",
@@ -1375,30 +1394,30 @@
               "options": [
                 {
                   "id": "o1",
-                  "target": "پایین",
-                  "translit": "pāyin",
-                  "english": "Down"
-                },
-                {
-                  "id": "o2",
                   "target": "ر",
                   "translit": "r (re)",
                   "english": "Lightly tapped 'r' — drops cleanly below the line"
                 },
                 {
+                  "id": "o2",
+                  "target": "خانه",
+                  "translit": "khāne",
+                  "english": "Home / house"
+                },
+                {
                   "id": "o3",
-                  "target": "من چای می نوشم",
-                  "translit": "man chāy mīnūsham",
-                  "english": "I drink tea (lit. I tea drink)"
+                  "target": "محله",
+                  "translit": "mahalle",
+                  "english": "Neighborhood"
                 },
                 {
                   "id": "o4",
-                  "target": "خوبم",
-                  "translit": "khūb-am",
-                  "english": "I am good (-am)"
+                  "target": "حالا",
+                  "translit": "hālā",
+                  "english": "Now"
                 }
               ],
-              "answerId": "o2",
+              "answerId": "o1",
               "why": "Lightly tapped 'r' — drops cleanly below the line is ر (r (re))."
             },
             {
@@ -1411,30 +1430,30 @@
               "options": [
                 {
                   "id": "o1",
+                  "target": "اسفناج",
+                  "translit": "esfenāj",
+                  "english": "spinach"
+                },
+                {
+                  "id": "o2",
                   "target": "ر",
                   "translit": "r (re)",
                   "english": "Lightly tapped 'r' — drops cleanly below the line"
                 },
                 {
-                  "id": "o2",
-                  "target": "پایین",
-                  "translit": "pāyin",
-                  "english": "Down"
-                },
-                {
                   "id": "o3",
-                  "target": "من چای می نوشم",
-                  "translit": "man chāy mīnūsham",
-                  "english": "I drink tea (lit. I tea drink)"
+                  "target": "پیژامه",
+                  "translit": "peyjāmeh",
+                  "english": "pajamas"
                 },
                 {
                   "id": "o4",
-                  "target": "خوبم",
-                  "translit": "khūb-am",
-                  "english": "I am good (-am)"
+                  "target": "لیمو",
+                  "translit": "limū",
+                  "english": "lemon"
                 }
               ],
-              "answerId": "o1",
+              "answerId": "o2",
               "why": "Listen for the first sound: r (re)."
             },
             {
@@ -1546,21 +1565,21 @@
               "options": [
                 {
                   "id": "o1",
-                  "target": "خداحافظ",
-                  "translit": "khodā hāfez",
-                  "english": "Goodbye"
+                  "target": "گرداب",
+                  "translit": "gerdāb",
+                  "english": "Whirlpool (gerd 'round' + āb 'water')"
                 },
                 {
                   "id": "o2",
-                  "target": "شما",
-                  "translit": "shomā",
-                  "english": "You (polite/plural)"
+                  "target": "سبکبار",
+                  "translit": "sabok-bār",
+                  "english": "Lightly-laden (unburdened)"
                 },
                 {
                   "id": "o3",
-                  "target": "هل",
-                  "translit": "hel",
-                  "english": "Cardamom"
+                  "target": "چشم!",
+                  "translit": "chashm!",
+                  "english": "Gladly / right away / I'll see to it"
                 },
                 {
                   "id": "o4",
@@ -1597,7 +1616,12 @@
               "why": "ر says “r (re)”. Lightly tapped 'r' — drops cleanly below the line."
             }
           ],
-          "unitId": "sound-and-script"
+          "unitId": "sound-and-script",
+          "wordIds": [
+            "letter-re",
+            "letter-vav",
+            "wb-merci"
+          ]
         },
         {
           "id": "reading-real-words",
@@ -1670,21 +1694,21 @@
                 },
                 {
                   "id": "o2",
-                  "target": "خوبه",
-                  "translit": "khūb-e",
-                  "english": "He/she/it is good (-e spoken)"
+                  "target": "هشت",
+                  "translit": "hasht",
+                  "english": "Eight"
                 },
                 {
                   "id": "o3",
-                  "target": "بر اساس گزارش",
-                  "translit": "bar asās-e gozāresh-e",
-                  "english": "According to the report"
+                  "target": "ده",
+                  "translit": "dah",
+                  "english": "Ten"
                 },
                 {
                   "id": "o4",
-                  "target": "دیروز",
-                  "translit": "dirūz",
-                  "english": "Yesterday"
+                  "target": "مادر",
+                  "translit": "mādar",
+                  "english": "Mother"
                 }
               ],
               "answerId": "o1",
@@ -1700,30 +1724,30 @@
               "options": [
                 {
                   "id": "o1",
+                  "target": "محله",
+                  "translit": "mahalle",
+                  "english": "Neighborhood"
+                },
+                {
+                  "id": "o2",
                   "target": "آب",
                   "translit": "āb",
                   "english": "Water"
                 },
                 {
-                  "id": "o2",
-                  "target": "خوبه",
-                  "translit": "khūb-e",
-                  "english": "He/she/it is good (-e spoken)"
-                },
-                {
                   "id": "o3",
-                  "target": "بر اساس گزارش",
-                  "translit": "bar asās-e gozāresh-e",
-                  "english": "According to the report"
+                  "target": "بازار",
+                  "translit": "bāzār",
+                  "english": "Market / bazaar"
                 },
                 {
                   "id": "o4",
-                  "target": "دیروز",
-                  "translit": "dirūz",
-                  "english": "Yesterday"
+                  "target": "خانه",
+                  "translit": "khāne",
+                  "english": "Home / house"
                 }
               ],
-              "answerId": "o1",
+              "answerId": "o2",
               "why": "Listen for the first sound: āb."
             },
             {
@@ -1895,7 +1919,14 @@
             "title": "Reading without all the vowels",
             "story": "Persian writing shows long vowels but hides short ones. You infer them from context and memory. This is the main reading skill for new learners, and it gets easier with each word."
           },
-          "unitId": "sound-and-script"
+          "unitId": "sound-and-script",
+          "wordIds": [
+            "wb-ab",
+            "wb-nan",
+            "wb-khane",
+            "bab",
+            "wb-merci"
+          ]
         }
       ],
       "nativeTitle": "صدا و خط",
@@ -2081,30 +2112,30 @@
               "options": [
                 {
                   "id": "o1",
+                  "target": "خیابان",
+                  "translit": "khiyābān",
+                  "english": "Street"
+                },
+                {
+                  "id": "o2",
                   "target": "خوبم، ممنون",
                   "translit": "khūbam, mamnūn",
                   "english": "I'm fine, thanks"
                 },
                 {
-                  "id": "o2",
-                  "target": "گرفتن",
-                  "translit": "gereftan",
-                  "english": "to take/get"
-                },
-                {
                   "id": "o3",
-                  "target": "ساعت",
-                  "translit": "sā'at",
-                  "english": "Hour / clock"
+                  "target": "بالا",
+                  "translit": "bālā",
+                  "english": "Up"
                 },
                 {
                   "id": "o4",
-                  "target": "سبکبار",
-                  "translit": "sabok-bār",
-                  "english": "Lightly-laden (unburdened)"
+                  "target": "پایین",
+                  "translit": "pāyin",
+                  "english": "Down"
                 }
               ],
-              "answerId": "o1",
+              "answerId": "o2",
               "why": "Listen for the first sound: khūbam, mamnūn."
             },
             {
@@ -2118,30 +2149,30 @@
               "options": [
                 {
                   "id": "o1",
-                  "target": "گرفتن",
-                  "translit": "gereftan",
-                  "english": "to take/get"
-                },
-                {
-                  "id": "o2",
                   "target": "خوبم، ممنون",
                   "translit": "khūbam, mamnūn",
                   "english": "I'm fine, thanks"
                 },
                 {
+                  "id": "o2",
+                  "target": "لطفاً",
+                  "translit": "lotfan",
+                  "english": "Please"
+                },
+                {
                   "id": "o3",
-                  "target": "سبکبار",
-                  "translit": "sabok-bār",
-                  "english": "Lightly-laden (unburdened)"
+                  "target": "ببخشید",
+                  "translit": "bebakhshid",
+                  "english": "Excuse me / sorry"
                 },
                 {
                   "id": "o4",
-                  "target": "ساعت",
-                  "translit": "sā'at",
-                  "english": "Hour / clock"
+                  "target": "چطوری؟",
+                  "translit": "chetori?",
+                  "english": "How are you? (casual)"
                 }
               ],
-              "answerId": "o2",
+              "answerId": "o1",
               "why": "I'm fine, thanks is خوبم، ممنون (khūbam, mamnūn)."
             },
             {
@@ -2240,30 +2271,30 @@
               "options": [
                 {
                   "id": "o1",
-                  "target": "اسم من می ناست",
-                  "translit": "esm-e man Mīnā-st",
-                  "english": "My name is Mina"
+                  "target": "هشت",
+                  "translit": "hasht",
+                  "english": "Eight"
                 },
                 {
                   "id": "o2",
-                  "target": "بچه",
-                  "translit": "bache",
-                  "english": "Child (casual)"
+                  "target": "ده",
+                  "translit": "dah",
+                  "english": "Ten"
                 },
                 {
                   "id": "o3",
-                  "target": "حالتون چطوره؟",
-                  "translit": "hāletūn chetor-e?",
-                  "english": "How are you? (polite spoken)"
+                  "target": "مادر",
+                  "translit": "mādar",
+                  "english": "Mother"
                 },
                 {
                   "id": "o4",
-                  "target": "داشتن",
-                  "translit": "dāshtan",
-                  "english": "to have"
+                  "target": "حالتون چطوره؟",
+                  "translit": "hāletūn chetor-e?",
+                  "english": "How are you? (polite spoken)"
                 }
               ],
-              "answerId": "o3",
+              "answerId": "o4",
               "why": "Listen for the first sound: hāletūn chetor-e?."
             },
             {
@@ -2367,7 +2398,13 @@
               "why": "حالتون چطوره؟ — hāletūn chetor-e?"
             }
           ],
-          "unitId": "first-conversations"
+          "unitId": "first-conversations",
+          "wordIds": [
+            "wb-khubam",
+            "how-are-you",
+            "your-place-empty",
+            "wb-chetori"
+          ]
         },
         {
           "id": "numbers-and-bazaar",
@@ -2512,9 +2549,9 @@
               "options": [
                 {
                   "id": "o1",
-                  "target": "خوبه",
-                  "translit": "khūb-e",
-                  "english": "He/she/it is good (-e spoken)"
+                  "target": "دلچسب",
+                  "translit": "delchasb",
+                  "english": "Heart-pleasing / cozy"
                 },
                 {
                   "id": "o2",
@@ -2524,15 +2561,15 @@
                 },
                 {
                   "id": "o3",
-                  "target": "سلامت باشید، ممنون!",
-                  "translit": "salāmat bāshīd, mamnūn!",
-                  "english": "May you stay healthy, thank you!"
+                  "target": "نبات",
+                  "translit": "nabāt",
+                  "english": "Saffron rock candy"
                 },
                 {
                   "id": "o4",
-                  "target": "خوبم، ممنون",
-                  "translit": "khūbam, mamnūn",
-                  "english": "I'm fine, thanks"
+                  "target": "هل",
+                  "translit": "hel",
+                  "english": "Cardamom"
                 }
               ],
               "answerId": "o2",
@@ -2549,30 +2586,30 @@
               "options": [
                 {
                   "id": "o1",
-                  "target": "خوبه",
-                  "translit": "khūb-e",
-                  "english": "He/she/it is good (-e spoken)"
-                },
-                {
-                  "id": "o2",
                   "target": "این چنده؟",
                   "translit": "īn chand-e?",
                   "english": "How much is this?"
                 },
                 {
+                  "id": "o2",
+                  "target": "هشت",
+                  "translit": "hasht",
+                  "english": "Eight"
+                },
+                {
                   "id": "o3",
-                  "target": "سلامت باشید، ممنون!",
-                  "translit": "salāmat bāshīd, mamnūn!",
-                  "english": "May you stay healthy, thank you!"
+                  "target": "مادر",
+                  "translit": "mādar",
+                  "english": "Mother"
                 },
                 {
                   "id": "o4",
-                  "target": "خوبم، ممنون",
-                  "translit": "khūbam, mamnūn",
-                  "english": "I'm fine, thanks"
+                  "target": "پدر",
+                  "translit": "pedar",
+                  "english": "Father"
                 }
               ],
-              "answerId": "o2",
+              "answerId": "o1",
               "why": "How much is this? is این چنده؟ (īn chand-e?)."
             },
             {
@@ -2609,21 +2646,21 @@
               "options": [
                 {
                   "id": "o1",
-                  "target": "سه",
-                  "translit": "se",
-                  "english": "Three"
+                  "target": "گوشت",
+                  "translit": "gūsht",
+                  "english": "Meat"
                 },
                 {
                   "id": "o2",
-                  "target": "دربست چنده؟",
-                  "translit": "darbast chand-e?",
-                  "english": "How much for a private taxi?"
+                  "target": "شیرینی",
+                  "translit": "shirini",
+                  "english": "Sweets / pastry"
                 },
                 {
                   "id": "o3",
-                  "target": "فردا می رم بازار.",
-                  "translit": "fardā mīram bāzār.",
-                  "english": "Tomorrow I'm going to the bazaar."
+                  "target": "راست",
+                  "translit": "rāst",
+                  "english": "Right"
                 },
                 {
                   "id": "o4",
@@ -2756,30 +2793,30 @@
               "options": [
                 {
                   "id": "o1",
+                  "target": "مادر",
+                  "translit": "mādar",
+                  "english": "Mother"
+                },
+                {
+                  "id": "o2",
+                  "target": "پدر",
+                  "translit": "pedar",
+                  "english": "Father"
+                },
+                {
+                  "id": "o3",
                   "target": "جای شما خالی",
                   "translit": "jā-ye shomā khālī",
                   "english": "Wish you were here (lit. your place is empty)"
                 },
                 {
-                  "id": "o2",
-                  "target": "تو ← شما ← ایشان",
-                  "translit": "to (intimate) → shomā (polite) → īshūn (respectful 3rd person)",
-                  "english": "Three everyday registers of politeness"
-                },
-                {
-                  "id": "o3",
-                  "target": "شب بخیر",
-                  "translit": "shab bekheyr",
-                  "english": "Good night"
-                },
-                {
                   "id": "o4",
-                  "target": "بعد",
-                  "translit": "ba'd",
-                  "english": "Later / after"
+                  "target": "ده",
+                  "translit": "dah",
+                  "english": "Ten"
                 }
               ],
-              "answerId": "o1",
+              "answerId": "o3",
               "why": "Listen for the first sound: jā-ye shomā khālī."
             },
             {
@@ -2793,7 +2830,13 @@
               "why": "Trace it once with your finger, then check the shape against the model."
             }
           ],
-          "unitId": "first-conversations"
+          "unitId": "first-conversations",
+          "wordIds": [
+            "how-much",
+            "two-teas",
+            "wb-khubam",
+            "your-place-empty"
+          ]
         },
         {
           "id": "directions-and-taxi",
@@ -2936,30 +2979,30 @@
               "options": [
                 {
                   "id": "o1",
-                  "target": "روز",
-                  "translit": "rūz",
-                  "english": "Day"
+                  "target": "باب",
+                  "translit": "bāb",
+                  "english": "door/gate"
                 },
                 {
                   "id": "o2",
-                  "target": "خوبه",
-                  "translit": "khūb-e",
-                  "english": "He/she/it is good (-e spoken)"
-                },
-                {
-                  "id": "o3",
-                  "target": "به نام خداوند جان و خرد",
-                  "translit": "be nā-mē kho-dā-van-de jā-nō khe-rad",
-                  "english": "Ferdowsi's Shāhnāmeh and Saadi's Bani Ādam both use motaqāreb (∪ — —), while Rumi's Masnavī uses the contemplative ramal meter (— ∪ — —)."
-                },
-                {
-                  "id": "o4",
                   "target": "مترو کجاست؟",
                   "translit": "metro kojā-st?",
                   "english": "Where is the metro?"
+                },
+                {
+                  "id": "o3",
+                  "target": "پ",
+                  "translit": "p",
+                  "english": "isolated p"
+                },
+                {
+                  "id": "o4",
+                  "target": "ث",
+                  "translit": "s",
+                  "english": "isolated th"
                 }
               ],
-              "answerId": "o4",
+              "answerId": "o2",
               "why": "Listen for the first sound: metro kojā-st?."
             },
             {
@@ -2973,30 +3016,30 @@
               "options": [
                 {
                   "id": "o1",
-                  "target": "به نام خداوند جان و خرد",
-                  "translit": "be nā-mē kho-dā-van-de jā-nō khe-rad",
-                  "english": "Ferdowsi's Shāhnāmeh and Saadi's Bani Ādam both use motaqāreb (∪ — —), while Rumi's Masnavī uses the contemplative ramal meter (— ∪ — —)."
-                },
-                {
-                  "id": "o2",
                   "target": "مترو کجاست؟",
                   "translit": "metro kojā-st?",
                   "english": "Where is the metro?"
                 },
                 {
+                  "id": "o2",
+                  "target": "گرفتن",
+                  "translit": "gereftan",
+                  "english": "to take/get"
+                },
+                {
                   "id": "o3",
-                  "target": "خوبه",
-                  "translit": "khūb-e",
-                  "english": "He/she/it is good (-e spoken)"
+                  "target": "چنار",
+                  "translit": "chenār",
+                  "english": "Plane tree (sycamore)"
                 },
                 {
                   "id": "o4",
-                  "target": "روز",
-                  "translit": "rūz",
-                  "english": "Day"
+                  "target": "نبات",
+                  "translit": "nabāt",
+                  "english": "Saffron rock candy"
                 }
               ],
-              "answerId": "o2",
+              "answerId": "o1",
               "why": "Where is the metro? is مترو کجاست؟ (metro kojā-st?)."
             },
             {
@@ -3095,30 +3138,30 @@
               "options": [
                 {
                   "id": "o1",
-                  "target": "چشم!",
-                  "translit": "chashm!",
-                  "english": "Gladly / right away / I'll see to it"
+                  "target": "محله",
+                  "translit": "mahalle",
+                  "english": "Neighborhood"
                 },
                 {
                   "id": "o2",
+                  "target": "امروز",
+                  "translit": "emrūz",
+                  "english": "Today"
+                },
+                {
+                  "id": "o3",
                   "target": "فردا",
                   "translit": "fardā",
                   "english": "Tomorrow"
                 },
                 {
-                  "id": "o3",
+                  "id": "o4",
                   "target": "مستقیم، دست راست، دست چپ",
                   "translit": "mostaqīm, dast-e rāst, dast-e chap",
                   "english": "Straight ahead, on the right, on the left"
-                },
-                {
-                  "id": "o4",
-                  "target": "رفتم بازار و چای خریدم.",
-                  "translit": "raftam bāzār o chāy kharīdam.",
-                  "english": "I went to the bazaar and bought tea."
                 }
               ],
-              "answerId": "o3",
+              "answerId": "o4",
               "why": "Listen for the first sound: mostaqīm, dast-e rāst, dast-e chap."
             },
             {
@@ -3169,30 +3212,30 @@
               "options": [
                 {
                   "id": "o1",
-                  "target": "خوشحال شدن",
-                  "translit": "khoshhāl shodan",
-                  "english": "To become happy / pleased to meet you"
-                },
-                {
-                  "id": "o2",
-                  "target": "فردا می رم بازار.",
-                  "translit": "fardā mīram bāzār.",
-                  "english": "Tomorrow I'm going to the bazaar."
-                },
-                {
-                  "id": "o3",
                   "target": "ببخشید، بازار کجاست؟",
                   "translit": "bebakhshīd, bāzār kojā-st?",
                   "english": "Excuse me, where is the bazaar?"
                 },
                 {
+                  "id": "o2",
+                  "target": "خوبیم",
+                  "translit": "khūb-īm",
+                  "english": "We are good (-īm)"
+                },
+                {
+                  "id": "o3",
+                  "target": "کردن",
+                  "translit": "kardan",
+                  "english": "to do/make (most frequent)"
+                },
+                {
                   "id": "o4",
-                  "target": "فرزند",
-                  "translit": "farzand",
-                  "english": "Child"
+                  "target": "شدن",
+                  "translit": "shodan",
+                  "english": "to become"
                 }
               ],
-              "answerId": "o3",
+              "answerId": "o1",
               "why": "Excuse me, where is the bazaar? is ببخشید، بازار کجاست؟ (bebakhshīd, bāzār kojā-st?)."
             },
             {
@@ -3238,7 +3281,13 @@
               "why": "مستقیم، دست راست، دست چپ — mostaqīm, dast-e rāst, dast-e chap"
             }
           ],
-          "unitId": "first-conversations"
+          "unitId": "first-conversations",
+          "wordIds": [
+            "where-is",
+            "a-2",
+            "directions-words",
+            "b-3"
+          ]
         },
         {
           "id": "taarof-etiquette",
@@ -3387,30 +3436,30 @@
               "options": [
                 {
                   "id": "o1",
+                  "target": "لطفاً",
+                  "translit": "lotfan",
+                  "english": "Please"
+                },
+                {
+                  "id": "o2",
                   "target": "بفرمایید",
                   "translit": "befarmāyīd",
                   "english": "Please go ahead / after you / here you are / please sit"
                 },
                 {
-                  "id": "o2",
-                  "target": "ببخشید، بازار کجاست؟",
-                  "translit": "bebakhshīd, bāzār kojā-st?",
-                  "english": "Excuse me, where is the bazaar?"
-                },
-                {
                   "id": "o3",
-                  "target": "نمی فهمم",
-                  "translit": "nemifahmam",
-                  "english": "I don't understand"
+                  "target": "خداحافظ",
+                  "translit": "khodā hāfez",
+                  "english": "Goodbye"
                 },
                 {
                   "id": "o4",
-                  "target": "شیر",
-                  "translit": "shēr / shīr",
-                  "english": "Dari keeps ē/ō distinct: milk vs lion"
+                  "target": "ممنون",
+                  "translit": "mamnūn",
+                  "english": "Thank you"
                 }
               ],
-              "answerId": "o1",
+              "answerId": "o2",
               "why": "Listen for the first sound: befarmāyīd."
             },
             {
@@ -3424,30 +3473,30 @@
               "options": [
                 {
                   "id": "o1",
-                  "target": "شیر",
-                  "translit": "shēr / shīr",
-                  "english": "Dari keeps ē/ō distinct: milk vs lion"
-                },
-                {
-                  "id": "o2",
-                  "target": "ببخشید، بازار کجاست؟",
-                  "translit": "bebakhshīd, bāzār kojā-st?",
-                  "english": "Excuse me, where is the bazaar?"
-                },
-                {
-                  "id": "o3",
                   "target": "بفرمایید",
                   "translit": "befarmāyīd",
                   "english": "Please go ahead / after you / here you are / please sit"
                 },
                 {
+                  "id": "o2",
+                  "target": "امروز",
+                  "translit": "emrūz",
+                  "english": "Today"
+                },
+                {
+                  "id": "o3",
+                  "target": "فردا",
+                  "translit": "fardā",
+                  "english": "Tomorrow"
+                },
+                {
                   "id": "o4",
-                  "target": "نمی فهمم",
-                  "translit": "nemifahmam",
-                  "english": "I don't understand"
+                  "target": "دیروز",
+                  "translit": "dirūz",
+                  "english": "Yesterday"
                 }
               ],
-              "answerId": "o3",
+              "answerId": "o1",
               "why": "Please go ahead / after you / here you are / please sit is بفرمایید (befarmāyīd)."
             },
             {
@@ -3522,21 +3571,21 @@
               "options": [
                 {
                   "id": "o1",
-                  "target": "بازار",
-                  "translit": "bāzār",
-                  "english": "Market / bazaar"
+                  "target": "ممنون",
+                  "translit": "mamnūn",
+                  "english": "Thank you"
                 },
                 {
                   "id": "o2",
-                  "target": "ساعت",
-                  "translit": "sā'at",
-                  "english": "Hour / clock"
+                  "target": "لطفاً",
+                  "translit": "lotfan",
+                  "english": "Please"
                 },
                 {
                   "id": "o3",
-                  "target": "روز",
-                  "translit": "rūz",
-                  "english": "Day"
+                  "target": "ببخشید",
+                  "translit": "bebakhshid",
+                  "english": "Excuse me / sorry"
                 },
                 {
                   "id": "o4",
@@ -3687,7 +3736,15 @@
               "why": "These four are the words this lesson keeps coming back to."
             }
           ],
-          "unitId": "first-conversations"
+          "unitId": "first-conversations",
+          "wordIds": [
+            "befarmayid",
+            "zahmat",
+            "b-4",
+            "qabel-nadare",
+            "wb-khubam",
+            "how-are-you"
+          ]
         }
       ],
       "nativeTitle": "گفتگوهای اول",
@@ -3853,30 +3910,30 @@
               "options": [
                 {
                   "id": "o1",
-                  "target": "بازار",
-                  "translit": "bāzār",
-                  "english": "Market / bazaar"
-                },
-                {
-                  "id": "o2",
                   "target": "خوبی",
                   "translit": "khūb-ī",
                   "english": "You (sg) are good (-ī)"
                 },
                 {
-                  "id": "o3",
-                  "target": "کار کردن",
-                  "translit": "kār kardan",
-                  "english": "To work (lit. work to-do)"
-                },
-                {
-                  "id": "o4",
+                  "id": "o2",
                   "target": "هفت",
                   "translit": "haft",
                   "english": "Seven"
+                },
+                {
+                  "id": "o3",
+                  "target": "هشت",
+                  "translit": "hasht",
+                  "english": "Eight"
+                },
+                {
+                  "id": "o4",
+                  "target": "ده",
+                  "translit": "dah",
+                  "english": "Ten"
                 }
               ],
-              "answerId": "o2",
+              "answerId": "o1",
               "why": "You (sg) are good (-ī) is خوبی (khūb-ī)."
             },
             {
@@ -4032,30 +4089,30 @@
               "options": [
                 {
                   "id": "o1",
-                  "target": "دوست",
-                  "translit": "dūst",
-                  "english": "Friend"
-                },
-                {
-                  "id": "o2",
-                  "target": "بازداشت شد",
-                  "translit": "bāzdāsht shod",
-                  "english": "was arrested"
-                },
-                {
-                  "id": "o3",
-                  "target": "خاکی",
-                  "translit": "khāki",
-                  "english": "khaki"
-                },
-                {
-                  "id": "o4",
                   "target": "خوبیم",
                   "translit": "khūb-īm",
                   "english": "We are good (-īm)"
+                },
+                {
+                  "id": "o2",
+                  "target": "فرزند",
+                  "translit": "farzand",
+                  "english": "Child"
+                },
+                {
+                  "id": "o3",
+                  "target": "بچه",
+                  "translit": "bache",
+                  "english": "Child (casual)"
+                },
+                {
+                  "id": "o4",
+                  "target": "خانواده",
+                  "translit": "khānevāde",
+                  "english": "Family"
                 }
               ],
-              "answerId": "o4",
+              "answerId": "o1",
               "why": "We are good (-īm) is خوبیم (khūb-īm)."
             },
             {
@@ -4110,30 +4167,30 @@
               "options": [
                 {
                   "id": "o1",
-                  "target": "بازار",
-                  "translit": "bāzār",
-                  "english": "Market / bazaar"
+                  "target": "چهار",
+                  "translit": "chahār",
+                  "english": "Four"
                 },
                 {
                   "id": "o2",
-                  "target": "کار کردن",
-                  "translit": "kār kardan",
-                  "english": "To work (lit. work to-do)"
-                },
-                {
-                  "id": "o3",
                   "target": "خوبی",
                   "translit": "khūb-ī",
                   "english": "You (sg) are good (-ī)"
                 },
                 {
+                  "id": "o3",
+                  "target": "دو",
+                  "translit": "do",
+                  "english": "Two"
+                },
+                {
                   "id": "o4",
-                  "target": "هفت",
-                  "translit": "haft",
-                  "english": "Seven"
+                  "target": "سه",
+                  "translit": "se",
+                  "english": "Three"
                 }
               ],
-              "answerId": "o3",
+              "answerId": "o2",
               "why": "Listen for the first sound: khūb-ī."
             },
             {
@@ -4169,7 +4226,13 @@
               "why": "These four are the words this lesson keeps coming back to."
             }
           ],
-          "unitId": "grammar-through-use"
+          "unitId": "grammar-through-use",
+          "wordIds": [
+            "khub-i",
+            "khub-e",
+            "khub-im",
+            "khub-am"
+          ]
         },
         {
           "id": "ezafe-and-plurals",
@@ -4589,7 +4652,11 @@
               "why": "khāneh-ye bozorg / spoken: khūne-ye bozorg is The big house (after a vowel, ezāfe adds a smooth -ye)."
             }
           ],
-          "unitId": "grammar-through-use"
+          "unitId": "grammar-through-use",
+          "wordIds": [
+            "khub-i",
+            "khub-e"
+          ]
         },
         {
           "id": "present-past-future-contractions",
@@ -4728,30 +4795,30 @@
               "options": [
                 {
                   "id": "o1",
-                  "target": "شما",
-                  "translit": "shomā",
-                  "english": "You (polite/plural)"
-                },
-                {
-                  "id": "o2",
-                  "target": "می رود",
-                  "translit": "mē-ravad (Dari)",
-                  "english": "mē- prefix"
-                },
-                {
-                  "id": "o3",
                   "target": "رفتم بازار و چای خریدم.",
                   "translit": "raftam bāzār o chāy kharīdam.",
                   "english": "I went to the bazaar and bought tea."
                 },
                 {
+                  "id": "o2",
+                  "target": "سبکبار",
+                  "translit": "sabok-bār",
+                  "english": "Lightly-laden (unburdened)"
+                },
+                {
+                  "id": "o3",
+                  "target": "چشم!",
+                  "translit": "chashm!",
+                  "english": "Gladly / right away / I'll see to it"
+                },
+                {
                   "id": "o4",
-                  "target": "آن",
-                  "translit": "ān",
-                  "english": "That"
+                  "target": "چشم",
+                  "translit": "chashm",
+                  "english": "Gladly / consider it done (lit. eye)"
                 }
               ],
-              "answerId": "o3",
+              "answerId": "o1",
               "why": "I went to the bazaar and bought tea. is رفتم بازار و چای خریدم. (raftam bāzār o chāy kharīdam.)."
             },
             {
@@ -4977,30 +5044,30 @@
               "options": [
                 {
                   "id": "o1",
+                  "target": "شیر",
+                  "translit": "shēr / shīr",
+                  "english": "Dari keeps ē/ō distinct: milk vs lion"
+                },
+                {
+                  "id": "o2",
                   "target": "رفتم بازار و چای خریدم.",
                   "translit": "raftam bāzār o chāy kharīdam.",
                   "english": "I went to the bazaar and bought tea."
                 },
                 {
-                  "id": "o2",
-                  "target": "می رود",
-                  "translit": "mē-ravad (Dari)",
-                  "english": "mē- prefix"
-                },
-                {
                   "id": "o3",
-                  "target": "شما",
-                  "translit": "shomā",
-                  "english": "You (polite/plural)"
+                  "target": "چشم!",
+                  "translit": "chashm!",
+                  "english": "Gladly / right away / I'll see to it"
                 },
                 {
                   "id": "o4",
-                  "target": "آن",
-                  "translit": "ān",
-                  "english": "That"
+                  "target": "چشم",
+                  "translit": "chashm",
+                  "english": "Gladly / consider it done (lit. eye)"
                 }
               ],
-              "answerId": "o1",
+              "answerId": "o2",
               "why": "Listen for the first sound: raftam bāzār o chāy kharīdam.."
             },
             {
@@ -5036,7 +5103,12 @@
               "why": "These four are the words this lesson keeps coming back to."
             }
           ],
-          "unitId": "grammar-through-use"
+          "unitId": "grammar-through-use",
+          "wordIds": [
+            "a-3",
+            "past-stem",
+            "khub-i"
+          ]
         },
         {
           "id": "compound-verbs-and-register",
@@ -5191,21 +5263,21 @@
                 },
                 {
                   "id": "o2",
-                  "target": "کردن",
-                  "translit": "kardan",
-                  "english": "to do/make (most frequent)"
+                  "target": "زدن",
+                  "translit": "zadan",
+                  "english": "to hit/strike"
                 },
                 {
                   "id": "o3",
-                  "target": "سنگ بزرگ علامت نزدن است",
-                  "translit": "sang-e bozorg alāmat-e nazadan ast",
-                  "english": "A big stone means it will not be thrown (idle boast)"
+                  "target": "گرفتن",
+                  "translit": "gereftan",
+                  "english": "to take/get"
                 },
                 {
                   "id": "o4",
-                  "target": "چه خبر؟",
-                  "translit": "che khabar? / spoken: chi khabar-e?",
-                  "english": "What's new?"
+                  "target": "چنار",
+                  "translit": "chenār",
+                  "english": "Plane tree (sycamore)"
                 }
               ],
               "answerId": "o1",
@@ -5380,9 +5452,9 @@
               "options": [
                 {
                   "id": "o1",
-                  "target": "چه خبر؟",
-                  "translit": "che khabar? / spoken: chi khabar-e?",
-                  "english": "What's new?"
+                  "target": "پردیس",
+                  "translit": "pardis",
+                  "english": "paradise"
                 },
                 {
                   "id": "o2",
@@ -5392,15 +5464,15 @@
                 },
                 {
                   "id": "o3",
-                  "target": "سنگ بزرگ علامت نزدن است",
-                  "translit": "sang-e bozorg alāmat-e nazadan ast",
-                  "english": "A big stone means it will not be thrown (idle boast)"
+                  "target": "خاکی",
+                  "translit": "khāki",
+                  "english": "khaki"
                 },
                 {
                   "id": "o4",
-                  "target": "کردن",
-                  "translit": "kardan",
-                  "english": "to do/make (most frequent)"
+                  "target": "پیژامه",
+                  "translit": "peyjāmeh",
+                  "english": "pajamas"
                 }
               ],
               "answerId": "o2",
@@ -5449,7 +5521,14 @@
               "why": "Trace it once with your finger, then check the shape against the model."
             }
           ],
-          "unitId": "grammar-through-use"
+          "unitId": "grammar-through-use",
+          "wordIds": [
+            "khoshhal-shodan",
+            "politeness-levels",
+            "fekr-kardan",
+            "baz-kardan",
+            "amadeh-shodan"
+          ]
         }
       ],
       "nativeTitle": "دستور از راه استفاده",
@@ -5881,7 +5960,8 @@
               "why": "Trace it once with your finger, then check the shape against the model."
             }
           ],
-          "unitId": "stories-and-real-life"
+          "unitId": "stories-and-real-life",
+          "wordIds": []
         },
         {
           "id": "story-courtyard-teahouse",
@@ -6267,7 +6347,8 @@
               "why": "Trace it once with your finger, then check the shape against the model."
             }
           ],
-          "unitId": "stories-and-real-life"
+          "unitId": "stories-and-real-life",
+          "wordIds": []
         },
         {
           "id": "story-train-to-shiraz",
@@ -6669,7 +6750,8 @@
               "why": "mosāfer-e rū-be-rūyam ketāb-e she'rī bāz kard o porsīd: 'tā hālā Shīrāz rafteh-īd?' is The passenger across from me opened a book of poetry and asked: 'Have you ever been to Shiraz?'."
             }
           ],
-          "unitId": "stories-and-real-life"
+          "unitId": "stories-and-real-life",
+          "wordIds": []
         }
       ],
       "nativeTitle": "داستان و زندگی",
@@ -7069,7 +7151,8 @@
               "why": "Trace it once with your finger, then check the shape against the model."
             }
           ],
-          "unitId": "persian-poetry"
+          "unitId": "persian-poetry",
+          "wordIds": []
         },
         {
           "id": "rubai-masnavi-khayyam-rumi-ferdowsi",
@@ -7422,7 +7505,8 @@
               "why": "Trace it once with your finger, then check the shape against the model."
             }
           ],
-          "unitId": "persian-poetry"
+          "unitId": "persian-poetry",
+          "wordIds": []
         },
         {
           "id": "persian-meter-aruz",
@@ -7897,7 +7981,8 @@
               "why": "بَنی آ دَ مَعْضا یِ یِکدیگَرَنْد — ba-nī ā-da-ma' zā-ye yek-dī-ga-rand (∪ — — | ∪ — — | ∪ — — | ∪ —)"
             }
           ],
-          "unitId": "persian-poetry"
+          "unitId": "persian-poetry",
+          "wordIds": []
         }
       ],
       "nativeTitle": "شعر",
@@ -8071,30 +8156,30 @@
               "options": [
                 {
                   "id": "o1",
-                  "target": "آره، خیلی خوبه!",
-                  "translit": "āreh, kheili khūb-e!",
-                  "english": "Yeah, it's really good!"
-                },
-                {
-                  "id": "o2",
-                  "target": "پنج",
-                  "translit": "panj",
-                  "english": "Five"
-                },
-                {
-                  "id": "o3",
                   "target": "چشم!",
                   "translit": "chashm!",
                   "english": "Gladly / right away / I'll see to it"
                 },
                 {
+                  "id": "o2",
+                  "target": "هشت",
+                  "translit": "hasht",
+                  "english": "Eight"
+                },
+                {
+                  "id": "o3",
+                  "target": "ده",
+                  "translit": "dah",
+                  "english": "Ten"
+                },
+                {
                   "id": "o4",
-                  "target": "... کجاست؟",
-                  "translit": "... kojāst?",
-                  "english": "Where is ...?"
+                  "target": "مادر",
+                  "translit": "mādar",
+                  "english": "Mother"
                 }
               ],
-              "answerId": "o3",
+              "answerId": "o1",
               "why": "Gladly / right away / I'll see to it is چشم! (chashm!)."
             },
             {
@@ -8205,30 +8290,30 @@
               "options": [
                 {
                   "id": "o1",
+                  "target": "خداحافظ",
+                  "translit": "khodā hāfez",
+                  "english": "Goodbye"
+                },
+                {
+                  "id": "o2",
                   "target": "چشم!",
                   "translit": "chashm!",
                   "english": "Gladly / right away / I'll see to it"
                 },
                 {
-                  "id": "o2",
-                  "target": "پنج",
-                  "translit": "panj",
-                  "english": "Five"
-                },
-                {
                   "id": "o3",
-                  "target": "آره، خیلی خوبه!",
-                  "translit": "āreh, kheili khūb-e!",
-                  "english": "Yeah, it's really good!"
+                  "target": "شیر",
+                  "translit": "shēr / shīr",
+                  "english": "Dari keeps ē/ō distinct: milk vs lion"
                 },
                 {
                   "id": "o4",
-                  "target": "... کجاست؟",
-                  "translit": "... kojāst?",
-                  "english": "Where is ...?"
+                  "target": "سلام",
+                  "translit": "salām",
+                  "english": "Hello / peace"
                 }
               ],
-              "answerId": "o1",
+              "answerId": "o2",
               "why": "Listen for the first sound: chashm!."
             },
             {
@@ -8348,7 +8433,14 @@
               "why": "Trace it once with your finger, then check the shape against the model."
             }
           ],
-          "unitId": "advanced-idioms-dialects"
+          "unitId": "advanced-idioms-dialects",
+          "wordIds": [
+            "chashm",
+            "delam-tang",
+            "chashm-2",
+            "b-8",
+            "sang-e-bozorg-alamat-e-nazadan-ast"
+          ]
         },
         {
           "id": "formal-and-news-register",
@@ -8474,21 +8566,21 @@
                 },
                 {
                   "id": "o2",
-                  "target": "صبح بخیر",
-                  "translit": "sobh bekheyr",
-                  "english": "Good morning"
+                  "target": "فردا",
+                  "translit": "fardā",
+                  "english": "Tomorrow"
                 },
                 {
                   "id": "o3",
-                  "target": "ساعت",
-                  "translit": "sā'at",
-                  "english": "Hour / clock"
+                  "target": "دیروز",
+                  "translit": "dirūz",
+                  "english": "Yesterday"
                 },
                 {
                   "id": "o4",
-                  "target": "کردن",
-                  "translit": "kardan",
-                  "english": "to do/make (most frequent)"
+                  "target": "حالا",
+                  "translit": "hālā",
+                  "english": "Now"
                 }
               ],
               "answerId": "o1",
@@ -8560,30 +8652,30 @@
               "options": [
                 {
                   "id": "o1",
-                  "target": "ساعت",
-                  "translit": "sā'at",
-                  "english": "Hour / clock"
+                  "target": "چپ",
+                  "translit": "chap",
+                  "english": "Left"
                 },
                 {
                   "id": "o2",
-                  "target": "صبح بخیر",
-                  "translit": "sobh bekheyr",
-                  "english": "Good morning"
-                },
-                {
-                  "id": "o3",
                   "target": "اعلام کرد",
                   "translit": "e'lām kard",
                   "english": "announced (official)"
                 },
                 {
+                  "id": "o3",
+                  "target": "شیرینی",
+                  "translit": "shirini",
+                  "english": "Sweets / pastry"
+                },
+                {
                   "id": "o4",
-                  "target": "کردن",
-                  "translit": "kardan",
-                  "english": "to do/make (most frequent)"
+                  "target": "راست",
+                  "translit": "rāst",
+                  "english": "Right"
                 }
               ],
-              "answerId": "o3",
+              "answerId": "o2",
               "why": "Listen for the first sound: e'lām kard."
             },
             {
@@ -8696,21 +8788,21 @@
               "options": [
                 {
                   "id": "o1",
-                  "target": "پدر",
-                  "translit": "pedar",
-                  "english": "Father"
+                  "target": "بله",
+                  "translit": "bale",
+                  "english": "Yes"
                 },
                 {
                   "id": "o2",
-                  "target": "شال",
-                  "translit": "shāl",
-                  "english": "shawl"
+                  "target": "نه",
+                  "translit": "na",
+                  "english": "No"
                 },
                 {
                   "id": "o3",
-                  "target": "خوبه",
-                  "translit": "khūb-e",
-                  "english": "He/she/it is good (-e spoken)"
+                  "target": "من",
+                  "translit": "man",
+                  "english": "I / me"
                 },
                 {
                   "id": "o4",
@@ -8755,7 +8847,16 @@
               "why": "These four are the words this lesson keeps coming back to."
             }
           ],
-          "unitId": "advanced-idioms-dialects"
+          "unitId": "advanced-idioms-dialects",
+          "wordIds": [
+            "e-lam-kard",
+            "ta-kid-kard",
+            "hoshdar-dad",
+            "modda-i-shod",
+            "chashm",
+            "delam-tang",
+            "takzib-kard"
+          ]
         },
         {
           "id": "iranian-dari-tajik",
@@ -8879,30 +8980,30 @@
               "options": [
                 {
                   "id": "o1",
-                  "target": "بله",
-                  "translit": "bale",
-                  "english": "Yes"
-                },
-                {
-                  "id": "o2",
                   "target": "روز",
                   "translit": "rūz",
                   "english": "Day"
                 },
                 {
+                  "id": "o2",
+                  "target": "خواهر",
+                  "translit": "khāhar",
+                  "english": "Sister"
+                },
+                {
                   "id": "o3",
-                  "target": "نبات",
-                  "translit": "nabāt",
-                  "english": "Saffron rock candy"
+                  "target": "برادر",
+                  "translit": "barādar",
+                  "english": "Brother"
                 },
                 {
                   "id": "o4",
-                  "target": "از تو حرکت از خدا برکت",
-                  "translit": "az to harekat az khodā barakat",
-                  "english": "You move; God blesses"
+                  "target": "فرزند",
+                  "translit": "farzand",
+                  "english": "Child"
                 }
               ],
-              "answerId": "o2",
+              "answerId": "o1",
               "why": "Day is روز (rūz)."
             },
             {
@@ -9007,30 +9108,30 @@
               "options": [
                 {
                   "id": "o1",
-                  "target": "بله",
-                  "translit": "bale",
-                  "english": "Yes"
+                  "target": "گرفتن",
+                  "translit": "gereftan",
+                  "english": "to take/get"
                 },
                 {
                   "id": "o2",
-                  "target": "نبات",
-                  "translit": "nabāt",
-                  "english": "Saffron rock candy"
-                },
-                {
-                  "id": "o3",
                   "target": "روز",
                   "translit": "rūz",
                   "english": "Day"
                 },
                 {
+                  "id": "o3",
+                  "target": "دادن",
+                  "translit": "dādan",
+                  "english": "to give"
+                },
+                {
                   "id": "o4",
-                  "target": "از تو حرکت از خدا برکت",
-                  "translit": "az to harekat az khodā barakat",
-                  "english": "You move; God blesses"
+                  "target": "زدن",
+                  "translit": "zadan",
+                  "english": "to hit/strike"
                 }
               ],
-              "answerId": "o3",
+              "answerId": "o2",
               "why": "Listen for the first sound: rūz."
             },
             {
@@ -9142,21 +9243,21 @@
               "options": [
                 {
                   "id": "o1",
-                  "target": "می کند",
-                  "translit": "mē-kona (Dari 3sg)",
-                  "english": "-a ending"
+                  "target": "ساعت",
+                  "translit": "sā'at",
+                  "english": "Hour / clock"
                 },
                 {
                   "id": "o2",
-                  "target": "خوشحال شدن",
-                  "translit": "khoshhāl shodan",
-                  "english": "To become happy / pleased to meet you"
+                  "target": "روز",
+                  "translit": "rūz",
+                  "english": "Day"
                 },
                 {
                   "id": "o3",
-                  "target": "کار کردن",
-                  "translit": "kār kardan",
-                  "english": "To work (lit. work to-do)"
+                  "target": "کاروان",
+                  "translit": "kārvān",
+                  "english": "caravan"
                 },
                 {
                   "id": "o4",
@@ -9169,7 +9270,14 @@
               "why": "Listen for the first sound: īn chand-e?."
             }
           ],
-          "unitId": "advanced-idioms-dialects"
+          "unitId": "advanced-idioms-dialects",
+          "wordIds": [
+            "wb-ruz",
+            "how-much",
+            "sher-shir",
+            "wb-haft",
+            "delam-tang"
+          ]
         }
       ],
       "nativeTitle": "اصطلاحات و نثر",

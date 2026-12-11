@@ -172,6 +172,15 @@ export function recordWordAnswer(langId, wordId, correct, ms = nowMs()) {
   return saveState(langId, { ...state, words });
 }
 
+export function introduceWords(langId, words, ms = nowMs()) {
+  const state = loadState(langId);
+  const next = { ...state.words };
+  for (const word of words || []) {
+    if (!next[word.id]) next[word.id] = { ...emptyWord(ms), seen: 1, dueAt: ms + DAY_MS };
+  }
+  return saveState(langId, { ...state, words: next });
+}
+
 export function markLessonDone(langId, lesson, ms = nowMs()) {
   const state = loadState(langId);
   const completedLessons = state.completedLessons.includes(lesson.id)
@@ -214,7 +223,7 @@ export function setSound(langId, on) {
 /** Three honest numbers for the home screen. */
 export function courseStats(state, pack, lexicon) {
   const allLessons = (pack?.units || []).flatMap((unit) => unit.lessons || []);
-  const learned = Object.keys(state.words || {}).filter((id) => state.words[id]?.seen > 0);
+  const learned = Object.keys(state.words || {});
   const solid = learned.filter((id) => isSolid(state.words[id]));
   return {
     lessonsDone: allLessons.filter((lesson) => state.completedLessons.includes(lesson.id)).length,

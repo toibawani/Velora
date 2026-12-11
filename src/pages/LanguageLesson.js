@@ -5,6 +5,7 @@ import { buildLexicon, lessonWords } from '../languages/steps/lexicon';
 import { checkStep, answerLabel, isGraded } from '../languages/steps/engine';
 import {
   easeWordForLanguage,
+  introduceWords,
   loadState,
   markLessonDone,
   recordWordAnswer,
@@ -19,6 +20,7 @@ import { Fa, WordAudioButton } from '../components/languages/Fa';
 import { EXERCISES } from '../components/languages/Exercises';
 import '../styles/persian-type.css';
 import '../styles/Languages.css';
+import '../styles/LanguagesTutor.css';
 
 
 export function findLesson(pack, lessonId) {
@@ -124,6 +126,7 @@ export default function LanguageLesson() {
     setValue(null);
     if (isFinished(next)) {
       markLessonDone(langId, lesson);
+      introduceWords(langId, lessonWords(lesson, lexicon));
       setPhase('done');
       tone('done', sound);
     }
@@ -246,7 +249,7 @@ export default function LanguageLesson() {
             ))}
           </ul>
           <section className="lt-check" aria-label="Self check">
-            <p className="lt-check-q">Can you now {lesson.canDo.replace(/^You can /i, '')}?</p>
+            <p className="lt-check-q">Can you now {lesson.canDo.replace(/^You can /i, '').replace(/[.?]$/, '')}?</p>
             <div className="lt-row">
               <button type="button" className="lt-secondary" onClick={() => setNotYet(false)} aria-pressed={!notYet}>
                 Yes

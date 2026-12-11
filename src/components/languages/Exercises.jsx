@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Fa, WordAudioButton } from './Fa';
+import { audioAvailable } from '../../languages/tutor/audio';
 
 /**
  * One component per exercise type. Each is a controlled input: the component
@@ -40,9 +41,11 @@ export function Teach({ step, showTranslit = 'always' }) {
 
 export function ListenPick({ step, value, onChange, locked, result, showTranslit }) {
   const [played, setPlayed] = useState(false);
+  const canHear = audioAvailable();
   return (
     <div className="lt-exercise">
-      <Prompt>{step.prompt}</Prompt>
+      <Prompt>{canHear ? step.prompt : 'No recording yet. Read the word, then pick its meaning.'}</Prompt>
+      {canHear ? null : <Fa className="lt-big">{step.audioText}</Fa>}
       <div className="lt-hear-row">
         <WordAudioButton word={{ id: step.wordId, target: step.audioText }} label="Play" />
         {showTranslit !== 'hidden' && played && step.audioTranslit ? (
@@ -67,9 +70,10 @@ export function ListenPick({ step, value, onChange, locked, result, showTranslit
               aria-pressed={value === option.id}
               disabled={locked}
             >
-              <Fa>{option.target}</Fa>
-              {showTranslit !== 'hidden' && option.translit ? <span className="lt-translit">{option.translit}</span> : null}
-              <span className="lt-option-en">{option.english}</span>
+              {/* Hearing exercise: the meaning is the choice, the script is
+                  the answer, so it stays hidden until the check. */}
+              <span className="lt-option-en">{option.english || option.target}</span>
+              {result && option.id === result.answerId ? <Fa>{option.target}</Fa> : null}
             </button>
           </li>
         ))}

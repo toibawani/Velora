@@ -99,6 +99,9 @@ export function buildLexicon(pack) {
 
 /** Words a single lesson teaches, in the order they first appear. */
 export function lessonWords(lesson, lexicon) {
+  if (Array.isArray(lesson?.wordIds) && lesson.wordIds.length) {
+    return lesson.wordIds.map((id) => (lexicon || []).find((entry) => entry.id === id)).filter(Boolean);
+  }
   const byTarget = new Map((lexicon || []).map((entry) => [entry.target, entry]));
   const found = [];
   const seen = new Set();

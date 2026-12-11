@@ -17,6 +17,7 @@ import { audioAvailable, NO_AUDIO_MESSAGE } from '../languages/tutor/audio';
 import { Fa } from '../components/languages/Fa';
 import '../styles/persian-type.css';
 import '../styles/Languages.css';
+import '../styles/LanguagesTutor.css';
 
 const GOALS = [5, 10, 15];
 
@@ -194,7 +195,13 @@ export default function LanguageHome() {
                               {lesson.title}
                             </Link>
                             <p className="lt-stop-meta">
-                              {isNext ? 'Up next' : isDone ? 'Done' : resuming ? `Resumes at step ${toPersianNumber(saved.stepIndex + 1)}` : 'Not started'}
+                              {isDone
+                                ? 'Done'
+                                : resuming
+                                  ? `Resumes at step ${toPersianNumber(saved.stepIndex + 1)}`
+                                  : isNext
+                                    ? 'Up next'
+                                    : 'Not started'}
                               {isDone ? null : <span className="lt-dot-sep">·</span>}
                               {isDone ? null : `${lesson.minutes} min`}
                             </p>
@@ -206,7 +213,12 @@ export default function LanguageHome() {
                                 </Link>
                               </>
                             ) : null}
-                            <span className="lt-stop-ink" style={{ '--fill': masteryScore }} aria-label={`Mastery ${Math.round(masteryScore * 100)} percent`}>
+                            <span
+                              className="lt-stop-ink"
+                              style={{ '--fill': masteryScore }}
+                              role="img"
+                              aria-label={`Mastery ${Math.round(masteryScore * 100)} percent`}
+                            >
                               <span />
                             </span>
                           </div>
@@ -235,6 +247,7 @@ export default function LanguageHome() {
               key={day.day}
               className={`lt-day-dot ${day.shown ? 'is-shown' : ''}`}
               title={day.day}
+              role="img"
               aria-label={`${day.day}: ${day.shown ? 'you were here' : 'no visit'}`}
             />
           ))}
@@ -264,7 +277,7 @@ export default function LanguageHome() {
       </section>
 
       <footer className="lt-home-foot">
-        {!audioAvailable() ? <p className="lt-note">{NO_AUDIO_MESSAGE}.</p> : null}
+        {!audioAvailable() ? <p className="lt-note">{NO_AUDIO_MESSAGE.replace(/\.$/, '')}.</p> : null}
         <p className="lt-note">
           Written by the VELORA team. Not reviewed by a native speaker yet; every lesson is a draft.
         </p>
