@@ -62,6 +62,11 @@ function tierOfUnit(unitId) {
   return 3;
 }
 
+function tierForClipId(id) {
+  if (String(id).startsWith('alpha-')) return 1;
+  return null;
+}
+
 export default function LanguageStudio() {
   const { langId } = useParams();
   const [searchParams] = useSearchParams();
@@ -81,7 +86,7 @@ export default function LanguageStudio() {
     return map;
   }, []);
 
-  const tierForClip = (id) => tierOfUnit(unitForClip[id] || 'word-bank');
+  const tierForClip = (id) => tierForClipId(id) || tierOfUnit(unitForClip[id] || 'word-bank');
 
   const [records, setRecords] = useState({});
   const [index, setIndex] = useState(0);
@@ -106,7 +111,7 @@ export default function LanguageStudio() {
     }).catch(() => {});
   }, [allowed]);
 
-  const filteredIds = useMemo(() => clipIds.filter((id) => tierOfUnit(unitForClip[id] || 'word-bank') === tierFilter), [clipIds, tierFilter, unitForClip]);
+  const filteredIds = useMemo(() => clipIds.filter((id) => (tierForClipId(id) || tierOfUnit(unitForClip[id] || 'word-bank')) === tierFilter), [clipIds, tierFilter, unitForClip]);
   // keep index in range
   useEffect(() => {
     if (index >= filteredIds.length) setIndex(Math.max(0, filteredIds.length - 1));

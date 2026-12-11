@@ -3,6 +3,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import LanguageLesson from './LanguageLesson';
 import { saveResume, loadState, setClock } from '../languages/tutor/store';
+import { setSyntheticAllowed } from '../languages/tutor/audio';
 
 const LESSON = 'persian-words-you-know';
 
@@ -52,5 +53,16 @@ describe('lesson player', () => {
     await waitFor(() => expect(loadState('persian').lessons[LESSON].stepIndex).toBe(1));
   });
 
+  it('listen-repeat step is ungraded: it offers play, has no Check, and advances', async () => {
+    setSyntheticAllowed(true);
+    mount();
+    fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
+    await screen.findByRole('progressbar', { name: 'Lesson progress' });
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+    expect(screen.getAllByRole('button', { name: /Play/ }).length).toBeGreaterThan(0);
+    expect(screen.queryByRole('button', { name: 'Check' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+    await waitFor(() => expect(loadState('persian').lessons[LESSON].stepIndex).toBe(2));
+  });
 
 });

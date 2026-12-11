@@ -36,6 +36,8 @@ if (!dryRun && !hasFfmpeg()) {
 const audioDir = path.join(ROOT, 'public/audio/persian');
 fs.mkdirSync(audioDir, { recursive: true });
 
+const corrections = [];
+
 for (const rec of recordings) {
   const id = rec.clipId || rec.id;
   if (!id) continue;
@@ -51,6 +53,7 @@ for (const rec of recordings) {
   }
   try { fs.unlinkSync(tmpIn); } catch {}
 
+  const oldText = clips.clips[id]?.text;
   // update clips.json
   if (!dryRun && clips.clips[id]) {
     clips.clips[id].status = 'human-recorded';
@@ -58,7 +61,12 @@ for (const rec of recordings) {
     clips.clips[id].date = rec.recordedAt || new Date().toISOString().slice(0, 10);
     clips.clips[id].consent = Boolean(rec.consent);
     clips.clips[id].engine = 'human';
-    if (rec.checks?.wrongText && rec.correction) clips.clips[id].text = rec.correction;
+    if (rec.checks?.wrongText && rec.correction) {
+      clips.clips[id].text = rec.correction;
+      corrections.push({ id, field: 'text', oldValue: oldText, newValue: rec.correction, speaker: rec.speaker });
+    }
+  } else if (rec.checks?.wrongText && rec.correction) {
+    corrections.push({ id, field: 'text', oldValue: oldText, newValue: rec.correction, speaker: rec.speaker });
   }
 
   // apply corrections / reviewed state per string
@@ -96,6 +104,22 @@ for (const unit of pack.units) {
   }
 }
 if (!dryRun && changed) fs.writeFileSync(packPath, JSON.stringify(pack, null, 2) + '\n', 'utf8');
+
+// print corrections table
+if (corrections.length) {
+  console.log('\nText corrections:');
+  console.log('clip id | field | old value | new value | speaker');
+  for (const c of corrections) console.log(`${c.id} | ${c.field} | ${c.oldValue} | ${c.newValue} | ${c.speaker}`);
+  if (!dryRun) {
+    const logPath = path.join(ROOT, 'docs/CORRECTIONS_LOG.md');
+    const date = new Date().toISOString().slice(0, 10);
+    const lines = [`\n## ${date}\n`, '| clip id | field | old value | new value | speaker |', '| --- | --- | --- | --- | --- |'];
+    for (const c of corrections) lines.push(`| ${c.id} | ${c.field} | ${c.oldValue} | ${c.newValue} | ${c.speaker} |`);
+    fs.appendFileSync(logPath, lines.join('\n') + '\n', 'utf8');
+  }
+} else {
+  console.log('\nNo text corrections in this bundle.');
+}
 
 console.log(`Imported ${recordings.length} recording(s).${dryRun ? ' (dry run)' : ''}`);
 console.log(`Updated clips.json and reviewState.json.`);

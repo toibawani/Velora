@@ -8,9 +8,27 @@ languages:import-recordings` trims, normalises and converts the clips.
 
 ## Clip counts
 
+- Alphabet: 96 clips (name, sound and example word for each of the 32 letters).
 - Course words: 159 clips (one per lexicon entry).
-- Alphabet: 64 clips (name + sound for each of the 32 letters).
-- Total: 223 clips.
+- Total: 255 clips.
+
+Per tier, clip counts:
+
+| Tier | Clips |
+| --- | --- |
+| Tier 1 (alphabet 96 + persian-you-already-know 12 + sound-and-script 12) | 120 |
+| Tier 2 (first-conversations 20 + grammar-through-use 24) | 44 |
+| Tier 3 (stories-and-real-life 21 + persian-poetry 11 + advanced-idioms-dialects 14 + word bank 45) | 91 |
+| **Total** | **255** |
+
+Per type:
+
+| Type | Clips |
+| --- | --- |
+| letter name | 32 |
+| letter sound | 32 |
+| example word | 32 |
+| word / phrase / role-play line / story line / poem line | 159 |
 
 Per unit, unique word clips:
 
@@ -28,9 +46,9 @@ Per unit, unique word clips:
 
 ## Recording time
 
-Assume 8 seconds per clip (listen, repeat, self-check). 223 clips is about 30
+Assume 8 seconds per clip (listen, repeat, self-check). 255 clips is about 34
 minutes of recording. With three "this is wrong" checks and a correction field
-per clip, plan 90 minutes per speaker.
+per clip, plan 100 minutes per speaker.
 
 ## Flow
 

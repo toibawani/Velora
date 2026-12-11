@@ -1,7 +1,6 @@
 // The 32 letters of the Persian alphabet, in standard order.
 // Forms are shown as they appear in a word. Some letters do not join.
 export const PERSIAN_ALPHABET = [
-  { glyph: 'آ', name: 'alef', sound: 'ā (long a)', note: 'A long "ah", like in "father". Does not join on the left.', forms: { isolated: 'آ', initial: 'آ', medial: 'ـآ', final: 'ـآ' }, example: { target: 'آب', translit: 'āb', english: 'water' } },
   { glyph: 'ا', name: 'alef', sound: 'ā / a', note: 'Long "ah" at the start of a word; short "a" inside. Does not join on the left.', forms: { isolated: 'ا', initial: 'ا', medial: 'ـا', final: 'ـا' }, example: { target: 'اسم', translit: 'esm', english: 'name' } },
   { glyph: 'ب', name: 'be', sound: 'b', note: 'Like "b" in "book". Joins both sides.', forms: { isolated: 'ب', initial: 'بـ', medial: 'ـبـ', final: 'ـب' }, example: { target: 'بر', translit: 'bar', english: 'on / upon' } },
   { glyph: 'پ', name: 'pe', sound: 'p', note: 'Like "p" in "pen". Joins both sides.', forms: { isolated: 'پ', initial: 'پـ', medial: 'ـپـ', final: 'ـپ' }, example: { target: 'پدر', translit: 'pedar', english: 'father' } },

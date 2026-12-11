@@ -240,6 +240,7 @@ export default function LanguageLesson() {
           <p className="lt-note">
             Voice recordings are being added to this course. Read the transliteration and say the words aloud.
           </p>
+          <p className="lt-note"><Link to={`/languages/${langId}/alphabet`}>Open the alphabet</Link></p>
         </main>
       </div>
     );

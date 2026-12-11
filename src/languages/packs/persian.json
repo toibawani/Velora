@@ -636,7 +636,7 @@
             {
               "type": "notice",
               "id": "notice-1",
-              "prompt": "Three words for this lesson.",
+              "prompt": "Letter names and sounds first. Open the Alphabet page, then read and say these words.",
               "words": [
                 {
                   "wordId": "wb-merci",
@@ -1035,7 +1035,7 @@
             {
               "type": "notice",
               "id": "notice-1",
-              "prompt": "Three words for this lesson.",
+              "prompt": "Letter names and sounds first. Open the Alphabet page, then read and say these words.",
               "words": [
                 {
                   "wordId": "wb-merci",
@@ -1256,7 +1256,7 @@
             {
               "type": "notice",
               "id": "notice-1",
-              "prompt": "Three words for this lesson.",
+              "prompt": "Letter names and sounds first. Open the Alphabet page, then read and say these words.",
               "words": [
                 {
                   "wordId": "wb-merci",
@@ -5345,7 +5345,7 @@
             {
               "type": "notice",
               "id": "notice-1",
-              "prompt": "Three words for this lesson.",
+              "prompt": "Read the lines aloud. Notice the words you know; meaning comes after sound.",
               "words": [
                 {
                   "wordId": "wb-yek",
@@ -5650,7 +5650,7 @@
             {
               "type": "notice",
               "id": "notice-1",
-              "prompt": "Three words for this lesson.",
+              "prompt": "Read the lines aloud. Notice the words you know; meaning comes after sound.",
               "words": [
                 {
                   "wordId": "wb-to",
@@ -6011,7 +6011,7 @@
             {
               "type": "notice",
               "id": "notice-1",
-              "prompt": "Three words for this lesson.",
+              "prompt": "Read the lines aloud. Notice the words you know; meaning comes after sound.",
               "words": [
                 {
                   "wordId": "wb-in",
