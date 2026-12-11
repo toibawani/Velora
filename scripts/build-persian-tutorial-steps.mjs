@@ -408,6 +408,7 @@ function build(lesson, lexicon, earlier, kind) {
     };
   };
 
+  const safePoolIds = safePool.map((word) => wordIdFor(word));
   const template = TEMPLATES[kind] || TEMPLATES.talk;
   const counters = {};
   const steps = [];
@@ -501,6 +502,7 @@ for (const unit of pack.units) {
     checkMix(steps);
     const cleaned = steps;
     lesson.steps = cleaned;
+    lesson.wordIds = [...new Set(safePoolIds)].filter(Boolean);
     const learned = lexicon.filter((entry) => entry.lessonIds.includes(lesson.id));
     earlier.push(...learned);
     delete lesson.oldSteps;

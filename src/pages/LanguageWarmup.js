@@ -9,6 +9,7 @@ import { startSession, recordCheck, proceed, isFinished, sessionProgress, curren
 import { EXERCISES } from '../components/languages/Exercises';
 import '../styles/persian-type.css';
 import '../styles/Languages.css';
+import '../styles/LanguagesTutor.css';
 
 export default function LanguageWarmup() {
   const { langId } = useParams();
