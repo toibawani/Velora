@@ -33,6 +33,8 @@ const LanguageWords = lazy(() => import('./pages/LanguageWords'));
 const LanguageRevision = lazy(() => import('./pages/LanguageRevision'));
 const LanguageDictionary = lazy(() => import('./pages/LanguageDictionary'));
 const LanguagePartner = lazy(() => import('./pages/LanguagePartner'));
+const LanguageAlphabet = lazy(() => import('./pages/LanguageAlphabet'));
+const LanguageStudio = lazy(() => import('./pages/LanguageStudio'));
 const DictionaryList = lazy(() => import('./pages/DictionaryList'));
 const DictionaryEntry = lazy(() => import('./pages/DictionaryEntry'));
 const Practice = lazy(() => import('./pages/Practice'));
@@ -188,6 +190,7 @@ export default function App() {
                 <Route path="/languages/:langId/revision" element={<LanguageRevision />} />
                 <Route path="/languages/:langId/dictionary" element={<LanguageDictionary />} />
                 <Route path="/languages/:langId/partner" element={<LanguagePartner />} />
+                <Route path="/languages/:langId/alphabet" element={<LanguageAlphabet />} />
                 <Route path="/learn/:fieldId" element={<LearnField />} />
                 <Route path="/learn/:fieldId/:disciplineId" element={<LearnDiscipline />} />
                 <Route path="/learn/:fieldId/:disciplineId/:topicSlug" element={<LessonPage />} />
@@ -224,6 +227,14 @@ export default function App() {
                 element={
                   <ProtectedRoute>
                     <LanguageWarmup />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/languages/:langId/studio"
+                element={
+                  <ProtectedRoute>
+                    <LanguageStudio />
                   </ProtectedRoute>
                 }
               />

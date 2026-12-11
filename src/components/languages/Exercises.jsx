@@ -1,11 +1,15 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Fa, WordAudioButton } from './Fa';
-import { canHear, isSynthetic } from '../../languages/tutor/audio';
+import { canHear, playClip, subscribe } from '../../languages/tutor/audio';
+import { recordingSupported, startRecording, stopRecording, discardRecording } from '../../languages/tutor/recorder';
 
 /**
- * One component per exercise type. Each is a controlled input: the component
+ * One component per step type. Each is a controlled input: the component
  * reports a response, the player checks it. That keeps the rules in one place
  * (steps/engine.js) and makes every exercise testable on its own.
+ *
+ * The course is spoken. Every word step is listen, repeat, say. Reading the
+ * script supports that; it is not the test.
  */
 
 const optionClass = (option, value, result) => {
@@ -18,23 +22,6 @@ const optionClass = (option, value, result) => {
 function Prompt({ children }) {
   if (!children) return null;
   return <p className="lt-prompt">{children}</p>;
-}
-
-/* ---------------- teach ---------------- */
-
-export function Teach({ step, showTranslit = 'always' }) {
-  return (
-    <div className="lt-teach">
-      {step.title ? <p className="lt-kicker">{step.title}</p> : null}
-      <div className="lt-teach-word">
-        <Fa className="lt-big">{step.target}</Fa>
-        <WordAudioButton word={{ id: step.wordId, target: step.target }} />
-      </div>
-      {step.translit && showTranslit !== 'hidden' ? <p className="lt-translit">{step.translit}</p> : null}
-      <p className="lt-meaning">{step.english}</p>
-      {step.why ? <p className="lt-why">{step.why}</p> : null}
-    </div>
-  );
 }
 
 /* ---------------- notice ---------------- */
@@ -58,31 +45,184 @@ export function Notice({ step, showTranslit = 'always' }) {
   );
 }
 
-/* ---------------- listen-pick ---------------- */
+/* ---------------- hold to record ---------------- */
 
-export function ListenPick({ step, value, onChange, locked, result, showTranslit }) {
-  const [played, setPlayed] = useState(false);
-  const heard = canHear(step.wordId);
-  const synthetic = isSynthetic(step.wordId);
+function RecordHold({ wordId, target }) {
+  const [state, setState] = useState('idle');
+  const [url, setUrl] = useState(null);
+  const [note, setNote] = useState('');
+  const mineRef = useRef(null);
+  const supported = recordingSupported();
+
+  useEffect(() => () => discardRecording(), []);
+
+  const begin = async () => {
+    if (!supported || state === 'recording') return;
+    setNote('');
+    const started = await startRecording();
+    if (!started.ok) {
+      setState(started.reason === 'denied' ? 'denied' : 'unsupported');
+      return;
+    }
+    setState('recording');
+  };
+
+  const end = async () => {
+    if (state !== 'recording') return;
+    const result = await stopRecording();
+    if (!result.ok) {
+      setState('idle');
+      return;
+    }
+    setUrl(result.url);
+    setState('recorded');
+    if (canHear(wordId)) {
+      await playClip(wordId);
+      window.setTimeout(() => mineRef.current?.play().catch(() => {}), 900);
+    } else {
+      mineRef.current?.play().catch(() => {});
+    }
+  };
+
+  if (!supported) {
+    return <p className="lt-note">This browser cannot record. Say it out loud and go on.</p>;
+  }
+
   return (
-    <div className="lt-exercise">
-      <Prompt>{heard ? step.prompt : 'No recording yet. Read the word, then pick its meaning.'}</Prompt>
-      {heard ? null : <Fa className="lt-big">{step.audioText}</Fa>}
-      <div className="lt-hear-row">
-        <WordAudioButton word={{ id: step.wordId, target: step.audioText }} label="Play" />
-        {synthetic ? <span className="lt-synthetic">Synthetic voice</span> : null}
-        {showTranslit !== 'hidden' && played && step.audioTranslit ? (
-          <span className="lt-translit">{step.audioTranslit}</span>
-        ) : null}
+    <div className="lt-record">
+      <p className="lt-hint">
+        The microphone is used only here. The recording stays on this device and is deleted when you leave
+        this step. Nothing is uploaded.
+      </p>
+      <div className="lt-row">
         <button
           type="button"
-          className="lt-link"
-          onClick={() => setPlayed(true)}
-          aria-label="Show transliteration"
+          className={`lt-secondary ${state === 'recording' ? 'is-recording' : ''}`}
+          onPointerDown={begin}
+          onPointerUp={end}
+          onPointerLeave={end}
+          onKeyDown={(event) => {
+            if (event.key === ' ' || event.key === 'Enter') {
+              event.preventDefault();
+              begin();
+            }
+          }}
+          onKeyUp={(event) => {
+            if (event.key === ' ' || event.key === 'Enter') end();
+          }}
         >
-          {played ? '' : 'Show transliteration'}
+          {state === 'recording' ? 'Recording… release to stop' : url ? 'Hold to record again' : 'Hold to record'}
         </button>
+        {url ? (
+          <button type="button" className="lt-link" onClick={() => mineRef.current?.play().catch(() => {})}>
+            Play mine
+          </button>
+        ) : null}
       </div>
+      {url ? <audio ref={mineRef} src={url} preload="auto" className="lt-mine" /> : null}
+      {state === 'denied' ? (
+        <p className="lt-note">The microphone was blocked. You can still say it out loud and go on.</p>
+      ) : null}
+      {note ? <p className="lt-note">{note}</p> : null}
+      {!canHear(wordId) ? (
+        <p className="lt-note">
+          No approved recording of {target} yet. Read the transliteration, say it, then compare with your own
+          recording.
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+/* ---------------- listen and repeat ---------------- */
+
+export function ListenRepeat({ step, showTranslit = 'always' }) {
+  const heard = canHear(step.wordId);
+  return (
+    <div className="lt-exercise">
+      <Prompt>{step.prompt || 'Listen, then say it out loud.'}</Prompt>
+      <div className="lt-listen-word">
+        <Fa className="lt-big">{step.target}</Fa>
+        {showTranslit !== 'hidden' && step.translit ? <span className="lt-translit">{step.translit}</span> : null}
+        <span className="lt-meaning">{step.english}</span>
+      </div>
+      <div className="lt-hear-row">
+        <WordAudioButton word={{ id: step.wordId, target: step.target }} label="Play" />
+        {heard ? <WordAudioButton word={{ id: step.wordId, target: step.target }} label="Slow" slow /> : null}
+      </div>
+      <p className="lt-say-line">Say it out loud.</p>
+      <RecordHold wordId={step.wordId} target={step.target} />
+    </div>
+  );
+}
+
+/* ---------------- say ---------------- */
+
+export function Say({ step, value, onChange, locked }) {
+  const [revealed, setRevealed] = useState(false);
+  const rating = typeof value === 'string' ? value : null;
+  return (
+    <div className="lt-exercise">
+      <p className="lt-kicker">Say it</p>
+      <Prompt>{step.prompt}</Prompt>
+      <p className="lt-meaning lt-say-meaning">{step.english}</p>
+      {revealed ? (
+        <div className="lt-listen-word">
+          <Fa className="lt-big">{step.target}</Fa>
+          {step.translit ? <span className="lt-translit">{step.translit}</span> : null}
+          <WordAudioButton word={{ id: step.wordId, target: step.target }} label="Play the model" />
+        </div>
+      ) : (
+        <button type="button" className="lt-secondary" onClick={() => setRevealed(true)}>
+          Say it, then reveal
+        </button>
+      )}
+      {revealed ? (
+        <div className="lt-rate" role="group" aria-label="How did it go?">
+          <p className="lt-hint">The app does not grade your pronunciation. You do.</p>
+          {[
+            ['up', 'Nailed it'],
+            ['keep', 'Close'],
+            ['down', 'Again'],
+          ].map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              className={`lt-secondary ${rating === id ? 'is-picked' : ''}`}
+              onClick={() => !locked && onChange(id)}
+              aria-pressed={rating === id}
+              disabled={locked}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+/* ---------------- understand ---------------- */
+
+export function Understand({ step, value, onChange, locked, result }) {
+  const [audio, setAudio] = useState({ id: null, status: 'idle' });
+  useEffect(() => subscribe(setAudio), []);
+  const heard = canHear(step.wordId);
+  const status = audio.id === step.wordId ? audio.status : 'idle';
+  return (
+    <div className="lt-exercise">
+      <Prompt>{step.prompt || 'Listen. What does it mean?'}</Prompt>
+      <div className="lt-hear-row">
+        <WordAudioButton word={{ id: step.wordId, target: step.audioText }} label="Play" />
+        {heard ? <WordAudioButton word={{ id: step.wordId, target: step.audioText }} label="Slow" slow /> : null}
+        {status === 'loading' ? <span className="lt-note">Loading…</span> : null}
+      </div>
+      {!heard ? (
+        <p className="lt-note">
+          No approved recording yet. Read the line and pick its meaning.
+          <Fa block className="lt-big">{step.audioText}</Fa>
+        </p>
+      ) : null}
       <ul className="lt-options">
         {step.options.map((option) => (
           <li key={option.id}>
@@ -93,10 +233,7 @@ export function ListenPick({ step, value, onChange, locked, result, showTranslit
               aria-pressed={value === option.id}
               disabled={locked}
             >
-              {/* Hearing exercise: the meaning is the choice, the script is
-                  the answer, so it stays hidden until the check. */}
               <span className="lt-option-en">{option.english || option.target}</span>
-              {result && option.id === result.answerId ? <Fa>{option.target}</Fa> : null}
             </button>
           </li>
         ))}
@@ -105,35 +242,31 @@ export function ListenPick({ step, value, onChange, locked, result, showTranslit
   );
 }
 
-/* ---------------- read-pick, both directions ---------------- */
+/* ---------------- role-play ---------------- */
 
-export function ReadPick({ step, value, onChange, locked, result, showTranslit }) {
-  const faSide = step.direction === 'en-fa';
+export function RolePlay({ step, showTranslit = 'always' }) {
   return (
     <div className="lt-exercise">
-      <Prompt>{step.prompt}</Prompt>
-      <div className="lt-read-target">
-        {faSide ? <span className="lt-en-word">{step.target}</span> : <Fa className="lt-big">{step.target}</Fa>}
-        {!faSide && step.translit && showTranslit !== 'hidden' ? <p className="lt-translit">{step.translit}</p> : null}
+      <p className="lt-kicker">A moment</p>
+      <p className="lt-situation">{step.situation}</p>
+      <div className="lt-dialogue">
+        <div className="lt-line">
+          <span className="lt-speaker">{step.partner.speaker}</span>
+          <Fa>{step.partner.target}</Fa>
+          {showTranslit !== 'hidden' && step.partner.translit ? (
+            <span className="lt-translit">{step.partner.translit}</span>
+          ) : null}
+          <span className="lt-line-en">{step.partner.english}</span>
+          <WordAudioButton word={{ id: step.partner.wordId, target: step.partner.target }} label="Hear the line" />
+        </div>
       </div>
-      <ul className="lt-options">
-        {step.options.map((option) => (
-          <li key={option.id}>
-            <button
-              type="button"
-              className={optionClass(option, value, result)}
-              onClick={() => !locked && onChange(option.id)}
-              aria-pressed={value === option.id}
-              disabled={locked}
-            >
-              {faSide ? <Fa>{option.target}</Fa> : <span className="lt-option-en">{option.target}</span>}
-              {faSide && showTranslit !== 'hidden' && option.translit ? (
-                <span className="lt-translit">{option.translit}</span>
-              ) : null}
-            </button>
-          </li>
-        ))}
-      </ul>
+      <p className="lt-say-line">Your turn. Say: {step.reply.english}</p>
+      <div className="lt-listen-word">
+        <Fa className="lt-big">{step.reply.target}</Fa>
+        {showTranslit !== 'hidden' && step.reply.translit ? <span className="lt-translit">{step.reply.translit}</span> : null}
+      </div>
+      <p className="lt-hint">Say it before you hear the model.</p>
+      <WordAudioButton word={{ id: step.reply.wordId, target: step.reply.target }} label="Hear the model" />
     </div>
   );
 }
@@ -156,10 +289,7 @@ export function MatchPairs({ step, locked, onComplete, showTranslit }) {
   const [matched, setMatched] = useState({});
   const [pickedLeft, setPickedLeft] = useState(null);
   const [misses, setMisses] = useState([]);
-  const right = useMemo(
-    () => orderFor(step.pairs, step.id).map((pair) => pair.id),
-    [step]
-  );
+  const right = useMemo(() => orderFor(step.pairs, step.id).map((pair) => pair.id), [step]);
 
   const pickRight = (pairId) => {
     if (locked || !pickedLeft) return;
@@ -218,188 +348,6 @@ export function MatchPairs({ step, locked, onComplete, showTranslit }) {
   );
 }
 
-/* ---------------- tile-build ---------------- */
-
-export function TileBuild({ step, value, onChange, locked, showTranslit }) {
-  const selected = value || [];
-  const remaining = step.tiles.filter((tile) => !selected.includes(tile.id));
-  const answerText = selected
-    .map((id) => (step.tiles.find((tile) => tile.id === id) || {}).target)
-    .filter(Boolean);
-  return (
-    <div className="lt-exercise">
-      <Prompt>{step.prompt}</Prompt>
-      <div className={`lt-built ${step.lang === 'fa' ? 'is-fa' : 'is-en'}`} aria-live="polite">
-        {answerText.length ? (
-          step.lang === 'fa' ? (
-            <Fa block>{answerText.join(' ')}</Fa>
-          ) : (
-            <span>{answerText.join(' ')}</span>
-          )
-        ) : (
-          <span className="lt-placeholder">Tap the tiles in order.</span>
-        )}
-      </div>
-      <div className={`lt-tiles ${step.lang === 'fa' ? 'is-fa' : ''}`}>
-        {remaining.map((tile) => (
-          <button
-            key={tile.id}
-            type="button"
-            className="lt-tile"
-            onClick={() => !locked && onChange([...selected, tile.id])}
-            disabled={locked}
-          >
-            {step.lang === 'fa' ? <Fa>{tile.target}</Fa> : tile.target}
-          </button>
-        ))}
-      </div>
-      {selected.length ? (
-        <div className="lt-row">
-          <button type="button" className="lt-link" onClick={() => onChange([])} disabled={locked}>
-            Clear
-          </button>
-          <button
-            type="button"
-            className="lt-link"
-            onClick={() => onChange(selected.slice(0, -1))}
-            disabled={locked}
-          >
-            Undo
-          </button>
-        </div>
-      ) : null}
-      {showTranslit === 'always' ? null : null}
-    </div>
-  );
-}
-
-/* ---------------- letter-join ---------------- */
-
-export function LetterJoin({ step, value, onChange, locked }) {
-  const selected = value || [];
-  const remaining = step.letters.filter((letter) => !selected.includes(letter.id));
-  const joined = selected.map((id) => (step.letters.find((letter) => letter.id === id) || {}).char).join('');
-  return (
-    <div className="lt-exercise">
-      <Prompt>{step.prompt}</Prompt>
-      <div className="lt-joined" aria-live="polite">
-        {joined ? <Fa className="lt-big">{joined}</Fa> : <span className="lt-placeholder">Tap the letters in order.</span>}
-      </div>
-      <p className="lt-hint">Watch the shapes change as they join.</p>
-      <div className="lt-tiles is-fa">
-        {remaining.map((letter) => (
-          <button
-            key={letter.id}
-            type="button"
-            className="lt-tile"
-            onClick={() => !locked && onChange([...selected, letter.id])}
-            disabled={locked}
-          >
-            <Fa className="lt-letter-tile">{letter.char}</Fa>
-          </button>
-        ))}
-      </div>
-      {selected.length ? (
-        <button type="button" className="lt-link" onClick={() => onChange([])} disabled={locked}>
-          Clear
-        </button>
-      ) : null}
-    </div>
-  );
-}
-
-/* ---------------- spell ---------------- */
-
-export function Spell({ step, value, onChange, locked, showTranslit }) {
-  const selected = value || [];
-  const [hint, setHint] = useState(false);
-  const remaining = step.tiles.filter((tile) => !selected.includes(tile.id));
-  const built = selected.map((id) => (step.tiles.find((tile) => tile.id === id) || {}).char).filter(Boolean).join('');
-  return (
-    <div className="lt-exercise">
-      <Prompt>{step.prompt}</Prompt>
-      <p className="lt-meaning">{step.english}</p>
-      <div className="lt-joined is-spell" aria-live="polite">
-        {built ? <Fa className="lt-big">{built}</Fa> : <span className="lt-placeholder">Tap the letters in order.</span>}
-      </div>
-      <div className="lt-tiles is-fa">
-        {remaining.map((tile) => (
-          <button
-            key={tile.id}
-            type="button"
-            className="lt-tile"
-            onClick={() => !locked && onChange([...selected, tile.id])}
-            disabled={locked}
-            aria-label={`Letter ${tile.char}`}
-          >
-            <Fa className="lt-letter-tile">{tile.char}</Fa>
-          </button>
-        ))}
-      </div>
-      <div className="lt-row">
-        {selected.length ? (
-          <>
-            <button type="button" className="lt-link" onClick={() => onChange(selected.slice(0, -1))} disabled={locked}>
-              Undo
-            </button>
-            <button type="button" className="lt-link" onClick={() => onChange([])} disabled={locked}>
-              Clear
-            </button>
-          </>
-        ) : (
-          <button type="button" className="lt-link" onClick={() => setHint(true)}>
-            {hint ? '' : 'A hint'}
-          </button>
-        )}
-        {hint && showTranslit !== 'hidden' && step.translit ? <span className="lt-translit">{step.translit}</span> : null}
-      </div>
-      <p className="lt-hint">These are separate letters. They join when they sit together.</p>
-    </div>
-  );
-}
-
-/* ---------------- type-in ---------------- */
-
-export function TypeIn({ step, value, onChange, locked }) {
-  const text = typeof value === 'string' ? value : '';
-  const type = (char) => {
-    if (locked) return;
-    onChange(`${text}${char}`);
-  };
-  return (
-    <div className="lt-exercise">
-      <Prompt>{step.prompt}</Prompt>
-      <p className="lt-meaning">{step.english}</p>
-      <div className="lt-typed">
-        <input
-          type="text"
-          lang="fa"
-          dir="rtl"
-          className="lt-typed-input fa"
-          value={text}
-          onChange={(event) => !locked && onChange(event.target.value)}
-          disabled={locked}
-          aria-label="Your answer in Persian"
-          autoComplete="off"
-          autoCorrect="off"
-          spellCheck={false}
-        />
-        <button type="button" className="lt-link" onClick={() => onChange(text.slice(0, -1))} disabled={locked || !text}>
-          Delete
-        </button>
-      </div>
-      <div className="lt-keys" role="group" aria-label="Persian letters">
-        {step.keyboard.map((char) => (
-          <button key={char} type="button" className="lt-key fa" lang="fa" onClick={() => type(char)} disabled={locked}>
-            {char}
-          </button>
-        ))}
-      </div>
-      <p className="lt-hint">Type with the keys here, or with a Persian keyboard.</p>
-    </div>
-  );
-}
-
 /* ---------------- letter-spot ---------------- */
 
 export function LetterSpot({ step, value, onChange, locked, result }) {
@@ -425,173 +373,45 @@ export function LetterSpot({ step, value, onChange, locked, result }) {
   );
 }
 
-/* ---------------- scene ---------------- */
+/* ---------------- read-story, listen-along ---------------- */
 
-export function Scene({ step, value, onChange, locked, result, showTranslit }) {
-  return (
-    <div className="lt-exercise">
-      <p className="lt-kicker">A moment</p>
-      <p className="lt-situation">{step.situation}</p>
-      <div className="lt-dialogue">
-        {step.lines.map((line, index) => (
-          <p key={`${line.speaker}-${index}`} className="lt-line">
-            <span className="lt-speaker">{line.speaker}</span>
-            <Fa>{line.target}</Fa>
-            {showTranslit !== 'hidden' && line.translit ? <span className="lt-translit">{line.translit}</span> : null}
-            <span className="lt-line-en">{line.english}</span>
-          </p>
-        ))}
-      </div>
-      <Prompt>{step.prompt}</Prompt>
-      <ul className="lt-options">
-        {step.options.map((option) => (
-          <li key={option.id}>
-            <button
-              type="button"
-              className={optionClass(option, value, result)}
-              onClick={() => !locked && onChange(option.id)}
-              aria-pressed={value === option.id}
-              disabled={locked}
-            >
-              <Fa>{option.target}</Fa>
-              {showTranslit !== 'hidden' && option.translit ? <span className="lt-translit">{option.translit}</span> : null}
-              <span className="lt-option-en">{option.english}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-/* ---------------- trace ---------------- */
-
-export function Trace({ step, onComplete }) {
-  const canvasRef = useRef(null);
-  const [drawn, setDrawn] = useState(false);
-  const [revealed, setRevealed] = useState(false);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return undefined;
-    const context = canvas.getContext('2d');
-    context.clearRect(0, 0, canvas.width, canvas.height);
-    context.lineWidth = 4;
-    context.lineCap = 'round';
-    context.strokeStyle = getComputedStyle(canvas).color || '#B1431A';
-    let drawing = false;
-    let last = null;
-
-    const point = (event) => {
-      const rect = canvas.getBoundingClientRect();
-      return {
-        x: ((event.clientX - rect.left) / rect.width) * canvas.width,
-        y: ((event.clientY - rect.top) / rect.height) * canvas.height,
-      };
-    };
-    const start = (event) => {
-      drawing = true;
-      last = point(event);
-      setDrawn(true);
-    };
-    const move = (event) => {
-      if (!drawing) return;
-      const next = point(event);
-      context.beginPath();
-      context.moveTo(last.x, last.y);
-      context.lineTo(next.x, next.y);
-      context.stroke();
-      last = next;
-    };
-    const end = () => {
-      drawing = false;
-    };
-    canvas.addEventListener('pointerdown', start);
-    canvas.addEventListener('pointermove', move);
-    window.addEventListener('pointerup', end);
-    return () => {
-      canvas.removeEventListener('pointerdown', start);
-      canvas.removeEventListener('pointermove', move);
-      window.removeEventListener('pointerup', end);
-    };
-  }, []);
-
-  return (
-    <div className="lt-exercise">
-      <Prompt>{step.prompt}</Prompt>
-      <div className="lt-trace">
-        <span className={`lt-trace-guide fa ${revealed ? 'is-revealed' : ''}`} lang="fa" dir="rtl" aria-hidden="true">
-          {step.glyph}
-        </span>
-        <canvas ref={canvasRef} width={560} height={220} aria-label="Trace the word with your finger or mouse" />
-      </div>
-      <p className="lt-hint">Trace over the faint letters. Nothing here is scored.</p>
-      <div className="lt-row">
-        <button type="button" className="lt-link" onClick={() => setRevealed(true)}>
-          {revealed ? 'Model shown' : 'Show the model'}
-        </button>
-        <button type="button" className="lt-secondary" onClick={onComplete} disabled={!drawn}>
-          I traced it
-        </button>
-      </div>
-    </div>
-  );
-}
-
-/* ---------------- read-story ---------------- */
-
-export function ReadStory({ step, value, onChange, locked, result, showTranslit }) {
+export function ReadStory({ step, showTranslit = 'always' }) {
   const [open, setOpen] = useState({});
   return (
     <div className="lt-exercise">
       <h3 className="lt-story-title">{step.title}</h3>
+      <p className="lt-hint">Play each line and read along. Tap a line for its meaning. Then say two lines out loud.</p>
       <div className="lt-story">
-        {step.paragraphs.map((paragraph, index) => (
-          <button
-            key={index}
-            type="button"
-            className="lt-story-line"
-            onClick={() => setOpen((previous) => ({ ...previous, [index]: !previous[index] }))}
-            aria-expanded={Boolean(open[index])}
-          >
-            <Fa block>{paragraph.target}</Fa>
-            {showTranslit === 'always' && paragraph.translit ? <span className="lt-translit">{paragraph.translit}</span> : null}
-            {open[index] ? <span className="lt-story-en">{paragraph.english}</span> : <span className="lt-story-more">Tap for the meaning</span>}
-          </button>
-        ))}
-      </div>
-      <Prompt>{step.question.prompt}</Prompt>
-      <ul className="lt-options">
-        {step.question.options.map((option) => (
-          <li key={option.id}>
+        {step.lines.map((line, index) => (
+          <div key={`${line.target}-${index}`} className="lt-story-line">
+            <div className="lt-story-head">
+              <Fa block>{line.target}</Fa>
+              <WordAudioButton word={{ id: line.wordId, target: line.target }} label="Play" />
+            </div>
+            {showTranslit !== 'hidden' && line.translit ? <span className="lt-translit">{line.translit}</span> : null}
             <button
               type="button"
-              className={optionClass(option, value, result)}
-              onClick={() => !locked && onChange(option.id)}
-              aria-pressed={value === option.id}
-              disabled={locked}
+              className="lt-link"
+              onClick={() => setOpen((previous) => ({ ...previous, [index]: !previous[index] }))}
+              aria-expanded={Boolean(open[index])}
             >
-              <Fa>{option.target}</Fa>
+              {open[index] ? line.english : 'Meaning'}
             </button>
-          </li>
+          </div>
         ))}
-      </ul>
+      </div>
+      <p className="lt-say-line">Say two of these lines out loud.</p>
     </div>
   );
 }
 
 export const EXERCISES = {
-  teach: Teach,
   notice: Notice,
-  'listen-pick': ListenPick,
-  'read-pick': ReadPick,
+  'listen-repeat': ListenRepeat,
+  say: Say,
+  understand: Understand,
+  'role-play': RolePlay,
   'match-pairs': MatchPairs,
-  'tile-build': TileBuild,
   'letter-spot': LetterSpot,
-  scene: Scene,
-  'letter-join': LetterJoin,
-  spell: Spell,
-  'type-in': TypeIn,
-  trace: Trace,
   'read-story': ReadStory,
 };

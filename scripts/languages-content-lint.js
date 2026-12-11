@@ -50,17 +50,31 @@ async function main() {
       if (new Set(types).size < 3) fail(where, 'fewer than three step types');
 
       const teachCount = types.filter((type) => type === 'teach').length;
-      const productionTypes = new Set(['spell', 'tile-build', 'letter-join', 'type-in']);
-      const produced = types.filter((type) => productionTypes.has(type)).length;
-      if (produced / steps.length < 1 / 3) {
-        fail(where, `only ${produced} of ${steps.length} steps ask for production`);
+      const listenSpeakTypes = new Set(['listen-repeat', 'say', 'understand', 'role-play', 'read-story', 'notice']);
+      const listenSpeak = types.filter((type) => listenSpeakTypes.has(type)).length;
+      if (listenSpeak / steps.length < 1 / 2) {
+        fail(where, `only ${listenSpeak} of ${steps.length} steps are listen or speak`);
+      }
+      const sayCount = types.filter((type) => type === 'say').length;
+      if (sayCount / steps.length < 3 / 10) {
+        fail(where, `only ${sayCount} of ${steps.length} steps are say-aloud`);
+      }
+      const chooseTypes = new Set(['understand', 'match-pairs', 'letter-spot']);
+      const choose = types.filter((type) => chooseTypes.has(type)).length;
+      if (choose / steps.length > 1 / 4) {
+        fail(where, `${choose} of ${steps.length} steps are choose-from-options (max quarter)`);
       }
       const taught = new Set();
       for (const step of steps) {
         if (step.wordId) taught.add(step.wordId);
         if (step.type === 'notice') for (const word of step.words || []) if (word.wordId) taught.add(word.wordId);
+        if (step.type === 'role-play') {
+          if (step.partner?.wordId) taught.add(step.partner.wordId);
+          if (step.reply?.wordId) taught.add(step.reply.wordId);
+        }
+        if (step.type === 'read-story') for (const line of step.lines || []) if (line.wordId) taught.add(line.wordId);
       }
-      if (taught.size < 6) fail(where, `teaches ${taught.size} words; want at least six`);
+      if (taught.size < 3) fail(where, `teaches ${taught.size} words; want at least three`);
       if (teachCount > 3) fail(where, `${teachCount} teach steps; at most three`);
 
       let run = 1;

@@ -111,7 +111,14 @@ export default function LanguageLesson() {
   const submit = useCallback(
     (response) => {
       if (!step) return;
-      const result = checkStep(step, response);
+      let result;
+      if (step.type === 'say') {
+        const rating = response;
+        const correct = rating === 'up' || rating === 'keep';
+        result = { correct, answerText: answerLabel(step), why: '' };
+      } else {
+        result = checkStep(step, response);
+      }
       setSession((previous) => recordCheck(previous, result));
       if (step.wordId) recordWordAnswer(langId, step.wordId, result.correct);
       if (!result.correct && result.revealed) return;

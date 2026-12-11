@@ -105,6 +105,7 @@ export const KEYS = {
   // once instead of being guessed at on every read.
   LANGUAGE_TUTOR: 'velora_language_tutor',
   LANGUAGE_MISTAKES: 'velora_language_mistakes',
+  LANGUAGE_SYNTHETIC_AUDIO: 'velora_language_synthetic_audio',
 };
 
 /**
@@ -189,6 +190,7 @@ const KEY_LABELS = {
   [KEYS.LANGUAGE_PROGRESS]: 'Language progress',
   [KEYS.LANGUAGE_TUTOR]: 'Persian lesson progress',
   [KEYS.LANGUAGE_MISTAKES]: 'Persian mistakes',
+  [KEYS.LANGUAGE_SYNTHETIC_AUDIO]: 'Persian synthetic audio (testing)',
 };
 
 /**

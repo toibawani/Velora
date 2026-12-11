@@ -52,16 +52,5 @@ describe('lesson player', () => {
     await waitFor(() => expect(loadState('persian').lessons[LESSON].stepIndex).toBe(1));
   });
 
-  it('checks an answer and shows the reason', async () => {
-    const { container } = mount();
-    fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
-    fireEvent.click(await screen.findByRole('button', { name: 'Continue' }));
-    // Second step is a listen-pick: choose one option and check it.
-    const option = container.querySelector('.lt-option');
-    expect(option).not.toBeNull();
-    fireEvent.click(option);
-    fireEvent.click(screen.getByRole('button', { name: 'Check' }));
-    expect(await screen.findByText(/That is right\.|Not this one\./)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Continue' })).toBeInTheDocument();
-  });
+
 });

@@ -1,30 +1,16 @@
 import { checkStep, initialQueue, requeue, lessonProgress, isGraded, answerLabel } from './engine';
 
-const pick = {
-  type: 'read-pick',
-  id: 'read-pick-1',
-  prompt: 'What does this mean?',
-  direction: 'fa-en',
-  target: 'بازار',
+const understand = {
+  type: 'understand',
+  id: 'understand-1',
+  prompt: 'Listen. What does it mean?',
+  audioText: 'بازار',
   options: [
-    { id: 'o1', target: 'market', translit: '', english: '' },
-    { id: 'o2', target: 'shawl', translit: '', english: '' },
+    { id: 'o1', target: '', translit: '', english: 'market' },
+    { id: 'o2', target: '', translit: '', english: 'shawl' },
   ],
   answerId: 'o1',
   why: 'bāzār is a market.',
-};
-
-const tiles = {
-  type: 'tile-build',
-  id: 'tile-build-1',
-  prompt: 'Build it',
-  lang: 'fa',
-  tiles: [
-    { id: 't1', target: 'این', translit: '' },
-    { id: 't2', target: 'چنده؟', translit: '' },
-  ],
-  answerIds: ['t1', 't2'],
-  why: 'Order matters.',
 };
 
 const match = {
@@ -38,21 +24,37 @@ const match = {
   why: 'Two everyday words.',
 };
 
+const letterSpot = {
+  type: 'letter-spot',
+  id: 'letter-spot-1',
+  prompt: 'Find the letter',
+  options: [
+    { id: 'l1', char: 'ب', name: 'be' },
+    { id: 'l2', char: 'پ', name: 'pe' },
+  ],
+  answerId: 'l1',
+  why: 'be.',
+};
+
+const say = {
+  type: 'say',
+  id: 'say-1',
+  prompt: 'Say hello.',
+  target: 'سلام',
+  translit: 'salām',
+  english: 'hello',
+};
+
 describe('checkStep', () => {
   it('accepts the right option and rejects another', () => {
-    expect(checkStep(pick, 'o1').correct).toBe(true);
-    expect(checkStep(pick, 'o2').correct).toBe(false);
+    expect(checkStep(understand, 'o1').correct).toBe(true);
+    expect(checkStep(understand, 'o2').correct).toBe(false);
   });
 
   it('returns the correct answer text and the reason on a miss', () => {
-    const result = checkStep(pick, 'o2');
+    const result = checkStep(understand, 'o2');
     expect(result.answerText).toContain('market');
     expect(result.why).toBe('bāzār is a market.');
-  });
-
-  it('compares tiles in logical order', () => {
-    expect(checkStep(tiles, ['t1', 't2']).correct).toBe(true);
-    expect(checkStep(tiles, ['t2', 't1']).correct).toBe(false);
   });
 
   it('requires every pair to be matched to itself', () => {
@@ -61,13 +63,18 @@ describe('checkStep', () => {
     expect(checkStep(match, { matched: { p1: 'p1' } }).correct).toBe(false);
   });
 
-  it('does not grade a teach card', () => {
-    expect(isGraded({ type: 'teach' })).toBe(false);
-    expect(checkStep({ type: 'teach', target: 'سلام', why: '' }, null).correct).toBe(true);
+  it('does not grade a notice card', () => {
+    expect(isGraded({ type: 'notice' })).toBe(false);
+    expect(checkStep({ type: 'notice', why: '' }, null).correct).toBe(true);
+  });
+
+  it('grades a say step as self-rated', () => {
+    expect(isGraded(say)).toBe(true);
+    expect(checkStep(say, 'up').correct).toBe(true);
   });
 
   it('labels the answer for the player', () => {
-    expect(answerLabel(tiles)).toBe('این چنده؟');
+    expect(answerLabel(letterSpot)).toBe('ب (be)');
   });
 });
 
@@ -84,44 +91,6 @@ describe('queue', () => {
     expect(requeue(['a', 'b'], 'a', 2).requeued).toBe(true);
     expect(requeue(['a', 'b'], 'a', 3).requeued).toBe(false);
     expect(requeue(['a', 'b'], 'a', 3).queue).toEqual(['a', 'b']);
-  });
-
-  it('checks a spelled word by tile order, including a repeated letter', () => {
-    const step = {
-      type: 'spell',
-      id: 'spell-1',
-      prompt: 'Spell “thanks”.',
-      english: 'thanks',
-      wordId: 'mamnun',
-      tiles: [
-        { id: 's1', char: 'م' },
-        { id: 's2', char: 'ن' },
-        { id: 's3', char: 'م' },
-        { id: 's4', char: 'ن' },
-        { id: 's5', char: 'و' },
-      ],
-      answerIds: ['s1', 's3', 's5', 's2', 's4'],
-      why: 'ممنون',
-    };
-    expect(checkStep(step, ['s1', 's3', 's5', 's2', 's4']).correct).toBe(true);
-    expect(checkStep(step, ['s1', 's3', 's5', 's4', 's2']).correct).toBe(false);
-    expect(checkStep(step, ['s1', 's3', 's5', 's2']).correct).toBe(false);
-  });
-
-  it('accepts an Arabic yeh and a missing half-space when the learner types', () => {
-    const step = {
-      type: 'type-in',
-      id: 'type-in-1',
-      prompt: 'Type the word for “house”.',
-      english: 'house',
-      translit: 'khāne',
-      answer: 'خانه',
-      keyboard: ['خ', 'ا', 'ن', 'ه'],
-      why: 'خانه',
-    };
-    expect(checkStep(step, 'خانه').correct).toBe(true);
-    expect(checkStep(step, ' خانه ').correct).toBe(true);
-    expect(checkStep(step, 'خان').correct).toBe(false);
   });
 
   it('does not count one step twice in progress', () => {

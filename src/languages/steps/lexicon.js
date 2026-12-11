@@ -127,12 +127,16 @@ export function lessonWords(lesson, lexicon) {
 export function collectStepWords(lesson) {
   const words = [];
   for (const step of lesson?.steps || []) {
-    if (step.type === 'teach') words.push(step);
-    if (step.target && step.english && step.type !== 'read-story') words.push(step);
-    if (step.type === 'see' && Array.isArray(step.items)) words.push(...step.items);
-    if (step.type === 'keepsake' && Array.isArray(step.words)) words.push(...step.words);
+    if (step.type === 'listen-repeat' && step.target && step.english) words.push(step);
+    if (step.type === 'say' && step.target && step.english) words.push(step);
+    if (step.type === 'understand' && step.audioText && step.options) words.push(...step.options.map((o) => ({ target: step.audioText, english: o.english })));
+    if (step.type === 'notice' && Array.isArray(step.words)) words.push(...step.words);
     if (Array.isArray(step.pairs)) words.push(...step.pairs);
-    if (Array.isArray(step.options) && step.type === 'mini_dialogue') words.push(...step.options);
+    if (step.type === 'role-play') {
+      if (step.partner) words.push({ target: step.partner.target, translit: step.partner.translit, english: step.partner.english });
+      if (step.reply) words.push({ target: step.reply.target, translit: step.reply.translit, english: step.reply.english });
+    }
+    if (step.type === 'read-story' && Array.isArray(step.lines)) words.push(...step.lines);
   }
   return words;
 }

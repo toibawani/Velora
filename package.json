@@ -79,7 +79,8 @@
     "languages:review-doc": "node scripts/persian-review-doc.mjs",
     "languages:tutorial": "node scripts/build-persian-tutorial-steps.mjs",
     "languages:tts": "node scripts/tts-persian.mjs",
-    "languages:deepen": "node scripts/persian-deepen-lessons.mjs"
+    "languages:deepen": "node scripts/persian-deepen-lessons.mjs",
+    "languages:import-recordings": "node scripts/import-recordings.mjs"
   },
   "jest": {
     "moduleNameMapper": {

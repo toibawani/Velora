@@ -226,6 +226,11 @@ export default function LanguageHome() {
                       );
                     })}
                   </ol>
+                  {unit.id === 'sound-and-script' ? (
+                    <p className="lt-chapter-foot">
+                      <Link to={`/languages/${langId}/alphabet`}>Open the alphabet</Link> to learn the 32 letters.
+                    </p>
+                  ) : null}
                   {unit.id === 'first-conversations' ? (
                     <p className="lt-chapter-foot">
                       <Link to={`/languages/${langId}/partner`}>Talk with the Persian partner</Link> when these
@@ -273,6 +278,8 @@ export default function LanguageHome() {
           <Link to={`/languages/${langId}/words`}>Your words</Link>
           <span className="lt-dot-sep">·</span>
           <Link to={`/languages/${langId}/dictionary`}>Dictionary</Link>
+          <span className="lt-dot-sep">·</span>
+          <Link to={`/languages/${langId}/alphabet`}>Alphabet</Link>
         </p>
       </section>
 

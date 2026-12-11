@@ -1,0 +1,99 @@
+#!/usr/bin/env node
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { execSync } from 'node:child_process';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const args = process.argv.slice(2);
+const bundlePath = args.includes('--bundle') ? args[args.indexOf('--bundle') + 1] : (args[0] || '');
+const dryRun = args.includes('--dry-run');
+
+function hasFfmpeg() {
+  try { execSync('ffmpeg -version', { stdio: 'ignore' }); return true; } catch { return false; }
+}
+
+if (!bundlePath) {
+  console.error('Usage: npm run languages:import-recordings -- --bundle <file.json> [--dry-run]');
+  process.exit(1);
+}
+
+const bundle = JSON.parse(fs.readFileSync(bundlePath, 'utf8'));
+const recordings = bundle.recordings || [];
+
+const clipsPath = path.join(ROOT, 'src/languages/tutor/clips.json');
+const clips = JSON.parse(fs.readFileSync(clipsPath, 'utf8'));
+
+const reviewStatePath = path.join(ROOT, 'src/languages/tutor/reviewState.json');
+let reviewState = {};
+if (fs.existsSync(reviewStatePath)) reviewState = JSON.parse(fs.readFileSync(reviewStatePath, 'utf8'));
+
+if (!dryRun && !hasFfmpeg()) {
+  console.error('ffmpeg is not installed. Install with: brew install ffmpeg');
+  process.exit(1);
+}
+
+const audioDir = path.join(ROOT, 'public/audio/persian');
+fs.mkdirSync(audioDir, { recursive: true });
+
+for (const rec of recordings) {
+  const id = rec.clipId || rec.id;
+  if (!id) continue;
+  const base64 = rec.base64 || '';
+  const buffer = Buffer.from(base64, 'base64');
+  const tmpIn = path.join(ROOT, `.tmp-${id}.webm`);
+  fs.writeFileSync(tmpIn, buffer);
+  const outPath = path.join(audioDir, `${id}.m4a`);
+  if (!dryRun) {
+    // trim silence, normalise, convert
+    execSync(`ffmpeg -y -i "${tmpIn}" -af "silenceremove=start_periods=1:start_duration=0.1:start_threshold=-40dB,areverse,silenceremove=start_periods=1:start_duration=0.1:start_threshold=-40dB,areverse" -c:a aac -b:a 64k "${outPath}"`, { stdio: 'ignore' });
+  }
+  try { fs.unlinkSync(tmpIn); } catch {}
+
+  // update clips.json
+  if (!dryRun && clips.clips[id]) {
+    clips.clips[id].status = 'human-recorded';
+    clips.clips[id].speaker = rec.speaker;
+    clips.clips[id].date = rec.recordedAt || new Date().toISOString().slice(0, 10);
+    clips.clips[id].consent = Boolean(rec.consent);
+    clips.clips[id].engine = 'human';
+  }
+
+  // apply corrections / reviewed state per string
+  if (!dryRun) {
+  reviewState[id] = {
+    reviewed: false,
+    approved: false,
+    correction: rec.correction || '',
+    checks: rec.checks || {},
+    speaker: rec.speaker,
+    date: rec.recordedAt || new Date().toISOString().slice(0, 10),
+  };
+  }
+}
+
+if (!dryRun) {
+  fs.writeFileSync(clipsPath, JSON.stringify(clips, null, 2) + '\n', 'utf8');
+  fs.writeFileSync(reviewStatePath, JSON.stringify(reviewState, null, 2) + '\n', 'utf8');
+}
+
+// lesson reviewed: true only when every string approved
+// load pack
+const packPath = path.join(ROOT, 'src/languages/packs/persian.json');
+const pack = JSON.parse(fs.readFileSync(packPath, 'utf8'));
+const lexicon = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/languages/packs/persian.json'), 'utf8')).lexicon || [];
+const clipIdsForLesson = (lesson) => (lesson.wordIds || []).filter(Boolean);
+let changed = false;
+for (const unit of pack.units) {
+  for (const lesson of unit.lessons) {
+    const ids = clipIdsForLesson(lesson);
+    if (ids.length === 0) continue;
+    const allApproved = ids.every((wid) => reviewState[wid]?.approved === true);
+    if (allApproved && !lesson.reviewed) { lesson.reviewed = true; changed = true; }
+    if (!allApproved && lesson.reviewed) { lesson.reviewed = false; changed = true; }
+  }
+}
+if (!dryRun && changed) fs.writeFileSync(packPath, JSON.stringify(pack, null, 2) + '\n', 'utf8');
+
+console.log(`Imported ${recordings.length} recording(s).${dryRun ? ' (dry run)' : ''}`);
+console.log(`Updated clips.json and reviewState.json.`);
