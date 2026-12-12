@@ -361,6 +361,19 @@ The Woolf quotation is a paraphrase of a famous sentence, not a verbatim quotati
 | Topological insulator Nobel Prize | 2016, Thouless, Haldane, Kosterlitz | Nobel records | certain |
 | Tait's knot tables | 1870s | standard history | standard figure |
 
+## Uncertainty Principle (deepened)
+
+| Claim | Value | Source | Confidence |
+|---|---|---|---|
+| Heisenberg's paper | March 1927, Zeitschrift für Physik | standard bibliography | certain |
+| Kennard's derivation | 1927 | standard literature | certain |
+| Robertson's general form | 1929 | standard literature | certain |
+| Planck constant | 6.62607015 × 10⁻³⁴ J s (exact since 2019) | SI brochure | certain |
+| Bohr radius | ~5.29 × 10⁻¹¹ m | standard physics | certain |
+| Zero-point energy of an oscillator | ħω/2 | standard quantum mechanics | certain |
+| Squeezed light in gravitational-wave detectors | in use since the 2010s | LIGO publications | standard figure |
+| Lamb shift | measured 1947 | standard history | certain |
+
 ## Not yet verified
 
 These lessons were written before this file existed and have not been read

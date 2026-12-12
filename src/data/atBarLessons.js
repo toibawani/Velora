@@ -9,5 +9,6 @@ export const LESSONS_AT_BAR = [
   "rights",
   "superposition",
   "topology",
+  "uncertainty-principle",
   "viruses"
 ];

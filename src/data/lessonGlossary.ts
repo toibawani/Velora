@@ -642,6 +642,41 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The study of closed curves in three dimensions up to deformation, and of numbers that tell one knot from another. It is used on DNA and in quantum physics.',
   },
+  {
+    term: 'Planck constant',
+    definition:
+      'The constant that sets the size of quantum effects, about 6.63 × 10⁻³⁴ joule-seconds. The reduced form, ħ, is that number divided by 2π.',
+  },
+  {
+    term: 'standard deviation',
+    definition:
+      'A measure of how spread out a set of measurements is. The uncertainty in the relation is a standard deviation, not a margin of error.',
+  },
+  {
+    term: 'zero-point energy',
+    definition:
+      'The lowest energy a quantum system can have, which is not zero. A harmonic oscillator has ħω/2 even in its ground state.',
+  },
+  {
+    term: 'de Broglie relation',
+    definition:
+      'The rule that a particle\'s wavelength is Planck\'s constant divided by its momentum. It is why electrons diffract like waves.',
+  },
+  {
+    term: 'commutator',
+    definition:
+      'A measure of how two operations fail to commute. If the commutator of two observables is not zero, they cannot both have definite values.',
+  },
+  {
+    term: 'squeezed light',
+    definition:
+      'Light engineered so that the uncertainty in one quantity is reduced at the expense of another. Gravitational-wave detectors use it to lower noise.',
+  },
+  {
+    term: 'Fermi pressure',
+    definition:
+      'The pressure that keeps certain particles apart because no two can occupy the same quantum state. It holds up white dwarfs and neutron stars.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
