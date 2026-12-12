@@ -2037,6 +2037,96 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The theory and philosophy of law. It asks what law is, why it exists and how it should be interpreted.',
   },
+  {
+    term: 'religion',
+    definition:
+      'A system of beliefs, practices and institutions that relate to the sacred or divine. It shapes culture, politics and identity.',
+  },
+  {
+    term: 'polytheism',
+    definition:
+      'The belief in multiple gods. It was the dominant form of religion in the ancient world.',
+  },
+  {
+    term: 'monotheism',
+    definition:
+      'The belief in one God. It is the basis of Judaism, Christianity and Islam.',
+  },
+  {
+    term: 'pantheism',
+    definition:
+      'The belief that God is identical with the universe. It is associated with Spinoza and some forms of Hinduism.',
+  },
+  {
+    term: 'sacred',
+    definition:
+      'That which is set apart as holy or divine. It is the central category of religion, according to Durkheim.',
+  },
+  {
+    term: 'profane',
+    definition:
+      'The ordinary, everyday world, as opposed to the sacred. Durkheim defined religion as the separation of sacred and profane.',
+  },
+  {
+    term: 'ritual',
+    definition:
+      'A formalised, repeated practice with symbolic meaning. Rituals are central to religious life.',
+  },
+  {
+    term: 'myth',
+    definition:
+      'A sacred story that conveys religious truth. Myths are not falsehoods but narratives that express meaning.',
+  },
+  {
+    term: 'scripture',
+    definition:
+      'Sacred texts that are authoritative for a religious community. Examples include the Bible, the Quran and the Vedas.',
+  },
+  {
+    term: 'revelation',
+    definition:
+      'The communication of divine truth to humans. It is the basis of prophetic religions.',
+  },
+  {
+    term: 'salvation',
+    definition:
+      'Deliverance from sin, suffering or death. It is the central goal of many religions.',
+  },
+  {
+    term: 'nirvana',
+    definition:
+      'The state of liberation from suffering and the cycle of rebirth. It is the goal of Buddhism.',
+  },
+  {
+    term: 'fundamentalism',
+    definition:
+      'A movement that seeks to return to the original, literal interpretation of sacred texts. It is found in many religions.',
+  },
+  {
+    term: 'secularisation',
+    definition:
+      'The process by which religion loses its influence over society and public life. It is debated whether it is happening globally.',
+  },
+  {
+    term: 'religious pluralism',
+    definition:
+      'The view that multiple religions are valid paths to truth. It is opposed to exclusivism, which claims only one religion is true.',
+  },
+  {
+    term: 'proselytism',
+    definition:
+      'The active attempt to convert others to one\'s religion. It is a feature of some religions and a source of conflict.',
+  },
+  {
+    term: 'charisma',
+    definition:
+      'A quality of extraordinary personal magnetism that inspires devotion. Weber used it to explain religious leadership.',
+  },
+  {
+    term: 'routinisation',
+    definition:
+      'The process by which a charismatic movement becomes an institution. Weber described it as the fate of all charismatic authority.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
