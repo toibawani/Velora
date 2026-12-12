@@ -239,7 +239,7 @@ describe('fieldCoverage', () => {
     // physics lessons all landed without raising it, so the suite was failing
     // before this commit touched anything. It reads 110 today, which is what
     // the resolver actually returns, discipline by discipline.
-    expect(coverage.written).toBe(112);
+    expect(coverage.written).toBe(114);
     expect(coverage.unmapped).toBe(0);
   });
 
@@ -281,7 +281,7 @@ describe('fieldCoverage', () => {
       return kind === 'lesson' || kind === 'deep-read';
     }).length;
 
-    expect(written).toBe(187);
+    expect(written).toBe(192);
     expect(all.length).toBeGreaterThan(500);
   });
 
@@ -317,7 +317,7 @@ describe('fieldCoverage', () => {
     // Science is 89: thirty-seven physics entry points, thirty-two chemistry
     // lessons, eight biology lessons, one space-science deep read, and eleven
     // computer-science deep reads.
-    expect(perField.science.written).toBe(112);
+    expect(perField.science.written).toBe(114);
     // Philosophy is 22: ten deep-read topics, Stoicism and Existentialism by
     // exact title, Philosophy of Science, and eight topics now reached through
     // the lesson aliases (Truth; Duty and Virtue; Deductive Reasoning and
@@ -330,16 +330,16 @@ describe('fieldCoverage', () => {
     expect(perField.history.total).toBe(78);
     // The three fields with no curriculum must still report as unwritten rather
     // than quietly counting as written, and their totals still have to sum.
-    expect(perField['political-science'].written).toBe(8);
+    expect(perField['political-science'].written).toBe(9);
     expect(perField.geography.written).toBe(8);
-    // Literature is written now: four lessons at the Atlas topics Sonnet,
-    // Novel, Tragedy and Magical Realism. The other eighty-eight literature
-    // topics still report unwritten.
-    expect(perField.literature.written).toBe(8);
+    // Literature is written now: five lessons at the Atlas topics Sonnet,
+    // Novel, Tragedy, Magical Realism and Epic. The other literature topics
+    // still report unwritten.
+    expect(perField.literature.written).toBe(9);
     // And the parts still have to add up to the whole, which is what catches a
     // field being added to the map but never counted.
     const summed = Object.values(perField).reduce((total, field) => total + field.written, 0);
-    expect(summed).toBe(187);
+    expect(summed).toBe(192);
   });
 
   test('every written philosophy lesson is reachable from at least one Atlas topic', () => {
