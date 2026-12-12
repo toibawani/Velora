@@ -4,6 +4,7 @@ import { POLITICS_RIGHTS } from './lessonRights';
 import { POLITICS_JUSTICE } from './lessonJustice';
 import { POLITICS_NUCLEAR } from './lessonNuclearPolitics';
 import { POLITICS_KASHMIR } from './lessonKashmir';
+import { POLITICS_INDIA_POST } from './lessonIndiaPost';
 // Human-written curriculum for VELORA. Political Science had 71 Atlas topics and
 // no curriculum, so every one of them reported itself as a field with nothing
 // written behind it. Topic titles here match the Atlas exactly, because the
@@ -450,3 +451,4 @@ POLITICAL_SCIENCE_CURRICULUM.modules.push(POLITICS_RIGHTS);
 POLITICAL_SCIENCE_CURRICULUM.modules.push(POLITICS_JUSTICE);
 POLITICAL_SCIENCE_CURRICULUM.modules.push(POLITICS_NUCLEAR);
 POLITICAL_SCIENCE_CURRICULUM.modules.push(POLITICS_KASHMIR);
+POLITICAL_SCIENCE_CURRICULUM.modules.push(POLITICS_INDIA_POST);

@@ -987,6 +987,66 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A provision of the Indian Constitution, added in 1954, that allowed the Jammu and Kashmir legislature to define permanent residents and their rights. It was struck down in 2019 along with Article 370.',
   },
+  {
+    term: 'Nehruvian',
+    definition:
+      'Relating to Jawaharlal Nehru, India\'s first Prime Minister, and his policies of non-alignment, state-led development and secularism.',
+  },
+  {
+    term: 'Emergency',
+    definition:
+      'The period from June 1975 to March 1977 when Prime Minister Indira Gandhi suspended civil liberties and ruled by decree under Article 352 of the Indian Constitution.',
+  },
+  {
+    term: 'liberalisation',
+    definition:
+      'The process of reducing state control over the economy, opening markets to private and foreign investment. In India it began in 1991.',
+  },
+  {
+    term: 'coalition government',
+    definition:
+      'A government formed by two or more parties that together hold a majority in parliament. India has been governed by coalitions since 1989.',
+  },
+  {
+    term: 'federalism',
+    definition:
+      'The division of power between a central government and regional governments. India is a federal union with a strong centre.',
+  },
+  {
+    term: 'caste',
+    definition:
+      'A system of social stratification in India based on birth, traditionally associated with occupation. It shapes politics, economics and social life.',
+  },
+  {
+    term: 'non-alignment',
+    definition:
+      'A foreign policy of not joining any major power bloc. India co-founded the Non-Aligned Movement in 1961.',
+  },
+  {
+    term: 'Bharatiya Janata Party',
+    definition:
+      'The Hindu nationalist political party that came to power nationally in 2014 under Narendra Modi. It is the dominant party in India today.',
+  },
+  {
+    term: 'Congress system',
+    definition:
+      'The term used by political scientist Rajni Kothari to describe India\'s post-independence political order, in which the Congress party dominated but accommodated diverse interests.',
+  },
+  {
+    term: 'Green Revolution',
+    definition:
+      'The introduction of high-yield crop varieties and modern farming methods in India in the 1960s, which ended famine but created regional inequality.',
+  },
+  {
+    term: 'Mandal Commission',
+    definition:
+      'A commission that recommended reservations in government jobs and education for Other Backward Classes. Its report was implemented in 1990 and triggered major protests.',
+  },
+  {
+    term: 'demographic dividend',
+    definition:
+      'The economic growth that can result when a country has a large working-age population relative to dependants. India is currently in this phase.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
