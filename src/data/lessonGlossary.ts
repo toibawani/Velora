@@ -302,6 +302,91 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       "The script used for most of Ashoka's edicts, and the ancestor of many writing systems in South and Southeast Asia. It was deciphered in the 1830s, largely from the edicts themselves.",
   },
+  {
+    term: 'limit',
+    definition:
+      'The value a sequence or sum approaches as you go further. A limit is defined by a guarantee about closeness, never by reaching the value in a final step.',
+  },
+  {
+    term: 'infinitesimals',
+    definition:
+      'Quantities imagined as smaller than any positive number but not zero. Newton and Leibniz used them, Berkeley mocked them, and the epsilon definition replaced them.',
+  },
+  {
+    term: 'cardinality',
+    definition:
+      'The size of a set, counted by matching its members one-to-one with another set rather than by counting. Infinite sets can have different cardinalities.',
+  },
+  {
+    term: 'continuum hypothesis',
+    definition:
+      'Cantor\'s claim that there is no size of infinity between the counting numbers and the real numbers. It is independent of the standard axioms, so it can be neither proved nor disproved from them.',
+  },
+  {
+    term: 'interference',
+    definition:
+      'What happens when two waves meet: their displacements add, producing stronger or weaker result depending on the phase difference. It is the evidence for wave behaviour.',
+  },
+  {
+    term: 'wavefunction',
+    definition:
+      'The mathematical object in quantum mechanics that encodes a system\'s state. Its squared size gives the probability of each possible measurement result.',
+  },
+  {
+    term: 'superposition',
+    definition:
+      'A quantum state written as a sum of alternatives, which can produce interference between them. It is not the claim that a particle is secretly in one place.',
+  },
+  {
+    term: 'coherence',
+    definition:
+      'A stable, unrecorded phase relation between alternatives. Interference needs coherence, and losing it to the environment is decoherence.',
+  },
+  {
+    term: 'decoherence',
+    definition:
+      'The leaking of quantum phase information into the environment, which destroys interference. It explains why everyday objects do not show superposition.',
+  },
+  {
+    term: 'capsid',
+    definition:
+      'The protein shell that surrounds a virus\'s genetic material. It is built from many copies of a few proteins, which is why viruses need so few genes.',
+  },
+  {
+    term: 'retrovirus',
+    definition:
+      'A virus that copies its RNA into DNA and inserts that DNA into the host cell\'s genome. HIV is the standard example, and the insertion is why it is hard to clear.',
+  },
+  {
+    term: 'oral-formulaic',
+    definition:
+      'A way of composing long poems in performance from repeated phrases and scenes, rather than memorising a fixed text. Parry and Lord described it in living traditions.',
+  },
+  {
+    term: 'dactylic hexameter',
+    definition:
+      'The metre of Greek and Latin epic: six feet per line, each a long syllable followed by two short ones or their equivalent. It suits Greek and is hard to copy in English.',
+  },
+  {
+    term: 'in medias res',
+    definition:
+      'Latin for into the middle of things. An epic that starts in the middle of the action and explains the earlier history later.',
+  },
+  {
+    term: 'epithet',
+    definition:
+      'A fixed descriptive phrase attached to a person or thing, such as swift-footed Achilles. In oral poetry it fills the metre and marks identity.',
+  },
+  {
+    term: 'coercion',
+    definition:
+      'Getting someone to act by threat or force rather than by argument or exchange. Anarchists object less to coercion itself than to concentrating it where it cannot be checked.',
+  },
+  {
+    term: 'mutual aid',
+    definition:
+      'Cooperation for shared benefit, offered as an alternative to competition and to charity. Kropotkin argued that it is common in nature and in human societies.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */

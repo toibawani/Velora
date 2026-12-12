@@ -1,3 +1,4 @@
+import { MATHEMATICS_ZENO } from './lessonInfinity';
 /**
  * Mathematics lessons.
  *
@@ -91,3 +92,5 @@ export const MATHEMATICS_CURRICULUM = {
     },
   ],
 };
+
+MATHEMATICS_CURRICULUM.modules.push(MATHEMATICS_ZENO);
