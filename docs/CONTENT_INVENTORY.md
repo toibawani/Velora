@@ -18,9 +18,9 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Disciplines | 42 |
 | Atlas topics | 624 |
 | Topics that open a read | 197 (32%) |
-| Lessons | 162 (20 done to the bar) |
+| Lessons | 162 (36 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
-| Written but below the bar | 146 |
+| Written but below the bar | 130 |
 | Empty (no read) | 427 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
@@ -33,16 +33,16 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 | Field | topics | lessons (done) | entries (done) | thin | empty | avg words | median | sourced | linked | sim/game |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Science | 188 | 101 (4) | 12 (9) | 100 | 75 | 661 | 738 | 113 | 74 | 8 |
-| Philosophy | 88 | 16 (4) | 11 (10) | 13 | 61 | 727 | 457 | 27 | 16 | 0 |
-| History | 78 | 8 (7) | 12 (12) | 1 | 58 | 837 | 330 | 20 | 20 | 0 |
-| Political Science | 71 | 12 (1) | 0 (0) | 11 | 59 | 993 | 897 | 12 | 12 | 0 |
-| Geography | 55 | 8 (0) | 0 (0) | 8 | 47 | 876 | 825 | 8 | 8 | 0 |
-| Literature | 92 | 11 (0) | 0 (0) | 11 | 81 | 948 | 844 | 11 | 11 | 0 |
-| Mathematics | 15 | 3 (1) | 0 (0) | 2 | 12 | 1260 | 1196 | 3 | 3 | 0 |
-| Psychology | 14 | 1 (1) | 0 (0) | 0 | 13 | 1316 | 1316 | 1 | 1 | 0 |
-| Economics | 14 | 1 (1) | 0 (0) | 0 | 13 | 1369 | 1369 | 1 | 1 | 0 |
-| Medicine | 9 | 1 (1) | 0 (0) | 0 | 8 | 1351 | 1351 | 1 | 1 | 0 |
+| Science | 188 | 101 (8) | 12 (9) | 96 | 75 | 684 | 762 | 113 | 74 | 8 |
+| Philosophy | 88 | 16 (5) | 11 (10) | 12 | 61 | 744 | 479 | 27 | 16 | 0 |
+| History | 78 | 8 (8) | 12 (12) | 0 | 58 | 854 | 330 | 20 | 20 | 0 |
+| Political Science | 71 | 12 (4) | 0 (0) | 8 | 59 | 1025 | 932 | 12 | 12 | 0 |
+| Geography | 55 | 8 (1) | 0 (0) | 7 | 47 | 907 | 862 | 8 | 8 | 0 |
+| Literature | 92 | 11 (4) | 0 (0) | 7 | 81 | 981 | 871 | 11 | 11 | 0 |
+| Mathematics | 15 | 3 (3) | 0 (0) | 0 | 12 | 1303 | 1236 | 3 | 3 | 0 |
+| Psychology | 14 | 1 (1) | 0 (0) | 0 | 13 | 1364 | 1364 | 1 | 1 | 0 |
+| Economics | 14 | 1 (1) | 0 (0) | 0 | 13 | 1417 | 1417 | 1 | 1 | 0 |
+| Medicine | 9 | 1 (1) | 0 (0) | 0 | 8 | 1398 | 1398 | 1 | 1 | 0 |
 
 ## By discipline (thinnest first)
 
@@ -65,31 +65,31 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Psychology / Social Psychology | 7 | 0 (0) | 0 (0) | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
 | Economics / Microeconomics | 7 | 0 (0) | 0 (0) | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
 | Medicine / Public Health | 3 | 0 (0) | 0 (0) | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
-| Geography / Human Geography | 9 | 1 (0) | 0 (0) | 1 | 8 | 838 | 838 | 1 | 1 | 0 |
-| Literature / Major Authors | 18 | 1 (0) | 0 (0) | 1 | 17 | 844 | 844 | 1 | 1 | 0 |
-| Psychology / Cognitive Psychology | 7 | 1 (1) | 0 (0) | 0 | 6 | 1316 | 1316 | 1 | 1 | 0 |
-| Economics / Macroeconomics | 7 | 1 (1) | 0 (0) | 0 | 6 | 1369 | 1369 | 1 | 1 | 0 |
-| Medicine / Medical Sciences | 6 | 1 (1) | 0 (0) | 0 | 5 | 1351 | 1351 | 1 | 1 | 0 |
-| History / Indian History | 16 | 2 (2) | 0 (0) | 0 | 14 | 1647 | 2072 | 2 | 2 | 0 |
-| Political Science / International Relations | 13 | 2 (0) | 0 (0) | 2 | 11 | 1016 | 1191 | 2 | 2 | 0 |
-| Literature / Literary Movements | 15 | 2 (0) | 0 (0) | 2 | 13 | 1002 | 1177 | 2 | 2 | 0 |
-| Literature / Literary Analysis | 13 | 2 (0) | 0 (0) | 2 | 11 | 1188 | 1189 | 2 | 2 | 0 |
-| Philosophy / Philosophical Traditions | 25 | 2 (0) | 1 (1) | 2 | 22 | 399 | 454 | 3 | 1 | 0 |
-| Political Science / Political Institutions | 10 | 3 (0) | 0 (0) | 3 | 7 | 852 | 868 | 3 | 3 | 0 |
-| Mathematics / Pure Mathematics | 9 | 3 (1) | 0 (0) | 2 | 6 | 1260 | 1196 | 3 | 3 | 0 |
+| Geography / Human Geography | 9 | 1 (0) | 0 (0) | 1 | 8 | 871 | 871 | 1 | 1 | 0 |
+| Literature / Major Authors | 18 | 1 (0) | 0 (0) | 1 | 17 | 871 | 871 | 1 | 1 | 0 |
+| Psychology / Cognitive Psychology | 7 | 1 (1) | 0 (0) | 0 | 6 | 1364 | 1364 | 1 | 1 | 0 |
+| Economics / Macroeconomics | 7 | 1 (1) | 0 (0) | 0 | 6 | 1417 | 1417 | 1 | 1 | 0 |
+| Medicine / Medical Sciences | 6 | 1 (1) | 0 (0) | 0 | 5 | 1398 | 1398 | 1 | 1 | 0 |
+| History / Indian History | 16 | 2 (2) | 0 (0) | 0 | 14 | 1695 | 2127 | 2 | 2 | 0 |
+| Political Science / International Relations | 13 | 2 (1) | 0 (0) | 1 | 11 | 1052 | 1231 | 2 | 2 | 0 |
+| Literature / Literary Movements | 15 | 2 (1) | 0 (0) | 1 | 13 | 1036 | 1210 | 2 | 2 | 0 |
+| Literature / Literary Analysis | 13 | 2 (2) | 0 (0) | 0 | 11 | 1226 | 1227 | 2 | 2 | 0 |
+| Philosophy / Philosophical Traditions | 25 | 2 (0) | 1 (1) | 2 | 22 | 415 | 479 | 3 | 1 | 0 |
+| Political Science / Political Institutions | 10 | 3 (0) | 0 (0) | 3 | 7 | 881 | 900 | 3 | 3 | 0 |
+| Mathematics / Pure Mathematics | 9 | 3 (3) | 0 (0) | 0 | 6 | 1303 | 1236 | 3 | 3 | 0 |
 | History / Modern History | 12 | 0 (0) | 4 (4) | 0 | 8 | 285 | 276 | 4 | 4 | 0 |
-| Science / Earth & Environmental Science | 16 | 5 (1) | 0 (0) | 4 | 11 | 877 | 749 | 5 | 5 | 0 |
-| Science / Space Science | 23 | 6 (1) | 0 (0) | 5 | 17 | 839 | 771 | 6 | 6 | 0 |
-| Literature / Literary Forms | 22 | 6 (0) | 0 (0) | 6 | 16 | 867 | 822 | 6 | 6 | 0 |
-| History / Ancient History | 11 | 4 (4) | 3 (3) | 0 | 4 | 1200 | 1725 | 7 | 7 | 0 |
-| History / Early Modern History | 7 | 2 (1) | 5 (5) | 1 | 0 | 559 | 302 | 7 | 7 | 0 |
-| Political Science / Political Theory | 19 | 7 (1) | 0 (0) | 6 | 12 | 1047 | 1170 | 7 | 7 | 0 |
-| Geography / Physical Geography | 20 | 7 (0) | 0 (0) | 7 | 13 | 881 | 822 | 7 | 7 | 0 |
-| Science / Biology | 43 | 11 (0) | 0 (0) | 11 | 32 | 774 | 706 | 11 | 3 | 0 |
-| Science / Computer Science | 19 | 1 (0) | 11 (8) | 4 | 7 | 443 | 389 | 12 | 9 | 0 |
-| Philosophy / Branches | 37 | 14 (4) | 10 (9) | 11 | 13 | 768 | 457 | 24 | 15 | 0 |
-| Science / Chemistry | 32 | 32 (1) | 0 (0) | 31 | 0 | 548 | 605 | 32 | 11 | 0 |
-| Science / Physics | 55 | 46 (1) | 1 (1) | 45 | 8 | 721 | 750 | 47 | 40 | 8 |
+| Science / Earth & Environmental Science | 16 | 5 (1) | 0 (0) | 4 | 11 | 905 | 778 | 5 | 5 | 0 |
+| Science / Space Science | 23 | 6 (1) | 0 (0) | 5 | 17 | 869 | 796 | 6 | 6 | 0 |
+| Literature / Literary Forms | 22 | 6 (1) | 0 (0) | 5 | 16 | 899 | 854 | 6 | 6 | 0 |
+| History / Ancient History | 11 | 4 (4) | 3 (3) | 0 | 4 | 1224 | 1761 | 7 | 7 | 0 |
+| History / Early Modern History | 7 | 2 (2) | 5 (5) | 0 | 0 | 569 | 302 | 7 | 7 | 0 |
+| Political Science / Political Theory | 19 | 7 (3) | 0 (0) | 4 | 12 | 1079 | 1201 | 7 | 7 | 0 |
+| Geography / Physical Geography | 20 | 7 (1) | 0 (0) | 6 | 13 | 913 | 850 | 7 | 7 | 0 |
+| Science / Biology | 43 | 11 (2) | 0 (0) | 9 | 32 | 804 | 739 | 11 | 3 | 0 |
+| Science / Computer Science | 19 | 1 (1) | 11 (8) | 3 | 7 | 446 | 389 | 12 | 9 | 0 |
+| Philosophy / Branches | 37 | 14 (5) | 10 (9) | 10 | 13 | 786 | 479 | 24 | 15 | 0 |
+| Science / Chemistry | 32 | 32 (1) | 0 (0) | 31 | 0 | 568 | 631 | 32 | 11 | 0 |
+| Science / Physics | 55 | 46 (2) | 1 (1) | 44 | 8 | 748 | 781 | 47 | 40 | 8 |
 
 ## Written topics
 
@@ -97,17 +97,17 @@ Every topic that opens a read, with its measured length. 197 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
-| Economics / Macroeconomics | Inflation | lesson | 1369 | 9 | 3 | 3 | 4 | done |
-| Geography / Physical Geography | Caves | lesson | 1196 | 8 | 3 | 4 | 1 | thin |
-| Geography / Physical Geography | Glaciers | lesson | 822 | 10 | 3 | 9 | 0 | thin |
-| Geography / Physical Geography | Monsoons | lesson | 812 | 10 | 3 | 7 | 0 | thin |
-| Geography / Physical Geography | Mountains | lesson | 890 | 10 | 3 | 10 | 0 | thin |
-| Geography / Physical Geography | Plateaus | lesson | 803 | 10 | 3 | 8 | 0 | thin |
-| Geography / Physical Geography | Rivers | lesson | 822 | 10 | 3 | 9 | 0 | thin |
-| Geography / Physical Geography | Tides | lesson | 825 | 10 | 3 | 8 | 0 | thin |
-| Geography / Human Geography | Urban Geography | lesson | 838 | 10 | 3 | 12 | 0 | thin |
+| Economics / Macroeconomics | Inflation | lesson | 1417 | 9 | 3 | 3 | 4 | done |
+| Geography / Physical Geography | Caves | lesson | 1230 | 8 | 3 | 4 | 1 | done |
+| Geography / Physical Geography | Glaciers | lesson | 848 | 10 | 3 | 9 | 0 | thin |
+| Geography / Physical Geography | Monsoons | lesson | 842 | 10 | 3 | 7 | 0 | thin |
+| Geography / Physical Geography | Mountains | lesson | 922 | 10 | 3 | 10 | 0 | thin |
+| Geography / Physical Geography | Plateaus | lesson | 834 | 10 | 3 | 8 | 0 | thin |
+| Geography / Physical Geography | Rivers | lesson | 850 | 10 | 3 | 9 | 0 | thin |
+| Geography / Physical Geography | Tides | lesson | 862 | 10 | 3 | 8 | 0 | thin |
+| Geography / Human Geography | Urban Geography | lesson | 871 | 10 | 3 | 12 | 0 | thin |
 | History / Early Modern History | Age of Exploration | deep-read | 302 | 4 | 1 | 1 | 1 | done |
-| History / Ancient History | Ancient China | lesson | 1852 | 14 | 5 | 4 | 2 | done |
+| History / Ancient History | Ancient China | lesson | 1894 | 14 | 5 | 4 | 2 | done |
 | History / Ancient History | Ancient Egypt | deep-read | 341 | 4 | 1 | 1 | 1 | done |
 | History / Ancient History | Ancient Greece | deep-read | 310 | 4 | 1 | 4 | 1 | done |
 | History / Ancient History | Ancient Rome | deep-read | 320 | 4 | 1 | 1 | 0 | done |
@@ -116,217 +116,219 @@ Every topic that opens a read, with its measured length. 197 rows.
 | History / Modern History | Decolonization | deep-read | 269 | 4 | 1 | 1 | 2 | done |
 | History / Early Modern History | Enlightenment | deep-read | 272 | 4 | 1 | 3 | 3 | done |
 | History / Modern History | French Revolution | deep-read | 330 | 4 | 1 | 1 | 2 | done |
-| History / Ancient History | Indus Valley Civilization | lesson | 2072 | 16 | 6 | 6 | 1 | done |
-| History / Indian History | Indus Valley Civilization | lesson | 2072 | 16 | 6 | 6 | 1 | done |
-| History / Early Modern History | Industrial Revolution | lesson | 1193 | 11 | 4 | 5 | 3 | thin |
-| History / Indian History | Mauryan Empire | lesson | 1222 | 8 | 3 | 3 | 0 | done |
-| History / Ancient History | Mesopotamia | lesson | 1778 | 14 | 5 | 5 | 2 | done |
-| History / Ancient History | Persian Empires | lesson | 1725 | 13 | 5 | 4 | 0 | done |
+| History / Ancient History | Indus Valley Civilization | lesson | 2127 | 16 | 6 | 6 | 1 | done |
+| History / Indian History | Indus Valley Civilization | lesson | 2127 | 16 | 6 | 6 | 1 | done |
+| History / Early Modern History | Industrial Revolution | lesson | 1224 | 11 | 4 | 5 | 3 | done |
+| History / Indian History | Mauryan Empire | lesson | 1262 | 8 | 3 | 3 | 0 | done |
+| History / Ancient History | Mesopotamia | lesson | 1817 | 14 | 5 | 5 | 2 | done |
+| History / Ancient History | Persian Empires | lesson | 1761 | 13 | 5 | 4 | 0 | done |
 | History / Early Modern History | Reformation | deep-read | 298 | 4 | 1 | 2 | 2 | done |
 | History / Early Modern History | Scientific Revolution | deep-read | 272 | 4 | 1 | 1 | 0 | done |
-| History / Early Modern History | The Renaissance | lesson | 1264 | 12 | 5 | 6 | 2 | done |
+| History / Early Modern History | The Renaissance | lesson | 1301 | 12 | 5 | 6 | 2 | done |
 | History / Modern History | World War I | deep-read | 276 | 4 | 1 | 1 | 0 | done |
-| Literature / Literary Analysis | Allegory | lesson | 1186 | 7 | 3 | 2 | 0 | thin |
-| Literature / Literary Forms | Epic | lesson | 1161 | 7 | 3 | 4 | 0 | thin |
-| Literature / Literary Forms | Ghazal | lesson | 774 | 10 | 3 | 6 | 0 | thin |
-| Literature / Literary Movements | Magical Realism | lesson | 826 | 10 | 3 | 4 | 0 | thin |
-| Literature / Literary Analysis | Metaphor | lesson | 1189 | 8 | 3 | 3 | 1 | thin |
-| Literature / Literary Movements | Modernism | lesson | 1177 | 7 | 3 | 2 | 0 | thin |
-| Literature / Literary Forms | Novel | lesson | 822 | 10 | 3 | 6 | 0 | thin |
-| Literature / Major Authors | Shakespeare | lesson | 844 | 10 | 3 | 6 | 0 | thin |
-| Literature / Literary Forms | Short Story | lesson | 801 | 10 | 3 | 4 | 0 | thin |
-| Literature / Literary Forms | Sonnet | lesson | 849 | 10 | 3 | 8 | 0 | thin |
-| Literature / Literary Forms | Tragedy | lesson | 794 | 10 | 3 | 8 | 0 | thin |
-| Mathematics / Pure Mathematics | Infinity | lesson | 1196 | 7 | 3 | 4 | 3 | thin |
-| Mathematics / Pure Mathematics | Prime Numbers | lesson | 1411 | 9 | 3 | 2 | 3 | done |
-| Mathematics / Pure Mathematics | Topology | lesson | 1172 | 7 | 3 | 2 | 1 | thin |
-| Medicine / Medical Sciences | Antibiotics | lesson | 1351 | 9 | 3 | 4 | 2 | done |
-| Philosophy / Branches | Aesthetics | lesson | 2508 | 15 | 6 | 6 | 1 | done |
-| Philosophy / Branches | Aesthetics | lesson | 2508 | 15 | 6 | 6 | 1 | done |
-| Philosophy / Branches | Aesthetics | lesson | 2508 | 15 | 6 | 6 | 1 | done |
+| Literature / Literary Analysis | Allegory | lesson | 1225 | 7 | 3 | 2 | 0 | done |
+| Literature / Literary Forms | Epic | lesson | 1205 | 7 | 3 | 4 | 0 | done |
+| Literature / Literary Forms | Ghazal | lesson | 806 | 10 | 3 | 6 | 0 | thin |
+| Literature / Literary Movements | Magical Realism | lesson | 861 | 10 | 3 | 4 | 0 | thin |
+| Literature / Literary Analysis | Metaphor | lesson | 1227 | 8 | 3 | 3 | 1 | done |
+| Literature / Literary Movements | Modernism | lesson | 1210 | 7 | 3 | 2 | 0 | done |
+| Literature / Literary Forms | Novel | lesson | 854 | 10 | 3 | 6 | 0 | thin |
+| Literature / Major Authors | Shakespeare | lesson | 871 | 10 | 3 | 6 | 0 | thin |
+| Literature / Literary Forms | Short Story | lesson | 832 | 10 | 3 | 4 | 0 | thin |
+| Literature / Literary Forms | Sonnet | lesson | 876 | 10 | 3 | 8 | 0 | thin |
+| Literature / Literary Forms | Tragedy | lesson | 820 | 10 | 3 | 8 | 0 | thin |
+| Mathematics / Pure Mathematics | Infinity | lesson | 1236 | 7 | 3 | 4 | 4 | done |
+| Mathematics / Pure Mathematics | Prime Numbers | lesson | 1466 | 9 | 3 | 2 | 3 | done |
+| Mathematics / Pure Mathematics | Topology | lesson | 1208 | 7 | 3 | 2 | 1 | done |
+| Medicine / Medical Sciences | Antibiotics | lesson | 1398 | 9 | 3 | 4 | 2 | done |
+| Philosophy / Branches | Aesthetics | lesson | 2557 | 15 | 6 | 6 | 1 | done |
+| Philosophy / Branches | Aesthetics | lesson | 2557 | 15 | 6 | 6 | 1 | done |
+| Philosophy / Branches | Aesthetics | lesson | 2557 | 15 | 6 | 6 | 1 | done |
 | Philosophy / Branches | Consciousness | deep-read | 367 | 4 | 1 | 3 | 1 | done |
 | Philosophy / Branches | Consequentialism | deep-read | 315 | 4 | 1 | 2 | 1 | done |
 | Philosophy / Branches | Determinism | deep-read | 302 | 4 | 1 | 1 | 1 | done |
-| Philosophy / Branches | Epistemology | lesson | 477 | 9 | 4 | 0 | 1 | thin |
-| Philosophy / Branches | Ethics | lesson | 456 | 9 | 4 | 0 | 0 | thin |
-| Philosophy / Branches | Ethics | lesson | 456 | 9 | 4 | 0 | 0 | thin |
+| Philosophy / Branches | Epistemology | lesson | 501 | 9 | 4 | 0 | 1 | thin |
+| Philosophy / Branches | Ethics | lesson | 479 | 9 | 4 | 0 | 2 | thin |
+| Philosophy / Branches | Ethics | lesson | 479 | 9 | 4 | 0 | 2 | thin |
 | Philosophy / Branches | Existence | deep-read | 228 | 4 | 1 | 1 | 0 | thin |
-| Philosophy / Philosophical Traditions | Existentialism | lesson | 459 | 9 | 3 | 0 | 0 | thin |
+| Philosophy / Philosophical Traditions | Existentialism | lesson | 482 | 9 | 3 | 0 | 0 | thin |
 | Philosophy / Branches | Free Will | deep-read | 441 | 4 | 1 | 5 | 0 | done |
 | Philosophy / Branches | Identity | deep-read | 473 | 4 | 1 | 1 | 0 | done |
 | Philosophy / Branches | Knowledge | deep-read | 348 | 4 | 1 | 3 | 1 | done |
-| Philosophy / Branches | Logic | lesson | 480 | 8 | 3 | 0 | 0 | thin |
-| Philosophy / Branches | Logic | lesson | 480 | 8 | 3 | 0 | 0 | thin |
+| Philosophy / Branches | Logic | lesson | 501 | 8 | 3 | 0 | 0 | thin |
+| Philosophy / Branches | Logic | lesson | 501 | 8 | 3 | 0 | 0 | thin |
 | Philosophy / Branches | Morality | deep-read | 402 | 4 | 1 | 2 | 0 | done |
-| Philosophy / Branches | Philosophy of Language | lesson | 2063 | 15 | 7 | 6 | 0 | done |
-| Philosophy / Branches | Philosophy of Mind | lesson | 507 | 8 | 3 | 0 | 3 | thin |
-| Philosophy / Branches | Philosophy of Science | lesson | 467 | 8 | 4 | 0 | 1 | thin |
-| Philosophy / Branches | Political Philosophy | lesson | 457 | 8 | 3 | 0 | 3 | thin |
-| Philosophy / Branches | Political Philosophy | lesson | 457 | 8 | 3 | 0 | 3 | thin |
+| Philosophy / Branches | Philosophy of Language | lesson | 2117 | 15 | 7 | 6 | 0 | done |
+| Philosophy / Branches | Philosophy of Mind | lesson | 531 | 8 | 3 | 0 | 3 | thin |
+| Philosophy / Branches | Philosophy of Science | lesson | 488 | 8 | 4 | 0 | 1 | thin |
+| Philosophy / Branches | Political Philosophy | lesson | 479 | 8 | 3 | 0 | 4 | thin |
+| Philosophy / Branches | Political Philosophy | lesson | 479 | 8 | 3 | 0 | 4 | thin |
 | Philosophy / Branches | Reality | deep-read | 264 | 4 | 1 | 2 | 0 | done |
 | Philosophy / Branches | Skepticism | deep-read | 285 | 4 | 1 | 2 | 0 | done |
 | Philosophy / Philosophical Traditions | Skepticism | deep-read | 285 | 4 | 1 | 2 | 0 | done |
-| Philosophy / Philosophical Traditions | Stoicism | lesson | 454 | 9 | 3 | 0 | 1 | thin |
-| Philosophy / Branches | Time | lesson | 1172 | 7 | 3 | 4 | 1 | thin |
-| Political Science / Political Theory | Anarchism | lesson | 1170 | 7 | 3 | 2 | 1 | thin |
-| Political Science / Political Institutions | Constitution | lesson | 868 | 10 | 3 | 10 | 3 | thin |
-| Political Science / Political Theory | Democracy | lesson | 817 | 10 | 3 | 8 | 1 | thin |
-| Political Science / International Relations | Diplomacy | lesson | 841 | 10 | 3 | 6 | 1 | thin |
-| Political Science / Political Institutions | Electoral Systems | lesson | 874 | 10 | 3 | 10 | 4 | thin |
-| Political Science / Political Institutions | Federalism | lesson | 814 | 10 | 3 | 6 | 2 | thin |
-| Political Science / Political Theory | Feminism | lesson | 897 | 10 | 3 | 6 | 0 | thin |
-| Political Science / Political Theory | Justice | lesson | 1181 | 7 | 3 | 2 | 1 | thin |
-| Political Science / International Relations | Nuclear Politics | lesson | 1191 | 7 | 3 | 2 | 2 | thin |
-| Political Science / Political Theory | Rights | lesson | 1232 | 7 | 3 | 2 | 3 | done |
-| Political Science / Political Theory | Sovereignty | lesson | 1196 | 8 | 3 | 1 | 1 | thin |
-| Political Science / Political Theory | State | lesson | 835 | 10 | 3 | 6 | 1 | thin |
-| Psychology / Cognitive Psychology | Memory | lesson | 1316 | 9 | 3 | 5 | 2 | done |
+| Philosophy / Philosophical Traditions | Stoicism | lesson | 479 | 9 | 3 | 0 | 1 | thin |
+| Philosophy / Branches | Time | lesson | 1203 | 7 | 3 | 4 | 1 | done |
+| Political Science / Political Theory | Anarchism | lesson | 1201 | 7 | 3 | 2 | 1 | done |
+| Political Science / Political Institutions | Constitution | lesson | 900 | 10 | 3 | 10 | 3 | thin |
+| Political Science / Political Theory | Democracy | lesson | 841 | 10 | 3 | 8 | 1 | thin |
+| Political Science / International Relations | Diplomacy | lesson | 872 | 10 | 3 | 6 | 1 | thin |
+| Political Science / Political Institutions | Electoral Systems | lesson | 900 | 10 | 3 | 10 | 4 | thin |
+| Political Science / Political Institutions | Federalism | lesson | 842 | 10 | 3 | 6 | 2 | thin |
+| Political Science / Political Theory | Feminism | lesson | 932 | 10 | 3 | 6 | 0 | thin |
+| Political Science / Political Theory | Justice | lesson | 1210 | 7 | 3 | 2 | 1 | done |
+| Political Science / International Relations | Nuclear Politics | lesson | 1231 | 7 | 3 | 2 | 2 | done |
+| Political Science / Political Theory | Rights | lesson | 1265 | 7 | 3 | 2 | 3 | done |
+| Political Science / Political Theory | Sovereignty | lesson | 1239 | 8 | 3 | 1 | 1 | thin |
+| Political Science / Political Theory | State | lesson | 868 | 10 | 3 | 6 | 1 | thin |
+| Psychology / Cognitive Psychology | Memory | lesson | 1364 | 9 | 3 | 5 | 2 | done |
 | Science / Computer Science | Algorithms & Data Structures | deep-read | 356 | 4 | 1 | 2 | 0 | done |
 | Science / Computer Science | Artificial Intelligence | deep-read | 382 | 4 | 1 | 0 | 0 | thin |
-| Science / Space Science | Astrobiology | lesson | 753 | 11 | 3 | 2 | 1 | thin |
-| Science / Physics | Astrophysics | lesson | 747 | 10 | 3 | 2 | 0 | thin |
-| Science / Physics | Atomic Physics | lesson | 958 | 11 | 4 | 2 | 2 | thin |
-| Science / Chemistry | Atomic Structure | lesson | 577 | 9 | 3 | 0 | 2 | thin |
-| Science / Chemistry | Biomolecules | lesson | 830 | 10 | 2 | 2 | 2 | thin |
-| Science / Physics | Biophysics | lesson | 749 | 10 | 3 | 2 | 4 | thin |
-| Science / Chemistry | Carbohydrates | lesson | 829 | 10 | 2 | 2 | 1 | thin |
-| Science / Biology | Cell Division | lesson | 698 | 9 | 4 | 0 | 2 | thin |
-| Science / Biology | Cell Signaling | lesson | 706 | 9 | 3 | 0 | 0 | thin |
-| Science / Biology | Cell Structure | lesson | 738 | 9 | 3 | 0 | 1 | thin |
-| Science / Chemistry | Chemical Analysis | lesson | 866 | 10 | 2 | 2 | 4 | thin |
-| Science / Chemistry | Chemical Bonding | lesson | 783 | 12 | 4 | 2 | 7 | thin |
-| Science / Chemistry | Chemical Equilibrium | lesson | 610 | 9 | 3 | 0 | 2 | thin |
-| Science / Chemistry | Chemical Kinetics | lesson | 609 | 9 | 3 | 0 | 4 | thin |
-| Science / Chemistry | Chromatography | lesson | 229 | 5 | 2 | 0 | 0 | thin |
-| Science / Earth & Environmental Science | Climate Change | lesson | 757 | 11 | 3 | 2 | 3 | thin |
-| Science / Chemistry | Computational Chemistry | lesson | 938 | 10 | 3 | 4 | 5 | thin |
+| Science / Space Science | Astrobiology | lesson | 780 | 11 | 3 | 2 | 1 | thin |
+| Science / Physics | Astrophysics | lesson | 769 | 10 | 3 | 2 | 0 | thin |
+| Science / Physics | Atomic Physics | lesson | 993 | 11 | 4 | 2 | 2 | thin |
+| Science / Chemistry | Atomic Structure | lesson | 610 | 9 | 3 | 0 | 2 | thin |
+| Science / Chemistry | Biomolecules | lesson | 862 | 10 | 2 | 2 | 2 | thin |
+| Science / Physics | Biophysics | lesson | 771 | 10 | 3 | 2 | 4 | thin |
+| Science / Chemistry | Carbohydrates | lesson | 857 | 10 | 2 | 2 | 1 | thin |
+| Science / Biology | Cell Division | lesson | 726 | 9 | 4 | 0 | 2 | thin |
+| Science / Biology | Cell Signaling | lesson | 739 | 9 | 3 | 0 | 0 | thin |
+| Science / Biology | Cell Structure | lesson | 768 | 9 | 3 | 0 | 1 | thin |
+| Science / Chemistry | Chemical Analysis | lesson | 898 | 10 | 2 | 2 | 4 | thin |
+| Science / Chemistry | Chemical Bonding | lesson | 824 | 12 | 4 | 2 | 7 | thin |
+| Science / Chemistry | Chemical Equilibrium | lesson | 645 | 9 | 3 | 0 | 2 | thin |
+| Science / Chemistry | Chemical Kinetics | lesson | 638 | 9 | 3 | 0 | 4 | thin |
+| Science / Chemistry | Chromatography | lesson | 235 | 5 | 2 | 0 | 0 | thin |
+| Science / Earth & Environmental Science | Climate Change | lesson | 778 | 11 | 3 | 2 | 3 | thin |
+| Science / Chemistry | Computational Chemistry | lesson | 972 | 10 | 3 | 4 | 5 | thin |
 | Science / Computer Science | Computer Architecture | deep-read | 399 | 4 | 1 | 2 | 1 | done |
 | Science / Computer Science | Computer Networks | deep-read | 344 | 4 | 1 | 0 | 0 | thin |
-| Science / Chemistry | Coordination Chemistry | lesson | 218 | 5 | 2 | 0 | 1 | thin |
-| Science / Physics | Cosmology | lesson | 758 | 10 | 3 | 2 | 1 | thin |
-| Science / Physics | Crystals | lesson | 739 | 12 | 3 | 2 | 2 | thin |
-| Science / Physics | Current Electricity | lesson | 475 | 5 | 4 | 2 | 1 | thin |
+| Science / Chemistry | Coordination Chemistry | lesson | 228 | 5 | 2 | 0 | 1 | thin |
+| Science / Physics | Cosmology | lesson | 782 | 10 | 3 | 2 | 1 | thin |
+| Science / Physics | Crystals | lesson | 768 | 12 | 3 | 2 | 2 | thin |
+| Science / Physics | Current Electricity | lesson | 496 | 5 | 4 | 2 | 1 | thin |
 | Science / Computer Science | Cybersecurity | deep-read | 412 | 4 | 1 | 3 | 1 | done |
-| Science / Space Science | Dark Matter | lesson | 776 | 11 | 3 | 2 | 0 | thin |
+| Science / Space Science | Dark Matter | lesson | 801 | 11 | 3 | 2 | 0 | thin |
 | Science / Computer Science | Databases | deep-read | 337 | 4 | 1 | 2 | 0 | done |
 | Science / Computer Science | Deep Learning | deep-read | 389 | 4 | 1 | 0 | 0 | thin |
-| Science / Physics | Diffraction | lesson | 535 | 5 | 4 | 1 | 1 | thin |
+| Science / Physics | Diffraction | lesson | 551 | 5 | 4 | 1 | 1 | thin |
 | Science / Computer Science | Distributed Systems | deep-read | 341 | 4 | 1 | 1 | 0 | done |
-| Science / Biology | DNA | lesson | 726 | 9 | 4 | 0 | 1 | thin |
-| Science / Chemistry | DNA & RNA | lesson | 209 | 5 | 2 | 0 | 0 | thin |
-| Science / Earth & Environmental Science | Earthquakes | lesson | 743 | 11 | 3 | 2 | 2 | thin |
-| Science / Physics | Electric Charge | lesson | 494 | 5 | 3 | 0 | 0 | thin |
-| Science / Physics | Electric Fields | lesson | 466 | 5 | 3 | 0 | 2 | thin |
-| Science / Physics | Electric Potential | lesson | 446 | 5 | 3 | 1 | 2 | thin |
-| Science / Chemistry | Electrochemistry | lesson | 605 | 9 | 3 | 0 | 2 | thin |
-| Science / Physics | Electromagnetic Induction | lesson | 500 | 5 | 3 | 1 | 2 | thin |
-| Science / Physics | Entropy | lesson | 885 | 11 | 4 | 2 | 2 | thin |
-| Science / Chemistry | Environmental Chemistry | lesson | 918 | 10 | 3 | 2 | 4 | thin |
-| Science / Chemistry | Enzymes | lesson | 209 | 5 | 2 | 0 | 4 | thin |
-| Science / Space Science | Exoplanets | lesson | 756 | 12 | 3 | 2 | 1 | thin |
-| Science / Physics | Force | lesson | 805 | 11 | 3 | 2 | 1 | thin |
-| Science / Chemistry | Functional Groups | lesson | 247 | 5 | 2 | 0 | 1 | thin |
-| Science / Space Science | Galaxies | lesson | 752 | 11 | 3 | 2 | 0 | thin |
-| Science / Biology | Gene Expression | lesson | 684 | 9 | 3 | 0 | 2 | thin |
-| Science / Earth & Environmental Science | Geology | lesson | 1393 | 8 | 3 | 5 | 3 | done |
-| Science / Physics | Gravitation | lesson | 780 | 11 | 3 | 3 | 1 | thin |
-| Science / Physics | Heat | lesson | 938 | 11 | 3 | 5 | 0 | thin |
-| Science / Physics | Heat Engines | lesson | 927 | 11 | 3 | 3 | 2 | thin |
-| Science / Biology | Heredity | lesson | 1173 | 7 | 3 | 2 | 1 | thin |
-| Science / Chemistry | Hydrocarbons | lesson | 1696 | 10 | 4 | 12 | 1 | done |
-| Science / Chemistry | Industrial Chemistry | lesson | 867 | 10 | 3 | 2 | 1 | thin |
-| Science / Physics | Interference | lesson | 917 | 11 | 3 | 2 | 3 | thin |
-| Science / Physics | Laws of Thermodynamics | lesson | 882 | 11 | 3 | 7 | 3 | thin |
-| Science / Physics | Lenses | lesson | 806 | 10 | 3 | 2 | 1 | thin |
-| Science / Chemistry | Lipids | lesson | 827 | 10 | 2 | 3 | 2 | thin |
+| Science / Biology | DNA | lesson | 762 | 9 | 4 | 0 | 1 | thin |
+| Science / Chemistry | DNA & RNA | lesson | 216 | 5 | 2 | 0 | 0 | thin |
+| Science / Earth & Environmental Science | Earthquakes | lesson | 769 | 11 | 3 | 2 | 2 | thin |
+| Science / Physics | Electric Charge | lesson | 518 | 5 | 3 | 0 | 0 | thin |
+| Science / Physics | Electric Fields | lesson | 496 | 5 | 3 | 0 | 2 | thin |
+| Science / Physics | Electric Potential | lesson | 469 | 5 | 3 | 1 | 2 | thin |
+| Science / Chemistry | Electrochemistry | lesson | 631 | 9 | 3 | 0 | 2 | thin |
+| Science / Physics | Electromagnetic Induction | lesson | 530 | 5 | 3 | 1 | 2 | thin |
+| Science / Physics | Entropy | lesson | 917 | 11 | 4 | 2 | 2 | thin |
+| Science / Chemistry | Environmental Chemistry | lesson | 956 | 10 | 3 | 2 | 4 | thin |
+| Science / Chemistry | Enzymes | lesson | 213 | 5 | 2 | 0 | 5 | thin |
+| Science / Space Science | Exoplanets | lesson | 783 | 12 | 3 | 2 | 1 | thin |
+| Science / Physics | Force | lesson | 838 | 11 | 3 | 2 | 1 | thin |
+| Science / Chemistry | Functional Groups | lesson | 257 | 5 | 2 | 0 | 1 | thin |
+| Science / Space Science | Galaxies | lesson | 779 | 11 | 3 | 2 | 0 | thin |
+| Science / Biology | Gene Expression | lesson | 716 | 9 | 3 | 0 | 2 | thin |
+| Science / Earth & Environmental Science | Geology | lesson | 1431 | 8 | 3 | 5 | 3 | done |
+| Science / Physics | Gravitation | lesson | 811 | 11 | 3 | 3 | 1 | thin |
+| Science / Physics | Heat | lesson | 970 | 11 | 3 | 5 | 0 | thin |
+| Science / Physics | Heat Engines | lesson | 963 | 11 | 3 | 3 | 2 | thin |
+| Science / Biology | Heredity | lesson | 1206 | 7 | 3 | 2 | 1 | done |
+| Science / Chemistry | Hydrocarbons | lesson | 1749 | 10 | 4 | 12 | 1 | done |
+| Science / Chemistry | Industrial Chemistry | lesson | 894 | 10 | 3 | 2 | 1 | thin |
+| Science / Physics | Interference | lesson | 953 | 11 | 3 | 2 | 3 | thin |
+| Science / Physics | Laws of Thermodynamics | lesson | 920 | 11 | 3 | 7 | 3 | thin |
+| Science / Physics | Lenses | lesson | 840 | 10 | 3 | 2 | 1 | thin |
+| Science / Chemistry | Lipids | lesson | 857 | 10 | 2 | 3 | 2 | thin |
 | Science / Computer Science | Machine Learning | deep-read | 387 | 4 | 1 | 5 | 0 | done |
-| Science / Physics | Magnetism | lesson | 453 | 5 | 4 | 0 | 2 | thin |
-| Science / Chemistry | Materials Chemistry | lesson | 947 | 10 | 3 | 2 | 0 | thin |
-| Science / Physics | Maxwell’s Equations | lesson | 465 | 5 | 4 | 0 | 1 | thin |
-| Science / Physics | Mechanical Waves | lesson | 496 | 5 | 3 | 0 | 1 | thin |
-| Science / Chemistry | Medicinal Chemistry | lesson | 213 | 5 | 2 | 0 | 0 | thin |
-| Science / Chemistry | Metabolism | lesson | 977 | 10 | 3 | 3 | 2 | thin |
-| Science / Chemistry | Metals | lesson | 238 | 5 | 2 | 0 | 1 | thin |
-| Science / Chemistry | Minerals | lesson | 212 | 5 | 2 | 0 | 1 | thin |
-| Science / Physics | Mirrors | lesson | 493 | 5 | 3 | 0 | 0 | thin |
-| Science / Physics | Momentum | lesson | 829 | 11 | 3 | 2 | 2 | thin |
-| Science / Physics | Motion | lesson | 952 | 11 | 4 | 2 | 2 | thin |
-| Science / Biology | Natural Selection | lesson | 778 | 11 | 3 | 2 | 2 | thin |
-| Science / Space Science | Neutron Stars | lesson | 771 | 12 | 3 | 2 | 2 | thin |
-| Science / Chemistry | Non-metals | lesson | 243 | 5 | 2 | 0 | 0 | thin |
-| Science / Chemistry | Nuclear Chemistry | lesson | 208 | 5 | 2 | 0 | 2 | thin |
-| Science / Physics | Nuclear Physics | lesson | 455 | 5 | 4 | 1 | 0 | thin |
-| Science / Computer Science | Operating Systems | lesson | 1161 | 8 | 3 | 4 | 1 | thin |
-| Science / Biology | Organelles | lesson | 636 | 9 | 3 | 0 | 2 | thin |
-| Science / Physics | Oscillations | lesson | 818 | 11 | 3 | 2 | 0 | thin |
-| Science / Physics | Particle Physics | lesson | 879 | 11 | 4 | 2 | 1 | thin |
-| Science / Chemistry | Periodic Table | lesson | 254 | 5 | 2 | 0 | 2 | thin |
-| Science / Physics | Photoelectric Effect | lesson | 784 | 10 | 3 | 4 | 1 | thin |
-| Science / Physics | Plasma Physics | lesson | 758 | 10 | 2 | 2 | 3 | thin |
-| Science / Physics | Polarization | lesson | 473 | 5 | 3 | 0 | 0 | thin |
-| Science / Chemistry | Polymers | lesson | 257 | 5 | 2 | 0 | 0 | thin |
+| Science / Physics | Magnetism | lesson | 477 | 5 | 4 | 0 | 2 | thin |
+| Science / Chemistry | Materials Chemistry | lesson | 978 | 10 | 3 | 2 | 0 | thin |
+| Science / Physics | Maxwell’s Equations | lesson | 487 | 5 | 4 | 0 | 1 | thin |
+| Science / Physics | Mechanical Waves | lesson | 520 | 5 | 3 | 0 | 1 | thin |
+| Science / Chemistry | Medicinal Chemistry | lesson | 219 | 5 | 2 | 0 | 0 | thin |
+| Science / Chemistry | Metabolism | lesson | 1006 | 10 | 3 | 3 | 2 | thin |
+| Science / Chemistry | Metals | lesson | 243 | 5 | 2 | 0 | 1 | thin |
+| Science / Chemistry | Minerals | lesson | 216 | 5 | 2 | 0 | 1 | thin |
+| Science / Physics | Mirrors | lesson | 513 | 5 | 3 | 0 | 0 | thin |
+| Science / Physics | Momentum | lesson | 856 | 11 | 3 | 2 | 2 | thin |
+| Science / Physics | Motion | lesson | 985 | 11 | 4 | 2 | 2 | thin |
+| Science / Biology | Natural Selection | lesson | 802 | 11 | 3 | 2 | 2 | thin |
+| Science / Space Science | Neutron Stars | lesson | 796 | 12 | 3 | 2 | 2 | thin |
+| Science / Chemistry | Non-metals | lesson | 249 | 5 | 2 | 0 | 0 | thin |
+| Science / Chemistry | Nuclear Chemistry | lesson | 216 | 5 | 2 | 0 | 2 | thin |
+| Science / Physics | Nuclear Physics | lesson | 480 | 5 | 4 | 1 | 0 | thin |
+| Science / Computer Science | Operating Systems | lesson | 1205 | 8 | 3 | 4 | 1 | done |
+| Science / Biology | Organelles | lesson | 662 | 9 | 3 | 0 | 2 | thin |
+| Science / Physics | Oscillations | lesson | 843 | 11 | 3 | 2 | 0 | thin |
+| Science / Physics | Particle Physics | lesson | 910 | 11 | 4 | 2 | 1 | thin |
+| Science / Chemistry | Periodic Table | lesson | 260 | 5 | 2 | 0 | 2 | thin |
+| Science / Physics | Photoelectric Effect | lesson | 813 | 10 | 3 | 4 | 1 | thin |
+| Science / Physics | Plasma Physics | lesson | 782 | 10 | 2 | 2 | 3 | thin |
+| Science / Physics | Polarization | lesson | 493 | 5 | 3 | 0 | 0 | thin |
+| Science / Chemistry | Polymers | lesson | 268 | 5 | 2 | 0 | 0 | thin |
 | Science / Computer Science | Programming | deep-read | 402 | 4 | 1 | 2 | 0 | done |
-| Science / Biology | Protein Synthesis | lesson | 550 | 5 | 4 | 0 | 1 | thin |
-| Science / Chemistry | Proteins | lesson | 220 | 5 | 2 | 0 | 3 | thin |
+| Science / Biology | Protein Synthesis | lesson | 570 | 5 | 4 | 0 | 1 | thin |
+| Science / Chemistry | Proteins | lesson | 228 | 5 | 2 | 0 | 3 | thin |
 | Science / Physics | Quantum Computing | deep-read | 402 | 4 | 1 | 3 | 1 | done |
 | Science / Computer Science | Quantum Computing | deep-read | 402 | 4 | 1 | 3 | 1 | done |
-| Science / Physics | Quantum Entanglement | lesson | 744 | 10 | 3 | 2 | 2 | thin |
-| Science / Physics | Quantum Tunneling | lesson | 756 | 11 | 3 | 2 | 3 | thin |
-| Science / Chemistry | Reactions | lesson | 244 | 5 | 2 | 0 | 0 | thin |
-| Science / Physics | Reflection | lesson | 932 | 11 | 3 | 2 | 0 | thin |
-| Science / Physics | Refraction | lesson | 946 | 11 | 4 | 3 | 0 | thin |
-| Science / Physics | Resonance | lesson | 473 | 5 | 4 | 1 | 0 | thin |
-| Science / Biology | RNA | lesson | 651 | 9 | 3 | 0 | 1 | thin |
-| Science / Physics | Rotational Motion | lesson | 824 | 11 | 4 | 2 | 2 | thin |
-| Science / Physics | Solids | lesson | 746 | 12 | 3 | 2 | 2 | thin |
-| Science / Chemistry | Solutions | lesson | 610 | 9 | 3 | 0 | 3 | thin |
-| Science / Physics | Sound | lesson | 473 | 5 | 4 | 1 | 2 | thin |
-| Science / Chemistry | Spectroscopy | lesson | 201 | 5 | 2 | 0 | 1 | thin |
-| Science / Space Science | Stars | lesson | 1227 | 8 | 3 | 4 | 1 | done |
-| Science / Physics | Superconductivity | lesson | 740 | 10 | 3 | 2 | 2 | thin |
-| Science / Physics | Superposition | lesson | 1215 | 7 | 3 | 5 | 4 | done |
-| Science / Physics | Temperature | lesson | 913 | 11 | 3 | 6 | 1 | thin |
-| Science / Chemistry | Thermodynamics | lesson | 635 | 9 | 3 | 0 | 3 | thin |
-| Science / Earth & Environmental Science | Tsunamis | lesson | 744 | 11 | 3 | 2 | 1 | thin |
-| Science / Physics | Uncertainty Principle | lesson | 1167 | 7 | 3 | 2 | 3 | thin |
-| Science / Biology | Viruses | lesson | 1174 | 7 | 3 | 2 | 1 | thin |
-| Science / Earth & Environmental Science | Volcanoes | lesson | 749 | 11 | 3 | 2 | 1 | thin |
-| Science / Physics | Wave Motion | lesson | 493 | 5 | 3 | 1 | 1 | thin |
-| Science / Physics | Wave-Particle Duality | lesson | 750 | 12 | 3 | 3 | 5 | thin |
-| Science / Physics | Work, Energy & Power | lesson | 643 | 9 | 3 | 1 | 2 | thin |
+| Science / Physics | Quantum Entanglement | lesson | 764 | 10 | 3 | 2 | 2 | thin |
+| Science / Physics | Quantum Tunneling | lesson | 785 | 11 | 3 | 2 | 3 | thin |
+| Science / Chemistry | Reactions | lesson | 252 | 5 | 2 | 0 | 0 | thin |
+| Science / Physics | Reflection | lesson | 963 | 11 | 3 | 2 | 0 | thin |
+| Science / Physics | Refraction | lesson | 978 | 11 | 4 | 3 | 0 | thin |
+| Science / Physics | Resonance | lesson | 499 | 5 | 4 | 1 | 0 | thin |
+| Science / Biology | RNA | lesson | 687 | 9 | 3 | 0 | 1 | thin |
+| Science / Physics | Rotational Motion | lesson | 858 | 11 | 4 | 2 | 2 | thin |
+| Science / Physics | Solids | lesson | 781 | 12 | 3 | 2 | 2 | thin |
+| Science / Chemistry | Solutions | lesson | 642 | 9 | 3 | 0 | 4 | thin |
+| Science / Physics | Sound | lesson | 491 | 5 | 4 | 1 | 2 | thin |
+| Science / Chemistry | Spectroscopy | lesson | 206 | 5 | 2 | 0 | 1 | thin |
+| Science / Space Science | Stars | lesson | 1277 | 8 | 3 | 4 | 1 | done |
+| Science / Physics | Superconductivity | lesson | 758 | 10 | 3 | 2 | 2 | thin |
+| Science / Physics | Superposition | lesson | 1246 | 7 | 3 | 5 | 4 | done |
+| Science / Physics | Temperature | lesson | 956 | 11 | 3 | 6 | 1 | thin |
+| Science / Chemistry | Thermodynamics | lesson | 665 | 9 | 3 | 0 | 3 | thin |
+| Science / Earth & Environmental Science | Tsunamis | lesson | 769 | 11 | 3 | 2 | 1 | thin |
+| Science / Physics | Uncertainty Principle | lesson | 1202 | 7 | 3 | 2 | 3 | done |
+| Science / Biology | Viruses | lesson | 1208 | 7 | 3 | 2 | 1 | done |
+| Science / Earth & Environmental Science | Volcanoes | lesson | 778 | 11 | 3 | 2 | 1 | thin |
+| Science / Physics | Wave Motion | lesson | 511 | 5 | 3 | 1 | 1 | thin |
+| Science / Physics | Wave-Particle Duality | lesson | 781 | 12 | 3 | 3 | 5 | thin |
+| Science / Physics | Work, Energy & Power | lesson | 681 | 9 | 3 | 1 | 2 | thin |
 
 ## Thinnest written topics
 
-- Spectroscopy (Science / Chemistry): 201 words, 5 parts, 2 sources, 0 links
-- Nuclear Chemistry (Science / Chemistry): 208 words, 5 parts, 2 sources, 0 links
-- DNA & RNA (Science / Chemistry): 209 words, 5 parts, 2 sources, 0 links
-- Enzymes (Science / Chemistry): 209 words, 5 parts, 2 sources, 0 links
-- Minerals (Science / Chemistry): 212 words, 5 parts, 2 sources, 0 links
-- Medicinal Chemistry (Science / Chemistry): 213 words, 5 parts, 2 sources, 0 links
-- Coordination Chemistry (Science / Chemistry): 218 words, 5 parts, 2 sources, 0 links
-- Proteins (Science / Chemistry): 220 words, 5 parts, 2 sources, 0 links
+- Spectroscopy (Science / Chemistry): 206 words, 5 parts, 2 sources, 0 links
+- Enzymes (Science / Chemistry): 213 words, 5 parts, 2 sources, 0 links
+- DNA & RNA (Science / Chemistry): 216 words, 5 parts, 2 sources, 0 links
+- Minerals (Science / Chemistry): 216 words, 5 parts, 2 sources, 0 links
+- Nuclear Chemistry (Science / Chemistry): 216 words, 5 parts, 2 sources, 0 links
+- Medicinal Chemistry (Science / Chemistry): 219 words, 5 parts, 2 sources, 0 links
 - Existence (Philosophy / Branches): 228 words, 4 parts, 1 sources, 1 links
-- Chromatography (Science / Chemistry): 229 words, 5 parts, 2 sources, 0 links
-- Metals (Science / Chemistry): 238 words, 5 parts, 2 sources, 0 links
-- Non-metals (Science / Chemistry): 243 words, 5 parts, 2 sources, 0 links
-- Reactions (Science / Chemistry): 244 words, 5 parts, 2 sources, 0 links
-- Functional Groups (Science / Chemistry): 247 words, 5 parts, 2 sources, 0 links
-- Periodic Table (Science / Chemistry): 254 words, 5 parts, 2 sources, 0 links
-- Polymers (Science / Chemistry): 257 words, 5 parts, 2 sources, 0 links
+- Coordination Chemistry (Science / Chemistry): 228 words, 5 parts, 2 sources, 0 links
+- Proteins (Science / Chemistry): 228 words, 5 parts, 2 sources, 0 links
+- Chromatography (Science / Chemistry): 235 words, 5 parts, 2 sources, 0 links
+- Metals (Science / Chemistry): 243 words, 5 parts, 2 sources, 0 links
+- Non-metals (Science / Chemistry): 249 words, 5 parts, 2 sources, 0 links
+- Reactions (Science / Chemistry): 252 words, 5 parts, 2 sources, 0 links
+- Functional Groups (Science / Chemistry): 257 words, 5 parts, 2 sources, 0 links
+- Periodic Table (Science / Chemistry): 260 words, 5 parts, 2 sources, 0 links
+- Polymers (Science / Chemistry): 268 words, 5 parts, 2 sources, 0 links
 - Computer Networks (Science / Computer Science): 344 words, 4 parts, 1 sources, 0 links
 - Artificial Intelligence (Science / Computer Science): 382 words, 4 parts, 1 sources, 0 links
 - Deep Learning (Science / Computer Science): 389 words, 4 parts, 1 sources, 0 links
-- Electric Potential (Science / Physics): 446 words, 5 parts, 3 sources, 1 links
+- Electric Potential (Science / Physics): 469 words, 5 parts, 3 sources, 1 links
 
 ## Reads that name a dictionary term but link to no entry
 
 The dictionary has entries for these words, and the read mentions them without a link.
 
 - Epistemology: Epistemology
+- Ethics: Virtue Ethics, Trolley Problem
+- Ethics: Virtue Ethics, Trolley Problem
 - Philosophy of Mind: Qualia, Dualism, Function
 - Philosophy of Science: Falsifiability
-- Political Philosophy: Veil of Ignorance, Pragmatism, Civil Disobedience
-- Political Philosophy: Veil of Ignorance, Pragmatism, Civil Disobedience
+- Political Philosophy: Veil of Ignorance, Pragmatism, Civil Disobedience, Social Contract
+- Political Philosophy: Veil of Ignorance, Pragmatism, Civil Disobedience, Social Contract
 - Stoicism: Stoicism
 - Atomic Structure: Function, Probability
 - Cell Division: Mitosis, Meiosis
@@ -335,7 +337,5 @@ The dictionary has entries for these words, and the read mentions them without a
 - Chemical Kinetics: Quantum Tunnelling, Activation Energy, Concentration, Enzymes
 - Coordination Chemistry: Catalysis
 - DNA: Function
-- Electric Fields: Momentum, Infinity
-- Electrochemistry: Mole, Zero
 
 Measured from src/data + src/minds + src/games by `scripts/inventory.js`. No counts are typed by hand.

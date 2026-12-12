@@ -251,7 +251,7 @@ function collect() {
               if (topic) {
                 const bodies = (topic.sections || []).map((section) => section.body).join('\n');
                 const headings = (topic.sections || []).map((section) => section.heading || '');
-                const text = [topic.story, bodies, topic.uncertainty, topic.career].filter(Boolean).join('\n');
+                const text = [topic.story, (topic.sections || []).map((section) => `${section.heading}\n${section.body}`).join('\n'), topic.uncertainty, topic.career].filter(Boolean).join('\n');
                 row.title = topic.title || title;
                 row.words = countWords(text);
                 row.parts = headings;
