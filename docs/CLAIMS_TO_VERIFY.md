@@ -347,6 +347,20 @@ The Woolf quotation is a paraphrase of a famous sentence, not a verbatim quotati
 | Sen, "Equality of What?" | 1979 | standard bibliography | certain |
 | Anderson, "What is the Point of Equality?" | 1999 | standard bibliography | certain |
 
+## Topology (deepened)
+
+| Claim | Value | Source | Confidence |
+|---|---|---|---|
+| Euler, Königsberg | 1736 | standard history | certain |
+| Euler characteristic of a genus g surface | 2 − 2g | standard result | certain |
+| Gauss-Bonnet total curvature | 4π for a sphere | standard result | certain |
+| Smale, higher-dimensional Poincaré | 1961 | standard literature | certain |
+| Freedman, four-dimensional topological case | 1982 | standard literature | certain |
+| Perelman's proof | posted 2002–2003 | arXiv; standard literature | certain |
+| Jones polynomial | 1984 | standard literature | standard figure |
+| Topological insulator Nobel Prize | 2016, Thouless, Haldane, Kosterlitz | Nobel records | certain |
+| Tait's knot tables | 1870s | standard history | standard figure |
+
 ## Not yet verified
 
 These lessons were written before this file existed and have not been read

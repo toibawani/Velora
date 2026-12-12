@@ -8,5 +8,6 @@ export const LESSONS_AT_BAR = [
   "justice",
   "rights",
   "superposition",
+  "topology",
   "viruses"
 ];

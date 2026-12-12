@@ -612,6 +612,36 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The rule that positions should be open to everyone on the same terms. It is compatible with very unequal outcomes, which is why it is often paired with other principles.',
   },
+  {
+    term: 'invariant',
+    definition:
+      'A number or structure attached to a shape that does not change under the allowed deformations. It is how topology tells shapes apart.',
+  },
+  {
+    term: 'topological space',
+    definition:
+      'A set with a collection of open subsets, closed under finite intersections and arbitrary unions. Every topological idea is built from this.',
+  },
+  {
+    term: 'genus',
+    definition:
+      'The number of holes in a closed surface. A sphere has genus 0, a torus has genus 1, and a surface of genus g has Euler characteristic 2 − 2g.',
+  },
+  {
+    term: 'simply connected',
+    definition:
+      'Describes a space where every loop can be shrunk to a point without leaving the space. A sphere is simply connected; a torus is not.',
+  },
+  {
+    term: 'fundamental group',
+    definition:
+      'The group formed by loops in a space, counted up to continuous deformation. It records how many independent ways there are to go round and come back.',
+  },
+  {
+    term: 'knot theory',
+    definition:
+      'The study of closed curves in three dimensions up to deformation, and of numbers that tell one knot from another. It is used on DNA and in quantum physics.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
