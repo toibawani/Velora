@@ -6,6 +6,7 @@ export const LESSONS_AT_BAR = [
   "epic",
   "heredity",
   "hydrocarbons",
+  "india-post",
   "infinity",
   "justice",
   "kashmir",
