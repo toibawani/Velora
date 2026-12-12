@@ -18,16 +18,16 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Disciplines | 42 |
 | Atlas topics | 624 |
 | Topics that open a read | 197 (32%) |
-| Lessons | 162 (9 done to the bar) |
+| Lessons | 162 (10 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
-| Written but below the bar | 157 |
+| Written but below the bar | 156 |
 | Empty (no read) | 427 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 3 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 546 / 546 |
+| Inline glossary links, resolved / total | 558 / 558 |
 
 ## By field
 
@@ -38,7 +38,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | History | 78 | 8 (0) | 12 (12) | 8 | 58 | 854 | 330 | 20 | 20 | 0 |
 | Political Science | 71 | 12 (2) | 0 (0) | 10 | 59 | 1084 | 932 | 12 | 12 | 0 |
 | Geography | 55 | 8 (0) | 0 (0) | 8 | 47 | 907 | 862 | 8 | 8 | 0 |
-| Literature | 92 | 11 (1) | 0 (0) | 10 | 81 | 1016 | 871 | 11 | 11 | 0 |
+| Literature | 92 | 11 (2) | 0 (0) | 9 | 81 | 1093 | 871 | 11 | 11 | 0 |
 | Mathematics | 15 | 3 (2) | 0 (0) | 1 | 12 | 1621 | 1632 | 3 | 3 | 0 |
 | Psychology | 14 | 1 (0) | 0 (0) | 1 | 13 | 1364 | 1364 | 1 | 1 | 0 |
 | Economics | 14 | 1 (0) | 0 (0) | 1 | 13 | 1417 | 1417 | 1 | 1 | 0 |
@@ -73,7 +73,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | History / Indian History | 16 | 2 (0) | 0 (0) | 2 | 14 | 1695 | 2127 | 2 | 2 | 0 |
 | Political Science / International Relations | 13 | 2 (0) | 0 (0) | 2 | 11 | 1052 | 1231 | 2 | 2 | 0 |
 | Literature / Literary Movements | 15 | 2 (0) | 0 (0) | 2 | 13 | 1036 | 1210 | 2 | 2 | 0 |
-| Literature / Literary Analysis | 13 | 2 (0) | 0 (0) | 2 | 11 | 1226 | 1227 | 2 | 2 | 0 |
+| Literature / Literary Analysis | 13 | 2 (1) | 0 (0) | 1 | 11 | 1651 | 2074 | 2 | 2 | 0 |
 | Philosophy / Philosophical Traditions | 25 | 2 (0) | 1 (1) | 2 | 22 | 415 | 479 | 3 | 1 | 0 |
 | Political Science / Political Institutions | 10 | 3 (0) | 0 (0) | 3 | 7 | 881 | 900 | 3 | 3 | 0 |
 | Mathematics / Pure Mathematics | 9 | 3 (2) | 0 (0) | 1 | 6 | 1621 | 1632 | 3 | 3 | 0 |
@@ -126,7 +126,7 @@ Every topic that opens a read, with its measured length. 197 rows.
 | History / Early Modern History | Scientific Revolution | deep-read | 272 | 4 | 1 | 1 | 0 | done |
 | History / Early Modern History | The Renaissance | lesson | 1301 | 12 | 5 | 6 | 2 | thin |
 | History / Modern History | World War I | deep-read | 276 | 4 | 1 | 1 | 0 | done |
-| Literature / Literary Analysis | Allegory | lesson | 1225 | 7 | 3 | 2 | 0 | thin |
+| Literature / Literary Analysis | Allegory | lesson | 2074 | 10 | 4 | 14 | 0 | done |
 | Literature / Literary Forms | Epic | lesson | 1590 | 8 | 4 | 8 | 0 | done |
 | Literature / Literary Forms | Ghazal | lesson | 806 | 10 | 3 | 6 | 0 | thin |
 | Literature / Literary Movements | Magical Realism | lesson | 861 | 10 | 3 | 4 | 0 | thin |

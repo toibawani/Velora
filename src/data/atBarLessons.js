@@ -2,6 +2,7 @@
 // Topics whose lesson clears the shared bar in scripts/contentBar.js. Used by
 // the Home recommendation so a new reader is sent to finished work first.
 export const LESSONS_AT_BAR = [
+  "allegory",
   "epic",
   "hydrocarbons",
   "infinity",
