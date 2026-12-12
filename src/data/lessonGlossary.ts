@@ -328,6 +328,11 @@ const TERMS: LessonGlossaryEntry[] = [
       'What happens when two waves meet: their displacements add, producing stronger or weaker result depending on the phase difference. It is the evidence for wave behaviour.',
   },
   {
+    term: 'momentum',
+    definition:
+      'Mass times velocity for a slow object. In quantum mechanics it is tied to wavelength, which is why a spread in wavelength is a spread in momentum.',
+  },
+  {
     term: 'wavefunction',
     definition:
       'The mathematical object in quantum mechanics that encodes a system\'s state. Its squared size gives the probability of each possible measurement result.',
@@ -386,6 +391,21 @@ const TERMS: LessonGlossaryEntry[] = [
     term: 'mutual aid',
     definition:
       'Cooperation for shared benefit, offered as an alternative to competition and to charity. Kropotkin argued that it is common in nature and in human societies.',
+  },
+  {
+    term: 'due process',
+    definition:
+      'The set of procedures a state must follow before it may take life, liberty or property: notice, a hearing, an impartial decision-maker, and a route of appeal.',
+  },
+  {
+    term: 'habeas corpus',
+    definition:
+      'Latin for you shall have the body. A court order requiring a jailer to produce a prisoner and show lawful cause for the detention, so that the detention can be tested rather than assumed.',
+  },
+  {
+    term: 'symbolism',
+    definition:
+      'An image or action that carries meaning beyond itself without a fixed key. Symbolism is looser than allegory, whose correspondences are meant to be systematic.',
   },
 ];
 
