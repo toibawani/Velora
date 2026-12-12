@@ -20,7 +20,7 @@
 const LESSON_BAR = {
   words: 1200,
   sources: 2,
-  links: 2,
+  links: 8,
   sections: 5,
 };
 
