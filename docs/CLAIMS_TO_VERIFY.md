@@ -187,6 +187,70 @@ described as" the first and explains why the label is a convention.
 | Core temperature of the Sun | ~15 million K | standard solar model | standard figure |
 | Proton–proton chain net energy | 26.7 MeV | standard nuclear physics | certain |
 
+## Infinity (mathematics)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Zeno of Elea, four surviving paradoxes | 5th c. BCE | SEP, Zeno's Paradoxes | certain |
+| Berkeley, "ghosts of departed quantities" | 1734, The Analyst | standard text | certain |
+| Cauchy and Weierstrass limit definition | 1820s–1870s | standard history of analysis | standard figure |
+| Cantor, uncountability of the reals | 1874 | standard literature | certain |
+| Cohen, independence of the continuum hypothesis | 1963 | standard literature | certain |
+| Planck length | ~1.6 × 10⁻³⁵ m (lesson says 10⁻³⁵) | standard physics | certain |
+| Sum 1/2 + 1/4 + ... = 1 | arithmetic | — | certain |
+
+## Superposition (physics)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Young's double-slit experiment | 1801 | standard history | certain |
+| Jönsson, single-electron interference | 1961 | Zeitschrift für Physik 1961 | certain |
+| Tonomura single-electron build-up | 1989 | American Journal of Physics | certain |
+| Electron wavelength at 50 kV | ~5.5 pm | de Broglie arithmetic | certain |
+| Slit and fringe dimensions | Jönsson: 0.5 µm slits, 1–2 µm apart | Jönsson 1961 | standard figure |
+| Decoherence and which-path information | standard theory | Zurek reviews | certain |
+| Bell's theorem | 1964 | standard literature | certain |
+| Loophole-free Bell tests | 2015 | standard literature | certain |
+| Molecules of ~2,000 atoms in superposition | 2019 (Fein et al., ~2,000 atoms) | Nature Physics | standard figure |
+
+The 50 kV wavelength is an approximation: the non-relativistic de Broglie relation gives about 5.5 pm at that energy, and the lesson uses "about".
+
+## Viruses (biology)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Ivanovsky's filterable agent | 1892 | standard history | certain |
+| Beijerinck, contagium vivum fluidum | 1898 | standard history | certain |
+| First electron micrograph of a virus (TMV) | 1939 | standard history | certain |
+| Virus size range | 20–300 nm | textbooks | standard figure |
+| Mycoplasma genitalium genome | ~500 genes | standard literature | standard figure |
+| Human gene count | ~20,000 | current annotation | standard figure |
+| 1918 pandemic deaths | ~50 million | CDC/NIH estimates | unsure — estimates range 17–100 million; lesson uses "an estimated 50 million" |
+| 1918 virus reconstruction | 2005 | Nature 2005 (Taubenberger et al.) | certain |
+| Viral type estimates | tens of millions | environmental sampling reviews | unsure — sampling-dependent |
+
+## Epic (literature)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Rassam's Nineveh tablet find | 1853 | standard history | standard figure |
+| Gilgamesh older than Homer by ≥1,000 years | yes | standard chronology | standard figure |
+| Parry and Lord fieldwork | 1930s | standard literature | certain |
+| Iliad length | ~15,700 lines (lesson says 15,000) | standard text | standard figure |
+| Mahabharata length | ~7× Iliad + Odyssey (lesson says "about seven times") | standard comparison | standard figure |
+| Aeneid date | 1st c. BCE | standard | certain |
+| Oral-formulaic theory | Parry/Lord | standard literature | certain |
+
+## Anarchism (politics)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Proudhon, What Is Property? | 1840 | standard bibliography | certain |
+| Kropotkin, Mutual Aid | 1902 | standard bibliography | certain |
+| Spanish Civil War begins | July 1936 | standard history | certain |
+| Orwell, Homage to Catalonia | 1938 | standard bibliography | certain |
+| Collectives in Catalonia | 1936–1939 | standard history | standard figure |
+
 ## Not yet verified
 
 These lessons were written before this file existed and have not been read
