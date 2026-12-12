@@ -84,7 +84,8 @@
     "languages:remove-recordings": "node scripts/remove-recordings.mjs",
     "languages:mic-privacy": "node scripts/test-mic-privacy.mjs",
     "content:check": "node scripts/contentCheck.js",
-    "test:popover": "node scripts/lessonPopoverAudit.js"
+    "test:popover": "node scripts/lessonPopoverAudit.js",
+    "content:bar-list": "node scripts/lessonBarList.js"
   },
   "jest": {
     "moduleNameMapper": {

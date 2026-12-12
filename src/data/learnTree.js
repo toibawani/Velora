@@ -13,6 +13,7 @@
  */
 import { KNOWLEDGE_FIELDS } from './knowledgeFields';
 import { resolveAtlasTopic, slugify } from './atlasResolution';
+import { LESSONS_AT_BAR } from './atBarLessons';
 
 const isWritten = (resolution) => resolution.kind === 'lesson' || resolution.kind === 'deep-read';
 
@@ -109,10 +110,19 @@ export const routeForLesson = (subject, topicId) => {
   };
 };
 
-/** The first written topic with no recorded progress. */
+/**
+ * The first finished topic with no recorded progress.
+ *
+ * "Finished" means the lesson clears the shared bar, not merely that it opens.
+ * Recommending a stub was the old behaviour, and it sent a new reader to the
+ * thinnest page in the library because that page happened to be first.
+ */
 export const suggestedTopic = (hasProgress) => {
   const hit = ALL_TOPICS.find(
-    (item) => item.topic.status === 'written' && !hasProgress(item.topic)
+    (item) =>
+      item.topic.status === 'written' &&
+      LESSONS_AT_BAR.includes(item.topic.slug) &&
+      !hasProgress(item.topic)
   );
   if (!hit) return null;
   return {
