@@ -1277,6 +1277,126 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The principle that, all else being equal, as the price of a good rises, the quantity supplied rises.',
   },
+  {
+    term: 'fractional reserve banking',
+    definition:
+      'A banking system where banks keep only a fraction of deposits as reserves and lend out the rest. It is how most money is created.',
+  },
+  {
+    term: 'money multiplier',
+    definition:
+      'The ratio of the money supply to the monetary base. It shows how much money banks can create from each unit of reserves.',
+  },
+  {
+    term: 'fiat money',
+    definition:
+      'Money that has value because a government declares it legal tender, not because it is backed by a commodity like gold.',
+  },
+  {
+    term: 'commodity money',
+    definition:
+      'Money that has intrinsic value, such as gold or silver. It was used before fiat money became standard.',
+  },
+  {
+    term: 'lender of last resort',
+    definition:
+      'The role of a central bank in providing emergency liquidity to banks that are solvent but illiquid, to prevent bank runs.',
+  },
+  {
+    term: 'bank run',
+    definition:
+      'A situation where many depositors withdraw their money simultaneously, fearing the bank will fail. It can cause even solvent banks to collapse.',
+  },
+  {
+    term: 'deposit insurance',
+    definition:
+      'A guarantee that depositors will get their money back if a bank fails, up to a limit. It prevents bank runs by removing the incentive to withdraw.',
+  },
+  {
+    term: 'maturity transformation',
+    definition:
+      'The process by which banks borrow short-term (deposits) and lend long-term (mortgages, bonds). It is profitable but creates liquidity risk.',
+  },
+  {
+    term: 'reserve requirement',
+    definition:
+      'The minimum fraction of deposits that banks must hold as reserves. It limits how much banks can lend.',
+  },
+  {
+    term: 'open market operations',
+    definition:
+      'The buying and selling of government securities by a central bank to control the money supply and interest rates.',
+  },
+  {
+    term: 'repo rate',
+    definition:
+      'The rate at which a central bank lends to commercial banks against collateral. It is a key policy rate in many countries.',
+  },
+  {
+    term: 'discount rate',
+    definition:
+      'The rate at which a central bank lends to commercial banks directly. It sets a ceiling on market interest rates.',
+  },
+  {
+    term: 'M1',
+    definition:
+      'The narrowest measure of money supply, including cash and demand deposits. It is the most liquid form of money.',
+  },
+  {
+    term: 'M2',
+    definition:
+      'A broader measure of money supply, including M1 plus savings deposits and small time deposits. It is the most commonly cited measure.',
+  },
+  {
+    term: 'seigniorage',
+    definition:
+      'The profit a government makes from issuing money, the difference between the face value of money and the cost of producing it.',
+  },
+  {
+    term: 'central bank independence',
+    definition:
+      'The degree to which a central bank can set monetary policy without political interference. It is thought to improve inflation control.',
+  },
+  {
+    term: 'banking crisis',
+    definition:
+      'A situation where many banks fail or are at risk of failing, usually because of bad loans or a loss of confidence.',
+  },
+  {
+    term: 'moral hazard',
+    definition:
+      'The risk that a party insulated from risk behaves differently than if it bore the full consequences. Bank bailouts can create moral hazard.',
+  },
+  {
+    term: 'too big to fail',
+    definition:
+      'The idea that some banks are so large and interconnected that their failure would damage the whole economy, so governments will bail them out.',
+  },
+  {
+    term: 'credit creation',
+    definition:
+      'The process by which banks create money by lending. When a bank makes a loan, it creates a new deposit, increasing the money supply.',
+  },
+  {
+    term: 'narrow banking',
+    definition:
+      'A proposal to require banks to hold 100 percent reserves, eliminating their ability to create money through lending. It is debated but not implemented.',
+  },
+  {
+    term: 'shadow banking',
+    definition:
+      'Financial institutions that perform banking functions, such as lending and maturity transformation, without being regulated as banks.',
+  },
+  {
+    term: 'financial inclusion',
+    definition:
+      'The effort to make financial services available to people who are currently unbanked or underbanked.',
+  },
+  {
+    term: 'payment system',
+    definition:
+      'The infrastructure that allows money to move between people, businesses and banks. It includes cash, cards, transfers and digital wallets.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
