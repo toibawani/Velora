@@ -124,10 +124,14 @@
     position: fixed;
     top: auto;
     right: 0.5rem;
-    bottom: 0.5rem;
+    /* Clear the fixed bottom navigation (56px item plus padding) and the iOS
+       home indicator. At bottom: 0.5rem the last line of the definition was
+       hidden behind the nav, which the 390px screenshot showed. */
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px) + 0.5rem);
     left: 0.5rem;
     width: auto;
-    max-height: 50vh;
+    /* Four lines of a long definition stay readable; the rest scrolls. */
+    max-height: 42vh;
     overflow-y: auto;
     border-radius: var(--radius-md, 12px);
     box-shadow: 0 -12px 32px -12px var(--shadow-color);

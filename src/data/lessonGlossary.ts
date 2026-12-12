@@ -237,6 +237,71 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A line of five pairs of syllables with the beat on the second of each pair: da-DUM da-DUM da-DUM da-DUM da-DUM. English falls into that rhythm easily, which is why it dominated poetry for centuries.',
   },
+  {
+    term: 'presentism',
+    definition:
+      'The view that only the present moment exists, so the past is gone and the future is not yet real. It matches ordinary speech and struggles to explain how statements about the past can be true.',
+  },
+  {
+    term: 'block universe',
+    definition:
+      'The view that past, present and future all exist, and the present is simply where an observer sits. It follows naturally from relativity, where there is no single universal now.',
+  },
+  {
+    term: 'causality',
+    definition:
+      'The rule that a cause comes before its effect. Relativity preserves it inside a light cone: nothing can affect an event from outside the region that light could have reached.',
+  },
+  {
+    term: 'light cone',
+    definition:
+      'The region of spacetime that light could reach from an event, or arrive from. Events outside it cannot affect the event, which is why cause and effect keep their order even when time is relative.',
+  },
+  {
+    term: 'limestone',
+    definition:
+      'A rock made mainly of calcium carbonate, usually from the shells and skeletons of sea creatures. It dissolves in weak acid, which is why most large caves form in it.',
+  },
+  {
+    term: 'karst',
+    definition:
+      'A landscape shaped by dissolving rock, with sinkholes, springs and caves instead of surface streams. The name comes from a plateau in Slovenia where the features were first described.',
+  },
+  {
+    term: 'speleothem',
+    definition:
+      'Any mineral formation that grows in a cave, such as a stalactite hanging from the roof or a stalagmite rising from the floor. The word comes from the Greek for cave.',
+  },
+  {
+    term: 'metaphor',
+    definition:
+      'A comparison that says one thing is another, so the qualities of the second are carried onto the first. Unlike a simile it does not use like or as, which makes it harder to argue with.',
+  },
+  {
+    term: 'simile',
+    definition:
+      'A comparison that keeps its distance with like or as: her voice was like gravel. A metaphor closes that distance and says the thing is the other thing.',
+  },
+  {
+    term: 'conceptual metaphor',
+    definition:
+      'A metaphor so common that it structures ordinary thought rather than decorating it. Lakoff and Johnson argued that arguments are wars and time is money are examples, not figures of speech.',
+  },
+  {
+    term: 'dhamma',
+    definition:
+      'The Prakrit word Ashoka used for his public policy: duty, law or teaching. It listed practices such as tolerance and care for animals, and he never defined it as one doctrine.',
+  },
+  {
+    term: 'edict',
+    definition:
+      "A public order issued by a ruler. Ashoka's edicts were carved on rock faces and pillars so they would be met in the landscape rather than kept in an archive.",
+  },
+  {
+    term: 'brahmi',
+    definition:
+      "The script used for most of Ashoka's edicts, and the ancestor of many writing systems in South and Southeast Asia. It was deciphered in the 1830s, largely from the edicts themselves.",
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */

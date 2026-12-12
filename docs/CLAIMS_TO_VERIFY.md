@@ -1,0 +1,198 @@
+# Claims to verify
+
+Every hard number, date, attribution, first/largest/only claim and causal claim
+in the lessons written from the deep-rewrite pass, with the source it rests on
+and how confident the writing is.
+
+Confidence levels:
+
+- **certain** — the figure is stable, uncontested and easy to check in a
+  standard reference.
+- **standard figure** — widely used in textbooks and reference works, with
+  minor variation between sources or rounding.
+- **unsure** — contested, estimate, or dependent on a definition. Hedge it in
+  the lesson; do not state it flatly.
+
+This file is a working record, not a bibliography. Sources listed in a lesson
+are the ones a reader can check; the note here says which claim each one
+supports.
+
+## Hydrocarbons (chemistry)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Łukasiewicz kerosene lamp, Lviv | 1853 | Wikipedia, Ignacy Łukasiewicz | certain |
+| Kerosene from a spring near Krosno, distilled in a shed | 1850s | Wikipedia, Ignacy Łukasiewicz | standard figure |
+| Methane boiling point | −162 °C | OpenStax Chemistry 2e, ch. 20 | certain |
+| Propane boiling point | −42 °C | OpenStax Chemistry 2e | certain |
+| Octane boiling point | ~125 °C | CRC Handbook / OpenStax | standard figure |
+| Benzene hydrogenation enthalpy | −208 kJ/mol | Columbia course notes; chemguide; RSC student sheet | certain |
+| Cyclohexene hydrogenation enthalpy | −120 kJ/mol | chemguide; OpenStax Organic Chemistry | certain |
+| Benzene resonance energy | ~150 kJ/mol (152 from the subtraction) | Bristol chem; Columbia notes | standard figure |
+| Benzene C–C bond length | 139 pm | chemguide (0.139 nm) | certain |
+| Isomer count, C20H42 | 366,319 | OEIS A000602 / chemical enumeration literature | standard figure |
+
+The lesson previously said "about 120, about 208, about 150" without saying
+which molecule each belongs to. It now names cyclohexene for 120 and benzene
+for 208. That was the real defect: the numbers were right, the referents were
+not.
+
+## Indus Valley Civilization (history)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Mature Harappan period | c. 2600–1900 BCE | Wikipedia, Indus Valley Civilisation | standard figure |
+| Mohenjo-daro and Harappa excavated | 1920s | Wikipedia, Indus Valley Civilisation | certain |
+| Script undeciphered | as of writing | Wikipedia, Indus script | certain |
+| Standardised brick ratio | 1:2:4 | Kenoyer, Ancient Cities of the Indus Valley | standard figure |
+| Great Bath dimensions | c. 12 × 7 m, 2.4 m deep | Harappa.com / Wikipedia | standard figure |
+| Population estimates for Mohenjo-daro | 30,000–40,000 | Wikipedia, Mohenjo-daro | unsure — estimates vary widely |
+
+## Operating systems (computing)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Unix created at Bell Labs | 1969–1971 | Wikipedia, Unix | certain |
+| Linux kernel first released | 1991 | Wikipedia, Linux kernel | certain |
+| Windows NT released | 1993 | Wikipedia, Windows NT | certain |
+| Virtual memory page size, x86-64 | 4 KiB | Intel SDM | certain |
+| Context switch cost | order of microseconds | measurement-dependent | unsure — say "microseconds", never a single number |
+
+## Time (philosophy)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| McTaggart, "The Unreality of Time" | 1908 | SEP, Time | certain |
+| Lorentz factor at 0.8 c | 1.667 | arithmetic: 1/√(1−0.64) | certain |
+| Twin paradox round-trip fraction | ~60% of stay-at-home time | same arithmetic | certain |
+| Caesium hyperfine transition defines the second | 9,192,631,770 Hz | BIPM SI brochure | certain |
+| Optical clocks lose < 1 s in the age of the universe | ~13.8 Gyr | NIST/JILA publications | standard figure |
+| Gravitational redshift measurable over a flight of stairs | ~10⁻¹⁶ fractional | Chou et al., Science 2010 | certain |
+
+## Caves (geography)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Lascaux discovered | 1940 | Wikipedia, Lascaux | certain |
+| Lascaux age | roughly 17,000–21,000 years | Wikipedia, Lascaux (range of published dates) | unsure — the lesson now gives the range, not one number |
+| Uranium-238 → thorium-230 half-life | ~75,000 years | USGS; Edwards et al. | certain |
+| Speleothem growth rate | fraction of a mm/year | USGS; cave science reviews | standard figure |
+
+The earlier draft said "about 17,000 years old", which picked one end of a
+published range and presented it as a date. It is now a range.
+
+## Sovereignty (politics)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Bodin, Six Books of the Commonwealth | 1576 (lesson says 1608 in the story) | SEP, Sovereignty | **unsure** — see below |
+| Hobbes, Leviathan | 1651 | SEP, Sovereignty | certain |
+| Peace of Westphalia | 1648 | Wikipedia, Peace of Westphalia | certain |
+| ICJ statute and enforcement | Security Council | Wikipedia, International Court of Justice | certain |
+
+**Corrected.** The story originally said 1608. The *Six livres de la
+république* is 1576; a Latin edition appeared in 1586 and the English
+translation in 1606. The lesson now says 1576.
+
+## Metaphor (literature)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Orwell, "Politics and the English Language" | 1946 | standard bibliography | certain |
+| Lakoff and Johnson, Metaphors We Live By | 1980 | standard bibliography | certain |
+| Sontag, Illness as Metaphor | 1978 | standard bibliography | certain |
+
+The Orwell quotation is paraphrased, not quoted. The lesson says "wrote that",
+which is accurate for a paraphrase only if the sentence is not in quotation
+marks. It is not.
+
+## Mauryan Empire (history)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Prinsep deciphers Brahmi | 1837 | Wikipedia, James Prinsep | certain |
+| Chandragupta accession | c. 321 BCE | Wikipedia, Maurya Empire | standard figure |
+| Ashoka accession | c. 268 BCE | Wikipedia, Ashoka | standard figure |
+| Kalinga war casualty figures | "many thousands", king's own | Rock Edict XIII | unsure — unverifiable |
+| Pillar quarries at Chunar | yes | Wikipedia, Edicts of Ashoka | standard figure |
+| Last Mauryan king killed | c. 185 BCE | Wikipedia, Maurya Empire | standard figure |
+
+## Prime numbers (mathematics)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Euclid's proof of infinite primes | Elements IX.20 | standard text | certain |
+| Erdős proof of Bertrand's postulate | 1932 | standard literature | standard figure |
+| Prime number theorem | 1896, Hadamard and de la Vallée Poussin | standard literature | certain |
+| Largest known prime digits | changes; lesson avoids a number | Mersenne prime search | n/a — deliberately not stated |
+
+## Memory (psychology)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Miller, "seven plus or minus two" | 1956 | Psychological Review | certain |
+| Cowan's revised capacity | ~4 chunks | Cowan 2001 | standard figure |
+| Ebbinghaus forgetting curve | 1885 | standard literature | certain |
+| Loftus and Palmer, eyewitness wording | 1974 | standard literature | certain |
+| HM (Henry Molaison) surgery | 1953 | standard literature | certain |
+
+## Inflation (economics)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Volcker monthly average peak | 19.1%, June 1981 | FRED FEDFUNDS | certain |
+| Volcker daily effective peak | 22.36%, 22 July 1981 | Federal Reserve | certain |
+| 30-year mortgage peak | 18.63%, October 1981 | Freddie Mac PMMS | certain |
+| Unemployment peak | 10.8%, Nov–Dec 1982 | BLS | certain |
+| CPI peak | 14.8%, March 1980 | BLS | certain |
+| Weimar hyperinflation | 1923 | standard history | certain |
+
+The earlier draft's "around 19 percent, mortgage rates above 18" was right but
+loose. It now gives the three peaks with their dates and distinguishes the
+monthly average from the daily rate, which are different numbers.
+
+## Antibiotics (medicine)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Fleming observes penicillin mould | 1928 | standard history | certain |
+| Florey and Chain purify it | 1939–1941 | standard history | certain |
+| Streptomycin trial, MRC | 1948 | BMJ 1948; Wikipedia | certain |
+| Streptomycin "first randomised trial" | **hedged** | see below | unsure |
+| NDM-1 reported | 2010 | Lancet Infectious Diseases | certain |
+
+The "first randomised controlled trial" label is a convention. Earlier trials
+used random allocation (for example, some 1930s trials and the 1946 whooping
+cough trial), and the 1948 streptomycin trial is remembered for its size,
+allocation concealment and blinded assessment. The lesson now says it is "often
+described as" the first and explains why the label is a convention.
+
+## Geology (earth science)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Wegener, continental drift | 1912/1915 | standard history | certain |
+| Hess, seafloor spreading | 1960/1962 | standard history | certain |
+| Vine–Matthews magnetic stripes | 1963 | standard literature | certain |
+| Plate speed | cm/year | USGS | standard figure |
+| San Andreas slip rate | ~3–5 cm/year | USGS | standard figure |
+
+## Stars (astronomy)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Betelgeuse distance | ~550 light-years | Gaia-derived values | unsure — published values range 400–650 ly; lesson uses "about" |
+| Betelgeuse radius | ~700 times the Sun | interferometry (Ohnaka et al.) | standard figure |
+| Supernova 1987A | 1987, Large Magellanic Cloud | standard literature | certain |
+| Core temperature of the Sun | ~15 million K | standard solar model | standard figure |
+| Proton–proton chain net energy | 26.7 MeV | standard nuclear physics | certain |
+
+## Not yet verified
+
+These lessons were written before this file existed and have not been read
+against a source in this pass. They are listed so the gap is visible:
+
+- Zeno's paradoxes, the problem of induction, Gödel's theorems, fugue, habeas
+  corpus, the Silk Road, the Rosetta Stone, plate tectonics, the double-slit
+  experiment (only the first five exist at the time of writing; the rest are
+  planned).

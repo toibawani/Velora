@@ -1,5 +1,5 @@
 {
-  "note": "Legacy lessons written before the 1,200-word floor. Remove an entry when the lesson is rewritten.",
+  "note": "Lessons that do not meet the bar in scripts/contentBar.js. Remove an entry when the lesson is rewritten.",
   "lessons": [
     "biology/cell-division",
     "biology/cell-signaling",
@@ -41,6 +41,7 @@
     "chemistry/solutions",
     "chemistry/spectroscopy",
     "chemistry/thermodynamics",
+    "geography/caves",
     "geography/glaciers",
     "geography/monsoons",
     "geography/mountains",
@@ -49,10 +50,12 @@
     "geography/tides",
     "geography/urban-geography",
     "history/ancient-civilizations",
+    "history/mauryan-empire",
     "history/medieval-era",
     "history/modern-era",
     "literature/ghazal",
     "literature/magical-realism",
+    "literature/metaphor",
     "literature/novel",
     "literature/shakespeare",
     "literature/short-story",
@@ -66,6 +69,7 @@
     "philosophy/philosophy-of-science",
     "philosophy/political-philosophy",
     "philosophy/stoicism",
+    "philosophy/time",
     "physics/astrobiology",
     "physics/astrophysics",
     "physics/atomic-physics",
@@ -128,6 +132,7 @@
     "political-science/electoral-systems",
     "political-science/federalism",
     "political-science/feminism",
+    "political-science/sovereignty",
     "political-science/state"
   ]
 }

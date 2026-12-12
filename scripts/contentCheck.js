@@ -31,7 +31,8 @@ const ts = require('typescript');
 
 const ROOT = path.resolve(__dirname, '..');
 const BASELINE = path.join(__dirname, 'content-baseline.json');
-const WORD_FLOOR = 1200;
+const { LESSON_BAR, meetsBar } = require('./contentBar');
+const WORD_FLOOR = LESSON_BAR.words;
 
 const BANNED = [
   'delve',
@@ -200,9 +201,17 @@ function main() {
       if (!defined.has(term)) errors.push(`${where}: {{${term}}} has no definition`);
     });
 
-    const words = countWords(text);
-    if (words < WORD_FLOOR && !baseline.has(where)) {
-      errors.push(`${where}: ${words} words (floor ${WORD_FLOOR}) — ${module}`);
+    // The full bar, shared with the inventory, so "done" cannot mean two things.
+    const row = {
+      words: countWords(text),
+      sources: (topic.sources || []).filter((source) => source && /^https?:\/\//.test(source.url || '')).length,
+      links: (text.match(/\[\[|\{\{/g) || []).length,
+      sections: topic.sections.length,
+    };
+    if (!meetsBar(row) && !baseline.has(where)) {
+      errors.push(
+        `${where}: below the bar (${row.words} words, ${row.sources} sources, ${row.links} links, ${row.sections} sections) — ${module}`
+      );
     }
   });
 
