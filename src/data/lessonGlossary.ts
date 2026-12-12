@@ -827,6 +827,71 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A piece broken off from a whole. Modernist works often leave fragments visible instead of smoothing them into a continuous surface.',
   },
+  {
+    term: 'princely state',
+    definition:
+      'A state in British India ruled by an Indian prince under British paramountcy. At independence in 1947, each had to choose to join India or Pakistan.',
+  },
+  {
+    term: 'accession',
+    definition:
+      'The act by which a princely state joined India or Pakistan. It was made through an Instrument of Accession.',
+  },
+  {
+    term: 'Line of Control',
+    definition:
+      'The military control line in Kashmir that serves as the de facto border between Indian- and Pakistani-administered areas. It is not an internationally recognised border.',
+  },
+  {
+    term: 'insurgency',
+    definition:
+      'An armed rebellion against an established authority. The word is neutral as to cause or legitimacy.',
+  },
+  {
+    term: 'autonomy',
+    definition:
+      'The right of a region to govern itself in some matters while remaining part of a larger state.',
+  },
+  {
+    term: 'self-determination',
+    definition:
+      'The principle that a people may choose its own political status. It is a right in international law and its application is disputed.',
+  },
+  {
+    term: 'plebiscite',
+    definition:
+      'A direct vote by the people on a political question. In the Kashmir dispute, both sides agreed to a plebiscite in 1948, and it has never been held.',
+  },
+  {
+    term: 'partition',
+    definition:
+      'The division of British India into India and Pakistan in 1947, which created two dominions and displaced millions of people.',
+  },
+  {
+    term: 'ceasefire',
+    definition:
+      'An agreement to stop fighting. A ceasefire line is not a peace treaty; it freezes positions without settling claims.',
+  },
+  {
+    term: 'Instrument of Accession',
+    definition:
+      'The legal document by which a princely state joined India or Pakistan in 1947. The Kashmir document is contested in its terms.',
+  },
+  {
+    term: 'Article 370',
+    definition:
+      'A provision of the Indian Constitution that gave Jammu and Kashmir special autonomy from 1949 to 2019. It was revoked in August 2019.',
+  },
+  {
+    term: 'Simla Agreement',
+    definition:
+      'The 1972 agreement between India and Pakistan after the 1971 war, which converted the ceasefire line into the Line of Control and committed both to resolve disputes bilaterally.',
+  },
+  {
+    term: 'UN Security Council',
+    definition:
+      'The organ of the United Nations that can authorise force and make binding decisions. It passed resolutions on Kashmir in 1948 and 1949.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
