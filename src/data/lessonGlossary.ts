@@ -2127,6 +2127,96 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The process by which a charismatic movement becomes an institution. Weber described it as the fate of all charismatic authority.',
   },
+  {
+    term: 'sociology',
+    definition:
+      'The study of society, social institutions and social relationships. It examines how individuals interact and how societies change.',
+  },
+  {
+    term: 'social structure',
+    definition:
+      'The organised pattern of social relationships and institutions that shape society. It includes class, family and education.',
+  },
+  {
+    term: 'socialisation',
+    definition:
+      'The process by which individuals learn the norms, values and behaviours of their society. It begins in childhood and continues throughout life.',
+  },
+  {
+    term: 'social stratification',
+    definition:
+      'The hierarchical arrangement of individuals in society based on wealth, power and status. It is a universal feature of complex societies.',
+  },
+  {
+    term: 'social mobility',
+    definition:
+      'The movement of individuals or groups between social positions. It can be upward or downward.',
+  },
+  {
+    term: 'class',
+    definition:
+      'A group of people with similar economic and social status. Marx defined class by relationship to the means of production.',
+  },
+  {
+    term: 'social capital',
+    definition:
+      'The networks, norms and trust that facilitate cooperation within and between groups. It is essential for social cohesion.',
+  },
+  {
+    term: 'anomie',
+    definition:
+      'A state of normlessness or social instability. Durkheim used it to explain suicide and social disorder.',
+  },
+  {
+    term: 'bureaucracy',
+    definition:
+      'A formal organisation with hierarchical authority, rules and procedures. Weber analysed it as the dominant form of modern organisation.',
+  },
+  {
+    term: 'rationalisation',
+    definition:
+      'The process by which traditional and magical thinking is replaced by reason and calculation. Weber saw it as the defining feature of modernity.',
+  },
+  {
+    term: 'disenchantment',
+    definition:
+      'Weber\'s term for the loss of meaning and mystery in the modern world, replaced by rational calculation.',
+  },
+  {
+    term: 'alienation',
+    definition:
+      'Marx\'s term for the estrangement of workers from their labour, products and fellow humans under capitalism.',
+  },
+  {
+    term: 'social movement',
+    definition:
+      'A collective effort to promote or resist social change. It involves organised action outside formal institutions.',
+  },
+  {
+    term: 'deviance',
+    definition:
+      'Behaviour that violates social norms. It is defined by society, not by the act itself.',
+  },
+  {
+    term: 'stigma',
+    definition:
+      'A mark of disgrace associated with a particular circumstance or person. Goffman studied how stigma affects identity.',
+  },
+  {
+    term: 'intersectionality',
+    definition:
+      'The idea that social categories like race, gender and class overlap and create unique experiences of oppression or privilege.',
+  },
+  {
+    term: 'reflexivity',
+    definition:
+      'The ability of individuals to reflect on and change their social circumstances. It is central to modern social theory.',
+  },
+  {
+    term: 'social determinism',
+    definition:
+      'The view that individual behaviour is shaped by social forces rather than free will. It is a foundational assumption of sociology.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
