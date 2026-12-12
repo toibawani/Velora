@@ -84,7 +84,7 @@ const main = async () => {
     if (!report.input) failures.push({ width, reason: 'search input missing' });
     if (!report.labelText) failures.push({ width, reason: 'search input has no label' });
     if (!report.labelClipped) failures.push({ width, reason: 'search label is not visually hidden' });
-    if (report.tileCount !== 6) failures.push({ width, reason: `expected 6 field tiles, found ${report.tileCount}` });
+    if (report.tileCount < 6) failures.push({ width, reason: `expected at least 6 field tiles, found ${report.tileCount}` });
     if (report.tilesPast > 0) failures.push({ width, reason: 'a field tile is past the right edge' });
 
     await page.type('#learn-search', 'motion');

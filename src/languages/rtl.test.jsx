@@ -4,8 +4,8 @@ import { findLanguage } from './registry';
 test('persian is rtl', () => {
   const lang = findLanguage('persian');
   expect(lang.dir).toBe('rtl');
-  const { container } = render(<div dir={lang.dir}>{lang.nativeName}</div>);
-  expect(container.firstChild).toHaveAttribute('dir', 'rtl');
+  render(<div data-testid="rtl-check" dir={lang.dir}>{lang.nativeName}</div>);
+  expect(screen.getByTestId('rtl-check')).toHaveAttribute('dir', 'rtl');
 });
 
 test('french is ltr', () => {
