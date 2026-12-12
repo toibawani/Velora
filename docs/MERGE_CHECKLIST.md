@@ -98,6 +98,7 @@ The app is served under `/Velora`. Three settings look alike but take different 
 
 - `MINDS_ALLOWED_ORIGIN` — the Pages origin, e.g. `https://toibawani.github.io`. CORS allowlist entry.
 - `MINDS_CHAT_ENABLED` — set to `false` to disable Minds chat (returns 503). Defaults to enabled when unset.
+- `LANG_BOT_ENABLED` — set to `false` to disable the Persian language tutor bot. Defaults to enabled when unset.
 - `REACT_APP_SUPABASE_URL`, `REACT_APP_SUPABASE_ANON_KEY` — client Supabase.
 - `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` — server-side.
 - Server-only Minds config: `MINDS_MODEL`, `MINDS_MAX_TOKENS`, `MINDS_SUMMARY_TOKENS`, `MINDS_BASE_URL`, `MINDS_DAILY_CAP`, `MINDS_HOURLY_CAP`, `ANTHROPIC_MODEL`, `ANTHROPIC_API_KEY`, `MINDS_CHAT_ENABLED`, `MINDS_ALLOWED_ORIGIN`.
