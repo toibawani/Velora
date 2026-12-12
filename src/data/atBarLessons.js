@@ -8,6 +8,7 @@ export const LESSONS_AT_BAR = [
   "hydrocarbons",
   "infinity",
   "justice",
+  "modernism",
   "rights",
   "superposition",
   "topology",

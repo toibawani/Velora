@@ -423,11 +423,6 @@ const TERMS: LessonGlossaryEntry[] = [
       'A way of writing thought as it passes, with its jumps and unfinished sentences, rather than as a tidy report of what a character decided.',
   },
   {
-    term: 'free indirect',
-    definition:
-      'Narration that reports a character\'s thought in the character\'s idiom without quotation marks, blurring the line between narrator and character.',
-  },
-  {
     term: 'homeomorphic',
     definition:
       'Describes two shapes that can be deformed into each other by stretching and bending, without cutting or gluing. A cup and a doughnut are homeomorphic.',
@@ -786,6 +781,51 @@ const TERMS: LessonGlossaryEntry[] = [
     term: 'gene',
     definition:
       'A length of DNA that carries the instructions for making a product, usually a protein, or for a trait. Genes are the units of heredity.',
+  },
+  {
+    term: 'free indirect discourse',
+    definition:
+      'A narrative mode in which a character\'s thoughts are reported in the character\'s own idiom, without quotation marks, so narrator and character blur.',
+  },
+  {
+    term: 'unreliable narrator',
+    definition:
+      'A narrator whose account the reader is meant to question. The device lets a story undermine itself.',
+  },
+  {
+    term: 'imagism',
+    definition:
+      'A modernist poetry movement that wanted precision, brevity and a clear image. Ezra Pound and Hilda Doolittle were central to it.',
+  },
+  {
+    term: 'surrealism',
+    definition:
+      'A movement that sought to release the unconscious mind, using dream logic and unexpected juxtapositions. It began in France in the 1920s.',
+  },
+  {
+    term: 'Vorticism',
+    definition:
+      'A short-lived British movement around 1914 that wanted energy, machines and the modern city. Wyndham Lewis and Ezra Pound were its leaders.',
+  },
+  {
+    term: 'omniscient narrator',
+    definition:
+      'A narrator who knows everything about the characters and the story, including their thoughts and the future. It was the default voice of the nineteenth-century novel.',
+  },
+  {
+    term: 'collage',
+    definition:
+      'A work made by assembling fragments of other works or materials. In literature it means a text built from quotations and echoes.',
+  },
+  {
+    term: 'epiphany',
+    definition:
+      'A sudden moment of revelation or clarity. Joyce used the word for the instant when the ordinary becomes luminous.',
+  },
+  {
+    term: 'fragment',
+    definition:
+      'A piece broken off from a whole. Modernist works often leave fragments visible instead of smoothing them into a continuous surface.',
   },
 ];
 
