@@ -5,14 +5,22 @@ import { ArrowLeft, ArrowRight, NotePencil, X } from '@phosphor-icons/react';
 import PageHeader from '../components/PageHeader';
 import { findDiscipline, findField, findTopic, writtenTopics } from '../data/learnTree';
 import { getTopic } from '../data/curriculum';
+import { parseInlineTerms } from '../components/GlossaryTerm';
 import { recordStudySession } from '../utils/analyticsStorage';
 import { recordProgressEvent } from '../backend/sync';
 import { recordServerSession } from '../backend/accountSync';
 import { saveLastLesson } from '../utils/resumePath';
 import { addNote, getNotesForTopic, removeNote } from '../utils/topicNotes';
 
-/** Body text may mark a glossary term as {{term}}; read it as the word. */
-const plain = (value) => String(value || '').replace(/\{\{([^}]+)\}\}/g, '$1');
+/**
+ * Body text marks a glossary term as [[term]] or [[shown|id]] (and the older
+ * {{term}}). Reading it as words is what makes the word count honest and what
+ * feeds the aside; the paragraph itself is rendered by parseInlineTerms.
+ */
+const plain = (value) =>
+  String(value || '')
+    .replace(/\[\[([^\]|]+?)(?:\|([^\]]+?))?\]\]/g, (whole, first, second) => second || first)
+    .replace(/\{\{([^}|]+)(?:\|([^}]*))?\}\}/g, (whole, term, shown) => shown || term);
 
 function NotesPanel({ topicId, topicTitle, onClose }) {
   const [notes, setNotes] = useState(() => getNotesForTopic(topicId));
@@ -199,13 +207,18 @@ export default function LessonPage() {
 
         <div className="ui-lesson-grid">
           <div className="ui-lesson-body">
-            {lesson.story ? <p className="ui-lesson-lead">{plain(lesson.story)}</p> : null}
-            {lesson.sections.map((section) => (
-              <section key={section.heading}>
-                <h2>{section.heading}</h2>
-                <p>{plain(section.body)}</p>
-              </section>
-            ))}
+            {lesson.story ? <p className="ui-lesson-lead">{parseInlineTerms(lesson.story)}</p> : null}
+            {lesson.sections.map((section) => {
+              // A fresh set per section, so the first use in each section is the
+              // one that carries the dotted underline.
+              const seen = new Set();
+              return (
+                <section key={section.heading}>
+                  <h2>{section.heading}</h2>
+                  <p>{parseInlineTerms(section.body, seen)}</p>
+                </section>
+              );
+            })}
 
             <div ref={sentinel} />
           </div>
@@ -214,7 +227,7 @@ export default function LessonPage() {
             {lesson.uncertainty ? (
               <section className="ui-lesson-note">
                 <h2>What is not settled</h2>
-                <p>{plain(lesson.uncertainty)}</p>
+                <p>{parseInlineTerms(lesson.uncertainty)}</p>
               </section>
             ) : null}
 

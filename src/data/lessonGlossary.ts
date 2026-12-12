@@ -1,0 +1,694 @@
+/**
+ * The glossary for lessons written in the [[term]] markup.
+ *
+ * One definition per word, held here once and reused by every lesson that
+ * mentions it. The popover shows this text; nothing is generated at render
+ * time and nothing is fetched.
+ *
+ * Rules for an entry:
+ *  - one or two plain sentences, no circular definitions;
+ *  - no word inside the definition that a sharp fifteen-year-old would need
+ *    another popover for;
+ *  - a small etymology or example when it helps the word stick;
+ *  - terms carry no apostrophes, because the inline parser does not allow them.
+ *
+ * The five subject glossaries next to this file (black holes, philosophy,
+ * history, computer science, humanities) are older and are read first, so a
+ * word they already define keeps that meaning here.
+ */
+
+export interface LessonGlossaryEntry {
+  term: string;
+  definition: string;
+  see?: string;
+}
+
+const TERMS: LessonGlossaryEntry[] = [
+  // --- Chemistry: bonds, shapes, energy ---
+  {
+    term: 'hydrocarbon',
+    definition:
+      'A molecule built only from carbon and hydrogen. Petrol, candle wax and the methane in a cooker are all hydrocarbons, which is why the word covers both a gas and a solid.',
+  },
+  {
+    term: 'alkane',
+    definition:
+      'A hydrocarbon whose carbons are joined by single bonds only. The name ends in -ane, and the ending is the memory hook: one bond, one line, no spare electrons hanging around.',
+  },
+  {
+    term: 'alkene',
+    definition:
+      'A hydrocarbon with at least one carbon-carbon double bond. The -ene ending marks that double bond, which is also the part of the molecule that reacts.',
+  },
+  {
+    term: 'alkyne',
+    definition:
+      'A hydrocarbon with at least one carbon-carbon triple bond. The -yne ending marks the triple bond. Ethyne, the fuel in an oxyacetylene torch, is the smallest one.',
+  },
+  {
+    term: 'saturated',
+    definition:
+      'Carrying the maximum number of hydrogen atoms a carbon skeleton can hold, with no double or triple bonds. Saturated fats are named for the same idea: the chain is full.',
+  },
+  {
+    term: 'isomer',
+    definition:
+      'One of two or more molecules with the same formula but a different arrangement of atoms. Butane and isobutane both have four carbons and ten hydrogens, and they boil at different temperatures.',
+  },
+  {
+    term: 'delocalised',
+    definition:
+      'Spread over several atoms instead of sitting between two. The electrons in benzene are delocalised round the ring, which is why all six carbon-carbon bonds are the same length.',
+  },
+  {
+    term: 'aromatic',
+    definition:
+      'A ring of atoms with delocalised electrons that makes the molecule unusually stable. The word does not mean it smells; benzene is aromatic in this sense and its vapour is dangerous to breathe.',
+  },
+  {
+    term: 'cracking',
+    definition:
+      'Breaking large hydrocarbon molecules into smaller ones by heat, usually with a catalyst. Refineries crack heavy oil into petrol and the small molecules that make plastics.',
+  },
+  {
+    term: 'catalyst',
+    definition:
+      'A substance that speeds a reaction without being used up by it. A catalyst lowers the energy barrier but does not change where the reaction ends up.',
+  },
+  {
+    term: 'resonance',
+    definition:
+      'The way a molecule with several valid electron arrangements behaves as if it were the average of them. Benzene is not flipping between two structures; it is one structure that neither drawing shows exactly.',
+  },
+
+  // --- Earth science and astronomy ---
+  {
+    term: 'plate tectonics',
+    definition:
+      'The theory that Earth\u2019s outer shell is broken into slabs that move a few centimetres a year. Earthquakes, volcanoes, mountain ranges and the drift of continents are all consequences of that motion.',
+  },
+  {
+    term: 'subduction',
+    definition:
+      'The sinking of one tectonic plate beneath another. The sinking plate carries water down with it, which lowers the melting point of the rock above and produces the volcanoes that ring the Pacific.',
+  },
+  {
+    term: 'isotope',
+    definition:
+      'A form of an element with the same number of protons but a different number of neutrons. Carbon-14 has two more neutrons than the common carbon-12, which makes it unstable and useful for dating.',
+  },
+  {
+    term: 'half-life',
+    definition:
+      'The time it takes for half the atoms in a sample to decay. After one half-life half remain, after two a quarter, and the fraction never quite reaches zero.',
+  },
+  {
+    term: 'radiation',
+    definition:
+      'Energy travelling through space, either as waves or as fast particles. Visible light, X-rays and the warmth from a fire are all radiation; the word does not by itself mean dangerous.',
+  },
+  {
+    term: 'nebula',
+    definition:
+      'A cloud of gas and dust in space. Some nebulae are the leftovers of dead stars, and some are the cold clouds where new stars form.',
+  },
+  {
+    term: 'fusion',
+    definition:
+      'Joining two light nuclei into a heavier one, which releases energy. The Sun runs on hydrogen fusing into helium, and it is hard to copy on Earth because the nuclei repel each other.',
+  },
+  {
+    term: 'redshift',
+    definition:
+      'The stretching of light towards longer, redder wavelengths when the source moves away. The further a galaxy is, the more its light is shifted, which is the main evidence that the universe expands.',
+  },
+  {
+    term: 'exoplanet',
+    definition:
+      'A planet orbiting a star other than the Sun. The first confirmed one was found in 1992, and thousands are known now, most of them detected by the small dimming they cause when they cross their star.',
+  },
+
+  // --- Biology and medicine ---
+  {
+    term: 'enzyme',
+    definition:
+      'A protein that speeds up a reaction in a living cell. Enzymes are shaped to fit one molecule, which is why a change in temperature or acidity can stop them working.',
+  },
+  {
+    term: 'antibiotic',
+    definition:
+      'A drug that kills bacteria or stops them growing. It does not work on viruses, which is why a cold does not need one.',
+  },
+  {
+    term: 'resistance',
+    definition:
+      'The ability of a microbe to survive a drug that used to kill it. Resistance spreads because the survivors reproduce and pass on the trait.',
+  },
+  {
+    term: 'synapse',
+    definition:
+      'The junction where one nerve cell passes a signal to another. The gap is about twenty nanometres wide, and the signal crosses it as a chemical.',
+  },
+  {
+    term: 'hippocampus',
+    definition:
+      'A curved structure deep in the brain that is needed to form new memories of events. Its name is Latin for seahorse, from its shape.',
+  },
+  {
+    term: 'placebo',
+    definition:
+      'A treatment with no active ingredient, given so that its effect can be compared with a real one. People often improve on a placebo, which is why a drug trial needs a comparison group.',
+  },
+  {
+    term: 'randomised trial',
+    definition:
+      'A study that assigns people to treatments by chance. Random assignment is what stops the healthier or wealthier group from ending up with the treatment and flattering it.',
+  },
+
+  // --- Mathematics and computing ---
+  {
+    term: 'prime',
+    definition:
+      'A whole number greater than one that can be divided exactly only by one and itself. Two, three, five and seven are prime; nine is not, because three divides it.',
+  },
+  {
+    term: 'proof',
+    definition:
+      'A chain of steps that shows a statement must be true, starting from definitions and accepted rules. A proof is not a test of many examples; it covers every case at once.',
+  },
+  {
+    term: 'algorithm',
+    definition:
+      'A fixed list of steps that turns an input into an answer. A recipe is an algorithm, and so is the method a computer uses to sort a list.',
+  },
+  {
+    term: 'complexity',
+    definition:
+      'How the work an algorithm does grows as its input grows. An algorithm whose work doubles when the input doubles is fast enough for huge inputs; one whose work squares is not.',
+  },
+  {
+    term: 'encryption',
+    definition:
+      'Scrambling a message so that only someone with the key can read it. The scrambling can be public; the key is the secret.',
+  },
+  {
+    term: 'cache',
+    definition:
+      'A small, fast store that keeps copies of data likely to be needed again. Reading from a cache avoids the slow trip to the main memory or the network.',
+  },
+
+  // --- Economics and politics ---
+  {
+    term: 'inflation',
+    definition:
+      'A sustained rise in the general level of prices, so that each unit of money buys less. A one-off price rise is not inflation; the word means the ongoing rate.',
+  },
+  {
+    term: 'interest rate',
+    definition:
+      'The price of borrowing money, expressed as a percentage per year. Central banks raise it to cool spending and lower it to encourage it.',
+  },
+  {
+    term: 'supply and demand',
+    definition:
+      'The way price settles where the amount people want to buy meets the amount others want to sell. If demand rises and supply cannot follow, the price rises.',
+  },
+
+  // --- History and religion ---
+  {
+    term: 'stratigraphy',
+    definition:
+      'Reading layers of soil or rock in the order they were laid down. Lower layers are usually older, and a find that cuts through several layers is usually later than all of them.',
+  },
+  {
+    term: 'radiocarbon dating',
+    definition:
+      'Dating organic material by how much of its radioactive carbon has decayed. It works on bone, wood and charcoal up to about fifty thousand years old, and it cannot date stone.',
+  },
+
+  // --- Literature, art and language ---
+  {
+    term: 'blank verse',
+    definition:
+      'Unrhymed lines of ten syllables with five beats. Shakespeare wrote most of his plays in it because it is close to speech but can carry an argument.',
+  },
+  {
+    term: 'iambic pentameter',
+    definition:
+      'A line of five pairs of syllables with the beat on the second of each pair: da-DUM da-DUM da-DUM da-DUM da-DUM. English falls into that rhythm easily, which is why it dominated poetry for centuries.',
+  },
+  {
+    term: 'presentism',
+    definition:
+      'The view that only the present moment exists, so the past is gone and the future is not yet real. It matches ordinary speech and struggles to explain how statements about the past can be true.',
+  },
+  {
+    term: 'block universe',
+    definition:
+      'The view that past, present and future all exist, and the present is simply where an observer sits. It follows naturally from relativity, where there is no single universal now.',
+  },
+  {
+    term: 'causality',
+    definition:
+      'The rule that a cause comes before its effect. Relativity preserves it inside a light cone: nothing can affect an event from outside the region that light could have reached.',
+  },
+  {
+    term: 'light cone',
+    definition:
+      'The region of spacetime that light could reach from an event, or arrive from. Events outside it cannot affect the event, which is why cause and effect keep their order even when time is relative.',
+  },
+  {
+    term: 'limestone',
+    definition:
+      'A rock made mainly of calcium carbonate, usually from the shells and skeletons of sea creatures. It dissolves in weak acid, which is why most large caves form in it.',
+  },
+  {
+    term: 'karst',
+    definition:
+      'A landscape shaped by dissolving rock, with sinkholes, springs and caves instead of surface streams. The name comes from a plateau in Slovenia where the features were first described.',
+  },
+  {
+    term: 'speleothem',
+    definition:
+      'Any mineral formation that grows in a cave, such as a stalactite hanging from the roof or a stalagmite rising from the floor. The word comes from the Greek for cave.',
+  },
+  {
+    term: 'metaphor',
+    definition:
+      'A comparison that says one thing is another, so the qualities of the second are carried onto the first. Unlike a simile it does not use like or as, which makes it harder to argue with.',
+  },
+  {
+    term: 'simile',
+    definition:
+      'A comparison that keeps its distance with like or as: her voice was like gravel. A metaphor closes that distance and says the thing is the other thing.',
+  },
+  {
+    term: 'conceptual metaphor',
+    definition:
+      'A metaphor so common that it structures ordinary thought rather than decorating it. Lakoff and Johnson argued that arguments are wars and time is money are examples, not figures of speech.',
+  },
+  {
+    term: 'dhamma',
+    definition:
+      'The Prakrit word Ashoka used for his public policy: duty, law or teaching. It listed practices such as tolerance and care for animals, and he never defined it as one doctrine.',
+  },
+  {
+    term: 'edict',
+    definition:
+      "A public order issued by a ruler. Ashoka's edicts were carved on rock faces and pillars so they would be met in the landscape rather than kept in an archive.",
+  },
+  {
+    term: 'brahmi',
+    definition:
+      "The script used for most of Ashoka's edicts, and the ancestor of many writing systems in South and Southeast Asia. It was deciphered in the 1830s, largely from the edicts themselves.",
+  },
+  {
+    term: 'limit',
+    definition:
+      'The value a sequence or sum approaches as you go further. A limit is defined by a guarantee about closeness, never by reaching the value in a final step.',
+  },
+  {
+    term: 'infinitesimals',
+    definition:
+      'Quantities imagined as smaller than any positive number but not zero. Newton and Leibniz used them, Berkeley mocked them, and the epsilon definition replaced them.',
+  },
+  {
+    term: 'cardinality',
+    definition:
+      'The size of a set, counted by matching its members one-to-one with another set rather than by counting. Infinite sets can have different cardinalities.',
+  },
+  {
+    term: 'continuum hypothesis',
+    definition:
+      'Cantor\'s claim that there is no size of infinity between the counting numbers and the real numbers. It is independent of the standard axioms, so it can be neither proved nor disproved from them.',
+  },
+  {
+    term: 'interference',
+    definition:
+      'What happens when two waves meet: their displacements add, producing stronger or weaker result depending on the phase difference. It is the evidence for wave behaviour.',
+  },
+  {
+    term: 'momentum',
+    definition:
+      'Mass times velocity for a slow object. In quantum mechanics it is tied to wavelength, which is why a spread in wavelength is a spread in momentum.',
+  },
+  {
+    term: 'wavefunction',
+    definition:
+      'The mathematical object in quantum mechanics that encodes a system\'s state. Its squared size gives the probability of each possible measurement result.',
+  },
+  {
+    term: 'superposition',
+    definition:
+      'A quantum state written as a sum of alternatives, which can produce interference between them. It is not the claim that a particle is secretly in one place.',
+  },
+  {
+    term: 'coherence',
+    definition:
+      'A stable, unrecorded phase relation between alternatives. Interference needs coherence, and losing it to the environment is decoherence.',
+  },
+  {
+    term: 'decoherence',
+    definition:
+      'The leaking of quantum phase information into the environment, which destroys interference. It explains why everyday objects do not show superposition.',
+  },
+  {
+    term: 'capsid',
+    definition:
+      'The protein shell that surrounds a virus\'s genetic material. It is built from many copies of a few proteins, which is why viruses need so few genes.',
+  },
+  {
+    term: 'retrovirus',
+    definition:
+      'A virus that copies its RNA into DNA and inserts that DNA into the host cell\'s genome. HIV is the standard example, and the insertion is why it is hard to clear.',
+  },
+  {
+    term: 'oral-formulaic',
+    definition:
+      'A way of composing long poems in performance from repeated phrases and scenes, rather than memorising a fixed text. Parry and Lord described it in living traditions.',
+  },
+  {
+    term: 'dactylic hexameter',
+    definition:
+      'The metre of Greek and Latin epic: six feet per line, each a long syllable followed by two short ones or their equivalent. It suits Greek and is hard to copy in English.',
+  },
+  {
+    term: 'in medias res',
+    definition:
+      'Latin for into the middle of things. An epic that starts in the middle of the action and explains the earlier history later.',
+  },
+  {
+    term: 'epithet',
+    definition:
+      'A fixed descriptive phrase attached to a person or thing, such as swift-footed Achilles. In oral poetry it fills the metre and marks identity.',
+  },
+  {
+    term: 'coercion',
+    definition:
+      'Getting someone to act by threat or force rather than by argument or exchange. Anarchists object less to coercion itself than to concentrating it where it cannot be checked.',
+  },
+  {
+    term: 'mutual aid',
+    definition:
+      'Cooperation for shared benefit, offered as an alternative to competition and to charity. Kropotkin argued that it is common in nature and in human societies.',
+  },
+  {
+    term: 'due process',
+    definition:
+      'The set of procedures a state must follow before it may take life, liberty or property: notice, a hearing, an impartial decision-maker, and a route of appeal.',
+  },
+  {
+    term: 'habeas corpus',
+    definition:
+      'Latin for you shall have the body. A court order requiring a jailer to produce a prisoner and show lawful cause for the detention, so that the detention can be tested rather than assumed.',
+  },
+  {
+    term: 'symbolism',
+    definition:
+      'An image or action that carries meaning beyond itself without a fixed key. Symbolism is looser than allegory, whose correspondences are meant to be systematic.',
+  },
+  {
+    term: 'veil of ignorance',
+    definition:
+      'A device for choosing fair rules: decide before you know which position in society you will occupy, so you cannot rig the rules in your own favour.',
+  },
+  {
+    term: 'allele',
+    definition:
+      'One of the alternative versions of a gene at the same position on a chromosome. An organism inherits one from each parent, and the pair can be the same or different.',
+  },
+  {
+    term: 'stream of consciousness',
+    definition:
+      'A way of writing thought as it passes, with its jumps and unfinished sentences, rather than as a tidy report of what a character decided.',
+  },
+  {
+    term: 'free indirect',
+    definition:
+      'Narration that reports a character\'s thought in the character\'s idiom without quotation marks, blurring the line between narrator and character.',
+  },
+  {
+    term: 'homeomorphic',
+    definition:
+      'Describes two shapes that can be deformed into each other by stretching and bending, without cutting or gluing. A cup and a doughnut are homeomorphic.',
+  },
+  {
+    term: 'euler characteristic',
+    definition:
+      'The number of vertices minus edges plus faces of a map on a surface. It stays the same under deformation and distinguishes a sphere from a torus.',
+  },
+  {
+    term: 'non-proliferation',
+    definition:
+      'The policy of stopping the spread of nuclear weapons to more states, embodied in the 1968 treaty and in inspections rather than in goodwill.',
+  },
+  {
+    term: 'IAEA',
+    definition:
+      'The International Atomic Energy Agency, which inspects nuclear programmes and reports safeguards violations to the United Nations Security Council.',
+  },
+  {
+    term: 'chromosome',
+    definition:
+      'A long molecule of DNA packaged with proteins. Humans have 23 pairs, and each parent contributes one chromosome of each pair to a child.',
+  },
+  {
+    term: 'original position',
+    definition:
+      "Rawls's name for the imagined standpoint in which people choose the rules of their society without knowing what place they will occupy in it.",
+  },
+  {
+    term: 'continuum',
+    definition:
+      'A continuous whole with no gaps, such as a line or a stretch of time. Whether the physical world is a continuum is an open question.',
+  },
+  {
+    term: 'sequence',
+    definition:
+      'An ordered list of numbers, usually indexed by the counting numbers. A sequence can have a limit even when it never reaches it.',
+  },
+  {
+    term: 'convergent series',
+    definition:
+      'A sum of infinitely many terms whose partial sums approach a finite limit. The series 1 + 1/2 + 1/4 + ... converges to 2; the harmonic series does not converge.',
+  },
+  {
+    term: 'derivative',
+    definition:
+      'The instantaneous rate of change of a function, defined as the limit of average rates over shorter intervals. Speed is the derivative of position.',
+  },
+  {
+    term: 'bijection',
+    definition:
+      'A pairing that matches every member of one set with exactly one member of another, with none left over. It is how sizes of infinite sets are compared.',
+  },
+  {
+    term: 'diagonal argument',
+    definition:
+      'Cantor\'s proof that the real numbers cannot be listed: build a number that differs from every listed number in at least one digit, so the list is always incomplete.',
+  },
+  {
+    term: 'electron',
+    definition:
+      'The lightest charged particle, found in every atom. Its wave behaviour is what makes electron microscopes able to resolve atoms.',
+  },
+  {
+    term: 'photon',
+    definition:
+      'A single quantum of light. A photon has no mass and travels at the speed of light, and its energy is set by its frequency.',
+  },
+  {
+    term: 'probability amplitude',
+    definition:
+      'A complex number attached to each possible path or outcome. Amplitudes add before they are squared into probabilities, which is why they can cancel.',
+  },
+  {
+    term: 'which-path information',
+    definition:
+      'Any record, in a detector or in the environment, that reveals which of two routes a particle took. If the record exists, interference disappears.',
+  },
+  {
+    term: 'ribosome',
+    definition:
+      'The machine that builds proteins from an RNA message. A virus has none of its own, which is why it must borrow the host cell\'s.',
+  },
+  {
+    term: 'genome',
+    definition:
+      'The complete set of genetic material in an organism or virus. A human genome has about three billion base pairs; a small virus has a few thousand.',
+  },
+  {
+    term: 'antibody',
+    definition:
+      'A protein made by the immune system that binds to a specific target and blocks or marks it. Vaccines work by producing antibodies without the disease.',
+  },
+  {
+    term: 'zoonosis',
+    definition:
+      'An infection that passes from an animal to a person. Most new human infectious diseases are zoonoses, and the jump usually needs a receptor that fits both hosts.',
+  },
+  {
+    term: 'bacteriophage',
+    definition:
+      'A virus that infects bacteria. Phages are the most numerous biological entities on Earth and were used as antibacterial therapy before antibiotics.',
+  },
+  {
+    term: 'vaccine',
+    definition:
+      'A preparation that teaches the immune system to recognise a pathogen without causing the disease. It works by presenting an antigen, a piece of the pathogen or a weakened version of it.',
+  },
+  {
+    term: 'cuneiform',
+    definition:
+      'The wedge-shaped writing used in Mesopotamia, pressed into clay with a reed. Most surviving texts are administrative, and the epics are a small fraction of them.',
+  },
+  {
+    term: 'catalogue',
+    definition:
+      'A long list inside a poem, often of ships, heroes or gifts. It is easy to remember, easy to perform, and it flatters every group named in it.',
+  },
+  {
+    term: 'formula',
+    definition:
+      'A fixed phrase that fits the metre and can be reused, such as "swift-footed Achilles". Formulas let an oral poet compose at speed without memorising a fixed text.',
+  },
+  {
+    term: 'negative right',
+    definition:
+      'A claim that others must not interfere, such as freedom of speech. It usually costs the state nothing until someone wants to interfere.',
+  },
+  {
+    term: 'positive right',
+    definition:
+      'A claim to a provision, such as education or a lawyer. It needs money and administration, which is why it is harder to enforce.',
+  },
+  {
+    term: 'judicial review',
+    definition:
+      'A court\'s power to check whether a government action is lawful. It can cancel the action but usually cannot order the government to do something instead.',
+  },
+  {
+    term: 'presumption of innocence',
+    definition:
+      'The rule that the prosecution must prove guilt, and that a person stays innocent until it does. It puts the cost of doubt on the state.',
+  },
+  {
+    term: 'derogation',
+    definition:
+      'The formal suspension of some rights in an emergency, allowed only under conditions and usually supervised by a court or a treaty body.',
+  },
+  {
+    term: 'common law',
+    definition:
+      'Law built from judges\' decisions rather than from a code. It grows by precedent, which is why old cases still decide new disputes.',
+  },
+  {
+    term: 'difference principle',
+    definition:
+      'Rawls\'s rule that inequalities are just only if they benefit the least advantaged group. It permits inequality and forbids it at the same time, depending on the comparison.',
+  },
+  {
+    term: 'capabilities',
+    definition:
+      'What a person is actually able to do and be, such as being healthy or taking part in public life. Sen and Nussbaum use it instead of income as the measure of advantage.',
+  },
+  {
+    term: 'distributive justice',
+    definition:
+      'The part of justice concerned with how goods, opportunities and burdens are shared among people.',
+  },
+  {
+    term: 'libertarianism',
+    definition:
+      'The view that liberty and private property come first, and that redistribution beyond protecting them is unjust. Nozick is its clearest modern defender.',
+  },
+  {
+    term: 'desert',
+    definition:
+      'What a person deserves, usually because of effort or contribution. It is the hardest of the three measures of justice to define without circularity.',
+  },
+  {
+    term: 'equality of opportunity',
+    definition:
+      'The rule that positions should be open to everyone on the same terms. It is compatible with very unequal outcomes, which is why it is often paired with other principles.',
+  },
+  {
+    term: 'invariant',
+    definition:
+      'A number or structure attached to a shape that does not change under the allowed deformations. It is how topology tells shapes apart.',
+  },
+  {
+    term: 'topological space',
+    definition:
+      'A set with a collection of open subsets, closed under finite intersections and arbitrary unions. Every topological idea is built from this.',
+  },
+  {
+    term: 'genus',
+    definition:
+      'The number of holes in a closed surface. A sphere has genus 0, a torus has genus 1, and a surface of genus g has Euler characteristic 2 − 2g.',
+  },
+  {
+    term: 'simply connected',
+    definition:
+      'Describes a space where every loop can be shrunk to a point without leaving the space. A sphere is simply connected; a torus is not.',
+  },
+  {
+    term: 'fundamental group',
+    definition:
+      'The group formed by loops in a space, counted up to continuous deformation. It records how many independent ways there are to go round and come back.',
+  },
+  {
+    term: 'knot theory',
+    definition:
+      'The study of closed curves in three dimensions up to deformation, and of numbers that tell one knot from another. It is used on DNA and in quantum physics.',
+  },
+  {
+    term: 'Planck constant',
+    definition:
+      'The constant that sets the size of quantum effects, about 6.63 × 10⁻³⁴ joule-seconds. The reduced form, ħ, is that number divided by 2π.',
+  },
+  {
+    term: 'standard deviation',
+    definition:
+      'A measure of how spread out a set of measurements is. The uncertainty in the relation is a standard deviation, not a margin of error.',
+  },
+  {
+    term: 'zero-point energy',
+    definition:
+      'The lowest energy a quantum system can have, which is not zero. A harmonic oscillator has ħω/2 even in its ground state.',
+  },
+  {
+    term: 'de Broglie relation',
+    definition:
+      'The rule that a particle\'s wavelength is Planck\'s constant divided by its momentum. It is why electrons diffract like waves.',
+  },
+  {
+    term: 'commutator',
+    definition:
+      'A measure of how two operations fail to commute. If the commutator of two observables is not zero, they cannot both have definite values.',
+  },
+  {
+    term: 'squeezed light',
+    definition:
+      'Light engineered so that the uncertainty in one quantity is reduced at the expense of another. Gravitational-wave detectors use it to lower noise.',
+  },
+  {
+    term: 'Fermi pressure',
+    definition:
+      'The pressure that keeps certain particles apart because no two can occupy the same quantum state. It holds up white dwarfs and neutron stars.',
+  },
+];
+
+/** Throws at import on a duplicate, the way the other glossaries do. */
+export const LESSON_GLOSSARY: Record<string, LessonGlossaryEntry> = TERMS.reduce(
+  (all, entry) => {
+    if (all[entry.term]) throw new Error(`lesson glossary: "${entry.term}" is defined twice`);
+    return { ...all, [entry.term]: entry };
+  },
+  {} as Record<string, LessonGlossaryEntry>
+);
+
+export const LESSON_GLOSSARY_TERMS = Object.keys(LESSON_GLOSSARY);
+
+export const lookupTerm = (term: string): LessonGlossaryEntry | undefined =>
+  LESSON_GLOSSARY[String(term || '').trim().toLowerCase()];

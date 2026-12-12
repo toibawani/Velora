@@ -2,7 +2,7 @@ import { CURRICULUM, getTopic } from './curriculum';
 
 describe('VELORA curriculum', () => {
   test('contains the core subjects and requested topics', () => {
-    expect(Object.keys(CURRICULUM)).toEqual(['physics', 'philosophy', 'history', 'chemistry', 'biology', 'literature', 'political-science', 'geography']);
+    expect(Object.keys(CURRICULUM)).toEqual(['physics', 'philosophy', 'history', 'chemistry', 'biology', 'literature', 'political-science', 'geography', 'mathematics', 'psychology', 'economics', 'medicine']);
     expect(getTopic('physics', 'black-holes').title).toBe('Black Holes');
     expect(getTopic('philosophy', 'stoicism').title).toBe('Stoicism');
     expect(getTopic('history', 'renaissance').title).toBe('The Renaissance');

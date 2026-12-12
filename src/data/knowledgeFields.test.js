@@ -9,8 +9,12 @@ describe('VELORA knowledge atlas', () => {
       'Political Science',
       'Geography',
       'Literature',
+      'Mathematics',
+      'Psychology',
+      'Economics',
+      'Medicine',
     ]);
-    expect(KNOWLEDGE_STATS).toEqual({ fields: 6, disciplines: 34, topics: 572 });
+    expect(KNOWLEDGE_STATS).toEqual({ fields: 10, disciplines: 42, topics: 624 });
   });
 
   test('keeps every field, discipline, and module addressable', () => {

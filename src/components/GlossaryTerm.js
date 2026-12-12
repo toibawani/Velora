@@ -3,12 +3,12 @@
  * Terms are looked up from subject glossary data (blackholes, philosophy, history).
  */
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { BookOpen } from '@phosphor-icons/react/dist/csr/BookOpen';
 import { lookupTerm as lookupPhysicsTerm } from '../data/blackholes/glossary';
 import { lookupTerm as lookupPhilosophyTerm } from '../data/philosophy/glossary';
 import { lookupTerm as lookupHistoryTerm } from '../data/history/glossary';
 import { lookupTerm as lookupCsTerm } from '../data/computerscience/glossary';
 import { lookupTerm as lookupHumanitiesTerm } from '../data/humanities/glossary';
+import { lookupTerm as lookupLessonTerm } from '../data/lessonGlossary';
 import '../styles/GlossaryTerm.css';
 
 /**
@@ -35,7 +35,11 @@ export const lookupTerm = (term) => {
     lookupPhilosophyTerm(key) ||
     lookupHistoryTerm(key) ||
     lookupCsTerm(key) ||
-    lookupHumanitiesTerm(key)
+    lookupHumanitiesTerm(key) ||
+    // Last, so an existing subject glossary always wins a shared word. The
+    // lesson glossary is the one new lessons write into; a word defined twice
+    // changes meaning only where the earlier glossaries have no opinion.
+    lookupLessonTerm(key)
   );
 };
 
@@ -123,7 +127,6 @@ export function GlossaryTerm({ term, children, definition }) {
         <span className="gt-dotted" aria-hidden="true">
           {label}
         </span>
-        <BookOpen className="gt-icon" size={12} aria-hidden="true" focusable="false" />
       </button>
 
       {open && (
@@ -165,10 +168,34 @@ export function GlossaryTerm({ term, children, definition }) {
  */
 export const INLINE_TERM = /\{\{([a-z][a-zA-Z /-]*?)(?:\|([^}]*))?\}\}/g;
 
-export const parseInlineTerms = (text) => {
-  if (typeof text !== 'string' || !text.includes('{{')) {
+/**
+ * The lesson markup: [[term]] or [[shown text|term-id]].
+ *
+ * Two syntaxes exist because the deep reads were written first with {{term}}
+ * and every chemistry, biology, literature and geography lesson is written with
+ * [[term]]. Rewriting one corpus to match the other would churn thousands of
+ * lines for no reader-visible gain, so the parser normalises the newer form
+ * into the older one and there is still exactly one renderer.
+ *
+ * The id side allows hyphens and spaces, which is what a glossary key looks
+ * like: [[delocalised|delocalisation]] shows one spelling and defines another.
+ */
+export const BRACKET_TERM = /\[\[([^\]|]+?)(?:\|([^\]]+?))?\]\]/g;
+
+const normaliseBrackets = (text) =>
+  text.replace(BRACKET_TERM, (whole, first, second) =>
+    second ? `{{${second.trim()}|${first.trim()}}}` : `{{${first.trim()}}}`
+  );
+
+export const parseInlineTerms = (text, seen) => {
+  if (typeof text !== 'string' || (!text.includes('{{') && !text.includes('[['))) {
     return text;
   }
+  text = normaliseBrackets(text);
+  // One underline per term per section, not per page. A paragraph that says
+  // "benzene" nine times should show the control once; the reader can still
+  // tap the other mentions because they stay as ordinary words.
+  const already = seen || new Set();
 
   // A regex with the global flag carries lastIndex between calls, which makes a
   // second call with the same pattern object start halfway through. A fresh
@@ -183,11 +210,17 @@ export const parseInlineTerms = (text) => {
   while (match !== null) {
     if (match.index > lastIndex) nodes.push(text.slice(lastIndex, match.index));
     const [, term, display] = match;
-    nodes.push(
-      <GlossaryTerm key={`gt-${key++}`} term={term.trim()}>
-        {display || term.trim()}
-      </GlossaryTerm>
-    );
+    const normalised = term.trim().toLowerCase();
+    if (already.has(normalised)) {
+      nodes.push(display || term.trim());
+    } else {
+      already.add(normalised);
+      nodes.push(
+        <GlossaryTerm key={`gt-${key++}`} term={term.trim()}>
+          {display || term.trim()}
+        </GlossaryTerm>
+      );
+    }
     lastIndex = match.index + match[0].length;
     match = pattern.exec(text);
   }

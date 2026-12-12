@@ -293,7 +293,116 @@ export const KNOWLEDGE_FIELDS = [
         modules: [makeModule('Major Authors', ['Shakespeare', 'Dostoevsky', 'Tolstoy', 'Kafka', 'Nietzsche', 'Virginia Woolf', 'Sylvia Plath', 'George Orwell', 'Gabriel García Márquez', 'Franz Kafka', 'Albert Camus', 'Fyodor Dostoevsky', 'Rumi', 'Gibran', 'Mirza Ghalib', 'Faiz Ahmed Faiz', 'Rabindranath Tagore', 'Premchand'])]
       }
     ]
+  },
+  {
+    id: 'mathematics',
+    label: 'Mathematics',
+    eyebrow: 'The shape of argument',
+    description: 'Numbers, space, chance and the proofs that hold them together.',
+    lessonFieldId: 'mathematics',
+    disciplines: [
+      {
+        id: 'pure-mathematics',
+        name: 'Pure Mathematics',
+        description: 'Numbers and structures for their own sake.',
+        modules: [
+          makeModule('Number Theory', ['Prime Numbers', 'Infinity', 'Modular Arithmetic']),
+          makeModule('Algebra', ['Groups', 'Polynomials', 'Linear Algebra']),
+          makeModule('Geometry', ['Euclidean Geometry', 'Topology', 'Symmetry'])
+        ]
+      },
+      {
+        id: 'applied-mathematics',
+        name: 'Applied Mathematics',
+        description: 'Mathematics aimed at the physical and social world.',
+        modules: [
+          makeModule('Probability & Statistics', ['Probability', 'Statistics', 'Regression']),
+          makeModule('Modelling', ['Differential Equations', 'Chaos Theory', 'Optimisation'])
+        ]
+      }
+    ]
+  },
+  {
+    id: 'psychology',
+    label: 'Psychology',
+    eyebrow: 'How the mind works',
+    description: 'Memory, attention, emotion and the experiments that test what people say about themselves.',
+    lessonFieldId: 'psychology',
+    disciplines: [
+      {
+        id: 'cognitive-psychology',
+        name: 'Cognitive Psychology',
+        description: 'How people take in, store and use information.',
+        modules: [
+          makeModule('Cognition', ['Memory', 'Attention', 'Decision Making', 'Language Processing']),
+          makeModule('Neuroscience', ['The Brain', 'Neurotransmitters', 'Sleep'])
+        ]
+      },
+      {
+        id: 'social-psychology',
+        name: 'Social Psychology',
+        description: 'How other people change what we do.',
+        modules: [
+          makeModule('Social Influence', ['Conformity', 'Obedience', 'Group Behaviour', 'Persuasion']),
+          makeModule('Clinical Psychology', ['Anxiety', 'Depression', 'Therapy'])
+        ]
+      }
+    ]
+  },
+  {
+    id: 'economics',
+    label: 'Economics',
+    eyebrow: 'How societies pay for things',
+    description: 'Prices, money, trade and the incentives that decide who gets what.',
+    lessonFieldId: 'economics',
+    disciplines: [
+      {
+        id: 'macroeconomics',
+        name: 'Macroeconomics',
+        description: 'The economy as a whole: money, prices and growth.',
+        modules: [
+          makeModule('Money & Prices', ['Inflation', 'Interest Rates', 'Money', 'Central Banking']),
+          makeModule('Growth & Work', ['Economic Growth', 'Unemployment', 'Inequality'])
+        ]
+      },
+      {
+        id: 'microeconomics',
+        name: 'Microeconomics',
+        description: 'How individuals and firms decide.',
+        modules: [
+          makeModule('Markets', ['Supply and Demand', 'Price', 'Competition', 'Externalities']),
+          makeModule('Trade', ['Tariffs', 'Comparative Advantage', 'Globalisation'])
+        ]
+      }
+    ]
+  },
+  {
+    id: 'medicine',
+    label: 'Medicine',
+    eyebrow: 'The body and its repair',
+    description: 'How disease works, how treatments are tested, and what the evidence can and cannot show.',
+    lessonFieldId: 'medicine',
+    disciplines: [
+      {
+        id: 'medical-sciences',
+        name: 'Medical Sciences',
+        description: 'The biology behind illness and treatment.',
+        modules: [
+          makeModule('Infectious Disease', ['Antibiotics', 'Vaccines', 'Pandemics']),
+          makeModule('The Body', ['Immunity', 'Cancer', 'The Heart'])
+        ]
+      },
+      {
+        id: 'public-health',
+        name: 'Public Health',
+        description: 'Health at the scale of a population.',
+        modules: [
+          makeModule('Evidence', ['Epidemiology', 'Clinical Trials', 'Screening'])
+        ]
+      }
+    ]
   }
+
 ];
 
 export const KNOWLEDGE_STATS = KNOWLEDGE_FIELDS.reduce((stats, field) => {

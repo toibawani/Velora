@@ -43,21 +43,10 @@ const OUT = path.join(ROOT, 'docs', 'CONTENT_INVENTORY.md');
  * and a single concept entry are not the same thing and scoring them on one
  * scale would let 35 short entries pass as 35 finished reads.
  */
-const BAR = {
-  lesson: { words: 700, sources: 2, links: 2, parts: 5 },
-  entry: { words: 250, sources: 1, links: 1, parts: 3 },
-};
+// The single definition of a finished read, shared with the content gate.
+const { LESSON_BAR, ENTRY_BAR } = require('./contentBar');
 
-const REQUIRED_PARTS = [
-  ['one idea', /one idea/i],
-  ['worked example', /worked example/i],
-  ['common mistake', /common mistake/i],
-  ['remember it', /remember it/i],
-  ['go deeper', /go deeper/i],
-  ['difficult words', /difficult words/i],
-  ['argument', /argument/i],
-  ['uncertainty', /what.*not say|uncertain|contested|argument over/i],
-];
+const BAR = { lesson: LESSON_BAR, entry: ENTRY_BAR };
 
 const countWords = (text) =>
   String(text || '')
@@ -109,9 +98,23 @@ const listDir = (dir, ext) =>
 
 function collect() {
   const curriculumSource = fs.readFileSync(path.join(ROOT, 'src/data/curriculum.js'), 'utf8');
-  const curriculumFiles = [...new Set(
-    [...curriculumSource.matchAll(/from\s+'\.\/([^']+)'/g)].map((m) => `src/data/${m[1]}.js`)
-  )];
+  // Follow local imports one level deep as well. A curriculum file may pull in
+  // another data module (physics owns the merged stars module), and a file that
+  // is required but never copied into the temp tree fails the whole run.
+  const seenFiles = new Set();
+  const queue = [...curriculumSource.matchAll(/from\s+'\.\/([^']+)'/g)].map((m) => `src/data/${m[1]}.js`);
+  const curriculumFiles = [];
+  while (queue.length) {
+    const file = queue.shift();
+    if (seenFiles.has(file)) continue;
+    seenFiles.add(file);
+    curriculumFiles.push(file);
+    const text = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    [...text.matchAll(/from\s+'\.\/([^']+)'/g)].forEach((m) => {
+      const next = `src/data/${m[1]}.js`;
+      if (!seenFiles.has(next) && fs.existsSync(path.join(ROOT, next))) queue.push(next);
+    });
+  }
   if (!curriculumFiles.length) throw new Error('inventory: no curriculum modules found');
 
   const dictionaryFiles = listDir('src/data/dictionary', '.ts');
@@ -191,7 +194,15 @@ function collect() {
     Object.keys(reads).forEach((id) => glossaryTermSet(id).forEach((term) => allGlossary.add(term)));
 
     const linkedTerms = (text) => {
-      const tokens = [...String(text || '').matchAll(/\{\{([^}]+)\}\}/g)].map((m) => ti(m[1].trim()));
+      // Two markup forms, one count: {{term}} and [[shown|term-id]].
+      const tokens = [
+        ...String(text || '').matchAll(/\{\{([^}]+)\}\}/g),
+      ].map((m) => ti(m[1].trim()))
+        .concat(
+          [...String(text || '').matchAll(/\[\[([^\]|]+?)(?:\|([^\]]+?))?\]\]/g)].map((m) =>
+            ti((m[2] || m[1]).trim())
+          )
+        );
       const resolved = tokens.filter((token) => allGlossary.has(token));
       return { total: tokens.length, resolved: resolved.length, tokens };
     };
@@ -240,12 +251,11 @@ function collect() {
               if (topic) {
                 const bodies = (topic.sections || []).map((section) => section.body).join('\n');
                 const headings = (topic.sections || []).map((section) => section.heading || '');
-                const text = [topic.story, bodies].filter(Boolean).join('\n');
+                const text = [topic.story, (topic.sections || []).map((section) => `${section.heading}\n${section.body}`).join('\n'), topic.uncertainty, topic.career].filter(Boolean).join('\n');
                 row.title = topic.title || title;
                 row.words = countWords(text);
-                row.parts = REQUIRED_PARTS.filter(([, re]) =>
-                  headings.some((heading) => re.test(heading))
-                ).map(([name]) => name);
+                row.parts = headings;
+                row.sections = (topic.sections || []).length;
                 if (topic.uncertainty) row.parts.push('uncertainty');
                 row.sources = (topic.sources || []).length;
                 row.sourcedUrls = (topic.sources || []).filter((s) => s && s.url).length;
@@ -273,6 +283,7 @@ function collect() {
                 row.title = entry.name || title;
                 row.words = countWords(text);
                 row.parts = ['simple', 'deeper', 'matters'].filter((key) => entry[key]);
+                row.sections = row.parts.length;
                 if (entry.status) row.parts.push(entry.status);
                 row.sources = entry.source ? 1 : 0;
                 row.sourcedUrls = entry.sourceUrl ? 1 : 0;
@@ -301,7 +312,7 @@ function collect() {
               const clears =
                 row.words >= bar.words &&
                 row.sources >= bar.sources &&
-                row.parts.length >= bar.parts &&
+                (row.sections || 0) >= bar.sections &&
                 row.links >= bar.links;
               row.status = clears ? 'done' : 'thin';
             }
