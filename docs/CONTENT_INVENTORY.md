@@ -17,29 +17,29 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 10 |
 | Disciplines | 42 |
 | Atlas topics | 624 |
-| Topics that open a read | 184 (29%) |
-| Lessons | 149 (17 done to the bar) |
+| Topics that open a read | 197 (32%) |
+| Lessons | 162 (20 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
-| Written but below the bar | 136 |
-| Empty (no read) | 440 |
+| Written but below the bar | 146 |
+| Empty (no read) | 427 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 3 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 452 / 452 |
+| Inline glossary links, resolved / total | 500 / 500 |
 
 ## By field
 
 | Field | topics | lessons (done) | entries (done) | thin | empty | avg words | median | sourced | linked | sim/game |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Science | 188 | 97 (3) | 12 (9) | 97 | 79 | 641 | 706 | 109 | 70 | 8 |
-| Philosophy | 88 | 16 (4) | 11 (10) | 13 | 61 | 727 | 457 | 27 | 15 | 0 |
-| History | 78 | 8 (6) | 12 (12) | 2 | 58 | 837 | 330 | 20 | 19 | 0 |
-| Political Science | 71 | 8 (0) | 0 (0) | 8 | 63 | 891 | 868 | 8 | 7 | 0 |
-| Geography | 55 | 8 (0) | 0 (0) | 8 | 47 | 873 | 825 | 8 | 7 | 0 |
-| Literature | 92 | 8 (0) | 0 (0) | 8 | 84 | 861 | 826 | 8 | 7 | 0 |
-| Mathematics | 15 | 1 (1) | 0 (0) | 0 | 14 | 1411 | 1411 | 1 | 1 | 0 |
+| Science | 188 | 101 (4) | 12 (9) | 100 | 75 | 661 | 738 | 113 | 74 | 8 |
+| Philosophy | 88 | 16 (4) | 11 (10) | 13 | 61 | 727 | 457 | 27 | 16 | 0 |
+| History | 78 | 8 (7) | 12 (12) | 1 | 58 | 837 | 330 | 20 | 20 | 0 |
+| Political Science | 71 | 12 (1) | 0 (0) | 11 | 59 | 993 | 897 | 12 | 12 | 0 |
+| Geography | 55 | 8 (0) | 0 (0) | 8 | 47 | 876 | 825 | 8 | 8 | 0 |
+| Literature | 92 | 11 (0) | 0 (0) | 11 | 81 | 948 | 844 | 11 | 11 | 0 |
+| Mathematics | 15 | 3 (1) | 0 (0) | 2 | 12 | 1260 | 1196 | 3 | 3 | 0 |
 | Psychology | 14 | 1 (1) | 0 (0) | 0 | 13 | 1316 | 1316 | 1 | 1 | 0 |
 | Economics | 14 | 1 (1) | 0 (0) | 0 | 13 | 1369 | 1369 | 1 | 1 | 0 |
 | Medicine | 9 | 1 (1) | 0 (0) | 0 | 8 | 1351 | 1351 | 1 | 1 | 0 |
@@ -65,40 +65,40 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Psychology / Social Psychology | 7 | 0 (0) | 0 (0) | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
 | Economics / Microeconomics | 7 | 0 (0) | 0 (0) | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
 | Medicine / Public Health | 3 | 0 (0) | 0 (0) | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
-| Political Science / International Relations | 13 | 1 (0) | 0 (0) | 1 | 12 | 841 | 841 | 1 | 1 | 0 |
 | Geography / Human Geography | 9 | 1 (0) | 0 (0) | 1 | 8 | 838 | 838 | 1 | 1 | 0 |
-| Literature / Literary Movements | 15 | 1 (0) | 0 (0) | 1 | 14 | 826 | 826 | 1 | 1 | 0 |
-| Literature / Literary Analysis | 13 | 1 (0) | 0 (0) | 1 | 12 | 1177 | 1177 | 1 | 0 | 0 |
 | Literature / Major Authors | 18 | 1 (0) | 0 (0) | 1 | 17 | 844 | 844 | 1 | 1 | 0 |
-| Mathematics / Pure Mathematics | 9 | 1 (1) | 0 (0) | 0 | 8 | 1411 | 1411 | 1 | 1 | 0 |
 | Psychology / Cognitive Psychology | 7 | 1 (1) | 0 (0) | 0 | 6 | 1316 | 1316 | 1 | 1 | 0 |
 | Economics / Macroeconomics | 7 | 1 (1) | 0 (0) | 0 | 6 | 1369 | 1369 | 1 | 1 | 0 |
 | Medicine / Medical Sciences | 6 | 1 (1) | 0 (0) | 0 | 5 | 1351 | 1351 | 1 | 1 | 0 |
-| History / Indian History | 16 | 2 (1) | 0 (0) | 1 | 14 | 1647 | 2072 | 2 | 1 | 0 |
+| History / Indian History | 16 | 2 (2) | 0 (0) | 0 | 14 | 1647 | 2072 | 2 | 2 | 0 |
+| Political Science / International Relations | 13 | 2 (0) | 0 (0) | 2 | 11 | 1016 | 1191 | 2 | 2 | 0 |
+| Literature / Literary Movements | 15 | 2 (0) | 0 (0) | 2 | 13 | 1002 | 1177 | 2 | 2 | 0 |
+| Literature / Literary Analysis | 13 | 2 (0) | 0 (0) | 2 | 11 | 1188 | 1189 | 2 | 2 | 0 |
 | Philosophy / Philosophical Traditions | 25 | 2 (0) | 1 (1) | 2 | 22 | 399 | 454 | 3 | 1 | 0 |
 | Political Science / Political Institutions | 10 | 3 (0) | 0 (0) | 3 | 7 | 852 | 868 | 3 | 3 | 0 |
+| Mathematics / Pure Mathematics | 9 | 3 (1) | 0 (0) | 2 | 6 | 1260 | 1196 | 3 | 3 | 0 |
 | History / Modern History | 12 | 0 (0) | 4 (4) | 0 | 8 | 285 | 276 | 4 | 4 | 0 |
-| Political Science / Political Theory | 19 | 4 (0) | 0 (0) | 4 | 15 | 933 | 897 | 4 | 3 | 0 |
 | Science / Earth & Environmental Science | 16 | 5 (1) | 0 (0) | 4 | 11 | 877 | 749 | 5 | 5 | 0 |
-| Literature / Literary Forms | 22 | 5 (0) | 0 (0) | 5 | 17 | 808 | 801 | 5 | 5 | 0 |
 | Science / Space Science | 23 | 6 (1) | 0 (0) | 5 | 17 | 839 | 771 | 6 | 6 | 0 |
+| Literature / Literary Forms | 22 | 6 (0) | 0 (0) | 6 | 16 | 867 | 822 | 6 | 6 | 0 |
 | History / Ancient History | 11 | 4 (4) | 3 (3) | 0 | 4 | 1200 | 1725 | 7 | 7 | 0 |
 | History / Early Modern History | 7 | 2 (1) | 5 (5) | 1 | 0 | 559 | 302 | 7 | 7 | 0 |
-| Geography / Physical Geography | 20 | 7 (0) | 0 (0) | 7 | 13 | 878 | 822 | 7 | 6 | 0 |
-| Science / Biology | 43 | 9 (0) | 0 (0) | 9 | 34 | 685 | 698 | 9 | 1 | 0 |
+| Political Science / Political Theory | 19 | 7 (1) | 0 (0) | 6 | 12 | 1047 | 1170 | 7 | 7 | 0 |
+| Geography / Physical Geography | 20 | 7 (0) | 0 (0) | 7 | 13 | 881 | 822 | 7 | 7 | 0 |
+| Science / Biology | 43 | 11 (0) | 0 (0) | 11 | 32 | 774 | 706 | 11 | 3 | 0 |
 | Science / Computer Science | 19 | 1 (0) | 11 (8) | 4 | 7 | 443 | 389 | 12 | 9 | 0 |
-| Philosophy / Branches | 37 | 14 (4) | 10 (9) | 11 | 13 | 768 | 457 | 24 | 14 | 0 |
+| Philosophy / Branches | 37 | 14 (4) | 10 (9) | 11 | 13 | 768 | 457 | 24 | 15 | 0 |
 | Science / Chemistry | 32 | 32 (1) | 0 (0) | 31 | 0 | 548 | 605 | 32 | 11 | 0 |
-| Science / Physics | 55 | 44 (0) | 1 (1) | 44 | 10 | 700 | 749 | 45 | 38 | 8 |
+| Science / Physics | 55 | 46 (1) | 1 (1) | 45 | 8 | 721 | 750 | 47 | 40 | 8 |
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 184 rows.
+Every topic that opens a read, with its measured length. 197 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
 | Economics / Macroeconomics | Inflation | lesson | 1369 | 9 | 3 | 3 | 4 | done |
-| Geography / Physical Geography | Caves | lesson | 1172 | 8 | 3 | 0 | 1 | thin |
+| Geography / Physical Geography | Caves | lesson | 1196 | 8 | 3 | 4 | 1 | thin |
 | Geography / Physical Geography | Glaciers | lesson | 822 | 10 | 3 | 9 | 0 | thin |
 | Geography / Physical Geography | Monsoons | lesson | 812 | 10 | 3 | 7 | 0 | thin |
 | Geography / Physical Geography | Mountains | lesson | 890 | 10 | 3 | 10 | 0 | thin |
@@ -119,22 +119,27 @@ Every topic that opens a read, with its measured length. 184 rows.
 | History / Ancient History | Indus Valley Civilization | lesson | 2072 | 16 | 6 | 6 | 1 | done |
 | History / Indian History | Indus Valley Civilization | lesson | 2072 | 16 | 6 | 6 | 1 | done |
 | History / Early Modern History | Industrial Revolution | lesson | 1193 | 11 | 4 | 5 | 3 | thin |
-| History / Indian History | Mauryan Empire | lesson | 1221 | 8 | 3 | 0 | 0 | thin |
+| History / Indian History | Mauryan Empire | lesson | 1222 | 8 | 3 | 3 | 0 | done |
 | History / Ancient History | Mesopotamia | lesson | 1778 | 14 | 5 | 5 | 2 | done |
 | History / Ancient History | Persian Empires | lesson | 1725 | 13 | 5 | 4 | 0 | done |
 | History / Early Modern History | Reformation | deep-read | 298 | 4 | 1 | 2 | 2 | done |
 | History / Early Modern History | Scientific Revolution | deep-read | 272 | 4 | 1 | 1 | 0 | done |
 | History / Early Modern History | The Renaissance | lesson | 1264 | 12 | 5 | 6 | 2 | done |
 | History / Modern History | World War I | deep-read | 276 | 4 | 1 | 1 | 0 | done |
+| Literature / Literary Analysis | Allegory | lesson | 1186 | 7 | 3 | 2 | 0 | thin |
+| Literature / Literary Forms | Epic | lesson | 1161 | 7 | 3 | 4 | 0 | thin |
 | Literature / Literary Forms | Ghazal | lesson | 774 | 10 | 3 | 6 | 0 | thin |
 | Literature / Literary Movements | Magical Realism | lesson | 826 | 10 | 3 | 4 | 0 | thin |
-| Literature / Literary Analysis | Metaphor | lesson | 1177 | 8 | 3 | 0 | 1 | thin |
+| Literature / Literary Analysis | Metaphor | lesson | 1189 | 8 | 3 | 3 | 1 | thin |
+| Literature / Literary Movements | Modernism | lesson | 1177 | 7 | 3 | 2 | 0 | thin |
 | Literature / Literary Forms | Novel | lesson | 822 | 10 | 3 | 6 | 0 | thin |
 | Literature / Major Authors | Shakespeare | lesson | 844 | 10 | 3 | 6 | 0 | thin |
 | Literature / Literary Forms | Short Story | lesson | 801 | 10 | 3 | 4 | 0 | thin |
 | Literature / Literary Forms | Sonnet | lesson | 849 | 10 | 3 | 8 | 0 | thin |
 | Literature / Literary Forms | Tragedy | lesson | 794 | 10 | 3 | 8 | 0 | thin |
+| Mathematics / Pure Mathematics | Infinity | lesson | 1196 | 7 | 3 | 4 | 3 | thin |
 | Mathematics / Pure Mathematics | Prime Numbers | lesson | 1411 | 9 | 3 | 2 | 3 | done |
+| Mathematics / Pure Mathematics | Topology | lesson | 1172 | 7 | 3 | 2 | 1 | thin |
 | Medicine / Medical Sciences | Antibiotics | lesson | 1351 | 9 | 3 | 4 | 2 | done |
 | Philosophy / Branches | Aesthetics | lesson | 2508 | 15 | 6 | 6 | 1 | done |
 | Philosophy / Branches | Aesthetics | lesson | 2508 | 15 | 6 | 6 | 1 | done |
@@ -162,14 +167,18 @@ Every topic that opens a read, with its measured length. 184 rows.
 | Philosophy / Branches | Skepticism | deep-read | 285 | 4 | 1 | 2 | 0 | done |
 | Philosophy / Philosophical Traditions | Skepticism | deep-read | 285 | 4 | 1 | 2 | 0 | done |
 | Philosophy / Philosophical Traditions | Stoicism | lesson | 454 | 9 | 3 | 0 | 1 | thin |
-| Philosophy / Branches | Time | lesson | 1172 | 7 | 3 | 0 | 1 | thin |
+| Philosophy / Branches | Time | lesson | 1172 | 7 | 3 | 4 | 1 | thin |
+| Political Science / Political Theory | Anarchism | lesson | 1170 | 7 | 3 | 2 | 1 | thin |
 | Political Science / Political Institutions | Constitution | lesson | 868 | 10 | 3 | 10 | 3 | thin |
 | Political Science / Political Theory | Democracy | lesson | 817 | 10 | 3 | 8 | 1 | thin |
 | Political Science / International Relations | Diplomacy | lesson | 841 | 10 | 3 | 6 | 1 | thin |
 | Political Science / Political Institutions | Electoral Systems | lesson | 874 | 10 | 3 | 10 | 4 | thin |
 | Political Science / Political Institutions | Federalism | lesson | 814 | 10 | 3 | 6 | 2 | thin |
 | Political Science / Political Theory | Feminism | lesson | 897 | 10 | 3 | 6 | 0 | thin |
-| Political Science / Political Theory | Sovereignty | lesson | 1181 | 8 | 3 | 0 | 1 | thin |
+| Political Science / Political Theory | Justice | lesson | 1181 | 7 | 3 | 2 | 1 | thin |
+| Political Science / International Relations | Nuclear Politics | lesson | 1191 | 7 | 3 | 2 | 2 | thin |
+| Political Science / Political Theory | Rights | lesson | 1232 | 7 | 3 | 2 | 3 | done |
+| Political Science / Political Theory | Sovereignty | lesson | 1196 | 8 | 3 | 1 | 1 | thin |
 | Political Science / Political Theory | State | lesson | 835 | 10 | 3 | 6 | 1 | thin |
 | Psychology / Cognitive Psychology | Memory | lesson | 1316 | 9 | 3 | 5 | 2 | done |
 | Science / Computer Science | Algorithms & Data Structures | deep-read | 356 | 4 | 1 | 2 | 0 | done |
@@ -223,6 +232,7 @@ Every topic that opens a read, with its measured length. 184 rows.
 | Science / Physics | Gravitation | lesson | 780 | 11 | 3 | 3 | 1 | thin |
 | Science / Physics | Heat | lesson | 938 | 11 | 3 | 5 | 0 | thin |
 | Science / Physics | Heat Engines | lesson | 927 | 11 | 3 | 3 | 2 | thin |
+| Science / Biology | Heredity | lesson | 1173 | 7 | 3 | 2 | 1 | thin |
 | Science / Chemistry | Hydrocarbons | lesson | 1696 | 10 | 4 | 12 | 1 | done |
 | Science / Chemistry | Industrial Chemistry | lesson | 867 | 10 | 3 | 2 | 1 | thin |
 | Science / Physics | Interference | lesson | 917 | 11 | 3 | 2 | 3 | thin |
@@ -274,9 +284,12 @@ Every topic that opens a read, with its measured length. 184 rows.
 | Science / Chemistry | Spectroscopy | lesson | 201 | 5 | 2 | 0 | 1 | thin |
 | Science / Space Science | Stars | lesson | 1227 | 8 | 3 | 4 | 1 | done |
 | Science / Physics | Superconductivity | lesson | 740 | 10 | 3 | 2 | 2 | thin |
+| Science / Physics | Superposition | lesson | 1215 | 7 | 3 | 5 | 4 | done |
 | Science / Physics | Temperature | lesson | 913 | 11 | 3 | 6 | 1 | thin |
 | Science / Chemistry | Thermodynamics | lesson | 635 | 9 | 3 | 0 | 3 | thin |
 | Science / Earth & Environmental Science | Tsunamis | lesson | 744 | 11 | 3 | 2 | 1 | thin |
+| Science / Physics | Uncertainty Principle | lesson | 1167 | 7 | 3 | 2 | 3 | thin |
+| Science / Biology | Viruses | lesson | 1174 | 7 | 3 | 2 | 1 | thin |
 | Science / Earth & Environmental Science | Volcanoes | lesson | 749 | 11 | 3 | 2 | 1 | thin |
 | Science / Physics | Wave Motion | lesson | 493 | 5 | 3 | 1 | 1 | thin |
 | Science / Physics | Wave-Particle Duality | lesson | 750 | 12 | 3 | 3 | 5 | thin |
@@ -309,20 +322,20 @@ Every topic that opens a read, with its measured length. 184 rows.
 
 The dictionary has entries for these words, and the read mentions them without a link.
 
-- Caves: Isotopes
-- Metaphor: Probability
 - Epistemology: Epistemology
 - Philosophy of Mind: Qualia, Dualism, Function
 - Philosophy of Science: Falsifiability
 - Political Philosophy: Veil of Ignorance, Pragmatism, Civil Disobedience
 - Political Philosophy: Veil of Ignorance, Pragmatism, Civil Disobedience
 - Stoicism: Stoicism
-- Time: Entropy
-- Sovereignty: Limit
 - Atomic Structure: Function, Probability
 - Cell Division: Mitosis, Meiosis
 - Cell Structure: Limit
 - Chemical Equilibrium: Concentration, Logarithm
 - Chemical Kinetics: Quantum Tunnelling, Activation Energy, Concentration, Enzymes
+- Coordination Chemistry: Catalysis
+- DNA: Function
+- Electric Fields: Momentum, Infinity
+- Electrochemistry: Mole, Zero
 
 Measured from src/data + src/minds + src/games by `scripts/inventory.js`. No counts are typed by hand.

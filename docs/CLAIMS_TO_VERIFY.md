@@ -251,12 +251,69 @@ The 50 kV wavelength is an approximation: the non-relativistic de Broglie relati
 | Orwell, Homage to Catalonia | 1938 | standard bibliography | certain |
 | Collectives in Catalonia | 1936–1939 | standard history | standard figure |
 
+## Justice (politics)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Rawls, A Theory of Justice | 1971 | standard bibliography | certain |
+| Nozick, Anarchy, State, and Utopia | 1974 | standard bibliography | certain |
+| Difference principle wording | paraphrase | Rawls 1971, ch. 2 | standard figure |
+| Sen and Nussbaum capabilities approach | 1980s–1990s | standard literature | standard figure |
+
+## Heredity (biology)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Mendel's pea experiments | 1850s–1863 | Wikipedia, Gregor Mendel | standard figure |
+| Paper published | 1866 | standard history | certain |
+| Round : wrinkled count | 5,474 : 1,850 (2.96:1) | Mendel 1866 | certain |
+| Rediscovery | 1900 | standard history | certain |
+| Morgan's fruit-fly work | from 1910 | standard history | certain |
+| Dihybrid ratio | 9:3:3:1 | Mendelian arithmetic | certain |
+| X-linked recessive pattern | standard | standard genetics | certain |
+
+## Modernism (literature)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Woolf's "human character changed" remark | reported for December 1910 | Woolf, "Mr Bennett and Mrs Brown" (1924) | standard figure |
+| Ulysses published | 1922 | standard bibliography | certain |
+| Mrs Dalloway published | 1925 | standard bibliography | certain |
+| The Waste Land published | 1922 | standard bibliography | certain |
+
+The Woolf quotation is a paraphrase of a famous sentence, not a verbatim quotation, and the lesson does not put it in quotation marks as her exact words.
+
+## Topology (mathematics)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Euler's Königsberg solution | 1736 | standard history | certain |
+| Bridge degrees in Königsberg | 3, 3, 3, 5 | standard diagram | certain |
+| Euler characteristic of sphere / torus | 2 / 0 | standard result | certain |
+| Gauss–Bonnet theorem | total curvature 4π for a sphere | standard result | certain |
+| Perelman's proof of the Poincaré conjecture | 2002–2003 | standard literature | certain |
+| Undecidability of the classification of 4-manifolds | yes (Markov) | standard result | standard figure |
+
+## Nuclear Politics (politics)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Hiroshima / Nagasaki dates | 6 and 9 August 1945 | standard history | certain |
+| Deaths by end of 1945 | 110,000–210,000 | standard estimates | unsure — estimates vary by inclusion criteria; lesson gives a range |
+| Peak global stockpile | ~70,000 in the 1980s | FAS/ Bulletin estimates | standard figure |
+| Current stockpile | ~12,100 | FAS Nuclear Notebook 2025 | standard figure |
+| NPT opened for signature | 1968 | UN | certain |
+| NPT parties | 191 | UN | standard figure |
+| New START signed / expired | 2010 / February 2026 | standard record | standard figure |
+| Cuban Missile Crisis | October 1962, thirteen days | standard history | certain |
+| Arkhipov refusal | 27 October 1962 | standard history | certain |
+| Nuclear winter | soot and harvest loss | standard literature (Robock et al.) | standard figure |
+
 ## Not yet verified
 
 These lessons were written before this file existed and have not been read
 against a source in this pass. They are listed so the gap is visible:
 
-- Zeno's paradoxes, the problem of induction, Gödel's theorems, fugue, habeas
-  corpus, the Silk Road, the Rosetta Stone, plate tectonics, the double-slit
-  experiment (only the first five exist at the time of writing; the rest are
-  planned).
+- Zeno's paradoxes, the problem of induction, Gödel's theorems, fugue, the Silk
+  Road, the Rosetta Stone and plate tectonics do not have lessons yet. Music,
+  art and law have no Atlas topics to attach them to, so those seeds wait.
