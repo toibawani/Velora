@@ -185,7 +185,7 @@ describe('editorial knowledge atlas', () => {
     // 78 science entries are listed and marked unwritten.
     const coverage = screen.getByText((_, element) =>
       element?.className === 'uh-coverage' &&
-      /Science:\s*114\s*of 188 topics written/.test(element.textContent || '')
+      /Science:\s*116\s*of 188 topics written/.test(element.textContent || '')
     );
     expect(coverage).toBeInTheDocument();
   });
@@ -226,8 +226,8 @@ describe('atlas index', () => {
     // 78 are listed and honestly marked unwritten. If the content grows, raise
     // these in the same commit as the content.
     const unwritten = index.getAllByRole('button', { name: /, not written yet$/ });
-    expect(unwritten).toHaveLength(74);
-    expect(entries.length - unwritten.length).toBe(114);
+    expect(unwritten).toHaveLength(72);
+    expect(entries.length - unwritten.length).toBe(116);
   });
 
   test('says "not written yet" in the accessible name, not just in colour', () => {
@@ -253,8 +253,8 @@ describe('atlas index', () => {
     // is 110 of 188. Literature moved off zero when the sonnet and the novel
     // landed, which is the comparison this line exists to make visible.
     // Nothing in the old layout made it possible.
-    expect(screen.getByRole('button', { name: /^Science, .*114 of 188 topics written$/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^Literature, .*9 of 92 topics written$/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Science, .*116 of 188 topics written$/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Literature, .*11 of 92 topics written$/ })).toBeInTheDocument();
   });
 });
 
