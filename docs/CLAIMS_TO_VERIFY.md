@@ -225,9 +225,9 @@ The 50 kV wavelength is an approximation: the non-relativistic de Broglie relati
 | Virus size range | 20–300 nm | textbooks | standard figure |
 | Mycoplasma genitalium genome | ~500 genes | standard literature | standard figure |
 | Human gene count | ~20,000 | current annotation | standard figure |
-| 1918 pandemic deaths | ~50 million | CDC/NIH estimates | unsure — estimates range 17–100 million; lesson uses "an estimated 50 million" |
+| 1918 pandemic deaths | 20–50 million, and some estimates higher | CDC/NIH summaries | unsure — the lesson now gives the range and says record keeping was poor, rather than a single number |
 | 1918 virus reconstruction | 2005 | Nature 2005 (Taubenberger et al.) | certain |
-| Viral type estimates | tens of millions | environmental sampling reviews | unsure — sampling-dependent |
+| Viral type estimates | tens of millions | environmental sampling reviews | unsure — the lesson attributes the figure to sampling and says it depends on how a type is defined |
 
 ## Epic (literature)
 
@@ -308,6 +308,27 @@ The Woolf quotation is a paraphrase of a famous sentence, not a verbatim quotati
 | Cuban Missile Crisis | October 1962, thirteen days | standard history | certain |
 | Arkhipov refusal | 27 October 1962 | standard history | certain |
 | Nuclear winter | soot and harvest loss | standard literature (Robock et al.) | standard figure |
+
+## Second quality pass
+
+| Claim | Value | Source | Confidence |
+|---|---|---|---|
+| Jönsson's electron slits | 0.5 µm wide, 1–2 µm apart, 1961 | Jönsson, Zeitschrift für Physik | standard figure |
+| Tonomura single-electron build-up | 1989 | Tonomura et al. | certain |
+| Loophole-free Bell tests | 2015, Delft, Boulder, Vienna | standard literature | certain |
+| Molecules of ~2,000 atoms in superposition | 2019 | Fein et al., Nature Physics | standard figure |
+| Reverse transcriptase discovered | 1970, Temin and Baltimore | Nobel Prize records | certain |
+| Bacteriophage count | ~10³¹ | Suttle-style estimates; model, not census | unsure — the lesson calls it an estimate and a model |
+| Mimivirus genome | ~1.2 Mb | Raoult et al. 2004 | standard figure |
+| Pandoravirus genome | ~2.5 Mb | Philippe et al. 2013 | standard figure |
+| Parry's Yugoslav recordings | 1933–1934; Lord continued after 1935 | Parry collection, Harvard | certain |
+| Avdo Međedović's song | 12,311 lines, 1935 | Parry collection | standard figure |
+| Iliad length | 15,693 lines | standard text | certain |
+| Catalogue of ships | 29 contingents, 1,186 ships | Iliad 2 | standard figure |
+| Mahabharata length | ~200,000 lines | standard estimate | standard figure |
+| Aeneid composition | 29–19 BCE | standard bibliography | certain |
+| Earliest complete Homer manuscripts | 10th–11th c. CE | standard palaeography | standard figure |
+| George Smith's flood reading | 1872 | British Museum records | certain |
 
 ## Not yet verified
 

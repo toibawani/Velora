@@ -537,6 +537,21 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A preparation that teaches the immune system to recognise a pathogen without causing the disease. It works by presenting an antigen, a piece of the pathogen or a weakened version of it.',
   },
+  {
+    term: 'cuneiform',
+    definition:
+      'The wedge-shaped writing used in Mesopotamia, pressed into clay with a reed. Most surviving texts are administrative, and the epics are a small fraction of them.',
+  },
+  {
+    term: 'catalogue',
+    definition:
+      'A long list inside a poem, often of ships, heroes or gifts. It is easy to remember, easy to perform, and it flatters every group named in it.',
+  },
+  {
+    term: 'formula',
+    definition:
+      'A fixed phrase that fits the metre and can be reused, such as "swift-footed Achilles". Formulas let an oral poet compose at speed without memorising a fixed text.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
