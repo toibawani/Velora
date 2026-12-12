@@ -927,6 +927,66 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The call for protests on 16 August 1946 by the Muslim League, which led to deadly communal riots in Calcutta and elsewhere.',
   },
+  {
+    term: 'Dogra dynasty',
+    definition:
+      'The Hindu Rajput dynasty that ruled Jammu and Kashmir from 1846 to 1947, founded by Gulab Singh after the Treaty of Amritsar.',
+  },
+  {
+    term: 'Treaty of Amritsar',
+    definition:
+      'The 1846 treaty by which the British sold Kashmir to Gulab Singh for 7.5 million rupees, creating the princely state.',
+  },
+  {
+    term: 'Sheikh Abdullah',
+    definition:
+      'A Kashmiri political leader who founded the National Conference and served as Prime Minister and later Chief Minister of Jammu and Kashmir. He was dismissed and arrested in 1953.',
+  },
+  {
+    term: 'National Conference',
+    definition:
+      'The main political party in Jammu and Kashmir, founded in 1932 as the Muslim Conference and renamed in 1939. It advocated autonomy within India.',
+  },
+  {
+    term: 'Quit Kashmir',
+    definition:
+      'A 1946 movement in Kashmir demanding an end to Dogra rule and the transfer of power to the people.',
+  },
+  {
+    term: 'Bakshi Ghulam Mohammad',
+    definition:
+      'The politician who became Prime Minister of Jammu and Kashmir after Sheikh Abdullah\'s dismissal in 1953.',
+  },
+  {
+    term: 'Armed Forces Special Powers Act',
+    definition:
+      'A law that gives security forces special powers in disturbed areas, including the power to use force and immunity from prosecution without central consent. It has applied to Jammu and Kashmir since 1990.',
+  },
+  {
+    term: 'delimitation',
+    definition:
+      'The process of redrawing electoral boundaries. In Jammu and Kashmir it was carried out after 2019 and changed the number of assembly seats.',
+  },
+  {
+    term: 'Burhan Wani',
+    definition:
+      'A young militant whose killing in July 2016 triggered months of protests and a security crackdown in the Kashmir Valley.',
+  },
+  {
+    term: 'stone pelting',
+    definition:
+      'The throwing of stones at security forces, which became a form of protest in Kashmir from 2008 onwards.',
+  },
+  {
+    term: 'Naya Kashmir',
+    definition:
+      'A 1944 manifesto of the National Conference that proposed land reform, workers\' rights and a democratic constitution for Kashmir.',
+  },
+  {
+    term: 'Article 35A',
+    definition:
+      'A provision of the Indian Constitution, added in 1954, that allowed the Jammu and Kashmir legislature to define permanent residents and their rights. It was struck down in 2019 along with Article 370.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
