@@ -1,3 +1,4 @@
+import { ECONOMICS_LABOUR } from './lessonLabour';
 import { ECONOMICS_DEVELOPMENT } from './lessonDevelopment';
 import { ECONOMICS_TRADE } from './lessonTrade';
 import { ECONOMICS_MONEY_BANKING } from './lessonMoneyBanking';
@@ -159,3 +160,4 @@ ECONOMICS_CURRICULUM.modules.push(ECONOMICS_SUPPLY_DEMAND);
 ECONOMICS_CURRICULUM.modules.push(ECONOMICS_MONEY_BANKING);
 ECONOMICS_CURRICULUM.modules.push(ECONOMICS_TRADE);
 ECONOMICS_CURRICULUM.modules.push(ECONOMICS_DEVELOPMENT);
+ECONOMICS_CURRICULUM.modules.push(ECONOMICS_LABOUR);
