@@ -330,6 +330,23 @@ The Woolf quotation is a paraphrase of a famous sentence, not a verbatim quotati
 | Earliest complete Homer manuscripts | 10th–11th c. CE | standard palaeography | standard figure |
 | George Smith's flood reading | 1872 | British Museum records | certain |
 
+## Rights and Justice (deepened)
+
+| Claim | Value | Source | Confidence |
+|---|---|---|---|
+| Bushell's Case | 1670, Vaughan CJ | standard legal history | certain |
+| Habeas Corpus Act | 1679 | standard legal history | certain |
+| Suspensions of habeas corpus | 1794, 1817 | standard history | standard figure |
+| Magna Carta clause 39 | 1215, annulled by the pope | standard history | certain |
+| UK pre-charge detention | 28 days (2006), reduced to 14 (2011) | Terrorism Act 2006; Protection of Freedoms Act 2012 | certain |
+| Belmarsh judgment | A v SSHD, 2004, House of Lords | standard legal record | certain |
+| Grootboom | 2000, South African Constitutional Court | standard legal record | certain |
+| Chetty mobility figure | ~7.5% bottom-to-top quintile | Opportunity Insights | standard figure |
+| Frankfurt, "Equality as a Moral Ideal" | 1987 | standard bibliography | certain |
+| Nozick, Anarchy, State, and Utopia | 1974 | standard bibliography | certain |
+| Sen, "Equality of What?" | 1979 | standard bibliography | certain |
+| Anderson, "What is the Point of Equality?" | 1999 | standard bibliography | certain |
+
 ## Not yet verified
 
 These lessons were written before this file existed and have not been read
