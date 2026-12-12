@@ -1,3 +1,4 @@
+import { ECONOMICS_TRADE } from './lessonTrade';
 import { ECONOMICS_MONEY_BANKING } from './lessonMoneyBanking';
 import { ECONOMICS_SUPPLY_DEMAND } from './lessonSupplyDemand';
 /**
@@ -155,3 +156,4 @@ export const ECONOMICS_CURRICULUM = {
 
 ECONOMICS_CURRICULUM.modules.push(ECONOMICS_SUPPLY_DEMAND);
 ECONOMICS_CURRICULUM.modules.push(ECONOMICS_MONEY_BANKING);
+ECONOMICS_CURRICULUM.modules.push(ECONOMICS_TRADE);
