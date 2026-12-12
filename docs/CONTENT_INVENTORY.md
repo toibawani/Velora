@@ -18,22 +18,22 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Disciplines | 42 |
 | Atlas topics | 624 |
 | Topics that open a read | 197 (32%) |
-| Lessons | 162 (10 done to the bar) |
+| Lessons | 162 (11 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
-| Written but below the bar | 156 |
+| Written but below the bar | 155 |
 | Empty (no read) | 427 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 3 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 558 / 558 |
+| Inline glossary links, resolved / total | 572 / 572 |
 
 ## By field
 
 | Field | topics | lessons (done) | entries (done) | thin | empty | avg words | median | sourced | linked | sim/game |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Science | 188 | 101 (4) | 12 (9) | 100 | 75 | 695 | 762 | 113 | 74 | 8 |
+| Science | 188 | 101 (5) | 12 (9) | 99 | 75 | 700 | 762 | 113 | 74 | 8 |
 | Philosophy | 88 | 16 (0) | 11 (10) | 17 | 61 | 744 | 479 | 27 | 16 | 0 |
 | History | 78 | 8 (0) | 12 (12) | 8 | 58 | 854 | 330 | 20 | 20 | 0 |
 | Political Science | 71 | 12 (2) | 0 (0) | 10 | 59 | 1084 | 932 | 12 | 12 | 0 |
@@ -85,7 +85,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | History / Early Modern History | 7 | 2 (0) | 5 (5) | 2 | 0 | 569 | 302 | 7 | 7 | 0 |
 | Political Science / Political Theory | 19 | 7 (2) | 0 (0) | 5 | 12 | 1180 | 1201 | 7 | 7 | 0 |
 | Geography / Physical Geography | 20 | 7 (0) | 0 (0) | 7 | 13 | 913 | 850 | 7 | 7 | 0 |
-| Science / Biology | 43 | 11 (1) | 0 (0) | 10 | 32 | 842 | 739 | 11 | 3 | 0 |
+| Science / Biology | 43 | 11 (2) | 0 (0) | 9 | 32 | 896 | 739 | 11 | 3 | 0 |
 | Science / Computer Science | 19 | 1 (0) | 11 (8) | 4 | 7 | 446 | 389 | 12 | 9 | 0 |
 | Philosophy / Branches | 37 | 14 (0) | 10 (9) | 15 | 13 | 786 | 479 | 24 | 15 | 0 |
 | Science / Chemistry | 32 | 32 (1) | 0 (0) | 31 | 0 | 568 | 631 | 32 | 11 | 0 |
@@ -232,7 +232,7 @@ Every topic that opens a read, with its measured length. 197 rows.
 | Science / Physics | Gravitation | lesson | 811 | 11 | 3 | 3 | 1 | thin |
 | Science / Physics | Heat | lesson | 970 | 11 | 3 | 5 | 0 | thin |
 | Science / Physics | Heat Engines | lesson | 963 | 11 | 3 | 3 | 2 | thin |
-| Science / Biology | Heredity | lesson | 1206 | 7 | 3 | 2 | 1 | thin |
+| Science / Biology | Heredity | lesson | 1801 | 9 | 4 | 16 | 1 | done |
 | Science / Chemistry | Hydrocarbons | lesson | 1749 | 10 | 4 | 12 | 1 | done |
 | Science / Chemistry | Industrial Chemistry | lesson | 894 | 10 | 3 | 2 | 1 | thin |
 | Science / Physics | Interference | lesson | 953 | 11 | 3 | 2 | 3 | thin |

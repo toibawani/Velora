@@ -4,6 +4,7 @@
 export const LESSONS_AT_BAR = [
   "allegory",
   "epic",
+  "heredity",
   "hydrocarbons",
   "infinity",
   "justice",
