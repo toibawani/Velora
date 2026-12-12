@@ -1507,6 +1507,111 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A sudden change in the prices of a country\'s exports relative to its imports. It can cause recessions in commodity-dependent economies.',
   },
+  {
+    term: 'development economics',
+    definition:
+      'The study of how poor countries become rich. It covers growth, poverty, institutions and policy.',
+  },
+  {
+    term: 'poverty trap',
+    definition:
+      'A situation where poverty is self-reinforcing: poor people cannot invest, so they stay poor. Breaking the trap requires external intervention.',
+  },
+  {
+    term: 'absolute poverty',
+    definition:
+      'Living on less than a defined threshold, currently about 2.15 dollars a day. It measures extreme deprivation.',
+  },
+  {
+    term: 'relative poverty',
+    definition:
+      'Having significantly less than the average in your society. It measures inequality, not absolute deprivation.',
+  },
+  {
+    term: 'Human Development Index',
+    definition:
+      'A composite measure of health, education and income. It was created by the UN to broaden the measure of development beyond GDP.',
+  },
+  {
+    term: 'Gini coefficient',
+    definition:
+      'A measure of income inequality, ranging from 0 (perfect equality) to 1 (perfect inequality). It is the most common inequality measure.',
+  },
+  {
+    term: 'conditional cash transfer',
+    definition:
+      'A programme that gives money to poor families on condition that they send children to school or get health checkups. It has been used in Brazil and Mexico.',
+  },
+  {
+    term: 'microfinance',
+    definition:
+      'The provision of small loans to poor people who lack access to formal banking. It was pioneered by Muhammad Yunus in Bangladesh.',
+  },
+  {
+    term: 'institutions',
+    definition:
+      'The rules, both formal and informal, that shape economic behaviour. Strong institutions are thought to be the key to development.',
+  },
+  {
+    term: 'extractive institutions',
+    definition:
+      'Institutions that extract resources from the many for the benefit of the few. They are associated with poverty and stagnation.',
+  },
+  {
+    term: 'inclusive institutions',
+    definition:
+      'Institutions that protect property rights and provide public services for all. They are associated with growth and prosperity.',
+  },
+  {
+    term: 'resource curse',
+    definition:
+      'The paradox that countries with abundant natural resources often grow more slowly. It is linked to corruption and weak institutions.',
+  },
+  {
+    term: 'Dutch disease',
+    definition:
+      'The economic problem that follows a resource boom: the currency appreciates, hurting other exports. It is named after the Netherlands after North Sea gas was discovered.',
+  },
+  {
+    term: 'convergence',
+    definition:
+      'The hypothesis that poor countries grow faster than rich ones and eventually catch up. It holds conditionally, not unconditionally.',
+  },
+  {
+    term: 'big push',
+    definition:
+      'The idea that development requires coordinated investment across many sectors at once, because individual investments are unprofitable in isolation.',
+  },
+  {
+    term: 'Washington Consensus',
+    definition:
+      'A set of free-market policy prescriptions promoted by the IMF and World Bank in the 1990s. It is now widely criticised.',
+  },
+  {
+    term: 'structural adjustment',
+    definition:
+      'The policy of cutting government spending and liberalising markets, imposed by the IMF as a condition for loans. It was controversial.',
+  },
+  {
+    term: 'foreign aid',
+    definition:
+      'Transfers of money or resources from rich to poor countries. Its effectiveness is debated: some argue it helps, others that it creates dependency.',
+  },
+  {
+    term: 'remittances',
+    definition:
+      'Money sent home by migrants working abroad. They are a major source of income for many developing countries and exceed foreign aid.',
+  },
+  {
+    term: 'brain drain',
+    definition:
+      'The emigration of skilled workers from developing countries. It deprives poor countries of talent but also brings remittances and networks.',
+  },
+  {
+    term: 'middle-income trap',
+    definition:
+      'The situation where a country grows fast enough to escape poverty but stalls before reaching high income. Escaping it requires innovation and institutional reform.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
