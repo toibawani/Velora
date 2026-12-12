@@ -82,7 +82,8 @@
     "languages:deepen": "node scripts/persian-deepen-lessons.mjs",
     "languages:import-recordings": "node scripts/import-recordings.mjs",
     "languages:remove-recordings": "node scripts/remove-recordings.mjs",
-    "languages:mic-privacy": "node scripts/test-mic-privacy.mjs"
+    "languages:mic-privacy": "node scripts/test-mic-privacy.mjs",
+    "content:check": "node scripts/contentCheck.js"
   },
   "jest": {
     "moduleNameMapper": {

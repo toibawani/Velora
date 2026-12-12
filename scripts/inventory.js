@@ -109,9 +109,23 @@ const listDir = (dir, ext) =>
 
 function collect() {
   const curriculumSource = fs.readFileSync(path.join(ROOT, 'src/data/curriculum.js'), 'utf8');
-  const curriculumFiles = [...new Set(
-    [...curriculumSource.matchAll(/from\s+'\.\/([^']+)'/g)].map((m) => `src/data/${m[1]}.js`)
-  )];
+  // Follow local imports one level deep as well. A curriculum file may pull in
+  // another data module (physics owns the merged stars module), and a file that
+  // is required but never copied into the temp tree fails the whole run.
+  const seenFiles = new Set();
+  const queue = [...curriculumSource.matchAll(/from\s+'\.\/([^']+)'/g)].map((m) => `src/data/${m[1]}.js`);
+  const curriculumFiles = [];
+  while (queue.length) {
+    const file = queue.shift();
+    if (seenFiles.has(file)) continue;
+    seenFiles.add(file);
+    curriculumFiles.push(file);
+    const text = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    [...text.matchAll(/from\s+'\.\/([^']+)'/g)].forEach((m) => {
+      const next = `src/data/${m[1]}.js`;
+      if (!seenFiles.has(next) && fs.existsSync(path.join(ROOT, next))) queue.push(next);
+    });
+  }
   if (!curriculumFiles.length) throw new Error('inventory: no curriculum modules found');
 
   const dictionaryFiles = listDir('src/data/dictionary', '.ts');

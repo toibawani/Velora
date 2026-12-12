@@ -1,0 +1,254 @@
+/**
+ * The glossary for lessons written in the [[term]] markup.
+ *
+ * One definition per word, held here once and reused by every lesson that
+ * mentions it. The popover shows this text; nothing is generated at render
+ * time and nothing is fetched.
+ *
+ * Rules for an entry:
+ *  - one or two plain sentences, no circular definitions;
+ *  - no word inside the definition that a sharp fifteen-year-old would need
+ *    another popover for;
+ *  - a small etymology or example when it helps the word stick;
+ *  - terms carry no apostrophes, because the inline parser does not allow them.
+ *
+ * The five subject glossaries next to this file (black holes, philosophy,
+ * history, computer science, humanities) are older and are read first, so a
+ * word they already define keeps that meaning here.
+ */
+
+export interface LessonGlossaryEntry {
+  term: string;
+  definition: string;
+  see?: string;
+}
+
+const TERMS: LessonGlossaryEntry[] = [
+  // --- Chemistry: bonds, shapes, energy ---
+  {
+    term: 'hydrocarbon',
+    definition:
+      'A molecule built only from carbon and hydrogen. Petrol, candle wax and the methane in a cooker are all hydrocarbons, which is why the word covers both a gas and a solid.',
+  },
+  {
+    term: 'alkane',
+    definition:
+      'A hydrocarbon whose carbons are joined by single bonds only. The name ends in -ane, and the ending is the memory hook: one bond, one line, no spare electrons hanging around.',
+  },
+  {
+    term: 'alkene',
+    definition:
+      'A hydrocarbon with at least one carbon-carbon double bond. The -ene ending marks that double bond, which is also the part of the molecule that reacts.',
+  },
+  {
+    term: 'alkyne',
+    definition:
+      'A hydrocarbon with at least one carbon-carbon triple bond. The -yne ending marks the triple bond. Ethyne, the fuel in an oxyacetylene torch, is the smallest one.',
+  },
+  {
+    term: 'saturated',
+    definition:
+      'Carrying the maximum number of hydrogen atoms a carbon skeleton can hold, with no double or triple bonds. Saturated fats are named for the same idea: the chain is full.',
+  },
+  {
+    term: 'isomer',
+    definition:
+      'One of two or more molecules with the same formula but a different arrangement of atoms. Butane and isobutane both have four carbons and ten hydrogens, and they boil at different temperatures.',
+  },
+  {
+    term: 'delocalised',
+    definition:
+      'Spread over several atoms instead of sitting between two. The electrons in benzene are delocalised round the ring, which is why all six carbon-carbon bonds are the same length.',
+  },
+  {
+    term: 'aromatic',
+    definition:
+      'A ring of atoms with delocalised electrons that makes the molecule unusually stable. The word does not mean it smells; benzene is aromatic in this sense and its vapour is dangerous to breathe.',
+  },
+  {
+    term: 'cracking',
+    definition:
+      'Breaking large hydrocarbon molecules into smaller ones by heat, usually with a catalyst. Refineries crack heavy oil into petrol and the small molecules that make plastics.',
+  },
+  {
+    term: 'catalyst',
+    definition:
+      'A substance that speeds a reaction without being used up by it. A catalyst lowers the energy barrier but does not change where the reaction ends up.',
+  },
+  {
+    term: 'resonance',
+    definition:
+      'The way a molecule with several valid electron arrangements behaves as if it were the average of them. Benzene is not flipping between two structures; it is one structure that neither drawing shows exactly.',
+  },
+
+  // --- Earth science and astronomy ---
+  {
+    term: 'plate tectonics',
+    definition:
+      'The theory that Earth\u2019s outer shell is broken into slabs that move a few centimetres a year. Earthquakes, volcanoes, mountain ranges and the drift of continents are all consequences of that motion.',
+  },
+  {
+    term: 'subduction',
+    definition:
+      'The sinking of one tectonic plate beneath another. The sinking plate carries water down with it, which lowers the melting point of the rock above and produces the volcanoes that ring the Pacific.',
+  },
+  {
+    term: 'isotope',
+    definition:
+      'A form of an element with the same number of protons but a different number of neutrons. Carbon-14 has two more neutrons than the common carbon-12, which makes it unstable and useful for dating.',
+  },
+  {
+    term: 'half-life',
+    definition:
+      'The time it takes for half the atoms in a sample to decay. After one half-life half remain, after two a quarter, and the fraction never quite reaches zero.',
+  },
+  {
+    term: 'radiation',
+    definition:
+      'Energy travelling through space, either as waves or as fast particles. Visible light, X-rays and the warmth from a fire are all radiation; the word does not by itself mean dangerous.',
+  },
+  {
+    term: 'nebula',
+    definition:
+      'A cloud of gas and dust in space. Some nebulae are the leftovers of dead stars, and some are the cold clouds where new stars form.',
+  },
+  {
+    term: 'fusion',
+    definition:
+      'Joining two light nuclei into a heavier one, which releases energy. The Sun runs on hydrogen fusing into helium, and it is hard to copy on Earth because the nuclei repel each other.',
+  },
+  {
+    term: 'redshift',
+    definition:
+      'The stretching of light towards longer, redder wavelengths when the source moves away. The further a galaxy is, the more its light is shifted, which is the main evidence that the universe expands.',
+  },
+  {
+    term: 'exoplanet',
+    definition:
+      'A planet orbiting a star other than the Sun. The first confirmed one was found in 1992, and thousands are known now, most of them detected by the small dimming they cause when they cross their star.',
+  },
+
+  // --- Biology and medicine ---
+  {
+    term: 'enzyme',
+    definition:
+      'A protein that speeds up a reaction in a living cell. Enzymes are shaped to fit one molecule, which is why a change in temperature or acidity can stop them working.',
+  },
+  {
+    term: 'antibiotic',
+    definition:
+      'A drug that kills bacteria or stops them growing. It does not work on viruses, which is why a cold does not need one.',
+  },
+  {
+    term: 'resistance',
+    definition:
+      'The ability of a microbe to survive a drug that used to kill it. Resistance spreads because the survivors reproduce and pass on the trait.',
+  },
+  {
+    term: 'synapse',
+    definition:
+      'The junction where one nerve cell passes a signal to another. The gap is about twenty nanometres wide, and the signal crosses it as a chemical.',
+  },
+  {
+    term: 'hippocampus',
+    definition:
+      'A curved structure deep in the brain that is needed to form new memories of events. Its name is Latin for seahorse, from its shape.',
+  },
+  {
+    term: 'placebo',
+    definition:
+      'A treatment with no active ingredient, given so that its effect can be compared with a real one. People often improve on a placebo, which is why a drug trial needs a comparison group.',
+  },
+  {
+    term: 'randomised trial',
+    definition:
+      'A study that assigns people to treatments by chance. Random assignment is what stops the healthier or wealthier group from ending up with the treatment and flattering it.',
+  },
+
+  // --- Mathematics and computing ---
+  {
+    term: 'prime',
+    definition:
+      'A whole number greater than one that can be divided exactly only by one and itself. Two, three, five and seven are prime; nine is not, because three divides it.',
+  },
+  {
+    term: 'proof',
+    definition:
+      'A chain of steps that shows a statement must be true, starting from definitions and accepted rules. A proof is not a test of many examples; it covers every case at once.',
+  },
+  {
+    term: 'algorithm',
+    definition:
+      'A fixed list of steps that turns an input into an answer. A recipe is an algorithm, and so is the method a computer uses to sort a list.',
+  },
+  {
+    term: 'complexity',
+    definition:
+      'How the work an algorithm does grows as its input grows. An algorithm whose work doubles when the input doubles is fast enough for huge inputs; one whose work squares is not.',
+  },
+  {
+    term: 'encryption',
+    definition:
+      'Scrambling a message so that only someone with the key can read it. The scrambling can be public; the key is the secret.',
+  },
+  {
+    term: 'cache',
+    definition:
+      'A small, fast store that keeps copies of data likely to be needed again. Reading from a cache avoids the slow trip to the main memory or the network.',
+  },
+
+  // --- Economics and politics ---
+  {
+    term: 'inflation',
+    definition:
+      'A sustained rise in the general level of prices, so that each unit of money buys less. A one-off price rise is not inflation; the word means the ongoing rate.',
+  },
+  {
+    term: 'interest rate',
+    definition:
+      'The price of borrowing money, expressed as a percentage per year. Central banks raise it to cool spending and lower it to encourage it.',
+  },
+  {
+    term: 'supply and demand',
+    definition:
+      'The way price settles where the amount people want to buy meets the amount others want to sell. If demand rises and supply cannot follow, the price rises.',
+  },
+
+  // --- History and religion ---
+  {
+    term: 'stratigraphy',
+    definition:
+      'Reading layers of soil or rock in the order they were laid down. Lower layers are usually older, and a find that cuts through several layers is usually later than all of them.',
+  },
+  {
+    term: 'radiocarbon dating',
+    definition:
+      'Dating organic material by how much of its radioactive carbon has decayed. It works on bone, wood and charcoal up to about fifty thousand years old, and it cannot date stone.',
+  },
+
+  // --- Literature, art and language ---
+  {
+    term: 'blank verse',
+    definition:
+      'Unrhymed lines of ten syllables with five beats. Shakespeare wrote most of his plays in it because it is close to speech but can carry an argument.',
+  },
+  {
+    term: 'iambic pentameter',
+    definition:
+      'A line of five pairs of syllables with the beat on the second of each pair: da-DUM da-DUM da-DUM da-DUM da-DUM. English falls into that rhythm easily, which is why it dominated poetry for centuries.',
+  },
+];
+
+/** Throws at import on a duplicate, the way the other glossaries do. */
+export const LESSON_GLOSSARY: Record<string, LessonGlossaryEntry> = TERMS.reduce(
+  (all, entry) => {
+    if (all[entry.term]) throw new Error(`lesson glossary: "${entry.term}" is defined twice`);
+    return { ...all, [entry.term]: entry };
+  },
+  {} as Record<string, LessonGlossaryEntry>
+);
+
+export const LESSON_GLOSSARY_TERMS = Object.keys(LESSON_GLOSSARY);
+
+export const lookupTerm = (term: string): LessonGlossaryEntry | undefined =>
+  LESSON_GLOSSARY[String(term || '').trim().toLowerCase()];
