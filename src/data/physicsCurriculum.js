@@ -1,6 +1,7 @@
 import { EARTH_SCIENCE_CURRICULUM } from './earthScienceCurriculum';
 import { SPACE_SCIENCE_CURRICULUM } from './spaceScienceCurriculum';
 import { COMPUTER_SCIENCE_CURRICULUM } from './computerScienceCurriculum';
+import { PHYSICS_SUPERPOSITION } from './lessonSuperposition';
 // Human-written curriculum for VELORA. These notes are written for a curious person, not a textbook dump.
 /**
  * Physics curriculum for VELORA.
@@ -1163,3 +1164,4 @@ PHYSICS_CURRICULUM.modules.push(EARTH_SCIENCE_CURRICULUM.modules[0]);
 PHYSICS_CURRICULUM.modules.push(SPACE_SCIENCE_CURRICULUM.modules[0]);
 // Same reason: the computer-science discipline also resolves through physics.
 PHYSICS_CURRICULUM.modules.push(COMPUTER_SCIENCE_CURRICULUM.modules[0]);
+PHYSICS_CURRICULUM.modules.push(PHYSICS_SUPERPOSITION);
