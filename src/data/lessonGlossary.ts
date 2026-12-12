@@ -1177,6 +1177,106 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The reverse of quantitative easing: a central bank reduces its balance sheet by letting bonds mature or selling them, tightening financial conditions.',
   },
+  {
+    term: 'elasticity',
+    definition:
+      'A measure of how much one economic variable responds to a change in another. Price elasticity of demand measures how much quantity demanded changes when price changes.',
+  },
+  {
+    term: 'market equilibrium',
+    definition:
+      'The price at which the quantity of a good that buyers want to buy equals the quantity that sellers want to sell. At this price, there is no shortage or surplus.',
+  },
+  {
+    term: 'consumer surplus',
+    definition:
+      'The difference between what consumers are willing to pay for a good and what they actually pay. It measures the benefit consumers receive from a market.',
+  },
+  {
+    term: 'producer surplus',
+    definition:
+      'The difference between the price a producer receives and the minimum price they would accept. It measures the benefit producers receive from a market.',
+  },
+  {
+    term: 'deadweight loss',
+    definition:
+      'The loss of economic efficiency that occurs when a market is not in equilibrium, usually due to taxes, price controls or monopoly.',
+  },
+  {
+    term: 'externalities',
+    definition:
+      'Costs or benefits of a transaction that fall on third parties who are not involved in the transaction. Pollution is a negative externality.',
+  },
+  {
+    term: 'public goods',
+    definition:
+      'Goods that are non-excludable and non-rivalrous, meaning one person\'s use does not reduce another\'s and no one can be prevented from using them. National defence is an example.',
+  },
+  {
+    term: 'marginal cost',
+    definition:
+      'The cost of producing one additional unit of a good. It is the key concept in determining how much a firm should produce.',
+  },
+  {
+    term: 'marginal utility',
+    definition:
+      'The additional satisfaction a consumer gets from consuming one more unit of a good. It typically decreases as consumption increases.',
+  },
+  {
+    term: 'opportunity cost',
+    definition:
+      'The value of the next best alternative that is given up when a choice is made. It is the true cost of any decision.',
+  },
+  {
+    term: 'price ceiling',
+    definition:
+      'A legal maximum price. If set below the market equilibrium, it creates a shortage.',
+  },
+  {
+    term: 'price floor',
+    definition:
+      'A legal minimum price. If set above the market equilibrium, it creates a surplus.',
+  },
+  {
+    term: 'shortage',
+    definition:
+      'A situation where the quantity demanded exceeds the quantity supplied at the current price. Prices tend to rise to clear the shortage.',
+  },
+  {
+    term: 'surplus',
+    definition:
+      'A situation where the quantity supplied exceeds the quantity demanded at the current price. Prices tend to fall to clear the surplus.',
+  },
+  {
+    term: 'monopoly',
+    definition:
+      'A market with a single seller. The monopolist can set price above marginal cost, creating deadweight loss.',
+  },
+  {
+    term: 'oligopoly',
+    definition:
+      'A market with a small number of sellers. Firms may collude or compete, and the outcome is uncertain.',
+  },
+  {
+    term: 'perfect competition',
+    definition:
+      'A market with many buyers and sellers, identical products, free entry and exit, and perfect information. No firm has market power.',
+  },
+  {
+    term: 'price discrimination',
+    definition:
+      'Charging different prices to different customers for the same good, based on their willingness to pay.',
+  },
+  {
+    term: 'law of demand',
+    definition:
+      'The principle that, all else being equal, as the price of a good rises, the quantity demanded falls.',
+  },
+  {
+    term: 'law of supply',
+    definition:
+      'The principle that, all else being equal, as the price of a good rises, the quantity supplied rises.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
