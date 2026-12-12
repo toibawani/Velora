@@ -407,6 +407,56 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'An image or action that carries meaning beyond itself without a fixed key. Symbolism is looser than allegory, whose correspondences are meant to be systematic.',
   },
+  {
+    term: 'veil of ignorance',
+    definition:
+      'A device for choosing fair rules: decide before you know which position in society you will occupy, so you cannot rig the rules in your own favour.',
+  },
+  {
+    term: 'allele',
+    definition:
+      'One of the alternative versions of a gene at the same position on a chromosome. An organism inherits one from each parent, and the pair can be the same or different.',
+  },
+  {
+    term: 'stream of consciousness',
+    definition:
+      'A way of writing thought as it passes, with its jumps and unfinished sentences, rather than as a tidy report of what a character decided.',
+  },
+  {
+    term: 'free indirect',
+    definition:
+      'Narration that reports a character\'s thought in the character\'s idiom without quotation marks, blurring the line between narrator and character.',
+  },
+  {
+    term: 'homeomorphic',
+    definition:
+      'Describes two shapes that can be deformed into each other by stretching and bending, without cutting or gluing. A cup and a doughnut are homeomorphic.',
+  },
+  {
+    term: 'euler characteristic',
+    definition:
+      'The number of vertices minus edges plus faces of a map on a surface. It stays the same under deformation and distinguishes a sphere from a torus.',
+  },
+  {
+    term: 'non-proliferation',
+    definition:
+      'The policy of stopping the spread of nuclear weapons to more states, embodied in the 1968 treaty and in inspections rather than in goodwill.',
+  },
+  {
+    term: 'IAEA',
+    definition:
+      'The International Atomic Energy Agency, which inspects nuclear programmes and reports safeguards violations to the United Nations Security Council.',
+  },
+  {
+    term: 'chromosome',
+    definition:
+      'A long molecule of DNA packaged with proteins. Humans have 23 pairs, and each parent contributes one chromosome of each pair to a child.',
+  },
+  {
+    term: 'original position',
+    definition:
+      "Rawls's name for the imagined standpoint in which people choose the rules of their society without knowing what place they will occupy in it.",
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
