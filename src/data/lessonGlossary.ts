@@ -892,6 +892,41 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The organ of the United Nations that can authorise force and make binding decisions. It passed resolutions on Kashmir in 1948 and 1949.',
   },
+  {
+    term: 'refugee',
+    definition:
+      'A person forced to leave their home country because of persecution, war or disaster. The term has a legal definition in the 1951 Refugee Convention.',
+  },
+  {
+    term: 'communal violence',
+    definition:
+      'Violence between groups defined by religion, ethnicity or community. The term is descriptive and does not assign cause.',
+  },
+  {
+    term: 'population exchange',
+    definition:
+      'The organised or forced movement of people across a border so that each state has a more homogeneous population. The 1947 partition produced one of the largest in history.',
+  },
+  {
+    term: 'mass migration',
+    definition:
+      'The movement of a large number of people from one region or country to another, usually driven by war, famine or political change.',
+  },
+  {
+    term: 'Radcliffe Line',
+    definition:
+      'The boundary drawn in 1947 by Sir Cyril Radcliffe between India and Pakistan in Punjab and Bengal. It was published after independence.',
+  },
+  {
+    term: 'two-nation theory',
+    definition:
+      'The idea that Hindus and Muslims of the Indian subcontinent constitute two distinct nations, which underpinned the demand for Pakistan.',
+  },
+  {
+    term: 'Direct Action Day',
+    definition:
+      'The call for protests on 16 August 1946 by the Muslim League, which led to deadly communal riots in Calcutta and elsewhere.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */

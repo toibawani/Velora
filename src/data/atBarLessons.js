@@ -10,6 +10,7 @@ export const LESSONS_AT_BAR = [
   "justice",
   "kashmir",
   "modernism",
+  "partition-india",
   "rights",
   "superposition",
   "topology",
