@@ -457,6 +457,36 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       "Rawls's name for the imagined standpoint in which people choose the rules of their society without knowing what place they will occupy in it.",
   },
+  {
+    term: 'continuum',
+    definition:
+      'A continuous whole with no gaps, such as a line or a stretch of time. Whether the physical world is a continuum is an open question.',
+  },
+  {
+    term: 'sequence',
+    definition:
+      'An ordered list of numbers, usually indexed by the counting numbers. A sequence can have a limit even when it never reaches it.',
+  },
+  {
+    term: 'convergent series',
+    definition:
+      'A sum of infinitely many terms whose partial sums approach a finite limit. The series 1 + 1/2 + 1/4 + ... converges to 2; the harmonic series does not converge.',
+  },
+  {
+    term: 'derivative',
+    definition:
+      'The instantaneous rate of change of a function, defined as the limit of average rates over shorter intervals. Speed is the derivative of position.',
+  },
+  {
+    term: 'bijection',
+    definition:
+      'A pairing that matches every member of one set with exactly one member of another, with none left over. It is how sizes of infinite sets are compared.',
+  },
+  {
+    term: 'diagonal argument',
+    definition:
+      'Cantor\'s proof that the real numbers cannot be listed: build a number that differs from every listed number in at least one digit, so the list is always incomplete.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
