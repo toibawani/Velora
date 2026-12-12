@@ -77,8 +77,9 @@
 .lt-link {
   background: none;
   border: 0;
-  padding: var(--space-2) 0;
+  padding: var(--space-2) var(--space-2);
   min-height: 44px;
+  min-width: 44px;
   font-family: var(--font-sans);
   font-size: var(--text-14);
   color: var(--accent-text);

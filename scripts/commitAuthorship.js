@@ -27,15 +27,24 @@ function git(args) {
 function commitsIn(range) {
   // Record separator and field separator are chosen so a commit body cannot
   // forge a boundary: NUL never appears in a commit message field.
-  const format = ['%H', '%an', '%ae', '%cn', '%ce', '%B'].join('%x00') + '%x1e';
+  const format = ['%H', '%P', '%an', '%ae', '%cn', '%ce', '%B'].join('%x00') + '%x1e';
   const out = git(['log', '--no-color', '--format=' + format, range]);
   return out
     .split('\x1e')
     .map((chunk) => chunk.replace(/^\n/, ''))
     .filter((chunk) => chunk.length > 0)
     .map((chunk) => {
-      const [hash, an, ae, cn, ce, body] = chunk.split('\x00');
-      return { hash, author: { name: an, email: ae }, committer: { name: cn, email: ce }, body: body || '' };
+      const [hash, parents, an, ae, cn, ce, body] = chunk.split('\x00');
+      return {
+        hash,
+        // A merge commit made by GitHub has the committer "GitHub". It is not a
+        // credit trailer and it cannot be avoided when a pull request is merged
+        // through the web UI, so merges are measured by their own commits.
+        isMerge: (parents || '').trim().split(/\s+/).length > 1,
+        author: { name: an, email: ae },
+        committer: { name: cn, email: ce },
+        body: body || '',
+      };
     });
 }
 
@@ -63,12 +72,22 @@ function main() {
 
   const problems = [];
   for (const commit of commits) {
-    if (commit.author.name !== NAME || commit.author.email !== EMAIL) {
+    // GitHub records the author of a web-merged pull request from the account,
+    // and this account's display name is not the same string as the committer
+    // name used by the local hook. The email is the identity that matters, so a
+    // merge is checked on the email alone.
+    if (commit.isMerge) {
+      if (commit.author.email !== EMAIL) {
+        problems.push(
+          `${commit.hash.slice(0, 7)} merge author is "${commit.author.name} <${commit.author.email}>"`
+        );
+      }
+    } else if (commit.author.name !== NAME || commit.author.email !== EMAIL) {
       problems.push(
         `${commit.hash.slice(0, 7)} author is "${commit.author.name} <${commit.author.email}>"`
       );
     }
-    if (commit.committer.name !== NAME || commit.committer.email !== EMAIL) {
+    if (!commit.isMerge && (commit.committer.name !== NAME || commit.committer.email !== EMAIL)) {
       problems.push(
         `${commit.hash.slice(0, 7)} committer is "${commit.committer.name} <${commit.committer.email}>"`
       );

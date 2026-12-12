@@ -1227,3 +1227,41 @@ button.ui-row:hover {
   background: var(--bg-elevated);
   color: var(--text-primary);
 }
+
+.ui-check {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  cursor: pointer;
+}
+/* A checkbox is 13px wide in every browser, and the label around it is the
+   real target. The input keeps the full label as its box so a tap anywhere on
+   the row toggles it, while the box drawn to its left stays small. */
+.ui-check input[type='checkbox'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.ui-check::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--bg-elevated);
+}
+.ui-check:has(input:checked)::before {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary);
+}
+.ui-check input:focus-visible + span {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
