@@ -507,6 +507,36 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'Any record, in a detector or in the environment, that reveals which of two routes a particle took. If the record exists, interference disappears.',
   },
+  {
+    term: 'ribosome',
+    definition:
+      'The machine that builds proteins from an RNA message. A virus has none of its own, which is why it must borrow the host cell\'s.',
+  },
+  {
+    term: 'genome',
+    definition:
+      'The complete set of genetic material in an organism or virus. A human genome has about three billion base pairs; a small virus has a few thousand.',
+  },
+  {
+    term: 'antibody',
+    definition:
+      'A protein made by the immune system that binds to a specific target and blocks or marks it. Vaccines work by producing antibodies without the disease.',
+  },
+  {
+    term: 'zoonosis',
+    definition:
+      'An infection that passes from an animal to a person. Most new human infectious diseases are zoonoses, and the jump usually needs a receptor that fits both hosts.',
+  },
+  {
+    term: 'bacteriophage',
+    definition:
+      'A virus that infects bacteria. Phages are the most numerous biological entities on Earth and were used as antibacterial therapy before antibiotics.',
+  },
+  {
+    term: 'vaccine',
+    definition:
+      'A preparation that teaches the immune system to recognise a pathogen without causing the disease. It works by presenting an antigen, a piece of the pathogen or a weakened version of it.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
