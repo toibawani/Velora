@@ -71,7 +71,7 @@ PASS  indus-390-light: outside tap closes the panel
 PASS  indus-1280-dark: lesson renders tap-to-define buttons (6)
 PASS  indus-1280-dark: clicking a term opens a definition
 PASS  indus-1280-dark: panel fits horizontally (385..737 of 1280)
-PASS  indus-1280-dark: panel fits vertically (251..399 of 900)
+PASS  indus-1280-dark: panel fits vertically (227..375 of 900)
 PASS  indus-1280-dark: panel has a readable height (148)
 PASS  indus-1280-dark: tap target height 44px
 PASS  indus-1280-dark: opening the panel does not move the paragraph (top 336 -> 336)
