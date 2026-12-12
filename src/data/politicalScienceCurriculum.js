@@ -1,3 +1,4 @@
+import { POLITICS_EXTRA } from './secondBatchLessons';
 // Human-written curriculum for VELORA. Political Science had 71 Atlas topics and
 // no curriculum, so every one of them reported itself as a field with nothing
 // written behind it. Topic titles here match the Atlas exactly, because the
@@ -435,3 +436,5 @@ export const POLITICAL_SCIENCE_CURRICULUM = {
     },
   ],
 };
+
+POLITICAL_SCIENCE_CURRICULUM.modules.push(POLITICS_EXTRA);

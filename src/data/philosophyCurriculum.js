@@ -1,3 +1,4 @@
+import { PHILOSOPHY_EXTRA } from './secondBatchLessons';
 // Human-written philosophy curriculum for VELORA.
 /**
  * Philosophy curriculum for VELORA.
@@ -102,7 +103,7 @@ export const PHILOSOPHY_CURRICULUM = {
         ]
       },
       { id: 'philosophy-of-mind', title: 'Philosophy of Mind', kicker: 'What is it like to be you?', minutes: 13,
-        story: 'A bat navigates by echolocation and we do not. The question is whether there is something it is like to be that bat, and whether that question can be answered from the outside.',
+        story: 'A bat finds its way by echolocation and we do not. The question is whether there is something it is like to be that bat, and whether that question can be answered from the outside.',
         sections: [
           { heading: 'The hard problem', body: 'Chalmers distinguished the easy problems of consciousness - how the brain processes information, controls behaviour, integrates data - from the hard problem: why any of that processing is accompanied by subjective experience at all. The easy problems may be solved by neuroscience; the hard problem is why there is a "what it is like" rather than nothing. The distinction is contested but it names something real: we can explain every function of a system and still not have explained why it feels like anything.' },
           { heading: 'Dualism and its troubles', body: 'Descartes proposed that mind and body are distinct substances, which explains why mental states feel non-physical but leaves the problem of how they interact. If the mind is not physical, it cannot push the body, and if it is physical, it is not a separate substance. The interaction problem is the reason most philosophers have abandoned substance dualism while keeping the intuition that something about consciousness resists physical description.' },
@@ -215,3 +216,5 @@ export const PHILOSOPHY_CURRICULUM = {
     ] }
   ]
 };
+
+PHILOSOPHY_CURRICULUM.modules.push(PHILOSOPHY_EXTRA);

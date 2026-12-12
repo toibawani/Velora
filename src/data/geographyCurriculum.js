@@ -1,3 +1,4 @@
+import { GEOGRAPHY_EXTRA } from './secondBatchLessons';
 // Human-written curriculum for VELORA. Geography had 55 Atlas topics and no
 // curriculum at all. These lessons sit at the Atlas topic names, so a tap on
 // Rivers or Monsoons opens the read instead of a page about an empty field.
@@ -318,7 +319,7 @@ export const GEOGRAPHY_CURRICULUM = {
           sections: [
             {
               heading: 'Rent, and the curve that sorts the city',
-              body: 'Every use of land will pay a maximum for a site, and that maximum falls with distance from the centre at different rates. Shops, which depend on footfall, bid high near the middle and drop steeply. Housing bids less and falls more slowly, because a household will trade a longer journey for a garden. The {{bid-rent}} curves cross, and where they cross is where the shops stop and the houses begin. Change transport, and the slope of the curves changes: a new motorway flattens the housing curve and pushes the city outwards, which is sprawl described as a line on a graph.',
+              body: 'Every use of land will pay a maximum for a site, and that maximum falls with distance from the centre at different rates. Shops, which depend on footfall, bid high near the middle and drop steeply. Housing bids less and falls more slowly, because a household will trade a longer trip for a garden. The {{bid-rent}} curves cross, and where they cross is where the shops stop and the houses begin. Change transport, and the slope of the curves changes: a new motorway flattens the housing curve and pushes the city outwards, which is sprawl described as a line on a graph.',
             },
             {
               heading: 'Four models, one argument',
@@ -434,3 +435,5 @@ export const GEOGRAPHY_CURRICULUM = {
     },
   ],
 };
+
+GEOGRAPHY_CURRICULUM.modules.push(GEOGRAPHY_EXTRA);

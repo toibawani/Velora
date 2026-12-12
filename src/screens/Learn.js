@@ -10,6 +10,9 @@ import { Disc } from '@phosphor-icons/react/dist/csr/Disc';
 import { Dna } from '@phosphor-icons/react/dist/csr/Dna';
 import { FileText } from '@phosphor-icons/react/dist/csr/FileText';
 import { GlobeHemisphereWest } from '@phosphor-icons/react/dist/csr/GlobeHemisphereWest';
+import { MathOperations } from '@phosphor-icons/react/dist/csr/MathOperations';
+import { TrendUp } from '@phosphor-icons/react/dist/csr/TrendUp';
+import { FirstAid } from '@phosphor-icons/react/dist/csr/FirstAid';
 import { Scales } from '@phosphor-icons/react/dist/csr/Scales';
 import { Flask as FlaskConical } from '@phosphor-icons/react/dist/csr/Flask';
 import { Headphones } from '@phosphor-icons/react/dist/csr/Headphones';
@@ -129,6 +132,10 @@ function Learn({ setScreen, selectedSubject, setSelectedSubject, initialView = '
     literature: BookOpen,
     'political-science': Scales,
     geography: GlobeHemisphereWest,
+    mathematics: MathOperations,
+    psychology: Brain,
+    economics: TrendUp,
+    medicine: FirstAid,
   };
   // Topic titles the learner has spent real time on in this subject.
   //

@@ -1,3 +1,6 @@
+import { EARTH_SCIENCE_CURRICULUM } from './earthScienceCurriculum';
+import { SPACE_SCIENCE_CURRICULUM } from './spaceScienceCurriculum';
+import { COMPUTER_SCIENCE_CURRICULUM } from './computerScienceCurriculum';
 // Human-written curriculum for VELORA. These notes are written for a curious person, not a textbook dump.
 /**
  * Physics curriculum for VELORA.
@@ -976,7 +979,7 @@ export const PHYSICS_CURRICULUM = {
         id: 'volcanoes', title: 'Volcanoes', kicker: 'Fire from inside the Earth', minutes: 15,
         story: 'A volcano is an opening in the Earth\'s crust through which molten rock, ash and gases escape. They form where tectonic plates pull apart, collide or slide, and occasionally in the middle of a plate over a hot spot. Eruptions range from gentle lava flows that build new land to explosive blasts that darken the sky for years. Volcanoes are dangerous, but they also create fertile soil, new islands and the atmosphere we breathe.',
         sections: [
-          { heading: 'Magma and its journey', body: 'Magma is molten rock beneath the surface; lava is what it is called once it erupts. It forms when rock in the mantle melts, usually because pressure drops as plates separate or because water released from a subducting plate lowers the melting point. The magma rises because it is less dense than the surrounding rock, and it collects in chambers a few kilometres below the surface. How easily it flows depends on its silica content: low-silica basalt flows like honey, while high-silica rhyolite is thick and traps gas. Temperature matters too: hotter magma is runnier. The difference between a gentle Hawaiian eruption and a violent one is largely how easily the gas can escape, which is set by the magma\'s recipe and how fast it rises. Some magmas sit for centuries before erupting, giving monitoring networks time to prepare.' },
+          { heading: 'Magma on the way up', body: 'Magma is molten rock beneath the surface; lava is what it is called once it erupts. It forms when rock in the mantle melts, usually because pressure drops as plates separate or because water released from a subducting plate lowers the melting point. The magma rises because it is less dense than the surrounding rock, and it collects in chambers a few kilometres below the surface. How easily it flows depends on its silica content: low-silica basalt flows like honey, while high-silica rhyolite is thick and traps gas. Temperature matters too: hotter magma is runnier. The difference between a gentle Hawaiian eruption and a violent one is largely how easily the gas can escape, which is set by the magma\'s recipe and how fast it rises. Some magmas sit for centuries before erupting, giving monitoring networks time to prepare.' },
           { heading: 'Why some volcanoes explode', body: 'The violence of an eruption depends on gas content and viscosity. Dissolved gases, mainly water vapour and carbon dioxide, come out of solution as pressure drops, like opening a shaken bottle. In runny basalt the gas escapes gently, producing lava fountains and flows. In thick, gas-rich magma the bubbles cannot escape, pressure builds, and the eruption is explosive, shattering the magma into ash and pumice. {{internal-energy}} stored in the magma drives the expansion.' },
           { heading: 'Volcano types', body: 'Shield volcanoes, like Mauna Loa in Hawaii, are built from many thin lava flows and have gentle slopes. Stratovolcanoes, like Mount Fuji and Mount St. Helens, alternate lava and ash layers and have steep sides. Cinder cones are small and steep, built from blobs of lava thrown into the air. Calderas form when a large eruption empties the magma chamber and the ground collapses into it, creating a wide depression.' },
           { heading: 'Effects on climate and life', body: 'Large eruptions can cool the climate for years. Mount Tambora in 1815 ejected so much sulphur dioxide that 1816 became the Year Without a Summer, with crop failures across the Northern Hemisphere. On the other hand, volcanic soils are among the most fertile on Earth, and the gases volcanoes released over billions of years helped build the atmosphere and oceans. {{entropy}} increases as heat and gases spread into the air. The 1883 eruption of Krakatoa was heard 4,800 kilometres away and produced sunsets so red that fire brigades were called. Volcanic ash can ground aircraft, as happened in 2010 when Eyjafjallajokull closed European airspace for weeks. Ash is also a hazard to engines and electronics far downwind. Communities near active volcanoes learn to live with the risk and the benefit. That balance is ancient.' },
@@ -1176,3 +1179,12 @@ export const PHYSICS_CURRICULUM = {
     },
   ]
 };
+
+// Stars lives in the space-science discipline of the Atlas. That discipline
+// resolves through the physics subject by default, so the lesson is merged here
+// rather than repointing the whole discipline and losing the seven topics that
+// already resolved through physics.
+PHYSICS_CURRICULUM.modules.push(EARTH_SCIENCE_CURRICULUM.modules[0]);
+PHYSICS_CURRICULUM.modules.push(SPACE_SCIENCE_CURRICULUM.modules[0]);
+// Same reason: the computer-science discipline also resolves through physics.
+PHYSICS_CURRICULUM.modules.push(COMPUTER_SCIENCE_CURRICULUM.modules[0]);

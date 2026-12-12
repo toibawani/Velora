@@ -1,3 +1,4 @@
+import { LITERATURE_EXTRA } from './secondBatchLessons';
 // Human-written curriculum for VELORA. The literature field had an Atlas and no
 // writing behind it, so every one of its topics opened a page saying so. These
 // lessons are keyed to the Atlas topic names exactly, because a lesson with a
@@ -435,3 +436,5 @@ export const LITERATURE_CURRICULUM = {
     },
   ],
 };
+
+LITERATURE_CURRICULUM.modules.push(LITERATURE_EXTRA);

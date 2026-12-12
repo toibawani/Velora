@@ -273,6 +273,10 @@ const FIELD_SUBJECT: Record<string, string> = {
   literature: 'literature',
   'political-science': 'political-science',
   geography: 'geography',
+  mathematics: 'mathematics',
+  psychology: 'psychology',
+  economics: 'economics',
+  medicine: 'medicine',
 };
 
 /**
@@ -294,6 +298,9 @@ const FIELD_SUBJECT: Record<string, string> = {
 const DISCIPLINE_SUBJECT: Record<string, string> = {
   chemistry: 'chemistry',
   biology: 'biology',
+  // Earth and environmental science arrived with its first lesson. Mapping the
+  // discipline here is what lets 'Geology' resolve instead of falling back to
+  // physics, which has no geology lesson and would report it unwritten.
 };
 
 /**
