@@ -717,6 +717,76 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'In Plato, the perfect and unchanging realities of which the things we see are copies. The cave allegory is a picture of turning from shadows to them.',
   },
+  {
+    term: 'dominant',
+    definition:
+      'An allele whose effect is visible when only one copy is present. Dominance says nothing about how common or useful the allele is.',
+  },
+  {
+    term: 'recessive',
+    definition:
+      'An allele whose effect is visible only when both copies are the same. A recessive allele can be common.',
+  },
+  {
+    term: 'gamete',
+    definition:
+      'A reproductive cell, sperm or egg, carrying one copy of each chromosome. Gametes are haploid.',
+  },
+  {
+    term: 'heterozygote',
+    definition:
+      'An organism carrying two different alleles of a gene. A heterozygote shows the dominant trait if one allele is dominant.',
+  },
+  {
+    term: 'genotype',
+    definition:
+      'The set of alleles an organism carries. The genotype is not the same as the visible trait.',
+  },
+  {
+    term: 'phenotype',
+    definition:
+      'The visible or measurable trait of an organism. The phenotype comes from the genotype interacting with the environment.',
+  },
+  {
+    term: 'epigenetics',
+    definition:
+      'The study of chemical marks on DNA that change gene expression without changing the sequence. Whether such marks pass to the next generation in mammals is still being worked out.',
+  },
+  {
+    term: 'heritability',
+    definition:
+      'The fraction of variation in a trait in a population that is due to genetic variation. It is a ratio of variances, not a property of a gene.',
+  },
+  {
+    term: 'recombination',
+    definition:
+      'The exchange of DNA between paired chromosomes during gamete formation. It is the reason linked genes are not always inherited together.',
+  },
+  {
+    term: 'pedigree',
+    definition:
+      'A chart of family relationships used to track how a trait is inherited. A pedigree showing only males affected hints at a sex-linked gene.',
+  },
+  {
+    term: 'genetic counselling',
+    definition:
+      'Advice given to families about genetic risk, testing and inheritance. It turns ratios into decisions.',
+  },
+  {
+    term: 'sex-linked',
+    definition:
+      'A gene located on a sex chromosome, usually the X. Sex-linked recessive traits show up far more often in males.',
+  },
+  {
+    term: 'X chromosome',
+    definition:
+      'One of the two sex chromosomes. Humans have XX or XY; the X carries many genes that the Y does not.',
+  },
+  {
+    term: 'gene',
+    definition:
+      'A length of DNA that carries the instructions for making a product, usually a protein, or for a trait. Genes are the units of heredity.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
