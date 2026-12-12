@@ -677,6 +677,46 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The pressure that keeps certain particles apart because no two can occupy the same quantum state. It holds up white dwarfs and neutron stars.',
   },
+  {
+    term: 'satire',
+    definition:
+      'Writing that holds up human folly or vice to ridicule. Satire needs the thing it mocks to be recognisable, or the joke fails.',
+  },
+  {
+    term: 'fable',
+    definition:
+      'A short story, usually with animals, that ends with a stated moral. The moral is the point, not a hidden second level.',
+  },
+  {
+    term: 'parable',
+    definition:
+      'A short story that illustrates a moral or spiritual point by analogy. The Good Samaritan is a parable: it is meant to be taken straight.',
+  },
+  {
+    term: 'realism',
+    definition:
+      'The literary movement that tried to show life as it is, without allegory or idealisation. It is the main reason allegory declined in the nineteenth century.',
+  },
+  {
+    term: 'propaganda',
+    definition:
+      'Material designed to promote a cause or point of view, often by simplifying or distorting. Propaganda needs its second level and is damaged by a strong surface story.',
+  },
+  {
+    term: 'censorship',
+    definition:
+      'The suppression or control of writing, speech or other expression by an authority. Allegory has been used both to evade it and to be read into by it.',
+  },
+  {
+    term: 'allegoresis',
+    definition:
+      'The practice of reading a text as an allegory. It is useful on some texts and violent on others.',
+  },
+  {
+    term: 'Forms',
+    definition:
+      'In Plato, the perfect and unchanging realities of which the things we see are copies. The cave allegory is a picture of turning from shadows to them.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
