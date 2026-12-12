@@ -68,11 +68,11 @@ describe('Persian pack content', () => {
   });
 
   it('refers only to words that exist in the lexicon', () => {
-    lessons.forEach((lesson) => {
-      lesson.steps.forEach((step) => {
-        if (step.wordId) expect(wordIds.has(step.wordId)).toBe(true);
-      });
-    });
+    const unknown = lessons
+      .flatMap((lesson) => lesson.steps)
+      .filter((step) => step.wordId && !wordIds.has(step.wordId))
+      .map((step) => step.wordId);
+    expect(unknown).toEqual([]);
   });
 
   it('uses Persian letters and Persian digits everywhere', () => {
