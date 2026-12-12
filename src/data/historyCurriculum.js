@@ -1,4 +1,5 @@
 import { HISTORY_EXTRA } from './secondBatchLessons';
+import { HISTORY_PARTITION_INDIA } from './lessonPartitionIndia';
 // Human-written history curriculum for VELORA.
 /**
  * History curriculum for VELORA.
@@ -207,3 +208,4 @@ export const HISTORY_CURRICULUM = {
 };
 
 HISTORY_CURRICULUM.modules.push(HISTORY_EXTRA);
+HISTORY_CURRICULUM.modules.push(HISTORY_PARTITION_INDIA);
