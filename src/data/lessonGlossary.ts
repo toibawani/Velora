@@ -1727,6 +1727,106 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'Economic activity that is not regulated or taxed by the government. It is large in developing countries and provides income but no protection.',
   },
+  {
+    term: 'public economics',
+    definition:
+      'The study of government taxation, spending and debt. It asks how governments should raise and spend money.',
+  },
+  {
+    term: 'tax incidence',
+    definition:
+      'The study of who actually bears the burden of a tax. It is not always the person who pays it.',
+  },
+  {
+    term: 'progressive tax',
+    definition:
+      'A tax where the rate rises with income. It reduces inequality but may reduce incentives to work.',
+  },
+  {
+    term: 'regressive tax',
+    definition:
+      'A tax where the rate falls with income. Sales taxes and excise duties are often regressive.',
+  },
+  {
+    term: 'value added tax',
+    definition:
+      'A consumption tax levied at each stage of production. It is efficient but regressive unless exemptions are used.',
+  },
+  {
+    term: 'public good',
+    definition:
+      'A good that is non-excludable and non-rivalrous, like national defence or clean air. Markets underprovide public goods.',
+  },
+  {
+    term: 'externality',
+    definition:
+      'A cost or benefit that affects a third party not involved in a transaction. Pollution is a negative externality.',
+  },
+  {
+    term: 'cost-benefit analysis',
+    definition:
+      'A method for evaluating policies by comparing their costs and benefits. It is widely used but has limits.',
+  },
+  {
+    term: 'government debt',
+    definition:
+      'The total amount a government owes. It is the accumulation of past deficits. High debt can be sustainable or dangerous depending on growth and interest rates.',
+  },
+  {
+    term: 'deficit',
+    definition:
+      'The amount by which government spending exceeds revenue in a year. It must be financed by borrowing.',
+  },
+  {
+    term: 'austerity',
+    definition:
+      'The policy of cutting government spending to reduce deficits. It can restore confidence but may deepen recessions.',
+  },
+  {
+    term: 'crowding out',
+    definition:
+      'The reduction in private investment caused by government borrowing, which raises interest rates.',
+  },
+  {
+    term: 'social insurance',
+    definition:
+      'Programmes that protect people against risks like unemployment, illness and old age. They are the core of the welfare state.',
+  },
+  {
+    term: 'welfare state',
+    definition:
+      'A system where the government provides social insurance, health care and education. It reduces poverty and inequality.',
+  },
+  {
+    term: 'universal basic income',
+    definition:
+      'A regular payment to every citizen, regardless of income or work status. It is debated as a response to automation.',
+  },
+  {
+    term: 'Laffer curve',
+    definition:
+      'The idea that there is an optimal tax rate that maximises revenue. Beyond it, higher rates reduce revenue by discouraging work.',
+  },
+  {
+    term: 'tax evasion',
+    definition:
+      'Illegal non-payment of taxes. It is a major problem in many countries and reduces government revenue.',
+  },
+  {
+    term: 'tax avoidance',
+    definition:
+      'Legal reduction of tax liability through loopholes and planning. It is controversial but not illegal.',
+  },
+  {
+    term: 'fiscal multiplier',
+    definition:
+      'The amount by which GDP increases for each unit of government spending. It is larger in recessions and when interest rates are low.',
+  },
+  {
+    term: 'debt sustainability',
+    definition:
+      'The condition where a government can service its debt without defaulting. It depends on growth, interest rates and primary balance.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
