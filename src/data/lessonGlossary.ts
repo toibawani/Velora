@@ -1932,6 +1932,111 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The idea that governments can nudge people toward better choices without restricting freedom. It is the philosophy behind nudge policy.',
   },
+  {
+    term: 'rule of law',
+    definition:
+      'The principle that all persons and institutions are subject to and accountable to law that is fairly applied and enforced.',
+  },
+  {
+    term: 'separation of powers',
+    definition:
+      'The division of government into legislative, executive and judicial branches to prevent concentration of power.',
+  },
+  {
+    term: 'civil law',
+    definition:
+      'A legal system based on written codes and statutes, derived from Roman law. It is used in most of continental Europe and Latin America.',
+  },
+  {
+    term: 'constitutional law',
+    definition:
+      'The body of law that defines the structure of government and the rights of citizens. It is the supreme law of the land.',
+  },
+  {
+    term: 'criminal law',
+    definition:
+      'The body of law that defines crimes and their punishments. It is enforced by the state against individuals.',
+  },
+  {
+    term: 'civil law (disputes)',
+    definition:
+      'The body of law that governs disputes between private parties, such as contracts and torts. It is distinct from criminal law.',
+  },
+  {
+    term: 'tort',
+    definition:
+      'A civil wrong that causes harm to another person. Torts include negligence, defamation and trespass.',
+  },
+  {
+    term: 'contract',
+    definition:
+      'A legally binding agreement between parties. Contracts are the foundation of commercial law.',
+  },
+  {
+    term: 'jurisdiction',
+    definition:
+      'The authority of a court to hear a case. It is defined by geography, subject matter and the parties involved.',
+  },
+  {
+    term: 'precedent',
+    definition:
+      'A previous court decision that guides future cases. It is the basis of common law reasoning.',
+  },
+  {
+    term: 'stare decisis',
+    definition:
+      'The doctrine that courts should follow precedent. It promotes consistency and predictability in the law.',
+  },
+  {
+    term: 'natural law',
+    definition:
+      'The theory that law should reflect universal moral principles. It is contrasted with positive law, which is what the state enacts.',
+  },
+  {
+    term: 'positive law',
+    definition:
+      'Law that is enacted by a legitimate authority. It is contrasted with natural law, which is based on moral principles.',
+  },
+  {
+    term: 'human rights',
+    definition:
+      'Rights inherent to all human beings, regardless of nationality, sex, religion or other status. They are enshrined in international law.',
+  },
+  {
+    term: 'international law',
+    definition:
+      'The set of rules that govern relations between states. It is based on treaties, custom and general principles.',
+  },
+  {
+    term: 'sovereignty',
+    definition:
+      'The supreme authority of a state within its territory. It is the foundation of international law.',
+  },
+  {
+    term: 'legal positivism',
+    definition:
+      'The theory that law is what the state enacts, regardless of its moral content. It is associated with H.L.A. Hart.',
+  },
+  {
+    term: 'legal realism',
+    definition:
+      'The theory that law is what judges actually do, not what they say. It emphasises the social and political context of decisions.',
+  },
+  {
+    term: 'originalism',
+    definition:
+      'The theory that the Constitution should be interpreted according to its original meaning. It is a major approach in US constitutional law.',
+  },
+  {
+    term: 'living constitution',
+    definition:
+      'The theory that the Constitution should be interpreted in light of contemporary values and circumstances.',
+  },
+  {
+    term: 'jurisprudence',
+    definition:
+      'The theory and philosophy of law. It asks what law is, why it exists and how it should be interpreted.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */

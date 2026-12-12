@@ -10,6 +10,7 @@ import { MATHEMATICS_CURRICULUM } from './mathematicsCurriculum';
 import { PSYCHOLOGY_CURRICULUM } from './psychologyCurriculum';
 import { ECONOMICS_CURRICULUM } from './economicsCurriculum';
 import { MEDICINE_CURRICULUM } from './medicineCurriculum';
+import { LAW_CURRICULUM } from './lawCurriculum';
 
-export const CURRICULUM = { physics: PHYSICS_CURRICULUM, philosophy: PHILOSOPHY_CURRICULUM, history: HISTORY_CURRICULUM, chemistry: CHEMISTRY_CURRICULUM, biology: BIOLOGY_CURRICULUM, literature: LITERATURE_CURRICULUM, 'political-science': POLITICAL_SCIENCE_CURRICULUM, geography: GEOGRAPHY_CURRICULUM, mathematics: MATHEMATICS_CURRICULUM, psychology: PSYCHOLOGY_CURRICULUM, economics: ECONOMICS_CURRICULUM, medicine: MEDICINE_CURRICULUM };
+export const CURRICULUM = { physics: PHYSICS_CURRICULUM, philosophy: PHILOSOPHY_CURRICULUM, history: HISTORY_CURRICULUM, chemistry: CHEMISTRY_CURRICULUM, biology: BIOLOGY_CURRICULUM, literature: LITERATURE_CURRICULUM, 'political-science': POLITICAL_SCIENCE_CURRICULUM, geography: GEOGRAPHY_CURRICULUM, mathematics: MATHEMATICS_CURRICULUM, psychology: PSYCHOLOGY_CURRICULUM, economics: ECONOMICS_CURRICULUM, medicine: MEDICINE_CURRICULUM, law: LAW_CURRICULUM };
 export const getTopic = (subjectId, topicId) => (CURRICULUM[subjectId]?.modules || []).flatMap((module) => module.topics.map((topic) => ({ ...topic, moduleTitle: module.title }))).find((topic) => topic.id === topicId);
