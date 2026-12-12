@@ -1047,6 +1047,136 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The economic growth that can result when a country has a large working-age population relative to dependants. India is currently in this phase.',
   },
+  {
+    term: 'stagflation',
+    definition:
+      'A situation where inflation and unemployment are both high at the same time. It contradicts the usual trade-off between the two.',
+  },
+  {
+    term: 'monetarism',
+    definition:
+      'The school of economic thought that holds that the money supply is the main driver of inflation and that central banks should follow strict rules.',
+  },
+  {
+    term: 'quantitative easing',
+    definition:
+      'A policy where a central bank buys large amounts of financial assets to lower long-term interest rates and stimulate the economy.',
+  },
+  {
+    term: 'fiscal policy',
+    definition:
+      'The use of government spending and taxation to influence the economy. It is set by governments, not central banks.',
+  },
+  {
+    term: 'monetary policy',
+    definition:
+      'The control of the money supply and interest rates by a central bank to manage inflation and growth.',
+  },
+  {
+    term: 'central bank',
+    definition:
+      'The institution that manages a country\'s currency, money supply and interest rates. Examples include the Federal Reserve and the European Central Bank.',
+  },
+  {
+    term: 'consumer price index',
+    definition:
+      'A measure of the average change in prices paid by consumers for a basket of goods and services. It is the most common measure of inflation.',
+  },
+  {
+    term: 'producer price index',
+    definition:
+      'A measure of the average change in prices received by domestic producers for their output. It often leads consumer prices.',
+  },
+  {
+    term: 'hyperinflation',
+    definition:
+      'Extremely high and accelerating inflation, usually above 50 percent per month. It destroys a currency and usually ends with a new one.',
+  },
+  {
+    term: 'deflation',
+    definition:
+      'A sustained fall in the general price level. It is the opposite of inflation and can be as damaging.',
+  },
+  {
+    term: 'disinflation',
+    definition:
+      'A slowing of the rate of inflation. Prices are still rising, but more slowly. It is not the same as deflation.',
+  },
+  {
+    term: 'purchasing power',
+    definition:
+      'The amount of goods and services that a unit of money can buy. Inflation erodes purchasing power.',
+  },
+  {
+    term: 'real wage',
+    definition:
+      'The wage adjusted for inflation, measuring what the wage can actually buy. If nominal wages rise 3 percent and inflation is 5 percent, the real wage fell 2 percent.',
+  },
+  {
+    term: 'nominal wage',
+    definition:
+      'The wage measured in money terms, without adjusting for inflation. It is the number on the payslip.',
+  },
+  {
+    term: 'Phillips curve',
+    definition:
+      'The observed inverse relationship between unemployment and inflation. It is a useful guide but not a law, and it breaks down in stagflation.',
+  },
+  {
+    term: 'output gap',
+    definition:
+      'The difference between actual GDP and potential GDP. A positive gap means the economy is running hot and inflation pressure is building.',
+  },
+  {
+    term: 'money supply',
+    definition:
+      'The total amount of money in circulation in an economy, including cash and bank deposits. Central banks influence it but do not control it precisely.',
+  },
+  {
+    term: 'velocity of money',
+    definition:
+      'The rate at which money changes hands in an economy. If velocity falls, the same money supply produces less inflation.',
+  },
+  {
+    term: 'wage-price spiral',
+    definition:
+      'A feedback loop where rising wages push up prices, which push up wages again. It can sustain inflation after the original shock has passed.',
+  },
+  {
+    term: 'cost-push inflation',
+    definition:
+      'Inflation caused by rising production costs, such as wages or raw materials, that are passed on to consumers.',
+  },
+  {
+    term: 'demand-pull inflation',
+    definition:
+      'Inflation caused by aggregate demand exceeding the economy\'s capacity to produce goods and services.',
+  },
+  {
+    term: 'built-in inflation',
+    definition:
+      'Inflation that persists because of expectations and institutional factors, such as indexed wages and contracts, even after shocks have passed.',
+  },
+  {
+    term: 'inflation targeting',
+    definition:
+      'A monetary policy framework where the central bank sets a specific inflation rate as its goal and adjusts interest rates to achieve it.',
+  },
+  {
+    term: 'neutral rate',
+    definition:
+      'The interest rate that neither stimulates nor restrains the economy. It is unobservable and estimated with uncertainty.',
+  },
+  {
+    term: 'forward guidance',
+    definition:
+      'Communication by a central bank about the likely future path of interest rates, used to shape market expectations.',
+  },
+  {
+    term: 'quantitative tightening',
+    definition:
+      'The reverse of quantitative easing: a central bank reduces its balance sheet by letting bonds mature or selling them, tightening financial conditions.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
