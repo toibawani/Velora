@@ -487,6 +487,26 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'Cantor\'s proof that the real numbers cannot be listed: build a number that differs from every listed number in at least one digit, so the list is always incomplete.',
   },
+  {
+    term: 'electron',
+    definition:
+      'The lightest charged particle, found in every atom. Its wave behaviour is what makes electron microscopes able to resolve atoms.',
+  },
+  {
+    term: 'photon',
+    definition:
+      'A single quantum of light. A photon has no mass and travels at the speed of light, and its energy is set by its frequency.',
+  },
+  {
+    term: 'probability amplitude',
+    definition:
+      'A complex number attached to each possible path or outcome. Amplitudes add before they are squared into probabilities, which is why they can cancel.',
+  },
+  {
+    term: 'which-path information',
+    definition:
+      'Any record, in a detector or in the environment, that reveals which of two routes a particle took. If the record exists, interference disappears.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
