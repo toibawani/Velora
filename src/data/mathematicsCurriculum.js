@@ -1,4 +1,5 @@
 import { MATHEMATICS_ZENO } from './lessonInfinity';
+import { MATHEMATICS_TOPOLOGY } from './lessonTopology';
 /**
  * Mathematics lessons.
  *
@@ -94,3 +95,4 @@ export const MATHEMATICS_CURRICULUM = {
 };
 
 MATHEMATICS_CURRICULUM.modules.push(MATHEMATICS_ZENO);
+MATHEMATICS_CURRICULUM.modules.push(MATHEMATICS_TOPOLOGY);
