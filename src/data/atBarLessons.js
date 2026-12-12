@@ -5,6 +5,8 @@ export const LESSONS_AT_BAR = [
   "epic",
   "hydrocarbons",
   "infinity",
+  "justice",
+  "rights",
   "superposition",
   "viruses"
 ];
