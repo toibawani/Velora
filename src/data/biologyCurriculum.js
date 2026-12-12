@@ -1,3 +1,4 @@
+import { BIOLOGY_VIRUSES } from './lessonViruses';
 /**
  * Biology curriculum for VELORA.
  *
@@ -289,3 +290,4 @@ export const BIOLOGY_CURRICULUM = {
     ] }
   ]
 };
+BIOLOGY_CURRICULUM.modules.push(BIOLOGY_VIRUSES);
