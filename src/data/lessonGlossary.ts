@@ -1827,6 +1827,111 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The condition where a government can service its debt without defaulting. It depends on growth, interest rates and primary balance.',
   },
+  {
+    term: 'behavioural economics',
+    definition:
+      'The study of how psychological factors affect economic decisions. It challenges the assumption of perfect rationality.',
+  },
+  {
+    term: 'bounded rationality',
+    definition:
+      'The idea that people have limited cognitive capacity and cannot optimise fully. They use heuristics instead.',
+  },
+  {
+    term: 'heuristic',
+    definition:
+      'A mental shortcut that simplifies decision-making. It is efficient but can lead to systematic errors.',
+  },
+  {
+    term: 'nudge',
+    definition:
+      'A small change in the choice environment that influences behaviour without restricting options. It was popularised by Thaler and Sunstein.',
+  },
+  {
+    term: 'choice architecture',
+    definition:
+      'The design of the environment in which people make decisions. It can influence outcomes without coercion.',
+  },
+  {
+    term: 'loss aversion',
+    definition:
+      'The tendency to feel losses more intensely than equivalent gains. It explains why people hold losing investments.',
+  },
+  {
+    term: 'prospect theory',
+    definition:
+      'A theory of decision-making under risk that accounts for loss aversion and reference dependence. It was developed by Kahneman and Tversky.',
+  },
+  {
+    term: 'reference point',
+    definition:
+      'The baseline against which outcomes are evaluated. Gains and losses are measured relative to it.',
+  },
+  {
+    term: 'framing effect',
+    definition:
+      'The influence of how a choice is presented on the decision made. The same information can lead to different choices.',
+  },
+  {
+    term: 'anchoring',
+    definition:
+      'The tendency to rely too heavily on the first piece of information encountered. It affects negotiations and pricing.',
+  },
+  {
+    term: 'confirmation bias',
+    definition:
+      'The tendency to seek information that confirms existing beliefs and ignore evidence that contradicts them.',
+  },
+  {
+    term: 'overconfidence',
+    definition:
+      'The tendency to overestimate one\'s own abilities or the accuracy of one\'s beliefs. It is common in financial markets.',
+  },
+  {
+    term: 'endowment effect',
+    definition:
+      'The tendency to value things more once you own them. It explains why people refuse to sell at market prices.',
+  },
+  {
+    term: 'status quo bias',
+    definition:
+      'The tendency to prefer things to stay the same. It explains why people do not switch to better options.',
+  },
+  {
+    term: 'time inconsistency',
+    definition:
+      'The tendency to prefer smaller, sooner rewards over larger, later ones, even when the later ones are better.',
+  },
+  {
+    term: 'hyperbolic discounting',
+    definition:
+      'A model of time inconsistency where people discount the future too heavily in the short term. It explains procrastination and undersaving.',
+  },
+  {
+    term: 'default effect',
+    definition:
+      'The tendency to stick with the pre-selected option. It is one of the most powerful nudges.',
+  },
+  {
+    term: 'social proof',
+    definition:
+      'The tendency to follow the behaviour of others. It is used in marketing and policy design.',
+  },
+  {
+    term: 'scarcity mindset',
+    definition:
+      'The cognitive burden of poverty, which reduces mental bandwidth and leads to worse decisions. It was documented by Mullainathan and Shafir.',
+  },
+  {
+    term: 'rational choice theory',
+    definition:
+      'The assumption that individuals make decisions by maximising utility given their constraints. Behavioural economics challenges this view.',
+  },
+  {
+    term: 'libertarian paternalism',
+    definition:
+      'The idea that governments can nudge people toward better choices without restricting freedom. It is the philosophy behind nudge policy.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */

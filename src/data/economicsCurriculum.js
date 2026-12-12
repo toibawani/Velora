@@ -1,3 +1,4 @@
+import { ECONOMICS_BEHAVIOURAL } from './lessonBehavioural';
 import { ECONOMICS_PUBLIC } from './lessonPublic';
 import { ECONOMICS_LABOUR } from './lessonLabour';
 import { ECONOMICS_DEVELOPMENT } from './lessonDevelopment';
@@ -163,3 +164,4 @@ ECONOMICS_CURRICULUM.modules.push(ECONOMICS_TRADE);
 ECONOMICS_CURRICULUM.modules.push(ECONOMICS_DEVELOPMENT);
 ECONOMICS_CURRICULUM.modules.push(ECONOMICS_LABOUR);
 ECONOMICS_CURRICULUM.modules.push(ECONOMICS_PUBLIC);
+ECONOMICS_CURRICULUM.modules.push(ECONOMICS_BEHAVIOURAL);
