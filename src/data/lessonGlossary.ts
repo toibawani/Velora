@@ -1612,6 +1612,121 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The situation where a country grows fast enough to escape poverty but stalls before reaching high income. Escaping it requires innovation and institutional reform.',
   },
+  {
+    term: 'labour market',
+    definition:
+      'The market where workers sell their labour and employers buy it. It is not a single market but many, segmented by skill and location.',
+  },
+  {
+    term: 'supply of labour',
+    definition:
+      'The number of hours workers are willing to work at a given wage. It depends on preferences, wealth and the value of leisure.',
+  },
+  {
+    term: 'demand for labour',
+    definition:
+      'The number of workers employers want to hire at a given wage. It depends on the productivity of labour and the price of output.',
+  },
+  {
+    term: 'marginal product of labour',
+    definition:
+      'The additional output produced by one more unit of labour. It determines the value of a worker to an employer.',
+  },
+  {
+    term: 'minimum wage',
+    definition:
+      'A legal floor on wages. It raises incomes for low-wage workers but may reduce employment if set above the market rate.',
+  },
+  {
+    term: 'unemployment',
+    definition:
+      'The state of being without work but actively seeking it. It is measured as a share of the labour force.',
+  },
+  {
+    term: 'frictional unemployment',
+    definition:
+      'Unemployment that occurs when workers are between jobs. It is temporary and reflects search time.',
+  },
+  {
+    term: 'structural unemployment',
+    definition:
+      'Unemployment caused by a mismatch between workers\' skills and employers\' needs. It is long-term and requires retraining.',
+  },
+  {
+    term: 'cyclical unemployment',
+    definition:
+      'Unemployment caused by a recession. It rises when demand falls and falls when demand recovers.',
+  },
+  {
+    term: 'natural rate of unemployment',
+    definition:
+      'The unemployment rate that exists when the economy is at full employment. It includes frictional and structural unemployment but not cyclical.',
+  },
+  {
+    term: 'human capital',
+    definition:
+      'The skills, knowledge and experience that make a worker productive. Education and training are investments in human capital.',
+  },
+  {
+    term: 'signalling theory',
+    definition:
+      'The idea that education does not increase productivity but signals ability to employers. It was proposed by Michael Spence.',
+  },
+  {
+    term: 'efficiency wage',
+    definition:
+      'A wage above the market rate, paid to increase productivity, reduce turnover or attract better workers.',
+  },
+  {
+    term: 'monopsony',
+    definition:
+      'A market with a single buyer. In labour markets, it means a single employer can set wages below the competitive level.',
+  },
+  {
+    term: 'collective bargaining',
+    definition:
+      'The process by which unions and employers negotiate wages and conditions. It shifts bargaining power to workers.',
+  },
+  {
+    term: 'trade union',
+    definition:
+      'An organisation of workers that negotiates with employers on their behalf. Unions raise wages but may reduce employment.',
+  },
+  {
+    term: 'gig economy',
+    definition:
+      'A labour market characterised by short-term contracts and freelance work rather than permanent jobs. It offers flexibility but less security.',
+  },
+  {
+    term: 'labour force participation',
+    definition:
+      'The share of the working-age population that is either employed or seeking work. It is affected by demographics, policy and culture.',
+  },
+  {
+    term: 'gender pay gap',
+    definition:
+      'The difference in average earnings between men and women. It reflects discrimination, occupational segregation and differences in hours worked.',
+  },
+  {
+    term: 'discrimination',
+    definition:
+      'Treating workers differently based on characteristics unrelated to productivity. It is illegal in most countries but persists.',
+  },
+  {
+    term: 'unemployment insurance',
+    definition:
+      'A programme that provides income to workers who lose their jobs. It supports consumption but may reduce search effort.',
+  },
+  {
+    term: 'active labour market policy',
+    definition:
+      'Policies that help the unemployed find work, such as training, job search assistance and wage subsidies. They are more effective than passive benefits.',
+  },
+  {
+    term: 'informal economy',
+    definition:
+      'Economic activity that is not regulated or taxed by the government. It is large in developing countries and provides income but no protection.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
