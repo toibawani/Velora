@@ -1,7 +1,7 @@
 {
-  "_comment": "Measured from npm run build after the palette was lazy-loaded. More than 5% over any number is a deliberate edit here. Raised in December 2026 for the Persian tutorial: the pack now ships 220 typed steps and a 159-word lexicon (content the player needs offline), and the new lesson, home and warm-up screens add one stylesheet. The main chunk fell from 601 KB to 582 KB in the same change because the player is lazy-loaded. Raised again for the notice, spell and on-screen keyboard styles (CSS 207 KB).",
+  "_comment": "Measured from npm run build after the palette was lazy-loaded. More than 5% over any number is a deliberate edit here. Raised in December 2026 for the Persian tutorial: the pack now ships 220 typed steps and a 159-word lexicon (content the player needs offline), and the new lesson, home and warm-up screens add one stylesheet. The main chunk fell from 601 KB to 582 KB in the same change because the player is lazy-loaded. Raised again for the notice, spell and on-screen keyboard styles (CSS 207 KB). Raised again in December 2026 for the content library: 25 new lessons and the glossary that makes their terms tappable add about 300 KB of JavaScript data. The lessons are static text, so the fix is to lazy-load per subject, not to cut the writing.",
   "mainChunkBytes": 601183,
-  "javascriptBytes": 3050000,
+  "javascriptBytes": 3400000,
   "cssBytes": 212000,
   "lighthouse": {
     "route": "/",

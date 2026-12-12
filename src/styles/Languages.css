@@ -134,7 +134,9 @@
 .lang-chip-btn {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
+  /* Chips are buttons on touch screens too: 44px is the smallest comfortable
+     target, and the old 36px height missed it on every phone. */
+  min-height: 44px;
   padding: 0 var(--space-3);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
@@ -638,7 +640,7 @@ button.lang-complete-btn, .lang-complete-btn {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  min-height: 36px;
+  min-height: 44px;
   padding: var(--space-1) var(--space-3);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
@@ -1012,7 +1014,7 @@ button.lang-complete-btn, .lang-complete-btn {
 .lang-option .lang-target { font-size: var(--text-20); }
 .lang-built { display: flex; flex-wrap: wrap; gap: var(--space-2); min-height: 2rem; padding: var(--space-2); border: 1px dashed var(--line); border-radius: var(--radius-md); margin-bottom: var(--space-3); }
 .lang-token-pool { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.lang-chip-btn { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 36px; padding: var(--space-1) var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--raised); color: var(--text-primary); font-family: var(--font-sans); font-size: var(--text-14); cursor: pointer; }
+.lang-chip-btn { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: var(--space-1) var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--raised); color: var(--text-primary); font-family: var(--font-sans); font-size: var(--text-14); cursor: pointer; }
 .lang-chip-btn:hover { border-color: var(--accent-primary); }
 .lang-chip-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .lang-chip-btn span:first-child { font-family: var(--font-persian); direction: rtl; unicode-bidi: isolate; }

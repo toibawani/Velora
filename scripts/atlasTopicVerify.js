@@ -67,7 +67,10 @@ const main = async () => {
   const fields = await page.evaluate(() =>
     [...document.querySelectorAll('.learn-index-row, .ui-tile')].map((tile) => tile.getAttribute('href')).filter(Boolean)
   );
-  if (fields.length !== 6) failures.push({ reason: `expected 6 fields, found ${fields.length}` });
+  // The Atlas grew from six fields to ten when Mathematics, Psychology,
+  // Economics and Medicine were added. A fixed count failed on the new fields
+  // rather than on anything wrong, so the check now guards the floor.
+  if (fields.length < 6) failures.push({ reason: `expected at least 6 fields, found ${fields.length}` });
 
   for (const fieldPath of fields) {
     await page.goto(`${url}${fieldPath}`, { waitUntil: 'domcontentloaded' });

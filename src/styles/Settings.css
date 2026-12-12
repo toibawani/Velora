@@ -259,6 +259,10 @@
 }
 
 .st-file-input {
+  /* The native file control can shrink to its text, which leaves a target
+     smaller than a fingertip. Keep the box at the same 44px floor as a button. */
+  min-height: 44px;
+  min-width: 44px;
   font: inherit;
   font-size: 0.875rem;
   color: var(--text-primary);

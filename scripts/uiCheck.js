@@ -260,9 +260,9 @@ const PUBLIC = new Set(['/', '/login', '/signup', '/forgot-password', '/reset-pa
         shell: Boolean(document.querySelector('.ui-shell')),
         account: Boolean(document.querySelector('.ui-topbar-actions')),
       }));
-      const wanted = ['Learn', 'Minds', 'Dictionary'];
+      const wanted = ['Learn', 'Minds', 'Dictionary', 'Languages'];
       if (nav.shell && JSON.stringify(nav.items) === JSON.stringify(wanted) && nav.logo && nav.account) {
-        pass('/home', 'nav (signed-in) is logo + Learn + Minds + Dictionary + account');
+        pass('/home', 'nav (signed-in) is logo + Learn + Minds + Dictionary + Languages + account');
       } else {
         fail('/home', 'nav (signed-in)',
           `shell=${nav.shell} items=${JSON.stringify(nav.items)} logo=${nav.logo} account=${nav.account}`);
