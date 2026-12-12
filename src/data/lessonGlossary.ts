@@ -552,6 +552,66 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A fixed phrase that fits the metre and can be reused, such as "swift-footed Achilles". Formulas let an oral poet compose at speed without memorising a fixed text.',
   },
+  {
+    term: 'negative right',
+    definition:
+      'A claim that others must not interfere, such as freedom of speech. It usually costs the state nothing until someone wants to interfere.',
+  },
+  {
+    term: 'positive right',
+    definition:
+      'A claim to a provision, such as education or a lawyer. It needs money and administration, which is why it is harder to enforce.',
+  },
+  {
+    term: 'judicial review',
+    definition:
+      'A court\'s power to check whether a government action is lawful. It can cancel the action but usually cannot order the government to do something instead.',
+  },
+  {
+    term: 'presumption of innocence',
+    definition:
+      'The rule that the prosecution must prove guilt, and that a person stays innocent until it does. It puts the cost of doubt on the state.',
+  },
+  {
+    term: 'derogation',
+    definition:
+      'The formal suspension of some rights in an emergency, allowed only under conditions and usually supervised by a court or a treaty body.',
+  },
+  {
+    term: 'common law',
+    definition:
+      'Law built from judges\' decisions rather than from a code. It grows by precedent, which is why old cases still decide new disputes.',
+  },
+  {
+    term: 'difference principle',
+    definition:
+      'Rawls\'s rule that inequalities are just only if they benefit the least advantaged group. It permits inequality and forbids it at the same time, depending on the comparison.',
+  },
+  {
+    term: 'capabilities',
+    definition:
+      'What a person is actually able to do and be, such as being healthy or taking part in public life. Sen and Nussbaum use it instead of income as the measure of advantage.',
+  },
+  {
+    term: 'distributive justice',
+    definition:
+      'The part of justice concerned with how goods, opportunities and burdens are shared among people.',
+  },
+  {
+    term: 'libertarianism',
+    definition:
+      'The view that liberty and private property come first, and that redistribution beyond protecting them is unjust. Nozick is its clearest modern defender.',
+  },
+  {
+    term: 'desert',
+    definition:
+      'What a person deserves, usually because of effort or contribution. It is the hardest of the three measures of justice to define without circularity.',
+  },
+  {
+    term: 'equality of opportunity',
+    definition:
+      'The rule that positions should be open to everyone on the same terms. It is compatible with very unequal outcomes, which is why it is often paired with other principles.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
