@@ -1,0 +1,66 @@
+/* Persian type, loaded only by the Languages routes.
+ *
+ * Vazirmatn is already a declared dependency. The package ships three
+ * subsets; we import the Arabic one only, so Latin text elsewhere in the app
+ * keeps its own face and the extra font weight is paid for by the people who
+ * read Persian.
+ */
+@font-face {
+  font-family: 'Vazirmatn Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../../node_modules/@fontsource-variable/vazirmatn/files/vazirmatn-arabic-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF,
+    U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+/* A Persian passage, word or heading.
+ *
+ * Rule set, and why:
+ *  - 1.3x the nominal Latin size: Persian's short vowels are invisible and its
+ *    letterforms are smaller at the same point size, so 16px Persian reads like
+ *    12px Latin.
+ *  - generous line-height: the eye needs vertical air in a connected script.
+ *  - no letter-spacing and no text-transform: both break joining.
+ */
+.fa {
+  font-family: var(--font-persian);
+  font-size: 1.3em;
+  line-height: 1.9;
+  letter-spacing: normal;
+  text-transform: none;
+  font-feature-settings: 'ss01' on;
+  word-spacing: 0.04em;
+}
+
+.fa-block {
+  display: block;
+  direction: rtl;
+  text-align: right;
+}
+
+/* Latin transliteration inside a right-to-left line must stay one unit and
+ * keep its left-to-right order. bdi does that without a wrapper span. */
+.fa bdi,
+.lang-translit {
+  unicode-bidi: isolate;
+  font-family: var(--font-sans);
+  font-size: 0.78em;
+  letter-spacing: 0.01em;
+  color: var(--text-secondary);
+}
+
+.fa [dir='ltr'],
+.fa .ltr {
+  unicode-bidi: isolate;
+}
+
+/* Persian numerals need the same size as the words they sit in, but the
+ * tracking of the UI face. */
+.fa-num {
+  font-family: var(--font-persian);
+  font-variant-numeric: normal;
+  font-feature-settings: normal;
+}

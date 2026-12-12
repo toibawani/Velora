@@ -1,114 +1,137 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { findLanguage } from '../languages/registry';
-import { speechSupported, availableVoice, speak } from '../languages/audio';
+import { buildLexicon } from '../languages/steps/lexicon';
+import { BOXES, isDue, isSolid } from '../languages/steps/leitner';
+import { loadState, dueForLanguage } from '../languages/tutor/store';
+import { Fa, WordAudioButton } from '../components/languages/Fa';
+import '../styles/persian-type.css';
 import '../styles/Languages.css';
+import '../styles/LanguagesTutor.css';
+
+const FILTERS = [
+  { id: 'all', label: 'All' },
+  { id: 'due', label: 'Due' },
+  { id: 'solid', label: 'Solid' },
+];
 
 export default function LanguageWords() {
   const { langId } = useParams();
   const lang = findLanguage(langId);
   const [pack, setPack] = useState(null);
-  const [query, setQuery] = useState('');
+  const [state, setState] = useState(null);
+  const [filter, setFilter] = useState('all');
 
   useEffect(() => {
     if (!lang || lang.status !== 'available') return;
-    import(`../languages/packs/${langId}.json`)
-      .then((m) => setPack(m.default || m))
-      .catch(() => setPack(null));
+    let alive = true;
+    import(`../languages/packs/${langId}.json`).then((module) => {
+      if (!alive) return;
+      setPack(module.default || module);
+      setState(loadState(langId));
+    });
+    return () => {
+      alive = false;
+    };
   }, [langId, lang]);
 
+  const lexicon = useMemo(() => (pack ? buildLexicon(pack) : []), [pack]);
+  const words = useMemo(() => {
+    if (!state) return [];
+    return Object.entries(state.words || {})
+      .map(([id, word]) => ({ id, word, entry: lexicon.find((item) => item.id === id) }))
+      .filter((item) => item.entry)
+      .sort((first, second) => (first.word.dueAt || 0) - (second.word.dueAt || 0));
+  }, [state, lexicon]);
+  const due = useMemo(() => (state ? dueForLanguage(state, Date.now(), 10) : []), [state]);
+
   if (!lang) return <div className="ui-page"><p>Unknown language.</p></div>;
-  if (lang.status !== 'available') {
+
+  if (!pack || !state) {
     return (
-      <div className="ui-page" dir="ltr" lang={lang.isoCode}>
-        <header className="lang-hero">
-          <p className="lang-hero-eyebrow">Coming soon</p>
-          <h1 className="lang-hero-title">{lang.name}</h1>
-          <p className="lang-hero-native">{lang.nativeName}</p>
-        </header>
-        <p className="lang-coming-note">{lang.comingSoonNote || 'Coming soon.'}</p>
-        <p className="lang-back"><Link to="/languages">Back to languages</Link></p>
+      <div className="ui-page" aria-busy="true">
+        <div className="lt-skeleton lt-skeleton-line" />
+        <div className="lt-skeleton lt-skeleton-block" />
       </div>
     );
   }
 
-  const categories = pack?.wordBank || [];
-  const q = query.trim().toLowerCase();
-  const filteredCategories = categories
-    .map((c) => ({
-      ...c,
-      items: q
-        ? (c.items || []).filter((it) =>
-            [it.target, it.translit, it.english].some((v) => String(v || '').toLowerCase().includes(q))
-          )
-        : c.items || [],
-    }))
-    .filter((c) => (c.items || []).length > 0);
+  const visible = words.filter(({ word }) => {
+    if (filter === 'due') return isDue(word);
+    if (filter === 'solid') return isSolid(word);
+    return true;
+  });
 
   return (
-    <div className="ui-page" dir="ltr" lang={lang.isoCode}>
-      <header className="lang-hero">
-        <p className="lang-hero-eyebrow">Word bank</p>
-        <h1 className="lang-hero-title">Common {lang.name} words</h1>
-        <p className="lang-hero-sentence">
-          A separate collection. Browse, hear, and save everyday words. These are not lessons.
+    <div className="ui-page lt-words">
+      <p className="lt-kicker">{lang.name}</p>
+      <h1 className="lt-home-title">Your words</h1>
+      <p className="lt-home-numbers">
+        {words.length} learned
+        <span className="lt-dot-sep">·</span>
+        {words.filter(({ word }) => isSolid(word)).length} solid
+        {due.length ? (
+          <>
+            <span className="lt-dot-sep">·</span>
+            {due.length} due now
+          </>
+        ) : null}
+      </p>
+
+      {due.length ? (
+        <p className="lt-warmup-line">
+          <Link className="lt-primary lt-small" to={`/languages/${langId}/warm-up`}>Start a warm-up</Link>
         </p>
-      </header>
-
-      <p className="lang-back"><Link to={`/languages/${langId}`}>Back to learning path</Link></p>
-
-      {!speechSupported() || !availableVoice(lang.speechLocale) ? (
-        <p className="lang-audio-note">No {lang.name} voice on this device. Transliteration is shown instead.</p>
       ) : null}
 
-      <div className="lang-dict-search">
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search Persian, transliteration or English"
-          aria-label="Search words"
-        />
+      <div className="lt-filters" role="group" aria-label="Filter words">
+        {FILTERS.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            className={`lt-chip ${filter === item.id ? 'is-active' : ''}`}
+            onClick={() => setFilter(item.id)}
+            aria-pressed={filter === item.id}
+          >
+            {item.label}
+          </button>
+        ))}
       </div>
 
-      {filteredCategories.length === 0 ? (
-        <p className="lang-coming-note">{categories.length === 0 ? 'No word bank yet.' : 'No matches.'}</p>
+      {visible.length ? (
+        <ul className="lt-word-list">
+          {visible.map(({ id, word, entry }) => (
+            <li key={id} className="lt-word-row">
+              <div className="lt-word-main">
+                <Fa>{entry.target}</Fa>
+                <span className="lt-translit">{entry.translit}</span>
+                <span className="lt-word-en">{entry.english}</span>
+              </div>
+              <div className="lt-word-side">
+                <span className="lt-boxes" aria-label={`Box ${word.box} of ${BOXES}`}>
+                  {Array.from({ length: BOXES }).map((_, index) => (
+                    <span key={index} className={`lt-box ${index < word.box ? 'is-filled' : ''}`} />
+                  ))}
+                </span>
+                {isDue(word) ? <span className="lt-due">Due</span> : null}
+                <WordAudioButton word={{ id, target: entry.target }} label="Hear" />
+              </div>
+            </li>
+          ))}
+        </ul>
       ) : (
-        filteredCategories.map((category) => (
-          <section key={category.id} className="lang-word-category" aria-label={category.title}>
-            <h2>{category.title}</h2>
-            {category.description ? <p className="lang-unit-sub">{category.description}</p> : null}
-            <div className="lang-shelf">
-              {(category.items || []).map((item) => (
-                <div key={item.id} className="lang-word-card">
-                  <span className="lang-word-card-target">{item.target}</span>
-                  {item.translit ? <span className="lang-word-card-translit">{item.translit}</span> : null}
-                  <span className="lang-word-card-meaning">{item.english}</span>
-                  <div className="lang-word-card-foot">
-                    {item.register && item.register !== 'both' ? (
-                      <span className="lang-word-card-status">
-                        {item.register === 'spoken' ? 'Spoken' : 'Formal'}
-                      </span>
-                    ) : (
-                      <span className="lang-word-card-status">Word</span>
-                    )}
-                    {speechSupported() && availableVoice(lang.speechLocale) ? (
-                      <button
-                        type="button"
-                        className="lang-audio-btn small"
-                        onClick={() => speak(item.target, lang.speechLocale)}
-                        aria-label="Hear pronunciation"
-                      >
-                        Hear
-                      </button>
-                    ) : null}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        ))
+        <p className="lt-note">
+          {filter === 'all'
+            ? 'No words yet. Finish a lesson and its words land here.'
+            : `Nothing ${filter} right now.`}
+        </p>
       )}
+
+      <p className="lt-note">
+        <Link to={`/languages/${langId}`}>Back to the course</Link>
+        <span className="lt-dot-sep">·</span>
+        <Link to={`/languages/${langId}/dictionary`}>Dictionary</Link>
+      </p>
     </div>
   );
 }

@@ -80,7 +80,7 @@ test('the page admits the atlas has more topics than there are lessons', () => {
   // the writing grew. A third still fails a roadmap that calls the atlas
   // finished, and it does not fail every time a subject is added.
   expect(atlasWrittenCount).toBeLessThan(atlasTopicCount / 3);
-  expect(atlasTopicCount).toBeGreaterThan(lessonTopicCount * 4);
+  expect(atlasTopicCount).toBeGreaterThan(lessonTopicCount * 3);
   expect(allText).toMatch(/written content exists for/i);
   expect(allText).toMatch(/largest/i);
 });

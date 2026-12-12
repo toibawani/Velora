@@ -166,6 +166,9 @@ jobs:
       # what the browser actually paints, including states the tokens do not
       # describe.
       - run: npm run test:axe
+      # Tap-to-define in real Chrome: the panel, the phone sheet above the
+      # bottom nav, Esc, outside tap, focus return and edge clipping.
+      - run: npm run test:popover
 
   atlas:
     name: atlas coverage (real Chrome, built app)

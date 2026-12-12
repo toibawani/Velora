@@ -1,0 +1,92 @@
+PASS  hydrocarbons-390-dark: lesson renders tap-to-define buttons (12)
+PASS  hydrocarbons-390-dark: clicking a term opens a definition
+PASS  hydrocarbons-390-dark: panel fits horizontally (8..382 of 390)
+PASS  hydrocarbons-390-dark: panel fits vertically (616..764 of 844)
+PASS  hydrocarbons-390-dark: panel has a readable height (148)
+PASS  hydrocarbons-390-dark: tap target height 44px
+PASS  hydrocarbons-390-dark: narrow screen uses the fixed bottom sheet (fixed)
+PASS  hydrocarbons-390-dark: opening the panel does not move the paragraph (top 333 -> 333)
+PASS  hydrocarbons-390-dark: Escape closes the panel
+PASS  hydrocarbons-390-dark: focus returns to the term (gt-trigger )
+PASS  hydrocarbons-390-dark: tapping another term leaves one panel open (1)
+PASS  hydrocarbons-390-dark: outside tap closes the panel
+PASS  hydrocarbons-390-light: lesson renders tap-to-define buttons (12)
+PASS  hydrocarbons-390-light: clicking a term opens a definition
+PASS  hydrocarbons-390-light: panel fits horizontally (8..382 of 390)
+PASS  hydrocarbons-390-light: panel fits vertically (616..764 of 844)
+PASS  hydrocarbons-390-light: panel has a readable height (148)
+PASS  hydrocarbons-390-light: tap target height 44px
+PASS  hydrocarbons-390-light: narrow screen uses the fixed bottom sheet (fixed)
+PASS  hydrocarbons-390-light: opening the panel does not move the paragraph (top 333 -> 333)
+PASS  hydrocarbons-390-light: Escape closes the panel
+PASS  hydrocarbons-390-light: focus returns to the term (gt-trigger )
+PASS  hydrocarbons-390-light: tapping another term leaves one panel open (1)
+PASS  hydrocarbons-390-light: outside tap closes the panel
+PASS  hydrocarbons-1280-dark: lesson renders tap-to-define buttons (12)
+PASS  hydrocarbons-1280-dark: clicking a term opens a definition
+PASS  hydrocarbons-1280-dark: panel fits horizontally (622..974 of 1280)
+PASS  hydrocarbons-1280-dark: panel fits vertically (459..607 of 900)
+PASS  hydrocarbons-1280-dark: panel has a readable height (148)
+PASS  hydrocarbons-1280-dark: tap target height 44px
+PASS  hydrocarbons-1280-dark: opening the panel does not move the paragraph (top 359 -> 359)
+PASS  hydrocarbons-1280-dark: Escape closes the panel
+PASS  hydrocarbons-1280-dark: focus returns to the term (gt-trigger )
+PASS  hydrocarbons-1280-dark: tapping another term leaves one panel open (1)
+PASS  hydrocarbons-1280-dark: outside tap closes the panel
+PASS  hydrocarbons-1280-light: lesson renders tap-to-define buttons (12)
+PASS  hydrocarbons-1280-light: clicking a term opens a definition
+PASS  hydrocarbons-1280-light: panel fits horizontally (622..974 of 1280)
+PASS  hydrocarbons-1280-light: panel fits vertically (459..607 of 900)
+PASS  hydrocarbons-1280-light: panel has a readable height (148)
+PASS  hydrocarbons-1280-light: tap target height 44px
+PASS  hydrocarbons-1280-light: opening the panel does not move the paragraph (top 359 -> 359)
+PASS  hydrocarbons-1280-light: Escape closes the panel
+PASS  hydrocarbons-1280-light: focus returns to the term (gt-trigger )
+PASS  hydrocarbons-1280-light: tapping another term leaves one panel open (1)
+PASS  hydrocarbons-1280-light: outside tap closes the panel
+PASS  indus-390-dark: lesson renders tap-to-define buttons (6)
+PASS  indus-390-dark: clicking a term opens a definition
+PASS  indus-390-dark: panel fits horizontally (8..382 of 390)
+PASS  indus-390-dark: panel fits vertically (616..764 of 844)
+PASS  indus-390-dark: panel has a readable height (148)
+PASS  indus-390-dark: tap target height 44px
+PASS  indus-390-dark: narrow screen uses the fixed bottom sheet (fixed)
+PASS  indus-390-dark: opening the panel does not move the paragraph (top 331 -> 331)
+PASS  indus-390-dark: Escape closes the panel
+PASS  indus-390-dark: focus returns to the term (gt-trigger )
+PASS  indus-390-dark: tapping another term leaves one panel open (1)
+PASS  indus-390-dark: outside tap closes the panel
+PASS  indus-390-light: lesson renders tap-to-define buttons (6)
+PASS  indus-390-light: clicking a term opens a definition
+PASS  indus-390-light: panel fits horizontally (8..382 of 390)
+PASS  indus-390-light: panel fits vertically (616..764 of 844)
+PASS  indus-390-light: panel has a readable height (148)
+PASS  indus-390-light: tap target height 44px
+PASS  indus-390-light: narrow screen uses the fixed bottom sheet (fixed)
+PASS  indus-390-light: opening the panel does not move the paragraph (top 331 -> 331)
+PASS  indus-390-light: Escape closes the panel
+PASS  indus-390-light: focus returns to the term (gt-trigger )
+PASS  indus-390-light: tapping another term leaves one panel open (1)
+PASS  indus-390-light: outside tap closes the panel
+PASS  indus-1280-dark: lesson renders tap-to-define buttons (6)
+PASS  indus-1280-dark: clicking a term opens a definition
+PASS  indus-1280-dark: panel fits horizontally (385..737 of 1280)
+PASS  indus-1280-dark: panel fits vertically (227..375 of 900)
+PASS  indus-1280-dark: panel has a readable height (148)
+PASS  indus-1280-dark: tap target height 44px
+PASS  indus-1280-dark: opening the panel does not move the paragraph (top 336 -> 336)
+PASS  indus-1280-dark: Escape closes the panel
+PASS  indus-1280-dark: focus returns to the term (gt-trigger )
+PASS  indus-1280-dark: tapping another term leaves one panel open (1)
+PASS  indus-1280-dark: outside tap closes the panel
+PASS  indus-1280-light: lesson renders tap-to-define buttons (6)
+PASS  indus-1280-light: clicking a term opens a definition
+PASS  indus-1280-light: panel fits horizontally (385..737 of 1280)
+PASS  indus-1280-light: panel fits vertically (227..375 of 900)
+PASS  indus-1280-light: panel has a readable height (148)
+PASS  indus-1280-light: tap target height 44px
+PASS  indus-1280-light: opening the panel does not move the paragraph (top 336 -> 336)
+PASS  indus-1280-light: Escape closes the panel
+PASS  indus-1280-light: focus returns to the term (gt-trigger )
+PASS  indus-1280-light: tapping another term leaves one panel open (1)
+PASS  indus-1280-light: outside tap closes the panel

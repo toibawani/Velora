@@ -21,8 +21,8 @@ describe('the content inventory', () => {
 
   test('reads real content, not filenames', () => {
     expect(data.topics).toBeGreaterThan(500);
-    expect(data.fields).toBe(6);
-    expect(data.disciplines).toBe(34);
+    expect(data.fields).toBe(10);
+    expect(data.disciplines).toBe(42);
     expect(data.lessons).toBeGreaterThan(50);
     expect(data.entries).toBeGreaterThan(20);
     expect(data.dictionary).toBeGreaterThan(100);

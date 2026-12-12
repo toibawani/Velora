@@ -61,7 +61,7 @@ export const slugify = (value: string): string =>
  * array. The stub is still useful, because it keeps the Atlas order honest,
  * but it must resolve to 'unwritten' until someone writes it.
  */
-const hasLessonContent = (topic: unknown): topic is { id: string; title: string; story: string; sections: unknown[] } => {
+const hasLessonContent = (topic: unknown): boolean => {
   const candidate = topic as { story?: unknown; sections?: unknown } | null;
   return typeof candidate?.story === 'string'
     && candidate.story.trim().length > 0
@@ -75,10 +75,10 @@ const LESSON_INDEX: Array<{
   title: string;
   titleSlug: string;
 }> = Object.entries(CURRICULUM).flatMap(([subject, curriculum]) =>
-  ((curriculum as any)?.modules ?? []).flatMap((module: any) =>
+  (curriculum?.modules ?? []).flatMap((module) =>
     (module?.topics ?? [])
       .filter(hasLessonContent)
-      .map((topic: any) => ({
+      .map((topic) => ({
         subject,
         topicId: topic.id,
         title: topic.title,
@@ -186,6 +186,9 @@ export type AtlasResolution =
  */
 const DEEP_READS: Record<string, { readId: string; title: string; levelId?: string }> = {
   // Keyed by slug of the Atlas topic name.
+  'black-holes': { readId: 'black-holes', title: 'Black Holes' },
+  'general-relativity': { readId: 'black-holes', title: 'Black Holes' },
+  'special-relativity': { readId: 'black-holes', title: 'Black Holes' },
 
   // Philosophy: the ten topics with entries written, each pointing at the level
   // it lives in. Topics left off this list stay 'unwritten', which is the honest
@@ -270,6 +273,10 @@ const FIELD_SUBJECT: Record<string, string> = {
   literature: 'literature',
   'political-science': 'political-science',
   geography: 'geography',
+  mathematics: 'mathematics',
+  psychology: 'psychology',
+  economics: 'economics',
+  medicine: 'medicine',
 };
 
 /**
@@ -291,6 +298,9 @@ const FIELD_SUBJECT: Record<string, string> = {
 const DISCIPLINE_SUBJECT: Record<string, string> = {
   chemistry: 'chemistry',
   biology: 'biology',
+  // Earth and environmental science arrived with its first lesson. Mapping the
+  // discipline here is what lets 'Geology' resolve instead of falling back to
+  // physics, which has no geology lesson and would report it unwritten.
 };
 
 /**

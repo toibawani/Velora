@@ -115,14 +115,25 @@
    near the end of a line. Right-aligning below 560px keeps it on screen; the
    alternative, a full-width panel below the paragraph, was tried and it moved
    the text the reader was looking at. */
+/* Below 560px the popover becomes a bottom sheet: full width, pinned to the
+   bottom edge, and fixed so it cannot run off the side of the screen. It is
+   still the same span and the same button, so no extra focus management is
+   needed; Escape and an outside tap still close it. */
 @media (max-width: 560px) {
   .gt-popover {
-    width: min(20rem, 88vw);
-  }
-
-  .gt-root:last-of-type .gt-popover,
-  .gt-popover {
-    right: 0;
-    left: auto;
+    position: fixed;
+    top: auto;
+    right: 0.5rem;
+    /* Clear the fixed bottom navigation (56px item plus padding) and the iOS
+       home indicator. At bottom: 0.5rem the last line of the definition was
+       hidden behind the nav, which the 390px screenshot showed. */
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px) + 0.5rem);
+    left: 0.5rem;
+    width: auto;
+    /* Four lines of a long definition stay readable; the rest scrolls. */
+    max-height: 42vh;
+    overflow-y: auto;
+    border-radius: var(--radius-md, 12px);
+    box-shadow: 0 -12px 32px -12px var(--shadow-color);
   }
 }

@@ -198,7 +198,7 @@ describe('resolveAtlasTopic', () => {
     });
     expect(at('geography', 'Currents').kind).toBe('unwritten');
     expect(at('literature', 'Haiku').kind).toBe('unwritten');
-    expect(at('political-science', 'Sovereignty').kind).toBe('unwritten');
+    expect(at('political-science', 'Equality').kind).toBe('unwritten');
 
     const unmapped = KNOWLEDGE_FIELDS.flatMap((field) =>
       field.disciplines.flatMap((discipline) =>
@@ -239,7 +239,7 @@ describe('fieldCoverage', () => {
     // physics lessons all landed without raising it, so the suite was failing
     // before this commit touched anything. It reads 110 today, which is what
     // the resolver actually returns, discipline by discipline.
-    expect(coverage.written).toBe(110);
+    expect(coverage.written).toBe(116);
     expect(coverage.unmapped).toBe(0);
   });
 
@@ -281,7 +281,7 @@ describe('fieldCoverage', () => {
       return kind === 'lesson' || kind === 'deep-read';
     }).length;
 
-    expect(written).toBe(176);
+    expect(written).toBe(200);
     expect(all.length).toBeGreaterThan(500);
   });
 
@@ -317,29 +317,29 @@ describe('fieldCoverage', () => {
     // Science is 89: thirty-seven physics entry points, thirty-two chemistry
     // lessons, eight biology lessons, one space-science deep read, and eleven
     // computer-science deep reads.
-    expect(perField.science.written).toBe(110);
+    expect(perField.science.written).toBe(116);
     // Philosophy is 22: ten deep-read topics, Stoicism and Existentialism by
     // exact title, Philosophy of Science, and eight topics now reached through
     // the lesson aliases (Truth; Duty and Virtue; Deductive Reasoning and
     // Arguments; Mind-Body Problem; Justice and Liberty). Before the alias map
     // existed this read 14, and Logic, Political Philosophy and Philosophy of
     // Mind were written but uncounted.
-    expect(perField.philosophy.written).toBe(26);
+    expect(perField.philosophy.written).toBe(27);
     // History: two pre-existing lessons, plus the twelve history entries.
-    expect(perField.history.written).toBe(19);
+    expect(perField.history.written).toBe(20);
     expect(perField.history.total).toBe(78);
     // The three fields with no curriculum must still report as unwritten rather
     // than quietly counting as written, and their totals still have to sum.
-    expect(perField['political-science'].written).toBe(7);
-    expect(perField.geography.written).toBe(7);
-    // Literature is written now: four lessons at the Atlas topics Sonnet,
-    // Novel, Tragedy and Magical Realism. The other eighty-eight literature
-    // topics still report unwritten.
-    expect(perField.literature.written).toBe(7);
+    expect(perField['political-science'].written).toBe(12);
+    expect(perField.geography.written).toBe(8);
+    // Literature is written now: six lessons at the Atlas topics Sonnet,
+    // Novel, Tragedy, Magical Realism, Epic and Modernism, plus the second-batch
+    // Metaphor lesson. The rest still report unwritten.
+    expect(perField.literature.written).toBe(11);
     // And the parts still have to add up to the whole, which is what catches a
     // field being added to the map but never counted.
     const summed = Object.values(perField).reduce((total, field) => total + field.written, 0);
-    expect(summed).toBe(176);
+    expect(summed).toBe(200);
   });
 
   test('every written philosophy lesson is reachable from at least one Atlas topic', () => {

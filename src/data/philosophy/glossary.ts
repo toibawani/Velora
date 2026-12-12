@@ -62,7 +62,7 @@ const TERMS: GlossaryEntry[] = [
       'The traditional recipe for knowledge: you believe it, it is true, and you have a good reason for believing it. Gettier showed the three are not enough.',
   },
   {
-    term: 'gettier case',
+    term: 'Gettier case',
     definition:
       'A made-up situation in which someone holds a justified true belief that still is not knowledge, because the justification and the truth line up only by luck.',
     see: 'justified true belief',
@@ -71,7 +71,7 @@ const TERMS: GlossaryEntry[] = [
     term: 'reliabilism',
     definition:
       'The view that a belief counts as knowledge when it was produced by a process that generally gets things right, whether or not the believer could give a reason.',
-    see: 'gettier case',
+    see: 'Gettier case',
   },
   {
     term: 'virtue epistemology',

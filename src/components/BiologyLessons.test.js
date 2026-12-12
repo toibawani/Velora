@@ -53,7 +53,7 @@ test('the first six biology modules hold the Atlas topics in Atlas order', () =>
   ];
   expect(biology.modules.map((m) => m.title).slice(0, 6)).toEqual(expectedFirstSix);
   // Total modules should be 10 (7 written + 3 unwritten)
-  expect(biology.modules.length).toBe(10);
+  expect(biology.modules.length).toBe(12);
   expect(biology.modules[0].topics.map((t) => t.title)).toEqual([
     'Cell Structure',
     'Organelles',

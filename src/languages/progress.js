@@ -53,16 +53,16 @@ export function removeWord(langId, word) {
 }
 
 export function loadMistakes(langId) {
-  const all = readValue('velora_language_mistakes', {}) || {};
+  const all = readValue(KEYS.LANGUAGE_MISTAKES, {}) || {};
   return all[langId] || [];
 }
 
 export function recordMistake(langId, entry) {
-  const all = readValue('velora_language_mistakes', {}) || {};
+  const all = readValue(KEYS.LANGUAGE_MISTAKES, {}) || {};
   const current = all[langId] || [];
   const next = [...current, { ...entry, at: Date.now() }];
   all[langId] = next.slice(-200);
-  writeValue('velora_language_mistakes', all);
+  writeValue(KEYS.LANGUAGE_MISTAKES, all);
   return all[langId];
 }
 

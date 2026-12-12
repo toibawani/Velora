@@ -1,8 +1,8 @@
 {
-  "_comment": "Measured from npm run build after the palette was lazy-loaded. More than 5% over any number is a deliberate edit here. javascriptBytes was raised from 2314731 to 2640000 in December 2026: the lesson corpus is bundled data and grew by about 200 KB as thin lessons were rewritten into full ones. That is content the app must ship to render a lesson offline, so a split would be the only way to shrink it, not a trimming pass.",
+  "_comment": "Measured from npm run build after the palette was lazy-loaded. More than 5% over any number is a deliberate edit here. Raised in December 2026 for the Persian tutorial: the pack now ships 220 typed steps and a 159-word lexicon (content the player needs offline), and the new lesson, home and warm-up screens add one stylesheet. The main chunk fell from 601 KB to 582 KB in the same change because the player is lazy-loaded. Raised again for the notice, spell and on-screen keyboard styles (CSS 207 KB).",
   "mainChunkBytes": 601183,
-  "javascriptBytes": 2800000,
-  "cssBytes": 176000,
+  "javascriptBytes": 3050000,
+  "cssBytes": 212000,
   "lighthouse": {
     "route": "/",
     "formFactor": "mobile",
