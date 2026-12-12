@@ -1397,6 +1397,116 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The infrastructure that allows money to move between people, businesses and banks. It includes cash, cards, transfers and digital wallets.',
   },
+  {
+    term: 'comparative advantage',
+    definition:
+      'The ability to produce a good at a lower opportunity cost than another producer. It is the basis for mutually beneficial trade.',
+  },
+  {
+    term: 'absolute advantage',
+    definition:
+      'The ability to produce more of a good with the same resources. It does not determine trade patterns; comparative advantage does.',
+  },
+  {
+    term: 'terms of trade',
+    definition:
+      'The ratio at which a country can trade its exports for imports. It measures how much import a unit of export can buy.',
+  },
+  {
+    term: 'trade deficit',
+    definition:
+      'A situation where a country imports more than it exports. It is not necessarily bad, as it can reflect investment inflows.',
+  },
+  {
+    term: 'trade surplus',
+    definition:
+      'A situation where a country exports more than it imports. It is not necessarily good, as it can reflect weak domestic demand.',
+  },
+  {
+    term: 'tariff',
+    definition:
+      'A tax on imported goods. It raises the price of imports and protects domestic producers but reduces consumer choice and creates deadweight loss.',
+  },
+  {
+    term: 'quota',
+    definition:
+      'A limit on the quantity of a good that can be imported. It has similar effects to a tariff but generates no government revenue.',
+  },
+  {
+    term: 'exchange rate',
+    definition:
+      'The price of one currency in terms of another. It determines how much foreign goods cost in domestic currency.',
+  },
+  {
+    term: 'purchasing power parity',
+    definition:
+      'The theory that exchange rates should adjust so that identical goods cost the same in different countries. It holds in the long run but not the short run.',
+  },
+  {
+    term: 'balance of payments',
+    definition:
+      'A record of all economic transactions between a country and the rest of the world. It always balances, by accounting identity.',
+  },
+  {
+    term: 'current account',
+    definition:
+      'The part of the balance of payments that records trade in goods and services, income and transfers. A deficit means the country is spending more than it earns.',
+  },
+  {
+    term: 'capital account',
+    definition:
+      'The part of the balance of payments that records investment flows and changes in reserves. A surplus offsets a current account deficit.',
+  },
+  {
+    term: 'globalisation',
+    definition:
+      'The increasing integration of economies through trade, investment, migration and technology. It has raised incomes but also created winners and losers.',
+  },
+  {
+    term: 'deglobalisation',
+    definition:
+      'The reversal of globalisation, driven by geopolitical tension, supply chain concerns and protectionist policies. It is a live debate.',
+  },
+  {
+    term: 'free trade agreement',
+    definition:
+      'A treaty between countries to reduce or eliminate tariffs and other barriers to trade. Examples include NAFTA and the EU single market.',
+  },
+  {
+    term: 'World Trade Organization',
+    definition:
+      'The international body that sets rules for global trade and resolves disputes between members. It was founded in 1995.',
+  },
+  {
+    term: 'Heckscher-Ohlin model',
+    definition:
+      'A trade theory that says countries export goods that use their abundant factors of production and import goods that use their scarce factors.',
+  },
+  {
+    term: 'Stolper-Samuelson theorem',
+    definition:
+      'A result showing that trade benefits the abundant factor and harms the scarce factor in each country, creating distributional conflict.',
+  },
+  {
+    term: 'infant industry argument',
+    definition:
+      'The case for protecting new industries until they are competitive. It is used to justify tariffs but is hard to implement without capture.',
+  },
+  {
+    term: 'import substitution',
+    definition:
+      'A strategy of replacing imports with domestic production, often through tariffs and subsidies. It was common in developing countries in the 1950s and 1960s.',
+  },
+  {
+    term: 'export-led growth',
+    definition:
+      'A strategy of growing the economy by expanding exports. It was used successfully by several East Asian countries.',
+  },
+  {
+    term: 'terms of trade shock',
+    definition:
+      'A sudden change in the prices of a country\'s exports relative to its imports. It can cause recessions in commodity-dependent economies.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
