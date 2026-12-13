@@ -2217,6 +2217,161 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The view that individual behaviour is shaped by social forces rather than free will. It is a foundational assumption of sociology.',
   },
+  {
+    term: 'burden of proof',
+    definition:
+      'The duty of one side in a case to prove its claim. In a criminal trial the prosecution carries it, so the defendant does not have to prove anything.',
+  },
+  {
+    term: 'beyond reasonable doubt',
+    definition:
+      'The standard of proof in a criminal trial. The court must be so convinced that no other explanation of the evidence is reasonable, not merely that guilt is likely.',
+  },
+  {
+    term: 'admissible evidence',
+    definition:
+      'Evidence that the judge allows the court to hear. Material can be true and still be inadmissible, because the rules of a trial test how evidence was obtained as well as what it shows.',
+  },
+  {
+    term: 'hearsay',
+    definition:
+      'A statement made outside the courtroom, offered to prove that what it says is true. It is usually excluded because the person who said it cannot be cross examined.',
+  },
+  {
+    term: 'eyewitness misidentification',
+    definition:
+      'The mistake of a witness who honestly identifies the wrong person. It is the most common factor in convictions later overturned by DNA.',
+  },
+  {
+    term: 'cross-race effect',
+    definition:
+      'The finding that people recognise faces of their own racial group better than faces of other groups. It makes some mistaken identifications more likely than others.',
+  },
+  {
+    term: 'misinformation effect',
+    definition:
+      'The finding that information received after an event changes what a witness remembers about it. A leading question or a confirming comment can rewrite the memory.',
+  },
+  {
+    term: 'false confession',
+    definition:
+      'A statement admitting guilt by a person who did not commit the act. It usually comes from a long interrogation, pressure, or a wish to end questioning.',
+  },
+  {
+    term: 'forensic science',
+    definition:
+      'The use of scientific methods to examine evidence for a court. Nuclear DNA analysis has a measured error rate; many older techniques such as bite mark comparison never had one.',
+  },
+  {
+    term: 'base rate fallacy',
+    definition:
+      'The error of judging a match by its rarity alone and ignoring how common the match would be in a population of that size. It is the standard mistake in DNA and medical testimony.',
+  },
+  {
+    term: 'type i error',
+    definition:
+      'In a trial, the error of convicting a person who is innocent. In statistics it is a false positive: rejecting a true claim.',
+  },
+  {
+    term: 'exoneration',
+    definition:
+      'The formal clearing of a person convicted of a crime, usually after new evidence. An exoneration is proof that the process failed, not only that one person was unlucky.',
+  },
+  {
+    term: 'retribution',
+    definition:
+      'The theory that punishment is owed because a wrong was done, in proportion to the harm. It looks backwards at the offence and claims no future benefit.',
+  },
+  {
+    term: 'deterrence',
+    definition:
+      'The theory that punishment prevents crime by making it costly, either to the offender or to others who see the sentence.',
+  },
+  {
+    term: 'incapacitation',
+    definition:
+      'The theory that imprisonment prevents crime by physically stopping the offender from committing it during the sentence.',
+  },
+  {
+    term: 'rehabilitation',
+    definition:
+      'The theory that a sentence should change the offender so the risk of reoffending falls after release. Education, work and addiction treatment are its main tools.',
+  },
+  {
+    term: 'recidivism',
+    definition:
+      'The rate at which people released from prison commit a new offence. It is the usual measure of whether a prison system works.',
+  },
+  {
+    term: 'proportionality',
+    definition:
+      'The rule that a punishment may not exceed what the offence deserves, whatever the other purposes of the sentence.',
+  },
+  {
+    term: 'mass incarceration',
+    definition:
+      'The very high rate of imprisonment produced by long sentences, mandatory minimums and broad criminalisation, rather than by a rise in crime.',
+  },
+  {
+    term: 'sentencing guidelines',
+    definition:
+      'Rules that set a range of sentence for each offence, usually from a formula. They limit the discretion of the judge and transfer power to the legislature and the prosecutor.',
+  },
+  {
+    term: 'capital punishment',
+    definition:
+      'The death penalty. Its distinctive feature in law is that an error cannot be corrected after the sentence is carried out.',
+  },
+  {
+    term: 'restorative justice',
+    definition:
+      'A process in which victim and offender meet, with preparation and safeguards, to decide what would repair the harm. It asks what the victim needs rather than what the offender deserves.',
+  },
+  {
+    term: 'bundle of rights',
+    definition:
+      'The set of separate powers that ownership contains: to use, to exclude, to transfer, to profit and to destroy. The powers can be held by different people at once.',
+  },
+  {
+    term: 'adverse possession',
+    definition:
+      'The rule that a person who occupies another person land openly and continuously for a long period may become its owner. It rewards use over a stale paper claim.',
+  },
+  {
+    term: 'Coase theorem',
+    definition:
+      'The argument that when rights are clear and bargaining is free, the efficient outcome is the same whoever holds the right, and only the payment changes.',
+  },
+  {
+    term: 'transaction costs',
+    definition:
+      'The costs of making and enforcing an agreement: finding the other party, negotiating, monitoring and going to court. When they are high, who holds the right decides the outcome.',
+  },
+  {
+    term: 'tragedy of the commons',
+    definition:
+      'The prediction that a shared resource with no rules will be overused, because each user gains from taking more and bears only a share of the loss.',
+  },
+  {
+    term: 'common property',
+    definition:
+      'A resource held by a defined group under rules the group makes and enforces. Elinor Ostrom documented many that survived for centuries.',
+  },
+  {
+    term: 'title',
+    definition:
+      'The legal record that a person owns a piece of land. A title is only as good as the registry and the courts behind it.',
+  },
+  {
+    term: 'eminent domain',
+    definition:
+      'The power of the state to take private property for a public purpose, on payment of compensation. The argument is over what counts as public and what counts as fair payment.',
+  },
+  {
+    term: 'intellectual property',
+    definition:
+      'A limited legal monopoly over a creation, such as a patent or a copyright. It is given for a fixed period in exchange for making the work public.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
