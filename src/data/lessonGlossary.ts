@@ -2722,6 +2722,76 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       "The practice of honouring dead relatives with offerings, prayers or a place in the household. It treats the dead as members of the family who still have claims.",
   },
+  {
+    term: "urbanism",
+    definition:
+      "The way of life produced by living in a city: brief, instrumental contact with many strangers, and a filter against too much stimulation.",
+  },
+  {
+    term: "social disorganisation",
+    definition:
+      "The weakness of the local institutions that would otherwise keep a neighbourhood in order. Shaw and McKay found that delinquency stayed high in the same areas even when the population changed.",
+  },
+  {
+    term: "gentrification",
+    definition:
+      "The process by which a cheap neighbourhood becomes expensive, and the residents who made it cheap are displaced. The term was coined by Ruth Glass in 1964.",
+  },
+  {
+    term: "gossip",
+    definition:
+      "Talk about an absent third person, usually evaluative. It carries the information that lets a group reward and punish conduct without a court.",
+  },
+  {
+    term: "reputation",
+    definition:
+      "What a group believes about a person, held as information rather than as a judgement. It lets strangers cooperate, and it is only as good as the accuracy of the reports.",
+  },
+  {
+    term: "indirect reciprocity",
+    definition:
+      "Cooperating with someone because others will hear about it. It works in large groups where two people may never meet again.",
+  },
+  {
+    term: "social control",
+    definition:
+      "The ways a group makes its members behave: law, punishment, shame, gossip and exclusion. In a small community it works through visibility.",
+  },
+  {
+    term: "context collapse",
+    definition:
+      "The flattening of several audiences into one online. A remark made to friends is read by employers, and the record is searchable and permanent.",
+  },
+  {
+    term: "defamation",
+    definition:
+      "A civil wrong for a false statement that harms a person standing. The rules differ sharply: the United States protects criticism of public figures, England has been stricter.",
+  },
+  {
+    term: "earmarking",
+    definition:
+      "Marking money for a particular purpose or relationship, so that a sum from one source is not spent like a sum from another. Viviana Zelizer documented the practice in households.",
+  },
+  {
+    term: "fungibility",
+    definition:
+      "The property that makes money useful: any unit can replace any other. People resist its full extension because it would turn relationships into prices.",
+  },
+  {
+    term: "demonetisation",
+    definition:
+      "Withdrawing a currency from circulation by law. India did it in 2016 for 86 percent of its notes, and nearly all of them returned to the banks.",
+  },
+  {
+    term: "commodification",
+    definition:
+      "Turning something into a good that can be bought and sold. The argument about it is not about efficiency, it is about what kind of relationship a society wants.",
+  },
+  {
+    term: "moral economy",
+    definition:
+      "The set of shared rules about what may be bought, sold and owed, which is not written in any contract. It decides who is entitled to what inside a household or a community.",
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
