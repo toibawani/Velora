@@ -1,6 +1,9 @@
 import { RELIGION_APOCALYPSE } from './lessonApocalypse';
 import { RELIGION_PILGRIMAGE } from './lessonPilgrimage';
 import { RELIGION_NRM } from './lessonCults';
+import { RELIGION_DEATH } from './lessonDeath';
+import { RELIGION_POSSESSION } from './lessonPossession';
+import { RELIGION_SCIENCE } from './lessonScience';
 
 export const RELIGION_CURRICULUM = {
   title: 'Religion',
@@ -122,3 +125,6 @@ export const RELIGION_CURRICULUM = {
 RELIGION_CURRICULUM.modules.push(RELIGION_APOCALYPSE);
 RELIGION_CURRICULUM.modules.push(RELIGION_PILGRIMAGE);
 RELIGION_CURRICULUM.modules.push(RELIGION_NRM);
+RELIGION_CURRICULUM.modules.push(RELIGION_DEATH);
+RELIGION_CURRICULUM.modules.push(RELIGION_POSSESSION);
+RELIGION_CURRICULUM.modules.push(RELIGION_SCIENCE);
