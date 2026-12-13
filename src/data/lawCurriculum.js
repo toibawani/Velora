@@ -1,3 +1,7 @@
+import { LAW_PROOF } from './lessonProof';
+import { LAW_PUNISHMENT } from './lessonPunishment';
+import { LAW_PROPERTY } from './lessonProperty';
+
 export const LAW_CURRICULUM = {
   title: 'Law',
   modules: [
@@ -114,3 +118,7 @@ export const LAW_CURRICULUM = {
     },
   ],
 };
+
+LAW_CURRICULUM.modules.push(LAW_PROOF);
+LAW_CURRICULUM.modules.push(LAW_PUNISHMENT);
+LAW_CURRICULUM.modules.push(LAW_PROPERTY);
