@@ -4,6 +4,9 @@ import { SOCIOLOGY_MORAL_PANIC } from './lessonMoralPanic';
 import { SOCIOLOGY_CITIES } from './lessonCities';
 import { SOCIOLOGY_GOSSIP } from './lessonGossip';
 import { SOCIOLOGY_MONEY } from './lessonMoney';
+import { SOCIOLOGY_TRUST } from './lessonTrust';
+import { SOCIOLOGY_STIGMA } from './lessonStigma';
+import { SOCIOLOGY_BUREAUCRACY } from './lessonBureaucracy';
 
 export const SOCIOLOGY_CURRICULUM = {
   title: 'Sociology',
@@ -133,3 +136,6 @@ SOCIOLOGY_CURRICULUM.modules.push(SOCIOLOGY_MORAL_PANIC);
 SOCIOLOGY_CURRICULUM.modules.push(SOCIOLOGY_CITIES);
 SOCIOLOGY_CURRICULUM.modules.push(SOCIOLOGY_GOSSIP);
 SOCIOLOGY_CURRICULUM.modules.push(SOCIOLOGY_MONEY);
+SOCIOLOGY_CURRICULUM.modules.push(SOCIOLOGY_TRUST);
+SOCIOLOGY_CURRICULUM.modules.push(SOCIOLOGY_STIGMA);
+SOCIOLOGY_CURRICULUM.modules.push(SOCIOLOGY_BUREAUCRACY);
