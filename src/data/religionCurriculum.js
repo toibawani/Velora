@@ -4,6 +4,9 @@ import { RELIGION_NRM } from './lessonCults';
 import { RELIGION_DEATH } from './lessonDeath';
 import { RELIGION_POSSESSION } from './lessonPossession';
 import { RELIGION_SCIENCE } from './lessonScience';
+import { RELIGION_SACRIFICE } from './lessonSacrifice';
+import { RELIGION_SILENCE } from './lessonSilence';
+import { RELIGION_LAW } from './lessonReligiousLaw';
 
 export const RELIGION_CURRICULUM = {
   title: 'Religion',
@@ -128,3 +131,6 @@ RELIGION_CURRICULUM.modules.push(RELIGION_NRM);
 RELIGION_CURRICULUM.modules.push(RELIGION_DEATH);
 RELIGION_CURRICULUM.modules.push(RELIGION_POSSESSION);
 RELIGION_CURRICULUM.modules.push(RELIGION_SCIENCE);
+RELIGION_CURRICULUM.modules.push(RELIGION_SACRIFICE);
+RELIGION_CURRICULUM.modules.push(RELIGION_SILENCE);
+RELIGION_CURRICULUM.modules.push(RELIGION_LAW);

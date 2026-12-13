@@ -4,6 +4,9 @@ import { LAW_PROPERTY } from './lessonProperty';
 import { LAW_TORTURE } from './lessonTorture';
 import { LAW_BODY } from './lessonBody';
 import { LAW_ALGORITHM } from './lessonAlgorithm';
+import { LAW_EMERGENCY } from './lessonEmergency';
+import { LAW_CORPORATION } from './lessonCorporation';
+import { LAW_COMPLICITY } from './lessonComplicity';
 
 export const LAW_CURRICULUM = {
   title: 'Law',
@@ -128,3 +131,6 @@ LAW_CURRICULUM.modules.push(LAW_PROPERTY);
 LAW_CURRICULUM.modules.push(LAW_TORTURE);
 LAW_CURRICULUM.modules.push(LAW_BODY);
 LAW_CURRICULUM.modules.push(LAW_ALGORITHM);
+LAW_CURRICULUM.modules.push(LAW_EMERGENCY);
+LAW_CURRICULUM.modules.push(LAW_CORPORATION);
+LAW_CURRICULUM.modules.push(LAW_COMPLICITY);
