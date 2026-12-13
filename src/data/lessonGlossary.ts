@@ -2372,6 +2372,106 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A limited legal monopoly over a creation, such as a patent or a copyright. It is given for a fixed period in exchange for making the work public.',
   },
+  {
+    term: "apocalypticism",
+    definition:
+      "The belief that the present world order will be destroyed by a decisive divine intervention and replaced by a just one. It is usually imminent, total and dualistic.",
+  },
+  {
+    term: "eschatology",
+    definition:
+      "The part of theology that deals with last things: death, judgment and the final state of the world. It does not have to involve violence.",
+  },
+  {
+    term: "cognitive dissonance",
+    definition:
+      "The discomfort of holding two beliefs that cannot both be true. People usually remove it by adding a belief that reconciles them rather than by giving one up.",
+  },
+  {
+    term: "cargo cult",
+    definition:
+      "A Melanesian movement that expected the return of the dead and the arrival of goods, often through ritual. The label was given by outsiders and carries a sneer the scholarship does not support.",
+  },
+  {
+    term: "dispensationalism",
+    definition:
+      "A reading of the Bible, spread from the 1830s, that divides history into eras and expects Christ to return in two stages. It shaped modern Christian Zionism.",
+  },
+  {
+    term: "rapture",
+    definition:
+      "The belief that believers will be removed from the world before a final period of trouble. The word does not appear in the Bible.",
+  },
+  {
+    term: "sacred space",
+    definition:
+      "A place set apart from ordinary use, where ordinary rules are suspended or intensified. Its character comes from a story, a relic or an event, and it accumulates meaning over generations.",
+  },
+  {
+    term: "axis mundi",
+    definition:
+      "The idea of a centre of the world, where heaven, earth and the underworld connect. A sacred site is often experienced as that centre, which makes everywhere else a periphery.",
+  },
+  {
+    term: "hierophany",
+    definition:
+      "A manifestation of the sacred in the world. In Mircea Eliade writing, it is the break in ordinary space that turns a place into a holy site.",
+  },
+  {
+    term: "pilgrimage",
+    definition:
+      "A journey to a sacred place, with a departure, a route, rituals at the destination and a return. The hardship of the travel is usually part of the meaning.",
+  },
+  {
+    term: "circumambulation",
+    definition:
+      "Walking around a sacred object or building as a ritual act. The direction and number of circuits are usually fixed by tradition.",
+  },
+  {
+    term: "liminality",
+    definition:
+      "The middle phase of a rite or a pilgrimage, when a person is between places and between social roles. Ordinary status markers fall away.",
+  },
+  {
+    term: "communitas",
+    definition:
+      "The intense temporary equality and fellow feeling that people report in liminal settings such as a pilgrimage. Victor Turner used the term for it.",
+  },
+  {
+    term: "waqf",
+    definition:
+      "An endowment in Islamic law that sets property aside for a religious or charitable purpose in perpetuity. The administrator of a waqf holds the property but cannot sell it.",
+  },
+  {
+    term: "new religious movement",
+    definition:
+      "A religious group that has formed recently, usually around a new revelation or founder. Scholars use the term instead of cult because it describes rather than judges.",
+  },
+  {
+    term: "cult",
+    definition:
+      "In everyday use, a disapproving label applied by outsiders. In sociology, a group formed around a new revelation that borrows from several traditions.",
+  },
+  {
+    term: "sect",
+    definition:
+      "A group that breaks away from an established religion to restore what it believes is the original practice. A sect that settles and acquires property becomes a denomination.",
+  },
+  {
+    term: "denomination",
+    definition:
+      "A religious body that has settled into an institution with property, trained clergy and a working relationship with the wider society.",
+  },
+  {
+    term: "brainwashing",
+    definition:
+      "The theory that a person can be made to adopt a belief by isolation, repetition and pressure until the personality is replaced. Research on religious conversion has not supported it.",
+  },
+  {
+    term: "deprogramming",
+    definition:
+      "The practice, used from the 1970s, of seizing an adult member of a religious group and forcing them to abandon the group. Several operations ended in criminal charges.",
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
