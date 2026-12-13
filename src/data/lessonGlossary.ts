@@ -2472,6 +2472,101 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       "The practice, used from the 1970s, of seizing an adult member of a religious group and forcing them to abandon the group. Several operations ended in criminal charges.",
   },
+  {
+    term: "panopticon",
+    definition:
+      "A prison design by Jeremy Bentham with cells arranged around a central tower. The guard can see every cell and the prisoner cannot tell whether the guard is there, so the prisoner behaves as if always watched.",
+  },
+  {
+    term: "disciplinary power",
+    definition:
+      "Michel Foucault term for power that works through arrangement, timetables and visibility rather than through force. It produces compliant bodies rather than punished ones.",
+  },
+  {
+    term: "surveillance capitalism",
+    definition:
+      "Shoshana Zuboff term for a business model that treats private behaviour as a free raw material, turns it into predictions, and sells the predictions.",
+  },
+  {
+    term: "chilling effect",
+    definition:
+      "The suppression of lawful activity because of the fear of being watched. It needs no file to be opened and no order to be given.",
+  },
+  {
+    term: "sousveillance",
+    definition:
+      "Watching from below, as when a member of the public films an official. It can hold power to account or expose the person filming, depending on who holds the archive.",
+  },
+  {
+    term: "facial recognition",
+    definition:
+      "Software that matches a face to a name in a database. Its error rates differ between demographic groups, which makes it a discrimination question as well as a privacy one.",
+  },
+  {
+    term: "social credit",
+    definition:
+      "A set of separate Chinese systems, not one national score: a corporate compliance registry, a court enforcement list and local schemes run by city governments.",
+  },
+  {
+    term: "privacy",
+    definition:
+      "The condition under which a person can think, read, ask and associate without being observed. It is less about secrets than about the freedom to try things out.",
+  },
+  {
+    term: "varna",
+    definition:
+      "The four part textual classification of Indian society into priests, warriors, merchants and servants, plus the excluded groups outside it. It is a model, not the lived system.",
+  },
+  {
+    term: "jati",
+    definition:
+      "A local endogamous group in India, with a name, a region, a traditional occupation and marriage rules. Thousands exist, and a person belongs to a jati rather than a varna.",
+  },
+  {
+    term: "endogamy",
+    definition:
+      "The rule that a person must marry inside their own group. It is the mechanism that keeps property, occupation and status inside a caste across generations.",
+  },
+  {
+    term: "purity and pollution",
+    definition:
+      "Rules about who may touch, eat with, worship with or marry whom. In the caste system they were enforced by exclusion from wells, temples, schools and housing.",
+  },
+  {
+    term: "sanskritisation",
+    definition:
+      "The process by which a low status group adopts the customs of a higher one and, after a generation, claims higher status. It climbs the ladder rather than removing it.",
+  },
+  {
+    term: "reservation",
+    definition:
+      "A quota of places in education and public employment set aside for a group, used in India for scheduled castes, scheduled tribes and other backward classes.",
+  },
+  {
+    term: "moral panic",
+    definition:
+      "A condition in which a group or activity is defined as a threat to society, presented in a stereotype, and met with a response out of proportion to the evidence.",
+  },
+  {
+    term: "folk devil",
+    definition:
+      "The figure onto which a panic is projected. Usually young and visible, and defined as the embodiment of a wider moral failure.",
+  },
+  {
+    term: "deviancy amplification",
+    definition:
+      "The loop in which a response to deviant behaviour increases the behaviour it was meant to control, through publicity, police attention and the closing of ordinary opportunities.",
+  },
+  {
+    term: "moral entrepreneur",
+    definition:
+      "A person or group that defines a behaviour as wrong and works to have that definition written into law. The scale of harm is a poor predictor of success.",
+  },
+  {
+    term: "labelling theory",
+    definition:
+      "The view that deviance is not a property of an act but a label that society assigns. The label then becomes a fact about the person and shapes what they do next.",
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
