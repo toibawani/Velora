@@ -2792,6 +2792,291 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       "The set of shared rules about what may be bought, sold and owed, which is not written in any contract. It decides who is entitled to what inside a household or a community.",
   },
+  {
+    term: "state of emergency",
+    definition:
+      "A declared condition in which some rights are suspended and powers are concentrated. The design question is the trigger, the powers and the time limit.",
+  },
+  {
+    term: "administrative detention",
+    definition:
+      "Holding a person on the order of an official rather than a court. A judge can check the paperwork but cannot easily test the reason.",
+  },
+  {
+    term: "state of siege",
+    definition:
+      "A French emergency regime from a law of 1955, written for Algeria, that allows house arrest, night searches and the closure of meeting places.",
+  },
+  {
+    term: "corporate personhood",
+    definition:
+      "The legal rule that a company is a person separate from its owners. It lets the firm hold property, sue and be sued, and it does not make the firm human.",
+  },
+  {
+    term: "limited liability",
+    definition:
+      "The rule that an owner can lose only the money invested. It is the twin of separate personality and the precondition of the stock market.",
+  },
+  {
+    term: "concession theory",
+    definition:
+      "The view that a company exists because the state allows it, so the state may attach conditions to the privilege.",
+  },
+  {
+    term: "benefit corporation",
+    definition:
+      "A company that writes a public purpose into its charter and must report on it, so the purpose is a duty rather than a promise.",
+  },
+  {
+    term: "shareholder primacy",
+    definition:
+      "The doctrine that the firm should be run for the owners above all. The argument about it is about who defines the goal of other people's money.",
+  },
+  {
+    term: "corporate manslaughter",
+    definition:
+      "An offence that makes a firm liable for a death caused by a gross failure of organisation. The difficulty is finding the mind of the company.",
+  },
+  {
+    term: "agency problem",
+    definition:
+      "The gap between the interests of the people who control an organisation and the people it is meant to serve, including its owners.",
+  },
+  {
+    term: "complicity",
+    definition:
+      "Liability for a crime committed by another person, because you helped, encouraged or agreed. The doctrine can reach a long way back from the harm.",
+  },
+  {
+    term: "specific direction",
+    definition:
+      "A requirement, briefly used in international criminal law, that help must be directed towards the crime and not merely useful to it.",
+  },
+  {
+    term: "purpose requirement",
+    definition:
+      "A test that asks whether the helper intended the crime, not only whether they knew of it. It protects ordinary business and it protects fewer victims.",
+  },
+  {
+    term: "joint enterprise",
+    definition:
+      "An English doctrine that made a person liable for a companion's crime. The Supreme Court restated it in 2016 and many convictions were reviewed.",
+  },
+  {
+    term: "duty to rescue",
+    definition:
+      "A legal obligation to help a person in danger when you can do so safely. Common law countries have none in general, and most of Europe does.",
+  },
+  {
+    term: "bystander effect",
+    definition:
+      "The finding that the more people who witness an emergency, the less likely any one of them is to help. The cause is interpretation, not selfishness.",
+  },
+  {
+    term: "sacrifice",
+    definition:
+      "The transfer of something valuable out of ordinary use and into the hands of a power. The transfer, not the killing, is what makes it a sacrifice.",
+  },
+  {
+    term: "gift theory",
+    definition:
+      "The reading of sacrifice as a payment or a gift that creates an obligation on the god. The Latin shorthand is do ut des, I give so that you may give.",
+  },
+  {
+    term: "mimetic desire",
+    definition:
+      "Ren\u00e9 Girard's claim that people want what others want, which produces rivalry and rivalry produces violence that can spread through a group.",
+  },
+  {
+    term: "scapegoat mechanism",
+    definition:
+      "Girard's account of how a community turns its internal violence onto one victim, whose removal restores peace and hides the process in myth.",
+  },
+  {
+    term: "apophatic theology",
+    definition:
+      "The tradition that speaks about God by denial, on the claim that every name taken from the world is true in a limited way and false if taken literally.",
+  },
+  {
+    term: "kataphatic theology",
+    definition:
+      "The tradition that speaks about God by affirmation, naming God as good, wise or a father. The negative way corrects it rather than replacing it.",
+  },
+  {
+    term: "neti neti",
+    definition:
+      "The Upanishadic formula meaning not this, not this. It removes every candidate for the ground of reality and leaves what cannot be pointed to.",
+  },
+  {
+    term: "learned ignorance",
+    definition:
+      "Nicholas of Cusa's idea that the mind's highest knowledge is knowing that it cannot know, like a polygon that approaches a circle and never arrives.",
+  },
+  {
+    term: "dark night",
+    definition:
+      "John of the Cross's name for a stage in which consolation is withdrawn and practice stops working. It is not the same as depression, though it can look alike.",
+  },
+  {
+    term: "waiting worship",
+    definition:
+      "The Quaker practice of sitting in silence until someone is moved to speak, with no priest and no set order. The form is also a form of governance.",
+  },
+  {
+    term: "religious law",
+    definition:
+      "Norms a community treats as binding because they come from a sacred source or an authoritative tradition, interpreted by scholars rather than legislators.",
+  },
+  {
+    term: "halakha",
+    definition:
+      "Jewish law, from a root meaning to walk. It covers ritual, diet, marriage, commerce and damages, and it grows by commentary rather than by statute.",
+  },
+  {
+    term: "sharia",
+    definition:
+      "The ideal path in Islam, distinct from fiqh, the human understanding of it. The distinction matters because one is divine and the other is scholarship.",
+  },
+  {
+    term: "fiqh",
+    definition:
+      "Islamic jurisprudence, built from the Quran, the practice of the Prophet, analogy and consensus. Four Sunni schools survived with the same structure and different details.",
+  },
+  {
+    term: "fatwa",
+    definition:
+      "A non binding opinion on a point of religious law, issued by a scholar. It is not a decree, and it binds only those who accept the scholar's authority.",
+  },
+  {
+    term: "millet system",
+    definition:
+      "The Ottoman arrangement that let recognised religious communities run their own courts in matters of personal status, such as marriage and inheritance.",
+  },
+  {
+    term: "dharma",
+    definition:
+      "In Indian traditions, duty, custom, ritual and right order. It is wider than law, and colonial courts narrowed it into something a judge could apply.",
+  },
+  {
+    term: "confidence",
+    definition:
+      "The expectation that things will continue as they have, held without a sense that you could choose otherwise. It fails in panic rather than in blame.",
+  },
+  {
+    term: "trust",
+    definition:
+      "A hypothesis about another person's future conduct, acted on before the evidence arrives. It is what you use when knowledge is unavailable and action is required.",
+  },
+  {
+    term: "system trust",
+    definition:
+      "Trust placed in a function rather than a person, such as the system that trained and checked a pilot. Modern life runs on it, and it is invisible until it fails.",
+  },
+  {
+    term: "blas\u00e9 attitude",
+    definition:
+      "Simmel's name for the low grade indifference of city life, a protection for the nerves and a loss of feeling at the same time.",
+  },
+  {
+    term: "particularised trust",
+    definition:
+      "Trust in people you know, enforced by reputation and relationship. It can be dense in a society with almost no trust in strangers.",
+  },
+  {
+    term: "generalised trust",
+    definition:
+      "Trust in people you do not know, which a large economy needs. It is measured by the survey question on whether most people can be trusted.",
+  },
+  {
+    term: "trust index",
+    definition:
+      "The share of people in a survey who say most people can be trusted. It correlates with income, corruption and the rule of law, in both directions.",
+  },
+  {
+    term: "escrow",
+    definition:
+      "Holding money with a third party until a condition is met. It converts trust into a procedure, which is what a platform does when it holds the payment.",
+  },
+  {
+    term: "spoiled identity",
+    definition:
+      "Goffman's term for the self that results when a mark is known and the person must manage how others see it, every day and in every new relationship.",
+  },
+  {
+    term: "discredited",
+    definition:
+      "Goffman's term for a person whose mark is already visible, so the problem is managing tension in the room rather than managing information.",
+  },
+  {
+    term: "discreditable",
+    definition:
+      "Goffman's term for a person whose mark is not visible, so the problem is deciding whether, when and to whom to disclose it.",
+  },
+  {
+    term: "courtesy stigma",
+    definition:
+      "The discredit that spreads to people connected to a stigmatised person, such as their family. It widens the harm beyond the official target.",
+  },
+  {
+    term: "steel hard shell",
+    definition:
+      "Weber's image for the bureaucratic order, usually translated as the iron cage. The point is that no single person controls the machine that everyone serves.",
+  },
+  {
+    term: "coping mechanism",
+    definition:
+      "The routine a street level worker uses to handle more cases than the rules allow, such as rationing attention. It decides what a policy means in practice.",
+  },
+  {
+    term: "administrative burden",
+    definition:
+      "The cost of dealing with the state, in learning, compliance and stress. It falls hardest on the people with the least time and the most need.",
+  },
+  {
+    term: "legibility",
+    definition:
+      "James Scott's term for the state's capacity to see a population in a form it can process, such as a title deed or a category. The map changes the territory.",
+  },
+  {
+    term: "command responsibility",
+    definition:
+      "The rule that a commander can be liable for crimes committed by subordinates whom they knew about, or should have known about, and did not restrain.",
+  },
+  {
+    term: "atonement",
+    definition:
+      "The repair of a broken relationship with the divine, by offering, confession, repentance or the removal of guilt from the community.",
+  },
+  {
+    term: "puja",
+    definition:
+      "Hindu worship as a service of hospitality: food, light, water and flowers offered to a deity in a home or temple, usually daily.",
+  },
+  {
+    term: "labeling theory",
+    definition:
+      "The claim that a label applied by an authority changes how others read a person's behaviour, and can turn a person into the thing they were called.",
+  },
+  {
+    term: "red tape",
+    definition:
+      "The rules and forms that a person must get through to reach a decision. The name comes from the ribbon that once tied official documents.",
+  },
+  {
+    term: "oligarchy",
+    definition:
+      "Rule by a few. Robert Michels argued that every large organisation tends towards it, because the many cannot govern and the few acquire the habit of rule.",
+  },
+  {
+    term: "responsa",
+    definition:
+      "Written answers by rabbinic authorities to real questions sent to them. The genre is centuries old and it is how halakha keeps meeting new cases.",
+  },
+  {
+    term: "monasticism",
+    definition:
+      "The organised life of a religious community under a rule, with shared property, a common timetable and a superior. Its silence is a discipline, not an absence.",
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
