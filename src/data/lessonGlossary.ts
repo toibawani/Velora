@@ -2567,6 +2567,81 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       "The view that deviance is not a property of an act but a label that society assigns. The label then becomes a fact about the person and shapes what they do next.",
   },
+  {
+    term: "torture",
+    definition:
+      "The deliberate infliction of severe pain or suffering by a public official to obtain information, a confession or control. International law bans it in all circumstances.",
+  },
+  {
+    term: "absolute right",
+    definition:
+      "A right that may not be balanced against a public interest and may not be suspended, even in an emergency. The ban on torture is the clearest example.",
+  },
+  {
+    term: "ticking bomb scenario",
+    definition:
+      "A thought experiment in which a suspect knows where a bomb is hidden and thousands will die unless he talks. Every element of it is doing work, and most of it is false in real cases.",
+  },
+  {
+    term: "enhanced interrogation",
+    definition:
+      "A term used by the United States after 2001 for a set of coercive techniques including stress positions, sleep deprivation and waterboarding. The Senate review found it did not produce unique intelligence.",
+  },
+  {
+    term: "necessity defence",
+    definition:
+      "The argument that an act which is normally a crime was justified because it was the only way to prevent a greater harm. Courts allow it after the fact and refuse to authorise it in advance.",
+  },
+  {
+    term: "fruit of the poisonous tree",
+    definition:
+      "The American rule that evidence derived from an unlawful act is excluded, in the way that fruit from a poisoned tree is not eaten. The link can be broken if the evidence would have been found anyway.",
+  },
+  {
+    term: "bodily autonomy",
+    definition:
+      "The right of a competent adult to decide what is done to their own body. It is a right against interference, not a right to sell or licence parts of the body.",
+  },
+  {
+    term: "informed consent",
+    definition:
+      "Agreement to a medical act given by a competent person, on adequate information, without pressure. Each of the three parts has its own case law.",
+  },
+  {
+    term: "property in the person",
+    definition:
+      "The idea that a person might own their body and its parts as assets. Courts reject it because it would permit sale, seizure and inheritance of human material.",
+  },
+  {
+    term: "organ market",
+    definition:
+      "A system in which a person is paid for a kidney or other organ. Almost every country bans it; Iran is the main exception, and the results are cited by both sides.",
+  },
+  {
+    term: "surrogacy",
+    definition:
+      "An arrangement in which one person carries a pregnancy for another. Most legal systems refuse to enforce it as a contract, so the carrier may change her mind before birth.",
+  },
+  {
+    term: "risk assessment",
+    definition:
+      "A tool that estimates the chance of a person reoffending, used for bail, sentence and parole. Its accuracy can be measured, and its fairness depends on which definition of fairness is chosen.",
+  },
+  {
+    term: "black box",
+    definition:
+      "A model whose internal reasoning cannot be explained by the people who use it. It may predict well and still leave a court with nothing to cross examine.",
+  },
+  {
+    term: "automation bias",
+    definition:
+      "The tendency to accept a machine suggestion more readily than the same suggestion from a person, and to stop looking for contrary evidence once the machine has spoken.",
+  },
+  {
+    term: "smart contract",
+    definition:
+      "Code that performs an agreement automatically when a condition is met. A court must decide whether the code is the agreement or a mechanism for performing a different one.",
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
