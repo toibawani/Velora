@@ -1,6 +1,9 @@
 import { SOCIOLOGY_SURVEILLANCE } from './lessonSurveillance';
 import { SOCIOLOGY_CASTE } from './lessonCaste';
 import { SOCIOLOGY_MORAL_PANIC } from './lessonMoralPanic';
+import { SOCIOLOGY_CITIES } from './lessonCities';
+import { SOCIOLOGY_GOSSIP } from './lessonGossip';
+import { SOCIOLOGY_MONEY } from './lessonMoney';
 
 export const SOCIOLOGY_CURRICULUM = {
   title: 'Sociology',
@@ -127,3 +130,6 @@ export const SOCIOLOGY_CURRICULUM = {
 SOCIOLOGY_CURRICULUM.modules.push(SOCIOLOGY_SURVEILLANCE);
 SOCIOLOGY_CURRICULUM.modules.push(SOCIOLOGY_CASTE);
 SOCIOLOGY_CURRICULUM.modules.push(SOCIOLOGY_MORAL_PANIC);
+SOCIOLOGY_CURRICULUM.modules.push(SOCIOLOGY_CITIES);
+SOCIOLOGY_CURRICULUM.modules.push(SOCIOLOGY_GOSSIP);
+SOCIOLOGY_CURRICULUM.modules.push(SOCIOLOGY_MONEY);
