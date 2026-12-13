@@ -2642,6 +2642,86 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       "Code that performs an agreement automatically when a condition is met. A court must decide whether the code is the agreement or a mechanism for performing a different one.",
   },
+  {
+    term: "funerary rite",
+    definition:
+      "The set of actions a community performs with a dead body. It answers a question about the body: keep it, burn it, expose it or give it to water.",
+  },
+  {
+    term: "sky burial",
+    definition:
+      "The Tibetan practice of leaving a body on a stone platform for vultures. It is a practical solution to thin soil, frozen ground and little wood as much as a doctrine.",
+  },
+  {
+    term: "dakhma",
+    definition:
+      "The circular stone tower where Zoroastrians expose their dead to the sun and birds, so that earth, fire and water are not polluted. It depends on a large vulture population.",
+  },
+  {
+    term: "sati",
+    definition:
+      "The practice of a widow dying on her husband funeral pyre, banned in Bengal in 1829. It was never universal and its meaning, voluntary or coerced, is disputed.",
+  },
+  {
+    term: "rites of passage",
+    definition:
+      "The pattern of separation, liminality and return that marks a change of status. A funeral is the clearest case, because the community must be separated from the dead.",
+  },
+  {
+    term: "possession",
+    definition:
+      "The experience of being spoken through or controlled by another being. It can be voluntary, as in a trained specialist, or involuntary, as in a person who loses control.",
+  },
+  {
+    term: "trance",
+    definition:
+      "An altered state of awareness in which a person may speak or act without ordinary control. Many traditions train specialists to enter it on purpose.",
+  },
+  {
+    term: "exorcism",
+    definition:
+      "The rite of expelling a spirit from a person or place. The Catholic version was fixed in 1614 and revised in 1999, when medical consultation was made a requirement.",
+  },
+  {
+    term: "dissociation",
+    definition:
+      "The clinical term for states in which awareness, memory or identity become separated. Possession experiences resemble it closely, which is why the two are often compared.",
+  },
+  {
+    term: "witchcraft",
+    definition:
+      "The belief that certain people cause harm by supernatural means, and the practices for identifying them. Evans-Pritchard showed that such systems answer why this person, now.",
+  },
+  {
+    term: "conflict thesis",
+    definition:
+      "The claim that religion and science are in permanent war. It was written by Draper in 1874 and White in 1896, and most historians of science now reject it.",
+  },
+  {
+    term: "methodological naturalism",
+    definition:
+      "The rule that scientific explanations use natural causes only. It is a rule about method, not a claim that nothing supernatural exists.",
+  },
+  {
+    term: "creationism",
+    definition:
+      "The rejection of evolution in favour of a direct creation, usually from a literal reading of Genesis. As an organised political movement it is a twentieth century American product.",
+  },
+  {
+    term: "intelligent design",
+    definition:
+      "The claim that some biological structures are too complex to have evolved and must be designed. A 2005 federal trial found it to be creationism with the words changed.",
+  },
+  {
+    term: "god of the gaps",
+    definition:
+      "Explaining what science has not yet explained by the action of God. Each advance closes a gap, so the strategy shrinks the deity it is meant to defend.",
+  },
+  {
+    term: "ancestor veneration",
+    definition:
+      "The practice of honouring dead relatives with offerings, prayers or a place in the household. It treats the dead as members of the family who still have claims.",
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
