@@ -1,3 +1,7 @@
+import { SOCIOLOGY_SURVEILLANCE } from './lessonSurveillance';
+import { SOCIOLOGY_CASTE } from './lessonCaste';
+import { SOCIOLOGY_MORAL_PANIC } from './lessonMoralPanic';
+
 export const SOCIOLOGY_CURRICULUM = {
   title: 'Sociology',
   modules: [
@@ -119,3 +123,7 @@ export const SOCIOLOGY_CURRICULUM = {
     },
   ],
 };
+
+SOCIOLOGY_CURRICULUM.modules.push(SOCIOLOGY_SURVEILLANCE);
+SOCIOLOGY_CURRICULUM.modules.push(SOCIOLOGY_CASTE);
+SOCIOLOGY_CURRICULUM.modules.push(SOCIOLOGY_MORAL_PANIC);
