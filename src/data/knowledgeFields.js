@@ -401,6 +401,84 @@ export const KNOWLEDGE_FIELDS = [
         ]
       }
     ]
+  },
+  {
+    id: 'law',
+    label: 'Law',
+    eyebrow: 'Rules that bind power',
+    description: 'How rules are made, argued, enforced and used against the people who write them.',
+    lessonFieldId: 'law',
+    disciplines: [
+      {
+        id: 'law',
+        name: 'Law',
+        description: 'Courts, statutes, evidence and the limits of legal order.',
+        modules: [
+          makeModule('Foundations of Law', ['The Rule of Law']),
+          makeModule('Proof & Evidence', ['Proof and evidence']),
+          makeModule('Punishment & Prisons', ['Punishment and prisons']),
+          makeModule('Property & Ownership', ['Property and ownership']),
+          makeModule('Torture & Necessity', ['Torture and necessity']),
+          makeModule('The Body as Property', ['The body as property']),
+          makeModule('Law and the Algorithm', ['Law and the algorithm']),
+          makeModule('Emergency Powers', ['Emergency powers']),
+          makeModule('The Corporation as a Person', ['The corporation as a person']),
+          makeModule('Complicity & Bystanders', ['Complicity and bystanders'])
+        ]
+      }
+    ]
+  },
+  {
+    id: 'religion',
+    label: 'Religion',
+    eyebrow: 'The sacred and its institutions',
+    description: 'Belief, ritual, law and the social forms that religion takes.',
+    lessonFieldId: 'religion',
+    disciplines: [
+      {
+        id: 'religion',
+        name: 'Religion',
+        description: 'How religious traditions think, practise and organise.',
+        modules: [
+          makeModule('Foundations of Religion', ['What Religion Is']),
+          makeModule('Apocalypse & End Times', ['Apocalypse and end times']),
+          makeModule('Sacred Space & Pilgrimage', ['Sacred space and pilgrimage']),
+          makeModule('New Religious Movements', ['New religious movements']),
+          makeModule('Death & the Dead', ['Death and the dead']),
+          makeModule('Possession & Exorcism', ['Possession and exorcism']),
+          makeModule('Religion & Science', ['Religion and science']),
+          makeModule('Sacrifice', ['Sacrifice']),
+          makeModule('Silence & Mysticism', ['Silence and mysticism']),
+          makeModule('Religious Law', ['Religious law'])
+        ]
+      }
+    ]
+  },
+  {
+    id: 'sociology',
+    label: 'Sociology',
+    eyebrow: 'How societies hold together',
+    description: 'Institutions, groups and the unwritten rules that shape ordinary life.',
+    lessonFieldId: 'sociology',
+    disciplines: [
+      {
+        id: 'sociology',
+        name: 'Sociology',
+        description: 'The study of social structures, interaction and change.',
+        modules: [
+          makeModule('Foundations of Sociology', ['What Sociology Is']),
+          makeModule('Surveillance & the Panopticon', ['Surveillance and the panopticon']),
+          makeModule('Caste', ['Caste']),
+          makeModule('Moral Panics', ['Moral panics']),
+          makeModule('Cities & Strangers', ['Cities and strangers']),
+          makeModule('Gossip & Reputation', ['Gossip and reputation']),
+          makeModule('Money as a Social Fact', ['Money as a social fact']),
+          makeModule('Trust', ['Trust']),
+          makeModule('Stigma', ['Stigma']),
+          makeModule('Bureaucracy', ['Bureaucracy'])
+        ]
+      }
+    ]
   }
 
 ];

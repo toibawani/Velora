@@ -166,7 +166,7 @@ export function GlossaryTerm({ term, children, definition }) {
  * glossary term, and an unmatched brace is a visible typo rather than silently
  * swallowed formatting.
  */
-export const INLINE_TERM = /\{\{([a-z][a-zA-Z /-]*?)(?:\|([^}]*))?\}\}/g;
+export const INLINE_TERM = /\{\{([\p{L}\p{N}][\p{L}\p{N} ()/-]*?)(?:\|([^}]*))?\}\}/gu;
 
 /**
  * The lesson markup: [[term]] or [[shown text|term-id]].
@@ -201,7 +201,7 @@ export const parseInlineTerms = (text, seen) => {
   // second call with the same pattern object start halfway through. A fresh
   // literal each time avoids a class of bug where terms quietly stop rendering
   // after the first string that used them.
-  const pattern = new RegExp(INLINE_TERM.source, 'g');
+  const pattern = new RegExp(INLINE_TERM.source, 'gu');
   const nodes = [];
   let lastIndex = 0;
   let match = pattern.exec(text);

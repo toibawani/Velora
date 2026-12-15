@@ -1,4 +1,4 @@
-import { POLITICS_EXTRA } from './secondBatchLessons';
+import { POLITICS_SOVEREIGNTY } from './lessonSovereignty';
 import { POLITICS_ANARCHISM } from './lessonAnarchism';
 import { POLITICS_RIGHTS } from './lessonRights';
 import { POLITICS_JUSTICE } from './lessonJustice';
@@ -443,7 +443,7 @@ export const POLITICAL_SCIENCE_CURRICULUM = {
   ],
 };
 
-POLITICAL_SCIENCE_CURRICULUM.modules.push(POLITICS_EXTRA);
+POLITICAL_SCIENCE_CURRICULUM.modules.push(POLITICS_SOVEREIGNTY);
 
 POLITICAL_SCIENCE_CURRICULUM.modules.push(POLITICS_ANARCHISM);
 

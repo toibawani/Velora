@@ -3077,6 +3077,66 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       "The organised life of a religious community under a rule, with shared property, a common timetable and a superior. Its silence is a discipline, not an absence.",
   },
+  {
+    term: "recallable delegate",
+    definition:
+      "A person sent to represent a group who can be replaced at any meeting. The authority is lent for one job, not granted for a term.",
+  },
+  {
+    term: "free rider",
+    definition:
+      "A person who takes the benefit of a shared effort without paying its cost. Every voluntary scheme must answer the problem, and exclusion is one answer.",
+  },
+  {
+    term: "direct action",
+    definition:
+      "Doing the thing yourself instead of asking a state to do it: a strike, an occupation, a boycott or a mutual-aid fund.",
+  },
+  {
+    term: "Westphalian system",
+    definition:
+      "The model of territorial states that do not interfere in each other's internal affairs. It is named after the 1648 treaties, though historians argue they did not create it.",
+  },
+  {
+    term: "sovereign equality",
+    definition:
+      "The legal rule that every state is the peer of every other, whatever its size or power. It is written into Article 2(1) of the UN Charter.",
+  },
+  {
+    term: "responsibility to protect",
+    definition:
+      "The doctrine, endorsed by the UN General Assembly in 2005, that a state has a duty to protect its people and that others may act when it fails.",
+  },
+  {
+    term: "secession",
+    definition:
+      "The withdrawal of a territory from a state to form another. International law protects self-determination and territorial integrity at once, so the two often collide.",
+  },
+  {
+    term: "mutually assured destruction",
+    definition:
+      "The condition in which each side can annihilate the other, so neither can strike first without inviting its own destruction. The stalemate holds only while both believe the threat.",
+  },
+  {
+    term: "second strike",
+    definition:
+      "The ability to retaliate after a first attack. Submarines, mobile missiles and bombers exist to make that ability survive.",
+  },
+  {
+    term: "nuclear taboo",
+    definition:
+      "The norm that the first use of a nuclear weapon is unacceptable in a way ordinary war is not. It is maintained by argument and memory, not by a treaty.",
+  },
+  {
+    term: "nuclear winter",
+    definition:
+      "The cooling that follows a large nuclear exchange, when soot from fires blocks sunlight and cuts harvests far beyond the countries that fought.",
+  },
+  {
+    term: "launch on warning",
+    definition:
+      "The doctrine of retaliating when an attack is detected but before it lands. It compresses the decision to minutes and puts it in the hands of a few people.",
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */

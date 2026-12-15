@@ -16,10 +16,9 @@
   display: inline-flex;
   align-items: baseline;
   gap: 0.2em;
-  /* 44px is the touch target minimum, but this is a word inside a paragraph:
-     padding would break the line box, so the target is extended with a
-     pseudo-element that does not affect layout. */
-  min-height: 44px;
+  /* The touch target is extended by the pseudo-element below. A min-height on
+     an inline-flex word breaks the paragraph's line box and leaves a blank
+     line after every term, which is what the 390px screenshot showed. */
   padding: 0;
   border: 0;
   background: transparent;
