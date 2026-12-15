@@ -298,6 +298,11 @@ const FIELD_SUBJECT: Record<string, string> = {
 const DISCIPLINE_SUBJECT: Record<string, string> = {
   chemistry: 'chemistry',
   biology: 'biology',
+  // Law, Religion and Sociology are single-discipline fields whose lesson
+  // subject is the field itself.
+  law: 'law',
+  religion: 'religion',
+  sociology: 'sociology',
   // Earth and environmental science arrived with its first lesson. Mapping the
   // discipline here is what lets 'Geology' resolve instead of falling back to
   // physics, which has no geology lesson and would report it unwritten.

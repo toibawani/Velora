@@ -14,6 +14,8 @@ import { MathOperations } from '@phosphor-icons/react/dist/csr/MathOperations';
 import { TrendUp } from '@phosphor-icons/react/dist/csr/TrendUp';
 import { FirstAid } from '@phosphor-icons/react/dist/csr/FirstAid';
 import { Scales } from '@phosphor-icons/react/dist/csr/Scales';
+import { Church } from '@phosphor-icons/react/dist/csr/Church';
+import { UsersThree } from '@phosphor-icons/react/dist/csr/UsersThree';
 import { Flask as FlaskConical } from '@phosphor-icons/react/dist/csr/Flask';
 import { Headphones } from '@phosphor-icons/react/dist/csr/Headphones';
 import { Hourglass } from '@phosphor-icons/react/dist/csr/Hourglass';
@@ -136,6 +138,9 @@ function Learn({ setScreen, selectedSubject, setSelectedSubject, initialView = '
     psychology: Brain,
     economics: TrendUp,
     medicine: FirstAid,
+    law: Scales,
+    religion: Church,
+    sociology: UsersThree,
   };
   // Topic titles the learner has spent real time on in this subject.
   //
