@@ -203,7 +203,7 @@ describe('resolveAtlasTopic', () => {
     const unmapped = KNOWLEDGE_FIELDS.flatMap((field) =>
       field.disciplines.flatMap((discipline) =>
         discipline.modules.flatMap((moduleItem) =>
-          moduleItem.topics.map((topic) => at(field.id, discipline.id, topic).kind)
+          moduleItem.topics.map((topic: string) => at(field.id, discipline.id, topic).kind)
         )
       )
     ).filter((kind) => kind === 'unmapped-field');
@@ -217,7 +217,7 @@ describe('resolveAtlasTopic', () => {
     KNOWLEDGE_FIELDS.forEach((field) => {
       field.disciplines.forEach((discipline) => {
         discipline.modules.forEach((module) => {
-          module.topics.forEach((topic) => kinds.add(at(field.id, topic).kind));
+          module.topics.forEach((topic: string) => kinds.add(at(field.id, topic).kind));
         });
       });
     });
@@ -272,7 +272,7 @@ describe('fieldCoverage', () => {
     KNOWLEDGE_FIELDS.forEach((f) => {
       f.disciplines.forEach((d) => {
         d.modules.forEach((m) => {
-          m.topics.forEach((t) => all.push([f.id, d.id, t]));
+          m.topics.forEach((t: string) => all.push([f.id, d.id, t]));
         });
       });
     });
@@ -297,7 +297,7 @@ describe('fieldCoverage', () => {
       let total = 0;
       f.disciplines.forEach((d) => {
         d.modules.forEach((m) => {
-          m.topics.forEach((t) => {
+          m.topics.forEach((t: string) => {
             total += 1;
             const kind = at(f.id, d.id, t).kind;
             if (kind === 'lesson' || kind === 'deep-read') written += 1;
