@@ -4157,6 +4157,246 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       "The model of Kitaev for a quantum code on a square lattice on a torus, with qubit degrees of freedom on edges and checks around plaquettes and vertices. Logical information lives in loops wrapping the torus.",
   },
+  {
+    term: "cashmere wool",
+    definition:
+      "The fine undercoat fibre of cashmere goats, named after Kashmir where the trade began. Good cashmere fibres are around 14 to 19 micrometres thick.",
+  },
+  {
+    term: "chakri",
+    definition:
+      "A Kashmiri folk music genre in which a lead singer and chorus trade lines over a returning refrain, accompanied by instruments such as the sarangi and tabla.",
+  },
+  {
+    term: "changthangi goat",
+    definition:
+      "The hardy goat of the Changthang plateau in Ladakh whose fine undercoat, pashm, is the raw material of pashmina.",
+  },
+  {
+    term: "deodar",
+    definition:
+      "The Himalayan cedar, Cedrus deodara, a tall conifer whose fragrant, durable wood was the main timber of Kashmiri houses and shrines.",
+  },
+  {
+    term: "dhajji dewari",
+    definition:
+      "A traditional Kashmiri earthquake-resistant wall system of timber framing with brick or stone infill in small panels, often compared to a patchwork quilt.",
+  },
+  {
+    term: "displaced person",
+    definition:
+      "A person forced to leave their home by conflict, disaster or persecution. Kashmiri Pandit migrants are still registered under this category in India.",
+  },
+  {
+    term: "general relativity",
+    definition:
+      "Einstein theory of gravity, published in 1915, in which mass and energy curve spacetime and free bodies follow the curved paths.",
+  },
+  {
+    term: "geographical indication",
+    definition:
+      "A legal label that identifies a product as coming from a particular region and having qualities linked to that origin, such as Kashmir Pashmina.",
+  },
+  {
+    term: "guru",
+    definition:
+      "A teacher or spiritual guide who transmits knowledge and practice to a student, central to many Indian religious traditions.",
+  },
+  {
+    term: "gushtaba",
+    definition:
+      "A Kashmiri dish of pounded mutton meatballs simmered in a yoghurt gravy, served near the end of a wazwan.",
+  },
+  {
+    term: "habba khatoon",
+    definition:
+      "A sixteenth-century Kashmiri poet, known as the nightingale of Kashmir, whose love lyrics are still sung in the valley.",
+  },
+  {
+    term: "jamawar",
+    definition:
+      "A shawl style in which the whole surface is covered with a dense woven pattern, rather than a plain field with a decorated border.",
+  },
+  {
+    term: "jonaraja",
+    definition:
+      "A fifteenth-century Kashmiri historian who continued Kalhana Rajatarangini, covering the early Sultan period in Sanskrit verse.",
+  },
+  {
+    term: "kahwa",
+    definition:
+      "A Kashmiri green tea brewed with saffron, cardamom, cinnamon and almonds, traditionally served from a samovar.",
+  },
+  {
+    term: "kalhana",
+    definition:
+      "The twelfth-century Kashmiri author of the Rajatarangini, a Sanskrit verse chronicle of the kings of Kashmir.",
+  },
+  {
+    term: "kani shawl",
+    definition:
+      "A Kashmiri shawl woven as a twill tapestry on a loom using small coloured spools called kanis, so the pattern is part of the weave.",
+  },
+  {
+    term: "kashmiri literature",
+    definition:
+      "Writing in the Kashmiri language, from the medieval vakhs and songs to modern poetry, fiction and drama.",
+  },
+  {
+    term: "kashmiri pandits",
+    definition:
+      "The Hindu brahmin community of the Kashmir valley, with a long history in the region and a large diaspora since the displacement of 1990.",
+  },
+  {
+    term: "khanqah",
+    definition:
+      "A lodge or gathering place of a Sufi order, where devotees meet for prayer, recitation and music.",
+  },
+  {
+    term: "khatamband",
+    definition:
+      "A Kashmiri ceiling of interlocking wooden panels fitted without nails, usually forming star and polygon patterns.",
+  },
+  {
+    term: "ladishah",
+    definition:
+      "A Kashmiri satirical ballad form performed by a wandering singer who comments on society, officials and daily life.",
+  },
+  {
+    term: "mantra",
+    definition:
+      "A sacred phrase or sound repeated in meditation or ritual, often understood as a concentrated form of a deity or truth.",
+  },
+  {
+    term: "migrant camp",
+    definition:
+      "A settlement set up to house displaced people. Many Kashmiri Pandit families lived for decades in camps and colonies in Jammu.",
+  },
+  {
+    term: "naqashi",
+    definition:
+      "The Kashmiri craft of carving and painting ornament on wood, walls and objects, with floral and geometric motifs.",
+  },
+  {
+    term: "nilamata purana",
+    definition:
+      "An old Sanskrit text on the sacred geography, festivals and customs of Kashmir, used by Kalhana and later writers.",
+  },
+  {
+    term: "papier-mache",
+    definition:
+      "A Kashmiri craft of moulded paper pulp painted with lacquer and fine floral designs, used for boxes, trays and vases.",
+  },
+  {
+    term: "pashmina",
+    definition:
+      "A fine Kashmiri shawl and the wool from which it is woven, made from the undercoat of the Changthangi goat.",
+  },
+  {
+    term: "pratyabhijna",
+    definition:
+      "The recognition school of Kashmir Shaivism, associated with Utpaladeva and Abhinavagupta, which teaches that the self is Shiva and liberation is recognising this.",
+  },
+  {
+    term: "rajatarangini",
+    definition:
+      "The river of kings, a Sanskrit chronicle of Kashmiri history written by Kalhana in the twelfth century.",
+  },
+  {
+    term: "rista",
+    definition:
+      "A Kashmiri dish of pounded mutton meatballs cooked in a red spiced gravy, part of the wazwan.",
+  },
+  {
+    term: "rogan josh",
+    definition:
+      "A Kashmiri mutton curry with a deep red colour from Kashmiri chilli and ratanjot, flavoured with fennel and ginger.",
+  },
+  {
+    term: "rouf",
+    definition:
+      "A Kashmiri song and line dance performed by women at spring festivals and Eid.",
+  },
+  {
+    term: "santoor",
+    definition:
+      "A hammered dulcimer with many strings, played with light wooden hammers and central to the classical Sufi music of Kashmir.",
+  },
+  {
+    term: "shakti",
+    definition:
+      "The power or energy of consciousness in Shaiva philosophy, often personified as the goddess and understood as the active face of Shiva.",
+  },
+  {
+    term: "shiva",
+    definition:
+      "In Shaivism, the supreme consciousness that is the ground of the universe. In Kashmir Shaivism, Shiva is pure awareness and freedom.",
+  },
+  {
+    term: "sozni",
+    definition:
+      "Fine needle embroidery worked onto Kashmiri shawls, often in patterns visible on both sides.",
+  },
+  {
+    term: "spanda",
+    definition:
+      "The subtle pulsation or vibration of consciousness in Kashmir Shaivism, by which awareness manifests the world and returns to itself.",
+  },
+  {
+    term: "sufiana mausiqi",
+    definition:
+      "The classical Sufi music of Kashmir, based on ragas and set to mystical poetry, typically performed with the santoor and saz.",
+  },
+  {
+    term: "tabak maaz",
+    definition:
+      "A Kashmiri dish of mutton ribs braised in milk and spices and then fried until crisp.",
+  },
+  {
+    term: "taranga",
+    definition:
+      "A wave or section. Kalhana Rajatarangini is divided into eight tarangas.",
+  },
+  {
+    term: "tattva",
+    definition:
+      "A level or principle of reality in Indian philosophy. Kashmir Shaivism counts thirty-six tattvas from pure consciousness to the gross elements.",
+  },
+  {
+    term: "trami",
+    definition:
+      "The large brass or copper plate on which a wazwan is served, shared by four diners.",
+  },
+  {
+    term: "trika",
+    definition:
+      "The threefold system of Kashmir Shaivism, grouping Shiva, Shakti and the individual self into one non-dual reality.",
+  },
+  {
+    term: "unimodular gravity",
+    definition:
+      "A modification of general relativity in which the volume element is fixed, so the cosmological constant appears as an integration constant rather than a parameter of the action.",
+  },
+  {
+    term: "vakh",
+    definition:
+      "A short verse or saying in Kashmiri, especially one attributed to Lal Ded.",
+  },
+  {
+    term: "wanvun",
+    definition:
+      "Kashmiri wedding songs sung by women, often in call and response, with blessings and jokes for the couple.",
+  },
+  {
+    term: "waza",
+    definition:
+      "A hereditary Kashmiri cook who prepares the wazwan and passes the craft through apprenticeship in the family.",
+  },
+  {
+    term: "wazwan",
+    definition:
+      "The ceremonial Kashmiri banquet of many mutton dishes, cooked by wazas and served on shared plates at weddings and festivals.",
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */

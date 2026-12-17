@@ -26,6 +26,15 @@ import { DEEP_ADVANCED_U } from './lessonCosmicCensorship';
 import { DEEP_ADVANCED_V } from './lessonCausalDynamicalTriangulation';
 import { DEEP_ADVANCED_W } from './lessonEmergentSpacetime';
 import { DEEP_ADVANCED_X } from './lessonFirewallParadox';
+import { DEEP_ADVANCED_Y } from './lessonCosmologicalConstantProblem';
+import { DEEP_KASHMIR_C } from './lessonKashmiriWazwan';
+import { DEEP_KASHMIR_D } from './lessonKashmirShaivism';
+import { DEEP_KASHMIR_E } from './lessonLalDed';
+import { DEEP_KASHMIR_F } from './lessonRajatarangini';
+import { DEEP_KASHMIR_G } from './lessonPashmina';
+import { DEEP_KASHMIR_H } from './lessonKashmiriPanditExodus';
+import { DEEP_KASHMIR_I } from './lessonKashmiriWoodenArchitecture';
+import { DEEP_KASHMIR_J } from './lessonKashmiriChakri';
 
 export const DEEP_DIVES_CURRICULUM = {
   name: 'Deep Dives',
@@ -57,5 +66,14 @@ export const DEEP_DIVES_CURRICULUM = {
     DEEP_ADVANCED_V,
     DEEP_ADVANCED_W,
     DEEP_ADVANCED_X,
+    DEEP_ADVANCED_Y,
+    DEEP_KASHMIR_C,
+    DEEP_KASHMIR_D,
+    DEEP_KASHMIR_E,
+    DEEP_KASHMIR_F,
+    DEEP_KASHMIR_G,
+    DEEP_KASHMIR_H,
+    DEEP_KASHMIR_I,
+    DEEP_KASHMIR_J,
   ],
 };
