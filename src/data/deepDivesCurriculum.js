@@ -17,6 +17,15 @@ import { DEEP_ADVANCED_L } from './lessonWheelerDewitt';
 import { DEEP_ADVANCED_M } from './lessonLoopQuantumGravity';
 import { DEEP_ADVANCED_N } from './lessonBekensteinBound';
 import { DEEP_ADVANCED_O } from './lessonManyWorlds';
+import { DEEP_ADVANCED_P } from './lessonQuantumErrorCorrection';
+import { DEEP_ADVANCED_Q } from './lessonErEpr';
+import { DEEP_ADVANCED_R } from './lessonCosmicNeutrinoBackground';
+import { DEEP_ADVANCED_S } from './lessonMagneticMonopoles';
+import { DEEP_ADVANCED_T } from './lessonPlanckEpoch';
+import { DEEP_ADVANCED_U } from './lessonCosmicCensorship';
+import { DEEP_ADVANCED_V } from './lessonCausalDynamicalTriangulation';
+import { DEEP_ADVANCED_W } from './lessonEmergentSpacetime';
+import { DEEP_ADVANCED_X } from './lessonFirewallParadox';
 
 export const DEEP_DIVES_CURRICULUM = {
   name: 'Deep Dives',
@@ -39,5 +48,14 @@ export const DEEP_DIVES_CURRICULUM = {
     DEEP_ADVANCED_M,
     DEEP_ADVANCED_N,
     DEEP_ADVANCED_O,
+    DEEP_ADVANCED_P,
+    DEEP_ADVANCED_Q,
+    DEEP_ADVANCED_R,
+    DEEP_ADVANCED_S,
+    DEEP_ADVANCED_T,
+    DEEP_ADVANCED_U,
+    DEEP_ADVANCED_V,
+    DEEP_ADVANCED_W,
+    DEEP_ADVANCED_X,
   ],
 };
