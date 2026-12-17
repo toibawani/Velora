@@ -3957,6 +3957,206 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       "The quantum state of the whole universe in quantum cosmology, a functional of the spatial geometry and matter fields. The Wheeler-DeWitt equation constrains it without giving it a time coordinate.",
   },
+  {
+    term: "asymptotic safety",
+    definition:
+      "A proposal that gravity is well behaved at high energies because its couplings flow to a fixed point under renormalisation, leaving a finite set of parameters to predict.",
+  },
+  {
+    term: "black hole complementarity",
+    definition:
+      "The idea of t Hooft and Susskind that an outside observer and an infalling observer describe the same black hole in complementary ways, so no single observer sees a violation of quantum mechanics.",
+  },
+  {
+    term: "causal dynamical triangulation",
+    definition:
+      "A quantum gravity approach that approximates spacetime by causal triangulations of tiny simplices and sums over all allowed gluings. Simulations produce a four-dimensional de Sitter-like geometry.",
+  },
+  {
+    term: "cosmic censorship",
+    definition:
+      "The conjecture that singularities formed in gravitational collapse are always hidden behind an event horizon, so no naked singularity can send unpredictable signals to the outside.",
+  },
+  {
+    term: "cosmic neutrino background",
+    definition:
+      "The sea of relic neutrinos and antineutrinos left over from the early universe, about 336 per cubic centimetre with a temperature of 1.95 kelvin. It has not been detected directly.",
+  },
+  {
+    term: "critical collapse",
+    definition:
+      "The behaviour of gravitational collapse tuned to the threshold between dispersal and black hole formation, where self-similar scaling appears and a naked singularity can form at the exact critical point.",
+  },
+  {
+    term: "dirac quantization condition",
+    definition:
+      "The rule that the product of electric and magnetic charge must be a half-integer multiple of hbar in suitable units, so that the Dirac string stays unobservable in quantum mechanics.",
+  },
+  {
+    term: "dirac string",
+    definition:
+      "A singular line of magnetic flux that runs from a Dirac monopole to infinity in the vector potential description. If the string carries an integer number of flux quanta, it cannot be detected.",
+  },
+  {
+    term: "einstein-rosen bridge",
+    definition:
+      "A solution of general relativity that connects two regions of spacetime through a throat, also called a wormhole. It collapses too fast for ordinary signals to cross.",
+  },
+  {
+    term: "electric charge",
+    definition:
+      "The property that makes particles attract or repel through the electromagnetic force, quantised in units of the electron charge. Its quantisation motivates the search for magnetic monopoles.",
+  },
+  {
+    term: "emergent spacetime",
+    definition:
+      "The idea that space and time are not fundamental but arise from the entanglement structure of more basic quantum degrees of freedom.",
+  },
+  {
+    term: "entanglement entropy",
+    definition:
+      "A measure of how much a quantum subsystem is entangled with the rest of a system, equal to the von Neumann entropy of its reduced density matrix.",
+  },
+  {
+    term: "er = epr",
+    definition:
+      "The conjecture of Maldacena and Susskind that an entangled pair of black holes is connected by a wormhole, and that entanglement and wormhole geometry are two descriptions of the same thing.",
+  },
+  {
+    term: "firewall paradox",
+    definition:
+      "The conflict, found by Almheiri, Marolf, Polchinski and Sully, between unitarity, a smooth horizon and monogamy of entanglement. It suggests a high-energy firewall may form at the horizon.",
+  },
+  {
+    term: "grand unified theory",
+    definition:
+      "A theory that unifies the strong, weak and electromagnetic forces in one gauge group at high energy. It predicts magnetic monopoles and proton decay.",
+  },
+  {
+    term: "hoop conjecture",
+    definition:
+      "The criterion of Thorne that a mass forms a black hole when it is compressed inside a hoop whose circumference is about four pi G M divided by c squared.",
+  },
+  {
+    term: "kerr black hole",
+    definition:
+      "The exact solution of general relativity for a rotating black hole, with an inner horizon, an ergosphere and a ring-shaped singularity.",
+  },
+  {
+    term: "lattice gravity",
+    definition:
+      "The approximation of spacetime by a discrete grid of simplices, with curvature encoded on the hinges, used to simulate quantum gravity.",
+  },
+  {
+    term: "logical qubit",
+    definition:
+      "A qubit encoded in the correlations of many physical qubits so that local errors are corrected. Its error rate falls as the code size grows below threshold.",
+  },
+  {
+    term: "magnetic charge",
+    definition:
+      "A quantity that would act as the source of a magnetic field in the same way electric charge sources an electric field. No fundamental particle with magnetic charge has been found.",
+  },
+  {
+    term: "monogamy of entanglement",
+    definition:
+      "The rule that if two systems are maximally entangled with each other, neither can be entangled with a third system at the same time.",
+  },
+  {
+    term: "naked singularity",
+    definition:
+      "A singularity of spacetime that is not hidden behind an event horizon, so light from it can reach distant observers.",
+  },
+  {
+    term: "neutrino oscillation",
+    definition:
+      "The changing of a neutrino from one flavour to another as it travels, which requires neutrinos to have mass and different mass states to interfere.",
+  },
+  {
+    term: "page curve",
+    definition:
+      "The expected rise and fall of the entropy of Hawking radiation as a black hole evaporates, rising until the Page time and then falling as unitarity requires.",
+  },
+  {
+    term: "path integral",
+    definition:
+      "The sum over all possible histories of a system, each weighted by a phase from its action. Feynman introduced it for quantum mechanics, and it is used for quantum gravity.",
+  },
+  {
+    term: "pauli operator",
+    definition:
+      "One of the four matrices that act on a single qubit: the identity, the bit flip X, the phase flip Z and their product Y. Any single-qubit error is a combination of these.",
+  },
+  {
+    term: "planck epoch",
+    definition:
+      "The first 5.39 times 10^-44 seconds of the universe, when temperatures were of order 10^32 kelvin and a theory of quantum gravity is needed.",
+  },
+  {
+    term: "planck time",
+    definition:
+      "The time it takes light to cross the Planck length, the square root of hbar G divided by c to the fifth, about 5.39 times 10^-44 seconds. It is the smallest time interval with a physical meaning in current theory.",
+  },
+  {
+    term: "proton decay",
+    definition:
+      "The hypothetical decay of a proton into lighter particles, predicted by many grand unified theories. Searches have found no confirmed event.",
+  },
+  {
+    term: "quantum foam",
+    definition:
+      "The picture of Wheeler that spacetime at the Planck scale bubbles and fluctuates, with tiny wormholes and topology changes. It is a heuristic, not a derived result.",
+  },
+  {
+    term: "relic neutrino",
+    definition:
+      "A neutrino left over from the early universe, decoupled about one second after the big bang. Relic neutrinos form the cosmic neutrino background.",
+  },
+  {
+    term: "spectral dimension",
+    definition:
+      "A dimension inferred from how a random walk or diffusion process spreads on a geometry, defined so that it equals the usual dimension in flat space. In several quantum gravity models it drops from four to two at short distances.",
+  },
+  {
+    term: "stabiliser code",
+    definition:
+      "A quantum error-correcting code defined by a set of commuting Pauli checks, called stabilisers. The code space is the joint state that each check leaves unchanged.",
+  },
+  {
+    term: "sterile neutrino",
+    definition:
+      "A hypothetical neutrino that does not interact through the weak force and mixes with the active neutrinos. It could change early-universe cosmology.",
+  },
+  {
+    term: "surface code",
+    definition:
+      "A two-dimensional quantum error-correcting code on a square grid, with a logical qubit protected by its distance. It is the leading candidate for fault-tolerant hardware.",
+  },
+  {
+    term: "t hooft-polyakov monopole",
+    definition:
+      "A smooth, finite-energy magnetic monopole solution that appears in non-Abelian gauge theories when a larger group breaks to one containing electromagnetism.",
+  },
+  {
+    term: "tensor network",
+    definition:
+      "A collection of tensors connected by shared indices, used to represent quantum many-body states efficiently. Networks with hyperbolic geometry resemble holographic spacetime.",
+  },
+  {
+    term: "threshold theorem",
+    definition:
+      "The result that below a critical physical error rate, adding qubits and using fault-tolerant codes makes the logical error rate arbitrarily small.",
+  },
+  {
+    term: "topological qubit",
+    definition:
+      "A qubit stored in global, topological properties of a system, so that local noise cannot change it. Proposed realisations use anyons or Majorana modes.",
+  },
+  {
+    term: "toric code",
+    definition:
+      "The model of Kitaev for a quantum code on a square lattice on a torus, with qubit degrees of freedom on edges and checks around plaquettes and vertices. Logical information lives in loops wrapping the torus.",
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
