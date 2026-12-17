@@ -3,6 +3,15 @@ import { SPACE_SCIENCE_CURRICULUM } from './spaceScienceCurriculum';
 import { COMPUTER_SCIENCE_CURRICULUM } from './computerScienceCurriculum';
 import { PHYSICS_SUPERPOSITION } from './lessonSuperposition';
 import { PHYSICS_UNCERTAINTY } from './lessonUncertainty';
+import LESSON_QUANTUMSTATES from './lessonQuantumStates';
+import LESSON_QUANTUMFIELDTHEORY from './lessonQuantumFieldTheory';
+import LESSON_QUANTUMINFORMATION from './lessonQuantumInformation';
+import LESSON_SEMICONDUCTORS from './lessonSemiconductors';
+import LESSON_BIGBANG from './lessonBigBang';
+import LESSON_DARKENERGY from './lessonDarkEnergy';
+import LESSON_EXPANSIONOFUNIVERSE from './lessonExpansionOfUniverse';
+import LESSON_STELLARPHYSICS from './lessonStellarPhysics';
+import LESSON_MULTIVERSETHEORIES from './lessonMultiverseTheories';
 // Human-written curriculum for VELORA. These notes are written for a curious person, not a textbook dump.
 /**
  * Physics curriculum for VELORA.
@@ -1167,3 +1176,12 @@ PHYSICS_CURRICULUM.modules.push(SPACE_SCIENCE_CURRICULUM.modules[0]);
 PHYSICS_CURRICULUM.modules.push(COMPUTER_SCIENCE_CURRICULUM.modules[0]);
 PHYSICS_CURRICULUM.modules.push(PHYSICS_SUPERPOSITION);
 PHYSICS_CURRICULUM.modules.push(PHYSICS_UNCERTAINTY);
+PHYSICS_CURRICULUM.modules.push(LESSON_QUANTUMSTATES);
+PHYSICS_CURRICULUM.modules.push(LESSON_QUANTUMFIELDTHEORY);
+PHYSICS_CURRICULUM.modules.push(LESSON_QUANTUMINFORMATION);
+PHYSICS_CURRICULUM.modules.push(LESSON_SEMICONDUCTORS);
+PHYSICS_CURRICULUM.modules.push(LESSON_BIGBANG);
+PHYSICS_CURRICULUM.modules.push(LESSON_DARKENERGY);
+PHYSICS_CURRICULUM.modules.push(LESSON_EXPANSIONOFUNIVERSE);
+PHYSICS_CURRICULUM.modules.push(LESSON_STELLARPHYSICS);
+PHYSICS_CURRICULUM.modules.push(LESSON_MULTIVERSETHEORIES);
