@@ -17,17 +17,17 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 36 |
 | Disciplines | 68 |
 | Atlas topics | 1201 |
-| Topics that open a read | 272 (23%) |
-| Lessons | 237 (91 done to the bar) |
+| Topics that open a read | 274 (23%) |
+| Lessons | 239 (93 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
 | Written but below the bar | 150 |
-| Empty (no read) | 929 |
+| Empty (no read) | 927 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 3 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 1419 / 1419 |
+| Inline glossary links, resolved / total | 1437 / 1437 |
 
 ## By field
 
@@ -68,7 +68,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Extraordinary Questions About Civilisation | 20 | 0 (0) | 0 (0) | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
 | Obscure & Fascinating Research Fields | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | The Strangest Scientific Questions | 20 | 0 (0) | 0 (0) | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
-| Kashmiri Culture, Religion & History | 12 | 10 (10) | 0 (0) | 0 | 2 | 1774 | 1756 | 10 | 10 | 0 |
+| Kashmiri Culture, Religion & History | 12 | 12 (12) | 0 (0) | 0 | 0 | 1778 | 1756 | 12 | 12 | 0 |
 
 ## By discipline (thinnest first)
 
@@ -134,10 +134,10 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Law / Law | 10 | 10 (10) | 0 (0) | 0 | 0 | 2321 | 2277 | 10 | 10 | 0 |
 | Religion / Religion | 10 | 10 (10) | 0 (0) | 0 | 0 | 2094 | 2160 | 10 | 10 | 0 |
 | Sociology / Sociology | 10 | 10 (10) | 0 (0) | 0 | 0 | 1852 | 1841 | 10 | 10 | 0 |
-| Kashmiri Culture, Religion & History / Kashmir Studies | 12 | 10 (10) | 0 (0) | 0 | 2 | 1774 | 1756 | 10 | 10 | 0 |
 | Science / Biology | 43 | 11 (2) | 0 (0) | 9 | 32 | 896 | 739 | 11 | 3 | 0 |
 | Science / Space Science | 23 | 11 (5) | 0 (0) | 6 | 12 | 1606 | 1277 | 11 | 11 | 0 |
 | Science / Computer Science | 19 | 1 (0) | 11 (8) | 4 | 7 | 446 | 389 | 12 | 9 | 0 |
+| Kashmiri Culture, Religion & History / Kashmir Studies | 12 | 12 (12) | 0 (0) | 0 | 0 | 1778 | 1756 | 12 | 12 | 0 |
 | Philosophy / Branches | 37 | 14 (0) | 10 (9) | 15 | 13 | 786 | 479 | 24 | 15 | 0 |
 | Advanced Physics & Theoretical Science / Theoretical Physics | 25 | 25 (25) | 0 (0) | 0 | 0 | 1784 | 1750 | 25 | 25 | 0 |
 | Science / Chemistry | 32 | 32 (1) | 0 (0) | 31 | 0 | 568 | 631 | 32 | 11 | 0 |
@@ -145,7 +145,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 272 rows.
+Every topic that opens a read, with its measured length. 274 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -204,6 +204,7 @@ Every topic that opens a read, with its measured length. 272 rows.
 | History / Early Modern History | Scientific Revolution | deep-read | 272 | 4 | 1 | 1 | 0 | done |
 | History / Early Modern History | The Renaissance | lesson | 1301 | 12 | 5 | 6 | 2 | thin |
 | History / Modern History | World War I | deep-read | 276 | 4 | 1 | 1 | 0 | done |
+| Kashmiri Culture, Religion & History / Kashmir Studies | Amarnath and the Pilgrimage Traditions of Kashmir | lesson | 1882 | 8 | 3 | 10 | 0 | done |
 | Kashmiri Culture, Religion & History / Kashmir Studies | Kashmiri Cuisine and the Wazwan | lesson | 1756 | 8 | 3 | 8 | 0 | done |
 | Kashmiri Culture, Religion & History / Kashmir Studies | Kashmiri Folk Music and the Chakri Tradition | lesson | 1661 | 8 | 3 | 8 | 0 | done |
 | Kashmiri Culture, Religion & History / Kashmir Studies | Kashmiri Pashmina and Craft Traditions | lesson | 1869 | 8 | 3 | 8 | 1 | done |
@@ -212,6 +213,7 @@ Every topic that opens a read, with its measured length. 272 rows.
 | Kashmiri Culture, Religion & History / Kashmir Studies | Lal Ded and Kashmiri Mysticism | lesson | 1696 | 8 | 3 | 9 | 0 | done |
 | Kashmiri Culture, Religion & History / Kashmir Studies | The Exodus of Kashmiri Pandits | lesson | 1812 | 8 | 3 | 9 | 1 | done |
 | Kashmiri Culture, Religion & History / Kashmir Studies | The History of Kashmir Shaivism | lesson | 1657 | 8 | 3 | 11 | 1 | done |
+| Kashmiri Culture, Religion & History / Kashmir Studies | The Kangri and the Winter Economy of Kashmir | lesson | 1715 | 8 | 3 | 8 | 0 | done |
 | Kashmiri Culture, Religion & History / Kashmir Studies | The Kashmiri Language and Sharada Script | lesson | 1937 | 8 | 3 | 8 | 0 | done |
 | Kashmiri Culture, Religion & History / Kashmir Studies | The Rajatarangini and Kashmiri Chronicles | lesson | 1744 | 8 | 3 | 9 | 0 | done |
 | Law / Law | Complicity and bystanders | lesson | 1885 | 11 | 5 | 8 | 2 | done |
