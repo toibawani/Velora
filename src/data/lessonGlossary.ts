@@ -3137,6 +3137,511 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       "The doctrine of retaliating when an attack is detected but before it lands. It compresses the decision to minutes and puts it in the hands of a few people.",
   },
+  {
+    term: "quantum state",
+    definition:
+      "The complete description of a quantum system: the amplitudes that let you predict the result of any measurement.",
+  },
+  {
+    term: "state vector",
+    definition:
+      "A list of complex numbers that defines a pure quantum state. Squaring the entries gives outcome probabilities.",
+  },
+  {
+    term: "hilbert space",
+    definition:
+      "The vector space in which quantum states live. Its dimension is the number of distinguishable outcomes.",
+  },
+  {
+    term: "born rule",
+    definition:
+      "The rule that the chance of a measurement outcome is the square of the modulus of its amplitude. Stated by Max Born in 1926.",
+  },
+  {
+    term: "bloch sphere",
+    definition:
+      "A sphere whose surface points represent every pure state of a two-level system. Mixed states sit inside it.",
+  },
+  {
+    term: "density matrix",
+    definition:
+      "A matrix that describes a quantum system when it may be in a statistical mixture of states. Its off-diagonal terms measure coherence.",
+  },
+  {
+    term: "pure state",
+    definition:
+      "A quantum state described by a single vector, giving as much definite information as quantum mechanics allows.",
+  },
+  {
+    term: "mixed state",
+    definition:
+      "A statistical blend of different quantum states, described by a density matrix rather than one vector.",
+  },
+  {
+    term: "stern-gerlach experiment",
+    definition:
+      "Otto Stern and Walther Gerlach sent silver atoms through a magnet with a field gradient in 1922. The beam split into two, showing quantised spin.",
+  },
+  {
+    term: "quantum tomography",
+    definition:
+      "Rebuilding an unknown quantum state from measurements along many different axes.",
+  },
+  {
+    term: "psi-ontic",
+    definition:
+      "A view that the quantum state represents something physically real in the world, rather than only our information.",
+  },
+  {
+    term: "no-cloning theorem",
+    definition:
+      "The proof that no process can copy an unknown quantum state while keeping the original. This keeps quantum key distribution secure.",
+  },
+  {
+    term: "spin",
+    definition:
+      "An intrinsic angular momentum carried by particles such as electrons. A spin-half particle has only two outcomes along any chosen axis.",
+  },
+  {
+    term: "quantum field",
+    definition:
+      "A field whose vibrations are particles. One field exists for each type of particle in modern physics.",
+  },
+  {
+    term: "quantum field theory",
+    definition:
+      "The framework that combines quantum mechanics with special relativity by treating particles as vibrations of fields.",
+  },
+  {
+    term: "quantum electrodynamics",
+    definition:
+      "The quantum field theory of light and charged particles. Its predictions match measurement to many decimal places.",
+  },
+  {
+    term: "renormalisation",
+    definition:
+      "The method of absorbing infinite loop corrections into measured masses and charges so that predictions become finite.",
+  },
+  {
+    term: "effective field theory",
+    definition:
+      "A theory that works at energies well below some unknown higher scale, where new physics would appear.",
+  },
+  {
+    term: "feynman diagram",
+    definition:
+      "A drawing that stands for a term in a field-theory calculation. Lines are particles and points are interactions.",
+  },
+  {
+    term: "virtual particle",
+    definition:
+      "An internal line in a Feynman diagram that stands for a term in a sum over momentum. It is not a fleeting real particle.",
+  },
+  {
+    term: "casimir effect",
+    definition:
+      "The attraction between two uncharged plates in vacuum caused by the exclusion of some field modes between them.",
+  },
+  {
+    term: "gauge symmetry",
+    definition:
+      "A redundancy in a field description that can vary from point to point. Demanding it forces force-carrying fields to exist.",
+  },
+  {
+    term: "standard model",
+    definition:
+      "The theory of known particles and forces except gravity. It lists quarks, leptons, gauge bosons and the Higgs boson.",
+  },
+  {
+    term: "higgs boson",
+    definition:
+      "The quantum of the field that gives mass to weak bosons and other particles. Discovered at CERN in 2012.",
+  },
+  {
+    term: "lamb shift",
+    definition:
+      "A tiny energy difference between hydrogen levels, measured in 1947, that quantum field theory explains.",
+  },
+  {
+    term: "vacuum state",
+    definition:
+      "The lowest-energy state of a quantum field. It still carries zero-point fluctuations.",
+  },
+  {
+    term: "entanglement",
+    definition:
+      "A joint quantum state that cannot be split into independent states of its parts. Measurements on the parts are correlated.",
+  },
+  {
+    term: "quantum teleportation",
+    definition:
+      "Moving an unknown quantum state from one place to another using a shared entangled pair and two classical bits.",
+  },
+  {
+    term: "bell inequality",
+    definition:
+      "A limit that any local hidden-variable theory must obey. Quantum entanglement can violate it.",
+  },
+  {
+    term: "chsh inequality",
+    definition:
+      "A form of Bell inequality for two observers and two settings each. Quantum mechanics can reach 2 times the square root of 2, above the limit of 2.",
+  },
+  {
+    term: "bb84",
+    definition:
+      "The 1984 protocol by Bennett and Brassard for distributing a secret key with single photons. Errors reveal eavesdropping.",
+  },
+  {
+    term: "quantum key distribution",
+    definition:
+      "A way to share a secret key using quantum states. Any interception disturbs the states and creates errors.",
+  },
+  {
+    term: "quantum error correction",
+    definition:
+      "Spreading one logical qubit over several physical qubits so that errors can be detected and repaired without copying the state.",
+  },
+  {
+    term: "quantum advantage",
+    definition:
+      "A task where a quantum device beats the best classical method, or where no practical classical method is known.",
+  },
+  {
+    term: "shor algorithm",
+    definition:
+      "A quantum algorithm that factors integers in polynomial time by finding the period of a modular function.",
+  },
+  {
+    term: "quantum fourier transform",
+    definition:
+      "A quantum operation that maps periodic patterns in amplitudes to sharp peaks. It is the key step in Shor algorithm.",
+  },
+  {
+    term: "semiconductor",
+    definition:
+      "A material whose conduction lies between a metal and an insulator. Its small band gap can be controlled by doping.",
+  },
+  {
+    term: "band gap",
+    definition:
+      "The range of energies with no allowed electron states between the valence band and the conduction band.",
+  },
+  {
+    term: "valence band",
+    definition:
+      "The band of energy levels filled by bonding electrons in a crystal.",
+  },
+  {
+    term: "conduction band",
+    definition:
+      "The band above the gap in which electrons can move freely and carry current.",
+  },
+  {
+    term: "dopant",
+    definition:
+      "An impurity atom added to a crystal to change its carrier type and density.",
+  },
+  {
+    term: "hole",
+    definition:
+      "An empty state in a filled valence band. It behaves like a particle with positive charge.",
+  },
+  {
+    term: "pn junction",
+    definition:
+      "The boundary between p-type and n-type semiconductor, where a depletion layer forms. It conducts in one direction.",
+  },
+  {
+    term: "transistor",
+    definition:
+      "A three-terminal device in which one signal controls a larger current. It is the basic switch of electronics.",
+  },
+  {
+    term: "exciton",
+    definition:
+      "A bound pair of an electron and a hole in a crystal, which can carry energy without net charge.",
+  },
+  {
+    term: "fermi level",
+    definition:
+      "The energy at which the chance of finding an electron is one half. Its position sets how a device blocks or conducts.",
+  },
+  {
+    term: "integrated circuit",
+    definition:
+      "Many transistors and wires made together on one chip. Invented independently by Kilby and Noyce in 1958 to 1959.",
+  },
+  {
+    term: "big bang",
+    definition:
+      "The model in which the universe expanded from a hot, dense early state. It explains expansion, light elements and the microwave background.",
+  },
+  {
+    term: "cosmic microwave background",
+    definition:
+      "Microwave light released when the early universe became transparent. It has a blackbody spectrum at 2.7255 kelvin.",
+  },
+  {
+    term: "scale factor",
+    definition:
+      "A number that tracks how much the universe has stretched. It equals one today.",
+  },
+  {
+    term: "hubble constant",
+    definition:
+      "The ratio of recession speed to distance for distant galaxies. Its value is about 70 kilometres per second per megaparsec.",
+  },
+  {
+    term: "cosmic inflation",
+    definition:
+      "A brief period of very rapid expansion in the early universe that explains flatness and uniformity.",
+  },
+  {
+    term: "nucleosynthesis",
+    definition:
+      "The formation of atomic nuclei. In cosmology it means the making of hydrogen, helium and lithium in the first minutes.",
+  },
+  {
+    term: "last scattering",
+    definition:
+      "The time when electrons joined nuclei and photons stopped scattering, releasing the cosmic microwave background.",
+  },
+  {
+    term: "friedmann equation",
+    definition:
+      "The equation from general relativity that links the expansion rate of the universe to its energy density and curvature.",
+  },
+  {
+    term: "critical density",
+    definition:
+      "The density for which the universe is spatially flat. It is about 9.2 times 10 to the minus 27 kilograms per cubic metre.",
+  },
+  {
+    term: "observable universe",
+    definition:
+      "The part of the universe we can receive light from. Its present comoving radius is about 46 billion light-years.",
+  },
+  {
+    term: "hubble tension",
+    definition:
+      "The disagreement between early-universe measurements of the Hubble constant near 67 and local measurements near 73.",
+  },
+  {
+    term: "baryon asymmetry",
+    definition:
+      "The small excess of matter over antimatter in the universe, about one proton per billion photons.",
+  },
+  {
+    term: "horizon problem",
+    definition:
+      "The puzzle that distant parts of the cosmic microwave background have almost the same temperature but were never in causal contact.",
+  },
+  {
+    term: "dark energy",
+    definition:
+      "The unknown component that makes up about 68 percent of the universe and drives accelerated expansion.",
+  },
+  {
+    term: "cosmological constant",
+    definition:
+      "A constant energy density with negative pressure built into general relativity. It acts like a uniform dark energy.",
+  },
+  {
+    term: "accelerated expansion",
+    definition:
+      "A stage in which the scale factor grows at an increasing rate, driven by dark energy.",
+  },
+  {
+    term: "equation of state",
+    definition:
+      "The relation between pressure and energy density for a component. Dark energy has a value near minus one.",
+  },
+  {
+    term: "quintessence",
+    definition:
+      "A hypothetical slowly changing field that could drive dark energy.",
+  },
+  {
+    term: "big rip",
+    definition:
+      "A possible fate in which dark energy grows without limit and tears apart galaxies, stars, planets and atoms.",
+  },
+  {
+    term: "standard candle",
+    definition:
+      "An object of known intrinsic brightness. Comparing its apparent brightness gives its distance.",
+  },
+  {
+    term: "type ia supernova",
+    definition:
+      "The thermonuclear explosion of a white dwarf. Its calibrated brightness makes it a standard candle.",
+  },
+  {
+    term: "coincidence problem",
+    definition:
+      "The puzzle that matter and dark energy have similar densities today, a rare moment in cosmic history.",
+  },
+  {
+    term: "metric expansion",
+    definition:
+      "The stretching of space itself with time, which carries distant galaxies apart without them moving through space.",
+  },
+  {
+    term: "hubble law",
+    definition:
+      "The relation that recession speed is proportional to distance for distant galaxies, with the Hubble constant as the constant of proportionality.",
+  },
+  {
+    term: "comoving distance",
+    definition:
+      "Distance between galaxies after stripping out the stretching of the universe. It stays constant as the universe expands.",
+  },
+  {
+    term: "cosmological principle",
+    definition:
+      "The assumption that the universe is homogeneous and isotropic on large scales.",
+  },
+  {
+    term: "hubble radius",
+    definition:
+      "The distance at which recession speed equals the speed of light in the simple Hubble law, about 14 billion light-years.",
+  },
+  {
+    term: "peculiar velocity",
+    definition:
+      "The motion of a galaxy relative to the cosmic expansion, caused by local gravity.",
+  },
+  {
+    term: "particle horizon",
+    definition:
+      "The boundary of the observable universe, set by how far light has travelled since the early universe.",
+  },
+  {
+    term: "cosmic event horizon",
+    definition:
+      "The boundary beyond which events happening now can never send a signal that reaches us.",
+  },
+  {
+    term: "neutrino",
+    definition:
+      "A nearly massless particle that interacts only through the weak force and gravity. The Sun emits huge numbers of them.",
+  },
+  {
+    term: "main sequence",
+    definition:
+      "The stage in which a star fuses hydrogen in its core. Stars spend most of their lives there.",
+  },
+  {
+    term: "stellar evolution",
+    definition:
+      "The sequence of changes in the structure and composition of a star over its lifetime.",
+  },
+  {
+    term: "proton-proton chain",
+    definition:
+      "The fusion route that turns hydrogen into helium in stars like the Sun, releasing neutrinos and energy.",
+  },
+  {
+    term: "cno cycle",
+    definition:
+      "A fusion cycle in massive stars that uses carbon, nitrogen and oxygen as catalysts to turn hydrogen into helium.",
+  },
+  {
+    term: "triple-alpha process",
+    definition:
+      "The fusion of three helium nuclei into carbon-12, which occurs in red giants and heavier stars.",
+  },
+  {
+    term: "white dwarf",
+    definition:
+      "The compact core left by a low-mass star, held up by electron degeneracy pressure.",
+  },
+  {
+    term: "chandrasekhar limit",
+    definition:
+      "The maximum mass a white dwarf can have, about 1.4 solar masses. Above it, the star collapses.",
+  },
+  {
+    term: "neutron star",
+    definition:
+      "The compact remnant of a core-collapse supernova, made mostly of neutrons and about ten kilometres across.",
+  },
+  {
+    term: "eddington limit",
+    definition:
+      "The luminosity at which radiation pressure balances gravity and pushes gas outward.",
+  },
+  {
+    term: "helioseismology",
+    definition:
+      "The study of sound waves inside the Sun and other stars, used to map their interiors.",
+  },
+  {
+    term: "lithium problem",
+    definition:
+      "The mismatch between the lithium-7 abundance predicted by Big Bang nucleosynthesis and the lower value seen in old stars.",
+  },
+  {
+    term: "solar abundance problem",
+    definition:
+      "The slight mismatch between solar models using modern low heavy-element abundances and helioseismic measurements.",
+  },
+  {
+    term: "multiverse",
+    definition:
+      "A collection of many universes or regions with different properties. Several theories imply one, but none has direct evidence.",
+  },
+  {
+    term: "many-worlds interpretation",
+    definition:
+      "A reading of quantum mechanics in which the wavefunction never collapses and every outcome exists in a branch.",
+  },
+  {
+    term: "eternal inflation",
+    definition:
+      "A form of inflation that never ends globally, while local regions stop expanding and form bubble universes.",
+  },
+  {
+    term: "bubble universe",
+    definition:
+      "A region where inflation has ended and a hot Big Bang has begun, sitting inside a larger inflating space.",
+  },
+  {
+    term: "string landscape",
+    definition:
+      "The enormous set of possible vacuum states in string theory, each with different low-energy laws.",
+  },
+  {
+    term: "anthropic principle",
+    definition:
+      "The idea that observed features of the universe must be compatible with the existence of observers.",
+  },
+  {
+    term: "measure problem",
+    definition:
+      "The difficulty of assigning finite probabilities in an infinite multiverse, since different counting schemes give different answers.",
+  },
+  {
+    term: "boltzmann brain",
+    definition:
+      "A self-aware brain formed by a random fluctuation. Some infinite-universe scenarios predict far too many of them.",
+  },
+  {
+    term: "fine-tuning",
+    definition:
+      "The observation that some physical parameters must lie in a narrow range for structure and observers to exist.",
+  },
+  {
+    term: "ideal gas",
+    definition:
+      "A model gas in which particles interact only through collisions. Its pressure, volume and temperature satisfy a simple relation.",
+  },
+  {
+    term: "expansion of the universe",
+    definition:
+      "The stretching of space with time, measured by the recession of distant galaxies and their redshift.",
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
