@@ -14,20 +14,20 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 | Metric | Count |
 |---|---:|
-| Fields | 13 |
-| Disciplines | 45 |
-| Atlas topics | 654 |
-| Topics that open a read | 237 (36%) |
-| Lessons | 202 (56 done to the bar) |
+| Fields | 36 |
+| Disciplines | 68 |
+| Atlas topics | 1201 |
+| Topics that open a read | 245 (20%) |
+| Lessons | 210 (64 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
 | Written but below the bar | 150 |
-| Empty (no read) | 417 |
+| Empty (no read) | 956 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 3 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 1078 / 1078 |
+| Inline glossary links, resolved / total | 1151 / 1151 |
 
 ## By field
 
@@ -46,6 +46,29 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Law | 10 | 10 (10) | 0 (0) | 0 | 0 | 2321 | 2277 | 10 | 10 | 0 |
 | Religion | 10 | 10 (10) | 0 (0) | 0 | 0 | 2094 | 2160 | 10 | 10 | 0 |
 | Sociology | 10 | 10 (10) | 0 (0) | 0 | 0 | 1852 | 1841 | 10 | 10 | 0 |
+| Advanced Physics & Theoretical Science | 25 | 6 (6) | 0 (0) | 0 | 19 | 2020 | 2016 | 6 | 6 | 0 |
+| Cognitive Science & Perception | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Weird Biology & Unusual Life Forms | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Ancient Engineering & Forgotten Technologies | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Linguistic Mysteries & Unusual Languages | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Law, Crime & Forensic Science | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Oceanography & Deep-Sea Mysteries | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Architecture, Urbanism & Design | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Food Science & Culinary Anthropology | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Education, Knowledge & Intellectual History | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Human Origins & Evolutionary Anthropology | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Media, Information & Digital Culture | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Space Exploration & Astrobiology | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Rare Philosophy & Ethical Dilemmas | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Hidden Histories of Science | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Strange Natural Phenomena | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Economics of Power & Global Systems | 20 | 0 (0) | 0 (0) | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
+| Rare Topics in Computer Science | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Psychology of Time, Memory & Identity | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Extraordinary Questions About Civilisation | 20 | 0 (0) | 0 (0) | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
+| Obscure & Fascinating Research Fields | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| The Strangest Scientific Questions | 20 | 0 (0) | 0 (0) | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
+| Kashmiri Culture, Religion & History | 12 | 2 (2) | 0 (0) | 0 | 10 | 1895 | 1937 | 2 | 2 | 0 |
 
 ## By discipline (thinnest first)
 
@@ -67,6 +90,27 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Mathematics / Applied Mathematics | 6 | 0 (0) | 0 (0) | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | Psychology / Social Psychology | 7 | 0 (0) | 0 (0) | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
 | Medicine / Public Health | 3 | 0 (0) | 0 (0) | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
+| Cognitive Science & Perception / Cognitive Science | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Weird Biology & Unusual Life Forms / Unusual Biology | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Ancient Engineering & Forgotten Technologies / Ancient Engineering | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Linguistic Mysteries & Unusual Languages / Linguistics | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Law, Crime & Forensic Science / Forensic and Legal Studies | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Oceanography & Deep-Sea Mysteries / Oceanography | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Architecture, Urbanism & Design / Architecture and Urbanism | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Food Science & Culinary Anthropology / Food Science | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Education, Knowledge & Intellectual History / Education Studies | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Media, Information & Digital Culture / Media Studies | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Space Exploration & Astrobiology / Astrobiology | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Rare Philosophy & Ethical Dilemmas / Ethics | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Hidden Histories of Science / History of Science | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Strange Natural Phenomena / Natural Phenomena | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Economics of Power & Global Systems / Global Political Economy | 20 | 0 (0) | 0 (0) | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
+| Rare Topics in Computer Science / Theoretical Computer Science | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Psychology of Time, Memory & Identity / Psychology of Time and Self | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Extraordinary Questions About Civilisation / Civilisation Studies | 20 | 0 (0) | 0 (0) | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
+| Obscure & Fascinating Research Fields / Interdisciplinary Research | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| The Strangest Scientific Questions / Foundations of Science | 20 | 0 (0) | 0 (0) | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
 | Geography / Human Geography | 9 | 1 (0) | 0 (0) | 1 | 8 | 871 | 871 | 1 | 1 | 0 |
 | Literature / Major Authors | 18 | 1 (0) | 0 (0) | 1 | 17 | 871 | 871 | 1 | 1 | 0 |
 | Psychology / Cognitive Psychology | 7 | 1 (0) | 0 (0) | 1 | 6 | 1364 | 1364 | 1 | 1 | 0 |
@@ -77,12 +121,14 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Political Science / International Relations | 13 | 2 (1) | 0 (0) | 1 | 11 | 1428 | 1983 | 2 | 2 | 0 |
 | Literature / Literary Movements | 15 | 2 (1) | 0 (0) | 1 | 13 | 1231 | 1601 | 2 | 2 | 0 |
 | Literature / Literary Analysis | 13 | 2 (1) | 0 (0) | 1 | 11 | 1651 | 2074 | 2 | 2 | 0 |
+| Kashmiri Culture, Religion & History / Kashmir Studies | 12 | 2 (2) | 0 (0) | 0 | 10 | 1895 | 1937 | 2 | 2 | 0 |
 | Philosophy / Philosophical Traditions | 25 | 2 (0) | 1 (1) | 2 | 22 | 415 | 479 | 3 | 1 | 0 |
 | Political Science / Political Institutions | 10 | 3 (0) | 0 (0) | 3 | 7 | 881 | 900 | 3 | 3 | 0 |
 | Mathematics / Pure Mathematics | 9 | 3 (2) | 0 (0) | 1 | 6 | 1621 | 1632 | 3 | 3 | 0 |
 | History / Modern History | 12 | 0 (0) | 4 (4) | 0 | 8 | 285 | 276 | 4 | 4 | 0 |
 | Science / Earth & Environmental Science | 16 | 5 (0) | 0 (0) | 5 | 11 | 905 | 778 | 5 | 5 | 0 |
 | Literature / Literary Forms | 22 | 6 (1) | 0 (0) | 5 | 16 | 963 | 854 | 6 | 6 | 0 |
+| Advanced Physics & Theoretical Science / Theoretical Physics | 25 | 6 (6) | 0 (0) | 0 | 19 | 2020 | 2016 | 6 | 6 | 0 |
 | History / Ancient History | 11 | 4 (0) | 3 (3) | 4 | 4 | 1224 | 1761 | 7 | 7 | 0 |
 | History / Early Modern History | 7 | 2 (0) | 5 (5) | 2 | 0 | 569 | 302 | 7 | 7 | 0 |
 | Political Science / Political Theory | 19 | 7 (4) | 0 (0) | 3 | 12 | 1394 | 1576 | 7 | 7 | 0 |
@@ -99,10 +145,16 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 237 rows.
+Every topic that opens a read, with its measured length. 245 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
+| Advanced Physics & Theoretical Science / Theoretical Physics | Quantum Tunnelling | lesson | 2016 | 9 | 3 | 8 | 6 | done |
+| Advanced Physics & Theoretical Science / Theoretical Physics | The Aharonov-Bohm Effect | lesson | 2096 | 9 | 3 | 8 | 5 | done |
+| Advanced Physics & Theoretical Science / Theoretical Physics | The Casimir Effect | lesson | 1844 | 9 | 3 | 9 | 2 | done |
+| Advanced Physics & Theoretical Science / Theoretical Physics | The EPR Paradox | lesson | 2208 | 10 | 3 | 9 | 3 | done |
+| Advanced Physics & Theoretical Science / Theoretical Physics | The Quantum Zeno Effect | lesson | 1977 | 9 | 3 | 11 | 6 | done |
+| Advanced Physics & Theoretical Science / Theoretical Physics | The Unruh Effect | lesson | 1980 | 9 | 3 | 10 | 4 | done |
 | Economics / Macroeconomics | Inflation | lesson | 3706 | 19 | 5 | 30 | 5 | done |
 | Economics / Microeconomics | Supply and demand | lesson | 2308 | 14 | 4 | 21 | 7 | done |
 | Geography / Physical Geography | Caves | lesson | 1230 | 8 | 3 | 4 | 1 | thin |
@@ -133,6 +185,8 @@ Every topic that opens a read, with its measured length. 237 rows.
 | History / Early Modern History | Scientific Revolution | deep-read | 272 | 4 | 1 | 1 | 0 | done |
 | History / Early Modern History | The Renaissance | lesson | 1301 | 12 | 5 | 6 | 2 | thin |
 | History / Modern History | World War I | deep-read | 276 | 4 | 1 | 1 | 0 | done |
+| Kashmiri Culture, Religion & History / Kashmir Studies | Kashmiri Sufism and the Rishi Order | lesson | 1853 | 8 | 3 | 10 | 0 | done |
+| Kashmiri Culture, Religion & History / Kashmir Studies | The Kashmiri Language and Sharada Script | lesson | 1937 | 8 | 3 | 8 | 0 | done |
 | Law / Law | Complicity and bystanders | lesson | 1885 | 11 | 5 | 8 | 2 | done |
 | Law / Law | Emergency powers | lesson | 2214 | 11 | 5 | 8 | 5 | done |
 | Law / Law | Law and the algorithm | lesson | 2127 | 12 | 5 | 8 | 3 | done |

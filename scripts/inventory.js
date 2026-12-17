@@ -124,6 +124,7 @@ function collect() {
   const bundle = loadModules(
     [
       'src/data/knowledgeFields.js',
+      'src/data/deepDivesAtlas.js',
       'src/data/atlasResolution.ts',
       'src/data/curriculum.js',
       ...curriculumFiles,
