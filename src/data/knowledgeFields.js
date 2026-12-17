@@ -1,3 +1,5 @@
+import { DEEP_DIVE_FIELDS } from './deepDivesAtlas';
+
 const list = (...items) => items;
 const makeModule = (name, topics) => ({ name, topics: list(...topics) });
 
@@ -479,8 +481,9 @@ export const KNOWLEDGE_FIELDS = [
         ]
       }
     ]
-  }
+  },
 
+  ...DEEP_DIVE_FIELDS,
 ];
 
 export const KNOWLEDGE_STATS = KNOWLEDGE_FIELDS.reduce((stats, field) => {
