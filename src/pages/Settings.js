@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
 import TextSizeToggle from '../components/TextSizeToggle';
 import ThemeToggle from '../components/ThemeToggle';
 import { useAuth } from '../auth/AuthContext';
+import { syntheticAllowed, setSyntheticAllowed } from '../languages/tutor/audio';
 
 /**
  * Settings.
@@ -15,6 +16,7 @@ import { useAuth } from '../auth/AuthContext';
  */
 export default function Settings() {
   const { user } = useAuth();
+  const [synthetic, setSynthetic] = useState(() => syntheticAllowed());
 
   return (
     <div className="ui-page ui-page-narrow">
@@ -36,6 +38,26 @@ export default function Settings() {
         <p className="ui-note">
           Scales every page, including the reading view. Your browser&rsquo;s own zoom still
           works on top of it.
+        </p>
+      </section>
+
+      <section className="ui-section">
+        <h2 className="ui-section-title">Persian audio</h2>
+        <label className="ui-check">
+          <input
+            type="checkbox"
+            checked={synthetic}
+            onChange={(event) => {
+              setSynthetic(event.target.checked);
+              setSyntheticAllowed(event.target.checked);
+            }}
+          />
+          <span>Use unchecked synthetic audio (testing only)</span>
+        </label>
+        <p className="ui-note">
+          Off by default. The Persian course plays only recordings a Persian speaker has
+          approved. The synthetic clips were made by a machine and nobody has heard them;
+          turn this on only to test the player, never to learn from.
         </p>
       </section>
 

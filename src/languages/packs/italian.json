@@ -1,0 +1,14 @@
+{
+  "id": "italian",
+  "name": "Italian",
+  "nativeName": "Italiano",
+  "isoCode": "it",
+  "speechLocale": "it-IT",
+  "dir": "ltr",
+  "requiresTranslit": false,
+  "status": "coming_soon",
+  "reviewed": false,
+  "reviewNote": "This pack is empty and has not been written or reviewed by a native speaker.",
+  "comingSoonNote": "Italian is registered in VELORA's language shelf, with no lessons written yet. Persian is the full path in this release.",
+  "units": []
+}

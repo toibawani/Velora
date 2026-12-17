@@ -1,0 +1,14 @@
+{
+  "id": "french",
+  "name": "French",
+  "nativeName": "Français",
+  "isoCode": "fr",
+  "speechLocale": "fr-FR",
+  "dir": "ltr",
+  "requiresTranslit": false,
+  "status": "coming_soon",
+  "reviewed": false,
+  "reviewNote": "This pack is empty and has not been written or reviewed by a native speaker.",
+  "comingSoonNote": "French is registered in VELORA's language shelf, with no lessons written yet. Persian is the full path in this release.",
+  "units": []
+}

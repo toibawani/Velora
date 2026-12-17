@@ -17,11 +17,12 @@ const shell = read('components', 'AppShell.js');
 const mobile = read('components', 'MobileNav.js');
 const home = read('pages', 'Home.js');
 
-test('the top nav is exactly Learn, Minds and Dictionary', () => {
+test('the top nav is Learn, Minds, Dictionary and Languages', () => {
   expect(DESTINATIONS.map((destination) => destination.id)).toEqual([
     'learn',
     'minds',
     'dictionary',
+    'languages',
   ]);
 });
 
@@ -31,8 +32,8 @@ test('the logo goes Home and the account menu is in the bar', () => {
   expect(shell).toContain('DESTINATIONS.map');
 });
 
-test('a fourth destination cannot be added quietly', () => {
-  expect(DESTINATIONS.length).toBe(3);
+test('a fifth destination cannot be added quietly', () => {
+  expect(DESTINATIONS.length).toBe(4);
 });
 
 test('every destination is labelled, described and drawn with an icon', () => {
@@ -55,6 +56,7 @@ test('the phone bar keeps Home and Me as labelled targets', () => {
     'learn',
     'minds',
     'dictionary',
+    'languages',
     'me',
   ]);
   expect(mobile).toContain('MOBILE_DESTINATIONS.map');

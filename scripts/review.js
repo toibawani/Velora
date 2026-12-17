@@ -9,6 +9,7 @@ const steps = [
   'npm run inventory:check',
   'npm run graph:check',
   'npm run minds:check',
+  'npm run languages:check',
   'npm run test:env',
 ];
 for (const step of steps) {
