@@ -35,6 +35,8 @@ import { DEEP_KASHMIR_G } from './lessonPashmina';
 import { DEEP_KASHMIR_H } from './lessonKashmiriPanditExodus';
 import { DEEP_KASHMIR_I } from './lessonKashmiriWoodenArchitecture';
 import { DEEP_KASHMIR_J } from './lessonKashmiriChakri';
+import { DEEP_KASHMIR_K } from './lessonKangri';
+import { DEEP_KASHMIR_L } from './lessonAmarnath';
 
 export const DEEP_DIVES_CURRICULUM = {
   name: 'Deep Dives',
@@ -75,5 +77,7 @@ export const DEEP_DIVES_CURRICULUM = {
     DEEP_KASHMIR_H,
     DEEP_KASHMIR_I,
     DEEP_KASHMIR_J,
+    DEEP_KASHMIR_K,
+    DEEP_KASHMIR_L,
   ],
 };

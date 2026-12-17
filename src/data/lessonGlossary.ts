@@ -4397,6 +4397,61 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       "The ceremonial Kashmiri banquet of many mutton dishes, cooked by wazas and served on shared plates at weddings and festivals.",
   },
+  {
+    term: "amarnath",
+    definition:
+      "The cave shrine of Shiva in the mountains of Jammu and Kashmir, at about 3,900 metres, where an ice lingam forms each summer and draws a large annual pilgrimage.",
+  },
+  {
+    term: "bukhari",
+    definition:
+      "A metal stove used for heating rooms in Kashmir, burning wood or other fuel and often fitted with a pipe to carry smoke outside.",
+  },
+  {
+    term: "charcoal",
+    definition:
+      "Carbonised wood burned as fuel. A hundred grams of charcoal holds about 3 megajoules of energy and can warm a kangri for most of a day.",
+  },
+  {
+    term: "chhari",
+    definition:
+      "A decorated staff or mace carried in procession. The Chhari Mubarak is taken each year from Srinagar to the Amarnath cave.",
+  },
+  {
+    term: "chillai kalan",
+    definition:
+      "The forty coldest days of the Kashmiri winter, beginning around 21 December, followed by chillai khurd and chillai bachha.",
+  },
+  {
+    term: "ice linga",
+    definition:
+      "The pillar of ice that forms in the Amarnath cave in summer and is worshipped as a form of Shiva. Its height changes with the lunar cycle.",
+  },
+  {
+    term: "kangri",
+    definition:
+      "A portable Kashmiri heater made of a clay firepot of charcoal inside a woven wicker basket, carried under a pheran in winter.",
+  },
+  {
+    term: "pheran",
+    definition:
+      "A loose, long woollen cloak worn in Kashmir in winter, large enough to cover a kangri held under the arm.",
+  },
+  {
+    term: "shrine board",
+    definition:
+      "The Shri Amarnathji Shrine Board, created in 2000 to manage the Amarnath cave, the pilgrimage routes and the annual yatra.",
+  },
+  {
+    term: "wicker",
+    definition:
+      "Flexible twigs woven into baskets and frames. Kashmiri wickerwork is used to make kangri baskets and many household items.",
+  },
+  {
+    term: "yatra",
+    definition:
+      "A pilgrimage to a sacred place. The Amarnath Yatra is the annual summer pilgrimage to the ice lingam in the cave.",
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
