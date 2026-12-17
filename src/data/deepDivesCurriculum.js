@@ -8,6 +8,15 @@ import { DEEP_ADVANCED_E } from './lessonEprParadox';
 import { DEEP_ADVANCED_F } from './lessonQuantumTunnelling';
 import { DEEP_KASHMIR_A } from './lessonKashmiriSufism';
 import { DEEP_KASHMIR_B } from './lessonKashmiriLanguage';
+import { DEEP_ADVANCED_G } from './lessonQuantumDecoherence';
+import { DEEP_ADVANCED_H } from './lessonHiggsField';
+import { DEEP_ADVANCED_I } from './lessonVacuumEnergy';
+import { DEEP_ADVANCED_J } from './lessonFalseVacuumDecay';
+import { DEEP_ADVANCED_K } from './lessonLandauerPrinciple';
+import { DEEP_ADVANCED_L } from './lessonWheelerDewitt';
+import { DEEP_ADVANCED_M } from './lessonLoopQuantumGravity';
+import { DEEP_ADVANCED_N } from './lessonBekensteinBound';
+import { DEEP_ADVANCED_O } from './lessonManyWorlds';
 
 export const DEEP_DIVES_CURRICULUM = {
   name: 'Deep Dives',
@@ -21,5 +30,14 @@ export const DEEP_DIVES_CURRICULUM = {
     DEEP_ADVANCED_F,
     DEEP_KASHMIR_A,
     DEEP_KASHMIR_B,
+    DEEP_ADVANCED_G,
+    DEEP_ADVANCED_H,
+    DEEP_ADVANCED_I,
+    DEEP_ADVANCED_J,
+    DEEP_ADVANCED_K,
+    DEEP_ADVANCED_L,
+    DEEP_ADVANCED_M,
+    DEEP_ADVANCED_N,
+    DEEP_ADVANCED_O,
   ],
 };

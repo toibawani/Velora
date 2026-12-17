@@ -17,17 +17,17 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 36 |
 | Disciplines | 68 |
 | Atlas topics | 1201 |
-| Topics that open a read | 245 (20%) |
-| Lessons | 210 (64 done to the bar) |
+| Topics that open a read | 254 (21%) |
+| Lessons | 219 (73 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
 | Written but below the bar | 150 |
-| Empty (no read) | 956 |
+| Empty (no read) | 947 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 3 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 1151 / 1151 |
+| Inline glossary links, resolved / total | 1249 / 1249 |
 
 ## By field
 
@@ -46,7 +46,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Law | 10 | 10 (10) | 0 (0) | 0 | 0 | 2321 | 2277 | 10 | 10 | 0 |
 | Religion | 10 | 10 (10) | 0 (0) | 0 | 0 | 2094 | 2160 | 10 | 10 | 0 |
 | Sociology | 10 | 10 (10) | 0 (0) | 0 | 0 | 1852 | 1841 | 10 | 10 | 0 |
-| Advanced Physics & Theoretical Science | 25 | 6 (6) | 0 (0) | 0 | 19 | 2020 | 2016 | 6 | 6 | 0 |
+| Advanced Physics & Theoretical Science | 25 | 15 (15) | 0 (0) | 0 | 10 | 1835 | 1775 | 15 | 15 | 0 |
 | Cognitive Science & Perception | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Weird Biology & Unusual Life Forms | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Ancient Engineering & Forgotten Technologies | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
@@ -128,7 +128,6 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | History / Modern History | 12 | 0 (0) | 4 (4) | 0 | 8 | 285 | 276 | 4 | 4 | 0 |
 | Science / Earth & Environmental Science | 16 | 5 (0) | 0 (0) | 5 | 11 | 905 | 778 | 5 | 5 | 0 |
 | Literature / Literary Forms | 22 | 6 (1) | 0 (0) | 5 | 16 | 963 | 854 | 6 | 6 | 0 |
-| Advanced Physics & Theoretical Science / Theoretical Physics | 25 | 6 (6) | 0 (0) | 0 | 19 | 2020 | 2016 | 6 | 6 | 0 |
 | History / Ancient History | 11 | 4 (0) | 3 (3) | 4 | 4 | 1224 | 1761 | 7 | 7 | 0 |
 | History / Early Modern History | 7 | 2 (0) | 5 (5) | 2 | 0 | 569 | 302 | 7 | 7 | 0 |
 | Political Science / Political Theory | 19 | 7 (4) | 0 (0) | 3 | 12 | 1394 | 1576 | 7 | 7 | 0 |
@@ -139,22 +138,32 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Science / Biology | 43 | 11 (2) | 0 (0) | 9 | 32 | 896 | 739 | 11 | 3 | 0 |
 | Science / Space Science | 23 | 11 (5) | 0 (0) | 6 | 12 | 1606 | 1277 | 11 | 11 | 0 |
 | Science / Computer Science | 19 | 1 (0) | 11 (8) | 4 | 7 | 446 | 389 | 12 | 9 | 0 |
+| Advanced Physics & Theoretical Science / Theoretical Physics | 25 | 15 (15) | 0 (0) | 0 | 10 | 1835 | 1775 | 15 | 15 | 0 |
 | Philosophy / Branches | 37 | 14 (0) | 10 (9) | 15 | 13 | 786 | 479 | 24 | 15 | 0 |
 | Science / Chemistry | 32 | 32 (1) | 0 (0) | 31 | 0 | 568 | 631 | 32 | 11 | 0 |
 | Science / Physics | 55 | 50 (6) | 1 (1) | 44 | 4 | 887 | 782 | 51 | 44 | 8 |
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 245 rows.
+Every topic that opens a read, with its measured length. 254 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
+| Advanced Physics & Theoretical Science / Theoretical Physics | False Vacuum Decay | lesson | 1720 | 8 | 3 | 8 | 5 | done |
+| Advanced Physics & Theoretical Science / Theoretical Physics | Loop Quantum Gravity | lesson | 1769 | 8 | 3 | 8 | 4 | done |
+| Advanced Physics & Theoretical Science / Theoretical Physics | Quantum Decoherence | lesson | 1531 | 8 | 3 | 17 | 5 | done |
 | Advanced Physics & Theoretical Science / Theoretical Physics | Quantum Tunnelling | lesson | 2016 | 9 | 3 | 8 | 6 | done |
 | Advanced Physics & Theoretical Science / Theoretical Physics | The Aharonov-Bohm Effect | lesson | 2096 | 9 | 3 | 8 | 5 | done |
+| Advanced Physics & Theoretical Science / Theoretical Physics | The Bekenstein Bound | lesson | 1986 | 8 | 3 | 9 | 3 | done |
 | Advanced Physics & Theoretical Science / Theoretical Physics | The Casimir Effect | lesson | 1844 | 9 | 3 | 9 | 2 | done |
 | Advanced Physics & Theoretical Science / Theoretical Physics | The EPR Paradox | lesson | 2208 | 10 | 3 | 9 | 3 | done |
+| Advanced Physics & Theoretical Science / Theoretical Physics | The Higgs Field | lesson | 1638 | 8 | 3 | 11 | 3 | done |
+| Advanced Physics & Theoretical Science / Theoretical Physics | The Landauer Principle | lesson | 1775 | 8 | 3 | 11 | 3 | done |
+| Advanced Physics & Theoretical Science / Theoretical Physics | The Many-Worlds Interpretation | lesson | 1655 | 8 | 3 | 11 | 3 | done |
 | Advanced Physics & Theoretical Science / Theoretical Physics | The Quantum Zeno Effect | lesson | 1977 | 9 | 3 | 11 | 6 | done |
 | Advanced Physics & Theoretical Science / Theoretical Physics | The Unruh Effect | lesson | 1980 | 9 | 3 | 10 | 4 | done |
+| Advanced Physics & Theoretical Science / Theoretical Physics | The Wheeler-DeWitt Equation | lesson | 1750 | 8 | 3 | 8 | 5 | done |
+| Advanced Physics & Theoretical Science / Theoretical Physics | Vacuum Energy | lesson | 1587 | 7 | 3 | 15 | 2 | done |
 | Economics / Macroeconomics | Inflation | lesson | 3706 | 19 | 5 | 30 | 5 | done |
 | Economics / Microeconomics | Supply and demand | lesson | 2308 | 14 | 4 | 21 | 7 | done |
 | Geography / Physical Geography | Caves | lesson | 1230 | 8 | 3 | 4 | 1 | thin |

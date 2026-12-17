@@ -3792,6 +3792,171 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       "An instrument that scans a sharp metal tip a nanometre above a surface and measures the tunnelling current to map atoms.",
   },
+  {
+    term: "background independence",
+    definition:
+      "The demand that a theory of quantum gravity should not assume a fixed background geometry. The geometry itself is part of the quantum system, so there is no external stage on which particles move.",
+  },
+  {
+    term: "bekenstein bound",
+    definition:
+      "An upper limit on the information that can fit in a region of radius R and total energy E, at most about 2 pi R E divided by hbar c ln 2 bits. The bound comes from black hole thermodynamics and does not depend on the details of the system.",
+  },
+  {
+    term: "bekenstein-hawking entropy",
+    definition:
+      "The entropy of a black hole, equal to k times the horizon area divided by four times the Planck area. It grew from Bekenstein guess and Hawking calculation, and it led to the holographic principle.",
+  },
+  {
+    term: "bit",
+    definition:
+      "The basic unit of information, equal to the choice between two equally likely alternatives. Erasing one bit in a memory at temperature T must release at least k T ln 2 of heat.",
+  },
+  {
+    term: "black hole information paradox",
+    definition:
+      "The clash between Hawking result that black hole radiation seems purely thermal and the quantum rule that information is never destroyed. The fate of information that falls into a black hole is still debated.",
+  },
+  {
+    term: "boltzmann constant",
+    definition:
+      "The number k = 1.381 times 10^-23 joules per kelvin that converts temperature into energy per microscopic degree of freedom. It appears in entropy, in the Landauer cost and in the ideal gas law.",
+  },
+  {
+    term: "bounce solution",
+    definition:
+      "A special solution of the equations of motion in imaginary time that describes the most likely path by which a field tunnels through a barrier. Its action appears in the exponential of the decay rate.",
+  },
+  {
+    term: "bubble nucleation",
+    definition:
+      "The birth of a small region of a lower-energy phase inside a metastable one. Above a critical size the bubble keeps growing, and in a false vacuum it expands at nearly the speed of light.",
+  },
+  {
+    term: "canonical quantum gravity",
+    definition:
+      "The approach that splits spacetime into space and time, treats the spatial geometry as the dynamical variable and imposes the Hamiltonian and momentum constraints as operator conditions on the quantum state.",
+  },
+  {
+    term: "decoherent histories",
+    definition:
+      "A way to describe quantum mechanics as sets of histories that can be assigned probabilities without a single measurement event. Developed by Griffiths, Omnes, Gell-Mann and Hartle, it is used in quantum cosmology.",
+  },
+  {
+    term: "electroweak symmetry",
+    definition:
+      "The unified symmetry that relates electromagnetism and the weak force at energies above about 100 gigaelectronvolts. It is hidden at low energies when the Higgs field takes its vacuum value.",
+  },
+  {
+    term: "environment-induced superselection",
+    definition:
+      "The process by which contact with a large environment picks out certain stable quantum states, the pointer states, and suppresses interference between them. Also called einselection.",
+  },
+  {
+    term: "false vacuum",
+    definition:
+      "A local minimum of a field potential that looks empty and stable but has higher energy than a deeper minimum elsewhere. Our universe might sit in one, though no decay has been observed.",
+  },
+  {
+    term: "higgs field",
+    definition:
+      "The field that fills all of space with a nonzero value in the vacuum and gives mass to the W and Z bosons and, through Yukawa couplings, to quarks and charged leptons. Ripples in it are Higgs bosons.",
+  },
+  {
+    term: "higgs mechanism",
+    definition:
+      "The process by which a gauge field acquires mass when a charged scalar field takes a nonzero value in the vacuum. It explains the short range of the weak force while keeping the photon massless.",
+  },
+  {
+    term: "landauer limit",
+    definition:
+      "The minimum heat released when one bit is erased, equal to k T ln 2. At room temperature it is about 2.8 times 10^-21 joules per bit.",
+  },
+  {
+    term: "landauer principle",
+    definition:
+      "The rule that logically irreversible erasure of one bit must increase the entropy of the surroundings by at least k ln 2, releasing at least k T ln 2 of heat at temperature T.",
+  },
+  {
+    term: "logical irreversibility",
+    definition:
+      "A computing step that loses information about the input, such as resetting a bit to zero or mapping two inputs to one output. Such a step cannot be undone from its output alone.",
+  },
+  {
+    term: "maxwell demon",
+    definition:
+      "A thought experiment by James Clerk Maxwell in which a tiny being sorts fast and slow molecules through a door, apparently breaking the second law of thermodynamics. The resolution is that storing and erasing information costs energy.",
+  },
+  {
+    term: "measurement problem",
+    definition:
+      "The puzzle of how a quantum superposition becomes one definite outcome when measured, and why the outcomes follow the Born rule. Decoherence explains the loss of interference but not the selection of one result.",
+  },
+  {
+    term: "minisuperspace",
+    definition:
+      "A simplified, highly symmetric subset of the infinite-dimensional space of spatial geometries, used to solve the Wheeler-DeWitt equation in quantum cosmology. The name comes from Wheeler word superspace.",
+  },
+  {
+    term: "pointer state",
+    definition:
+      "A quantum state that survives contact with the environment and looks classical, like the reading of a pointer. Environment-induced superselection picks these states as the robust basis of everyday physics.",
+  },
+  {
+    term: "problem of time",
+    definition:
+      "The puzzle that the Wheeler-DeWitt equation contains no time coordinate, so time must emerge from relations inside the quantum state rather than flow as an external parameter.",
+  },
+  {
+    term: "relative state",
+    definition:
+      "Everett term for the state of a subsystem conditioned on the state of an observer in a branch of the universal wavefunction. It lets the theory speak of definite outcomes without a collapse postulate.",
+  },
+  {
+    term: "reversible computing",
+    definition:
+      "Computing that keeps enough information to undo every step, so no logical bit needs to be erased. In principle it can avoid the Landauer heat cost, at the price of extra memory and slower operation.",
+  },
+  {
+    term: "second law of thermodynamics",
+    definition:
+      "The rule that the total entropy of an isolated system never decreases. It gives the arrow of time and forces erasure, cooling and other real processes to dump entropy somewhere.",
+  },
+  {
+    term: "spontaneous symmetry breaking",
+    definition:
+      "When a system whose equations are symmetric settles into a state that is not, because the lowest-energy state comes in several equivalent choices. The Higgs field settling on a point of its valley is an example.",
+  },
+  {
+    term: "spin foam",
+    definition:
+      "A two-dimensional complex of faces and edges that represents the history of a spin network in loop quantum gravity. Summing over spin foams gives a background-independent path integral for quantum gravity.",
+  },
+  {
+    term: "spin network",
+    definition:
+      "A graph whose edges carry spin labels and whose nodes carry rules for combining them, representing a quantum state of space in loop quantum gravity. Area and volume come in discrete units on such networks.",
+  },
+  {
+    term: "vacuum decay",
+    definition:
+      "The quantum tunnelling of a false vacuum into a lower-energy true vacuum through the formation and growth of a bubble. Inside the bubble the laws of particle physics would differ.",
+  },
+  {
+    term: "vacuum energy",
+    definition:
+      "The energy density of empty space in its lowest quantum state, produced by zero-point fluctuations of all fields. Cosmology measures a tiny positive value, far below naive field-theory estimates.",
+  },
+  {
+    term: "wheeler-dewitt equation",
+    definition:
+      "An equation for the quantum state of the whole universe that sets the Hamiltonian constraint operator to zero on the wavefunction. It contains no time coordinate, which leads to the problem of time.",
+  },
+  {
+    term: "wavefunction of the universe",
+    definition:
+      "The quantum state of the whole universe in quantum cosmology, a functional of the spatial geometry and matter fields. The Wheeler-DeWitt equation constrains it without giving it a time coordinate.",
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
