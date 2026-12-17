@@ -3642,6 +3642,156 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       "The stretching of space with time, measured by the recession of distant galaxies and their redshift.",
   },
+  {
+    term: "boundary condition",
+    definition:
+      "A rule a field must obey at a surface or edge, such as the electric field vanishing at a perfect conductor.",
+  },
+  {
+    term: "cosmological constant problem",
+    definition:
+      "The puzzle that the measured vacuum energy density is about 120 orders of magnitude smaller than a naive quantum field theory estimate.",
+  },
+  {
+    term: "dispersion force",
+    definition:
+      "A weak attraction between neutral atoms or molecules caused by shifting electron clouds, including the van der Waals and Casimir-Polder forces.",
+  },
+  {
+    term: "einstein-podolsky-rosen state",
+    definition:
+      "A two-particle state with perfect correlations in position and momentum, used in the 1935 EPR argument.",
+  },
+  {
+    term: "electromagnetic field",
+    definition:
+      "The field that carries electric and magnetic forces, whose quantum is the photon.",
+  },
+  {
+    term: "epr paradox",
+    definition:
+      "The 1935 argument by Einstein, Podolsky and Rosen that quantum mechanics cannot be a complete description because entangled particles seem to have definite values without being measured.",
+  },
+  {
+    term: "exodus of kashmiri pandits",
+    definition:
+      "The departure of most Kashmiri Pandits from the valley in 1989 to 1990 during armed conflict, often described as a forced migration.",
+  },
+  {
+    term: "hawking temperature",
+    definition:
+      "The temperature of the thermal radiation a black hole is predicted to emit, inversely proportional to its mass.",
+  },
+  {
+    term: "kashmir shaivism",
+    definition:
+      "A school of Hindu tantric philosophy centred in Kashmir, known for its non-dual teaching that the individual self and the divine are one.",
+  },
+  {
+    term: "kashmiri language",
+    definition:
+      "An Indo-Aryan language spoken mainly in the Kashmir Valley, written in Perso-Arabic, Devanagari and historically Sharada script.",
+  },
+  {
+    term: "kashmiri sufism",
+    definition:
+      "The devotional Islamic tradition of Kashmir, shaped by travelling orders and by the local Rishi order.",
+  },
+  {
+    term: "kashmiriyat",
+    definition:
+      "A term for the shared culture and identity of Kashmiris across religious lines, popularised in the twentieth century.",
+  },
+  {
+    term: "lal ded",
+    definition:
+      "A fourteenth-century Kashmiri woman mystic, also called Lalleswari, whose verses are honoured by Shaivites and Muslims.",
+  },
+  {
+    term: "local hidden-variable",
+    definition:
+      "A theory in which each particle carries definite properties and measurement outcomes depend only on those properties and local settings.",
+  },
+  {
+    term: "magnetic monopole",
+    definition:
+      "A hypothetical isolated magnetic north or south pole. Dirac showed that its existence would explain why electric charge is quantised.",
+  },
+  {
+    term: "nund rishi",
+    definition:
+      "Sheikh Noor-ud-din Noorani, a fourteenth-century Kashmiri saint who founded the Rishi order and wrote poetry in Kashmiri.",
+  },
+  {
+    term: "perso-arabic script",
+    definition:
+      "The Arabic-derived script adapted for Persian and Urdu, and the usual script for modern Kashmiri.",
+  },
+  {
+    term: "quantum zeno effect",
+    definition:
+      "The suppression of a quantum transition by frequent measurements that repeatedly project the system back onto its initial state.",
+  },
+  {
+    term: "rindler horizon",
+    definition:
+      "The boundary in spacetime beyond which a uniformly accelerating observer can never receive signals.",
+  },
+  {
+    term: "rishi",
+    definition:
+      "A sage in the Vedic tradition; in Kashmir, a member of the Muslim ascetic order founded by Nund Rishi.",
+  },
+  {
+    term: "rishi order",
+    definition:
+      "A Kashmiri Sufi order of ascetics who wrote in Kashmiri and lived close to the countryside.",
+  },
+  {
+    term: "sharada script",
+    definition:
+      "An ancient script of Kashmir and the northwest, used for Sanskrit and Kashmiri and added to Unicode in 2012.",
+  },
+  {
+    term: "sufism",
+    definition:
+      "The inward, devotional stream of Islam, organised in orders and centred on the remembrance of God and the master-disciple bond.",
+  },
+  {
+    term: "thermal bath",
+    definition:
+      "A surrounding system at a fixed temperature that exchanges energy with a smaller system and gives it a thermal distribution.",
+  },
+  {
+    term: "uncertainty principle",
+    definition:
+      "The rule that certain pairs of quantities, such as position and momentum, cannot both have sharp values at the same time.",
+  },
+  {
+    term: "unruh effect",
+    definition:
+      "The prediction that a uniformly accelerating observer sees the quantum vacuum as a warm bath of particles at a temperature proportional to the acceleration.",
+  },
+  {
+    term: "urs",
+    definition:
+      "The death anniversary of a Sufi saint, observed with prayer, poetry and shared food at the shrine.",
+  },
+  {
+    term: "vector potential",
+    definition:
+      "The magnetic vector field whose curl gives the magnetic field. Quantum particles respond to it directly through a phase.",
+  },
+  {
+    term: "watched pot paradox",
+    definition:
+      "A common name for the quantum zeno effect, from the saying that a watched pot never boils.",
+  },
+  {
+    term: "scanning tunnelling microscope",
+    definition:
+      "An instrument that scans a sharp metal tip a nanometre above a surface and measures the tunnelling current to map atoms.",
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */

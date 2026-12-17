@@ -1,0 +1,73 @@
+export const DEEP_ADVANCED_F = {
+  id: 'extra-advanced-physics-f',
+  title: 'Advanced Physics: Tunnelling',
+  intro:
+    'How particles cross barriers that classical physics says are impossible, from the Sun to flash memory.',
+  topics: [
+    {
+      id: 'quantum-tunnelling',
+      title: 'Quantum Tunnelling',
+      kicker: 'Advanced Physics',
+      minutes: 21,
+      reviewed: false,
+      story:
+        'In the late 1920s, physicists were puzzled by alpha decay. Radioactive nuclei emit alpha particles with energies well below the height of the barrier that the nuclear force and the electric repulsion create. By classical energy conservation, the alpha should stay trapped. In 1928, George Gamow in Russia and, independently, Ronald Gurney and Edward Condon in the United States applied quantum mechanics and found the answer. The alpha particle is a wave, and a wave does not stop sharply at a wall. Part of it leaks through the barrier and appears on the other side. The probability of escape falls exponentially with barrier width and with the square root of the particle mass times the barrier height. Gamow used this to explain the huge range of half-lives, from microseconds to billions of years. The same [[tunnel effect|quantum tunnelling]] now sits at the heart of microelectronics, chemistry and cosmology.',
+      sections: [
+        {
+          heading: 'A wave at a wall',
+          body:
+            'Consider a particle with energy E approaching a rectangular barrier of height V greater than E and width L. In classical mechanics it reflects. In quantum mechanics, the [[wavefunction]] obeys the Schrodinger equation, and inside the barrier the equation has a solution that decays exponentially rather than oscillating. The decay constant is the square root of 2 m (V minus E) divided by h-bar. At the far side, the amplitude is smaller by a factor of e to the power minus kappa L, where kappa is the decay constant.\n\nThe transmission probability is proportional to the square of the amplitude. For a wide barrier it is approximately T = e to the power minus 2 kappa L, times a prefactor of order one. Because the mass appears under the square root, heavier particles tunnel far less easily than light ones. Electrons tunnel through barriers that protons would never cross at the same energy. This strong dependence on mass and distance explains why tunnelling is central to electrons and light nuclei but negligible for a person walking through a wall.\n\nThe barrier does not have to be rectangular. For a general potential, the WKB approximation integrates the square root of 2m(V(x) minus E) over the barrier. The result is still an exponential suppression, fixed by the area under the barrier in a suitable sense. Alpha decay follows this form, with the Coulomb barrier from the daughter nucleus.',
+        },
+        {
+          heading: 'Worked example: alpha decay and the great range of half-lives',
+          body:
+            'Take an alpha particle with mass about 4 atomic mass units, or 6.64 times 10^-27 kilograms, and kinetic energy 5 megaelectronvolts, which is 8.01 times 10^-13 joules. Suppose it faces a barrier of height 25 megaelectronvolts and width about 20 femtometres, values close to a heavy nucleus. The height difference is 20 megaelectronvolts, or 3.20 times 10^-12 joules.\n\nCompute kappa: 2 m (V minus E) = 2 times 6.64 times 10^-27 times 3.20 times 10^-12 = 4.25 times 10^-38. Take the square root: 2.06 times 10^-19. Divide by h-bar, 1.055 times 10^-34, giving kappa = 1.95 times 10^15 per metre. Multiply by barrier width 20 times 10^-15 metres: kappa L = 39. So 2 kappa L = 78. The exponential e to the power minus 78 is about 8 times 10^-35. The transmission probability is tiny.\n\nThe alpha particle hits the barrier about 10^21 times per second. Multiplying gives a decay rate of roughly 10^-13 per second, or a half-life of about a million years. Change the alpha energy by a megaelectronvolt and the exponent changes by several, which multiplies the half-life by many orders of magnitude. This explains why some nuclei decay in microseconds while others last for the age of the Earth. The Geiger-Nuttall law, noted in 1911, relates the logarithm of half-life to the inverse square root of alpha energy, and the tunnelling formula derives it.',
+        },
+        {
+          heading: 'Tunnelling in the Sun',
+          body:
+            'Fusion in the Sun needs protons to get within about a femtometre of each other so the strong force can bind them. The Coulomb barrier at that distance is about a megaelectronvolt. The thermal energy of protons in the core at 15 million kelvin is only about 1.3 kiloelectronvolts, roughly a thousand times too small. Classical physics says fusion should not happen. Quantum tunnelling lets the protons leak through the Coulomb barrier, with the Gamow factor giving a probability that is tiny but not zero at energies around a few kiloelectronvolts.\n\nThe Gamow peak describes the energy at which most fusion occurs: the product of the falling Maxwell-Boltzmann distribution of thermal energies and the rising tunnelling probability. The peak lies in the tail of the distribution. In the Sun the relevant energies are around 6 to 10 kiloelectronvolts. This is why the solar fusion rate is so low and the Sun burns for ten billion years. It is also why fusion reactors on Earth need temperatures of 100 million kelvin, a hundred times hotter than the solar core: to get enough collisions at energies where the tunnelling probability is usable without the Sun mass of plasma.\n\nThis solar dependence makes the universe sensitive to constants. A slight change in the fine-structure constant or the strong force changes the Gamow peak and the helium production in the early universe. Anthropic arguments often cite these sensitivities, though the calculations have significant uncertainties.',
+        },
+        {
+          heading: 'Tunnelling in chemistry and biology',
+          body:
+            'Chemical reactions involve nuclei moving over barriers. At low temperatures, particles can tunnel through instead. Hydrogen, being the lightest nucleus, tunnels most readily. The effect appears in hydrogen transfer reactions, in the kinetics of enzymes and in the isomerisation of molecules. The temperature dependence of reaction rates can reveal tunnelling: instead of falling steeply as temperature drops, as Arrhenius predicts, the rate bends over to a finite value. Isotope substitution of hydrogen by deuterium reduces tunnelling sharply, which is one way to identify it.\n\nEnzymes called hydrogenases and some alcohol dehydrogenases show large kinetic isotope effects and non-Arrhenius behaviour, consistent with hydrogen tunnelling. Whether enzymes have evolved to promote tunnelling is debated; some studies argue for deep tunnelling that is insensitive to temperature, while others find only modest contributions. The debate is active in physical organic chemistry.\n\nIn biology, tunnelling also governs [[electron]] transfer in respiration and photosynthesis, driven by absorbed [[photons|photon]]. Electrons move between metal centres and cofactors separated by distances up to a few nanometres, and the rate falls exponentially with distance according to Marcus theory with tunnelling in the electronic coupling. The protein relays are designed so the distance and the energy gap keep the transfer fast enough. DNA repair enzymes use [[electron]] transfer along stacked bases to find damaged sites. The same exponential distance dependence is the signature.',
+        },
+        {
+          heading: 'The scanning tunnelling microscope',
+          body:
+            'In 1981, Gerd Binnig and Heinrich Rohrer at IBM Zurich brought a sharp metal tip within a nanometre of a conducting surface. A small voltage between tip and surface drives a tunnelling current. Because the current depends exponentially on the gap distance, a change of one tenth of a nanometre changes the current by about an order of magnitude. That sensitivity turned the tunnelling current into one of the most precise distance sensors ever built.\n\nBy scanning the tip across the surface and adjusting its height to keep the current constant, the microscope maps the surface with atomic resolution. Binnig and Rohrer received the Nobel Prize in Physics in 1986. The technique works in ultra-high [[vacuum]], in air and even in liquid, and it can move individual atoms and molecules with the tip. The [[scanning tunnelling microscope]] is the sharpest distance sensor of them all and was central to the development of surface science and nanotechnology.\n\nThe same principle underlies flash memory. A transistor stores charge on a floating gate isolated by a thin insulating layer. To write or erase, electrons tunnel through the insulator at high field. Over many cycles the oxide degrades, which limits endurance. As memory cells shrink, the oxide becomes so thin that charge leaks away, forcing new designs such as 3D NAND with stacked layers. Tunnelling is thus both the tool that writes your data and the leakage that limits how small the cell can be.',
+        },
+        {
+          heading: 'Tunnelling in stars, magnetism and cosmology',
+          body:
+            'In white dwarfs, the density is so high that electrons are degenerate and tunnelling of nuclei through Coulomb barriers can occur at low temperatures. Under intense [[radiation]] and at densities and temperatures expected in the crusts of neutron stars, pycnonuclear reactions, where the zero-point motion of nuclei allows tunnelling even at zero temperature, are important. The rates are uncertain but affect X-ray bursts and the structure of the crust.\n\nIn magnetism, the magnetisation of a small ferromagnetic particle can point along one of two easy directions separated by an anisotropy barrier. At low temperature, the magnetisation can tunnel between the directions, a phenomenon observed in molecular magnets by Thomas and colleagues in 1996. The effect is used to study quantum coherence in a macroscopic degree of freedom and is relevant to the stability of magnetic data storage at nanoscale.\n\nIn cosmology, quantum tunnelling governs the decay of a metastable vacuum. If the Higgs potential has a deeper minimum at high energy, the current vacuum could in principle tunnel to it. Calculations by Coleman and De Luccia give the bounce solution and the decay rate per unit volume, which is extraordinarily small for the measured Higgs mass, ensuring the universe lasts far longer than its present age, though the precise numbers depend on physics beyond the standard model.',
+        },
+        {
+          heading: 'Measurements of tunnelling time',
+          body:
+            'How long does a particle spend inside a barrier it tunnels through? The question is subtle because a particle is not a clock. Several definitions exist: the phase time from the delay of the wave packet, the dwell time, the Büttiker-Landauer time, and the weak-measurement traversal time. In 2019, a group led by Aephraim Steinberg and colleagues used weak measurements on single photons to measure the average time spent in a double barrier, finding a value consistent with the Büttiker-Landauer time. In 2020, another experiment reported a zero or negative traversal time for a particular setup, showing that interaction time can depend on which clock you use.\n\nThese results do not allow faster-than-light signalling. The transmitted peak of a pulse can appear advanced, but the front of the pulse does not travel faster than light, and no information is transmitted before a signal can arrive. The apparent speed-up comes from reshaping the pulse: the tail is attenuated more than the front, shifting the peak. Physicists connect this to the Kramers-Kronig relations and to causality. The debate over tunnelling time is partly semantic, and partly about what quantity an experiment actually measures.',
+        },
+        {
+          heading: 'The open question: can tunnelling be faster than light?',
+          body:
+            'The apparent superluminal group velocity of a tunnelling packet is not a signal. Relativity requires that the earliest possible disturbance not outrun light, and the Sommerfeld-Brillouin precursors enforces that. The peak of a simple pulse can be advanced without carrying new information. Experiments with photons, electrons and even light in photonic bandgaps confirm this. The deeper issue is what temporal language is appropriate inside a quantum barrier, where a particle has no definite trajectory.\n\nAnother open question is macroscopic quantum tunnelling in magnets and in superconducting circuits. Experiments with Josephson junctions show phase tunnelling between wells with rates that match quantum predictions. Extending these tests to larger masses and longer distances probes whether gravity or decoherence causes spontaneous collapse. Proposals for detecting gravitational waves with entangled masses and for testing quantum mechanics with micro-oscillators connect tunnelling to the foundations of physics.\n\nWhat is established is the breadth of the effect. From the Sun burning, to flash memory storing a photo, to molecules forming in interstellar clouds at ten kelvin, the tunnel effect is a standard part of nature. The physics is simple enough to teach in a first quantum course, and rich enough to remain a research topic a century after alpha decay was explained.',
+        },
+      ],
+      connections: [
+        'Nuclear physics: alpha decay and stellar fusion are controlled by barrier tunnelling probabilities.',
+        'Chemistry and biology: hydrogen transfer, [[electron]] transport and enzyme catalysis depend on tunnelling.',
+        'Electronics: tunnel diodes, flash memory and scanning tunnelling microscopes are engineered tunnelling devices.',
+      ],
+      uncertainty:
+        'Tunnelling probabilities and transmission rates are well tested. The meaning of tunnelling time is still debated, and tunnelling rates in extreme dense matter have significant uncertainties.',
+      career:
+        'Nuclear astrophysics, semiconductor device engineering, surface science and physical chemistry rely on tunnelling calculations.',
+      sources: [
+        { label: 'Wikipedia, "Quantum tunnelling"', url: 'https://en.wikipedia.org/wiki/Quantum_tunnelling' },
+        { label: 'Wikipedia, "Alpha decay"', url: 'https://en.wikipedia.org/wiki/Alpha_decay' },
+        { label: 'Wikipedia, "Scanning tunneling microscope"', url: 'https://en.wikipedia.org/wiki/Scanning_tunneling_microscope' },
+      ],
+    },
+  ],
+};
