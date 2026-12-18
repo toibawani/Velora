@@ -11,6 +11,7 @@ import { Lightning as Zap } from '@phosphor-icons/react/dist/csr/Lightning';
 import { Question as HelpCircle } from '@phosphor-icons/react/dist/csr/Question';
 import { Timer } from '@phosphor-icons/react/dist/csr/Timer';
 import { XCircle } from '@phosphor-icons/react/dist/csr/XCircle';
+import BrainArcade from './BrainArcade';
 import { sanitizeText } from '../utils/sanitize';
 import { KEYS, EXPLANATION_BOARD, readValue, writeValue } from '../utils/storage';
 import { trackEvent } from '../utils/analytics';
@@ -985,13 +986,14 @@ BrainGames.propTypes = { games: PropTypes.array, onGameSelect: PropTypes.func };
 // three entries the tab rail renders. The old count read files in src/games/
 // and reported 5 games while this tab offered 3 more.
 export const BRAIN_GAMES = [
+  { id: 'arcade', label: 'Arcade Blitz', icon: Zap },
   { id: 'connect', label: 'Connect the Concept', icon: Brain },
   { id: 'myth', label: 'Counterintuitive (True/Myth)', icon: Zap },
   { id: 'explain', label: 'Explain It Back (30s Sprint)', icon: Lightbulb },
 ];
 
 export default function BrainGames({ onBack }) {
-  const [activeTab, setActiveTab] = useState('connect');
+  const [activeTab, setActiveTab] = useState('arcade');
 
   const tabs = BRAIN_GAMES;
 
@@ -1033,6 +1035,7 @@ export default function BrainGames({ onBack }) {
       </div>
 
       <main className="bg-active-game-area">
+        {activeTab === 'arcade' && <BrainArcade />}
         {activeTab === 'connect' && <ConnectConceptGame />}
         {activeTab === 'myth' && <TrueOrMythGame />}
         {activeTab === 'explain' && <ExplainItBackGame />}

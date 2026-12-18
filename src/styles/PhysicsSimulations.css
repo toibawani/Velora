@@ -83,6 +83,7 @@
   padding-bottom: var(--space-2);
   margin-bottom: var(--space-8);
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 
 .sims-tab-rail::-webkit-scrollbar {
@@ -102,6 +103,7 @@
   font-weight: 550;
   cursor: pointer;
   white-space: nowrap;
+  touch-action: manipulation;
   transition: all 0.2s ease;
 }
 

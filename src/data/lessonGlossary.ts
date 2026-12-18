@@ -4452,6 +4452,336 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       "A pilgrimage to a sacred place. The Amarnath Yatra is the annual summer pilgrimage to the ice lingam in the cave.",
   },
+  {
+    term: "anosognosia",
+    definition:
+      "Lack of awareness or denial of a neurological deficit, such as neglect after a stroke on the right side of the brain.",
+  },
+  {
+    term: "anterior cingulate cortex",
+    definition:
+      "Medial frontal cortex region involved in conflict monitoring, error detection, pain and motivation.",
+  },
+  {
+    term: "attentional capture",
+    definition:
+      "Automatic grabbing of attention by a salient stimulus, often against the goals of the current task.",
+  },
+  {
+    term: "automaticity",
+    definition:
+      "Quality of a well-practised skill that runs quickly, with little effort and little conscious control.",
+  },
+  {
+    term: "bayesian inference",
+    definition:
+      "Updating probability estimates by combining prior beliefs with new evidence using Bayes theorem.",
+  },
+  {
+    term: "binding problem",
+    definition:
+      "The question of how the brain combines separately processed features such as colour, shape and motion into unified objects.",
+  },
+  {
+    term: "blind field",
+    definition:
+      "Part of the visual field where a patient reports no conscious vision after damage to visual pathways.",
+  },
+  {
+    term: "blindsight",
+    definition:
+      "Ability of some patients with visual cortex damage to respond above chance to stimuli in a blind field without reporting awareness.",
+  },
+  {
+    term: "body ownership",
+    definition:
+      "Sense that a body part or the whole body belongs to oneself, built from vision, touch, position sense and prediction.",
+  },
+  {
+    term: "bottom-up processing",
+    definition:
+      "Processing driven mainly by incoming sensory data rather than by expectations from higher levels.",
+  },
+  {
+    term: "change blindness",
+    definition:
+      "Failure to notice a change between two views of a scene, especially when a blink, cut or blank hides the change.",
+  },
+  {
+    term: "change detection",
+    definition:
+      "Finding a difference between successive views or between memory and current input; used as an experimental task.",
+  },
+  {
+    term: "cognitive conflict",
+    definition:
+      "Competition between incompatible response tendencies or task rules, as in the Stroop task.",
+  },
+  {
+    term: "contralesional",
+    definition:
+      "On the side of space or the body opposite a brain lesion.",
+  },
+  {
+    term: "dorsal stream",
+    definition:
+      "Visual pathway from the primary visual cortex toward the parietal lobe, linked to spatial location and visually guided action.",
+  },
+  {
+    term: "dual-task",
+    definition:
+      "Performing two tasks at once; interference between them reveals limits of attention and control.",
+  },
+  {
+    term: "extinction",
+    definition:
+      "In neurological testing, failure to report a stimulus on one side when stimuli appear on both sides at once.",
+  },
+  {
+    term: "feature integration theory",
+    definition:
+      "Treisman and Gelade model in which features are registered in parallel and focused attention binds them into objects.",
+  },
+  {
+    term: "flicker paradigm",
+    definition:
+      "Change blindness method that alternates two versions of a scene separated by a brief blank display.",
+  },
+  {
+    term: "forced-choice",
+    definition:
+      "Task in which a participant must pick one of the offered options even when unsure; used to measure sensitivity without awareness.",
+  },
+  {
+    term: "free energy principle",
+    definition:
+      "Framework in which living systems minimise a bound on surprise by updating predictions or by acting on the world.",
+  },
+  {
+    term: "generative model",
+    definition:
+      "Internal model that can produce predictions of sensory input from hidden causes.",
+  },
+  {
+    term: "gorilla experiment",
+    definition:
+      "Simons and Chabris study in which many viewers counting passes missed a person in a gorilla suit walking through the scene.",
+  },
+  {
+    term: "hemianopia",
+    definition:
+      "Loss of vision in half of the visual field, usually from damage to the visual pathway on one side.",
+  },
+  {
+    term: "hemispatial neglect",
+    definition:
+      "Attention disorder after brain injury, usually in the right parietal lobe, in which the side of space opposite the lesion is ignored.",
+  },
+  {
+    term: "iconic memory",
+    definition:
+      "Brief, high-capacity visual store that fades within about a second.",
+  },
+  {
+    term: "illusory conjunction",
+    definition:
+      "Incorrect combination of features from different objects, such as a red circle and green triangle swapped, when attention is limited.",
+  },
+  {
+    term: "inattentional blindness",
+    definition:
+      "Failure to notice an unexpected object in view when attention is absorbed by another task.",
+  },
+  {
+    term: "ipsilesional",
+    definition:
+      "On the same side as a brain lesion.",
+  },
+  {
+    term: "lateral geniculate nucleus",
+    definition:
+      "Thalamic relay that receives signals from the retina and sends them to the primary visual cortex.",
+  },
+  {
+    term: "line bisection",
+    definition:
+      "Test in which a person marks the midpoint of a line; neglect shifts marks toward the side of space that is attended.",
+  },
+  {
+    term: "mcgurk effect",
+    definition:
+      "Change in heard speech caused by seeing lip movements, such as hearing da when the audio is ba and the video is ga.",
+  },
+  {
+    term: "multisensory integration",
+    definition:
+      "Combining signals from different senses into one percept, weighted by reliability and timing.",
+  },
+  {
+    term: "neural synchrony",
+    definition:
+      "Coordinated timing of firing across neurons; proposed as one way to bind features of the same object.",
+  },
+  {
+    term: "neuron",
+    definition:
+      "Nerve cell that transmits electrical and chemical signals through the nervous system.",
+  },
+  {
+    term: "parietal lobe",
+    definition:
+      "Lobe at the top rear of each hemisphere, involved in spatial attention, body representation, touch and action.",
+  },
+  {
+    term: "perceptual load",
+    definition:
+      "Amount of processing capacity demanded by the current task; high load leaves less capacity for irrelevant stimuli.",
+  },
+  {
+    term: "phoneme",
+    definition:
+      "Smallest sound unit that distinguishes words in a language, such as the difference between b and p.",
+  },
+  {
+    term: "pop-out",
+    definition:
+      "Rapid detection of a target defined by a single distinctive feature among distractors, with little effect of set size.",
+  },
+  {
+    term: "prediction error",
+    definition:
+      "Difference between predicted sensory input and actual input; in predictive coding it is the signal sent upward for learning.",
+  },
+  {
+    term: "predictive coding",
+    definition:
+      "Theory that the cortex sends predictions downward and passes prediction errors upward, perceiving by correcting a generative model.",
+  },
+  {
+    term: "prefrontal cortex",
+    definition:
+      "Front part of the cerebral cortex involved in planning, working memory and cognitive control.",
+  },
+  {
+    term: "primary visual cortex",
+    definition:
+      "First cortical area to receive visual signals from the thalamus; also called V1 or striate cortex.",
+  },
+  {
+    term: "prior",
+    definition:
+      "Belief about the probability of a state before new evidence is taken into account.",
+  },
+  {
+    term: "proprioception",
+    definition:
+      "Sense of the position, movement and force of body parts, supplied by receptors in muscles, joints and skin.",
+  },
+  {
+    term: "receptive field",
+    definition:
+      "Region of sensory space that changes the firing of a particular neuron.",
+  },
+  {
+    term: "response time",
+    definition:
+      "Time from a stimulus to a response, a basic measure of processing speed and task difficulty.",
+  },
+  {
+    term: "retina",
+    definition:
+      "Light-sensitive layer at the back of the eye that turns light into nerve signals.",
+  },
+  {
+    term: "rubber hand illusion",
+    definition:
+      "Illusion in which synchronous touch on a visible fake hand and a hidden real hand makes the fake hand feel owned.",
+  },
+  {
+    term: "saccade",
+    definition:
+      "Quick jump of the eye between fixation points; vision is largely suppressed during the jump.",
+  },
+  {
+    term: "selective attention",
+    definition:
+      "Process of focusing on some stimuli or features while filtering out others.",
+  },
+  {
+    term: "somatosensory cortex",
+    definition:
+      "Cortical area that processes touch, pressure, temperature and body position.",
+  },
+  {
+    term: "spatial neglect",
+    definition:
+      "Another name for hemispatial neglect, a bias that leaves one side of space unattended after brain injury.",
+  },
+  {
+    term: "speech perception",
+    definition:
+      "Process of turning acoustic and visual speech signals into recognised sounds, words and meaning.",
+  },
+  {
+    term: "striate cortex",
+    definition:
+      "Primary visual cortex, named for the striped appearance of its layered tissue.",
+  },
+  {
+    term: "stroop effect",
+    definition:
+      "Slower colour naming when a colour word conflicts with the ink colour, showing interference from automatic reading.",
+  },
+  {
+    term: "superior colliculus",
+    definition:
+      "Midbrain structure that helps direct eye and head movements and supports a subcortical visual route.",
+  },
+  {
+    term: "superior temporal sulcus",
+    definition:
+      "Fold between temporal lobe gyri involved in processing speech, faces and multisensory signals.",
+  },
+  {
+    term: "top-down processing",
+    definition:
+      "Processing shaped by expectations, knowledge and predictions from higher levels rather than only by sensory input.",
+  },
+  {
+    term: "ventral stream",
+    definition:
+      "Visual pathway from the primary visual cortex toward the temporal lobe, associated with object and pattern recognition.",
+  },
+  {
+    term: "ventriloquism effect",
+    definition:
+      "Shift in the perceived location of a sound toward the seen source, showing visual capture of audition.",
+  },
+  {
+    term: "visual attention",
+    definition:
+      "Allocation of processing resources to part of the visual field or to a visual feature.",
+  },
+  {
+    term: "visual cortex",
+    definition:
+      "Areas at the back of the brain that process visual information, starting with the primary visual cortex and extending into higher areas.",
+  },
+  {
+    term: "visual search",
+    definition:
+      "Task of finding a target among distractors; search time and error measures reveal how attention selects items.",
+  },
+  {
+    term: "visual speech",
+    definition:
+      "Visible movements of the lips, jaw and tongue that carry speech information.",
+  },
+  {
+    term: "cognitive control",
+    definition:
+      "Processes that guide behaviour toward a goal, maintaining task rules and adjusting responses when conflict is detected.",
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
