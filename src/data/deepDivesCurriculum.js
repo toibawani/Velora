@@ -37,6 +37,15 @@ import { DEEP_KASHMIR_I } from './lessonKashmiriWoodenArchitecture';
 import { DEEP_KASHMIR_J } from './lessonKashmiriChakri';
 import { DEEP_KASHMIR_K } from './lessonKangri';
 import { DEEP_KASHMIR_L } from './lessonAmarnath';
+import { DEEP_COGNITIVE_A } from './lessonPredictiveCoding';
+import { DEEP_COGNITIVE_B } from './lessonChangeBlindness';
+import { DEEP_COGNITIVE_C } from './lessonInattentionalBlindness';
+import { DEEP_COGNITIVE_D } from './lessonRubberHand';
+import { DEEP_COGNITIVE_E } from './lessonMcGurkEffect';
+import { DEEP_COGNITIVE_F } from './lessonStroopEffect';
+import { DEEP_COGNITIVE_G } from './lessonBlindsight';
+import { DEEP_COGNITIVE_H } from './lessonSpatialNeglect';
+import { DEEP_COGNITIVE_I } from './lessonBindingProblem';
 
 export const DEEP_DIVES_CURRICULUM = {
   name: 'Deep Dives',
@@ -79,5 +88,14 @@ export const DEEP_DIVES_CURRICULUM = {
     DEEP_KASHMIR_J,
     DEEP_KASHMIR_K,
     DEEP_KASHMIR_L,
+    DEEP_COGNITIVE_A,
+    DEEP_COGNITIVE_B,
+    DEEP_COGNITIVE_C,
+    DEEP_COGNITIVE_D,
+    DEEP_COGNITIVE_E,
+    DEEP_COGNITIVE_F,
+    DEEP_COGNITIVE_G,
+    DEEP_COGNITIVE_H,
+    DEEP_COGNITIVE_I,
   ],
 };
