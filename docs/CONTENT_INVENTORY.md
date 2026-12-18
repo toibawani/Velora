@@ -17,17 +17,17 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 36 |
 | Disciplines | 68 |
 | Atlas topics | 1201 |
-| Topics that open a read | 274 (23%) |
-| Lessons | 239 (93 done to the bar) |
+| Topics that open a read | 283 (24%) |
+| Lessons | 248 (102 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
 | Written but below the bar | 150 |
-| Empty (no read) | 927 |
+| Empty (no read) | 918 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
-| Games | 4 + 3 brain games |
+| Games | 4 + 4 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 1437 / 1437 |
+| Inline glossary links, resolved / total | 1535 / 1535 |
 
 ## By field
 
@@ -47,7 +47,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Religion | 10 | 10 (10) | 0 (0) | 0 | 0 | 2094 | 2160 | 10 | 10 | 0 |
 | Sociology | 10 | 10 (10) | 0 (0) | 0 | 0 | 1852 | 1841 | 10 | 10 | 0 |
 | Advanced Physics & Theoretical Science | 25 | 25 (25) | 0 (0) | 0 | 0 | 1784 | 1750 | 25 | 25 | 0 |
-| Cognitive Science & Perception | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Cognitive Science & Perception | 25 | 9 (9) | 0 (0) | 0 | 16 | 1436 | 1426 | 9 | 9 | 0 |
 | Weird Biology & Unusual Life Forms | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Ancient Engineering & Forgotten Technologies | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Linguistic Mysteries & Unusual Languages | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
@@ -90,7 +90,6 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Mathematics / Applied Mathematics | 6 | 0 (0) | 0 (0) | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | Psychology / Social Psychology | 7 | 0 (0) | 0 (0) | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
 | Medicine / Public Health | 3 | 0 (0) | 0 (0) | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
-| Cognitive Science & Perception / Cognitive Science | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Weird Biology & Unusual Life Forms / Unusual Biology | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Linguistic Mysteries & Unusual Languages / Linguistics | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
@@ -131,6 +130,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | History / Early Modern History | 7 | 2 (0) | 5 (5) | 2 | 0 | 569 | 302 | 7 | 7 | 0 |
 | Political Science / Political Theory | 19 | 7 (4) | 0 (0) | 3 | 12 | 1394 | 1576 | 7 | 7 | 0 |
 | Geography / Physical Geography | 20 | 7 (0) | 0 (0) | 7 | 13 | 913 | 850 | 7 | 7 | 0 |
+| Cognitive Science & Perception / Cognitive Science | 25 | 9 (9) | 0 (0) | 0 | 16 | 1436 | 1426 | 9 | 9 | 0 |
 | Law / Law | 10 | 10 (10) | 0 (0) | 0 | 0 | 2321 | 2277 | 10 | 10 | 0 |
 | Religion / Religion | 10 | 10 (10) | 0 (0) | 0 | 0 | 2094 | 2160 | 10 | 10 | 0 |
 | Sociology / Sociology | 10 | 10 (10) | 0 (0) | 0 | 0 | 1852 | 1841 | 10 | 10 | 0 |
@@ -145,7 +145,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 274 rows.
+Every topic that opens a read, with its measured length. 283 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -174,6 +174,15 @@ Every topic that opens a read, with its measured length. 274 rows.
 | Advanced Physics & Theoretical Science / Theoretical Physics | The Unruh Effect | lesson | 1980 | 9 | 3 | 10 | 4 | done |
 | Advanced Physics & Theoretical Science / Theoretical Physics | The Wheeler-DeWitt Equation | lesson | 1750 | 8 | 3 | 8 | 5 | done |
 | Advanced Physics & Theoretical Science / Theoretical Physics | Vacuum Energy | lesson | 1587 | 7 | 3 | 15 | 2 | done |
+| Cognitive Science & Perception / Cognitive Science | Blindsight | lesson | 1385 | 7 | 3 | 8 | 1 | done |
+| Cognitive Science & Perception / Cognitive Science | Change Blindness | lesson | 1384 | 7 | 3 | 8 | 3 | done |
+| Cognitive Science & Perception / Cognitive Science | Inattentional Blindness | lesson | 1426 | 7 | 3 | 12 | 1 | done |
+| Cognitive Science & Perception / Cognitive Science | Predictive Coding in the Brain | lesson | 1580 | 8 | 3 | 13 | 1 | done |
+| Cognitive Science & Perception / Cognitive Science | Spatial Neglect | lesson | 1391 | 7 | 3 | 10 | 0 | done |
+| Cognitive Science & Perception / Cognitive Science | The Binding Problem | lesson | 1429 | 7 | 3 | 16 | 1 | done |
+| Cognitive Science & Perception / Cognitive Science | The McGurk Effect | lesson | 1436 | 7 | 3 | 12 | 1 | done |
+| Cognitive Science & Perception / Cognitive Science | The Rubber Hand Illusion | lesson | 1540 | 7 | 3 | 10 | 0 | done |
+| Cognitive Science & Perception / Cognitive Science | The Stroop Effect | lesson | 1357 | 7 | 3 | 9 | 0 | done |
 | Economics / Macroeconomics | Inflation | lesson | 3706 | 19 | 5 | 30 | 5 | done |
 | Economics / Microeconomics | Supply and demand | lesson | 2308 | 14 | 4 | 21 | 7 | done |
 | Geography / Physical Geography | Caves | lesson | 1230 | 8 | 3 | 4 | 1 | thin |
