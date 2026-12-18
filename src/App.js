@@ -43,6 +43,7 @@ const Me = lazy(() => import('./pages/Me'));
 const Progress = lazy(() => import('./pages/Progress'));
 const Notes = lazy(() => import('./pages/Notes'));
 const NextUp = lazy(() => import('./pages/NextUp'));
+const Shelf = lazy(() => import('./pages/Shelf'));
 const Settings = lazy(() => import('./pages/Settings'));
 const Account = lazy(() => import('./pages/Account'));
 const About = lazy(() => import('./pages/About'));
@@ -206,6 +207,7 @@ export default function App() {
                 <Route path="/me/progress" element={<Progress />} />
                 <Route path="/me/notes" element={<Notes />} />
                 <Route path="/me/next-up" element={<NextUp />} />
+                <Route path="/me/shelf" element={<Shelf />} />
                 <Route path="/me/settings" element={<Settings />} />
                 <Route path="/me/account" element={<Account />} />
                 <Route path="/me/about" element={<About />} />

@@ -5,6 +5,7 @@ import ListRow from '../components/ListRow';
 const ITEMS = [
   { to: '/me/progress', title: 'Progress', note: 'Time read, topics finished, and the last few sessions' },
   { to: '/me/notes', title: 'Notes and questions', note: 'What you wrote against a topic, and what you asked' },
+  { to: '/me/shelf', title: 'Things you can explain', note: 'Lessons you have explained in your own words' },
   { to: '/me/next-up', title: 'Next up', note: 'Things you noticed while reading and want to return to' },
   { to: '/me/settings', title: 'Settings', note: 'Theme, and the data kept on this device' },
   { to: '/me/account', title: 'Account', note: 'Your name, password, and signing out' },
