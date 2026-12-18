@@ -21,7 +21,7 @@ export const DEEP_COGNITIVE_M = {
         {
           heading: 'Lag one and the sparing effect',
           body:
-            'There is a striking exception. If T2 comes immediately after T1, with no item in between, accuracy is often good. This is called [[lag-1 sparing]]. The finding is important because it shows the blink is not a simple blind period. When the two targets arrive together, they can be processed as a pair. The blink appears when there is a small gap, around two to five items. The pattern suggests that the system opens a window for a target, and the window takes time to close and reopen. A second target that arrives inside the window can be missed, while one that arrives at the very start can enter with the first.',
+            'There is one exception. If T2 comes immediately after T1, with no item in between, accuracy is often good. This is called [[lag-1 sparing]]. The finding is important because it shows the blink is not a simple blind period. When the two targets arrive together, they can be processed as a pair. The blink appears when there is a small gap, around two to five items. The pattern suggests that the system opens a window for a target, and the window takes time to close and reopen. A second target that arrives inside the window can be missed, while one that arrives at the very start can enter with the first.',
         },
         {
           heading: 'What happens in the brain',

@@ -61,7 +61,7 @@ export const DEEP_ADVANCED_G = {
       sources: [
         { label: 'Wikipedia, "Quantum decoherence"', url: 'https://en.wikipedia.org/wiki/Quantum_decoherence' },
         { label: 'Stanford Encyclopedia of Philosophy, "The Role of Decoherence in Quantum Mechanics"', url: 'https://plato.stanford.edu/entries/qm-decoherence/' },
-        { label: 'Schlosshauer, "Decoherence, the measurement problem, and interpretations of quantum mechanics", Rev. Mod. Phys. 76 (2004)', url: 'https://doi.org/10.1103/RevModPhys.76.1267' },
+        { label: 'Schlosshauer, "Decoherence, the measurement problem, and interpretations of quantum mechanics", Rev. Mod. Phys. 76 (2005)', url: 'https://doi.org/10.1103/RevModPhys.76.1267' },
       ],
     },
   ],

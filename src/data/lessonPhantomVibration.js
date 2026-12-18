@@ -16,7 +16,7 @@ export const DEEP_COGNITIVE_K = {
         {
           heading: 'What people report',
           body:
-            'The reports are consistent. A person feels a brief vibration, a ring or a pulse from a phone that is not ringing. Some feel it when the phone is in a pocket, some when it is on a belt or in a bag. Surveys of medical staff and students have found rates from about 60 percent to over 80 percent in some samples. The experience is more common among people who carry a phone close to the body and who check it often. It is usually harmless. In rare cases the checking becomes frequent enough to disturb sleep or work, and then it is treated as a habit problem rather than a sensory disorder. The name is a description, not a diagnosis.',
+            'The reports are consistent. A person feels a brief vibration, a ring or a pulse from a phone that is not ringing. Some feel it when the phone is in a pocket, some when it is on a belt or in a bag. A 2010 survey of medical staff found that 68 percent reported phantom vibrations. A 2013 study of medical interns found that 78 percent reported them before a stressful training year. The experience is more common among people who carry a phone close to the body and who check it often. It is usually harmless. In rare cases the checking becomes frequent enough to disturb sleep or work, and then it is treated as a habit problem rather than a sensory disorder. The name is a description, not a diagnosis.',
         },
         {
           heading: 'The body as a noisy channel',
@@ -70,8 +70,8 @@ export const DEEP_COGNITIVE_K = {
         'Human-factors researchers, cognitive psychologists, product designers, audiologists and clinicians who study tinnitus and chronic symptoms.',
       sources: [
         { label: 'Wikipedia, "Phantom vibration syndrome"', url: 'https://en.wikipedia.org/wiki/Phantom_vibration_syndrome' },
-        { label: 'Lin et al., Phantom vibration syndrome among medical staff: a cross sectional study (BMJ, 2013)', url: 'https://doi.org/10.1136/bmj.f6972' },
-        { label: 'Wikipedia, "Detection theory"', url: 'https://en.wikipedia.org/wiki/Detection_theory' },
+        { label: 'Rothberg et al., Phantom vibration syndrome among medical staff: a cross sectional survey (BMJ, 2010)', url: 'https://doi.org/10.1136/bmj.c6914' },
+        { label: 'Lin et al., Prevalent hallucinations during medical internships: phantom vibration and ringing syndromes (PLOS One, 2013)', url: 'https://doi.org/10.1371/journal.pone.0065152' },
       ],
     },
   ],

@@ -78,7 +78,7 @@ const MULTIVERSE_THEORIES_MODULE = {
         { label: 'Linde, A. D., "Eternal chaotic inflation", Modern Physics Letters A 1, 81-85, 1986.', url: 'https://doi.org/10.1142/s0217732386000129' },
         { label: 'Susskind, L., The Cosmic Landscape: String Theory and the Illusion of Intelligent Design, Little, Brown, 2005.', url: 'https://openlibrary.org/search?q=The+Cosmic+Landscape+Susskind' },
         { label: 'Weinberg, S., "Anthropic bound on the cosmological constant", Physical Review Letters 59, 2607-2610, 1987.', url: 'https://doi.org/10.1103/physrevlett.59.2607' },
-        { label: 'Planck Collaboration, "Planck 2015 results. XIII. Constraints on inflation", Astronomy and Astrophysics 594, A13, 2016.', url: 'https://doi.org/10.1051/0004-6361/201629543' }
+        { label: 'Planck Collaboration, "Planck 2015 results. XX. Constraints on inflation", Astronomy and Astrophysics 594, A20, 2016.', url: 'https://doi.org/10.1051/0004-6361/201525898' }
       ],
     },
   ],

@@ -36,7 +36,7 @@ export const DEEP_COGNITIVE_R = {
         {
           heading: 'Cryptomnesia and plagiarism',
           body:
-            '[[Cryptomnesia]] is a striking case. A person produces an idea or a tune and believes it is new, when in fact it came from someone else. The content was stored, but the source was forgotten. The person is not lying. They have a memory of the idea without a memory of where it came from. Cryptomnesia is studied in creativity research and in legal cases about plagiarism. It is more likely when the original idea was read or heard some time ago and when the new context is different. The lesson is that originality depends on source memory. A good note-taking habit protects against the error, because the source is written down before it fades.',
+            '[[Cryptomnesia]] is a clear case. A person produces an idea or a tune and believes it is new, when in fact it came from someone else. The content was stored, but the source was forgotten. The person is not lying. They have a memory of the idea without a memory of where it came from. Cryptomnesia is studied in creativity research and in legal cases about plagiarism. It is more likely when the original idea was read or heard some time ago and when the new context is different. The lesson is that originality depends on source memory. A good note-taking habit protects against the error, because the source is written down before it fades.',
         },
         {
           heading: 'What makes source errors more likely',

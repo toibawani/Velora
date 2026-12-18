@@ -11,7 +11,7 @@ export const DEEP_COGNITIVE_Y = {
       minutes: 20,
       reviewed: false,
       story:
-        'Ask someone to rate how well they understand how a zipper works, on a scale from 1 to 7. Many people give a high rating. Then ask them to explain, step by step, how the teeth lock and release. The explanation often stalls. Ask them to rate their understanding again, and the rating drops. This pattern is the [[illusion of explanatory depth]], described by Leonid Rozenblit and Frank Keil in 2002. People feel they understand a familiar device or process in more detail than they really do. The illusion is specific to [[causal explanation]], the kind of knowledge that answers how or why something works. It is a striking case of how poorly people monitor their own understanding.',
+        'Ask someone to rate how well they understand how a zipper works, on a scale from 1 to 7. Many people give a high rating. Then ask them to explain, step by step, how the teeth lock and release. The explanation often stalls. Ask them to rate their understanding again, and the rating drops. This pattern is the [[illusion of explanatory depth]], described by Leonid Rozenblit and Frank Keil in 2002. People feel they understand a familiar device or process in more detail than they really do. The illusion is specific to [[causal explanation]], the kind of knowledge that answers how or why something works. It shows how poorly people monitor their own understanding.',
       sections: [
         {
           heading: 'The rating and explanation method',

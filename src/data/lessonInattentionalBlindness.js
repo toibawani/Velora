@@ -56,7 +56,7 @@ export const DEEP_COGNITIVE_C = {
       sources: [
         { label: 'Simons and Chabris, Gorillas in our midst (1999)', url: 'https://doi.org/10.1068/p281059' },
         { label: 'Wikipedia, "Inattentional blindness"', url: 'https://en.wikipedia.org/wiki/Inattentional_blindness' },
-        { label: 'Lavie, Perceptual load as a necessary condition for selective attention (1995)', url: 'https://doi.org/10.1037/0096-3445.124.4.1057' },
+        { label: 'Lavie, Perceptual load as a necessary condition for selective attention (1995)', url: 'https://doi.org/10.1037/0096-1523.21.3.451' },
       ],
     },
   ],

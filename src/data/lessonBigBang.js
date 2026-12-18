@@ -77,7 +77,7 @@ const BIG_BANG_MODULE = {
         { label: 'Dicke, R. H., Peebles, P. J. E., Roll, P. G. and Wilkinson, D. T., "Cosmic black-body radiation", Astrophysical Journal 142, 414-419, 1965.', url: 'https://doi.org/10.1086/148306' },
         { label: 'Penzias, A. A. and Wilson, R. W., "A measurement of excess antenna temperature at 4080 Mc/s", Astrophysical Journal 142, 419-421, 1965.', url: 'https://doi.org/10.1086/148307' },
         { label: 'Guth, A. H., "Inflationary universe: a possible solution to the horizon and flatness problems", Physical Review D 23, 347-356, 1981.', url: 'https://doi.org/10.1103/physrevd.23.347' },
-        { label: 'Planck Collaboration, "Planck 2018 results. VI. Cosmological parameters", Astronomy and Astrophysics 641, A6, 2020.', url: 'https://doi.org/10.1051/0004-6361/202039265' },
+        { label: 'Planck Collaboration, "Planck 2018 results. VI. Cosmological parameters", Astronomy and Astrophysics 641, A6, 2020.', url: 'https://doi.org/10.1051/0004-6361/201833910' },
         { label: 'Fields, B. D. et al., "Big-Bang nucleosynthesis after Planck", Journal of Cosmology and Astroparticle Physics 2020(03), 010, 2020.', url: 'https://doi.org/10.1088/1475-7516/2020/03/010' }
       ],
     },
