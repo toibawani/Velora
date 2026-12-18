@@ -47,8 +47,8 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Religion | 10 | 10 (10) | 0 (0) | 0 | 0 | 2094 | 2160 | 10 | 10 | 0 |
 | Sociology | 10 | 10 (10) | 0 (0) | 0 | 0 | 1852 | 1841 | 10 | 10 | 0 |
 | Advanced Physics & Theoretical Science | 25 | 25 (25) | 0 (0) | 0 | 0 | 1784 | 1750 | 25 | 25 | 0 |
-| Cognitive Science & Perception | 25 | 25 (25) | 0 (0) | 0 | 0 | 1323 | 1295 | 25 | 25 | 0 |
-| Weird Biology & Unusual Life Forms | 25 | 2 (2) | 0 (0) | 0 | 23 | 1321 | 1321 | 2 | 2 | 0 |
+| Cognitive Science & Perception | 25 | 25 (25) | 0 (0) | 0 | 0 | 1323 | 1291 | 25 | 25 | 0 |
+| Weird Biology & Unusual Life Forms | 25 | 2 (2) | 0 (0) | 0 | 23 | 1344 | 1367 | 2 | 2 | 0 |
 | Ancient Engineering & Forgotten Technologies | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Linguistic Mysteries & Unusual Languages | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Law, Crime & Forensic Science | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
@@ -119,7 +119,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Political Science / International Relations | 13 | 2 (1) | 0 (0) | 1 | 11 | 1428 | 1983 | 2 | 2 | 0 |
 | Literature / Literary Movements | 15 | 2 (1) | 0 (0) | 1 | 13 | 1231 | 1601 | 2 | 2 | 0 |
 | Literature / Literary Analysis | 13 | 2 (1) | 0 (0) | 1 | 11 | 1651 | 2074 | 2 | 2 | 0 |
-| Weird Biology & Unusual Life Forms / Unusual Biology | 25 | 2 (2) | 0 (0) | 0 | 23 | 1321 | 1321 | 2 | 2 | 0 |
+| Weird Biology & Unusual Life Forms / Unusual Biology | 25 | 2 (2) | 0 (0) | 0 | 23 | 1344 | 1367 | 2 | 2 | 0 |
 | Philosophy / Philosophical Traditions | 25 | 2 (0) | 1 (1) | 2 | 22 | 415 | 479 | 3 | 1 | 0 |
 | Political Science / Political Institutions | 10 | 3 (0) | 0 (0) | 3 | 7 | 881 | 900 | 3 | 3 | 0 |
 | Mathematics / Pure Mathematics | 9 | 3 (2) | 0 (0) | 1 | 6 | 1621 | 1632 | 3 | 3 | 0 |
@@ -139,7 +139,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Kashmiri Culture, Religion & History / Kashmir Studies | 12 | 12 (12) | 0 (0) | 0 | 0 | 1778 | 1756 | 12 | 12 | 0 |
 | Philosophy / Branches | 37 | 14 (0) | 10 (9) | 15 | 13 | 786 | 479 | 24 | 15 | 0 |
 | Advanced Physics & Theoretical Science / Theoretical Physics | 25 | 25 (25) | 0 (0) | 0 | 0 | 1784 | 1750 | 25 | 25 | 0 |
-| Cognitive Science & Perception / Cognitive Science | 25 | 25 (25) | 0 (0) | 0 | 0 | 1323 | 1295 | 25 | 25 | 0 |
+| Cognitive Science & Perception / Cognitive Science | 25 | 25 (25) | 0 (0) | 0 | 0 | 1323 | 1291 | 25 | 25 | 0 |
 | Science / Chemistry | 32 | 32 (1) | 0 (0) | 31 | 0 | 568 | 631 | 32 | 11 | 0 |
 | Science / Physics | 55 | 50 (6) | 1 (1) | 44 | 4 | 887 | 782 | 51 | 44 | 8 |
 
@@ -182,7 +182,7 @@ Every topic that opens a read, with its measured length. 301 rows.
 | Cognitive Science & Perception / Cognitive Science | Spatial Neglect | lesson | 1391 | 7 | 3 | 10 | 0 | done |
 | Cognitive Science & Perception / Cognitive Science | State-Dependent Memory | lesson | 1226 | 10 | 3 | 15 | 0 | done |
 | Cognitive Science & Perception / Cognitive Science | The Affective Forecasting Error | lesson | 1203 | 9 | 3 | 10 | 0 | done |
-| Cognitive Science & Perception / Cognitive Science | The Attentional Blink | lesson | 1257 | 10 | 3 | 11 | 3 | done |
+| Cognitive Science & Perception / Cognitive Science | The Attentional Blink | lesson | 1256 | 10 | 3 | 11 | 3 | done |
 | Cognitive Science & Perception / Cognitive Science | The Binding Problem | lesson | 1429 | 7 | 3 | 16 | 1 | done |
 | Cognitive Science & Perception / Cognitive Science | The Cocktail Party Effect | lesson | 1407 | 10 | 3 | 10 | 1 | done |
 | Cognitive Science & Perception / Cognitive Science | The Continuity Illusion | lesson | 1278 | 10 | 3 | 9 | 0 | done |
@@ -190,12 +190,12 @@ Every topic that opens a read, with its measured length. 301 rows.
 | Cognitive Science & Perception / Cognitive Science | The Endowment Effect | lesson | 1219 | 9 | 3 | 11 | 0 | done |
 | Cognitive Science & Perception / Cognitive Science | The False Consensus Effect | lesson | 1324 | 9 | 3 | 8 | 0 | done |
 | Cognitive Science & Perception / Cognitive Science | The Haptic Perception Problem | lesson | 1281 | 10 | 3 | 14 | 0 | done |
-| Cognitive Science & Perception / Cognitive Science | The Illusion of Explanatory Depth | lesson | 1295 | 9 | 3 | 8 | 1 | done |
+| Cognitive Science & Perception / Cognitive Science | The Illusion of Explanatory Depth | lesson | 1291 | 9 | 3 | 8 | 1 | done |
 | Cognitive Science & Perception / Cognitive Science | The McGurk Effect | lesson | 1436 | 7 | 3 | 12 | 1 | done |
 | Cognitive Science & Perception / Cognitive Science | The Memory Consolidation Process | lesson | 1219 | 10 | 3 | 15 | 1 | done |
-| Cognitive Science & Perception / Cognitive Science | The Peak-End Rule | lesson | 1212 | 9 | 3 | 8 | 1 | done |
-| Cognitive Science & Perception / Cognitive Science | The Phantom Vibration Phenomenon | lesson | 1255 | 10 | 3 | 9 | 0 | done |
-| Cognitive Science & Perception / Cognitive Science | The Positivity Effect | lesson | 1326 | 9 | 3 | 9 | 1 | done |
+| Cognitive Science & Perception / Cognitive Science | The Peak-End Rule | lesson | 1218 | 9 | 3 | 8 | 1 | done |
+| Cognitive Science & Perception / Cognitive Science | The Phantom Vibration Phenomenon | lesson | 1265 | 10 | 3 | 9 | 0 | done |
+| Cognitive Science & Perception / Cognitive Science | The Positivity Effect | lesson | 1324 | 9 | 3 | 9 | 1 | done |
 | Cognitive Science & Perception / Cognitive Science | The Rubber Hand Illusion | lesson | 1540 | 7 | 3 | 10 | 0 | done |
 | Cognitive Science & Perception / Cognitive Science | The Stroop Effect | lesson | 1357 | 7 | 3 | 9 | 0 | done |
 | Cognitive Science & Perception / Cognitive Science | The Tip-of-the-Tongue Phenomenon | lesson | 1200 | 10 | 3 | 8 | 0 | done |
@@ -448,7 +448,7 @@ Every topic that opens a read, with its measured length. 301 rows.
 | Sociology / Sociology | Surveillance and the panopticon | lesson | 2225 | 12 | 5 | 8 | 1 | done |
 | Sociology / Sociology | Trust | lesson | 1752 | 11 | 5 | 8 | 2 | done |
 | Sociology / Sociology | What Sociology Is | lesson | 1457 | 15 | 4 | 18 | 0 | done |
-| Weird Biology & Unusual Life Forms / Unusual Biology | Horizontal Gene Transfer | lesson | 1321 | 9 | 3 | 19 | 1 | done |
+| Weird Biology & Unusual Life Forms / Unusual Biology | Horizontal Gene Transfer | lesson | 1367 | 9 | 3 | 19 | 1 | done |
 | Weird Biology & Unusual Life Forms / Unusual Biology | The Immortal Lineages of Hydra | lesson | 1321 | 9 | 3 | 15 | 0 | done |
 
 ## Thinnest written topics
