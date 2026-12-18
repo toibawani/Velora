@@ -17,17 +17,17 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 36 |
 | Disciplines | 68 |
 | Atlas topics | 1201 |
-| Topics that open a read | 301 (25%) |
-| Lessons | 266 (120 done to the bar) |
+| Topics that open a read | 310 (26%) |
+| Lessons | 275 (129 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
 | Written but below the bar | 150 |
-| Empty (no read) | 900 |
+| Empty (no read) | 891 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 4 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 1735 / 1735 |
+| Inline glossary links, resolved / total | 1811 / 1811 |
 
 ## By field
 
@@ -48,7 +48,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Sociology | 10 | 10 (10) | 0 (0) | 0 | 0 | 1852 | 1841 | 10 | 10 | 0 |
 | Advanced Physics & Theoretical Science | 25 | 25 (25) | 0 (0) | 0 | 0 | 1784 | 1750 | 25 | 25 | 0 |
 | Cognitive Science & Perception | 25 | 25 (25) | 0 (0) | 0 | 0 | 1323 | 1291 | 25 | 25 | 0 |
-| Weird Biology & Unusual Life Forms | 25 | 2 (2) | 0 (0) | 0 | 23 | 1344 | 1367 | 2 | 2 | 0 |
+| Weird Biology & Unusual Life Forms | 25 | 11 (11) | 0 (0) | 0 | 14 | 1640 | 1611 | 11 | 11 | 0 |
 | Ancient Engineering & Forgotten Technologies | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Linguistic Mysteries & Unusual Languages | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Law, Crime & Forensic Science | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
@@ -119,7 +119,6 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Political Science / International Relations | 13 | 2 (1) | 0 (0) | 1 | 11 | 1428 | 1983 | 2 | 2 | 0 |
 | Literature / Literary Movements | 15 | 2 (1) | 0 (0) | 1 | 13 | 1231 | 1601 | 2 | 2 | 0 |
 | Literature / Literary Analysis | 13 | 2 (1) | 0 (0) | 1 | 11 | 1651 | 2074 | 2 | 2 | 0 |
-| Weird Biology & Unusual Life Forms / Unusual Biology | 25 | 2 (2) | 0 (0) | 0 | 23 | 1344 | 1367 | 2 | 2 | 0 |
 | Philosophy / Philosophical Traditions | 25 | 2 (0) | 1 (1) | 2 | 22 | 415 | 479 | 3 | 1 | 0 |
 | Political Science / Political Institutions | 10 | 3 (0) | 0 (0) | 3 | 7 | 881 | 900 | 3 | 3 | 0 |
 | Mathematics / Pure Mathematics | 9 | 3 (2) | 0 (0) | 1 | 6 | 1621 | 1632 | 3 | 3 | 0 |
@@ -135,6 +134,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Sociology / Sociology | 10 | 10 (10) | 0 (0) | 0 | 0 | 1852 | 1841 | 10 | 10 | 0 |
 | Science / Biology | 43 | 11 (2) | 0 (0) | 9 | 32 | 896 | 739 | 11 | 3 | 0 |
 | Science / Space Science | 23 | 11 (5) | 0 (0) | 6 | 12 | 1606 | 1277 | 11 | 11 | 0 |
+| Weird Biology & Unusual Life Forms / Unusual Biology | 25 | 11 (11) | 0 (0) | 0 | 14 | 1640 | 1611 | 11 | 11 | 0 |
 | Science / Computer Science | 19 | 1 (0) | 11 (8) | 4 | 7 | 446 | 389 | 12 | 9 | 0 |
 | Kashmiri Culture, Religion & History / Kashmir Studies | 12 | 12 (12) | 0 (0) | 0 | 0 | 1778 | 1756 | 12 | 12 | 0 |
 | Philosophy / Branches | 37 | 14 (0) | 10 (9) | 15 | 13 | 786 | 479 | 24 | 15 | 0 |
@@ -145,7 +145,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 301 rows.
+Every topic that opens a read, with its measured length. 310 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -448,8 +448,17 @@ Every topic that opens a read, with its measured length. 301 rows.
 | Sociology / Sociology | Surveillance and the panopticon | lesson | 2225 | 12 | 5 | 8 | 1 | done |
 | Sociology / Sociology | Trust | lesson | 1752 | 11 | 5 | 8 | 2 | done |
 | Sociology / Sociology | What Sociology Is | lesson | 1457 | 15 | 4 | 18 | 0 | done |
-| Weird Biology & Unusual Life Forms / Unusual Biology | Horizontal Gene Transfer | lesson | 1367 | 9 | 3 | 19 | 1 | done |
-| Weird Biology & Unusual Life Forms / Unusual Biology | The Immortal Lineages of Hydra | lesson | 1321 | 9 | 3 | 15 | 0 | done |
+| Weird Biology & Unusual Life Forms / Unusual Biology | Bacterial Quorum Sensing | lesson | 1678 | 10 | 3 | 8 | 5 | done |
+| Weird Biology & Unusual Life Forms / Unusual Biology | Horizontal Gene Transfer | lesson | 1552 | 10 | 3 | 19 | 1 | done |
+| Weird Biology & Unusual Life Forms / Unusual Biology | Kleptoplasty in Sea Slugs | lesson | 1831 | 10 | 3 | 8 | 2 | done |
+| Weird Biology & Unusual Life Forms / Unusual Biology | Parasitic Mind Manipulation | lesson | 1867 | 10 | 3 | 9 | 2 | done |
+| Weird Biology & Unusual Life Forms / Unusual Biology | The Biological Role of Circadian Clocks | lesson | 1569 | 10 | 4 | 9 | 3 | done |
+| Weird Biology & Unusual Life Forms / Unusual Biology | The Biology of Bdelloid Rotifers | lesson | 1660 | 10 | 4 | 9 | 2 | done |
+| Weird Biology & Unusual Life Forms / Unusual Biology | The Evolution of Bioluminescent Communication | lesson | 1555 | 9 | 3 | 8 | 3 | done |
+| Weird Biology & Unusual Life Forms / Unusual Biology | The Evolution of Eusociality | lesson | 1653 | 10 | 3 | 8 | 2 | done |
+| Weird Biology & Unusual Life Forms / Unusual Biology | The Immortal Lineages of Hydra | lesson | 1495 | 10 | 3 | 15 | 0 | done |
+| Weird Biology & Unusual Life Forms / Unusual Biology | The Origins of Multicellularity | lesson | 1568 | 10 | 4 | 8 | 2 | done |
+| Weird Biology & Unusual Life Forms / Unusual Biology | Zombie Ant Fungi | lesson | 1611 | 10 | 3 | 9 | 1 | done |
 
 ## Thinnest written topics
 
