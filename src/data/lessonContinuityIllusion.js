@@ -69,8 +69,8 @@ export const DEEP_COGNITIVE_L = {
       career:
         'Auditory scientists, audio engineers, speech and hearing researchers, codec designers and perceptual psychologists.',
       sources: [
-        { label: 'Wikipedia, "Continuity illusion"', url: 'https://en.wikipedia.org/wiki/Continuity_illusion' },
-        { label: 'Miller and Licklider, The intelligibility of interrupted speech (1950)', url: 'https://doi.org/10.1121/1.1907909' },
+        { label: 'Wikipedia, "Illusory continuity of tones"', url: 'https://en.wikipedia.org/wiki/Illusory_continuity_of_tones' },
+        { label: 'Miller and Licklider, The intelligibility of interrupted speech (1950)', url: 'https://doi.org/10.1121/1.1906584' },
         { label: 'Warren, Perceptual restoration of missing speech sounds (Science, 1970)', url: 'https://doi.org/10.1126/science.167.3917.392' },
       ],
     },

@@ -61,7 +61,7 @@ export const DEEP_ADVANCED_W = {
       sources: [
         { label: 'Wikipedia, "Entropic gravity" and emergent gravity background', url: 'https://en.wikipedia.org/wiki/Entropic_gravity' },
         { label: 'Van Raamsdonk, "Building up spacetime with quantum entanglement", Gen. Rel. Grav. 42 (2010)', url: 'https://doi.org/10.1007/s10714-010-1034-0' },
-        { label: 'Ryu and Takayanagi, "Holographic derivation of entanglement entropy from AdS/CFT", Phys. Rev. Lett. 96 (2006)', url: 'https://doi.org/10.1103/PhysRevLett.96.061602' },
+        { label: 'Ryu and Takayanagi, "Holographic derivation of entanglement entropy from AdS/CFT", Phys. Rev. Lett. 96 (2006)', url: 'https://doi.org/10.1103/PhysRevLett.96.181602' },
       ],
     },
   ],

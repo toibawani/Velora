@@ -16,7 +16,7 @@ export const DEEP_COGNITIVE_V = {
         {
           heading: 'The cold pressor experiment',
           body:
-            'The study used a [[cold pressor task]], in which a person holds a hand in cold water and rates discomfort. In the short trial, the water was held at about 14 degrees Celsius for 60 seconds. In the long trial, the hand stayed in for 90 seconds: the first 60 seconds at the same temperature, then 30 seconds while the water warmed to about 15 degrees Celsius. The last 30 seconds were still uncomfortable, but less so. Participants rated their discomfort continuously during each trial. Later, they were asked which trial they would rather repeat. Of 32 participants, 22 chose the longer trial, which is about 69 percent. The result is striking because the long trial was objectively more painful in total. The choice followed the memory, and the memory followed the peak and the end.',
+            'The study used a [[cold pressor task]], in which a person holds a hand in cold water and rates discomfort. In the short trial, the water was held at about 14 degrees Celsius for 60 seconds. In the long trial, the hand stayed in for 90 seconds: the first 60 seconds at the same temperature, then 30 seconds while the water warmed to about 15 degrees Celsius. The last 30 seconds were still uncomfortable, but less so. Participants rated their discomfort continuously during each trial. Later, they were asked which trial they would rather repeat. Of 32 participants, 22 chose the longer trial, which is about 69 percent. The result matters because the long trial was objectively more painful in total. The choice followed the memory, and the memory followed the peak and the end.',
         },
         {
           heading: 'Duration neglect in patients',
@@ -36,7 +36,7 @@ export const DEEP_COGNITIVE_V = {
         {
           heading: 'Boundary conditions and debate',
           body:
-            'Later research has refined the rule. A meta-analysis published in 2022 found broad support for peak-end weighting and little effect of duration, but it also found that a simple average of all moments predicted memories about as well. Some studies of everyday tasks find weak or patchy effects. The weight given to the peak and the end varies with the type of experience and with how the question is asked. For positive experiences, the end can matter a lot, which is why a good ending to a holiday or a meal shapes the memory. For negative experiences, the peak often dominates. The rule is therefore best used as a description of a common pattern, not as a universal formula.',
+            'Later research has refined the rule. A meta-analysis of 174 effect sizes by Alaybek and colleagues in 2022 found broad support for peak-end weighting and little effect of duration, but it also found that a simple average of all moments predicted memories about as well. Some studies of everyday tasks find weak or patchy effects. The weight given to the peak and the end varies with the type of experience and with how the question is asked. For positive experiences, the end can matter a lot, which is why a good ending to a holiday or a meal shapes the memory. For negative experiences, the peak often dominates. The rule is therefore best used as a description of a common pattern, not as a universal formula.',
         },
         {
           heading: 'Where it is used',

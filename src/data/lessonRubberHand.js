@@ -55,7 +55,7 @@ export const DEEP_COGNITIVE_D = {
         'Cognitive neuroscientists, rehabilitation researchers, clinical psychologists, virtual-reality designers and philosophers of self.',
       sources: [
         { label: 'Botvinick and Cohen, Rubber hands feel touch that eyes see (1998)', url: 'https://doi.org/10.1038/35784' },
-        { label: 'Ehrsson et al., That is my hand (2004)', url: 'https://doi.org/10.1126/science.1094285' },
+        { label: 'Ehrsson, Spence and Passingham, That’s my hand! Activity in premotor cortex reflects feeling of ownership of a limb (2004)', url: 'https://doi.org/10.1126/science.1097011' },
         { label: 'Wikipedia, "Rubber hand illusion"', url: 'https://en.wikipedia.org/wiki/Rubber_hand_illusion' },
       ],
     },

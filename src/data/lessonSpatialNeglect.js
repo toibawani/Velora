@@ -56,7 +56,7 @@ export const DEEP_COGNITIVE_H = {
       sources: [
         { label: 'Wikipedia, "Hemispatial neglect"', url: 'https://en.wikipedia.org/wiki/Hemispatial_neglect' },
         { label: 'Scholarpedia, "Hemispatial neglect"', url: 'http://www.scholarpedia.org/article/Hemispatial_neglect' },
-        { label: 'Halligan et al., Spatial cognition: evidence from visual neglect (2003)', url: 'https://doi.org/10.1016/S1364-6613(03)00023-8' },
+        { label: 'Halligan et al., Spatial cognition: evidence from visual neglect (2003)', url: 'https://doi.org/10.1016/S1364-6613(03)00032-9' },
       ],
     },
   ],

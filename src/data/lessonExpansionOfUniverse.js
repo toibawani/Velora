@@ -76,7 +76,7 @@ const EXPANSION_OF_UNIVERSE_MODULE = {
       sources: [
         { label: 'Lemaitre, G., "Un univers homogene de masse constante et de rayon croissant rendant compte de la vitesse radiale des nebuleuses extra-galactiques", Annales de la Societe Scientifique de Bruxelles 47A, 49-59, 1927.', url: 'https://ui.adsabs.harvard.edu/abs/1927ASSB...47...49L/abstract' },
         { label: 'Hubble, E., "A relation between distance and radial velocity among extra-galactic nebulae", Proceedings of the National Academy of Sciences 15, 168-173, 1929.', url: 'https://doi.org/10.1073/pnas.15.3.168' },
-        { label: 'Planck Collaboration, "Planck 2018 results. VI. Cosmological parameters", Astronomy and Astrophysics 641, A6, 2020.', url: 'https://doi.org/10.1051/0004-6361/202039265' },
+        { label: 'Planck Collaboration, "Planck 2018 results. VI. Cosmological parameters", Astronomy and Astrophysics 641, A6, 2020.', url: 'https://doi.org/10.1051/0004-6361/201833910' },
         { label: 'Riess, A. G. et al., "A comprehensive measurement of the local value of the Hubble constant with 1 km/s/Mpc uncertainty from the Hubble Space Telescope and the SH0ES Team", Astrophysical Journal Letters 934, L7, 2022.', url: 'https://doi.org/10.3847/2041-8213/ac5c5b' },
         { label: 'Davis, T. M. and Lineweaver, C. H., "Expanding confusion: common misconceptions of cosmological horizons and the superluminal expansion of the universe", Publications of the Astronomical Society of Australia 21, 97-109, 2004.', url: 'https://doi.org/10.1071/as03040' }
       ],

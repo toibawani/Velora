@@ -76,7 +76,7 @@ const DARK_ENERGY_MODULE = {
       sources: [
         { label: 'Riess, A. G. et al., "Observational evidence from supernovae for an accelerating universe and a cosmological constant", Astronomical Journal 116, 1009-1038, 1998.', url: 'https://doi.org/10.1086/300499' },
         { label: 'Perlmutter, S. et al., "Measurements of Omega and Lambda from 42 high-redshift supernovae", Astrophysical Journal 517, 565-586, 1999.', url: 'https://doi.org/10.1086/307221' },
-        { label: 'Planck Collaboration, "Planck 2018 results. VI. Cosmological parameters", Astronomy and Astrophysics 641, A6, 2020.', url: 'https://doi.org/10.1051/0004-6361/202039265' },
+        { label: 'Planck Collaboration, "Planck 2018 results. VI. Cosmological parameters", Astronomy and Astrophysics 641, A6, 2020.', url: 'https://doi.org/10.1051/0004-6361/201833910' },
         { label: 'Weinberg, S., "The cosmological constant problem", Reviews of Modern Physics 61, 1-23, 1989.', url: 'https://doi.org/10.1103/revmodphys.61.1' },
         { label: 'DESI Collaboration, "DESI 2024 VI: cosmological constraints from the measurements of baryon acoustic oscillations", arXiv:2404.03002, 2024.', url: 'https://arxiv.org/abs/2404.03002' }
       ],
