@@ -5217,6 +5217,361 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       "Rate at which members of a population die over a given period.",
   },
+  {
+    term: "kleptoplasty",
+    definition:
+      "Retention of functional chloroplasts from algal food inside animal cells.",
+  },
+  {
+    term: "chloroplast",
+    definition:
+      "Organelle in plants and algae that carries out photosynthesis.",
+  },
+  {
+    term: "photosynthesis",
+    definition:
+      "Process that uses light energy to turn carbon dioxide and water into sugars and oxygen.",
+  },
+  {
+    term: "sacoglossan",
+    definition:
+      "Group of sea slugs that feed by sucking the contents from algal cells.",
+  },
+  {
+    term: "plastid",
+    definition:
+      "Membrane-bound plant or algal organelle, including the chloroplast.",
+  },
+  {
+    term: "kleptoplast",
+    definition:
+      "Chloroplast taken from algal food and kept active inside an animal cell.",
+  },
+  {
+    term: "digestive diverticulum",
+    definition:
+      "Branched gland of the gut that absorbs food; in some sea slugs it houses stolen chloroplasts.",
+  },
+  {
+    term: "parasite",
+    definition:
+      "Organism that lives in or on another organism and takes resources from it.",
+  },
+  {
+    term: "host",
+    definition:
+      "Organism that provides food or shelter to a parasite or symbiont.",
+  },
+  {
+    term: "intermediate host",
+    definition:
+      "Host in which a parasite develops before it reaches the host where it reproduces sexually.",
+  },
+  {
+    term: "definitive host",
+    definition:
+      "Host in which a parasite reproduces sexually.",
+  },
+  {
+    term: "toxoplasma gondii",
+    definition:
+      "Single-celled parasite that reproduces in cats and can infect many mammals, including rodents and people.",
+  },
+  {
+    term: "host manipulation",
+    definition:
+      "Change in host behaviour caused by a parasite that raises the chance of transmission to the next host.",
+  },
+  {
+    term: "cytokine",
+    definition:
+      "Small signalling molecule released by immune cells that can affect the brain and behaviour.",
+  },
+  {
+    term: "neurotransmitter",
+    definition:
+      "Chemical released by nerve cells to carry signals to other cells.",
+  },
+  {
+    term: "sickness behaviour",
+    definition:
+      "Set of changes such as reduced activity and appetite that animals show during infection.",
+  },
+  {
+    term: "extended phenotype",
+    definition:
+      "Effects of a gene on the body and behaviour of another organism, such as a parasite altering its host.",
+  },
+  {
+    term: "ophiocordyceps unilateralis",
+    definition:
+      "Species complex of fungi that infect ants and make them bite vegetation before death.",
+  },
+  {
+    term: "entomopathogenic fungus",
+    definition:
+      "Fungus that infects and kills insects.",
+  },
+  {
+    term: "death grip",
+    definition:
+      "Locked jaw bite of an infected ant on a leaf vein that keeps the body attached after death.",
+  },
+  {
+    term: "fruiting body",
+    definition:
+      "Structure that produces and releases spores in a fungus.",
+  },
+  {
+    term: "mandible",
+    definition:
+      "Jaw in an insect or other arthropod.",
+  },
+  {
+    term: "atrophy",
+    definition:
+      "Wasting or shrinking of a tissue or muscle.",
+  },
+  {
+    term: "summiting",
+    definition:
+      "Climb of an infected insect to a high place before death, seen in some insect parasites.",
+  },
+  {
+    term: "spore",
+    definition:
+      "Reproductive cell released by fungi and some other organisms that can grow into a new individual.",
+  },
+  {
+    term: "bdelloid rotifer",
+    definition:
+      "Microscopic freshwater animal in the class Bdelloidea that reproduces without males and survives drying.",
+  },
+  {
+    term: "anhydrobiosis",
+    definition:
+      "State of suspended life entered when an organism loses almost all its water.",
+  },
+  {
+    term: "desiccation",
+    definition:
+      "Process of drying out.",
+  },
+  {
+    term: "parthenogenesis",
+    definition:
+      "Reproduction without fertilisation, in which offspring develop from unfertilised eggs.",
+  },
+  {
+    term: "gene conversion",
+    definition:
+      "Process in which one copy of a gene replaces another, often during DNA repair.",
+  },
+  {
+    term: "tetraploid",
+    definition:
+      "Having four sets of chromosomes per cell.",
+  },
+  {
+    term: "dna repair",
+    definition:
+      "Set of cell processes that detect and correct damage to DNA.",
+  },
+  {
+    term: "eusociality",
+    definition:
+      "Social system with cooperative care of young, overlapping generations and division of reproduction.",
+  },
+  {
+    term: "hamilton’s rule",
+    definition:
+      "Condition that altruism spreads when relatedness times benefit is greater than cost, written rB > C.",
+  },
+  {
+    term: "inclusive fitness",
+    definition:
+      "Total genetic success of an individual through its own offspring and through relatives it helps.",
+  },
+  {
+    term: "haplodiploidy",
+    definition:
+      "Sex determination in which fertilised eggs become diploid females and unfertilised eggs become haploid males.",
+  },
+  {
+    term: "kin selection",
+    definition:
+      "Natural selection that acts through the effect of a behaviour on the reproductive success of relatives.",
+  },
+  {
+    term: "relatedness",
+    definition:
+      "Measure of the chance that two individuals share a gene inherited from a common ancestor.",
+  },
+  {
+    term: "altruism",
+    definition:
+      "Behaviour that lowers the actor’s own reproduction while raising that of another individual.",
+  },
+  {
+    term: "multicellularity",
+    definition:
+      "Condition of being made of many cells that cooperate and often divide labour.",
+  },
+  {
+    term: "volvocine algae",
+    definition:
+      "Green algal group that includes unicellular Chlamydomonas and multicellular Volvox.",
+  },
+  {
+    term: "volvox",
+    definition:
+      "Genus of spherical multicellular green algae with separate body and reproductive cells.",
+  },
+  {
+    term: "chlamydomonas",
+    definition:
+      "Genus of single-celled green algae with two flagella, a close relative of Volvox.",
+  },
+  {
+    term: "germ line",
+    definition:
+      "Cell lineage that produces eggs or sperm and passes genes to the next generation.",
+  },
+  {
+    term: "somatic cell",
+    definition:
+      "Body cell that does not pass genes directly to offspring.",
+  },
+  {
+    term: "extracellular matrix",
+    definition:
+      "Network of proteins and sugars outside cells that gives tissue structure and supports adhesion.",
+  },
+  {
+    term: "surface-to-volume ratio",
+    definition:
+      "Surface area of an object divided by its volume, which falls as the object gets larger.",
+  },
+  {
+    term: "circadian rhythm",
+    definition:
+      "Biological cycle of about 24 hours that persists without external cues and can be reset.",
+  },
+  {
+    term: "circadian clock",
+    definition:
+      "Internal system that generates a circadian rhythm.",
+  },
+  {
+    term: "entrainment",
+    definition:
+      "Resetting of a circadian clock by an external cue such as light.",
+  },
+  {
+    term: "suprachiasmatic nucleus",
+    definition:
+      "Small region of the hypothalamus that acts as the master clock in mammals.",
+  },
+  {
+    term: "transcription-translation feedback loop",
+    definition:
+      "Cycle in which clock proteins switch off the genes that make them, producing a daily rhythm.",
+  },
+  {
+    term: "kaic",
+    definition:
+      "Protein that self-phosphorylates to form the core cycle of the cyanobacterial circadian clock.",
+  },
+  {
+    term: "temperature compensation",
+    definition:
+      "Property of a circadian clock that keeps its period stable across a range of temperatures.",
+  },
+  {
+    term: "free-running period",
+    definition:
+      "Natural period of a circadian rhythm when no external time cues are present.",
+  },
+  {
+    term: "zeitgeber",
+    definition:
+      "External cue, usually light, that resets a circadian clock.",
+  },
+  {
+    term: "bioluminescence",
+    definition:
+      "Production of light by a chemical reaction inside a living organism.",
+  },
+  {
+    term: "luciferin",
+    definition:
+      "Small molecule that reacts with oxygen to produce light in bioluminescence.",
+  },
+  {
+    term: "luciferase",
+    definition:
+      "Enzyme that speeds up the light-producing reaction between luciferin and oxygen.",
+  },
+  {
+    term: "counterillumination",
+    definition:
+      "Camouflage in which an animal makes light on its underside to match light from above and hide its silhouette.",
+  },
+  {
+    term: "burglar alarm",
+    definition:
+      "Defence in which a prey animal’s flash attracts a larger predator that attacks the prey’s attacker.",
+  },
+  {
+    term: "photophore",
+    definition:
+      "Light-producing organ in an animal.",
+  },
+  {
+    term: "chemiluminescence",
+    definition:
+      "Light produced by a chemical reaction without heat.",
+  },
+  {
+    term: "wavelength",
+    definition:
+      "Distance between two peaks of a wave, which sets the colour of light.",
+  },
+  {
+    term: "quorum sensing",
+    definition:
+      "Bacterial signalling that changes gene activity in response to cell density.",
+  },
+  {
+    term: "autoinducer",
+    definition:
+      "Small signalling molecule that bacteria release and detect in quorum sensing.",
+  },
+  {
+    term: "biofilm",
+    definition:
+      "Sticky community of bacteria attached to a surface and often enclosed in matrix.",
+  },
+  {
+    term: "virulence",
+    definition:
+      "Ability of a microbe to damage its host and cause disease.",
+  },
+  {
+    term: "acyl-homoserine lactone",
+    definition:
+      "Class of autoinducer molecule used by many Gram-negative bacteria.",
+  },
+  {
+    term: "two-component system",
+    definition:
+      "Pair of sensor and response proteins that pass a signal into a bacterial cell.",
+  },
+  {
+    term: "vibrio fischeri",
+    definition:
+      "Marine bacterium that glows and lives in squid light organs; its quorum sensing controls light.",
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */

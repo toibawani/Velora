@@ -64,6 +64,15 @@ import { DEEP_COGNITIVE_X } from './lessonFalseConsensus';
 import { DEEP_COGNITIVE_Y } from './lessonExplanatoryDepth';
 import { DEEP_BIOLOGY_A } from './lessonHorizontalGeneTransfer';
 import { DEEP_BIOLOGY_B } from './lessonHydraImmortality';
+import { DEEP_BIOLOGY_C } from './lessonKleptoplasty';
+import { DEEP_BIOLOGY_D } from './lessonParasiticManipulation';
+import { DEEP_BIOLOGY_E } from './lessonZombieAntFungi';
+import { DEEP_BIOLOGY_F } from './lessonBdelloidRotifers';
+import { DEEP_BIOLOGY_G } from './lessonEusociality';
+import { DEEP_BIOLOGY_H } from './lessonMulticellularity';
+import { DEEP_BIOLOGY_I } from './lessonCircadianClocks';
+import { DEEP_BIOLOGY_J } from './lessonBioluminescence';
+import { DEEP_BIOLOGY_K } from './lessonQuorumSensing';
 
 export const DEEP_DIVES_CURRICULUM = {
   name: 'Deep Dives',
@@ -133,5 +142,14 @@ export const DEEP_DIVES_CURRICULUM = {
     DEEP_COGNITIVE_Y,
     DEEP_BIOLOGY_A,
     DEEP_BIOLOGY_B,
+    DEEP_BIOLOGY_C,
+    DEEP_BIOLOGY_D,
+    DEEP_BIOLOGY_E,
+    DEEP_BIOLOGY_F,
+    DEEP_BIOLOGY_G,
+    DEEP_BIOLOGY_H,
+    DEEP_BIOLOGY_I,
+    DEEP_BIOLOGY_J,
+    DEEP_BIOLOGY_K,
   ],
 };
