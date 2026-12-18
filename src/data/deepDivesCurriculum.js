@@ -73,6 +73,15 @@ import { DEEP_BIOLOGY_H } from './lessonMulticellularity';
 import { DEEP_BIOLOGY_I } from './lessonCircadianClocks';
 import { DEEP_BIOLOGY_J } from './lessonBioluminescence';
 import { DEEP_BIOLOGY_K } from './lessonQuorumSensing';
+import { DEEP_BIOLOGY_L } from './lessonWoodWideWeb';
+import { DEEP_BIOLOGY_M } from './lessonAnimalNavigation';
+import { DEEP_BIOLOGY_N } from './lessonCryptobiosis';
+import { DEEP_BIOLOGY_O } from './lessonVenomEvolution';
+import { DEEP_BIOLOGY_P } from './lessonAxolotlRegeneration';
+import { DEEP_BIOLOGY_Q } from './lessonInsectImmunity';
+import { DEEP_BIOLOGY_R } from './lessonExtremeLongevity';
+import { DEEP_BIOLOGY_S } from './lessonParthenogenesis';
+import { DEEP_BIOLOGY_T } from './lessonBiologicalSex';
 
 export const DEEP_DIVES_CURRICULUM = {
   name: 'Deep Dives',
@@ -151,5 +160,14 @@ export const DEEP_DIVES_CURRICULUM = {
     DEEP_BIOLOGY_I,
     DEEP_BIOLOGY_J,
     DEEP_BIOLOGY_K,
+    DEEP_BIOLOGY_L,
+    DEEP_BIOLOGY_M,
+    DEEP_BIOLOGY_N,
+    DEEP_BIOLOGY_O,
+    DEEP_BIOLOGY_P,
+    DEEP_BIOLOGY_Q,
+    DEEP_BIOLOGY_R,
+    DEEP_BIOLOGY_S,
+    DEEP_BIOLOGY_T,
   ],
 };

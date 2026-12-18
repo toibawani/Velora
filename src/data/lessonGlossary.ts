@@ -5572,6 +5572,366 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       "Marine bacterium that glows and lives in squid light organs; its quorum sensing controls light.",
   },
+  {
+    term: "mycorrhiza",
+    definition:
+      "Partnership between a fungus and the roots of a plant.",
+  },
+  {
+    term: "mycorrhizal network",
+    definition:
+      "Shared fungal links that connect the roots of two or more plants.",
+  },
+  {
+    term: "hypha",
+    definition:
+      "Thread-like filament that forms the body of a fungus.",
+  },
+  {
+    term: "ectomycorrhizal",
+    definition:
+      "Type of mycorrhiza in which the fungus forms a sheath around root tips.",
+  },
+  {
+    term: "isotope labelling",
+    definition:
+      "Method that uses labelled forms of an element to trace where it moves.",
+  },
+  {
+    term: "wood-wide web",
+    definition:
+      "Popular name for a network of fungal hyphae linking the roots of neighbouring plants.",
+  },
+  {
+    term: "citation bias",
+    definition:
+      "Tendency for studies with positive results to be cited more often than studies with neutral or negative results.",
+  },
+  {
+    term: "compass",
+    definition:
+      "Internal sense that tells an animal which direction it is facing.",
+  },
+  {
+    term: "sun compass",
+    definition:
+      "Use of the sun’s position, corrected by an internal clock, to set a heading.",
+  },
+  {
+    term: "magnetic map",
+    definition:
+      "Use of Earth’s magnetic field strength and inclination to estimate position.",
+  },
+  {
+    term: "magnetoreception",
+    definition:
+      "Ability to detect Earth’s magnetic field.",
+  },
+  {
+    term: "magnetic inclination",
+    definition:
+      "Angle between Earth’s magnetic field lines and the horizontal, which varies with latitude.",
+  },
+  {
+    term: "path integration",
+    definition:
+      "Tracking of direction and distance travelled from a starting point to estimate a direct route home.",
+  },
+  {
+    term: "natal homing",
+    definition:
+      "Return of an animal to the place where it was born or hatched.",
+  },
+  {
+    term: "olfaction",
+    definition:
+      "Sense of smell.",
+  },
+  {
+    term: "cryptobiosis",
+    definition:
+      "Reversible state of suspended metabolism entered in response to harsh conditions.",
+  },
+  {
+    term: "tardigrade",
+    definition:
+      "Microscopic eight-legged animal, also called a water bear, many of which survive drying.",
+  },
+  {
+    term: "tun",
+    definition:
+      "Shrunken, dried state of a tardigrade or similar animal during cryptobiosis.",
+  },
+  {
+    term: "cryobiosis",
+    definition:
+      "Cryptobiosis triggered by freezing or extreme cold.",
+  },
+  {
+    term: "osmobiosis",
+    definition:
+      "Cryptobiosis triggered by high osmotic stress from salts or other solutes.",
+  },
+  {
+    term: "intrinsically disordered protein",
+    definition:
+      "Protein without a fixed three-dimensional shape that can protect cells during drying.",
+  },
+  {
+    term: "vitrification",
+    definition:
+      "Formation of a glass-like solid state that protects molecules when water is removed.",
+  },
+  {
+    term: "metabolism",
+    definition:
+      "Set of chemical reactions that sustain life.",
+  },
+  {
+    term: "venom",
+    definition:
+      "Mixture of toxins injected into another animal by a bite, sting or spine.",
+  },
+  {
+    term: "toxin",
+    definition:
+      "Molecule produced by an organism that harms another organism.",
+  },
+  {
+    term: "venom gland",
+    definition:
+      "Tissue that produces and stores venom.",
+  },
+  {
+    term: "convergent evolution",
+    definition:
+      "Independent evolution of similar traits in unrelated lineages.",
+  },
+  {
+    term: "gene recruitment",
+    definition:
+      "Process in which a gene is expressed in a new tissue or role.",
+  },
+  {
+    term: "gene duplication",
+    definition:
+      "Production of an extra copy of a gene, which can then take on a new function.",
+  },
+  {
+    term: "antivenom",
+    definition:
+      "Treatment containing antibodies that neutralise venom toxins.",
+  },
+  {
+    term: "ld50",
+    definition:
+      "Dose of a substance that kills half of a test group under stated conditions.",
+  },
+  {
+    term: "axolotl",
+    definition:
+      "Aquatic salamander from Mexico that keeps larval features as an adult and regenerates limbs.",
+  },
+  {
+    term: "blastema",
+    definition:
+      "Mound of dividing cells that forms at a wound and rebuilds a missing body part.",
+  },
+  {
+    term: "dedifferentiation",
+    definition:
+      "Process in which a specialised cell loses some features and returns to a less specialised state.",
+  },
+  {
+    term: "neoteny",
+    definition:
+      "Keeping juvenile features into the adult stage, as in the axolotl.",
+  },
+  {
+    term: "wound epidermis",
+    definition:
+      "Layer of skin cells that covers a wound and signals for regeneration.",
+  },
+  {
+    term: "apical epithelial cap",
+    definition:
+      "Thickened signalling centre at the tip of a regenerating limb.",
+  },
+  {
+    term: "macrophage",
+    definition:
+      "Immune cell that engulfs debris and microbes and helps shape tissue repair.",
+  },
+  {
+    term: "positional memory",
+    definition:
+      "Ability of cells to remember where they were in the body and rebuild the right structure.",
+  },
+  {
+    term: "innate immunity",
+    definition:
+      "Fast defence based on inherited receptors that recognise common features of microbes.",
+  },
+  {
+    term: "adaptive immunity",
+    definition:
+      "Slower defence with antibodies or receptors specific to a pathogen and immune memory.",
+  },
+  {
+    term: "haemocyte",
+    definition:
+      "Immune blood cell of an insect or other invertebrate.",
+  },
+  {
+    term: "antimicrobial peptide",
+    definition:
+      "Short protein that kills or stops the growth of microbes.",
+  },
+  {
+    term: "fat body",
+    definition:
+      "Insect organ that stores nutrients and produces antimicrobial peptides.",
+  },
+  {
+    term: "encapsulation",
+    definition:
+      "Surrounding of a large parasite or particle by immune cells to wall it off.",
+  },
+  {
+    term: "melanisation",
+    definition:
+      "Darkening reaction that produces pigment and toxic molecules around a wound or invader.",
+  },
+  {
+    term: "immune priming",
+    definition:
+      "Increase in resistance after earlier exposure to a pathogen, seen in insects and other invertebrates.",
+  },
+  {
+    term: "toll receptor",
+    definition:
+      "Cell-surface receptor that detects microbes and activates innate immune signalling.",
+  },
+  {
+    term: "pathogen",
+    definition:
+      "Organism or virus that causes disease.",
+  },
+  {
+    term: "longevity",
+    definition:
+      "Length of an organism’s life.",
+  },
+  {
+    term: "extrinsic mortality",
+    definition:
+      "Death from external causes such as predation or accident rather than aging.",
+  },
+  {
+    term: "peto’s paradox",
+    definition:
+      "Observation that cancer risk does not scale in proportion to body size and cell number.",
+  },
+  {
+    term: "tumour suppressor",
+    definition:
+      "Gene or protein that stops cells from dividing out of control.",
+  },
+  {
+    term: "greenland shark",
+    definition:
+      "Large, slow-growing cold-water shark estimated to live for centuries.",
+  },
+  {
+    term: "bowhead whale",
+    definition:
+      "Long-lived Arctic whale with genome changes linked to DNA repair and cell cycle control.",
+  },
+  {
+    term: "naked mole rat",
+    definition:
+      "Eusocial burrowing rodent that lives for decades and shows delayed aging.",
+  },
+  {
+    term: "facultative parthenogenesis",
+    definition:
+      "Ability to reproduce both sexually and by parthenogenesis.",
+  },
+  {
+    term: "obligate parthenogenesis",
+    definition:
+      "Reproduction only by parthenogenesis, without fertilisation.",
+  },
+  {
+    term: "apomixis",
+    definition:
+      "Parthenogenesis in which eggs form without meiosis, producing clones.",
+  },
+  {
+    term: "automixis",
+    definition:
+      "Parthenogenesis in which meiosis occurs and the egg later restores a full chromosome set.",
+  },
+  {
+    term: "heterozygosity",
+    definition:
+      "Condition of having two different versions of a gene or chromosome region.",
+  },
+  {
+    term: "muller’s ratchet",
+    definition:
+      "Gradual build-up of harmful mutations in a lineage without recombination.",
+  },
+  {
+    term: "hybridisation",
+    definition:
+      "Mating or fusion between individuals of different species or populations.",
+  },
+  {
+    term: "anisogamy",
+    definition:
+      "Sexual system with gametes of two different sizes, eggs and sperm.",
+  },
+  {
+    term: "isogamy",
+    definition:
+      "Sexual system with gametes of similar size.",
+  },
+  {
+    term: "sex determination",
+    definition:
+      "Process that sets whether an individual develops as male, female or both.",
+  },
+  {
+    term: "sex chromosome",
+    definition:
+      "Chromosome that carries the gene or genes that determine sex.",
+  },
+  {
+    term: "sry",
+    definition:
+      "Gene on the mammalian Y chromosome that triggers development of the testes.",
+  },
+  {
+    term: "fisher’s principle",
+    definition:
+      "Evolutionary argument that selection favours equal parental investment in sons and daughters.",
+  },
+  {
+    term: "parental investment",
+    definition:
+      "Any expenditure by a parent that improves the survival of offspring at a cost to other offspring.",
+  },
+  {
+    term: "sex ratio",
+    definition:
+      "Proportion of males and females in a population or brood.",
+  },
+  {
+    term: "meiosis",
+    definition:
+      "Cell division that halves the chromosome number and produces gametes.",
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
