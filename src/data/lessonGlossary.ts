@@ -4782,6 +4782,231 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       "Processes that guide behaviour toward a goal, maintaining task rules and adjusting responses when conflict is detected.",
   },
+  {
+    term: "cocktail party effect",
+    definition:
+      "Ability to follow one conversation among many, and to notice some ignored information such as one’s own name.",
+  },
+  {
+    term: "dichotic listening",
+    definition:
+      "Task that sends a different sound stream to each ear and asks the listener to report one stream.",
+  },
+  {
+    term: "shadowing",
+    definition:
+      "Repeating aloud one speech stream as it arrives, used to measure selective listening.",
+  },
+  {
+    term: "unattended channel",
+    definition:
+      "The sound stream a listener is told to ignore in a selective listening task.",
+  },
+  {
+    term: "auditory scene analysis",
+    definition:
+      "Processes that group sound into separate sources and streams, studied by Albert Bregman.",
+  },
+  {
+    term: "phantom vibration syndrome",
+    definition:
+      "Feeling a phone vibrate or ring when it did not, common among frequent phone users.",
+  },
+  {
+    term: "signal detection theory",
+    definition:
+      "Framework that separates sensitivity to a signal from the decision criterion used to report it.",
+  },
+  {
+    term: "interoception",
+    definition:
+      "Sense of the internal state of the body, including heartbeat, breathing and gut feelings.",
+  },
+  {
+    term: "mechanoreceptor",
+    definition:
+      "Sensory cell that responds to mechanical deformation, such as pressure, stretch or vibration.",
+  },
+  {
+    term: "continuity illusion",
+    definition:
+      "Hearing a sound as continuous when a gap is filled by another sound, such as a cough or noise.",
+  },
+  {
+    term: "phonemic restoration",
+    definition:
+      "Hearing a missing speech sound as present when noise replaces it, based on context.",
+  },
+  {
+    term: "attentional blink",
+    definition:
+      "Brief drop in awareness of a second target when it follows a first target within about 200 to 500 milliseconds.",
+  },
+  {
+    term: "rapid serial visual presentation",
+    definition:
+      "Method that shows items in one place at a fast fixed rate, used to test temporal attention.",
+  },
+  {
+    term: "lag-1 sparing",
+    definition:
+      "Good detection of a second target that comes immediately after the first, before the blink begins.",
+  },
+  {
+    term: "event-related potential",
+    definition:
+      "Electrical brain response averaged over many trials and time-locked to a stimulus or response.",
+  },
+  {
+    term: "haptic perception",
+    definition:
+      "Perception through touch, including skin senses and the sense of hand position and movement.",
+  },
+  {
+    term: "tactile",
+    definition:
+      "Relating to the sense of touch on the skin.",
+  },
+  {
+    term: "two-point threshold",
+    definition:
+      "Smallest distance at which two touches on the skin are felt as two points rather than one.",
+  },
+  {
+    term: "active touch",
+    definition:
+      "Exploring an object with movement, such as feeling its shape, rather than receiving passive contact.",
+  },
+  {
+    term: "memory consolidation",
+    definition:
+      "Process that stabilises a new memory after learning, making it less fragile over time.",
+  },
+  {
+    term: "long-term potentiation",
+    definition:
+      "Lasting increase in the strength of a synapse after repeated activity, a leading model of learning in the brain.",
+  },
+  {
+    term: "episodic memory",
+    definition:
+      "Memory for specific events tied to a time and place.",
+  },
+  {
+    term: "declarative memory",
+    definition:
+      "Memory for facts and events that can be stated in words, also called explicit memory.",
+  },
+  {
+    term: "procedural memory",
+    definition:
+      "Memory for skills and habits, expressed in action rather than in words.",
+  },
+  {
+    term: "reconsolidation",
+    definition:
+      "Return of a stored memory to a temporary unstable state when it is recalled, after which it must be stabilised again.",
+  },
+  {
+    term: "state-dependent memory",
+    definition:
+      "Better recall of information when the body or mood state at test matches the state at learning.",
+  },
+  {
+    term: "encoding specificity",
+    definition:
+      "Principle that recall is best when the cues at test match the way the item was encoded.",
+  },
+  {
+    term: "encoding",
+    definition:
+      "Process of turning an experience into a memory trace.",
+  },
+  {
+    term: "retrieval",
+    definition:
+      "Process of bringing a stored memory back into use.",
+  },
+  {
+    term: "context-dependent memory",
+    definition:
+      "Better recall when the physical setting at test matches the setting at learning.",
+  },
+  {
+    term: "mood-congruent memory",
+    definition:
+      "Tendency to recall information that matches the current mood.",
+  },
+  {
+    term: "tip-of-the-tongue phenomenon",
+    definition:
+      "Feeling that a known word is on the verge of recall while being unable to produce it.",
+  },
+  {
+    term: "feeling of knowing",
+    definition:
+      "Judgement that one knows something even before or without recalling it.",
+  },
+  {
+    term: "lexical access",
+    definition:
+      "Process of finding a stored word and its meaning from memory.",
+  },
+  {
+    term: "phonological",
+    definition:
+      "Relating to the sound structure of language, including syllables and speech sounds.",
+  },
+  {
+    term: "metacognition",
+    definition:
+      "Knowledge and monitoring of one’s own thinking and memory.",
+  },
+  {
+    term: "source monitoring",
+    definition:
+      "Process of judging where a memory came from, such as who said it or where it happened.",
+  },
+  {
+    term: "reality monitoring",
+    definition:
+      "Judging whether a memory came from a real event or from imagination or a dream.",
+  },
+  {
+    term: "misattribution",
+    definition:
+      "Assigning a memory to the wrong source, time or person while the content stays the same.",
+  },
+  {
+    term: "false memory",
+    definition:
+      "Memory for an event that did not happen, or that differs from what happened.",
+  },
+  {
+    term: "cryptomnesia",
+    definition:
+      "Presenting someone else’s idea or work as one’s own because the source was forgotten.",
+  },
+  {
+    term: "somatosensory",
+    definition:
+      "Relating to the sense of touch, pressure, temperature and body position, and to the cortex that receives these signals.",
+  },
+  {
+    term: "rubber hand",
+    definition:
+      "Illusion in which a visible fake hand feels like one’s own when it is stroked in time with the hidden real hand.",
+  },
+  {
+    term: "sleep",
+    definition:
+      "Natural state of rest with reduced awareness, important for memory consolidation and for restoring attention.",
+  },
+  {
+    term: "recognition",
+    definition:
+      "Memory task in which the person decides whether an item was seen or learned before, rather than producing it from scratch.",
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */

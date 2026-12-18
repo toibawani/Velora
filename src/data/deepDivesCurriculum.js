@@ -46,6 +46,15 @@ import { DEEP_COGNITIVE_F } from './lessonStroopEffect';
 import { DEEP_COGNITIVE_G } from './lessonBlindsight';
 import { DEEP_COGNITIVE_H } from './lessonSpatialNeglect';
 import { DEEP_COGNITIVE_I } from './lessonBindingProblem';
+import { DEEP_COGNITIVE_J } from './lessonCocktailPartyEffect';
+import { DEEP_COGNITIVE_K } from './lessonPhantomVibration';
+import { DEEP_COGNITIVE_L } from './lessonContinuityIllusion';
+import { DEEP_COGNITIVE_M } from './lessonAttentionalBlink';
+import { DEEP_COGNITIVE_N } from './lessonHapticPerception';
+import { DEEP_COGNITIVE_O } from './lessonMemoryConsolidation';
+import { DEEP_COGNITIVE_P } from './lessonStateDependentMemory';
+import { DEEP_COGNITIVE_Q } from './lessonTipOfTheTongue';
+import { DEEP_COGNITIVE_R } from './lessonSourceMonitoring';
 
 export const DEEP_DIVES_CURRICULUM = {
   name: 'Deep Dives',
@@ -97,5 +106,14 @@ export const DEEP_DIVES_CURRICULUM = {
     DEEP_COGNITIVE_G,
     DEEP_COGNITIVE_H,
     DEEP_COGNITIVE_I,
+    DEEP_COGNITIVE_J,
+    DEEP_COGNITIVE_K,
+    DEEP_COGNITIVE_L,
+    DEEP_COGNITIVE_M,
+    DEEP_COGNITIVE_N,
+    DEEP_COGNITIVE_O,
+    DEEP_COGNITIVE_P,
+    DEEP_COGNITIVE_Q,
+    DEEP_COGNITIVE_R,
   ],
 };
