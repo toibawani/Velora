@@ -55,6 +55,15 @@ import { DEEP_COGNITIVE_O } from './lessonMemoryConsolidation';
 import { DEEP_COGNITIVE_P } from './lessonStateDependentMemory';
 import { DEEP_COGNITIVE_Q } from './lessonTipOfTheTongue';
 import { DEEP_COGNITIVE_R } from './lessonSourceMonitoring';
+import { DEEP_COGNITIVE_S } from './lessonPositivityEffect';
+import { DEEP_COGNITIVE_T } from './lessonDoorwayEffect';
+import { DEEP_COGNITIVE_U } from './lessonEndowmentEffect';
+import { DEEP_COGNITIVE_V } from './lessonPeakEndRule';
+import { DEEP_COGNITIVE_W } from './lessonAffectiveForecasting';
+import { DEEP_COGNITIVE_X } from './lessonFalseConsensus';
+import { DEEP_COGNITIVE_Y } from './lessonExplanatoryDepth';
+import { DEEP_BIOLOGY_A } from './lessonHorizontalGeneTransfer';
+import { DEEP_BIOLOGY_B } from './lessonHydraImmortality';
 
 export const DEEP_DIVES_CURRICULUM = {
   name: 'Deep Dives',
@@ -115,5 +124,14 @@ export const DEEP_DIVES_CURRICULUM = {
     DEEP_COGNITIVE_P,
     DEEP_COGNITIVE_Q,
     DEEP_COGNITIVE_R,
+    DEEP_COGNITIVE_S,
+    DEEP_COGNITIVE_T,
+    DEEP_COGNITIVE_U,
+    DEEP_COGNITIVE_V,
+    DEEP_COGNITIVE_W,
+    DEEP_COGNITIVE_X,
+    DEEP_COGNITIVE_Y,
+    DEEP_BIOLOGY_A,
+    DEEP_BIOLOGY_B,
   ],
 };
