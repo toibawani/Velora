@@ -5007,6 +5007,216 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       "Memory task in which the person decides whether an item was seen or learned before, rather than producing it from scratch.",
   },
+  {
+    term: "positivity effect",
+    definition:
+      "Age-related shift toward attending to and remembering more positive than negative information.",
+  },
+  {
+    term: "socioemotional selectivity theory",
+    definition:
+      "Theory that perceived time horizons shape goals, so people who feel time is limited focus on emotional meaning.",
+  },
+  {
+    term: "negativity bias",
+    definition:
+      "Tendency for negative information to grab attention and be remembered more strongly than positive information.",
+  },
+  {
+    term: "emotion regulation",
+    definition:
+      "Processes by which people influence which emotions they have, when they have them and how they express them.",
+  },
+  {
+    term: "doorway effect",
+    definition:
+      "Finding that memory for information from a room can be worse after passing through a doorway into a new room.",
+  },
+  {
+    term: "event boundary",
+    definition:
+      "Point where one event ends and another begins, often marked by a change of place, action or goal.",
+  },
+  {
+    term: "situation model",
+    definition:
+      "Mental model of the current event, including the place, the people and what is happening.",
+  },
+  {
+    term: "willingness to pay",
+    definition:
+      "Highest price a buyer will offer for a good.",
+  },
+  {
+    term: "willingness to accept",
+    definition:
+      "Lowest price an owner will accept to give up a good.",
+  },
+  {
+    term: "peak-end rule",
+    definition:
+      "Tendency to judge an experience mainly by its most intense moment and by how it ended.",
+  },
+  {
+    term: "duration neglect",
+    definition:
+      "Tendency for the length of an experience to carry little weight in later judgements of it.",
+  },
+  {
+    term: "cold pressor task",
+    definition:
+      "Procedure in which a person holds a hand in cold water while rating discomfort, used to study pain and memory.",
+  },
+  {
+    term: "affective forecasting",
+    definition:
+      "Predictions people make about their future emotional reactions to events.",
+  },
+  {
+    term: "impact bias",
+    definition:
+      "Tendency to overestimate the intensity and duration of future emotional reactions.",
+  },
+  {
+    term: "immune neglect",
+    definition:
+      "Failure to anticipate how quickly psychological coping will soften a negative emotional reaction.",
+  },
+  {
+    term: "focalism",
+    definition:
+      "Tendency to focus on one future event and underestimate how much other events will affect thoughts and feelings.",
+  },
+  {
+    term: "false consensus effect",
+    definition:
+      "Tendency to overestimate how many other people share one’s own beliefs, choices or behaviour.",
+  },
+  {
+    term: "social projection",
+    definition:
+      "Using one’s own response as a starting point when estimating what other people would do or think.",
+  },
+  {
+    term: "false uniqueness effect",
+    definition:
+      "Tendency to underestimate how many other people share a desirable trait or ability.",
+  },
+  {
+    term: "pluralistic ignorance",
+    definition:
+      "Situation in which people privately doubt a norm but believe most others accept it.",
+  },
+  {
+    term: "illusion of explanatory depth",
+    definition:
+      "Tendency to feel one understands how something works in more detail than one can actually explain.",
+  },
+  {
+    term: "causal explanation",
+    definition:
+      "Account of how or why something happens, often given as a chain of mechanisms.",
+  },
+  {
+    term: "calibration",
+    definition:
+      "Match between a person’s confidence in a judgement and how accurate that judgement is.",
+  },
+  {
+    term: "horizontal gene transfer",
+    definition:
+      "Sharing of genetic material between organisms that are not in a parent-offspring relationship.",
+  },
+  {
+    term: "vertical gene transfer",
+    definition:
+      "Passing of genes from parent to offspring, the main route of inheritance.",
+  },
+  {
+    term: "transformation",
+    definition:
+      "Uptake of free DNA from the environment by a competent cell.",
+  },
+  {
+    term: "transduction",
+    definition:
+      "Transfer of DNA from one cell to another by a virus, such as a bacteriophage.",
+  },
+  {
+    term: "conjugation",
+    definition:
+      "Transfer of DNA between cells through direct contact, often using a pilus.",
+  },
+  {
+    term: "plasmid",
+    definition:
+      "Small circle of DNA that can replicate on its own inside a cell and often carries accessory genes.",
+  },
+  {
+    term: "mobile genetic element",
+    definition:
+      "Segment of DNA that can move between positions in a genome or between cells.",
+  },
+  {
+    term: "antibiotic resistance",
+    definition:
+      "Ability of a microbe to survive and grow in the presence of an antibiotic that would normally stop it.",
+  },
+  {
+    term: "prokaryote",
+    definition:
+      "Single-celled organism without a nucleus, including bacteria and archaea.",
+  },
+  {
+    term: "eukaryote",
+    definition:
+      "Organism whose cells have a nucleus and other membrane-bound compartments, including animals, plants and fungi.",
+  },
+  {
+    term: "archaea",
+    definition:
+      "Group of single-celled organisms without a nucleus that form a domain of life distinct from bacteria.",
+  },
+  {
+    term: "hydra",
+    definition:
+      "Genus of small freshwater cnidarian polyps with a tubular body and tentacles around the mouth.",
+  },
+  {
+    term: "senescence",
+    definition:
+      "Age-related decline in function, shown by rising mortality and falling fertility after maturity.",
+  },
+  {
+    term: "negligible senescence",
+    definition:
+      "Condition in which an animal shows no measurable rise in mortality or fall in fertility with age.",
+  },
+  {
+    term: "stem cell",
+    definition:
+      "Cell that can divide and produce more of itself or develop into specialised cell types.",
+  },
+  {
+    term: "cnidarian",
+    definition:
+      "Member of the animal group that includes jellyfish, corals, sea anemones and hydra.",
+  },
+  {
+    term: "budding",
+    definition:
+      "Asexual reproduction in which a small copy grows from the body of the parent and separates.",
+  },
+  {
+    term: "regeneration",
+    definition:
+      "Regrowth of lost or damaged body parts, or of a whole body from a fragment.",
+  },
+  {
+    term: "mortality rate",
+    definition:
+      "Rate at which members of a population die over a given period.",
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
