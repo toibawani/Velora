@@ -3,6 +3,7 @@ import PageHeader from '../components/PageHeader';
 import ListRow from '../components/ListRow';
 import { CLASSIC_GAMES } from '../screens/Games';
 import { PHYSICS_SIMULATIONS } from '../components/PhysicsSimulations';
+import { BRAIN_GAMES } from '../components/BrainGames';
 
 export default function Practice() {
   return (
@@ -30,7 +31,7 @@ export default function Practice() {
               to="/practice/games/brain"
               title="Brain games"
               note="Connect the concept, true or myth, and explain it back in thirty seconds"
-              meta="3 rounds"
+              meta={`${BRAIN_GAMES.length} rounds`}
             />
           </li>
         </ul>

@@ -30,7 +30,7 @@ export default function GamePage() {
     return (
       <div className="ui-page ui-full">
         <PageHeader trail={[{ label: 'Practice', to: '/practice' }, { label: simulation.label }]} title={simulation.label} />
-        <PhysicsSimulations onBack={() => {}} />
+        <PhysicsSimulations key={simulation.id} defaultSim={simulation.id} onBack={() => {}} />
       </div>
     );
   }
