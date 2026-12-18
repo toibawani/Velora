@@ -115,6 +115,7 @@ export const ROUTES = [
   { id: 'me', name: 'Me', path: '/me', destination: 'me' },
   { id: 'me-progress', name: 'Me: progress', path: '/me/progress', destination: 'me' },
   { id: 'me-notes', name: 'Me: notes', path: '/me/notes', destination: 'me' },
+  { id: 'me-shelf', name: 'Me: shelf', path: '/me/shelf', destination: 'me' },
   { id: 'me-next-up', name: 'Me: next up', path: '/me/next-up', destination: 'me' },
   { id: 'me-settings', name: 'Me: settings', path: '/me/settings', destination: 'me' },
   { id: 'me-account', name: 'Me: account', path: '/me/account', destination: 'me' },

@@ -106,6 +106,7 @@ export default function AppShell() {
           <Link to="/practice" className="ui-foot-link">Practice</Link>
           <Link to="/me/progress" className="ui-foot-link">Progress</Link>
           <Link to="/me/notes" className="ui-foot-link">Notes</Link>
+          <Link to="/me/shelf" className="ui-foot-link">Shelf</Link>
           <Link to="/me/settings" className="ui-foot-link">Settings</Link>
           <SyncBadge />
         </div>

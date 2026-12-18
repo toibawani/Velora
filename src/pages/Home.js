@@ -6,6 +6,7 @@ import GlossaryText from '../components/GlossaryText';
 import { useAuth } from '../auth/AuthContext';
 import { getLastLesson, getLessonProgress } from '../utils/resumePath';
 import { getNotes } from '../utils/topicNotes';
+import { getShelf } from '../utils/shelf';
 import { ALL_TOPICS, LEARN_FIELDS, routeForLesson, suggestedTopic } from '../data/learnTree';
 import { CURIOUS_TERMS } from '../data/dictionary';
 import { PHYSICS_SIMULATIONS } from '../components/PhysicsSimulations';
@@ -63,6 +64,7 @@ export default function Home() {
   const returning = Boolean(last) || events.length > 0 || getNotes().length > 0;
   const word = dayWord();
   const sample = flagshipExcerpt();
+  const shelf = getShelf();
 
   const resume = last ? routeForLesson(last.subject, last.topicId) : null;
   const percent = last ? getLessonProgress(last.subject, last.topicId) || 0 : 0;
@@ -163,6 +165,38 @@ export default function Home() {
               </Link>
             </div>
           )}
+        </section>
+      ) : null}
+
+      {shelf.length > 0 ? (
+        <section className="home-section" aria-labelledby="shelf-title">
+          <div className="section-head">
+            <h2 id="shelf-title">Things you can explain</h2>
+            <Link to="/me/shelf" className="section-more">
+              Your shelf
+            </Link>
+          </div>
+          <ul className="ui-list">
+            {shelf.slice(0, 3).map((entry) => (
+              <li key={entry.id}>
+                {entry.route ? (
+                  <Link to={entry.route} className="ui-row">
+                    <span className="ui-row-text">
+                      <span className="ui-row-title">{entry.title}</span>
+                      <span className="ui-row-note">{entry.question}</span>
+                    </span>
+                  </Link>
+                ) : (
+                  <span className="ui-row is-static">
+                    <span className="ui-row-text">
+                      <span className="ui-row-title">{entry.title}</span>
+                      <span className="ui-row-note">{entry.question}</span>
+                    </span>
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
         </section>
       ) : null}
 

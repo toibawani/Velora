@@ -80,6 +80,8 @@ export const KEYS = {
   // from Me > Notes. Kept apart from the question desk, which is a question with
   // notes under it, not a note under a topic.
   TOPIC_NOTES: 'velora_topic_notes',
+  // Lessons the reader has explained in their own words. One entry per lesson.
+  SHELF: 'velora_shelf',
   // Dictionary entries opened recently, newest first, as ids. The console had
   // no memory of what someone had just read, so going back to an entry that was
   // open a minute ago meant searching for it again.
@@ -184,6 +186,7 @@ const KEY_LABELS = {
   [KEYS.GAME_RESULTS]: 'Game results',
   [KEYS.RECENT_TERMS]: 'Recently opened terms',
   [KEYS.TOPIC_NOTES]: 'Notes on topics',
+  [KEYS.SHELF]: 'Things you can explain',
   [KEYS.SYNC_OUTBOX]: 'Waiting to sync',
   [KEYS.SYNC_MERGED]: 'Accounts merged with this device',
   [KEYS.CHUNK_RECOVERY]: 'Last page refresh after an update',

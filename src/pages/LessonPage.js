@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, NotePencil, X } from '@phosphor-icons/react';
 import PageHeader from '../components/PageHeader';
+import ExplainBack from '../components/ExplainBack';
 import { findDiscipline, findField, findTopic, writtenTopics } from '../data/learnTree';
 import { getTopic } from '../data/curriculum';
 import { parseInlineTerms } from '../components/GlossaryTerm';
@@ -186,6 +187,7 @@ export default function LessonPage() {
   }
 
   const words = lesson.sections.reduce((total, section) => total + plain(section.body).split(/\s+/).length, 0);
+  const lessonRoute = `/learn/${field.id}/${discipline.id}/${topicSlug}`;
 
   return (
     <div className={`ui-page ui-reading${notesOpen ? ' has-notes' : ''}`}>
@@ -251,6 +253,14 @@ export default function LessonPage() {
             ) : null}
           </aside>
         </div>
+
+        <ExplainBack
+          key={topic.resolution.topicId}
+          topic={lesson}
+          subject={topic.resolution.subject}
+          topicId={topic.resolution.topicId}
+          route={lessonRoute}
+        />
 
         <nav className="ui-prevnext" aria-label="Topics">
           {previous ? (
