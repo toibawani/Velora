@@ -6032,6 +6032,46 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       "Concealment that helps an animal avoid being seen by matching its background.",
   },
+  {
+    term: "arctic tern",
+    definition:
+      "Sterna paradisaea, a small seabird that breeds in the Arctic and winters near Antarctica.",
+  },
+  {
+    term: "geolocator",
+    definition:
+      "Small recorder attached to an animal that estimates position from light levels over time.",
+  },
+  {
+    term: "bar-tailed godwit",
+    definition:
+      "Limosa lapponica, a shorebird that flies nonstop across the Pacific between Alaska and New Zealand.",
+  },
+  {
+    term: "monarch butterfly",
+    definition:
+      "Danaus plexippus, a butterfly whose eastern North American population migrates to Mexico each autumn.",
+  },
+  {
+    term: "migration",
+    definition:
+      "Persistent, directed movement between places that repeats with the seasons.",
+  },
+  {
+    term: "partial migration",
+    definition:
+      "Pattern in which some individuals of a population migrate while others stay all year.",
+  },
+  {
+    term: "hyperphagia",
+    definition:
+      "Period of greatly increased eating that builds fat stores before migration or dormancy.",
+  },
+  {
+    term: "migratory syndrome",
+    definition:
+      "Set of traits that appear together in migrants, including fat storage, restlessness and directed orientation.",
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
