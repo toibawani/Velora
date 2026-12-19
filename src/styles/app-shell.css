@@ -745,6 +745,47 @@ button.ui-row:hover {
 .ui-shelf-item {
   align-items: flex-start;
 }
+.ui-review {
+  margin: 0 0 var(--space-8);
+  padding-bottom: var(--space-6);
+}
+.ui-review-lesson {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+.ui-review-count {
+  font-size: 0.8125rem;
+  color: var(--text-tertiary);
+}
+.ui-review-compare {
+  margin-top: var(--space-2);
+}
+.ui-review-compare .ui-explain-label {
+  margin-top: var(--space-4);
+}
+.ui-review-compare .ui-explain-answer {
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--border-subtle);
+}
+.ui-review-note {
+  margin-top: var(--space-2);
+}
+.ui-shelf-due {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+}
+.ui-shelf-due .ui-textlink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 
 .ui-prevnext {
   display: flex;
