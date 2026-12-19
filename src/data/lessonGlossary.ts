@@ -5932,6 +5932,56 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       "Cell division that halves the chromosome number and produces gametes.",
   },
+  {
+    term: "giant isopod",
+    definition:
+      "Large deep-sea isopod of the genus Bathynomus, reaching about 50 centimetres.",
+  },
+  {
+    term: "deep-sea gigantism",
+    definition:
+      "Tendency of some deep-sea groups to grow much larger than their shallow-water relatives.",
+  },
+  {
+    term: "giant squid",
+    definition:
+      "Architeuthis dux, a deep-sea squid with a mantle up to about 2.25 metres and total length up to about 13 metres.",
+  },
+  {
+    term: "scavenger",
+    definition:
+      "Animal that feeds on dead animals or plant material.",
+  },
+  {
+    term: "sea spider",
+    definition:
+      "Marine arthropod with long legs and a small body; some Antarctic and deep-sea species grow large.",
+  },
+  {
+    term: "oxygen minimum zone",
+    definition:
+      "Layer in the ocean where oxygen is low because respiration uses it up and mixing is weak.",
+  },
+  {
+    term: "metabolic rate",
+    definition:
+      "Rate at which an organism converts energy and uses oxygen to stay alive.",
+  },
+  {
+    term: "exoskeleton",
+    definition:
+      "Hard outer covering of many animals that supports the body and protects the animal.",
+  },
+  {
+    term: "square-cube law",
+    definition:
+      "Rule that when a shape grows with the same proportions, area scales with length squared and volume with length cubed.",
+  },
+  {
+    term: "hemocyanin",
+    definition:
+      "Copper-based oxygen-carrying protein found in the blood of many arthropods and molluscs.",
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
