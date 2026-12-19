@@ -72,6 +72,17 @@ const requestSchema = z
       )
       .max(MAX_HISTORY_MESSAGES)
       .default([]),
+    // The lesson the reader just finished, when they come from a lesson page.
+    // Capped hard: it is extra reference text in the system prompt.
+    lesson: z
+      .object({
+        title: z.string().trim().min(1).max(200),
+        idea: z.string().max(3600).optional().default(''),
+        uncertainty: z.string().max(1200).optional().default(''),
+        answer: z.string().max(2000).optional().default(''),
+      })
+      .strict()
+      .optional(),
   })
   .strict();
 
@@ -185,7 +196,7 @@ async function main(req, res) {
   }
   const parsed = requestSchema.safeParse(body);
   if (!parsed.success) return jsonError(req, res, 400, 'bad_request');
-  const { slug, message, history, summary } = parsed.data;
+  const { slug, message, history, summary, lesson } = parsed.data;
 
   const idempotencyKey = String(req.headers['idempotency-key'] || '').trim();
   if (idempotencyKey && !/^[\w:.-]{8,128}$/.test(idempotencyKey)) {
@@ -241,12 +252,19 @@ async function main(req, res) {
   }
   const recent = history.slice(-RECENT_TURNS);
 
-  const query = buildRetrievalQuery(message, recent);
+  // With a lesson attached, its words steer retrieval too, so the chunks
+  // pulled from the dossier are the ones that bear on what the reader read.
+  const lessonQuery = lesson ? ` ${lesson.title} ${String(lesson.idea || '').slice(0, 1200)}` : '';
+  const query = `${buildRetrievalQuery(message, recent)}${lessonQuery}`;
   const chunks = bm25Search(buildChunks(dossier), query, {
     topK: 4,
     boosts: SECTION_BOOSTS,
   });
-  const system = buildSystemPrompt(mind, dossier, chunks, { query, summary: rollingSummary });
+  const system = buildSystemPrompt(mind, dossier, chunks, {
+    query,
+    summary: rollingSummary,
+    lesson,
+  });
 
   const messages = [...recent, { role: 'user', content: message }];
 
@@ -273,6 +291,7 @@ async function main(req, res) {
     grounded: chunks.map((chunk) => chunk.section),
     sources: (dossier.sources || []).slice(0, 8).map((source) => source.title),
     summary: rollingSummary || undefined,
+    lesson: lesson ? lesson.title : undefined,
     mind: { name: mind.name, mode: mind.mode },
   });
 
