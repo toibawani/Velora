@@ -7,6 +7,7 @@ import { useAuth } from '../auth/AuthContext';
 import { getLastLesson, getLessonProgress } from '../utils/resumePath';
 import { getNotes } from '../utils/topicNotes';
 import { getShelf } from '../utils/shelf';
+import { reviewStatusFor } from '../utils/explainReview';
 import { ALL_TOPICS, LEARN_FIELDS, routeForLesson, suggestedTopic } from '../data/learnTree';
 import { CURIOUS_TERMS } from '../data/dictionary';
 import { PHYSICS_SIMULATIONS } from '../components/PhysicsSimulations';
@@ -65,6 +66,8 @@ export default function Home() {
   const word = dayWord();
   const sample = flagshipExcerpt();
   const shelf = getShelf();
+  const now = new Date();
+  const dueCount = shelf.filter((entry) => reviewStatusFor(entry, now).due).length;
 
   const resume = last ? routeForLesson(last.subject, last.topicId) : null;
   const percent = last ? getLessonProgress(last.subject, last.topicId) || 0 : 0;
@@ -176,6 +179,15 @@ export default function Home() {
               Your shelf
             </Link>
           </div>
+          {dueCount > 0 ? (
+            <p className="ui-shelf-due">
+              <Link className="ui-textlink" to="/me/shelf">
+                {dueCount === 1
+                  ? 'One explanation is ready to try again'
+                  : `${dueCount} explanations are ready to try again`}
+              </Link>
+            </p>
+          ) : null}
           <ul className="ui-list">
             {shelf.slice(0, 3).map((entry) => (
               <li key={entry.id}>

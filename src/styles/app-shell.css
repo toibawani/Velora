@@ -776,6 +776,16 @@ button.ui-row:hover {
 .ui-review-note {
   margin-top: var(--space-2);
 }
+.ui-shelf-due {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+}
+.ui-shelf-due .ui-textlink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 
 .ui-prevnext {
   display: flex;
