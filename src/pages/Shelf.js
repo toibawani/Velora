@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
+import ExplainAgain from '../components/ExplainAgain';
 import { getShelf, removeExplanation } from '../utils/shelf';
+import { reviewStatusFor } from '../utils/explainReview';
 
 const formatDate = (value) => {
   const date = new Date(value);
@@ -11,6 +13,7 @@ const formatDate = (value) => {
 
 export default function Shelf() {
   const [entries, setEntries] = useState(() => getShelf());
+  const [now] = useState(() => new Date());
 
   return (
     <div className="ui-page">
@@ -19,6 +22,8 @@ export default function Shelf() {
         title="Things you can explain"
         description="Lessons you have explained in your own words. Saved on this device. No grades, no scores."
       />
+
+      <ExplainAgain entries={entries} onEntriesChange={setEntries} />
 
       {entries.length === 0 ? (
         <p className="ui-empty-note">
@@ -45,7 +50,10 @@ export default function Shelf() {
                     <p className="ui-explain-answer">{entry.model}</p>
                   </details>
                 ) : null}
-                <span className="ui-row-note">{formatDate(entry.updatedAt || entry.createdAt)}</span>
+                <span className="ui-row-note">
+                  Explain again: {reviewStatusFor(entry, now).label.toLowerCase()} ·{' '}
+                  {formatDate(entry.updatedAt || entry.createdAt)}
+                </span>
               </span>
               <button
                 type="button"
