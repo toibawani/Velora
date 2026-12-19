@@ -6117,6 +6117,196 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       "Brief rewarming and waking from torpor or hibernation.",
   },
+  {
+    term: 'beta-lactam',
+    definition:
+      'Family of antibiotics, including penicillins and cephalosporins, built around a small ring that stops bacteria from building their cell wall.',
+  },
+  {
+    term: 'beta-lactamase',
+    definition:
+      'Bacterial enzyme that breaks the beta-lactam ring and destroys the drug before it can act.',
+  },
+  {
+    term: 'transposon',
+    definition:
+      'Segment of DNA that can move from one place to another in a genome, sometimes carrying resistance genes with it.',
+  },
+  {
+    term: 'efflux pump',
+    definition:
+      'Protein in a cell membrane that pushes drugs or other harmful molecules out of the cell.',
+  },
+  {
+    term: 'minimum inhibitory concentration',
+    definition:
+      'Lowest concentration of an antibiotic that stops visible growth of a bacterial strain in a standard test.',
+  },
+  {
+    term: 'selective pressure',
+    definition:
+      'Condition that makes some variants more likely to survive and reproduce than others.',
+  },
+  {
+    term: 'fitness cost',
+    definition:
+      'Loss of growth rate or survival that a resistance mutation or plasmid can cause when the drug is absent.',
+  },
+  {
+    term: 'mrsa',
+    definition:
+      'Methicillin-resistant Staphylococcus aureus, a bacterium common in hospitals that resists several beta-lactam drugs.',
+  },
+  {
+    term: 'clonal evolution',
+    definition:
+      'Process by which a cell population changes over time as some clones expand and others die out.',
+  },
+  {
+    term: 'somatic mutation',
+    definition:
+      'Change in DNA in a body cell that is not passed to offspring.',
+  },
+  {
+    term: 'two-hit hypothesis',
+    definition:
+      'Idea that a cell must lose both working copies of a tumour suppressor gene before a cancer can start.',
+  },
+  {
+    term: 'oncogene',
+    definition:
+      'Gene whose overactivity or altered form pushes a cell toward uncontrolled growth.',
+  },
+  {
+    term: 'tumour suppressor gene',
+    definition:
+      'Gene that normally slows cell division or repairs damage, and whose loss can allow cancer.',
+  },
+  {
+    term: 'driver mutation',
+    definition:
+      'Mutation that gives a cell a growth or survival advantage and helps a tumour develop.',
+  },
+  {
+    term: 'mutator phenotype',
+    definition:
+      'State in which a cell makes many more mutations than usual, often because a DNA repair system has failed.',
+  },
+  {
+    term: 'angiogenesis',
+    definition:
+      'Growth of new blood vessels, which a tumour can trigger to get oxygen and nutrients.',
+  },
+  {
+    term: 'metastasis',
+    definition:
+      'Spread of cancer cells from the first tumour to another part of the body, where a new tumour grows.',
+  },
+  {
+    term: 'tumour microenvironment',
+    definition:
+      'Mixture of immune cells, blood vessels, fibroblasts and signals that surrounds and affects a tumour.',
+  },
+  {
+    term: 'eyespot',
+    definition:
+      'Simple light-sensitive patch or cup that lets an animal sense light and dark or direction without forming an image.',
+  },
+  {
+    term: 'opsin',
+    definition:
+      'Light-sensitive protein in a photoreceptor cell that changes shape when it absorbs a photon and starts a signal.',
+  },
+  {
+    term: 'rhodopsin',
+    definition:
+      'Opsin paired with a retinal molecule, used in rod cells and many other light sensors for dim light.',
+  },
+  {
+    term: 'photoreceptor',
+    definition:
+      'Cell that turns light into an electrical or chemical signal.',
+  },
+  {
+    term: 'camera eye',
+    definition:
+      'Eye with a single chamber, a lens or pinhole and a sheet of receptors, like those of humans and octopuses.',
+  },
+  {
+    term: 'compound eye',
+    definition:
+      'Eye built from many separate units, each with its own lens and a few receptors, found in insects and crustaceans.',
+  },
+  {
+    term: 'crystalline lens',
+    definition:
+      'Transparent, curved part of a camera eye that bends light to focus it on the retina.',
+  },
+  {
+    term: 'optic nerve',
+    definition:
+      'Bundle of nerve fibres that carries signals from the retina to the brain.',
+  },
+  {
+    term: 'parallel evolution',
+    definition:
+      'Independent evolution of a similar feature in two related lineages that start from a similar condition.',
+  },
+  {
+    term: 'microbiome',
+    definition:
+      'All the microbes and their genes in a habitat, such as the human gut, skin or mouth.',
+  },
+  {
+    term: 'microbiota',
+    definition:
+      'The actual community of bacteria, archaea, fungi and viruses living in a habitat.',
+  },
+  {
+    term: '16s rrna gene',
+    definition:
+      'Gene for a piece of the bacterial ribosome that is used to identify bacteria and estimate who is present in a sample.',
+  },
+  {
+    term: 'metagenomics',
+    definition:
+      'Sequencing all the DNA in a sample at once, so genes from many species can be studied together.',
+  },
+  {
+    term: 'short-chain fatty acid',
+    definition:
+      'Small acid such as acetate, propionate or butyrate made when bacteria ferment fibre, and used as fuel or signals by the host.',
+  },
+  {
+    term: 'colonisation resistance',
+    definition:
+      'Protection given by a resident microbial community that stops new microbes from settling and growing.',
+  },
+  {
+    term: 'germ-free animal',
+    definition:
+      'Animal raised in a sterile environment with no microbes, used to test what the microbiome does.',
+  },
+  {
+    term: 'holobiont',
+    definition:
+      'Host organism plus its associated microbes, treated as one ecological or evolutionary unit.',
+  },
+  {
+    term: 'dysbiosis',
+    definition:
+      'Change in a microbial community, often linked to disease, that differs from the usual state for that site.',
+  },
+  {
+    term: 'faecal microbiota transplant',
+    definition:
+      'Transfer of stool from a healthy donor into a patient to rebuild the gut community.',
+  },
+  {
+    term: 'gut-brain axis',
+    definition:
+      'Two-way signalling route between the gut, its microbes and the brain, through nerves, hormones and immune signals.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
