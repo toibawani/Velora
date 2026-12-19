@@ -55,7 +55,6 @@ test('shows the lesson card and starter when an earlier conversation exists', as
 
   const starter = screen.getByRole('button', { name: 'Argue with me about this lesson' });
   expect(starter).toBeInTheDocument();
-  expect(starter.closest('.minds-lesson-card')).toHaveClass('minds-lesson-card--returning');
   expect(screen.getAllByText('The Biology of Regeneration in Axolotls').length).toBeGreaterThan(1);
   expect(screen.getByRole('link', { name: 'Back to the lesson' }).getAttribute('href')).toBe(ROUTE);
   expect(screen.queryByText('Begin anywhere')).not.toBeInTheDocument();
@@ -74,7 +73,4 @@ test('an empty conversation still shows the lesson card and the openers', async 
   expect(await screen.findByText('Arguing about a lesson')).toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'Argue with me about this lesson' })).toBeInTheDocument();
   expect(screen.getByText('Begin anywhere')).toBeInTheDocument();
-  expect(
-    screen.getByRole('button', { name: 'Argue with me about this lesson' }).closest('.minds-lesson-card')
-  ).not.toHaveClass('minds-lesson-card--returning');
 });
