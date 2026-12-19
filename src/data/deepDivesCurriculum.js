@@ -86,6 +86,10 @@ import { DEEP_BIOLOGY_U } from './lessonDeepSeaGigantism';
 import { DEEP_BIOLOGY_V } from './lessonMimicry';
 import { DEEP_BIOLOGY_W } from './lessonAnimalMigration';
 import { DEEP_BIOLOGY_X } from './lessonDormancy';
+import { DEEP_BIOLOGY_Y } from './lessonAntibioticResistance';
+import { DEEP_BIOLOGY_Z } from './lessonCancerEvolution';
+import { DEEP_BIOLOGY_AA } from './lessonEvolutionOfEye';
+import { DEEP_BIOLOGY_AB } from './lessonMicrobiome';
 
 export const DEEP_DIVES_CURRICULUM = {
   name: 'Deep Dives',
@@ -177,5 +181,9 @@ export const DEEP_DIVES_CURRICULUM = {
     DEEP_BIOLOGY_V,
     DEEP_BIOLOGY_W,
     DEEP_BIOLOGY_X,
+    DEEP_BIOLOGY_Y,
+    DEEP_BIOLOGY_Z,
+    DEEP_BIOLOGY_AA,
+    DEEP_BIOLOGY_AB,
   ],
 };
