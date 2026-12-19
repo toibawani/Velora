@@ -4,6 +4,7 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, NotePencil, X } from '@phosphor-icons/react';
 import PageHeader from '../components/PageHeader';
 import ExplainBack from '../components/ExplainBack';
+import ArgueWithMind from '../components/ArgueWithMind';
 import { findDiscipline, findField, findTopic, writtenTopics } from '../data/learnTree';
 import { getTopic } from '../data/curriculum';
 import { parseInlineTerms } from '../components/GlossaryTerm';
@@ -257,6 +258,13 @@ export default function LessonPage() {
         <ExplainBack
           key={topic.resolution.topicId}
           topic={lesson}
+          subject={topic.resolution.subject}
+          topicId={topic.resolution.topicId}
+          route={lessonRoute}
+        />
+
+        <ArgueWithMind
+          key={`argue-${topic.resolution.topicId}`}
           subject={topic.resolution.subject}
           topicId={topic.resolution.topicId}
           route={lessonRoute}

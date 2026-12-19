@@ -33,7 +33,7 @@ const LOCAL_TEXT = {
 };
 
 export async function streamMindReply(
-  { slug, message, history = [], summary = '', idempotencyKey = '' },
+  { slug, message, history = [], summary = '', idempotencyKey = '', lesson = null },
   { onMeta, onDelta, onDone, onError, signal } = {}
 ) {
   let token = '';
@@ -63,6 +63,8 @@ export async function streamMindReply(
         message,
         history: history.slice(-20),
         summary: summary.slice(0, 2000),
+        // The lesson the reader just read, so the Mind can argue about it.
+        ...(lesson && lesson.title ? { lesson } : {}),
       }),
       signal,
     });

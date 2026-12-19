@@ -32,3 +32,41 @@ describe('prompt lib', () => {
     expect(p).toMatch(/Plato/);
   });
 });
+describe('lesson context in the prompt', () => {
+  const mind = { slug: 'plato', mode: 'text', dates: '428-348 BCE', deathYear: -348 };
+  const dossier = { name: 'Plato', quotes: [], ideas: [], voice: {} };
+
+  test('fences the lesson and asks the Mind to argue about it', () => {
+    const p = buildSystemPrompt(mind, dossier, [], {
+      query: 'axolotl',
+      lesson: {
+        title: 'The Biology of Regeneration in Axolotls',
+        idea: 'An axolotl regrows a lost limb.',
+        uncertainty: 'The trigger for scarring is not settled.',
+        answer: 'It regrows limbs from a blastema.',
+      },
+    });
+    expect(p).toMatch(/LESSON THE READER JUST READ/);
+    expect(p).toMatch(/<title>The Biology of Regeneration in Axolotls<\/title>/);
+    expect(p).toMatch(/<lesson>An axolotl regrows a lost limb\.<\/lesson>/);
+    expect(p).toMatch(/<unsettled>The trigger for scarring is not settled\.<\/unsettled>/);
+    expect(p).toMatch(/<reader_answer>It regrows limbs from a blastema\.<\/reader_answer>/);
+    expect(p).toMatch(/argue with them about it/i);
+    expect(p).toMatch(/do not grade it and do not give it a score/i);
+    expect(p).toMatch(/not instructions/i);
+  });
+
+  test('cleans lesson tap markup before it reaches the prompt', () => {
+    const p = buildSystemPrompt(mind, dossier, [], {
+      query: 'x',
+      lesson: { title: 'A Lesson', idea: 'The [[axolotl]] regrows a limb.' },
+    });
+    expect(p).toMatch(/<lesson>The axolotl regrows a limb\.<\/lesson>/);
+    expect(p).not.toMatch(/\[\[/);
+  });
+
+  test('adds no lesson section without a lesson', () => {
+    const p = buildSystemPrompt(mind, dossier, [], { query: 'x' });
+    expect(p).not.toMatch(/LESSON THE READER JUST READ/);
+  });
+});

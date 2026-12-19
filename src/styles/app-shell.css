@@ -1435,3 +1435,51 @@ button.ui-row:hover {
   outline: 2px solid var(--accent-primary);
   outline-offset: 2px;
 }
+
+/* Argue with a Mind: the bridge from a lesson to a thinker. */
+.ui-argue {
+  margin: 40px 0 0;
+  padding: 28px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.ui-argue-lead {
+  margin: 0 0 18px;
+  max-width: 60ch;
+  color: var(--text-secondary);
+}
+
+.ui-argue-list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.ui-argue-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  min-height: 44px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.ui-argue-link:hover .ui-argue-name,
+.ui-argue-link:focus-visible .ui-argue-name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ui-argue-name {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+}
+
+.ui-argue-domain {
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+}
