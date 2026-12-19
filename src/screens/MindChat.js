@@ -522,6 +522,12 @@ function MindChat({ mind, onBack }) {
     // here cut the first suggested question off at the top of the list, so a
     // reader arriving for the first time saw half a sentence.
     if (messages.length === 0) return;
+    // Older browsers and test environments have no Element.scrollTo.
+    if (typeof thread.scrollTo !== 'function') {
+      thread.scrollTop = thread.scrollHeight;
+      restoredRef.current = true;
+      return;
+    }
     thread.scrollTo({
       top: thread.scrollHeight,
       behavior: restoredRef.current ? 'smooth' : 'auto',
