@@ -6072,6 +6072,56 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       "Set of traits that appear together in migrants, including fat storage, restlessness and directed orientation.",
   },
+  {
+    term: "dormancy",
+    definition:
+      "Reversible state of reduced activity, growth or metabolism that helps an organism wait out a hard period.",
+  },
+  {
+    term: "torpor",
+    definition:
+      "Temporary state in which body temperature and metabolism fall to save energy.",
+  },
+  {
+    term: "hibernation",
+    definition:
+      "Seasonal series of long torpor bouts with brief arousals between them.",
+  },
+  {
+    term: "daily torpor",
+    definition:
+      "Short torpor bout, often at night or during a cold spell, lasting hours rather than weeks.",
+  },
+  {
+    term: "diapause",
+    definition:
+      "Programmed arrest of development in insects and other animals that is set by cues before conditions turn bad.",
+  },
+  {
+    term: "quiescence",
+    definition:
+      "Direct slowdown or rest caused by unfavourable conditions that ends soon after conditions improve.",
+  },
+  {
+    term: "seed dormancy",
+    definition:
+      "State in which a mature seed will not germinate even when water and warmth are present.",
+  },
+  {
+    term: "abscisic acid",
+    definition:
+      "Plant hormone that promotes seed dormancy and helps prevent premature germination.",
+  },
+  {
+    term: "gibberellin",
+    definition:
+      "Plant hormone that promotes seed germination and growth.",
+  },
+  {
+    term: "arousal",
+    definition:
+      "Brief rewarming and waking from torpor or hibernation.",
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
