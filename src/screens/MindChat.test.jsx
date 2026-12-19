@@ -66,3 +66,15 @@ test('shows the lesson card and starter when an earlier conversation exists', as
   expect(request.message).toBe('Argue with me about this lesson.');
   expect(request.lesson.title).toBe('The Biology of Regeneration in Axolotls');
 });
+
+test('an empty conversation still shows the lesson card and the openers', async () => {
+  mockLoadMindChat.mockResolvedValue([]);
+  open();
+
+  expect(await screen.findByText('Arguing about a lesson')).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Argue with me about this lesson' })).toBeInTheDocument();
+  expect(screen.getByText('Begin anywhere')).toBeInTheDocument();
+  expect(
+    screen.getByRole('button', { name: 'Argue with me about this lesson' }).closest('.minds-lesson-card')
+  ).not.toHaveClass('minds-lesson-card--returning');
+});
