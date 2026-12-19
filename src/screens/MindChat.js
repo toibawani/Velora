@@ -7,8 +7,13 @@ import {
   StopIcon as Square,
   TrashIcon as Trash2,
 } from '../components/MindIcons';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { streamMindReply, MindsApiError } from '../minds/api';
+import {
+  loadLessonContext,
+  safeLessonRoute,
+  splitLessonParam,
+} from '../minds/lessonContext';
 import {
   loadMindChat,
   saveMindChat,
@@ -355,6 +360,11 @@ TheirWorld.propTypes = { dossier: PropTypes.object };
 
 function MindChat({ mind, onBack }) {
   const { user } = useAuth();
+  const [searchParams] = useSearchParams();
+  const lessonParam = searchParams.get('lesson') || '';
+  const lessonRoute = safeLessonRoute(searchParams.get('route'));
+  const [lessonContext, setLessonContext] = useState(null);
+  const lessonRef = useRef(null);
   const [tab, setTab] = useState('talk');
   const [dossier, setDossier] = useState(null);
   const [dossierError, setDossierError] = useState(false);
@@ -398,6 +408,27 @@ function MindChat({ mind, onBack }) {
   useEffect(() => {
     summaryRef.current = summary;
   }, [summary]);
+
+  // A lesson in the URL means the reader came from a lesson page to argue
+  // about it. The lesson text is read from the curriculum; a saved answer on
+  // the shelf goes with it. No lesson in the URL means an ordinary chat.
+  useEffect(() => {
+    let alive = true;
+    lessonRef.current = null;
+    setLessonContext(null);
+    const ids = splitLessonParam(lessonParam);
+    if (!ids) return undefined;
+    loadLessonContext(ids.subject, ids.topicId)
+      .then((context) => {
+        if (!alive || !context) return;
+        lessonRef.current = context;
+        setLessonContext(context);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [lessonParam]);
 
   useEffect(() => {
     let alive = true;
@@ -502,6 +533,7 @@ function MindChat({ mind, onBack }) {
           history,
           summary: summaryRef.current,
           idempotencyKey,
+          lesson: lessonRef.current,
         },
         {
           signal: controller.signal,
@@ -674,6 +706,17 @@ function MindChat({ mind, onBack }) {
         )
       ) : (
         <>
+          {lessonContext ? (
+            <div className="minds-lesson-bar">
+              <span className="minds-lesson-label">Lesson you just read</span>
+              <span className="minds-lesson-title">{lessonContext.title}</span>
+              {lessonRoute ? (
+                <Link className="minds-lesson-back" to={lessonRoute}>
+                  Back to the lesson
+                </Link>
+              ) : null}
+            </div>
+          ) : null}
           <section
             ref={threadRef}
             className="minds-thread"
@@ -692,6 +735,25 @@ function MindChat({ mind, onBack }) {
 
             {historyState === 'ready' && messages.length === 0 && (
               <div className="minds-starters">
+                {lessonContext ? (
+                  <div className="minds-lesson-card">
+                    <p className="minds-starters-kicker">Arguing about a lesson</p>
+                    <p className="minds-lesson-card-title">{lessonContext.title}</p>
+                    <p className="minds-starters-lead">
+                      {lessonContext.answer
+                        ? 'Your saved answer from the lesson is with them. '
+                        : ''}
+                      Take a side and let {mind.name.split(' ')[0]} push back.
+                    </p>
+                    <button
+                      type="button"
+                      className="minds-starter minds-lesson-start"
+                      onClick={() => send('Argue with me about this lesson.')}
+                    >
+                      Argue with me about this lesson
+                    </button>
+                  </div>
+                ) : null}
                 <p className="minds-starters-kicker">Begin anywhere</p>
                 {/* The epithet is already under the name at the top of the page.
                     Repeating it here put the same long sentence twice on a phone

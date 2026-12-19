@@ -992,3 +992,61 @@
   text-underline-offset: 3px;
   cursor: pointer;
 }
+
+/* ------------------------------------------------------- lesson argument --- */
+
+.minds-lesson-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  margin: 0 0 18px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.minds-lesson-label {
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.minds-lesson-title {
+  font-family: var(--font-display);
+  font-size: var(--text-16);
+  color: var(--ink);
+}
+
+.minds-lesson-back {
+  margin-left: auto;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.minds-lesson-back:hover { color: var(--ink); }
+
+.minds-lesson-card {
+  margin: 0 0 28px;
+  padding: 0 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.minds-lesson-card-title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: var(--text-24);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.minds-lesson-start {
+  border: 1px solid var(--ink);
+  padding: 10px 14px;
+  color: var(--ink);
+}
