@@ -5932,6 +5932,191 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       "Cell division that halves the chromosome number and produces gametes.",
   },
+  {
+    term: "giant isopod",
+    definition:
+      "Large deep-sea isopod of the genus Bathynomus, reaching about 50 centimetres.",
+  },
+  {
+    term: "deep-sea gigantism",
+    definition:
+      "Tendency of some deep-sea groups to grow much larger than their shallow-water relatives.",
+  },
+  {
+    term: "giant squid",
+    definition:
+      "Architeuthis dux, a deep-sea squid with a mantle up to about 2.25 metres and total length up to about 13 metres.",
+  },
+  {
+    term: "scavenger",
+    definition:
+      "Animal that feeds on dead animals or plant material.",
+  },
+  {
+    term: "sea spider",
+    definition:
+      "Marine arthropod with long legs and a small body; some Antarctic and deep-sea species grow large.",
+  },
+  {
+    term: "oxygen minimum zone",
+    definition:
+      "Layer in the ocean where oxygen is low because respiration uses it up and mixing is weak.",
+  },
+  {
+    term: "metabolic rate",
+    definition:
+      "Rate at which an organism converts energy and uses oxygen to stay alive.",
+  },
+  {
+    term: "exoskeleton",
+    definition:
+      "Hard outer covering of many animals that supports the body and protects the animal.",
+  },
+  {
+    term: "square-cube law",
+    definition:
+      "Rule that when a shape grows with the same proportions, area scales with length squared and volume with length cubed.",
+  },
+  {
+    term: "hemocyanin",
+    definition:
+      "Copper-based oxygen-carrying protein found in the blood of many arthropods and molluscs.",
+  },
+  {
+    term: "mimicry",
+    definition:
+      "Resemblance of one species to another that gives the copy an advantage.",
+  },
+  {
+    term: "batesian mimicry",
+    definition:
+      "Mimicry in which a harmless species copies a defended species and gains protection.",
+  },
+  {
+    term: "müllerian mimicry",
+    definition:
+      "Mimicry in which two or more defended species share one warning pattern and share its cost.",
+  },
+  {
+    term: "aposematism",
+    definition:
+      "Warning signal, such as a bright pattern, that advertises a defence to predators.",
+  },
+  {
+    term: "predator",
+    definition:
+      "Animal that kills and eats other animals.",
+  },
+  {
+    term: "heliconius",
+    definition:
+      "Genus of long-winged tropical American butterflies known for warning patterns and mimicry.",
+  },
+  {
+    term: "supergene",
+    definition:
+      "Cluster of linked genes that is inherited as a single unit.",
+  },
+  {
+    term: "chromosomal inversion",
+    definition:
+      "Reversal of a segment of a chromosome, which can suppress recombination in that region.",
+  },
+  {
+    term: "crypsis",
+    definition:
+      "Concealment that helps an animal avoid being seen by matching its background.",
+  },
+  {
+    term: "arctic tern",
+    definition:
+      "Sterna paradisaea, a small seabird that breeds in the Arctic and winters near Antarctica.",
+  },
+  {
+    term: "geolocator",
+    definition:
+      "Small recorder attached to an animal that estimates position from light levels over time.",
+  },
+  {
+    term: "bar-tailed godwit",
+    definition:
+      "Limosa lapponica, a shorebird that flies nonstop across the Pacific between Alaska and New Zealand.",
+  },
+  {
+    term: "monarch butterfly",
+    definition:
+      "Danaus plexippus, a butterfly whose eastern North American population migrates to Mexico each autumn.",
+  },
+  {
+    term: "migration",
+    definition:
+      "Persistent, directed movement between places that repeats with the seasons.",
+  },
+  {
+    term: "partial migration",
+    definition:
+      "Pattern in which some individuals of a population migrate while others stay all year.",
+  },
+  {
+    term: "hyperphagia",
+    definition:
+      "Period of greatly increased eating that builds fat stores before migration or dormancy.",
+  },
+  {
+    term: "migratory syndrome",
+    definition:
+      "Set of traits that appear together in migrants, including fat storage, restlessness and directed orientation.",
+  },
+  {
+    term: "dormancy",
+    definition:
+      "Reversible state of reduced activity, growth or metabolism that helps an organism wait out a hard period.",
+  },
+  {
+    term: "torpor",
+    definition:
+      "Temporary state in which body temperature and metabolism fall to save energy.",
+  },
+  {
+    term: "hibernation",
+    definition:
+      "Seasonal series of long torpor bouts with brief arousals between them.",
+  },
+  {
+    term: "daily torpor",
+    definition:
+      "Short torpor bout, often at night or during a cold spell, lasting hours rather than weeks.",
+  },
+  {
+    term: "diapause",
+    definition:
+      "Programmed arrest of development in insects and other animals that is set by cues before conditions turn bad.",
+  },
+  {
+    term: "quiescence",
+    definition:
+      "Direct slowdown or rest caused by unfavourable conditions that ends soon after conditions improve.",
+  },
+  {
+    term: "seed dormancy",
+    definition:
+      "State in which a mature seed will not germinate even when water and warmth are present.",
+  },
+  {
+    term: "abscisic acid",
+    definition:
+      "Plant hormone that promotes seed dormancy and helps prevent premature germination.",
+  },
+  {
+    term: "gibberellin",
+    definition:
+      "Plant hormone that promotes seed germination and growth.",
+  },
+  {
+    term: "arousal",
+    definition:
+      "Brief rewarming and waking from torpor or hibernation.",
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
