@@ -5982,6 +5982,56 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       "Copper-based oxygen-carrying protein found in the blood of many arthropods and molluscs.",
   },
+  {
+    term: "mimicry",
+    definition:
+      "Resemblance of one species to another that gives the copy an advantage.",
+  },
+  {
+    term: "batesian mimicry",
+    definition:
+      "Mimicry in which a harmless species copies a defended species and gains protection.",
+  },
+  {
+    term: "müllerian mimicry",
+    definition:
+      "Mimicry in which two or more defended species share one warning pattern and share its cost.",
+  },
+  {
+    term: "aposematism",
+    definition:
+      "Warning signal, such as a bright pattern, that advertises a defence to predators.",
+  },
+  {
+    term: "predator",
+    definition:
+      "Animal that kills and eats other animals.",
+  },
+  {
+    term: "heliconius",
+    definition:
+      "Genus of long-winged tropical American butterflies known for warning patterns and mimicry.",
+  },
+  {
+    term: "supergene",
+    definition:
+      "Cluster of linked genes that is inherited as a single unit.",
+  },
+  {
+    term: "chromosomal inversion",
+    definition:
+      "Reversal of a segment of a chromosome, which can suppress recombination in that region.",
+  },
+  {
+    term: "recombination",
+    definition:
+      "Exchange of DNA between paired chromosomes during meiosis, which mixes gene variants.",
+  },
+  {
+    term: "crypsis",
+    definition:
+      "Concealment that helps an animal avoid being seen by matching its background.",
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
