@@ -358,6 +358,32 @@ function TheirWorld({ dossier }) {
 
 TheirWorld.propTypes = { dossier: PropTypes.object };
 
+/**
+ * The lesson the reader brought from a lesson page: its title, a line about
+ * the saved answer when there is one, and one starter that opens the argument.
+ */
+function LessonCard({ lessonContext, mindName, onArgue }) {
+  return (
+    <div className="minds-lesson-card">
+      <p className="minds-starters-kicker">Arguing about a lesson</p>
+      <p className="minds-lesson-card-title">{lessonContext.title}</p>
+      <p className="minds-starters-lead">
+        {lessonContext.answer ? 'Your saved answer from the lesson is with them. ' : ''}
+        Take a side and let {mindName.split(' ')[0]} push back.
+      </p>
+      <button type="button" className="minds-starter minds-lesson-start" onClick={onArgue}>
+        Argue with me about this lesson
+      </button>
+    </div>
+  );
+}
+
+LessonCard.propTypes = {
+  lessonContext: PropTypes.object.isRequired,
+  mindName: PropTypes.string.isRequired,
+  onArgue: PropTypes.func.isRequired,
+};
+
 function MindChat({ mind, onBack }) {
   const { user } = useAuth();
   const [searchParams] = useSearchParams();
@@ -736,23 +762,11 @@ function MindChat({ mind, onBack }) {
             {historyState === 'ready' && messages.length === 0 && (
               <div className="minds-starters">
                 {lessonContext ? (
-                  <div className="minds-lesson-card">
-                    <p className="minds-starters-kicker">Arguing about a lesson</p>
-                    <p className="minds-lesson-card-title">{lessonContext.title}</p>
-                    <p className="minds-starters-lead">
-                      {lessonContext.answer
-                        ? 'Your saved answer from the lesson is with them. '
-                        : ''}
-                      Take a side and let {mind.name.split(' ')[0]} push back.
-                    </p>
-                    <button
-                      type="button"
-                      className="minds-starter minds-lesson-start"
-                      onClick={() => send('Argue with me about this lesson.')}
-                    >
-                      Argue with me about this lesson
-                    </button>
-                  </div>
+                  <LessonCard
+                    lessonContext={lessonContext}
+                    mindName={mind.name}
+                    onArgue={() => send('Argue with me about this lesson.')}
+                  />
                 ) : null}
                 <p className="minds-starters-kicker">Begin anywhere</p>
                 {/* The epithet is already under the name at the top of the page.
