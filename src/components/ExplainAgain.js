@@ -17,8 +17,9 @@ import {
  * the new answer and the model answer together. There is no grade and no
  * score. "Not today" moves an entry back a day and does not count as a return.
  */
-export default function ExplainAgain({ entries, onEntriesChange }) {
-  const [now] = useState(() => new Date());
+export default function ExplainAgain({ entries, onEntriesChange, now: givenNow }) {
+  const [renderedAt] = useState(() => new Date());
+  const now = givenNow || renderedAt;
   const [draft, setDraft] = useState('');
   const [reviewId, setReviewId] = useState(null);
   const [comparison, setComparison] = useState(null);
@@ -159,6 +160,7 @@ export default function ExplainAgain({ entries, onEntriesChange }) {
 }
 
 ExplainAgain.propTypes = {
+  now: PropTypes.instanceOf(Date),
   entries: PropTypes.arrayOf(
     PropTypes.shape({
       id: PropTypes.string.isRequired,

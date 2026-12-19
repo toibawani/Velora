@@ -23,7 +23,7 @@ export default function Shelf() {
         description="Lessons you have explained in your own words. Saved on this device. No grades, no scores."
       />
 
-      <ExplainAgain entries={entries} onEntriesChange={setEntries} />
+      <ExplainAgain entries={entries} onEntriesChange={setEntries} now={now} />
 
       {entries.length === 0 ? (
         <p className="ui-empty-note">
