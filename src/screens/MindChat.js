@@ -362,9 +362,9 @@ TheirWorld.propTypes = { dossier: PropTypes.object };
  * The lesson the reader brought from a lesson page: its title, a line about
  * the saved answer when there is one, and one starter that opens the argument.
  */
-function LessonCard({ lessonContext, mindName, onArgue }) {
+function LessonCard({ lessonContext, mindName, onArgue, returning = false }) {
   return (
-    <div className="minds-lesson-card">
+    <div className={`minds-lesson-card${returning ? ' minds-lesson-card--returning' : ''}`}>
       <p className="minds-starters-kicker">Arguing about a lesson</p>
       <p className="minds-lesson-card-title">{lessonContext.title}</p>
       <p className="minds-starters-lead">
@@ -382,6 +382,7 @@ LessonCard.propTypes = {
   lessonContext: PropTypes.object.isRequired,
   mindName: PropTypes.string.isRequired,
   onArgue: PropTypes.func.isRequired,
+  returning: PropTypes.bool,
 };
 
 function MindChat({ mind, onBack }) {
@@ -743,6 +744,17 @@ function MindChat({ mind, onBack }) {
               ) : null}
             </div>
           ) : null}
+          {/* A reader who already has a conversation with this Mind still
+              brought a lesson. The card and its starter stay above the
+              thread, so the argument is one click from where they are. */}
+          {historyState === 'ready' && lessonContext ? (
+            <LessonCard
+              lessonContext={lessonContext}
+              mindName={mind.name}
+              returning={messages.length > 0}
+              onArgue={() => send('Argue with me about this lesson.')}
+            />
+          ) : null}
           <section
             ref={threadRef}
             className="minds-thread"
@@ -761,13 +773,6 @@ function MindChat({ mind, onBack }) {
 
             {historyState === 'ready' && messages.length === 0 && (
               <div className="minds-starters">
-                {lessonContext ? (
-                  <LessonCard
-                    lessonContext={lessonContext}
-                    mindName={mind.name}
-                    onArgue={() => send('Argue with me about this lesson.')}
-                  />
-                ) : null}
                 <p className="minds-starters-kicker">Begin anywhere</p>
                 {/* The epithet is already under the name at the top of the page.
                     Repeating it here put the same long sentence twice on a phone
