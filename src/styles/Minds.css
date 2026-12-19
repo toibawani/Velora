@@ -1050,3 +1050,17 @@
   padding: 10px 14px;
   color: var(--ink);
 }
+
+/* Above an existing conversation the card is a header, not the whole page:
+ * keep it compact so the thread beneath it stays in view. */
+.minds-lesson-card--returning {
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+}
+.minds-lesson-card--returning .minds-lesson-card-title {
+  font-size: var(--text-20);
+}
+.minds-lesson-card--returning .minds-starters-lead {
+  margin-bottom: 12px;
+  font-size: var(--text-16);
+}
