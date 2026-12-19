@@ -6023,11 +6023,6 @@ const TERMS: LessonGlossaryEntry[] = [
       "Reversal of a segment of a chromosome, which can suppress recombination in that region.",
   },
   {
-    term: "recombination",
-    definition:
-      "Exchange of DNA between paired chromosomes during meiosis, which mixes gene variants.",
-  },
-  {
     term: "crypsis",
     definition:
       "Concealment that helps an animal avoid being seen by matching its background.",
