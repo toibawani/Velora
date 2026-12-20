@@ -54,6 +54,25 @@ not.
 
 The 1868 eclipse was at Guntur, India, on 18 August; the line was near but not at the sodium D position. Both Janssen and Lockyer observed it, and the naming attribution and date are given as the standard account.
 
+## DNA and RNA (chemistry, rewritten this pass)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Miescher isolates nuclein | 1869, Tübingen, from leukocytes | NIH Visible Proofs; NCERT chapter 5 | certain |
+| Avery, MacLeod and McCarty show DNA transforms bacteria | 1944 | NIH Visible Proofs | certain |
+| Hershey and Chase show DNA enters the cell | 1952 | NIH Visible Proofs | certain |
+| Chargaff's A=T and G=C ratios | 1950 | NIH Visible Proofs; NCERT | certain |
+| Photo 51 taken by Franklin and Gosling | early 1950s, King's College London | Science History Institute | standard figure |
+| Watson and Crick Nature paper | 25 April 1953 | Nature 171, 737 (1953) | certain |
+| Nobel Prize to Watson, Crick, Wilkins | 1962; Franklin died 1958 | Nobel records; Science History Institute | certain |
+| B-DNA rise per base pair | 0.34 nm; ~10.5 bp per turn | standard structural biology | standard figure |
+| Ribose 2'-OH, uracil in RNA | yes | OpenStax Concepts of Biology 9.1; NIH NBK558999 | certain |
+| Ribozymes discovered by Cech and Altman | early 1980s; Nobel 1989 | Nobel Prize Chemistry 1989 | certain |
+| Ribosome catalytic core is rRNA | high-resolution structures 2000 | Nobel Prize Chemistry 2009; Cech Nobel article | standard figure |
+| RNA world named by Gilbert | 1986 | Altman, Nobel Prize article | certain |
+| Reverse transcriptase discovered | 1970, Temin and Baltimore | NCBI RNA history; Nobel records | certain |
+| Human genome size | ~3.1 billion base pairs | current human genome assemblies | standard figure |
+
 ## Indus Valley Civilization (history)
 
 | Claim | Value in lesson | Source | Confidence |
