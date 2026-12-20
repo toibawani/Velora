@@ -128,6 +128,21 @@ The average natural background is given as roughly 2 to 3 millisieverts per year
 | New drug cost $1–2 billion | quoted range, contested | Tufts/DiMasi vs critics | unsure — lesson says it is contested |
 | Thalidomide affected thousands of children | late 1950s–early 1960s | standard history | standard figure — counts vary |
 
+## Coordination chemistry (chemistry, rewritten this pass)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Werner publishes coordination theory | 1893; Nobel 1913 | RSC, What Is a Metal Complex; Nobel Prize biography | certain |
+| Werner's CoCl3·6NH3 precipitates three chlorides, CoCl3·5NH3 two | standard Werner evidence | RSC; Elsevier, counting ions in Werner's chemistry | standard figure |
+| cis/trans [CoCl2(en)2]+ salts | praseo (trans, green), violeo (cis, purple) | RSC introduction | standard figure |
+| First optical resolution of a coordination compound | by Werner's group, early 20th century | standard history; Nobel biography | standard figure |
+| Cisplatin discovered by Barnett Rosenberg | 1965, Michigan State University | National Cancer Institute | certain |
+| Cisplatin is active, trans isomer inactive | yes | NCI; standard pharmacology | certain |
+| Cisplatin used for testicular cancer | standard treatment | NCI | certain |
+| Haemoglobin iron, chlorophyll magnesium, B12 cobalt | yes | Britannica, coordination compound; ACS chlorophyll | certain |
+| Oxygen-evolving complex Mn4CaO5 structure | 2011 | standard structural biology | standard figure |
+| Ruby and emerald both coloured by Cr(III) in different hosts | ruby Cr in Al2O3, emerald Cr in beryl | standard mineralogy | standard figure |
+
 ## Indus Valley Civilization (history)
 
 | Claim | Value in lesson | Source | Confidence |
