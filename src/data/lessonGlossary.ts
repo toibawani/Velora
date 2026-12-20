@@ -6664,6 +6664,53 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'One of two mirror-image forms of the same molecule that cannot be laid on top of each other. They have the same formula but can act differently in the body, which is why ibuprofen is sold as a mixture in which one form does the work.',
   },
+
+  // --- Coordination chemistry ---
+  {
+    term: 'coordination compound',
+    definition:
+      'A metal ion surrounded by molecules or ions called ligands, each donating an electron pair to the metal. Haemoglobin and cisplatin are coordination compounds.',
+  },
+  {
+    term: 'ligand',
+    definition:
+      'A molecule or ion that binds to a metal by donating an electron pair. Water, ammonia, chloride and the porphyrin ring of haemoglobin are all ligands.',
+  },
+  {
+    term: 'coordination number',
+    definition:
+      'The number of donor atoms bound directly to a metal ion in a complex. Six, giving an octahedral shape, is especially common, and four is often square planar or tetrahedral.',
+  },
+  {
+    term: 'polydentate',
+    definition:
+      'Describing a ligand that binds through more than one donor atom. EDTA is polydentate because it grips a metal through six donor atoms at once.',
+  },
+  {
+    term: 'chelate',
+    definition:
+      'A metal complex in which a ligand grips the metal through two or more donor atoms, forming a ring like a claw. The extra grip and the effect on disorder make chelates unusually stable.',
+  },
+  {
+    term: 'ligand field theory',
+    definition:
+      'The model that explains how ligands split the energies of a metal\u2019s d orbitals. The size of the split explains the colour and magnetism of many transition-metal complexes.',
+  },
+  {
+    term: 'octahedral',
+    definition:
+      'A shape with six groups around a centre, at the corners of an eight-faced solid. It is the commonest geometry for six-coordinate metal complexes.',
+  },
+  {
+    term: 'square planar',
+    definition:
+      'A shape with four groups around a centre in one flat plane. It is common for platinum(II) and some other d8 metal complexes.',
+  },
+  {
+    term: 'paramagnetic',
+    definition:
+      'Describing a substance with unpaired electrons that is weakly pulled into a magnetic field. Many transition-metal complexes are paramagnetic, which is a clue to how their electrons are arranged.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
