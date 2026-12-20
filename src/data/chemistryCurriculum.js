@@ -321,7 +321,7 @@ export const CHEMISTRY_CURRICULUM = {
           { label: "Wikipedia, Rust", url: "https://en.wikipedia.org/wiki/Rust" },
           { label: "Wikipedia, Aluminium smelting (Hall-Héroult process)", url: "https://en.wikipedia.org/wiki/Aluminium_smelting" }
         ]
-      }
+      },
       { id: "non-metals", title: "Non-metals", kicker: "Elements that gain or share electrons", minutes: 13,
         story: "Non-metals are elements that tend to gain or share electrons, are poor conductors, and are often gases or brittle solids. They include the elements of air, water and life, and their chemistry is the chemistry of covalent bonds.",
         sections: [
