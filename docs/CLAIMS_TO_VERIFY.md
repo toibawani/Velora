@@ -73,6 +73,28 @@ The 1868 eclipse was at Guntur, India, on 18 August; the line was near but not a
 | Reverse transcriptase discovered | 1970, Temin and Baltimore | NCBI RNA history; Nobel records | certain |
 | Human genome size | ~3.1 billion base pairs | current human genome assemblies | standard figure |
 
+## Nuclear chemistry (chemistry, rewritten this pass)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Becquerel discovers radioactivity | 1896 | AIP chronology; Nuclear Museum timeline | certain |
+| Curies discover polonium and radium | 1898 | AIP chronology; Académie des sciences note | certain |
+| Rutherford nucleus model | 1911 | AIP chronology; APS News 1911 | certain |
+| Chadwick discovers neutron | 1932 | AIP chronology; APS News | certain |
+| Hahn and Strassmann report barium from neutron-irradiated uranium | December 1938 | Nuclear Museum timeline | certain |
+| Meitner and Frisch interpret fission | December 1938 / January 1939 | Nuclear Museum timeline; Stanford history | certain |
+| Fermi's Chicago Pile-1 goes critical | 2 December 1942 | Nuclear Museum; NPS lesson | certain |
+| Energy release per fission | about 200 MeV | standard nuclear physics | standard figure |
+| Sun p-p chain net energy | about 27 MeV per helium nucleus | standard solar model | standard figure |
+| Carbon-14 half-life | 5,730 years | standard radiocarbon literature | standard figure |
+| Uranium-235 / uranium-238 half-lives | ~704 million / ~4.47 billion years | standard nuclear data | standard figure |
+| Tc-99m / I-131 half-lives | ~6 hours / ~8 days | standard medical isotope data | standard figure |
+| Natural background dose | ~2–3 mSv per year | UNSCEAR global average ~2.4 mSv | standard figure |
+| NIF fusion shot | December 2022, laser fusion gain over target energy | NIF/LLNL announcement | standard figure |
+| Linear no-threshold model | used for protection, contested at low dose | ICRP; low-dose radiation literature | unsure — lesson says it is debated |
+
+The average natural background is given as roughly 2 to 3 millisieverts per year because published figures vary with place and with whether medical exposure is included. The 25 percent carbon-14 worked example is arithmetic from the stated 5,730-year half-life.
+
 ## Indus Valley Civilization (history)
 
 | Claim | Value in lesson | Source | Confidence |
