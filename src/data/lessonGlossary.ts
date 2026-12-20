@@ -6961,6 +6961,48 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A step-by-step account of how bonds break and form in a reaction, drawn with curly arrows to show electron movement. It is a model supported by rate, isotope and stereochemical evidence.',
   },
+
+  // --- Functional groups ---
+  {
+    term: 'functional group',
+    definition:
+      'A small cluster of atoms with a characteristic bonding pattern that gives a molecule its main chemical behaviour. The rest of the molecule acts as a scaffold that carries the group.',
+  },
+  {
+    term: 'alcohol',
+    definition:
+      'A compound with an OH group attached to a carbon atom. Ethanol is the alcohol in drinks, and methanol and propan-2-ol are common industrial examples.',
+  },
+  {
+    term: 'aldehyde',
+    definition:
+      'A compound whose carbonyl group (C=O) is attached to at least one hydrogen atom. Aldehydes are easily oxidised to carboxylic acids and give a silver mirror with Tollens reagent.',
+  },
+  {
+    term: 'ketone',
+    definition:
+      'A compound whose carbonyl group (C=O) is attached to two carbon groups. Propanone, also called acetone, is the simplest common example.',
+  },
+  {
+    term: 'carboxylic acid',
+    definition:
+      'A compound with a carboxyl group, a carbonyl and an OH on the same carbon. It is acidic and is named with the ending -oic acid, as in ethanoic acid, the acid in vinegar.',
+  },
+  {
+    term: 'ester',
+    definition:
+      'A compound made when a carboxylic acid and an alcohol join and lose water. Esters often have fruity smells and are used as solvents, flavours and fragrances.',
+  },
+  {
+    term: 'amine',
+    definition:
+      'A compound containing nitrogen bonded to carbon groups, with a lone pair on the nitrogen. Amines are basic and often act as nucleophiles.',
+  },
+  {
+    term: 'IUPAC nomenclature',
+    definition:
+      'The international system of rules for naming chemical compounds. For organic molecules it names the longest carbon chain, gives the main functional group a suffix and numbers the chain to locate each group.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
