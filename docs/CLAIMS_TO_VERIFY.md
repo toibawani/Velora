@@ -158,6 +158,19 @@ The average natural background is given as roughly 2 to 3 millisieverts per year
 
 The average residue mass of 110 daltons is a standard approximate value and the worked example says so.
 
+## Non-metals (chemistry, rewritten this pass)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Bartlett reacts xenon with PtF6 | 1962, xenon hexafluoroplatinate | standard history | standard figure |
+| Argon share of atmosphere | about 0.93 percent | reference data | certain |
+| Water fluoridation level | about 0.7 mg/L | US public health figures | standard figure |
+| Oxygen share of crust by mass | about 46 percent | reference data | certain |
+| Nitrogen share of air | about 78 percent | reference data | certain |
+| Haber demonstration and factory | 1909 and about 1913 | standard history | standard figure |
+| Haber energy and emissions share | about 1 to 2 percent | literature range | hedged |
+| Urea and ammonium nitrate nitrogen share | 46.7% and 35% | arithmetic | certain |
+
 ## Metals (chemistry, rewritten this pass)
 
 | Claim | Value in lesson | Source | Confidence |
