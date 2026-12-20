@@ -158,6 +158,16 @@ The average natural background is given as roughly 2 to 3 millisieverts per year
 
 The average residue mass of 110 daltons is a standard approximate value and the worked example says so.
 
+## Chromatography (chemistry, rewritten this pass)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Tsvet separates leaf pigments on calcium carbonate and names chromatography | early 1900s, paper 1906 | standard history; Britannica | standard figure |
+| Martin and Synge share Nobel for partition chromatography | 1952 | Nobel Prize 1952 | certain |
+| Moore and Stein share 1972 Nobel for amino acid analysis | 1972 | Nobel Prize 1972 | certain |
+| Reverse-phase setup | non-polar stationary, polar mobile | standard chromatography texts | certain |
+| Retention factor worked example | 3.2/8.0 = 0.40; 5.6/8.0 = 0.70 | arithmetic | certain |
+
 ## Indus Valley Civilization (history)
 
 | Claim | Value in lesson | Source | Confidence |
