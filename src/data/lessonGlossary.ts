@@ -6815,6 +6815,73 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A liquid chromatography setup with a non-polar stationary phase and a polar mobile phase. Polar molecules leave first, while oily molecules are held longer.',
   },
+
+  // --- Metals ---
+  {
+    term: 'metal',
+    definition:
+      'An element whose atoms lose electrons relatively easily and pack into a lattice with shared outer electrons. Metals conduct heat and electricity and can be bent or drawn without breaking.',
+  },
+  {
+    term: 'metallic bond',
+    definition:
+      'The attraction between positive metal ions in a lattice and the sea of outer electrons shared across the whole piece. It explains why metals conduct and why rows of atoms can slide.',
+  },
+  {
+    term: 'alloy',
+    definition:
+      'A material made by mixing a metal with one or more other elements, usually to make it harder, stronger or more resistant to corrosion. Steel and bronze are common alloys.',
+  },
+  {
+    term: 'blast furnace',
+    definition:
+      'A tall furnace that extracts iron from its ore by blowing hot air through a mixture of ore, coke and limestone. Carbon monoxide removes oxygen from the iron oxide and molten iron collects at the bottom.',
+  },
+  {
+    term: 'rust',
+    definition:
+      'The flaky, porous iron oxide that forms when iron is exposed to water and oxygen. Because it does not seal the surface, more metal keeps corroding underneath.',
+  },
+  {
+    term: 'galvanising',
+    definition:
+      'Coating steel with zinc to protect it from rust. The zinc corrodes first and so protects the iron, and it also seals the surface from water and air.',
+  },
+  {
+    term: 'transition metal',
+    definition:
+      'A metal in the central d-block of the periodic table, such as iron, copper, chromium or gold. These metals often form coloured compounds, take several oxidation states and make good catalysts.',
+  },
+  {
+    term: 'stainless steel',
+    definition:
+      'A steel alloy that contains chromium, usually around 10 percent or more. A thin chromium oxide layer forms on the surface and protects the metal from rust.',
+  },
+  {
+    term: 'steel',
+    definition:
+      'An alloy of iron with a small amount of carbon, usually under 2 percent. The carbon content and heat treatment control how hard or tough the steel is.',
+  },
+  {
+    term: 'alkali metal',
+    definition:
+      'An element in group 1 of the periodic table, such as sodium or potassium. Each has one outer electron and reacts strongly with water.',
+  },
+  {
+    term: 'metalloid',
+    definition:
+      'An element with some properties of metals and some of non-metals, such as silicon, germanium or arsenic. Metalloids are often used as semiconductors.',
+  },
+  {
+    term: 'ionisation energy',
+    definition:
+      'The energy needed to remove one electron from an atom in the gas phase. It increases across a period and decreases down a group.',
+  },
+  {
+    term: 'periodic table',
+    definition:
+      'The chart that arranges the elements in order of proton number so that elements with similar chemistry fall in the same column.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
