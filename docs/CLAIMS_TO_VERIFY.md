@@ -143,6 +143,21 @@ The average natural background is given as roughly 2 to 3 millisieverts per year
 | Oxygen-evolving complex Mn4CaO5 structure | 2011 | standard structural biology | standard figure |
 | Ruby and emerald both coloured by Cr(III) in different hosts | ruby Cr in Al2O3, emerald Cr in beryl | standard mineralogy | standard figure |
 
+## Proteins (chemistry, rewritten this pass)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| 20 amino acids, 9 essential in adult humans | yes | OpenStax Biology 2e, 3.4 Proteins | certain |
+| Fischer and Hofmeister propose peptide-bond chain | 1902 | protein folding history; OpenStax; NCBI | standard figure |
+| Alpha helix and beta sheet proposed | 1951, Pauling, Corey and Branson | PNAS 2003 history | certain |
+| Kendrew myoglobin structure / Perutz haemoglobin | 1958 and 1960, Nobel 1962 | Royal Society Ingram memoir; NCBI | standard figure |
+| Anfinsen shows sequence determines fold | 1961; Nobel 1972 | Nobel Prize 1972 facts | certain |
+| Sickle cell change | beta chain position 6, glutamic acid to valine; Ingram 1956; Pauling 1949 | Royal Society memoir; OpenStax | certain |
+| Sickle trait protects against severe malaria | standard genetics | standard literature | standard figure |
+| AlphaFold CASP result / 2024 Nobel | 2020 CASP14; Hassabis, Jumper and Baker | Nobel Prize 2024; CASP records | standard figure |
+
+The average residue mass of 110 daltons is a standard approximate value and the worked example says so.
+
 ## Indus Valley Civilization (history)
 
 | Claim | Value in lesson | Source | Confidence |
