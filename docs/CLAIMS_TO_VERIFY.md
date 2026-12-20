@@ -37,6 +37,23 @@ which molecule each belongs to. It now names cyclohexene for 120 and benzene
 for 208. That was the real defect: the numbers were right, the referents were
 not.
 
+## Spectroscopy (chemistry, rewritten this pass)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Wollaston sees dark solar lines | 1802 | Spectroscopy Online timeline; MIT Spectroscopy history | standard figure |
+| Fraunhofer maps solar lines, 574, labels A–K | 1814 onward | Fraunhofer biography; Spectroscopy Online; MIT | standard figure |
+| Kirchhoff and Bunsen explain elemental spectra | 1859 | Heidelberg University Kirchhoff exhibit; APS News 1860 | certain |
+| Caesium and rubidium discovered spectroscopically | 1860, 1861 | APS News, Discovery of Cesium; Kirchhoff exhibit | certain |
+| Helium found in the Sun by Janssen and Lockyer | 1868 | APS News, Discovery of Helium; OpenStax Astronomy 5.3 | certain |
+| Ramsay isolates helium on Earth | 1895 | standard history (Ramsay, cleveite) | standard figure |
+| Balmer formula for hydrogen | 1885 | standard history | standard figure |
+| Bohr explains discrete energy levels | 1913 | standard history | certain |
+| O-H stretch ~3300 cm⁻¹, C=O ~1700 cm⁻¹ | OpenStax-style textbook values | OpenStax Chemistry 2e, ch. 20 | standard figure |
+| Sodium D lines near 589 nm | standard value, 589.0 and 589.6 nm | standard spectroscopy reference | certain |
+
+The 1868 eclipse was at Guntur, India, on 18 August; the line was near but not at the sodium D position. Both Janssen and Lockyer observed it, and the naming attribution and date are given as the standard account.
+
 ## Indus Valley Civilization (history)
 
 | Claim | Value in lesson | Source | Confidence |
