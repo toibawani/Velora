@@ -158,6 +158,21 @@ The average natural background is given as roughly 2 to 3 millisieverts per year
 
 The average residue mass of 110 daltons is a standard approximate value and the worked example says so.
 
+## Metals (chemistry, rewritten this pass)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Hall and Héroult independently find aluminium electrolysis | 1886 | standard history | standard figure |
+| Mercury melting point | about -39 °C | periodic reference | certain |
+| Gallium melting point | about 30 °C | periodic reference | certain |
+| Tungsten melting point | about 3,422 °C | periodic reference | certain |
+| Aluminium in Earth's crust | about 8 percent by mass | USGS / OpenStax | standard figure |
+| Hall-Héroult temperature and energy | ~950 °C, ~14 kWh/kg Al | industry figures (varies by cell) | hedged |
+| Recycling aluminium saves energy | about 95 percent | industry figures | hedged |
+| Global cost of corrosion | ~$2.5 trillion/yr, ~3% of GDP | NACE IMPACT 2016 | uncertain, rounded |
+| Haematite iron mass fraction | 112/160 = 70% | arithmetic | certain |
+| Worked example | 0.70 x 0.80 x 1,000 = 560 kg | arithmetic | certain |
+
 ## Chromatography (chemistry, rewritten this pass)
 
 | Claim | Value in lesson | Source | Confidence |
