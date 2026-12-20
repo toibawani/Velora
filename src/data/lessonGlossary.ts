@@ -6416,6 +6416,83 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The loss of a protein\u2019s folded shape caused by heat, acid, salt or other stress, while its chain of amino acids stays intact. A denatured enzyme usually stops working.',
   },
+
+  // --- DNA and RNA ---
+  {
+    term: 'nucleotide',
+    definition:
+      'The single building block of DNA and RNA: a sugar, a phosphate group and one nitrogen-containing base. Billions of them joined end to end make a strand.',
+  },
+  {
+    term: 'base pair',
+    definition:
+      'Two bases on opposite strands of DNA that face each other and hold together through hydrogen bonds. Adenine pairs with thymine, and guanine pairs with cytosine.',
+  },
+  {
+    term: 'double helix',
+    definition:
+      'The shape of DNA: two twisted strands running in opposite directions, with paired bases on the inside. The twist is about ten and a half base pairs per full turn in the common form.',
+  },
+  {
+    term: 'deoxyribose',
+    definition:
+      'The five-carbon sugar in DNA. It is like ribose but has one oxygen fewer at the 2-prime position, which is the difference the name deoxyribonucleic acid records.',
+  },
+  {
+    term: 'ribose',
+    definition:
+      'The five-carbon sugar in RNA. It carries an oxygen group at the 2-prime position that deoxyribose lacks, and that group makes RNA easier to break down.',
+  },
+  {
+    term: 'phosphodiester bond',
+    definition:
+      'The strong link that joins one sugar to the next along the backbone of DNA or RNA, through a phosphate group. It is the chain that the sequence of bases hangs from.',
+  },
+  {
+    term: 'replication',
+    definition:
+      'The copying of DNA before a cell divides. Each strand of the double helix acts as a template for a new partner, so both daughter molecules keep half of the original.',
+  },
+  {
+    term: 'transcription',
+    definition:
+      'The copying of a DNA sequence into an RNA molecule by RNA polymerase. The RNA copy can then be used to make a protein or to perform a job as RNA itself.',
+  },
+  {
+    term: 'messenger rna',
+    definition:
+      'An RNA copy of a gene that carries the sequence from DNA to the ribosome. Its three-base codons are read in order to assemble a chain of amino acids.',
+  },
+  {
+    term: 'transfer rna',
+    definition:
+      'A small folded RNA molecule that carries one specific amino acid and matches it to the right codon on a messenger RNA. It acts as the adapter in translation.',
+  },
+  {
+    term: 'ribosomal rna',
+    definition:
+      'RNA that forms the structural and catalytic core of the ribosome. It is the most abundant kind of RNA in a cell, and the part that joins amino acids is RNA, not protein.',
+  },
+  {
+    term: 'ribozyme',
+    definition:
+      'An RNA molecule that catalyses a chemical reaction. Ribozymes showed that biological catalysis is not limited to proteins, and the ribosome itself is one.',
+  },
+  {
+    term: 'reverse transcriptase',
+    definition:
+      'An enzyme that copies RNA back into DNA, against the usual direction of genetic information flow. Retroviruses such as HIV use it to write their genome into a host cell.',
+  },
+  {
+    term: 'central dogma',
+    definition:
+      'The usual direction of genetic information flow: DNA to RNA to protein. The phrase is a summary of the common case, not an absolute law, because reverse transcription and prions exist.',
+  },
+  {
+    term: 'uracil',
+    definition:
+      'One of the four bases in RNA, pairing with adenine. It takes the place of thymine in DNA and differs from it by lacking one small methyl group.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
