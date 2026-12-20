@@ -18,22 +18,22 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Disciplines | 68 |
 | Atlas topics | 1201 |
 | Topics that open a read | 323 (27%) |
-| Lessons | 288 (147 done to the bar) |
+| Lessons | 288 (151 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
-| Written but below the bar | 145 |
+| Written but below the bar | 141 |
 | Empty (no read) | 878 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 4 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 2010 / 2010 |
+| Inline glossary links, resolved / total | 2055 / 2055 |
 
 ## By field
 
 | Field | topics | lessons (done) | entries (done) | thin | empty | avg words | median | sourced | linked | sim/game |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Science | 188 | 110 (19) | 12 (9) | 94 | 66 | 890 | 779 | 122 | 88 | 8 |
+| Science | 188 | 110 (23) | 12 (9) | 90 | 66 | 933 | 782 | 122 | 92 | 8 |
 | Philosophy | 88 | 16 (0) | 11 (10) | 17 | 61 | 744 | 479 | 27 | 16 | 0 |
 | History | 78 | 8 (0) | 12 (12) | 8 | 58 | 854 | 330 | 20 | 20 | 0 |
 | Political Science | 71 | 12 (5) | 0 (0) | 7 | 59 | 1271 | 932 | 12 | 12 | 0 |
@@ -140,7 +140,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Weird Biology & Unusual Life Forms / Unusual Biology | 25 | 24 (24) | 0 (0) | 0 | 1 | 1657 | 1653 | 24 | 24 | 0 |
 | Advanced Physics & Theoretical Science / Theoretical Physics | 25 | 25 (25) | 0 (0) | 0 | 0 | 1784 | 1750 | 25 | 25 | 0 |
 | Cognitive Science & Perception / Cognitive Science | 25 | 25 (25) | 0 (0) | 0 | 0 | 1323 | 1291 | 25 | 25 | 0 |
-| Science / Chemistry | 32 | 32 (6) | 0 (0) | 26 | 0 | 810 | 824 | 32 | 16 | 0 |
+| Science / Chemistry | 32 | 32 (10) | 0 (0) | 22 | 0 | 976 | 894 | 32 | 20 | 0 |
 | Science / Physics | 55 | 50 (6) | 1 (1) | 44 | 4 | 887 | 782 | 51 | 44 | 8 |
 
 ## Written topics
@@ -333,12 +333,12 @@ Every topic that opens a read, with its measured length. 323 rows.
 | Science / Chemistry | Chemical Bonding | lesson | 824 | 12 | 4 | 2 | 7 | thin |
 | Science / Chemistry | Chemical Equilibrium | lesson | 645 | 9 | 3 | 0 | 2 | thin |
 | Science / Chemistry | Chemical Kinetics | lesson | 638 | 9 | 3 | 0 | 4 | thin |
-| Science / Chemistry | Chromatography | lesson | 235 | 5 | 2 | 0 | 0 | thin |
+| Science / Chemistry | Chromatography | lesson | 1416 | 10 | 4 | 9 | 1 | done |
 | Science / Earth & Environmental Science | Climate Change | lesson | 778 | 11 | 3 | 2 | 3 | thin |
 | Science / Chemistry | Computational Chemistry | lesson | 972 | 10 | 3 | 4 | 5 | thin |
 | Science / Computer Science | Computer Architecture | deep-read | 399 | 4 | 1 | 2 | 1 | done |
 | Science / Computer Science | Computer Networks | deep-read | 344 | 4 | 1 | 0 | 0 | thin |
-| Science / Chemistry | Coordination Chemistry | lesson | 228 | 5 | 2 | 0 | 1 | thin |
+| Science / Chemistry | Coordination Chemistry | lesson | 1597 | 10 | 6 | 11 | 5 | done |
 | Science / Physics | Cosmology | lesson | 782 | 10 | 3 | 2 | 1 | thin |
 | Science / Physics | Crystals | lesson | 768 | 12 | 3 | 2 | 2 | thin |
 | Science / Physics | Current Electricity | lesson | 496 | 5 | 4 | 2 | 1 | thin |
@@ -382,7 +382,7 @@ Every topic that opens a read, with its measured length. 323 rows.
 | Science / Chemistry | Materials Chemistry | lesson | 978 | 10 | 3 | 2 | 0 | thin |
 | Science / Physics | Maxwell’s Equations | lesson | 487 | 5 | 4 | 0 | 1 | thin |
 | Science / Physics | Mechanical Waves | lesson | 520 | 5 | 3 | 0 | 1 | thin |
-| Science / Chemistry | Medicinal Chemistry | lesson | 219 | 5 | 2 | 0 | 0 | thin |
+| Science / Chemistry | Medicinal Chemistry | lesson | 1592 | 10 | 6 | 13 | 5 | done |
 | Science / Chemistry | Metabolism | lesson | 1006 | 10 | 3 | 3 | 2 | thin |
 | Science / Chemistry | Metals | lesson | 243 | 5 | 2 | 0 | 1 | thin |
 | Science / Chemistry | Minerals | lesson | 1728 | 10 | 6 | 10 | 0 | done |
@@ -406,7 +406,7 @@ Every topic that opens a read, with its measured length. 323 rows.
 | Science / Chemistry | Polymers | lesson | 268 | 5 | 2 | 0 | 0 | thin |
 | Science / Computer Science | Programming | deep-read | 402 | 4 | 1 | 2 | 0 | done |
 | Science / Biology | Protein Synthesis | lesson | 570 | 5 | 4 | 0 | 1 | thin |
-| Science / Chemistry | Proteins | lesson | 228 | 5 | 2 | 0 | 3 | thin |
+| Science / Chemistry | Proteins | lesson | 1628 | 11 | 6 | 12 | 2 | done |
 | Science / Physics | Quantum Computing | deep-read | 402 | 4 | 1 | 3 | 1 | done |
 | Science / Computer Science | Quantum Computing | deep-read | 402 | 4 | 1 | 3 | 1 | done |
 | Science / Physics | Quantum Entanglement | lesson | 764 | 10 | 3 | 2 | 2 | thin |
@@ -475,11 +475,7 @@ Every topic that opens a read, with its measured length. 323 rows.
 
 ## Thinnest written topics
 
-- Medicinal Chemistry (Science / Chemistry): 219 words, 5 parts, 2 sources, 0 links
 - Existence (Philosophy / Branches): 228 words, 4 parts, 1 sources, 1 links
-- Coordination Chemistry (Science / Chemistry): 228 words, 5 parts, 2 sources, 0 links
-- Proteins (Science / Chemistry): 228 words, 5 parts, 2 sources, 0 links
-- Chromatography (Science / Chemistry): 235 words, 5 parts, 2 sources, 0 links
 - Metals (Science / Chemistry): 243 words, 5 parts, 2 sources, 0 links
 - Non-metals (Science / Chemistry): 249 words, 5 parts, 2 sources, 0 links
 - Reactions (Science / Chemistry): 252 words, 5 parts, 2 sources, 0 links
@@ -495,6 +491,10 @@ Every topic that opens a read, with its measured length. 323 rows.
 - Ethics (Philosophy / Branches): 479 words, 9 parts, 4 sources, 0 links
 - Political Philosophy (Philosophy / Branches): 479 words, 8 parts, 3 sources, 0 links
 - Political Philosophy (Philosophy / Branches): 479 words, 8 parts, 3 sources, 0 links
+- Stoicism (Philosophy / Philosophical Traditions): 479 words, 9 parts, 3 sources, 0 links
+- Nuclear Physics (Science / Physics): 480 words, 5 parts, 4 sources, 1 links
+- Existentialism (Philosophy / Philosophical Traditions): 482 words, 9 parts, 3 sources, 0 links
+- Maxwell’s Equations (Science / Physics): 487 words, 5 parts, 4 sources, 0 links
 
 ## Reads that name a dictionary term but link to no entry
 
@@ -513,7 +513,7 @@ The dictionary has entries for these words, and the read mentions them without a
 - Cell Structure: Limit
 - Chemical Equilibrium: Concentration, Logarithm
 - Chemical Kinetics: Quantum Tunnelling, Activation Energy, Concentration, Enzymes
-- Coordination Chemistry: Catalysis
 - DNA: Function
+- Electric Fields: Momentum, Infinity
 
 Measured from src/data + src/minds + src/games by `scripts/inventory.js`. No counts are typed by hand.
