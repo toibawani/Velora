@@ -109,6 +109,25 @@ The average natural background is given as roughly 2 to 3 millisieverts per year
 | Laue X-ray diffraction | 1912; Bragg structures 1913 | standard physics history | standard figure |
 | Ice qualifies as a mineral when natural | yes; freezer ice does not | Smithsonian; Mineralogical Society of America FAQ | standard figure |
 
+## Medicinal chemistry (chemistry, rewritten this pass)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Ehrlich's compound 606 / Salvarsan | synthesised 1907, tested 1909, marketed 1910 | James Lind Library; British Journal of Pharmacology | certain |
+| Ehrlich's "magic bullet" lecture | 1908, Harben Lecture, London | James Lind Library | standard figure |
+| Domagk finds Prontosil active in mice | December 1932; human studies announced 1937; Nobel 1939 | Nobel Prize ceremony speech; British Journal of Pharmacology | certain |
+| Prontosil is a prodrug of sulfanilamide | yes | CDC EID; standard pharmacology | certain |
+| Salicin isolated by Leroux | 1829 | NLM, The Story of Aspirin | certain |
+| Aspirin made by Hoffmann / registered by Bayer | 1897 / 6 March 1899 | PMC historical analysis; NLM; C&EN | standard figure — attribution debated with Eichengrün |
+| Penicillin discovered by Fleming | 1928 | ACS Landmark; CDC EID | certain |
+| Florey and Chain start work at Oxford | 1939; first patient 1941 | ACS Landmark; C&EN | certain |
+| Hodgkin X-ray structure of penicillin, 1945 | 1945 | Science History Institute; ACS Landmark | certain |
+| Imatinib FDA approval and CML survival change | 2001; five-year survival 30% to ~90% | C&EN; EMA product page | standard figure |
+| Lipinski rule of five | 1997 paper; MW<500, logP<5, HBD≤5, HBA≤10 | Lipinski et al., Adv Drug Deliv Rev 1997; standard pharmacology | certain |
+| Aspirin MW ~180, logP ~1.2, 1 donor, 4 acceptors | arithmetic and standard data | PubChem; NLM | standard figure |
+| New drug cost $1–2 billion | quoted range, contested | Tufts/DiMasi vs critics | unsure — lesson says it is contested |
+| Thalidomide affected thousands of children | late 1950s–early 1960s | standard history | standard figure — counts vary |
+
 ## Indus Valley Civilization (history)
 
 | Claim | Value in lesson | Source | Confidence |
