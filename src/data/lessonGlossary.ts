@@ -6364,6 +6364,58 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A group of atoms that absorbs visible or ultraviolet light, usually because its electrons are spread over several bonds. The colour of a dye or a pigment comes from how its chromophore absorbs.',
   },
+
+  // --- Enzymes ---
+  {
+    term: 'substrate',
+    definition:
+      'The molecule an enzyme acts on, binding at the active site and being converted into product. The substrate is the starting material, not the thing left at the end.',
+  },
+  {
+    term: 'active site',
+    definition:
+      'The pocket on an enzyme where its substrate binds and the chemical reaction takes place. Its shape and chemical groups match the substrate, which is why one enzyme often ignores similar molecules.',
+  },
+  {
+    term: 'activation energy',
+    definition:
+      'The energy barrier a reaction must overcome before it can proceed. A catalyst lowers this barrier, which is why the reaction proceeds faster at the same temperature.',
+  },
+  {
+    term: 'transition state',
+    definition:
+      'The unstable arrangement of atoms at the top of a reaction barrier, partway between reactant and product. It exists for less than a blink and cannot be isolated, but an enzyme is shaped to bind it well.',
+  },
+  {
+    term: 'induced fit',
+    definition:
+      'The idea that an enzyme changes shape slightly as its substrate binds, so the active site tightens around the molecule. It replaces a rigid lock-and-key picture with a flexible one.',
+  },
+  {
+    term: 'turnover number',
+    definition:
+      'The number of substrate molecules one enzyme molecule converts into product per second when it is working flat out. It is a measure of how fast the enzyme works, not how tightly it binds.',
+  },
+  {
+    term: 'competitive inhibitor',
+    definition:
+      'A molecule that binds to the active site and blocks the substrate from entering. Raising the substrate concentration can overcome it, which is why it raises the apparent Km without lowering Vmax.',
+  },
+  {
+    term: 'allosteric site',
+    definition:
+      'A binding site on an enzyme separate from the active site. A molecule binding there changes the shape of the enzyme and can switch its activity up or down.',
+  },
+  {
+    term: 'cofactor',
+    definition:
+      'A non-protein chemical group, such as a metal ion or a vitamin-derived coenzyme, that an enzyme needs to work. A protein with the right sequence but the wrong cofactor can be inactive.',
+  },
+  {
+    term: 'denaturation',
+    definition:
+      'The loss of a protein\u2019s folded shape caused by heat, acid, salt or other stress, while its chain of amino acids stays intact. A denatured enzyme usually stops working.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
