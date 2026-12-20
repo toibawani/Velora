@@ -6560,6 +6560,58 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The energy an electron gains when it moves through a potential difference of one volt, about 1.6 times 10 to the minus 19 joules. Chemical bonds involve a few electronvolts; nuclear reactions involve millions.',
   },
+
+  // --- Minerals ---
+  {
+    term: 'mineral',
+    definition:
+      'A naturally occurring crystalline solid formed by geological processes, with a definite chemical composition. Ice in a snowbank counts; the ice in a drink does not, because it was made in a freezer.',
+  },
+  {
+    term: 'crystal lattice',
+    definition:
+      'The repeating three-dimensional arrangement of atoms in a crystal. Its symmetry decides the shape of the crystal and the directions in which it tends to break.',
+  },
+  {
+    term: 'silicate',
+    definition:
+      'A mineral built around silicon and oxygen, usually as a tetrahedron of one silicon atom and four oxygen atoms. Silicates make up about 90 percent of Earth\u2019s crust.',
+  },
+  {
+    term: 'silica tetrahedron',
+    definition:
+      'The basic unit of silicate minerals: a silicon atom at the centre with four oxygen atoms at the corners of a tetrahedron. Sharing the oxygens links the units into chains, sheets and frameworks.',
+  },
+  {
+    term: 'mohs scale',
+    definition:
+      'A ten-point scale of relative scratch hardness, introduced by Friedrich Mohs in 1812, from talc at 1 to diamond at 10. The steps are ordinal, not equal increases in hardness.',
+  },
+  {
+    term: 'cleavage',
+    definition:
+      'The tendency of a mineral to split along flat surfaces where its crystal lattice is weakest. Mica peels into sheets along a perfect cleavage; quartz has none and breaks with a curved fracture.',
+  },
+  {
+    term: 'ore',
+    definition:
+      'A rock or mineral body that can be mined at a profit for a useful element. Whether something is ore depends on grade, processing cost and market price, not on the mineral alone.',
+  },
+  {
+    term: 'mineraloid',
+    definition:
+      'A naturally occurring solid that has a mineral-like composition but no repeating crystal lattice. Opal is the usual example, because its silica is amorphous.',
+  },
+  {
+    term: 'x-ray diffraction',
+    definition:
+      'A technique that shines X-rays through a crystal and records how the atoms scatter them. The pattern reveals the arrangement of atoms and is the standard proof of a mineral\u2019s structure.',
+  },
+  {
+    term: 'biomineralization',
+    definition:
+      'The formation of hard minerals by living organisms, such as calcium carbonate in shells and calcium phosphate in bones and teeth. It is one of the main ways biologically made minerals enter the geological record.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
