@@ -6612,6 +6612,58 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The formation of hard minerals by living organisms, such as calcium carbonate in shells and calcium phosphate in bones and teeth. It is one of the main ways biologically made minerals enter the geological record.',
   },
+
+  // --- Medicinal chemistry ---
+  {
+    term: 'medicinal chemistry',
+    definition:
+      'The branch of chemistry that designs and modifies molecules to make them useful as medicines. It works on both what a molecule does to a biological target and what the body does to the molecule.',
+  },
+  {
+    term: 'drug target',
+    definition:
+      'The molecule in the body that a drug binds to in order to change a biological process, usually a protein such as an enzyme, receptor, channel or transporter.',
+  },
+  {
+    term: 'lead compound',
+    definition:
+      'A molecule that shows some useful activity against a target and is used as the starting point for making improved relatives. A lead is not a drug yet; it is the first foothold.',
+  },
+  {
+    term: 'structure-activity relationship',
+    definition:
+      'The study of how changing parts of a molecule changes its biological effect. Making one close relative at a time and testing each builds a map of which parts of the molecule matter.',
+  },
+  {
+    term: 'pharmacokinetics',
+    definition:
+      'What the body does to a drug: how it is absorbed, distributed, broken down and removed. A molecule can bind its target well and still fail if it never reaches the target in useful amounts.',
+  },
+  {
+    term: 'bioavailability',
+    definition:
+      'The fraction of a dose of a drug that reaches the bloodstream unchanged. A drug taken by mouth can lose much of its dose to stomach acid, gut enzymes and the liver before it ever circulates.',
+  },
+  {
+    term: 'lipinski rule of five',
+    definition:
+      'A rough set of filters for whether a molecule is likely to be absorbed when swallowed: molecular weight under 500, logP under 5, no more than 5 hydrogen-bond donors and no more than 10 acceptors. Many useful drugs break one or more of the rules.',
+  },
+  {
+    term: 'prodrug',
+    definition:
+      'A compound that is inactive as taken and is converted into the active drug by chemistry in the body. Prontosil, an early antibacterial dye, is a prodrug that releases sulfanilamide.',
+  },
+  {
+    term: 'chemotherapy',
+    definition:
+      'The use of a chemical to treat disease, especially a synthetic drug aimed at an infectious organism or a cancer cell. Paul Ehrlich coined the term in the early twentieth century, before it became almost a synonym for cancer treatment.',
+  },
+  {
+    term: 'enantiomer',
+    definition:
+      'One of two mirror-image forms of the same molecule that cannot be laid on top of each other. They have the same formula but can act differently in the body, which is why ibuprofen is sold as a mixture in which one form does the work.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
