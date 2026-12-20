@@ -158,6 +158,16 @@ The average natural background is given as roughly 2 to 3 millisieverts per year
 
 The average residue mass of 110 daltons is a standard approximate value and the worked example says so.
 
+## Functional groups (chemistry, rewritten this pass)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Hoffmann makes acetylsalicylic acid at Bayer; Aspirin sold 1899 | 1897 and 1899 | standard history; Science History Institute | standard figure |
+| Typical pKa values | alcohol ~16, carboxylic acid ~5, phenol ~10 | standard reference tables | standard figures |
+| Boiling points | ethane -89 °C, ethanol 78 °C, ethanoic acid 118 °C | standard reference data | certain |
+| Aspirin yield worked example | 10.0 g x 180/138 = 13.0 g; 11.0/13.0 = about 85% | arithmetic | certain |
+| Mass balance | 138 + 102 = 180 + 60 | arithmetic | certain |
+
 ## Reactions (chemistry, rewritten this pass)
 
 | Claim | Value in lesson | Source | Confidence |
