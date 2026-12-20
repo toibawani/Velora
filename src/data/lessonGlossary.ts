@@ -6773,6 +6773,48 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The tendency of oily, water-repelling parts of molecules to cluster together in water, because water molecules gain freedom when they are released from the oily surface. It is a major force driving protein folding and membrane assembly.',
   },
+
+  // --- Chromatography ---
+  {
+    term: 'chromatography',
+    definition:
+      'A family of methods that separates a mixture by letting it move past a material that holds different molecules with different strength. The name was coined from the Greek for colour writing after plant pigments separated into bands.',
+  },
+  {
+    term: 'stationary phase',
+    definition:
+      'The material in chromatography that stays in place and slows molecules down. It can be a powder, a film or a surface with chemically bonded groups.',
+  },
+  {
+    term: 'mobile phase',
+    definition:
+      'The fluid in chromatography that carries the sample through or over the stationary phase. It is a gas in gas chromatography and a liquid in liquid chromatography.',
+  },
+  {
+    term: 'retention factor',
+    definition:
+      'In thin-layer or paper chromatography, the distance a spot moves divided by the distance the solvent front moves. A value near 0 means the compound is held tightly by the stationary phase; near 1 means it is carried along easily.',
+  },
+  {
+    term: 'thin-layer chromatography',
+    definition:
+      'A quick separation on a plate coated with a thin layer of silica, with a liquid solvent climbing by capillary action. Dyes and many other compounds appear as visible spots at characteristic heights.',
+  },
+  {
+    term: 'gas chromatography',
+    definition:
+      'A separation in which a gas carries vaporised sample through a long column coated with a liquid or polymer. Volatile compounds leave at different retention times, and the method is often joined to a mass spectrometer.',
+  },
+  {
+    term: 'high-performance liquid chromatography',
+    definition:
+      'A liquid separation that pumps solvent at high pressure through a column of very small particles. It can separate non-volatile and heat-sensitive compounds such as drugs and proteins.',
+  },
+  {
+    term: 'reverse phase',
+    definition:
+      'A liquid chromatography setup with a non-polar stationary phase and a polar mobile phase. Polar molecules leave first, while oily molecules are held longer.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
