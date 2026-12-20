@@ -35,7 +35,6 @@
     "chemistry/reactions",
     "chemistry/solutions",
     "chemistry/thermodynamics",
-    "economics/inflation",
     "geography/caves",
     "geography/glaciers",
     "geography/monsoons",
@@ -134,15 +133,12 @@
     "physics/wave-motion",
     "physics/wave-particle-duality",
     "physics/work-energy-power",
-    "political-science/anarchism",
     "political-science/constitution",
     "political-science/democracy",
     "political-science/diplomacy",
     "political-science/electoral-systems",
     "political-science/federalism",
     "political-science/feminism",
-    "political-science/nuclear-politics",
-    "political-science/sovereignty",
     "political-science/state",
     "psychology/memory"
   ]
