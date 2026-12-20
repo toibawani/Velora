@@ -6307,6 +6307,63 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'Two-way signalling route between the gut, its microbes and the brain, through nerves, hormones and immune signals.',
   },
+
+  // --- Spectroscopy ---
+  {
+    term: 'spectroscopy',
+    definition:
+      'Measuring how matter absorbs or emits light to learn about its structure. Each method reads a different kind of energy jump, so a spectrum is a pattern of measurements rather than a photograph.',
+  },
+  {
+    term: 'spectrum',
+    definition:
+      'The spread of light from a source sorted by wavelength, or the pattern of absorption and emission lines an element leaves on that spread.',
+  },
+  {
+    term: 'absorption line',
+    definition:
+      'A dark gap in a spectrum where atoms between the light source and the detector have taken out light of one exact wavelength. The missing light is as informative as the light that arrives.',
+  },
+  {
+    term: 'emission line',
+    definition:
+      'A bright line at one exact wavelength emitted when an excited atom drops to a lower energy level. Every element has its own pattern of these lines.',
+  },
+  {
+    term: 'diffraction grating',
+    definition:
+      'A surface ruled with many fine parallel lines that bends each wavelength of light by a different amount. It spreads light into a spectrum and lets a spectrometer compare wavelengths precisely.',
+  },
+  {
+    term: 'wavenumber',
+    definition:
+      'The number of waves that fit in one centimetre, written in reciprocal centimetres. Infrared spectra use it because it is proportional to the energy of a vibration.',
+  },
+  {
+    term: 'infrared spectroscopy',
+    definition:
+      'A method that shines infrared light through a sample and records which bond vibrations absorb it. Different bonds absorb at characteristic wavenumbers, such as a C=O near 1700 reciprocal centimetres.',
+  },
+  {
+    term: 'absorbance',
+    definition:
+      'A measure of how much light a sample removes at a chosen wavelength, equal to the logarithm of the ratio of incoming to transmitted light. It rises in proportion to concentration while the solution is dilute.',
+  },
+  {
+    term: 'chemical shift',
+    definition:
+      'The offset in an NMR signal that shows how shielded a nucleus is by the electrons around it. It is reported in parts per million so that instruments with different magnet strengths give comparable values.',
+  },
+  {
+    term: 'mass spectrometry',
+    definition:
+      'A method that turns molecules into ions and sorts the fragments by mass-to-charge ratio. It gives molecular mass and fragmentation clues, and it is often paired with chromatography.',
+  },
+  {
+    term: 'chromophore',
+    definition:
+      'A group of atoms that absorbs visible or ultraviolet light, usually because its electrons are spread over several bonds. The colour of a dye or a pigment comes from how its chromophore absorbs.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
