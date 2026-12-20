@@ -7003,6 +7003,53 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The international system of rules for naming chemical compounds. For organic molecules it names the longest carbon chain, gives the main functional group a suffix and numbers the chain to locate each group.',
   },
+
+  // --- Periodic table ---
+  {
+    term: 'group',
+    definition:
+      'A vertical column of the periodic table. Elements in the same group have the same number of outer-shell electrons and similar chemistry.',
+  },
+  {
+    term: 'period',
+    definition:
+      'A horizontal row of the periodic table. Going across a period adds one proton and one outer-shell electron at a time.',
+  },
+  {
+    term: 'valence electron',
+    definition:
+      'An electron in the outermost shell of an atom. Valence electrons take part in bonding and reactions, and their number repeats down each group of the periodic table.',
+  },
+  {
+    term: 's-block',
+    definition:
+      'The left part of the periodic table, groups 1 and 2, where s orbitals are being filled. It contains the alkali metals and alkaline earth metals.',
+  },
+  {
+    term: 'p-block',
+    definition:
+      'The right part of the periodic table, groups 13 to 18, where p orbitals are being filled. It contains metals, metalloids and non-metals, including the halogens and noble gases.',
+  },
+  {
+    term: 'd-block',
+    definition:
+      'The central part of the periodic table where d orbitals are being filled. It contains the transition metals such as iron, copper and gold.',
+  },
+  {
+    term: 'f-block',
+    definition:
+      'The two extra rows printed below the main table, where f orbitals are being filled. It contains the lanthanides and actinides.',
+  },
+  {
+    term: 'lanthanide',
+    definition:
+      'One of the fifteen elements from lanthanum to lutetium, in the first row of the f-block. Lanthanides are used in magnets, lasers and phosphors.',
+  },
+  {
+    term: 'actinide',
+    definition:
+      'One of the fifteen elements from actinium to lawrencium, in the second row of the f-block. All actinides are radioactive, and uranium and plutonium are the best known.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
