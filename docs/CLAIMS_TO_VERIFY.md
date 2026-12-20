@@ -158,6 +158,19 @@ The average natural background is given as roughly 2 to 3 millisieverts per year
 
 The average residue mass of 110 daltons is a standard approximate value and the worked example says so.
 
+## Reactions (chemistry, rewritten this pass)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Walden reports inversion | 1896 | standard history | standard figure |
+| Ingold and Hughes develop SN1/SN2 language | 1930s, University College London | standard history | standard figure |
+| Markovnikov's rule | 1870 | standard history | standard figure |
+| Zaitsev's rule | 1875 | standard history | standard figure |
+| Ethene hydration conditions | about 300 °C, high pressure, phosphoric acid | industry summaries | typical values |
+| Ethanol dehydration | about 170 °C with concentrated sulfuric acid | standard teaching | typical values |
+| Worked rate table | first order in each, SN2 | arithmetic | certain |
+| Tollens' reagent gives a silver mirror with aldehydes | standard test | reference | certain |
+
 ## Non-metals (chemistry, rewritten this pass)
 
 | Claim | Value in lesson | Source | Confidence |
