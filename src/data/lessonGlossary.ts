@@ -6711,6 +6711,68 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'Describing a substance with unpaired electrons that is weakly pulled into a magnetic field. Many transition-metal complexes are paramagnetic, which is a clue to how their electrons are arranged.',
   },
+
+  // --- Proteins ---
+  {
+    term: 'protein',
+    definition:
+      'A chain of amino acids folded into a specific three-dimensional shape. Proteins carry out most of the work in a cell, including catalysis, structure, transport and signalling.',
+  },
+  {
+    term: 'amino acid',
+    definition:
+      'One of the twenty building blocks that are linked to make proteins. Each has an amino group, a carboxyl group and a side chain that gives it its own chemical character.',
+  },
+  {
+    term: 'peptide bond',
+    definition:
+      'The bond that links two amino acids in a chain. It forms when a carboxyl group reacts with an amino group and a water molecule is released, which is why building a chain is called a condensation reaction.',
+  },
+  {
+    term: 'primary structure',
+    definition:
+      'The sequence of amino acids in a protein chain. The sequence is written from one end to the other and determines how the chain can fold.',
+  },
+  {
+    term: 'secondary structure',
+    definition:
+      'Local folding of a protein backbone into regular shapes held by hydrogen bonds, mainly the alpha helix and the beta sheet. It depends on the peptide bonds, not on the side chains.',
+  },
+  {
+    term: 'tertiary structure',
+    definition:
+      'The overall three-dimensional shape of a single protein chain. It is held together by interactions between side chains, including oily regions hiding from water.',
+  },
+  {
+    term: 'quaternary structure',
+    definition:
+      'The assembly of two or more protein chains into one working complex. Haemoglobin, built from four chains, is the classic example.',
+  },
+  {
+    term: 'alpha helix',
+    definition:
+      'A common secondary structure in which a protein chain coils into a spiral, held by hydrogen bonds between backbone atoms about four residues apart. Pauling, Corey and Branson proposed it in 1951.',
+  },
+  {
+    term: 'beta sheet',
+    definition:
+      'A secondary structure in which two or more stretches of a protein chain lie side by side and join through hydrogen bonds, forming a flat pleated sheet.',
+  },
+  {
+    term: 'chaperone',
+    definition:
+      'A protein that helps other proteins fold or refold and prevents them from clumping together. Cells have several families of chaperones that use energy from ATP to do this.',
+  },
+  {
+    term: 'prion',
+    definition:
+      'A misfolded protein that can make normal copies of the same protein adopt its abnormal shape. Prions spread disease without any DNA or RNA, and they are the cause of Creutzfeldt-Jakob disease and mad cow disease.',
+  },
+  {
+    term: 'hydrophobic effect',
+    definition:
+      'The tendency of oily, water-repelling parts of molecules to cluster together in water, because water molecules gain freedom when they are released from the oily surface. It is a major force driving protein folding and membrane assembly.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
