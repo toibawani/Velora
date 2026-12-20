@@ -6882,6 +6882,43 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The chart that arranges the elements in order of proton number so that elements with similar chemistry fall in the same column.',
   },
+
+  // --- Non-metals ---
+  {
+    term: 'non-metal',
+    definition:
+      'An element that holds its outer electrons tightly, so it tends to gain or share them rather than give them away. Non-metals are usually poor conductors and include oxygen, carbon, nitrogen and chlorine.',
+  },
+  {
+    term: 'halogen',
+    definition:
+      'An element in group 17 of the periodic table, such as fluorine, chlorine, bromine or iodine. Each has seven outer electrons and reacts strongly to gain one more.',
+  },
+  {
+    term: 'noble gas',
+    definition:
+      'An element in group 18 of the periodic table, such as helium, neon or argon. These gases have full outer shells, so they are very reluctant to react.',
+  },
+  {
+    term: 'nitrogen fixation',
+    definition:
+      'The process of turning nitrogen gas from the air into compounds that living things can use. Some bacteria do it naturally, and the Haber process does it in factories.',
+  },
+  {
+    term: 'Haber process',
+    definition:
+      'The industrial reaction of nitrogen with hydrogen over an iron catalyst at high pressure to make ammonia, mostly for fertiliser.',
+  },
+  {
+    term: 'allotrope',
+    definition:
+      'A form of an element in the same physical state that differs in how the atoms are joined. Diamond and graphite are both allotropes of carbon.',
+  },
+  {
+    term: 'ozone',
+    definition:
+      'A form of oxygen with three atoms per molecule, O3. High in the atmosphere it blocks harmful ultraviolet light; near the ground it is an irritant and part of smog.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
