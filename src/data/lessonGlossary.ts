@@ -6493,6 +6493,73 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'One of the four bases in RNA, pairing with adenine. It takes the place of thymine in DNA and differs from it by lacking one small methyl group.',
   },
+
+  // --- Nuclear chemistry ---
+  {
+    term: 'radioactivity',
+    definition:
+      'The spontaneous emission of particles or rays from an unstable atomic nucleus. It happens without heat, light or any chemical trigger, and it changes one element into another.',
+  },
+  {
+    term: 'alpha decay',
+    definition:
+      'A radioactive process in which a nucleus emits a helium-4 nucleus, two protons and two neutrons. The atom moves two places down the periodic table, and the alpha particle stops quickly in air or paper.',
+  },
+  {
+    term: 'beta decay',
+    definition:
+      'A radioactive process in which a neutron in a nucleus turns into a proton, or a proton into a neutron, and the nucleus emits an electron or a positron. The atom moves one place along the periodic table.',
+  },
+  {
+    term: 'gamma ray',
+    definition:
+      'A very high-energy photon emitted by an excited atomic nucleus. It has no electric charge, so it travels far and needs dense shielding to stop it.',
+  },
+  {
+    term: 'nuclear fission',
+    definition:
+      'The splitting of a heavy nucleus, usually after it absorbs a neutron, into two lighter nuclei plus more neutrons and a large release of energy. It is the reaction in current nuclear reactors.',
+  },
+  {
+    term: 'nuclear fusion',
+    definition:
+      'The joining of two light nuclei into a heavier one, which releases energy. Stars run on it, and copying it in a controlled reactor is hard because the nuclei repel each other.',
+  },
+  {
+    term: 'chain reaction',
+    definition:
+      'A self-sustaining sequence of nuclear fissions in which the neutrons from one split trigger further splits. It can run steadily in a reactor or rapidly in a weapon.',
+  },
+  {
+    term: 'critical mass',
+    definition:
+      'The smallest amount of fissile material that can sustain a chain reaction. It depends on shape, purity, density and surrounding material, not on the mass alone.',
+  },
+  {
+    term: 'radioactive tracer',
+    definition:
+      'A small amount of a radioactive isotope used to follow a substance through a body, a pipe or a process. Its radiation acts as a signal, and its half-life is chosen to fade quickly.',
+  },
+  {
+    term: 'ionising radiation',
+    definition:
+      'Radiation with enough energy to knock electrons out of atoms and break chemical bonds, including DNA. X-rays, gamma rays and alpha and beta particles are ionising; ordinary light is not.',
+  },
+  {
+    term: 'sievert',
+    definition:
+      'The unit of radiation dose that accounts for biological effect, abbreviated Sv. One sievert is 1,000 millisieverts, and a chest X-ray delivers roughly 0.1 millisieverts.',
+  },
+  {
+    term: 'binding energy',
+    definition:
+      'The energy that holds a nucleus together, equal to the mass that would be released if its protons and neutrons were separated. Per nucleon it peaks near iron, which is why both fission and fusion can release energy.',
+  },
+  {
+    term: 'electron volt',
+    definition:
+      'The energy an electron gains when it moves through a potential difference of one volt, about 1.6 times 10 to the minus 19 joules. Chemical bonds involve a few electronvolts; nuclear reactions involve millions.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
