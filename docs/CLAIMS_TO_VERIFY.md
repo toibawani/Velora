@@ -158,6 +158,17 @@ The average natural background is given as roughly 2 to 3 millisieverts per year
 
 The average residue mass of 110 daltons is a standard approximate value and the worked example says so.
 
+## Periodic table (chemistry, rewritten this pass)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Mendeleev publishes table | 1869 | standard history | standard figure |
+| Gallium, scandium, germanium found | 1875, 1879, 1886 | standard history | standard figures |
+| Moseley X-ray nuclear charge | 1913-1914 | standard history | standard figure |
+| Seventh period complete | elements up to 118 named | IUPAC announcements through 2016 | certain |
+| Worked electron example | 2,8,8,2 = calcium, group 2, period 4 | standard | certain |
+| Oganesson predicted to be solid and chemically unusual | calculations, not measured | superheavy element literature | hedged |
+
 ## Functional groups (chemistry, rewritten this pass)
 
 | Claim | Value in lesson | Source | Confidence |
