@@ -6919,6 +6919,48 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A form of oxygen with three atoms per molecule, O3. High in the atmosphere it blocks harmful ultraviolet light; near the ground it is an irritant and part of smog.',
   },
+
+  // --- Reactions ---
+  {
+    term: 'substitution reaction',
+    definition:
+      'A reaction in which one atom or group in a molecule is replaced by another. In organic chemistry a nucleophile often replaces a leaving group such as a halide.',
+  },
+  {
+    term: 'elimination reaction',
+    definition:
+      'A reaction that removes atoms from two neighbouring carbons and forms a double bond between them. Heat and a strong base usually favour it.',
+  },
+  {
+    term: 'addition reaction',
+    definition:
+      'A reaction that adds atoms across a double or triple bond, turning it into a single bond or making a saturated product. Hydrogenation of an alkene is an example.',
+  },
+  {
+    term: 'nucleophilic substitution',
+    definition:
+      'A replacement reaction in which an electron-rich species attacks a carbon and displaces a leaving group. It can go in one step (SN2) or in two steps through a carbocation (SN1).',
+  },
+  {
+    term: 'carbocation',
+    definition:
+      'A carbon atom with a positive charge and only three bonds, formed as an intermediate in some reactions. It is flat and can be attacked from either side.',
+  },
+  {
+    term: 'leaving group',
+    definition:
+      'The group that departs with the electrons of a broken bond during substitution or elimination. Halide ions are common leaving groups.',
+  },
+  {
+    term: 'hydrogenation',
+    definition:
+      'Adding hydrogen across a double or triple bond, usually over a nickel, palladium or platinum catalyst. It turns alkenes into alkanes and can harden oils.',
+  },
+  {
+    term: 'mechanism',
+    definition:
+      'A step-by-step account of how bonds break and form in a reaction, drawn with curly arrows to show electron movement. It is a model supported by rate, isotope and stereochemical evidence.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
