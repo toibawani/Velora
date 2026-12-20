@@ -95,6 +95,20 @@ The 1868 eclipse was at Guntur, India, on 18 August; the line was near but not a
 
 The average natural background is given as roughly 2 to 3 millisieverts per year because published figures vary with place and with whether medical exposure is included. The 25 percent carbon-14 worked example is arithmetic from the stated 5,730-year half-life.
 
+## Minerals (chemistry, rewritten this pass)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| IMA definition of a mineral | 1995, Ernest Nickel | Mindat, What is a mineral? | certain |
+| Valid mineral species | more than 6,200 by 2026 | IMA list via Wikipedia; rockhounding summary | standard figure — changes as IMA approves species |
+| New species approved per year | about 90–150 | IMA CNMNC; Wikipedia list article | standard figure |
+| Feldspar share of crust | ~60 percent | USGS, Mineral resource of the month: feldspar | standard figure |
+| Silicates share of crust | ~90 percent | standard geology texts; Visionlearning | standard figure |
+| Mohs scale introduced | 1812 (expanded in 1822 text) | Science History Institute; Britannica; USGS/Auckland (1822) | standard figure — both dates appear, explained in lesson |
+| IMA scale reference minerals | talc 1 to diamond 10 | Science History Institute; University of Auckland | certain |
+| Laue X-ray diffraction | 1912; Bragg structures 1913 | standard physics history | standard figure |
+| Ice qualifies as a mineral when natural | yes; freezer ice does not | Smithsonian; Mineralogical Society of America FAQ | standard figure |
+
 ## Indus Valley Civilization (history)
 
 | Claim | Value in lesson | Source | Confidence |
