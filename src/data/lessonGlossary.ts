@@ -7623,6 +7623,61 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A social amoeba used to study how single cells cooperate to build a fruiting body. Wild clones can cheat by taking fewer places in the dead stalk and more places in the spores.',
   },
+  {
+    term: 'insertion sequence',
+    definition:
+      'A short piece of DNA found in bacteria that can move from one place in a genome to another. An insertion sequence can land inside a gene and switch it off.',
+  },
+  {
+    term: 'hybrid dysgenesis',
+    definition:
+      'A condition in the offspring of certain crosses in fruit flies, with mutations, sterility and chromosome breaks. In the P-M system it is caused by P elements that start to move.',
+  },
+  {
+    term: 'p element',
+    definition:
+      'A family of transposons in the fruit fly Drosophila. P strains carry tens of copies, and the elements can move in the offspring of crosses between P and M strains.',
+  },
+  {
+    term: 'integrase',
+    definition:
+      'An enzyme that inserts a piece of DNA into a chromosome. Retroviruses and many retrotransposons use one to place a new DNA copy into the genome.',
+  },
+  {
+    term: 'transposon tagging',
+    definition:
+      'A method of finding a gene by letting a transposon insert into it. The inserted element acts as a tag that marks where the gene sits in the genome.',
+  },
+  {
+    term: 'sleeping beauty',
+    definition:
+      'A working transposon rebuilt in 1997 from damaged Tc1-like elements found in fish. Researchers corrected the old mutations and used the restored element to insert DNA into fish, mouse and human cells.',
+  },
+  {
+    term: 'v(d)j recombination',
+    definition:
+      'The cutting and joining of gene segments that gives antibodies and T-cell receptors their huge range of targets. RAG1 and RAG2 carry out the reaction in jawed vertebrates.',
+  },
+  {
+    term: 'rag1',
+    definition:
+      'A protein that cuts DNA at signal sequences during V(D)J recombination. Its catalytic core is closely related to the transposase of Transib transposons.',
+  },
+  {
+    term: 'rag2',
+    definition:
+      'A partner protein of RAG1 in V(D)J recombination. Genes for RAG1-like and RAG2-like proteins sit side by side in some Transib transposons.',
+  },
+  {
+    term: 'transib transposon',
+    definition:
+      'A family of DNA transposons whose transposase is related to the core of RAG1. Transib elements are found in flies, mosquitoes and several other animals.',
+  },
+  {
+    term: 'effective population size',
+    definition:
+      'The number of individuals that effectively contribute genes to the next generation of a population. A small effective population size makes random drift stronger compared with natural selection.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
