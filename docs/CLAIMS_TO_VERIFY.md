@@ -37,6 +37,199 @@ which molecule each belongs to. It now names cyclohexene for 120 and benzene
 for 208. That was the real defect: the numbers were right, the referents were
 not.
 
+## Spectroscopy (chemistry, rewritten this pass)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Wollaston sees dark solar lines | 1802 | Spectroscopy Online timeline; MIT Spectroscopy history | standard figure |
+| Fraunhofer maps solar lines, 574, labels A–K | 1814 onward | Fraunhofer biography; Spectroscopy Online; MIT | standard figure |
+| Kirchhoff and Bunsen explain elemental spectra | 1859 | Heidelberg University Kirchhoff exhibit; APS News 1860 | certain |
+| Caesium and rubidium discovered spectroscopically | 1860, 1861 | APS News, Discovery of Cesium; Kirchhoff exhibit | certain |
+| Helium found in the Sun by Janssen and Lockyer | 1868 | APS News, Discovery of Helium; OpenStax Astronomy 5.3 | certain |
+| Ramsay isolates helium on Earth | 1895 | standard history (Ramsay, cleveite) | standard figure |
+| Balmer formula for hydrogen | 1885 | standard history | standard figure |
+| Bohr explains discrete energy levels | 1913 | standard history | certain |
+| O-H stretch ~3300 cm⁻¹, C=O ~1700 cm⁻¹ | OpenStax-style textbook values | OpenStax Chemistry 2e, ch. 20 | standard figure |
+| Sodium D lines near 589 nm | standard value, 589.0 and 589.6 nm | standard spectroscopy reference | certain |
+
+The 1868 eclipse was at Guntur, India, on 18 August; the line was near but not at the sodium D position. Both Janssen and Lockyer observed it, and the naming attribution and date are given as the standard account.
+
+## DNA and RNA (chemistry, rewritten this pass)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Miescher isolates nuclein | 1869, Tübingen, from leukocytes | NIH Visible Proofs; NCERT chapter 5 | certain |
+| Avery, MacLeod and McCarty show DNA transforms bacteria | 1944 | NIH Visible Proofs | certain |
+| Hershey and Chase show DNA enters the cell | 1952 | NIH Visible Proofs | certain |
+| Chargaff's A=T and G=C ratios | 1950 | NIH Visible Proofs; NCERT | certain |
+| Photo 51 taken by Franklin and Gosling | early 1950s, King's College London | Science History Institute | standard figure |
+| Watson and Crick Nature paper | 25 April 1953 | Nature 171, 737 (1953) | certain |
+| Nobel Prize to Watson, Crick, Wilkins | 1962; Franklin died 1958 | Nobel records; Science History Institute | certain |
+| B-DNA rise per base pair | 0.34 nm; ~10.5 bp per turn | standard structural biology | standard figure |
+| Ribose 2'-OH, uracil in RNA | yes | OpenStax Concepts of Biology 9.1; NIH NBK558999 | certain |
+| Ribozymes discovered by Cech and Altman | early 1980s; Nobel 1989 | Nobel Prize Chemistry 1989 | certain |
+| Ribosome catalytic core is rRNA | high-resolution structures 2000 | Nobel Prize Chemistry 2009; Cech Nobel article | standard figure |
+| RNA world named by Gilbert | 1986 | Altman, Nobel Prize article | certain |
+| Reverse transcriptase discovered | 1970, Temin and Baltimore | NCBI RNA history; Nobel records | certain |
+| Human genome size | ~3.1 billion base pairs | current human genome assemblies | standard figure |
+
+## Nuclear chemistry (chemistry, rewritten this pass)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Becquerel discovers radioactivity | 1896 | AIP chronology; Nuclear Museum timeline | certain |
+| Curies discover polonium and radium | 1898 | AIP chronology; Académie des sciences note | certain |
+| Rutherford nucleus model | 1911 | AIP chronology; APS News 1911 | certain |
+| Chadwick discovers neutron | 1932 | AIP chronology; APS News | certain |
+| Hahn and Strassmann report barium from neutron-irradiated uranium | December 1938 | Nuclear Museum timeline | certain |
+| Meitner and Frisch interpret fission | December 1938 / January 1939 | Nuclear Museum timeline; Stanford history | certain |
+| Fermi's Chicago Pile-1 goes critical | 2 December 1942 | Nuclear Museum; NPS lesson | certain |
+| Energy release per fission | about 200 MeV | standard nuclear physics | standard figure |
+| Sun p-p chain net energy | about 27 MeV per helium nucleus | standard solar model | standard figure |
+| Carbon-14 half-life | 5,730 years | standard radiocarbon literature | standard figure |
+| Uranium-235 / uranium-238 half-lives | ~704 million / ~4.47 billion years | standard nuclear data | standard figure |
+| Tc-99m / I-131 half-lives | ~6 hours / ~8 days | standard medical isotope data | standard figure |
+| Natural background dose | ~2–3 mSv per year | UNSCEAR global average ~2.4 mSv | standard figure |
+| NIF fusion shot | December 2022, laser fusion gain over target energy | NIF/LLNL announcement | standard figure |
+| Linear no-threshold model | used for protection, contested at low dose | ICRP; low-dose radiation literature | unsure — lesson says it is debated |
+
+The average natural background is given as roughly 2 to 3 millisieverts per year because published figures vary with place and with whether medical exposure is included. The 25 percent carbon-14 worked example is arithmetic from the stated 5,730-year half-life.
+
+## Minerals (chemistry, rewritten this pass)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| IMA definition of a mineral | 1995, Ernest Nickel | Mindat, What is a mineral? | certain |
+| Valid mineral species | more than 6,200 by 2026 | IMA list via Wikipedia; rockhounding summary | standard figure — changes as IMA approves species |
+| New species approved per year | about 90–150 | IMA CNMNC; Wikipedia list article | standard figure |
+| Feldspar share of crust | ~60 percent | USGS, Mineral resource of the month: feldspar | standard figure |
+| Silicates share of crust | ~90 percent | standard geology texts; Visionlearning | standard figure |
+| Mohs scale introduced | 1812 (expanded in 1822 text) | Science History Institute; Britannica; USGS/Auckland (1822) | standard figure — both dates appear, explained in lesson |
+| IMA scale reference minerals | talc 1 to diamond 10 | Science History Institute; University of Auckland | certain |
+| Laue X-ray diffraction | 1912; Bragg structures 1913 | standard physics history | standard figure |
+| Ice qualifies as a mineral when natural | yes; freezer ice does not | Smithsonian; Mineralogical Society of America FAQ | standard figure |
+
+## Medicinal chemistry (chemistry, rewritten this pass)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Ehrlich's compound 606 / Salvarsan | synthesised 1907, tested 1909, marketed 1910 | James Lind Library; British Journal of Pharmacology | certain |
+| Ehrlich's "magic bullet" lecture | 1908, Harben Lecture, London | James Lind Library | standard figure |
+| Domagk finds Prontosil active in mice | December 1932; human studies announced 1937; Nobel 1939 | Nobel Prize ceremony speech; British Journal of Pharmacology | certain |
+| Prontosil is a prodrug of sulfanilamide | yes | CDC EID; standard pharmacology | certain |
+| Salicin isolated by Leroux | 1829 | NLM, The Story of Aspirin | certain |
+| Aspirin made by Hoffmann / registered by Bayer | 1897 / 6 March 1899 | PMC historical analysis; NLM; C&EN | standard figure — attribution debated with Eichengrün |
+| Penicillin discovered by Fleming | 1928 | ACS Landmark; CDC EID | certain |
+| Florey and Chain start work at Oxford | 1939; first patient 1941 | ACS Landmark; C&EN | certain |
+| Hodgkin X-ray structure of penicillin, 1945 | 1945 | Science History Institute; ACS Landmark | certain |
+| Imatinib FDA approval and CML survival change | 2001; five-year survival 30% to ~90% | C&EN; EMA product page | standard figure |
+| Lipinski rule of five | 1997 paper; MW<500, logP<5, HBD≤5, HBA≤10 | Lipinski et al., Adv Drug Deliv Rev 1997; standard pharmacology | certain |
+| Aspirin MW ~180, logP ~1.2, 1 donor, 4 acceptors | arithmetic and standard data | PubChem; NLM | standard figure |
+| New drug cost $1–2 billion | quoted range, contested | Tufts/DiMasi vs critics | unsure — lesson says it is contested |
+| Thalidomide affected thousands of children | late 1950s–early 1960s | standard history | standard figure — counts vary |
+
+## Coordination chemistry (chemistry, rewritten this pass)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Werner publishes coordination theory | 1893; Nobel 1913 | RSC, What Is a Metal Complex; Nobel Prize biography | certain |
+| Werner's CoCl3·6NH3 precipitates three chlorides, CoCl3·5NH3 two | standard Werner evidence | RSC; Elsevier, counting ions in Werner's chemistry | standard figure |
+| cis/trans [CoCl2(en)2]+ salts | praseo (trans, green), violeo (cis, purple) | RSC introduction | standard figure |
+| First optical resolution of a coordination compound | by Werner's group, early 20th century | standard history; Nobel biography | standard figure |
+| Cisplatin discovered by Barnett Rosenberg | 1965, Michigan State University | National Cancer Institute | certain |
+| Cisplatin is active, trans isomer inactive | yes | NCI; standard pharmacology | certain |
+| Cisplatin used for testicular cancer | standard treatment | NCI | certain |
+| Haemoglobin iron, chlorophyll magnesium, B12 cobalt | yes | Britannica, coordination compound; ACS chlorophyll | certain |
+| Oxygen-evolving complex Mn4CaO5 structure | 2011 | standard structural biology | standard figure |
+| Ruby and emerald both coloured by Cr(III) in different hosts | ruby Cr in Al2O3, emerald Cr in beryl | standard mineralogy | standard figure |
+
+## Proteins (chemistry, rewritten this pass)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| 20 amino acids, 9 essential in adult humans | yes | OpenStax Biology 2e, 3.4 Proteins | certain |
+| Fischer and Hofmeister propose peptide-bond chain | 1902 | protein folding history; OpenStax; NCBI | standard figure |
+| Alpha helix and beta sheet proposed | 1951, Pauling, Corey and Branson | PNAS 2003 history | certain |
+| Kendrew myoglobin structure / Perutz haemoglobin | 1958 and 1960, Nobel 1962 | Royal Society Ingram memoir; NCBI | standard figure |
+| Anfinsen shows sequence determines fold | 1961; Nobel 1972 | Nobel Prize 1972 facts | certain |
+| Sickle cell change | beta chain position 6, glutamic acid to valine; Ingram 1956; Pauling 1949 | Royal Society memoir; OpenStax | certain |
+| Sickle trait protects against severe malaria | standard genetics | standard literature | standard figure |
+| AlphaFold CASP result / 2024 Nobel | 2020 CASP14; Hassabis, Jumper and Baker | Nobel Prize 2024; CASP records | standard figure |
+
+The average residue mass of 110 daltons is a standard approximate value and the worked example says so.
+
+## Periodic table (chemistry, rewritten this pass)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Mendeleev publishes table | 1869 | standard history | standard figure |
+| Gallium, scandium, germanium found | 1875, 1879, 1886 | standard history | standard figures |
+| Moseley X-ray nuclear charge | 1913-1914 | standard history | standard figure |
+| Seventh period complete | elements up to 118 named | IUPAC announcements through 2016 | certain |
+| Worked electron example | 2,8,8,2 = calcium, group 2, period 4 | standard | certain |
+| Oganesson predicted to be solid and chemically unusual | calculations, not measured | superheavy element literature | hedged |
+
+## Functional groups (chemistry, rewritten this pass)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Hoffmann makes acetylsalicylic acid at Bayer; Aspirin sold 1899 | 1897 and 1899 | standard history; Science History Institute | standard figure |
+| Typical pKa values | alcohol ~16, carboxylic acid ~5, phenol ~10 | standard reference tables | standard figures |
+| Boiling points | ethane -89 °C, ethanol 78 °C, ethanoic acid 118 °C | standard reference data | certain |
+| Aspirin yield worked example | 10.0 g x 180/138 = 13.0 g; 11.0/13.0 = about 85% | arithmetic | certain |
+| Mass balance | 138 + 102 = 180 + 60 | arithmetic | certain |
+
+## Reactions (chemistry, rewritten this pass)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Walden reports inversion | 1896 | standard history | standard figure |
+| Ingold and Hughes develop SN1/SN2 language | 1930s, University College London | standard history | standard figure |
+| Markovnikov's rule | 1870 | standard history | standard figure |
+| Zaitsev's rule | 1875 | standard history | standard figure |
+| Ethene hydration conditions | about 300 °C, high pressure, phosphoric acid | industry summaries | typical values |
+| Ethanol dehydration | about 170 °C with concentrated sulfuric acid | standard teaching | typical values |
+| Worked rate table | first order in each, SN2 | arithmetic | certain |
+| Tollens' reagent gives a silver mirror with aldehydes | standard test | reference | certain |
+
+## Non-metals (chemistry, rewritten this pass)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Bartlett reacts xenon with PtF6 | 1962, xenon hexafluoroplatinate | standard history | standard figure |
+| Argon share of atmosphere | about 0.93 percent | reference data | certain |
+| Water fluoridation level | about 0.7 mg/L | US public health figures | standard figure |
+| Oxygen share of crust by mass | about 46 percent | reference data | certain |
+| Nitrogen share of air | about 78 percent | reference data | certain |
+| Haber demonstration and factory | 1909 and about 1913 | standard history | standard figure |
+| Haber energy and emissions share | about 1 to 2 percent | literature range | hedged |
+| Urea and ammonium nitrate nitrogen share | 46.7% and 35% | arithmetic | certain |
+
+## Metals (chemistry, rewritten this pass)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Hall and Héroult independently find aluminium electrolysis | 1886 | standard history | standard figure |
+| Mercury melting point | about -39 °C | periodic reference | certain |
+| Gallium melting point | about 30 °C | periodic reference | certain |
+| Tungsten melting point | about 3,422 °C | periodic reference | certain |
+| Aluminium in Earth's crust | about 8 percent by mass | USGS / OpenStax | standard figure |
+| Hall-Héroult temperature and energy | ~950 °C, ~14 kWh/kg Al | industry figures (varies by cell) | hedged |
+| Recycling aluminium saves energy | about 95 percent | industry figures | hedged |
+| Global cost of corrosion | ~$2.5 trillion/yr, ~3% of GDP | NACE IMPACT 2016 | uncertain, rounded |
+| Haematite iron mass fraction | 112/160 = 70% | arithmetic | certain |
+| Worked example | 0.70 x 0.80 x 1,000 = 560 kg | arithmetic | certain |
+
+## Chromatography (chemistry, rewritten this pass)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Tsvet separates leaf pigments on calcium carbonate and names chromatography | early 1900s, paper 1906 | standard history; Britannica | standard figure |
+| Martin and Synge share Nobel for partition chromatography | 1952 | Nobel Prize 1952 | certain |
+| Moore and Stein share 1972 Nobel for amino acid analysis | 1972 | Nobel Prize 1972 | certain |
+| Reverse-phase setup | non-polar stationary, polar mobile | standard chromatography texts | certain |
+| Retention factor worked example | 3.2/8.0 = 0.40; 5.6/8.0 = 0.70 | arithmetic | certain |
+
 ## Indus Valley Civilization (history)
 
 | Claim | Value in lesson | Source | Confidence |
@@ -373,6 +566,47 @@ The Woolf quotation is a paraphrase of a famous sentence, not a verbatim quotati
 | Zero-point energy of an oscillator | ħω/2 | standard quantum mechanics | certain |
 | Squeezed light in gravitational-wave detectors | in use since the 2010s | LIGO publications | standard figure |
 | Lamb shift | measured 1947 | standard history | certain |
+
+## Weird Biology: whales, CRISPR, lactase and cephalopods (this pass)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Indohyus age and place | about 48 Ma, Jammu and Kashmir | Thewissen et al. 2007 | standard figure |
+| Pakicetid age | about 50 Ma, early Eocene, Pakistan | Thewissen et al. 2001; Uhen 2010 | standard figure |
+| Ambulocetus length | about 3 m | Uhen 2010 | standard figure |
+| Protocetid age range | about 47 to 42 Ma | Gingerich et al. 2001; Uhen 2010 | standard figure |
+| Basilosaurus length | about 18 m | Uhen 2010 | standard figure |
+| Dorudon length | about 5 m | Uhen 2010 | standard figure |
+| Sound speeds | 1,500 m/s in seawater, 340 m/s in air | standard physics | certain |
+| Water-air impedance reflection | R about 0.9989, loss about 30 dB | calculated from standard values | certain (assumptions stated) |
+| Echo return at 0.2 s | about 150 m | calculated | certain |
+| Blue whale length | 24 to 30 m | standard zoology | standard figure |
+| Perucetus | described 2023, dense bones, mass debated | Bianucci et al. 2023 | hedged |
+| Barrangou 2007 | S. thermophilus spacer acquisition | source listed | certain |
+| Repeats first noticed | 1987 | standard history | certain |
+| CRISPR name coined | 2002, Jansen et al. | standard history | standard figure |
+| Spacer sizes | 29 bp repeats, 32 to 33 bp spacers in E. coli | Ishino 1987; Mojica et al. 2005 | standard figure |
+| Cas9 guide and PAM | about 20 nt guide, NGG PAM | Jinek et al. 2012; Hille et al. 2018 | certain |
+| Exact guide match expectation | 0.0027 in 3.0 Gb for a 20-mer; about 190 million NGG sites | calculated | certain (random-sequence assumption) |
+| Cas9 domains | HNH and RuvC; blunt cut | Jinek et al. 2012 | certain |
+| First CRISPR therapy approvals | 2023, United Kingdom and United States | regulatory announcements | certain |
+| Anti-CRISPR proteins first described | 2013, Pseudomonas phages | Bondy-Denomy et al. 2013 | certain |
+| Base editing | single-base change without double-strand break | Komor et al. 2016 | certain |
+| He Jiankui edited babies | 2018, later jailed | standard record | certain |
+| Enattah variant | -13910*T in intron 13 of MCM6, 13,910 bp upstream of LCT | Enattah et al. 2002 | certain |
+| European allele | rs4988235, dominant | standard genetics | certain |
+| Lactase fall after weaning | about 5 to 10 percent of infant level in adults | standard physiology | standard figure |
+| Lactose in 250 mL milk | about 12 g, 35 mmol | calculated from 4.8 g per 100 mL | standard figure |
+| African variants | -14010*C, -13915*T, -13907*C | Tishkoff et al. 2007 | certain |
+| Selection math | 1 to 50 percent in about 80 to 393 generations for s 0.01 to 0.05 | calculated | certain (model stated) |
+| Domestication date | cattle, sheep and goats about 10,500 to 10,000 years ago | standard archaeology | standard figure |
+| Octopus genome | 2.7 Gb, about 33,000 genes | Albertin et al. 2015 | certain |
+| Coding fraction | about 1.5 percent (assumed average protein 400 amino acids) | calculated | standard figure (assumption stated) |
+| Octopus neurons | about 500 million, about two-thirds in arms | Hochner 2012; standard figure | standard figure |
+| Octopus visual opsin | one visual opsin | standard literature; Ogura et al. 2004 | standard figure |
+| RNA editing | A-to-I editing enriched in neural genes; low in nautilus | Liscovitch-Brauer et al. 2017 | certain |
+| Coconut shell tool use | 2009 | Finn et al. 2009 | certain |
+| Squid giant axon | about 0.5 mm in some species; Hodgkin and Huxley 1950s | standard history | standard figure |
 
 ## Not yet verified
 

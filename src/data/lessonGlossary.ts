@@ -6307,6 +6307,1007 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'Two-way signalling route between the gut, its microbes and the brain, through nerves, hormones and immune signals.',
   },
+
+  // --- Spectroscopy ---
+  {
+    term: 'spectroscopy',
+    definition:
+      'Measuring how matter absorbs or emits light to learn about its structure. Each method reads a different kind of energy jump, so a spectrum is a pattern of measurements rather than a photograph.',
+  },
+  {
+    term: 'spectrum',
+    definition:
+      'The spread of light from a source sorted by wavelength, or the pattern of absorption and emission lines an element leaves on that spread.',
+  },
+  {
+    term: 'absorption line',
+    definition:
+      'A dark gap in a spectrum where atoms between the light source and the detector have taken out light of one exact wavelength. The missing light is as informative as the light that arrives.',
+  },
+  {
+    term: 'emission line',
+    definition:
+      'A bright line at one exact wavelength emitted when an excited atom drops to a lower energy level. Every element has its own pattern of these lines.',
+  },
+  {
+    term: 'diffraction grating',
+    definition:
+      'A surface ruled with many fine parallel lines that bends each wavelength of light by a different amount. It spreads light into a spectrum and lets a spectrometer compare wavelengths precisely.',
+  },
+  {
+    term: 'wavenumber',
+    definition:
+      'The number of waves that fit in one centimetre, written in reciprocal centimetres. Infrared spectra use it because it is proportional to the energy of a vibration.',
+  },
+  {
+    term: 'infrared spectroscopy',
+    definition:
+      'A method that shines infrared light through a sample and records which bond vibrations absorb it. Different bonds absorb at characteristic wavenumbers, such as a C=O near 1700 reciprocal centimetres.',
+  },
+  {
+    term: 'absorbance',
+    definition:
+      'A measure of how much light a sample removes at a chosen wavelength, equal to the logarithm of the ratio of incoming to transmitted light. It rises in proportion to concentration while the solution is dilute.',
+  },
+  {
+    term: 'chemical shift',
+    definition:
+      'The offset in an NMR signal that shows how shielded a nucleus is by the electrons around it. It is reported in parts per million so that instruments with different magnet strengths give comparable values.',
+  },
+  {
+    term: 'mass spectrometry',
+    definition:
+      'A method that turns molecules into ions and sorts the fragments by mass-to-charge ratio. It gives molecular mass and fragmentation clues, and it is often paired with chromatography.',
+  },
+  {
+    term: 'chromophore',
+    definition:
+      'A group of atoms that absorbs visible or ultraviolet light, usually because its electrons are spread over several bonds. The colour of a dye or a pigment comes from how its chromophore absorbs.',
+  },
+
+  // --- Enzymes ---
+  {
+    term: 'substrate',
+    definition:
+      'The molecule an enzyme acts on, binding at the active site and being converted into product. The substrate is the starting material, not the thing left at the end.',
+  },
+  {
+    term: 'active site',
+    definition:
+      'The pocket on an enzyme where its substrate binds and the chemical reaction takes place. Its shape and chemical groups match the substrate, which is why one enzyme often ignores similar molecules.',
+  },
+  {
+    term: 'activation energy',
+    definition:
+      'The energy barrier a reaction must overcome before it can proceed. A catalyst lowers this barrier, which is why the reaction proceeds faster at the same temperature.',
+  },
+  {
+    term: 'transition state',
+    definition:
+      'The unstable arrangement of atoms at the top of a reaction barrier, partway between reactant and product. It exists for less than a blink and cannot be isolated, but an enzyme is shaped to bind it well.',
+  },
+  {
+    term: 'induced fit',
+    definition:
+      'The idea that an enzyme changes shape slightly as its substrate binds, so the active site tightens around the molecule. It replaces a rigid lock-and-key picture with a flexible one.',
+  },
+  {
+    term: 'turnover number',
+    definition:
+      'The number of substrate molecules one enzyme molecule converts into product per second when it is working flat out. It is a measure of how fast the enzyme works, not how tightly it binds.',
+  },
+  {
+    term: 'competitive inhibitor',
+    definition:
+      'A molecule that binds to the active site and blocks the substrate from entering. Raising the substrate concentration can overcome it, which is why it raises the apparent Km without lowering Vmax.',
+  },
+  {
+    term: 'allosteric site',
+    definition:
+      'A binding site on an enzyme separate from the active site. A molecule binding there changes the shape of the enzyme and can switch its activity up or down.',
+  },
+  {
+    term: 'cofactor',
+    definition:
+      'A non-protein chemical group, such as a metal ion or a vitamin-derived coenzyme, that an enzyme needs to work. A protein with the right sequence but the wrong cofactor can be inactive.',
+  },
+  {
+    term: 'denaturation',
+    definition:
+      'The loss of a protein\u2019s folded shape caused by heat, acid, salt or other stress, while its chain of amino acids stays intact. A denatured enzyme usually stops working.',
+  },
+
+  // --- DNA and RNA ---
+  {
+    term: 'nucleotide',
+    definition:
+      'The single building block of DNA and RNA: a sugar, a phosphate group and one nitrogen-containing base. Billions of them joined end to end make a strand.',
+  },
+  {
+    term: 'base pair',
+    definition:
+      'Two bases on opposite strands of DNA that face each other and hold together through hydrogen bonds. Adenine pairs with thymine, and guanine pairs with cytosine.',
+  },
+  {
+    term: 'double helix',
+    definition:
+      'The shape of DNA: two twisted strands running in opposite directions, with paired bases on the inside. The twist is about ten and a half base pairs per full turn in the common form.',
+  },
+  {
+    term: 'deoxyribose',
+    definition:
+      'The five-carbon sugar in DNA. It is like ribose but has one oxygen fewer at the 2-prime position, which is the difference the name deoxyribonucleic acid records.',
+  },
+  {
+    term: 'ribose',
+    definition:
+      'The five-carbon sugar in RNA. It carries an oxygen group at the 2-prime position that deoxyribose lacks, and that group makes RNA easier to break down.',
+  },
+  {
+    term: 'phosphodiester bond',
+    definition:
+      'The strong link that joins one sugar to the next along the backbone of DNA or RNA, through a phosphate group. It is the chain that the sequence of bases hangs from.',
+  },
+  {
+    term: 'replication',
+    definition:
+      'The copying of DNA before a cell divides. Each strand of the double helix acts as a template for a new partner, so both daughter molecules keep half of the original.',
+  },
+  {
+    term: 'transcription',
+    definition:
+      'The copying of a DNA sequence into an RNA molecule by RNA polymerase. The RNA copy can then be used to make a protein or to perform a job as RNA itself.',
+  },
+  {
+    term: 'messenger rna',
+    definition:
+      'An RNA copy of a gene that carries the sequence from DNA to the ribosome. Its three-base codons are read in order to assemble a chain of amino acids.',
+  },
+  {
+    term: 'transfer rna',
+    definition:
+      'A small folded RNA molecule that carries one specific amino acid and matches it to the right codon on a messenger RNA. It acts as the adapter in translation.',
+  },
+  {
+    term: 'ribosomal rna',
+    definition:
+      'RNA that forms the structural and catalytic core of the ribosome. It is the most abundant kind of RNA in a cell, and the part that joins amino acids is RNA, not protein.',
+  },
+  {
+    term: 'ribozyme',
+    definition:
+      'An RNA molecule that catalyses a chemical reaction. Ribozymes showed that biological catalysis is not limited to proteins, and the ribosome itself is one.',
+  },
+  {
+    term: 'reverse transcriptase',
+    definition:
+      'An enzyme that copies RNA back into DNA, against the usual direction of genetic information flow. Retroviruses such as HIV use it to write their genome into a host cell.',
+  },
+  {
+    term: 'central dogma',
+    definition:
+      'The usual direction of genetic information flow: DNA to RNA to protein. The phrase is a summary of the common case, not an absolute law, because reverse transcription and prions exist.',
+  },
+  {
+    term: 'uracil',
+    definition:
+      'One of the four bases in RNA, pairing with adenine. It takes the place of thymine in DNA and differs from it by lacking one small methyl group.',
+  },
+
+  // --- Nuclear chemistry ---
+  {
+    term: 'radioactivity',
+    definition:
+      'The spontaneous emission of particles or rays from an unstable atomic nucleus. It happens without heat, light or any chemical trigger, and it changes one element into another.',
+  },
+  {
+    term: 'alpha decay',
+    definition:
+      'A radioactive process in which a nucleus emits a helium-4 nucleus, two protons and two neutrons. The atom moves two places down the periodic table, and the alpha particle stops quickly in air or paper.',
+  },
+  {
+    term: 'beta decay',
+    definition:
+      'A radioactive process in which a neutron in a nucleus turns into a proton, or a proton into a neutron, and the nucleus emits an electron or a positron. The atom moves one place along the periodic table.',
+  },
+  {
+    term: 'gamma ray',
+    definition:
+      'A very high-energy photon emitted by an excited atomic nucleus. It has no electric charge, so it travels far and needs dense shielding to stop it.',
+  },
+  {
+    term: 'nuclear fission',
+    definition:
+      'The splitting of a heavy nucleus, usually after it absorbs a neutron, into two lighter nuclei plus more neutrons and a large release of energy. It is the reaction in current nuclear reactors.',
+  },
+  {
+    term: 'nuclear fusion',
+    definition:
+      'The joining of two light nuclei into a heavier one, which releases energy. Stars run on it, and copying it in a controlled reactor is hard because the nuclei repel each other.',
+  },
+  {
+    term: 'chain reaction',
+    definition:
+      'A self-sustaining sequence of nuclear fissions in which the neutrons from one split trigger further splits. It can run steadily in a reactor or rapidly in a weapon.',
+  },
+  {
+    term: 'critical mass',
+    definition:
+      'The smallest amount of fissile material that can sustain a chain reaction. It depends on shape, purity, density and surrounding material, not on the mass alone.',
+  },
+  {
+    term: 'radioactive tracer',
+    definition:
+      'A small amount of a radioactive isotope used to follow a substance through a body, a pipe or a process. Its radiation acts as a signal, and its half-life is chosen to fade quickly.',
+  },
+  {
+    term: 'ionising radiation',
+    definition:
+      'Radiation with enough energy to knock electrons out of atoms and break chemical bonds, including DNA. X-rays, gamma rays and alpha and beta particles are ionising; ordinary light is not.',
+  },
+  {
+    term: 'sievert',
+    definition:
+      'The unit of radiation dose that accounts for biological effect, abbreviated Sv. One sievert is 1,000 millisieverts, and a chest X-ray delivers roughly 0.1 millisieverts.',
+  },
+  {
+    term: 'binding energy',
+    definition:
+      'The energy that holds a nucleus together, equal to the mass that would be released if its protons and neutrons were separated. Per nucleon it peaks near iron, which is why both fission and fusion can release energy.',
+  },
+  {
+    term: 'electron volt',
+    definition:
+      'The energy an electron gains when it moves through a potential difference of one volt, about 1.6 times 10 to the minus 19 joules. Chemical bonds involve a few electronvolts; nuclear reactions involve millions.',
+  },
+
+  // --- Minerals ---
+  {
+    term: 'mineral',
+    definition:
+      'A naturally occurring crystalline solid formed by geological processes, with a definite chemical composition. Ice in a snowbank counts; the ice in a drink does not, because it was made in a freezer.',
+  },
+  {
+    term: 'crystal lattice',
+    definition:
+      'The repeating three-dimensional arrangement of atoms in a crystal. Its symmetry decides the shape of the crystal and the directions in which it tends to break.',
+  },
+  {
+    term: 'silicate',
+    definition:
+      'A mineral built around silicon and oxygen, usually as a tetrahedron of one silicon atom and four oxygen atoms. Silicates make up about 90 percent of Earth\u2019s crust.',
+  },
+  {
+    term: 'silica tetrahedron',
+    definition:
+      'The basic unit of silicate minerals: a silicon atom at the centre with four oxygen atoms at the corners of a tetrahedron. Sharing the oxygens links the units into chains, sheets and frameworks.',
+  },
+  {
+    term: 'mohs scale',
+    definition:
+      'A ten-point scale of relative scratch hardness, introduced by Friedrich Mohs in 1812, from talc at 1 to diamond at 10. The steps are ordinal, not equal increases in hardness.',
+  },
+  {
+    term: 'cleavage',
+    definition:
+      'The tendency of a mineral to split along flat surfaces where its crystal lattice is weakest. Mica peels into sheets along a perfect cleavage; quartz has none and breaks with a curved fracture.',
+  },
+  {
+    term: 'ore',
+    definition:
+      'A rock or mineral body that can be mined at a profit for a useful element. Whether something is ore depends on grade, processing cost and market price, not on the mineral alone.',
+  },
+  {
+    term: 'mineraloid',
+    definition:
+      'A naturally occurring solid that has a mineral-like composition but no repeating crystal lattice. Opal is the usual example, because its silica is amorphous.',
+  },
+  {
+    term: 'x-ray diffraction',
+    definition:
+      'A technique that shines X-rays through a crystal and records how the atoms scatter them. The pattern reveals the arrangement of atoms and is the standard proof of a mineral\u2019s structure.',
+  },
+  {
+    term: 'biomineralization',
+    definition:
+      'The formation of hard minerals by living organisms, such as calcium carbonate in shells and calcium phosphate in bones and teeth. It is one of the main ways biologically made minerals enter the geological record.',
+  },
+
+  // --- Medicinal chemistry ---
+  {
+    term: 'medicinal chemistry',
+    definition:
+      'The branch of chemistry that designs and modifies molecules to make them useful as medicines. It works on both what a molecule does to a biological target and what the body does to the molecule.',
+  },
+  {
+    term: 'drug target',
+    definition:
+      'The molecule in the body that a drug binds to in order to change a biological process, usually a protein such as an enzyme, receptor, channel or transporter.',
+  },
+  {
+    term: 'lead compound',
+    definition:
+      'A molecule that shows some useful activity against a target and is used as the starting point for making improved relatives. A lead is not a drug yet; it is the first foothold.',
+  },
+  {
+    term: 'structure-activity relationship',
+    definition:
+      'The study of how changing parts of a molecule changes its biological effect. Making one close relative at a time and testing each builds a map of which parts of the molecule matter.',
+  },
+  {
+    term: 'pharmacokinetics',
+    definition:
+      'What the body does to a drug: how it is absorbed, distributed, broken down and removed. A molecule can bind its target well and still fail if it never reaches the target in useful amounts.',
+  },
+  {
+    term: 'bioavailability',
+    definition:
+      'The fraction of a dose of a drug that reaches the bloodstream unchanged. A drug taken by mouth can lose much of its dose to stomach acid, gut enzymes and the liver before it ever circulates.',
+  },
+  {
+    term: 'lipinski rule of five',
+    definition:
+      'A rough set of filters for whether a molecule is likely to be absorbed when swallowed: molecular weight under 500, logP under 5, no more than 5 hydrogen-bond donors and no more than 10 acceptors. Many useful drugs break one or more of the rules.',
+  },
+  {
+    term: 'prodrug',
+    definition:
+      'A compound that is inactive as taken and is converted into the active drug by chemistry in the body. Prontosil, an early antibacterial dye, is a prodrug that releases sulfanilamide.',
+  },
+  {
+    term: 'chemotherapy',
+    definition:
+      'The use of a chemical to treat disease, especially a synthetic drug aimed at an infectious organism or a cancer cell. Paul Ehrlich coined the term in the early twentieth century, before it became almost a synonym for cancer treatment.',
+  },
+  {
+    term: 'enantiomer',
+    definition:
+      'One of two mirror-image forms of the same molecule that cannot be laid on top of each other. They have the same formula but can act differently in the body, which is why ibuprofen is sold as a mixture in which one form does the work.',
+  },
+
+  // --- Coordination chemistry ---
+  {
+    term: 'coordination compound',
+    definition:
+      'A metal ion surrounded by molecules or ions called ligands, each donating an electron pair to the metal. Haemoglobin and cisplatin are coordination compounds.',
+  },
+  {
+    term: 'ligand',
+    definition:
+      'A molecule or ion that binds to a metal by donating an electron pair. Water, ammonia, chloride and the porphyrin ring of haemoglobin are all ligands.',
+  },
+  {
+    term: 'coordination number',
+    definition:
+      'The number of donor atoms bound directly to a metal ion in a complex. Six, giving an octahedral shape, is especially common, and four is often square planar or tetrahedral.',
+  },
+  {
+    term: 'polydentate',
+    definition:
+      'Describing a ligand that binds through more than one donor atom. EDTA is polydentate because it grips a metal through six donor atoms at once.',
+  },
+  {
+    term: 'chelate',
+    definition:
+      'A metal complex in which a ligand grips the metal through two or more donor atoms, forming a ring like a claw. The extra grip and the effect on disorder make chelates unusually stable.',
+  },
+  {
+    term: 'ligand field theory',
+    definition:
+      'The model that explains how ligands split the energies of a metal\u2019s d orbitals. The size of the split explains the colour and magnetism of many transition-metal complexes.',
+  },
+  {
+    term: 'octahedral',
+    definition:
+      'A shape with six groups around a centre, at the corners of an eight-faced solid. It is the commonest geometry for six-coordinate metal complexes.',
+  },
+  {
+    term: 'square planar',
+    definition:
+      'A shape with four groups around a centre in one flat plane. It is common for platinum(II) and some other d8 metal complexes.',
+  },
+  {
+    term: 'paramagnetic',
+    definition:
+      'Describing a substance with unpaired electrons that is weakly pulled into a magnetic field. Many transition-metal complexes are paramagnetic, which is a clue to how their electrons are arranged.',
+  },
+
+  // --- Proteins ---
+  {
+    term: 'protein',
+    definition:
+      'A chain of amino acids folded into a specific three-dimensional shape. Proteins carry out most of the work in a cell, including catalysis, structure, transport and signalling.',
+  },
+  {
+    term: 'amino acid',
+    definition:
+      'One of the twenty building blocks that are linked to make proteins. Each has an amino group, a carboxyl group and a side chain that gives it its own chemical character.',
+  },
+  {
+    term: 'peptide bond',
+    definition:
+      'The bond that links two amino acids in a chain. It forms when a carboxyl group reacts with an amino group and a water molecule is released, which is why building a chain is called a condensation reaction.',
+  },
+  {
+    term: 'primary structure',
+    definition:
+      'The sequence of amino acids in a protein chain. The sequence is written from one end to the other and determines how the chain can fold.',
+  },
+  {
+    term: 'secondary structure',
+    definition:
+      'Local folding of a protein backbone into regular shapes held by hydrogen bonds, mainly the alpha helix and the beta sheet. It depends on the peptide bonds, not on the side chains.',
+  },
+  {
+    term: 'tertiary structure',
+    definition:
+      'The overall three-dimensional shape of a single protein chain. It is held together by interactions between side chains, including oily regions hiding from water.',
+  },
+  {
+    term: 'quaternary structure',
+    definition:
+      'The assembly of two or more protein chains into one working complex. Haemoglobin, built from four chains, is the classic example.',
+  },
+  {
+    term: 'alpha helix',
+    definition:
+      'A common secondary structure in which a protein chain coils into a spiral, held by hydrogen bonds between backbone atoms about four residues apart. Pauling, Corey and Branson proposed it in 1951.',
+  },
+  {
+    term: 'beta sheet',
+    definition:
+      'A secondary structure in which two or more stretches of a protein chain lie side by side and join through hydrogen bonds, forming a flat pleated sheet.',
+  },
+  {
+    term: 'chaperone',
+    definition:
+      'A protein that helps other proteins fold or refold and prevents them from clumping together. Cells have several families of chaperones that use energy from ATP to do this.',
+  },
+  {
+    term: 'prion',
+    definition:
+      'A misfolded protein that can make normal copies of the same protein adopt its abnormal shape. Prions spread disease without any DNA or RNA, and they are the cause of Creutzfeldt-Jakob disease and mad cow disease.',
+  },
+  {
+    term: 'hydrophobic effect',
+    definition:
+      'The tendency of oily, water-repelling parts of molecules to cluster together in water, because water molecules gain freedom when they are released from the oily surface. It is a major force driving protein folding and membrane assembly.',
+  },
+
+  // --- Chromatography ---
+  {
+    term: 'chromatography',
+    definition:
+      'A family of methods that separates a mixture by letting it move past a material that holds different molecules with different strength. The name was coined from the Greek for colour writing after plant pigments separated into bands.',
+  },
+  {
+    term: 'stationary phase',
+    definition:
+      'The material in chromatography that stays in place and slows molecules down. It can be a powder, a film or a surface with chemically bonded groups.',
+  },
+  {
+    term: 'mobile phase',
+    definition:
+      'The fluid in chromatography that carries the sample through or over the stationary phase. It is a gas in gas chromatography and a liquid in liquid chromatography.',
+  },
+  {
+    term: 'retention factor',
+    definition:
+      'In thin-layer or paper chromatography, the distance a spot moves divided by the distance the solvent front moves. A value near 0 means the compound is held tightly by the stationary phase; near 1 means it is carried along easily.',
+  },
+  {
+    term: 'thin-layer chromatography',
+    definition:
+      'A quick separation on a plate coated with a thin layer of silica, with a liquid solvent climbing by capillary action. Dyes and many other compounds appear as visible spots at characteristic heights.',
+  },
+  {
+    term: 'gas chromatography',
+    definition:
+      'A separation in which a gas carries vaporised sample through a long column coated with a liquid or polymer. Volatile compounds leave at different retention times, and the method is often joined to a mass spectrometer.',
+  },
+  {
+    term: 'high-performance liquid chromatography',
+    definition:
+      'A liquid separation that pumps solvent at high pressure through a column of very small particles. It can separate non-volatile and heat-sensitive compounds such as drugs and proteins.',
+  },
+  {
+    term: 'reverse phase',
+    definition:
+      'A liquid chromatography setup with a non-polar stationary phase and a polar mobile phase. Polar molecules leave first, while oily molecules are held longer.',
+  },
+
+  // --- Metals ---
+  {
+    term: 'metal',
+    definition:
+      'An element whose atoms lose electrons relatively easily and pack into a lattice with shared outer electrons. Metals conduct heat and electricity and can be bent or drawn without breaking.',
+  },
+  {
+    term: 'metallic bond',
+    definition:
+      'The attraction between positive metal ions in a lattice and the sea of outer electrons shared across the whole piece. It explains why metals conduct and why rows of atoms can slide.',
+  },
+  {
+    term: 'alloy',
+    definition:
+      'A material made by mixing a metal with one or more other elements, usually to make it harder, stronger or more resistant to corrosion. Steel and bronze are common alloys.',
+  },
+  {
+    term: 'blast furnace',
+    definition:
+      'A tall furnace that extracts iron from its ore by blowing hot air through a mixture of ore, coke and limestone. Carbon monoxide removes oxygen from the iron oxide and molten iron collects at the bottom.',
+  },
+  {
+    term: 'rust',
+    definition:
+      'The flaky, porous iron oxide that forms when iron is exposed to water and oxygen. Because it does not seal the surface, more metal keeps corroding underneath.',
+  },
+  {
+    term: 'galvanising',
+    definition:
+      'Coating steel with zinc to protect it from rust. The zinc corrodes first and so protects the iron, and it also seals the surface from water and air.',
+  },
+  {
+    term: 'transition metal',
+    definition:
+      'A metal in the central d-block of the periodic table, such as iron, copper, chromium or gold. These metals often form coloured compounds, take several oxidation states and make good catalysts.',
+  },
+  {
+    term: 'stainless steel',
+    definition:
+      'A steel alloy that contains chromium, usually around 10 percent or more. A thin chromium oxide layer forms on the surface and protects the metal from rust.',
+  },
+  {
+    term: 'steel',
+    definition:
+      'An alloy of iron with a small amount of carbon, usually under 2 percent. The carbon content and heat treatment control how hard or tough the steel is.',
+  },
+  {
+    term: 'alkali metal',
+    definition:
+      'An element in group 1 of the periodic table, such as sodium or potassium. Each has one outer electron and reacts strongly with water.',
+  },
+  {
+    term: 'metalloid',
+    definition:
+      'An element with some properties of metals and some of non-metals, such as silicon, germanium or arsenic. Metalloids are often used as semiconductors.',
+  },
+  {
+    term: 'ionisation energy',
+    definition:
+      'The energy needed to remove one electron from an atom in the gas phase. It increases across a period and decreases down a group.',
+  },
+  {
+    term: 'periodic table',
+    definition:
+      'The chart that arranges the elements in order of proton number so that elements with similar chemistry fall in the same column.',
+  },
+
+  // --- Non-metals ---
+  {
+    term: 'non-metal',
+    definition:
+      'An element that holds its outer electrons tightly, so it tends to gain or share them rather than give them away. Non-metals are usually poor conductors and include oxygen, carbon, nitrogen and chlorine.',
+  },
+  {
+    term: 'halogen',
+    definition:
+      'An element in group 17 of the periodic table, such as fluorine, chlorine, bromine or iodine. Each has seven outer electrons and reacts strongly to gain one more.',
+  },
+  {
+    term: 'noble gas',
+    definition:
+      'An element in group 18 of the periodic table, such as helium, neon or argon. These gases have full outer shells, so they are very reluctant to react.',
+  },
+  {
+    term: 'nitrogen fixation',
+    definition:
+      'The process of turning nitrogen gas from the air into compounds that living things can use. Some bacteria do it naturally, and the Haber process does it in factories.',
+  },
+  {
+    term: 'Haber process',
+    definition:
+      'The industrial reaction of nitrogen with hydrogen over an iron catalyst at high pressure to make ammonia, mostly for fertiliser.',
+  },
+  {
+    term: 'allotrope',
+    definition:
+      'A form of an element in the same physical state that differs in how the atoms are joined. Diamond and graphite are both allotropes of carbon.',
+  },
+  {
+    term: 'ozone',
+    definition:
+      'A form of oxygen with three atoms per molecule, O3. High in the atmosphere it blocks harmful ultraviolet light; near the ground it is an irritant and part of smog.',
+  },
+
+  // --- Reactions ---
+  {
+    term: 'substitution reaction',
+    definition:
+      'A reaction in which one atom or group in a molecule is replaced by another. In organic chemistry a nucleophile often replaces a leaving group such as a halide.',
+  },
+  {
+    term: 'elimination reaction',
+    definition:
+      'A reaction that removes atoms from two neighbouring carbons and forms a double bond between them. Heat and a strong base usually favour it.',
+  },
+  {
+    term: 'addition reaction',
+    definition:
+      'A reaction that adds atoms across a double or triple bond, turning it into a single bond or making a saturated product. Hydrogenation of an alkene is an example.',
+  },
+  {
+    term: 'nucleophilic substitution',
+    definition:
+      'A replacement reaction in which an electron-rich species attacks a carbon and displaces a leaving group. It can go in one step (SN2) or in two steps through a carbocation (SN1).',
+  },
+  {
+    term: 'carbocation',
+    definition:
+      'A carbon atom with a positive charge and only three bonds, formed as an intermediate in some reactions. It is flat and can be attacked from either side.',
+  },
+  {
+    term: 'leaving group',
+    definition:
+      'The group that departs with the electrons of a broken bond during substitution or elimination. Halide ions are common leaving groups.',
+  },
+  {
+    term: 'hydrogenation',
+    definition:
+      'Adding hydrogen across a double or triple bond, usually over a nickel, palladium or platinum catalyst. It turns alkenes into alkanes and can harden oils.',
+  },
+  {
+    term: 'mechanism',
+    definition:
+      'A step-by-step account of how bonds break and form in a reaction, drawn with curly arrows to show electron movement. It is a model supported by rate, isotope and stereochemical evidence.',
+  },
+
+  // --- Functional groups ---
+  {
+    term: 'functional group',
+    definition:
+      'A small cluster of atoms with a characteristic bonding pattern that gives a molecule its main chemical behaviour. The rest of the molecule acts as a scaffold that carries the group.',
+  },
+  {
+    term: 'alcohol',
+    definition:
+      'A compound with an OH group attached to a carbon atom. Ethanol is the alcohol in drinks, and methanol and propan-2-ol are common industrial examples.',
+  },
+  {
+    term: 'aldehyde',
+    definition:
+      'A compound whose carbonyl group (C=O) is attached to at least one hydrogen atom. Aldehydes are easily oxidised to carboxylic acids and give a silver mirror with Tollens reagent.',
+  },
+  {
+    term: 'ketone',
+    definition:
+      'A compound whose carbonyl group (C=O) is attached to two carbon groups. Propanone, also called acetone, is the simplest common example.',
+  },
+  {
+    term: 'carboxylic acid',
+    definition:
+      'A compound with a carboxyl group, a carbonyl and an OH on the same carbon. It is acidic and is named with the ending -oic acid, as in ethanoic acid, the acid in vinegar.',
+  },
+  {
+    term: 'ester',
+    definition:
+      'A compound made when a carboxylic acid and an alcohol join and lose water. Esters often have fruity smells and are used as solvents, flavours and fragrances.',
+  },
+  {
+    term: 'amine',
+    definition:
+      'A compound containing nitrogen bonded to carbon groups, with a lone pair on the nitrogen. Amines are basic and often act as nucleophiles.',
+  },
+  {
+    term: 'IUPAC nomenclature',
+    definition:
+      'The international system of rules for naming chemical compounds. For organic molecules it names the longest carbon chain, gives the main functional group a suffix and numbers the chain to locate each group.',
+  },
+
+  // --- Periodic table ---
+  {
+    term: 'group',
+    definition:
+      'A vertical column of the periodic table. Elements in the same group have the same number of outer-shell electrons and similar chemistry.',
+  },
+  {
+    term: 'period',
+    definition:
+      'A horizontal row of the periodic table. Going across a period adds one proton and one outer-shell electron at a time.',
+  },
+  {
+    term: 'valence electron',
+    definition:
+      'An electron in the outermost shell of an atom. Valence electrons take part in bonding and reactions, and their number repeats down each group of the periodic table.',
+  },
+  {
+    term: 's-block',
+    definition:
+      'The left part of the periodic table, groups 1 and 2, where s orbitals are being filled. It contains the alkali metals and alkaline earth metals.',
+  },
+  {
+    term: 'p-block',
+    definition:
+      'The right part of the periodic table, groups 13 to 18, where p orbitals are being filled. It contains metals, metalloids and non-metals, including the halogens and noble gases.',
+  },
+  {
+    term: 'd-block',
+    definition:
+      'The central part of the periodic table where d orbitals are being filled. It contains the transition metals such as iron, copper and gold.',
+  },
+  {
+    term: 'f-block',
+    definition:
+      'The two extra rows printed below the main table, where f orbitals are being filled. It contains the lanthanides and actinides.',
+  },
+  {
+    term: 'lanthanide',
+    definition:
+      'One of the fifteen elements from lanthanum to lutetium, in the first row of the f-block. Lanthanides are used in magnets, lasers and phosphors.',
+  },
+  {
+    term: 'actinide',
+    definition:
+      'One of the fifteen elements from actinium to lawrencium, in the second row of the f-block. All actinides are radioactive, and uranium and plutonium are the best known.',
+  },
+
+  // --- The evolution of whales ---
+  {
+    term: 'artiodactyl',
+    definition:
+      'An even-toed hoofed mammal, such as a cow, deer, pig or hippopotamus. Whales and dolphins are artiodactyls too, placed inside the group by DNA evidence.',
+  },
+  {
+    term: 'cetacean',
+    definition:
+      'A member of the group that contains whales, dolphins and porpoises. Cetaceans are mammals that live entirely in water, with flippers, a tail fluke and no visible hind legs.',
+  },
+  {
+    term: 'involucrum',
+    definition:
+      'A thick lip of dense bone on the middle-ear bone of whales and their closest fossil relatives. It helps them hear underwater, and Indohyus already had it.',
+  },
+  {
+    term: 'pakicetid',
+    definition:
+      'One of the earliest whales, from the early Eocene of Pakistan and India. Pakicetids were small, four-legged, hoofed animals that already had whale-like ear bones.',
+  },
+  {
+    term: 'ambulocetus',
+    definition:
+      'An early whale from the Eocene of Pakistan, about three metres long, with strong hind legs and large feet. It could walk on land and probably swam like an otter.',
+  },
+  {
+    term: 'protocetid',
+    definition:
+      'A group of early whales from the Eocene, with front flippers and still-useful hind legs. Many protocetid fossils come from Pakistan and India.',
+  },
+  {
+    term: 'basilosaurid',
+    definition:
+      'A group of fully aquatic whales from the late Eocene. Basilosaurids had flippers, a long tail and tiny hind legs, and they were among the first whales to live wholly in the sea.',
+  },
+  {
+    term: 'apical ectodermal ridge',
+    definition:
+      'A strip of tissue at the tip of a growing limb bud that keeps the limb growing. In dolphins this ridge stops working early, and the hind limb bud regresses.',
+  },
+  {
+    term: 'fluke',
+    definition:
+      'One of the two flat lobes of a whale tail. A fluke has no bones and is made of dense fibrous tissue, and it moves up and down to push the whale forward.',
+  },
+  {
+    term: 'blubber',
+    definition:
+      'A thick layer of fat under the skin of whales and some other marine mammals. It stores energy, provides buoyancy and slows heat loss in cold water.',
+  },
+  {
+    term: 'echolocation',
+    definition:
+      'Finding objects by making sounds and listening to the echoes. Toothed whales, bats and some birds use it, and their hearing systems show convergent evolution.',
+  },
+  {
+    term: 'melon organ',
+    definition:
+      'A rounded organ of fat in the forehead of toothed whales. It focuses clicks into a beam and helps the animal direct its echolocation.',
+  },
+  {
+    term: 'baleen',
+    definition:
+      'Combs of keratin that hang from the upper jaw of filter-feeding whales. Baleen whales take in water and food, then push the water out through the plates and keep the krill or fish.',
+  },
+  {
+    term: 'acoustic impedance',
+    definition:
+      'The product of a material density and the speed of sound in it. A large difference in acoustic impedance between two materials makes most sound reflect at the boundary.',
+  },
+  {
+    term: 'tympanic bulla',
+    definition:
+      'The dense, enlarged ear bone that surrounds the middle ear in whales. It is heavy and compact, which helps sound reach the inner ear in water.',
+  },
+
+  // --- CRISPR and bacterial immunity ---
+  {
+    term: 'restriction enzyme',
+    definition:
+      'A bacterial enzyme that cuts DNA at a specific short sequence. Bacteria use restriction enzymes as a defence against viruses, and laboratories use them to cut DNA at known places.',
+  },
+  {
+    term: 'crispr array',
+    definition:
+      'A stretch of bacterial or archaeal DNA that holds short repeats separated by spacers taken from past invaders. A CRISPR array works as a genetic memory of infection.',
+  },
+  {
+    term: 'spacer',
+    definition:
+      'A short piece of DNA from a virus or plasmid that is stored between the repeats of a CRISPR array. The spacer guides the defence system to the matching invader next time.',
+  },
+  {
+    term: 'cas1-cas2',
+    definition:
+      'The two-protein complex that captures a piece of invader DNA and inserts it into a CRISPR array as a new spacer. It is the memory-writing part of the CRISPR system.',
+  },
+  {
+    term: 'crrna',
+    definition:
+      'CRISPR RNA. A short RNA copied from a spacer that carries the sequence of a past invader and guides a Cas protein to the matching DNA.',
+  },
+  {
+    term: 'tracrrna',
+    definition:
+      'Trans-activating CRISPR RNA. A small RNA that pairs with CRISPR RNA and helps it bind to the Cas protein. In engineered systems the two are often joined into one guide RNA.',
+  },
+  {
+    term: 'protospacer',
+    definition:
+      'The short sequence in an invading genome that matches a spacer in a CRISPR array. The invader sequence is the target, and the spacer is the copy kept by the bacterium.',
+  },
+  {
+    term: 'protospacer adjacent motif',
+    definition:
+      'A short sequence beside a protospacer that a Cas protein needs in order to cut. In the common Cas9 system the motif is NGG, where N can be any base.',
+  },
+  {
+    term: 'cas9',
+    definition:
+      'The Cas protein that cuts DNA in the type II CRISPR system. It uses a guide RNA to find a matching sequence and cuts both DNA strands near a PAM.',
+  },
+  {
+    term: 'guide rna',
+    definition:
+      'A short RNA that directs a Cas protein to one DNA sequence. In the laboratory, the CRISPR RNA and tracrRNA are often joined into a single guide RNA.',
+  },
+  {
+    term: 'off-target effect',
+    definition:
+      'An unintended cut or change at a site other than the chosen target. Off-target effects are a key safety question for gene editing, and they depend on the guide and on the cell.',
+  },
+  {
+    term: 'anti-crispr',
+    definition:
+      'A protein made by some bacteriophages that shuts down a bacterial CRISPR system. Anti-CRISPR proteins are part of the arms race between viruses and bacteria.',
+  },
+  {
+    term: 'base editing',
+    definition:
+      'A form of gene editing that changes one DNA base without cutting both strands. It uses a Cas protein that has lost its cutting activity, attached to a chemical enzyme that alters a base.',
+  },
+
+  // --- Lactase persistence ---
+  {
+    term: 'lactase',
+    definition:
+      'The enzyme in the lining of the small intestine that splits lactose, the sugar in milk, into glucose and galactose. Most mammals stop making it after weaning.',
+  },
+  {
+    term: 'lactose',
+    definition:
+      'A sugar made of glucose and galactose that is found in milk. It needs the enzyme lactase to be split before the gut can absorb it.',
+  },
+  {
+    term: 'lactase persistence',
+    definition:
+      'The continued production of lactase into adulthood, so an adult can digest a large amount of lactose without symptoms. It is controlled by variants near the lactase gene and is inherited as a dominant trait.',
+  },
+  {
+    term: 'lactase non-persistence',
+    definition:
+      'The normal mammalian pattern in which lactase production falls after weaning. It is not a disease, though many people with it get symptoms after drinking a large glass of milk.',
+  },
+  {
+    term: 'mcm6',
+    definition:
+      'A gene next to the human lactase gene. Several variants inside its introns act as switches that keep the lactase gene active in adults.',
+  },
+  {
+    term: 'enhancer',
+    definition:
+      'A short piece of non-coding DNA that boosts the expression of a gene, sometimes at a distance. The lactase persistence variants sit in an enhancer that acts on the lactase gene.',
+  },
+  {
+    term: 'lactose malabsorption',
+    definition:
+      'The state in which lactose is not fully digested in the small intestine and reaches the large intestine, where bacteria ferment it. It can cause gas, bloating and loose stools.',
+  },
+  {
+    term: 'lactose intolerance',
+    definition:
+      'The set of symptoms, such as cramps and diarrhoea, that some people get after eating lactose. It is caused by lactose malabsorption, and it is different from milk allergy.',
+  },
+  {
+    term: 'pastoralist',
+    definition:
+      'A person or group that keeps herds of animals, such as cattle, sheep or goats, and moves or settles to feed them. Pastoralist groups in Africa and Europe have high rates of lactase persistence.',
+  },
+  {
+    term: 'selection coefficient',
+    definition:
+      'A measure of how much a variant raises or lowers survival and reproduction compared with its alternative. A coefficient of 0.05 means carriers leave about five percent more offspring each generation.',
+  },
+  {
+    term: 'ancient dna',
+    definition:
+      'DNA recovered from old bones, teeth, seeds or other remains. It lets researchers follow allele frequencies through time and test when selection acted.',
+  },
+  {
+    term: 'dairying',
+    definition:
+      'The keeping of animals for milk and the use of that milk for food. Dairying began in several regions thousands of years ago, before lactase persistence became common.',
+  },
+  {
+    term: 'niche construction',
+    definition:
+      'The process by which organisms change their environment in ways that feed back on their own evolution. Herding animals for milk is a human example.',
+  },
+
+  // --- Cephalopod intelligence ---
+  {
+    term: 'cephalopod',
+    definition:
+      'A mollusc of the group that contains octopuses, squid, cuttlefish and nautiluses. Cephalopods have arms or tentacles and a well-developed nervous system.',
+  },
+  {
+    term: 'vertical lobe',
+    definition:
+      'A part of the octopus brain involved in learning and memory. Damage to the vertical lobe changes how octopuses learn from touch and from experience.',
+  },
+  {
+    term: 'sucker',
+    definition:
+      'A round cup on an octopus arm or a squid tentacle that grips surfaces. Octopus suckers also contain chemical and touch receptors, so an arm can taste what it touches.',
+  },
+  {
+    term: 'somatotopic map',
+    definition:
+      'A point-for-point map of the body in the brain, where each body part has its own region. The octopus motor system does not have a simple map of this kind.',
+  },
+  {
+    term: 'protocadherin',
+    definition:
+      'A cell-surface protein that helps cells recognise and stick to one another. The octopus genome has an expanded family of these genes, and they are active in the nervous system.',
+  },
+  {
+    term: 'rna editing',
+    definition:
+      'A change made to an RNA molecule after it is copied from DNA. In cephalopods many RNA sites are edited, which can change the protein that the RNA makes.',
+  },
+  {
+    term: 'adar',
+    definition:
+      'The family of enzymes that convert adenosine to inosine in RNA. Cephalopods have active ADAR enzymes and use this editing widely in nerve and muscle genes.',
+  },
+  {
+    term: 'chromatophore',
+    definition:
+      'A pigment-filled cell in the skin of cephalopods. Muscles around each chromatophore stretch it to show colour or relax to hide it, so the animal can change pattern in an instant.',
+  },
+  {
+    term: 'semelparity',
+    definition:
+      'A life history in which an organism reproduces once and then dies. Most octopuses are semelparous, and females often guard their eggs until they die.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
