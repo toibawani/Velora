@@ -94,6 +94,10 @@ import { DEEP_BIOLOGY_AC } from './lessonWhaleEvolution';
 import { DEEP_BIOLOGY_AD } from './lessonCrispr';
 import { DEEP_BIOLOGY_AE } from './lessonLactasePersistence';
 import { DEEP_BIOLOGY_AF } from './lessonCephalopodIntelligence';
+import { DEEP_BIOLOGY_AG } from './lessonSlimeMould';
+import { DEEP_BIOLOGY_AH } from './lessonTransposons';
+import { DEEP_BIOLOGY_AI } from './lessonGenomicImprinting';
+import { DEEP_BIOLOGY_AJ } from './lessonCarnivorousPlants';
 
 export const DEEP_DIVES_CURRICULUM = {
   name: 'Deep Dives',
@@ -193,5 +197,9 @@ export const DEEP_DIVES_CURRICULUM = {
     DEEP_BIOLOGY_AD,
     DEEP_BIOLOGY_AE,
     DEEP_BIOLOGY_AF,
+    DEEP_BIOLOGY_AG,
+    DEEP_BIOLOGY_AH,
+    DEEP_BIOLOGY_AI,
+    DEEP_BIOLOGY_AJ,
   ],
 };
