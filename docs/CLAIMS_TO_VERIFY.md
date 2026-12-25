@@ -693,6 +693,31 @@ The Woolf quotation is a paraphrase of a famous sentence, not a verbatim quotati
 | Pitcher ant | Camponotus schmitzi helps catch prey; about 100 percent insect-derived N with ants against 77 percent without; pulse-chase shows transfer; ants clean traps and eat Dipteran infauna | Bonhomme et al. 2010; Scharmann et al. 2013 | certain |
 | False alarm arithmetic | lambda 0.01 per minute gives 14.4 touches a day; 30 s window gives about 0.072 false closures a day; ratio about 200 | calculated | certain (model stated) |
 
+### Weird Biology coverage pass: tube model, repeats, imprinting toolkit, aquatic traps
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Slime mould tube model | a tube thickens as flow through it rises and narrows as flow falls; a key parameter sets the feedback strength; at suitable settings the model reproduces maze path finding | Tero, Kobayashi and Nakagaki 2007 | certain |
+| Tube scaling arithmetic | Poiseuille law for laminar flow: flow rises with radius to the fourth power and fluid volume with radius squared; doubling radius gives 16 times flow and 4 times volume | standard physics (ideal smooth tube, fixed pressure difference) | certain (illustrative model) |
+| Myxomycete diversity | just over 1,000 morphologically recognisable species; about 10 to 15 new species described per year over the last 50 years; about 10 percent fimicolous (dung-inhabiting) | Velloso et al. 2026; Schnittler et al. 2025 | certain |
+| Slime mould computing | Atlas of Physarum Computing collects laboratory work on slime mould gates, roads and sensors | Adamatzky (ed.) 2015 | certain |
+| Wheat genome | hexaploid bread wheat reference on 21 pseudomolecules; estimated 94 percent coverage; 107,891 high-confidence gene models; three subgenomes A, B and D; genome about 16 Gb with about 85 percent transposable elements | IWGSC 2018; size and TE share are standard figures | certain for assembly stats; standard for size and TE share |
+| RNA-directed DNA methylation | major plant small RNA-mediated epigenetic pathway; needs Pol IV, Pol V and accessory proteins; represses a subset of transposons and genes; roles in pathogen defence, stress, reproduction, interallelic and intercellular communication | Matzke and Mosher 2014 | certain |
+| Somatic insertions in human brain | 7,743 putative somatic LINE-1, 13,692 somatic Alu and 1,350 SVA insertions in hippocampus and caudate nucleus of three individuals; insertions in brain-active protein-coding genes; at least 50 percent of human genome derived from retrotransposons | Baillie et al. 2011 | certain (counts from one sequencing method; LINE-1 calls labelled putative by authors) |
+| Transposons in ageing | several retrotransposon families transcribed in mouse tissues during normal ageing; active transposition in advanced age; calorie restriction counteracts; also active in age-associated mouse cancers | De Cecco et al. 2013 | certain (mouse) |
+| Horizontal transfer | most eukaryotic transposable elements owe part of their success to horizontal transfer; viruses act as vectors and direct sources | Gilbert and Feschotte 2018 | certain |
+| Alu accumulation arithmetic | 1.0 million copies over 65 million years gives about 0.015 copies per year, one fixed copy per 65 years, about 0.38 per 25-year generation and 0.46 per 30-year generation | Batzer and Deininger 2002; calculated | certain (net average; assumptions stated) |
+| DNA methyltransferase family | DNMT1, DNMT3A and DNMT3B establish and maintain methylation; functions also include silencing, activation and DNMT2-dependent tRNA methylation | Lyko 2018 | certain |
+| TET and TDG | TET oxidises 5-methylcytosine to 5-hydroxymethylcytosine; mark lost passively at replication or reverted by further oxidation and TDG-mediated base excision repair | Kohli and Zhang 2013 | certain |
+| Imprinting in marsupials and monotremes | imprinting in eutherians and marsupials; evolved in therian mammals before the split; mechanisms differ between lineages; no evidence in monotremes; imprinting not essential for placenta; elaboration associated with viviparity | Renfree et al. 2009 | certain |
+| Imprinting disorder testing | 285 patients tested; 20 of 91 (22 percent) with diagnosed epimutation had defects at additional imprinted loci; 15 of 194 (8 percent) without a molecular diagnosis had methylation anomalies | Poole et al. 2013 | certain |
+| Mixed paternity arithmetic | with half full siblings and half maternal half-siblings, paternal relatedness averages 0.25 and maternal relatedness stays 0.5; B = 0.10 and C = 0.30 then favours the paternal copy and opposes the maternal copy | calculated | certain (toy model, assumptions stated) |
+| Waterwheel trap | traps close in about 10 to 100 ms after trigger; 9 of 14 capture attempts succeeded (about 64 percent); triggered mainly by second antennae; little movement during closure and no flight response seen | Poppinga et al. 2019 | certain |
+| Pitcher fluid | closed Nepenthes pitcher fluid is a dilute salt solution, bacteria-free and unsuitable for microbial growth, probably lacking phosphate and inorganic nitrogen; contains plumbagin, 7-methyl-juglone and a thaumatin-like protein; bactericidal and fungistatic after challenge | Buch et al. 2013 | certain |
+| Flytrap habitat and root fungi | endemic to Carolina bay rims in southeast North Carolina and northeast South Carolina; forms mycorrhizal and fungal endophytic associations | Carnaggio and Barthet 2025 | certain |
+| Flytrap threats and lineages | decline driven mainly by land conversion, fire suppression and illegal harvesting or poaching; four lineages; two recent bottlenecks in Cape Fear Arch lineages; shorter peduncles in Sandhills populations | Zhou et al. 2026 (preprint, not peer reviewed) | standard threats; lineage detail is preprint evidence |
+| Trap door force arithmetic | 15 kPa over 1 square millimetre gives 0.015 N, the weight of about 1.5 g; over 0.1 square millimetres gives 0.0015 N | calculated | certain (illustrative flat-plate model) |
+
 ## Not yet verified
 
 These lessons were written before this file existed and have not been read
