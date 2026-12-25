@@ -567,6 +567,47 @@ The Woolf quotation is a paraphrase of a famous sentence, not a verbatim quotati
 | Squeezed light in gravitational-wave detectors | in use since the 2010s | LIGO publications | standard figure |
 | Lamb shift | measured 1947 | standard history | certain |
 
+## Weird Biology: whales, CRISPR, lactase and cephalopods (this pass)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Indohyus age and place | about 48 Ma, Jammu and Kashmir | Thewissen et al. 2007 | standard figure |
+| Pakicetid age | about 50 Ma, early Eocene, Pakistan | Thewissen et al. 2001; Uhen 2010 | standard figure |
+| Ambulocetus length | about 3 m | Uhen 2010 | standard figure |
+| Protocetid age range | about 47 to 42 Ma | Gingerich et al. 2001; Uhen 2010 | standard figure |
+| Basilosaurus length | about 18 m | Uhen 2010 | standard figure |
+| Dorudon length | about 5 m | Uhen 2010 | standard figure |
+| Sound speeds | 1,500 m/s in seawater, 340 m/s in air | standard physics | certain |
+| Water-air impedance reflection | R about 0.9989, loss about 30 dB | calculated from standard values | certain (assumptions stated) |
+| Echo return at 0.2 s | about 150 m | calculated | certain |
+| Blue whale length | 24 to 30 m | standard zoology | standard figure |
+| Perucetus | described 2023, dense bones, mass debated | Bianucci et al. 2023 | hedged |
+| Barrangou 2007 | S. thermophilus spacer acquisition | source listed | certain |
+| Repeats first noticed | 1987 | standard history | certain |
+| CRISPR name coined | 2002, Jansen et al. | standard history | standard figure |
+| Spacer sizes | 29 bp repeats, 32 to 33 bp spacers in E. coli | Ishino 1987; Mojica et al. 2005 | standard figure |
+| Cas9 guide and PAM | about 20 nt guide, NGG PAM | Jinek et al. 2012; Hille et al. 2018 | certain |
+| Exact guide match expectation | 0.0027 in 3.0 Gb for a 20-mer; about 190 million NGG sites | calculated | certain (random-sequence assumption) |
+| Cas9 domains | HNH and RuvC; blunt cut | Jinek et al. 2012 | certain |
+| First CRISPR therapy approvals | 2023, United Kingdom and United States | regulatory announcements | certain |
+| Anti-CRISPR proteins first described | 2013, Pseudomonas phages | Bondy-Denomy et al. 2013 | certain |
+| Base editing | single-base change without double-strand break | Komor et al. 2016 | certain |
+| He Jiankui edited babies | 2018, later jailed | standard record | certain |
+| Enattah variant | -13910*T in intron 13 of MCM6, 13,910 bp upstream of LCT | Enattah et al. 2002 | certain |
+| European allele | rs4988235, dominant | standard genetics | certain |
+| Lactase fall after weaning | about 5 to 10 percent of infant level in adults | standard physiology | standard figure |
+| Lactose in 250 mL milk | about 12 g, 35 mmol | calculated from 4.8 g per 100 mL | standard figure |
+| African variants | -14010*C, -13915*T, -13907*C | Tishkoff et al. 2007 | certain |
+| Selection math | 1 to 50 percent in about 80 to 393 generations for s 0.01 to 0.05 | calculated | certain (model stated) |
+| Domestication date | cattle, sheep and goats about 10,500 to 10,000 years ago | standard archaeology | standard figure |
+| Octopus genome | 2.7 Gb, about 33,000 genes | Albertin et al. 2015 | certain |
+| Coding fraction | about 1.5 percent (assumed average protein 400 amino acids) | calculated | standard figure (assumption stated) |
+| Octopus neurons | about 500 million, about two-thirds in arms | Hochner 2012; standard figure | standard figure |
+| Octopus visual opsin | one visual opsin | standard literature; Ogura et al. 2004 | standard figure |
+| RNA editing | A-to-I editing enriched in neural genes; low in nautilus | Liscovitch-Brauer et al. 2017 | certain |
+| Coconut shell tool use | 2009 | Finn et al. 2009 | certain |
+| Squid giant axon | about 0.5 mm in some species; Hodgkin and Huxley 1950s | standard history | standard figure |
+
 ## Not yet verified
 
 These lessons were written before this file existed and have not been read
