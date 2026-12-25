@@ -7768,6 +7768,31 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A membrane protein that lets sodium ions pass through. The Venus flytrap uses a sodium channel called DmHKT1 to take up sodium from digested prey.',
   },
+  {
+    term: 'poiseuille law',
+    definition:
+      'A rule for slow, smooth flow through a tube: the flow rate rises with the fourth power of the tube radius when the pressure difference is fixed. Widening a tube a little raises its flow capacity a lot.',
+  },
+  {
+    term: 'laminar flow',
+    definition:
+      'Smooth flow in which fluid moves in parallel layers without swirling or mixing across layers. Poiseuille law applies to this kind of flow.',
+  },
+  {
+    term: 'positive feedback',
+    definition:
+      'A loop in which a change causes more of the same change. In a slime mould, more flow widens a tube, and a wider tube carries more flow.',
+  },
+  {
+    term: 'biocomputing',
+    definition:
+      'The use of living cells or organisms to sense, route or compute something. Slime mould path finding and network design are examples.',
+  },
+  {
+    term: 'fimicolous',
+    definition:
+      'Living on dung. About 10 percent of myxomycete species are fimicolous and cycle organic matter from animal droppings.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
