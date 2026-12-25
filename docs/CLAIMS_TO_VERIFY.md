@@ -653,6 +653,46 @@ The Woolf quotation is a paraphrase of a famous sentence, not a verbatim quotati
 | Flytrap genes | skills come from rearranging plant genes, not genes captured from prey | Hedrich and Neher 2018 | certain |
 | Venus flytrap wild range | small area of coastal North and South Carolina | standard literature | standard figure |
 
+## Weird Biology deepening pass: slime moulds, transposons, imprinting, carnivorous plants (this pass)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Physarum genome | about 31,000 gene loci; repeat-rich; mean intron about 100 bases | Schaap et al. 2015 | certain |
+| Physarum signalling | histidine kinase two-component systems; tyrosine kinases; plant and bacterial photoreceptors | Schaap et al. 2015 | certain |
+| Physarum life cycle | amoebal, flagellated and plasmodial stages; switches open and closed mitosis | Schaap et al. 2015 | certain |
+| Multiple food sources | three sources give Steiner tree or cycle; more than three give a patchwork | Nakagaki et al. 2004 | certain |
+| Light and food choice | both shaded: 100 percent choose high quality; conflict: high quality if gap large, shade if gap small | Latty and Beekman 2010 | certain |
+| Dictyostelium cooperation | 10,000 to 100,000 cells aggregate; anterior 20 percent form stalk; half of chimeric mixtures show a cheater | Strassmann, Zhu and Queller 2000 | certain |
+| Diffusion versus streaming | D = 1e-10 m2/s: 1 cm takes about 5.8 days; 10 cm about 1.6 years; at 1 mm/s 1 cm takes 10 s | calculated | certain (assumptions stated) |
+| Bacterial insertion sequences | found in E. coli in the 1970s; movable pieces can carry antibiotic resistance | standard history | standard figure |
+| P elements | 30 to 50 copies per haploid genome in P strains; absent from M strains; move in hybrids | Bingham, Kidwell and Rubin 1982 | certain |
+| Complete human genome | 3.055 Gb; last 8 percent; nearly 200 Mb new; 1,956 gene predictions, 99 protein-coding | Nurk et al. 2022 | certain |
+| Genome complexity and drift | small long-term population size allows mobile elements and introns to accumulate passively | Lynch and Conery 2003 | certain |
+| RAG1 origin | core related to Transib transposase; signal sequences from transposon end repeats | Kapitonov and Jurka 2005 | certain |
+| RAG1 and RAG2 together | transposons carrying both genes found in sea urchin, starfish and oyster | Huang et al. 2015 | certain |
+| LINE-1 disease | only active autonomous human TE; mobilises Alu, SVA and some cellular RNAs; 124 disease insertions reported by 2016 | Hancks and Kazazian 2016 | certain |
+| TE proteins as defence | domesticated repeatedly as defence against viruses, invaders and TEs | Jangam, Feschotte and Betran 2017 | certain |
+| Sleeping Beauty | rebuilt from salmonid Tc1-like elements; works in fish, mouse and human cells | Ivics et al. 1997 | certain |
+| Insertion rate arithmetic | 36 single-base changes per gamete; 0.54 coding per gamete, about 1.1 per child; coding Alu insertions 0.00075 per child; ratio about 1,470 | calculated | certain (assumptions stated) |
+| Imprinted gene share | estimated at less than 1 percent of mammalian genes; many expressed in brain | Wilkinson, Davies and Isles 2007 | standard figure |
+| Methylation dynamics | erasure and re-establishment differ by stage; acts at CpG promoters, gene bodies and TEs | Greenberg and Bourc'his 2019 | certain |
+| Kinship evidence | Igf2 and Igf2r clusters fit growth predictions; callipyge and Gnas affect lipid and energy metabolism; Gnas brown fat prediction provisionally supported; white fat unexplained | Haig 2004 | certain |
+| Three imprinting hypotheses | evolvability; protection from invasive trophoblast; kinship conflict; kinship best supported but incomplete | Wilkins and Haig 2003 | certain |
+| Species difference | mouse Igf2r is expressed chiefly from maternal copy; human IGF2R is not imprinted | standard literature | standard figure |
+| Imprinting syndromes and assisted reproduction | nine syndromes identified; evidence links assisted reproduction to BWS, Angelman and maternal hypomethylation syndrome; link restricted to maternal hypomethylation loss; magnitude of risk unknown | Amor and Halliday 2008 | certain |
+| Overlapping imprinting disorders | shared molecular mechanisms; clinical effects on growth, development and metabolism | Eggermann et al. 2015 | certain |
+| BWS and Silver-Russell features | BWS overgrowth and higher childhood cancer risk; Silver-Russell severe growth restriction | standard clinical | standard figure |
+| Dosage model | bimaternal embryo has zero paternal-only and double maternal-only copies; bipaternal the reverse | standard logic | certain |
+| Plant imprinting | concentrated in endosperm; two maternal to one paternal genome; different genes and marks from mammals | Gehring and Satyaki 2016; Haig and Westoby 1989 | standard figure |
+| Carnivorous nutrient budget | N, P and K often co-limit growth; nutrient use efficiency 20 to 50 percent of non-carnivorous plants | Ellison 2006 | certain |
+| Suction trap mechanics | slow active deflation then fast passive suction; flexible door buckles; fires at about 15 kPa; matches high-speed video | Poppinga et al. 2011 | certain |
+| Flytrap action potential | lasts about 1 s; five phases; high firing frequency; mature trap expresses dedicated channels and pumps | Hedrich and Kreuzer 2023 | certain |
+| KDM1 channel | hyperpolarization- and acid-activated K+ channel; Cs+ block reduces AP firing and suppresses closure | Iosip et al. 2020 | certain |
+| DmHKT1 channel | sodium channel on inner lobe epithelium; sodium uptake induced by prey contact | Bohm et al. 2016 Molecular Plant | certain |
+| Cephalotus genome | heterophyllous; switch between leaf types controlled; repeated co-option of stress-responsive proteins with convergent amino acid changes | Fukushima et al. 2017 | certain |
+| Pitcher ant | Camponotus schmitzi helps catch prey; about 100 percent insect-derived N with ants against 77 percent without; pulse-chase shows transfer; ants clean traps and eat Dipteran infauna | Bonhomme et al. 2010; Scharmann et al. 2013 | certain |
+| False alarm arithmetic | lambda 0.01 per minute gives 14.4 touches a day; 30 s window gives about 0.072 false closures a day; ratio about 200 | calculated | certain (model stated) |
+
 ## Not yet verified
 
 These lessons were written before this file existed and have not been read

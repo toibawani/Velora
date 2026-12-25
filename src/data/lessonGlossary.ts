@@ -7563,6 +7563,211 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A plant hormone that signals wounding and defence against herbivores. In the Venus flytrap it also helps switch on digestion after prey is caught.',
   },
+  {
+    term: 'amoebozoa',
+    definition:
+      'A branch of single-celled life that contains the amoebae and the plasmodial slime moulds. It sits closer to animals than to fungi in the tree of life.',
+  },
+  {
+    term: 'myxamoeba',
+    definition:
+      'The small single-celled stage that hatches from a slime mould spore. It feeds on bacteria and has one set of chromosomes.',
+  },
+  {
+    term: 'swarm cell',
+    definition:
+      'A slime mould cell with two flagella that swims in very wet conditions. It can develop from the same cell as the myxamoeba.',
+  },
+  {
+    term: 'intron',
+    definition:
+      'A stretch of DNA inside a gene that is cut out of the RNA copy before the protein is made. A gene can contain many introns.',
+  },
+  {
+    term: 'tyrosine kinase',
+    definition:
+      'An enzyme that attaches a phosphate group to the amino acid tyrosine in a protein. Such enzymes often pass growth and activity signals in animals, and the slime mould Physarum has many of them too.',
+  },
+  {
+    term: 'phytochrome',
+    definition:
+      'A light-sensing protein that reacts mainly to red and far-red light. Plants and some microbes use it to adjust growth and behaviour to light.',
+  },
+  {
+    term: 'cryptochrome',
+    definition:
+      'A light-sensing protein that reacts mainly to blue light. Plants, animals and some microbes use it to set daily rhythms and to respond to light.',
+  },
+  {
+    term: 'fermat point',
+    definition:
+      'The point inside a triangle where lines drawn from the three corners meet at 120 degrees. Roads from the corners to that point give the shortest network that joins them, when no angle is 120 degrees or more.',
+  },
+  {
+    term: 'fault tolerance',
+    definition:
+      'The ability of a network to keep working when one of its parts fails. A loop has more fault tolerance than a single line, because a second route remains.',
+  },
+  {
+    term: 'diffusion',
+    definition:
+      'The spreading of particles from crowded to less crowded places because of their random motion. It is fast over very short distances and slow over long ones.',
+  },
+  {
+    term: 'cellular slime mould',
+    definition:
+      'A kind of slime mould in which separate cells gather into a multicellular body when food runs short. Dictyostelium is the standard example, and its cells do not fuse.',
+  },
+  {
+    term: 'dictyostelium discoideum',
+    definition:
+      'A social amoeba used to study how single cells cooperate to build a fruiting body. Wild clones can cheat by taking fewer places in the dead stalk and more places in the spores.',
+  },
+  {
+    term: 'insertion sequence',
+    definition:
+      'A short piece of DNA found in bacteria that can move from one place in a genome to another. An insertion sequence can land inside a gene and switch it off.',
+  },
+  {
+    term: 'hybrid dysgenesis',
+    definition:
+      'A condition in the offspring of certain crosses in fruit flies, with mutations, sterility and chromosome breaks. In the P-M system it is caused by P elements that start to move.',
+  },
+  {
+    term: 'p element',
+    definition:
+      'A family of transposons in the fruit fly Drosophila. P strains carry tens of copies, and the elements can move in the offspring of crosses between P and M strains.',
+  },
+  {
+    term: 'integrase',
+    definition:
+      'An enzyme that inserts a piece of DNA into a chromosome. Retroviruses and many retrotransposons use one to place a new DNA copy into the genome.',
+  },
+  {
+    term: 'transposon tagging',
+    definition:
+      'A method of finding a gene by letting a transposon insert into it. The inserted element acts as a tag that marks where the gene sits in the genome.',
+  },
+  {
+    term: 'sleeping beauty',
+    definition:
+      'A working transposon rebuilt in 1997 from damaged Tc1-like elements found in fish. Researchers corrected the old mutations and used the restored element to insert DNA into fish, mouse and human cells.',
+  },
+  {
+    term: 'v(d)j recombination',
+    definition:
+      'The cutting and joining of gene segments that gives antibodies and T-cell receptors their huge range of targets. RAG1 and RAG2 carry out the reaction in jawed vertebrates.',
+  },
+  {
+    term: 'rag1',
+    definition:
+      'A protein that cuts DNA at signal sequences during V(D)J recombination. Its catalytic core is closely related to the transposase of Transib transposons.',
+  },
+  {
+    term: 'rag2',
+    definition:
+      'A partner protein of RAG1 in V(D)J recombination. Genes for RAG1-like and RAG2-like proteins sit side by side in some Transib transposons.',
+  },
+  {
+    term: 'transib transposon',
+    definition:
+      'A family of DNA transposons whose transposase is related to the core of RAG1. Transib elements are found in flies, mosquitoes and several other animals.',
+  },
+  {
+    term: 'effective population size',
+    definition:
+      'The number of individuals that effectively contribute genes to the next generation of a population. A small effective population size makes random drift stronger compared with natural selection.',
+  },
+  {
+    term: 'imprinting disorder',
+    definition:
+      'A condition caused by a fault in an imprinted region of the genome or in the machinery that marks it. Many such disorders affect growth, development and metabolism.',
+  },
+  {
+    term: 'beckwith-wiedemann syndrome',
+    definition:
+      'An overgrowth condition linked to imprinted regions on chromosome 11. It can bring excessive growth and a higher risk of some childhood cancers.',
+  },
+  {
+    term: 'silver-russell syndrome',
+    definition:
+      'A growth disorder that causes severe growth restriction. It is linked to changes in imprinted regions on chromosome 11 and chromosome 7.',
+  },
+  {
+    term: 'assisted reproduction',
+    definition:
+      'Fertility treatment in which eggs, sperm or embryos are handled outside the body, as in in vitro fertilisation. Studies have looked at whether such treatments affect imprinting marks.',
+  },
+  {
+    term: 'brown adipose tissue',
+    definition:
+      'A kind of fat that burns fuel to make heat instead of storing it. Young mammals use it to stay warm, and some imprinted genes affect its activity.',
+  },
+  {
+    term: 'endosperm',
+    definition:
+      'The tissue inside a flowering plant seed that feeds the developing embryo. In most flowering plants it receives two maternal genomes and one paternal genome, and it is where plant imprinting is best seen.',
+  },
+  {
+    term: 'ion channel',
+    definition:
+      'A protein pore in a cell membrane that lets particular ions pass in or out. Ion channels switch quickly between open and closed states and carry electrical signals in cells.',
+  },
+  {
+    term: 'depolarization',
+    definition:
+      'A change in the voltage across a cell membrane toward a less negative value. Depolarization is one phase of an action potential in a Venus flytrap.',
+  },
+  {
+    term: 'turgor',
+    definition:
+      'The pressure of water inside a plant cell pushing outward on the cell wall. Turgor helps keep plant cells firm and helps trigger hairs respond to touch.',
+  },
+  {
+    term: 'kdm1',
+    definition:
+      'A potassium channel found in the trigger hairs of the Venus flytrap. It lets potassium ions flow back into sensory cells during an action potential, and blocking it reduces trap closure.',
+  },
+  {
+    term: 'poisson process',
+    definition:
+      'A mathematical model for random events that happen independently at a constant average rate. It is used to estimate how often random touches would trigger a trap by chance.',
+  },
+  {
+    term: 'nutrient use efficiency',
+    definition:
+      'The amount of growth or photosynthesis a plant gets for each unit of nutrient it takes up. Carnivorous plants have lower nutrient use efficiency than many non-carnivorous plants.',
+  },
+  {
+    term: 'heterophylly',
+    definition:
+      'The making of more than one kind of leaf on the same plant. The pitcher plant Cephalotus is heterophyllous: it produces flat leaves and carnivorous pitcher leaves.',
+  },
+  {
+    term: 'co-option',
+    definition:
+      'The evolutionary reuse of a structure, gene or protein for a new job. Carnivorous plants co-opted stress-responsive proteins for digesting prey.',
+  },
+  {
+    term: 'mutualism',
+    definition:
+      'A relationship between two species in which both partners gain. The ant Camponotus schmitzi and its pitcher plant host form a mutualism.',
+  },
+  {
+    term: 'camponotus schmitzi',
+    definition:
+      'A species of ant that lives only on the Bornean pitcher plant Nepenthes bicalcarata. It keeps the pitcher surfaces clean and eats other insects in the pitcher, which raises the plant\'s share of insect-derived nitrogen.',
+  },
+  {
+    term: 'nepenthes bicalcarata',
+    definition:
+      'A tropical pitcher plant from Borneo with two sharp thorns under its lid. It hosts the ant Camponotus schmitzi and has a peristome that becomes slippery when wet.',
+  },
+  {
+    term: 'sodium channel',
+    definition:
+      'A membrane protein that lets sodium ions pass through. The Venus flytrap uses a sodium channel called DmHKT1 to take up sodium from digested prey.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
