@@ -7768,6 +7768,111 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A membrane protein that lets sodium ions pass through. The Venus flytrap uses a sodium channel called DmHKT1 to take up sodium from digested prey.',
   },
+  {
+    term: 'poiseuille law',
+    definition:
+      'A rule for slow, smooth flow through a tube: the flow rate rises with the fourth power of the tube radius when the pressure difference is fixed. Widening a tube a little raises its flow capacity a lot.',
+  },
+  {
+    term: 'laminar flow',
+    definition:
+      'Smooth flow in which fluid moves in parallel layers without swirling or mixing across layers. Poiseuille law applies to this kind of flow.',
+  },
+  {
+    term: 'positive feedback',
+    definition:
+      'A loop in which a change causes more of the same change. In a slime mould, more flow widens a tube, and a wider tube carries more flow.',
+  },
+  {
+    term: 'biocomputing',
+    definition:
+      'The use of living cells or organisms to sense, route or compute something. Slime mould path finding and network design are examples.',
+  },
+  {
+    term: 'fimicolous',
+    definition:
+      'Living on dung. About 10 percent of myxomycete species are fimicolous and cycle organic matter from animal droppings.',
+  },
+  {
+    term: 'hexaploid',
+    definition:
+      'An organism or cell with six sets of chromosomes. Bread wheat is hexaploid, with A, B and D subgenomes from three ancestral species.',
+  },
+  {
+    term: 'rna-directed dna methylation',
+    definition:
+      'A plant pathway in which small RNAs guide the addition of methyl groups to matching DNA. It silences many transposons and some genes.',
+  },
+  {
+    term: 'transposition',
+    definition:
+      'The movement of a transposable element to a new position in the genome, either by cutting out and pasting elsewhere or by making a new copy.',
+  },
+  {
+    term: 'dna methyltransferase',
+    definition:
+      'An enzyme that adds methyl groups to DNA. DNMT3A and DNMT3B add new marks, and DNMT1 copies existing marks onto new DNA strands.',
+  },
+  {
+    term: 'tet enzyme',
+    definition:
+      'An enzyme that oxidises 5-methylcytosine, the methylated base in DNA, as the first step in removing the methyl mark.',
+  },
+  {
+    term: 'thymine dna glycosylase',
+    definition:
+      'An enzyme, also called TDG, that removes the oxidised base made by TET enzymes during active DNA demethylation. It starts base excision repair.',
+  },
+  {
+    term: 'base excision repair',
+    definition:
+      'A DNA repair pathway that removes one damaged or modified base and replaces it. It is used when DNA methylation is actively erased.',
+  },
+  {
+    term: 'marsupial',
+    definition:
+      'A mammal whose young are born early and usually finish development in a pouch. Kangaroos and koalas are marsupials, and some marsupials show genomic imprinting.',
+  },
+  {
+    term: 'monotreme',
+    definition:
+      'An egg-laying mammal, such as the platypus or echidna. No genomic imprinting has yet been found in monotremes, even though they form a short-lived placenta.',
+  },
+  {
+    term: 'epimutation',
+    definition:
+      'A change in gene activity caused by an epigenetic mark, such as abnormal DNA methylation, without a change in the DNA sequence.',
+  },
+  {
+    term: 'copy number variation',
+    definition:
+      'A difference in how many copies of a stretch of DNA a person has. Missing or extra copies can cause or complicate imprinting disorders.',
+  },
+  {
+    term: 'somatic mosaicism',
+    definition:
+      'The presence of cells with different genetic or epigenetic make-ups in one body, produced by changes after fertilisation. It can make test results hard to interpret.',
+  },
+  {
+    term: 'aldrovanda vesiculosa',
+    definition:
+      'The waterwheel plant, a rootless aquatic carnivorous plant in the family Droseraceae. It forms whorls of small snap traps that close in water.',
+  },
+  {
+    term: 'water flea',
+    definition:
+      'A small aquatic crustacean of the genus Daphnia. Water fleas are prey for the waterwheel plant, and Poppinga and colleagues filmed their capture in 2019.',
+  },
+  {
+    term: 'naphthoquinone',
+    definition:
+      'A class of plant compounds with defensive activity. Nepenthes pitcher fluid contains naphthoquinones such as plumbagin that limit microbial growth.',
+  },
+  {
+    term: 'carolina bay',
+    definition:
+      'A shallow, oval depression on the Atlantic coastal plain of the United States. The wet rims of Carolina bays are the native habitat of the Venus flytrap.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
