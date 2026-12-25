@@ -7563,6 +7563,66 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A plant hormone that signals wounding and defence against herbivores. In the Venus flytrap it also helps switch on digestion after prey is caught.',
   },
+  {
+    term: 'amoebozoa',
+    definition:
+      'A branch of single-celled life that contains the amoebae and the plasmodial slime moulds. It sits closer to animals than to fungi in the tree of life.',
+  },
+  {
+    term: 'myxamoeba',
+    definition:
+      'The small single-celled stage that hatches from a slime mould spore. It feeds on bacteria and has one set of chromosomes.',
+  },
+  {
+    term: 'swarm cell',
+    definition:
+      'A slime mould cell with two flagella that swims in very wet conditions. It can develop from the same cell as the myxamoeba.',
+  },
+  {
+    term: 'intron',
+    definition:
+      'A stretch of DNA inside a gene that is cut out of the RNA copy before the protein is made. A gene can contain many introns.',
+  },
+  {
+    term: 'tyrosine kinase',
+    definition:
+      'An enzyme that attaches a phosphate group to the amino acid tyrosine in a protein. Such enzymes often pass growth and activity signals in animals, and the slime mould Physarum has many of them too.',
+  },
+  {
+    term: 'phytochrome',
+    definition:
+      'A light-sensing protein that reacts mainly to red and far-red light. Plants and some microbes use it to adjust growth and behaviour to light.',
+  },
+  {
+    term: 'cryptochrome',
+    definition:
+      'A light-sensing protein that reacts mainly to blue light. Plants, animals and some microbes use it to set daily rhythms and to respond to light.',
+  },
+  {
+    term: 'fermat point',
+    definition:
+      'The point inside a triangle where lines drawn from the three corners meet at 120 degrees. Roads from the corners to that point give the shortest network that joins them, when no angle is 120 degrees or more.',
+  },
+  {
+    term: 'fault tolerance',
+    definition:
+      'The ability of a network to keep working when one of its parts fails. A loop has more fault tolerance than a single line, because a second route remains.',
+  },
+  {
+    term: 'diffusion',
+    definition:
+      'The spreading of particles from crowded to less crowded places because of their random motion. It is fast over very short distances and slow over long ones.',
+  },
+  {
+    term: 'cellular slime mould',
+    definition:
+      'A kind of slime mould in which separate cells gather into a multicellular body when food runs short. Dictyostelium is the standard example, and its cells do not fuse.',
+  },
+  {
+    term: 'dictyostelium discoideum',
+    definition:
+      'A social amoeba used to study how single cells cooperate to build a fruiting body. Wild clones can cheat by taking fewer places in the dead stalk and more places in the spores.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
