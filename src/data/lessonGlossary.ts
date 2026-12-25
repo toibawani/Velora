@@ -7678,6 +7678,36 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The number of individuals that effectively contribute genes to the next generation of a population. A small effective population size makes random drift stronger compared with natural selection.',
   },
+  {
+    term: 'imprinting disorder',
+    definition:
+      'A condition caused by a fault in an imprinted region of the genome or in the machinery that marks it. Many such disorders affect growth, development and metabolism.',
+  },
+  {
+    term: 'beckwith-wiedemann syndrome',
+    definition:
+      'An overgrowth condition linked to imprinted regions on chromosome 11. It can bring excessive growth and a higher risk of some childhood cancers.',
+  },
+  {
+    term: 'silver-russell syndrome',
+    definition:
+      'A growth disorder that causes severe growth restriction. It is linked to changes in imprinted regions on chromosome 11 and chromosome 7.',
+  },
+  {
+    term: 'assisted reproduction',
+    definition:
+      'Fertility treatment in which eggs, sperm or embryos are handled outside the body, as in in vitro fertilisation. Studies have looked at whether such treatments affect imprinting marks.',
+  },
+  {
+    term: 'brown adipose tissue',
+    definition:
+      'A kind of fat that burns fuel to make heat instead of storing it. Young mammals use it to stay warm, and some imprinted genes affect its activity.',
+  },
+  {
+    term: 'endosperm',
+    definition:
+      'The tissue inside a flowering plant seed that feeds the developing embryo. In most flowering plants it receives two maternal genomes and one paternal genome, and it is where plant imprinting is best seen.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
