@@ -7853,6 +7853,26 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The presence of cells with different genetic or epigenetic make-ups in one body, produced by changes after fertilisation. It can make test results hard to interpret.',
   },
+  {
+    term: 'aldrovanda vesiculosa',
+    definition:
+      'The waterwheel plant, a rootless aquatic carnivorous plant in the family Droseraceae. It forms whorls of small snap traps that close in water.',
+  },
+  {
+    term: 'water flea',
+    definition:
+      'A small aquatic crustacean of the genus Daphnia. Water fleas are prey for the waterwheel plant, and Poppinga and colleagues filmed their capture in 2019.',
+  },
+  {
+    term: 'naphthoquinone',
+    definition:
+      'A class of plant compounds with defensive activity. Nepenthes pitcher fluid contains naphthoquinones such as plumbagin that limit microbial growth.',
+  },
+  {
+    term: 'carolina bay',
+    definition:
+      'A shallow, oval depression on the Atlantic coastal plain of the United States. The wet rims of Carolina bays are the native habitat of the Venus flytrap.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
