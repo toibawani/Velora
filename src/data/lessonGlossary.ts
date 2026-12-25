@@ -7708,6 +7708,66 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The tissue inside a flowering plant seed that feeds the developing embryo. In most flowering plants it receives two maternal genomes and one paternal genome, and it is where plant imprinting is best seen.',
   },
+  {
+    term: 'ion channel',
+    definition:
+      'A protein pore in a cell membrane that lets particular ions pass in or out. Ion channels switch quickly between open and closed states and carry electrical signals in cells.',
+  },
+  {
+    term: 'depolarization',
+    definition:
+      'A change in the voltage across a cell membrane toward a less negative value. Depolarization is one phase of an action potential in a Venus flytrap.',
+  },
+  {
+    term: 'turgor',
+    definition:
+      'The pressure of water inside a plant cell pushing outward on the cell wall. Turgor helps keep plant cells firm and helps trigger hairs respond to touch.',
+  },
+  {
+    term: 'kdm1',
+    definition:
+      'A potassium channel found in the trigger hairs of the Venus flytrap. It lets potassium ions flow back into sensory cells during an action potential, and blocking it reduces trap closure.',
+  },
+  {
+    term: 'poisson process',
+    definition:
+      'A mathematical model for random events that happen independently at a constant average rate. It is used to estimate how often random touches would trigger a trap by chance.',
+  },
+  {
+    term: 'nutrient use efficiency',
+    definition:
+      'The amount of growth or photosynthesis a plant gets for each unit of nutrient it takes up. Carnivorous plants have lower nutrient use efficiency than many non-carnivorous plants.',
+  },
+  {
+    term: 'heterophylly',
+    definition:
+      'The making of more than one kind of leaf on the same plant. The pitcher plant Cephalotus is heterophyllous: it produces flat leaves and carnivorous pitcher leaves.',
+  },
+  {
+    term: 'co-option',
+    definition:
+      'The evolutionary reuse of a structure, gene or protein for a new job. Carnivorous plants co-opted stress-responsive proteins for digesting prey.',
+  },
+  {
+    term: 'mutualism',
+    definition:
+      'A relationship between two species in which both partners gain. The ant Camponotus schmitzi and its pitcher plant host form a mutualism.',
+  },
+  {
+    term: 'camponotus schmitzi',
+    definition:
+      'A species of ant that lives only on the Bornean pitcher plant Nepenthes bicalcarata. It keeps the pitcher surfaces clean and eats other insects in the pitcher, which raises the plant\'s share of insect-derived nitrogen.',
+  },
+  {
+    term: 'nepenthes bicalcarata',
+    definition:
+      'A tropical pitcher plant from Borneo with two sharp thorns under its lid. It hosts the ant Camponotus schmitzi and has a peristome that becomes slippery when wet.',
+  },
+  {
+    term: 'sodium channel',
+    definition:
+      'A membrane protein that lets sodium ions pass through. The Venus flytrap uses a sodium channel called DmHKT1 to take up sodium from digested prey.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
