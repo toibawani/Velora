@@ -7808,6 +7808,51 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The movement of a transposable element to a new position in the genome, either by cutting out and pasting elsewhere or by making a new copy.',
   },
+  {
+    term: 'dna methyltransferase',
+    definition:
+      'An enzyme that adds methyl groups to DNA. DNMT3A and DNMT3B add new marks, and DNMT1 copies existing marks onto new DNA strands.',
+  },
+  {
+    term: 'tet enzyme',
+    definition:
+      'An enzyme that oxidises 5-methylcytosine, the methylated base in DNA, as the first step in removing the methyl mark.',
+  },
+  {
+    term: 'thymine dna glycosylase',
+    definition:
+      'An enzyme, also called TDG, that removes the oxidised base made by TET enzymes during active DNA demethylation. It starts base excision repair.',
+  },
+  {
+    term: 'base excision repair',
+    definition:
+      'A DNA repair pathway that removes one damaged or modified base and replaces it. It is used when DNA methylation is actively erased.',
+  },
+  {
+    term: 'marsupial',
+    definition:
+      'A mammal whose young are born early and usually finish development in a pouch. Kangaroos and koalas are marsupials, and some marsupials show genomic imprinting.',
+  },
+  {
+    term: 'monotreme',
+    definition:
+      'An egg-laying mammal, such as the platypus or echidna. No genomic imprinting has yet been found in monotremes, even though they form a short-lived placenta.',
+  },
+  {
+    term: 'epimutation',
+    definition:
+      'A change in gene activity caused by an epigenetic mark, such as abnormal DNA methylation, without a change in the DNA sequence.',
+  },
+  {
+    term: 'copy number variation',
+    definition:
+      'A difference in how many copies of a stretch of DNA a person has. Missing or extra copies can cause or complicate imprinting disorders.',
+  },
+  {
+    term: 'somatic mosaicism',
+    definition:
+      'The presence of cells with different genetic or epigenetic make-ups in one body, produced by changes after fertilisation. It can make test results hard to interpret.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
