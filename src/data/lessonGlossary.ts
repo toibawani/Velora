@@ -7050,6 +7050,264 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'One of the fifteen elements from actinium to lawrencium, in the second row of the f-block. All actinides are radioactive, and uranium and plutonium are the best known.',
   },
+
+  // --- The evolution of whales ---
+  {
+    term: 'artiodactyl',
+    definition:
+      'An even-toed hoofed mammal, such as a cow, deer, pig or hippopotamus. Whales and dolphins are artiodactyls too, placed inside the group by DNA evidence.',
+  },
+  {
+    term: 'cetacean',
+    definition:
+      'A member of the group that contains whales, dolphins and porpoises. Cetaceans are mammals that live entirely in water, with flippers, a tail fluke and no visible hind legs.',
+  },
+  {
+    term: 'involucrum',
+    definition:
+      'A thick lip of dense bone on the middle-ear bone of whales and their closest fossil relatives. It helps them hear underwater, and Indohyus already had it.',
+  },
+  {
+    term: 'pakicetid',
+    definition:
+      'One of the earliest whales, from the early Eocene of Pakistan and India. Pakicetids were small, four-legged, hoofed animals that already had whale-like ear bones.',
+  },
+  {
+    term: 'ambulocetus',
+    definition:
+      'An early whale from the Eocene of Pakistan, about three metres long, with strong hind legs and large feet. It could walk on land and probably swam like an otter.',
+  },
+  {
+    term: 'protocetid',
+    definition:
+      'A group of early whales from the Eocene, with front flippers and still-useful hind legs. Many protocetid fossils come from Pakistan and India.',
+  },
+  {
+    term: 'basilosaurid',
+    definition:
+      'A group of fully aquatic whales from the late Eocene. Basilosaurids had flippers, a long tail and tiny hind legs, and they were among the first whales to live wholly in the sea.',
+  },
+  {
+    term: 'apical ectodermal ridge',
+    definition:
+      'A strip of tissue at the tip of a growing limb bud that keeps the limb growing. In dolphins this ridge stops working early, and the hind limb bud regresses.',
+  },
+  {
+    term: 'fluke',
+    definition:
+      'One of the two flat lobes of a whale tail. A fluke has no bones and is made of dense fibrous tissue, and it moves up and down to push the whale forward.',
+  },
+  {
+    term: 'blubber',
+    definition:
+      'A thick layer of fat under the skin of whales and some other marine mammals. It stores energy, provides buoyancy and slows heat loss in cold water.',
+  },
+  {
+    term: 'echolocation',
+    definition:
+      'Finding objects by making sounds and listening to the echoes. Toothed whales, bats and some birds use it, and their hearing systems show convergent evolution.',
+  },
+  {
+    term: 'melon organ',
+    definition:
+      'A rounded organ of fat in the forehead of toothed whales. It focuses clicks into a beam and helps the animal direct its echolocation.',
+  },
+  {
+    term: 'baleen',
+    definition:
+      'Combs of keratin that hang from the upper jaw of filter-feeding whales. Baleen whales take in water and food, then push the water out through the plates and keep the krill or fish.',
+  },
+  {
+    term: 'acoustic impedance',
+    definition:
+      'The product of a material density and the speed of sound in it. A large difference in acoustic impedance between two materials makes most sound reflect at the boundary.',
+  },
+  {
+    term: 'tympanic bulla',
+    definition:
+      'The dense, enlarged ear bone that surrounds the middle ear in whales. It is heavy and compact, which helps sound reach the inner ear in water.',
+  },
+
+  // --- CRISPR and bacterial immunity ---
+  {
+    term: 'restriction enzyme',
+    definition:
+      'A bacterial enzyme that cuts DNA at a specific short sequence. Bacteria use restriction enzymes as a defence against viruses, and laboratories use them to cut DNA at known places.',
+  },
+  {
+    term: 'crispr array',
+    definition:
+      'A stretch of bacterial or archaeal DNA that holds short repeats separated by spacers taken from past invaders. A CRISPR array works as a genetic memory of infection.',
+  },
+  {
+    term: 'spacer',
+    definition:
+      'A short piece of DNA from a virus or plasmid that is stored between the repeats of a CRISPR array. The spacer guides the defence system to the matching invader next time.',
+  },
+  {
+    term: 'cas1-cas2',
+    definition:
+      'The two-protein complex that captures a piece of invader DNA and inserts it into a CRISPR array as a new spacer. It is the memory-writing part of the CRISPR system.',
+  },
+  {
+    term: 'crrna',
+    definition:
+      'CRISPR RNA. A short RNA copied from a spacer that carries the sequence of a past invader and guides a Cas protein to the matching DNA.',
+  },
+  {
+    term: 'tracrrna',
+    definition:
+      'Trans-activating CRISPR RNA. A small RNA that pairs with CRISPR RNA and helps it bind to the Cas protein. In engineered systems the two are often joined into one guide RNA.',
+  },
+  {
+    term: 'protospacer',
+    definition:
+      'The short sequence in an invading genome that matches a spacer in a CRISPR array. The invader sequence is the target, and the spacer is the copy kept by the bacterium.',
+  },
+  {
+    term: 'protospacer adjacent motif',
+    definition:
+      'A short sequence beside a protospacer that a Cas protein needs in order to cut. In the common Cas9 system the motif is NGG, where N can be any base.',
+  },
+  {
+    term: 'cas9',
+    definition:
+      'The Cas protein that cuts DNA in the type II CRISPR system. It uses a guide RNA to find a matching sequence and cuts both DNA strands near a PAM.',
+  },
+  {
+    term: 'guide rna',
+    definition:
+      'A short RNA that directs a Cas protein to one DNA sequence. In the laboratory, the CRISPR RNA and tracrRNA are often joined into a single guide RNA.',
+  },
+  {
+    term: 'off-target effect',
+    definition:
+      'An unintended cut or change at a site other than the chosen target. Off-target effects are a key safety question for gene editing, and they depend on the guide and on the cell.',
+  },
+  {
+    term: 'anti-crispr',
+    definition:
+      'A protein made by some bacteriophages that shuts down a bacterial CRISPR system. Anti-CRISPR proteins are part of the arms race between viruses and bacteria.',
+  },
+  {
+    term: 'base editing',
+    definition:
+      'A form of gene editing that changes one DNA base without cutting both strands. It uses a Cas protein that has lost its cutting activity, attached to a chemical enzyme that alters a base.',
+  },
+
+  // --- Lactase persistence ---
+  {
+    term: 'lactase',
+    definition:
+      'The enzyme in the lining of the small intestine that splits lactose, the sugar in milk, into glucose and galactose. Most mammals stop making it after weaning.',
+  },
+  {
+    term: 'lactose',
+    definition:
+      'A sugar made of glucose and galactose that is found in milk. It needs the enzyme lactase to be split before the gut can absorb it.',
+  },
+  {
+    term: 'lactase persistence',
+    definition:
+      'The continued production of lactase into adulthood, so an adult can digest a large amount of lactose without symptoms. It is controlled by variants near the lactase gene and is inherited as a dominant trait.',
+  },
+  {
+    term: 'lactase non-persistence',
+    definition:
+      'The normal mammalian pattern in which lactase production falls after weaning. It is not a disease, though many people with it get symptoms after drinking a large glass of milk.',
+  },
+  {
+    term: 'mcm6',
+    definition:
+      'A gene next to the human lactase gene. Several variants inside its introns act as switches that keep the lactase gene active in adults.',
+  },
+  {
+    term: 'enhancer',
+    definition:
+      'A short piece of non-coding DNA that boosts the expression of a gene, sometimes at a distance. The lactase persistence variants sit in an enhancer that acts on the lactase gene.',
+  },
+  {
+    term: 'lactose malabsorption',
+    definition:
+      'The state in which lactose is not fully digested in the small intestine and reaches the large intestine, where bacteria ferment it. It can cause gas, bloating and loose stools.',
+  },
+  {
+    term: 'lactose intolerance',
+    definition:
+      'The set of symptoms, such as cramps and diarrhoea, that some people get after eating lactose. It is caused by lactose malabsorption, and it is different from milk allergy.',
+  },
+  {
+    term: 'pastoralist',
+    definition:
+      'A person or group that keeps herds of animals, such as cattle, sheep or goats, and moves or settles to feed them. Pastoralist groups in Africa and Europe have high rates of lactase persistence.',
+  },
+  {
+    term: 'selection coefficient',
+    definition:
+      'A measure of how much a variant raises or lowers survival and reproduction compared with its alternative. A coefficient of 0.05 means carriers leave about five percent more offspring each generation.',
+  },
+  {
+    term: 'ancient dna',
+    definition:
+      'DNA recovered from old bones, teeth, seeds or other remains. It lets researchers follow allele frequencies through time and test when selection acted.',
+  },
+  {
+    term: 'dairying',
+    definition:
+      'The keeping of animals for milk and the use of that milk for food. Dairying began in several regions thousands of years ago, before lactase persistence became common.',
+  },
+  {
+    term: 'niche construction',
+    definition:
+      'The process by which organisms change their environment in ways that feed back on their own evolution. Herding animals for milk is a human example.',
+  },
+
+  // --- Cephalopod intelligence ---
+  {
+    term: 'cephalopod',
+    definition:
+      'A mollusc of the group that contains octopuses, squid, cuttlefish and nautiluses. Cephalopods have arms or tentacles and a well-developed nervous system.',
+  },
+  {
+    term: 'vertical lobe',
+    definition:
+      'A part of the octopus brain involved in learning and memory. Damage to the vertical lobe changes how octopuses learn from touch and from experience.',
+  },
+  {
+    term: 'sucker',
+    definition:
+      'A round cup on an octopus arm or a squid tentacle that grips surfaces. Octopus suckers also contain chemical and touch receptors, so an arm can taste what it touches.',
+  },
+  {
+    term: 'somatotopic map',
+    definition:
+      'A point-for-point map of the body in the brain, where each body part has its own region. The octopus motor system does not have a simple map of this kind.',
+  },
+  {
+    term: 'protocadherin',
+    definition:
+      'A cell-surface protein that helps cells recognise and stick to one another. The octopus genome has an expanded family of these genes, and they are active in the nervous system.',
+  },
+  {
+    term: 'rna editing',
+    definition:
+      'A change made to an RNA molecule after it is copied from DNA. In cephalopods many RNA sites are edited, which can change the protein that the RNA makes.',
+  },
+  {
+    term: 'adar',
+    definition:
+      'The family of enzymes that convert adenosine to inosine in RNA. Cephalopods have active ADAR enzymes and use this editing widely in nerve and muscle genes.',
+  },
+  {
+    term: 'chromatophore',
+    definition:
+      'A pigment-filled cell in the skin of cephalopods. Muscles around each chromatophore stretch it to show colour or relax to hide it, so the animal can change pattern in an instant.',
+  },
+  {
+    term: 'semelparity',
+    definition:
+      'A life history in which an organism reproduces once and then dies. Most octopuses are semelparous, and females often guard their eggs until they die.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
