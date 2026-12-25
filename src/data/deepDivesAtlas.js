@@ -125,6 +125,18 @@ export const DEEP_DIVE_FIELDS = [
       'The Evolution of Mimicry',
       'The Mystery of Animal Migration',
       'The Biology of Dormancy',
+      'The Evolution of Antibiotic Resistance',
+      'Cancer as an Evolutionary Process',
+      'The Evolution of the Eye',
+      'The Human Microbiome as an Ecosystem',
+      'The Evolution of Whales: From Wading to the Open Sea',
+      'CRISPR: The Bacterial Memory That Became a Gene Editor',
+      'Lactase Persistence: How Milk Drinking Changed Human Genes',
+      'Cephalopod Intelligence: A Mind With Eight Arms',
+      'Slime Moulds: Clever Without a Brain',
+      'Jumping Genes: How Transposons Shaped Genomes',
+      'Genomic Imprinting: The Parental Tug of War',
+      'Carnivorous Plants: Hunting on a Budget',
     ]
   ),
   field(
