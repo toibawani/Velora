@@ -7308,6 +7308,261 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A life history in which an organism reproduces once and then dies. Most octopuses are semelparous, and females often guard their eggs until they die.',
   },
+  {
+    term: 'physarum polycephalum',
+    definition:
+      'A species of plasmodial slime mould used in laboratory studies of movement, memory and problem solving. Its feeding body is one large cell with many nuclei.',
+  },
+  {
+    term: 'myxomycete',
+    definition:
+      'A plasmodial slime mould, a group of single-celled organisms that form fruiting bodies and spores. Myxomycetes belong to Amoebozoa, not to the fungi.',
+  },
+  {
+    term: 'plasmodium',
+    definition:
+      'The feeding stage of a plasmodial slime mould. It is a spreading mass of veins with many nuclei in one continuous cell.',
+  },
+  {
+    term: 'syncytium',
+    definition:
+      'A single cell that contains many nuclei without dividing into separate cells. A slime mould plasmodium is a syncytium.',
+  },
+  {
+    term: 'protoplasm',
+    definition:
+      'The living contents of a cell, including the fluid, the proteins and the small molecules inside. In a slime mould the protoplasm streams through the veins.',
+  },
+  {
+    term: 'sporangium',
+    definition:
+      'A small stalked body that a slime mould forms when food runs out. It makes spores that are carried away to new places.',
+  },
+  {
+    term: 'sclerotium',
+    definition:
+      'A hard, dry resting body that a slime mould forms when conditions become harsh. When water returns, the mould can revive from it.',
+  },
+  {
+    term: 'shuttle streaming',
+    definition:
+      'The back-and-forth flow of protoplasm along the veins of a slime mould, reversing every minute or two. Tubes that carry more flow widen, and quiet tubes shrink.',
+  },
+  {
+    term: 'actomyosin',
+    definition:
+      'The pair of proteins actin and myosin, which slide past each other to make a cell contract. The same system drives animal muscle and slime mould streaming.',
+  },
+  {
+    term: 'externalized memory',
+    definition:
+      'A record of past movement kept outside the body, such as the slime trail that a mould leaves and later avoids. It helps an organism without a brain find a way out of a trap.',
+  },
+  {
+    term: 'chemotaxis',
+    definition:
+      'Directed movement of a cell or organism toward or away from a chemical. Slime moulds show chemotaxis when they move toward food or turn away from quinine.',
+  },
+  {
+    term: 'habituation',
+    definition:
+      'A simple form of learning in which a response to a repeated harmless stimulus gets weaker. The response returns after a rest, which separates habituation from tiredness.',
+  },
+  {
+    term: 'steiner tree',
+    definition:
+      'The shortest network of lines that connects a set of points, with new junctions allowed. Finding the best Steiner tree is hard for large sets, and slime mould networks come close.',
+  },
+  {
+    term: 'retrotransposon',
+    definition:
+      'A transposable element that moves by making an RNA copy and then a DNA copy of it. The new copy lands elsewhere, so retrotransposons can build up in a genome.',
+  },
+  {
+    term: 'dna transposon',
+    definition:
+      'A transposable element that moves as DNA, cut out by a transposase and inserted at a new place. This class is also called cut and paste.',
+  },
+  {
+    term: 'transposase',
+    definition:
+      'The enzyme that a DNA transposon makes to cut itself out of a chromosome and insert it elsewhere. It recognises the two ends of the element.',
+  },
+  {
+    term: 'controlling element',
+    definition:
+      'The name Barbara McClintock gave to maize genetic elements such as Ac and Ds that could move and change the activity of genes. The word transposon later replaced it.',
+  },
+  {
+    term: 'alu element',
+    definition:
+      'A short transposable element of about 300 base pairs found only in primates. The human genome has more than a million copies, making up about 10 percent of it.',
+  },
+  {
+    term: 'line-1',
+    definition:
+      'A long retrotransposon that is the most common type of transposable element in mammals. Most human copies are broken, and a small number are still active.',
+  },
+  {
+    term: 'endogenous retrovirus',
+    definition:
+      'The remains of a virus that wrote its genome into a host genome and stayed in the germ line. Most are inactive, and some genes have been taken over by the host.',
+  },
+  {
+    term: 'syncytin',
+    definition:
+      'A gene in mammals that helps cells fuse to form the placenta. It came from the envelope gene of an ancient retrovirus.',
+  },
+  {
+    term: 'pirna',
+    definition:
+      'A small RNA that guides the defence against transposons in animal germ cells. Piwi proteins read piRNAs and destroy matching transposon RNA.',
+  },
+  {
+    term: 'dna methylation',
+    definition:
+      'The attachment of a small methyl group to DNA, often at a position called CpG. It usually delays or blocks the reading of the marked gene, and it is erased and rewritten in germ cells.',
+  },
+  {
+    term: 'germline',
+    definition:
+      'The cells that produce eggs or sperm and pass genetic information to the next generation. Changes in the germline can be inherited.',
+  },
+  {
+    term: 'selfish dna',
+    definition:
+      'A piece of DNA whose only advantage is its own copying, even if it does not help the organism. The idea was put forward by Orgel and Crick in 1980.',
+  },
+  {
+    term: 'insertional mutagenesis',
+    definition:
+      'Damage that happens when a transposable element lands in a gene and disrupts it. New insertions are rare but can cause disease.',
+  },
+  {
+    term: 'genomic imprinting',
+    definition:
+      'A system in which only the copy of a gene from one parent is active, and the copy from the other parent is silenced. The marks are reset in the germline of each generation.',
+  },
+  {
+    term: 'imprinting control region',
+    definition:
+      'A DNA region that carries a different methylation mark on the maternal and paternal chromosomes. It decides which genes in a cluster are switched on.',
+  },
+  {
+    term: 'insulator',
+    definition:
+      'A DNA element that blocks an enhancer from switching on a promoter. In the Igf2 and H19 cluster, a protein called CTCF binds an unmethylated insulator on the maternal chromosome.',
+  },
+  {
+    term: 'long non-coding rna',
+    definition:
+      'An RNA molecule that is not translated into protein and helps control gene activity. H19 is one, and other long non-coding RNAs silence whole clusters of imprinted genes.',
+  },
+  {
+    term: 'uniparental disomy',
+    definition:
+      'A condition in which a child receives both copies of a chromosome from one parent and none from the other. It can cause Prader-Willi or Angelman syndrome depending on the parent.',
+  },
+  {
+    term: 'parental conflict',
+    definition:
+      'The idea that maternal and paternal genes in offspring pull in different directions over resources from the mother. It is the leading explanation for genomic imprinting.',
+  },
+  {
+    term: 'igf2',
+    definition:
+      'A gene that makes a growth factor and is active mainly from the paternal copy in mammals. It sits in a cluster with H19 on chromosome 11 in humans.',
+  },
+  {
+    term: 'h19',
+    definition:
+      'A gene that makes a long non-coding RNA and is active mainly from the maternal copy. It shares a control region with Igf2.',
+  },
+  {
+    term: 'ube3a',
+    definition:
+      'A gene whose product tags proteins for disposal in cells. It is active from the maternal copy in nerve cells, and loss of that copy causes Angelman syndrome.',
+  },
+  {
+    term: 'prader-willi syndrome',
+    definition:
+      'A condition caused by loss of the paternal contribution of a region of chromosome 15. It brings weak muscles and feeding trouble in infancy and strong hunger later.',
+  },
+  {
+    term: 'angelman syndrome',
+    definition:
+      'A condition caused by loss of the maternal contribution of a region of chromosome 15 or of the UBE3A gene. It brings severe learning disability, little speech and seizures.',
+  },
+  {
+    term: 'carnivorous plant',
+    definition:
+      'A plant that captures animals and absorbs nutrients from their bodies. Most grow in poor, wet soil and still make sugar by photosynthesis.',
+  },
+  {
+    term: 'bog',
+    definition:
+      'A wet, acid place where dead plant material builds up in water and rots slowly. Bogs hold few minerals, and many carnivorous plants live in them.',
+  },
+  {
+    term: 'pitfall trap',
+    definition:
+      'A trap that is a hollow leaf or tube with fluid at the bottom. Prey slips in and cannot climb out; pitcher plants use traps of this kind.',
+  },
+  {
+    term: 'snap trap',
+    definition:
+      'A trap that closes quickly on prey when a hair is touched. The Venus flytrap and the waterwheel plant use snap traps.',
+  },
+  {
+    term: 'flypaper trap',
+    definition:
+      'A leaf or stem covered with sticky droplets that hold an insect when it lands. Sundews and butterworts use flypaper traps.',
+  },
+  {
+    term: 'suction trap',
+    definition:
+      'A small underwater bladder that sucks in prey when a hair is touched. Bladderworts use suction traps.',
+  },
+  {
+    term: 'lobster-pot trap',
+    definition:
+      'A one-way passage with inward-pointing hairs that lets prey enter and blocks the way out. Genlisea plants use traps of this shape.',
+  },
+  {
+    term: 'peristome',
+    definition:
+      'The rim of a pitcher plant. On some species it is covered with water or nectar when wet and works as a slippery slide for insects.',
+  },
+  {
+    term: 'pitcher plant',
+    definition:
+      'A plant whose leaf forms a pitcher or tube that holds fluid and traps prey. Several unrelated families contain pitcher plants.',
+  },
+  {
+    term: 'venus flytrap',
+    definition:
+      'A plant with hinged leaves that snap shut on prey. It grows in a small area of coastal North and South Carolina in the United States.',
+  },
+  {
+    term: 'bladderwort',
+    definition:
+      'A water plant of the genus Utricularia with small bladders that suck in tiny animals. It has no true roots and often grows in ponds and wet soil.',
+  },
+  {
+    term: 'trigger hair',
+    definition:
+      'A small hair on the inner face of a Venus flytrap leaf. Touching it sets off an action potential that can lead to closure.',
+  },
+  {
+    term: 'action potential',
+    definition:
+      'A fast electrical signal that travels along the surface of a cell. In a Venus flytrap it carries the news of a touch to the trap.',
+  },
+  {
+    term: 'jasmonic acid',
+    definition:
+      'A plant hormone that signals wounding and defence against herbivores. In the Venus flytrap it also helps switch on digestion after prey is caught.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
