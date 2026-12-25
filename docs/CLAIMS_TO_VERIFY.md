@@ -608,6 +608,51 @@ The Woolf quotation is a paraphrase of a famous sentence, not a verbatim quotati
 | Coconut shell tool use | 2009 | Finn et al. 2009 | certain |
 | Squid giant axon | about 0.5 mm in some species; Hodgkin and Huxley 1950s | standard history | standard figure |
 
+## Weird Biology: slime moulds, jumping genes, imprinting and carnivorous plants (this pass)
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Physarum maze test | 2000; shortest path between two food points | Nakagaki et al. 2000 | certain |
+| Tokyo network comparison | comparable efficiency, fault tolerance and cost | Tero et al. 2010 | certain |
+| Externalised memory | avoids its own slime trail; solves U-shaped trap | Reid et al. 2012 | certain |
+| Habituation | quinine or caffeine; recovery after rest; stimulus specificity | Boisseau et al. 2016 | certain |
+| Transfer by cell fusion | habituated moulds pass response to naive partners | Boisseau et al. 2016b | certain |
+| Anticipation of pulses | slows at expected pulse after three unfavourable pulses | Saigusa et al. 2008 | certain |
+| Diet balancing | grows in proportions for an optimal diet | Dussutour et al. 2010 | certain |
+| Steiner tree example | 100 km equilateral triangle: 200 km against 173.2 km, 13.4 percent saving | calculated | certain |
+| Steiner tree problem hard | NP-hard standard result | standard computer science | certain (standard result) |
+| McClintock elements | Ac and Ds in maize; 1950 paper, 1984 review; Nobel 1983 | McClintock 1950, 1984; Nobel records | certain |
+| Human TE content | about 45 percent total; LINE-1 about 17 percent; Alu about 10 percent | Lander et al. 2001 | standard figure |
+| Alu size and copies | about 300 bp; more than 1 million copies | Batzer and Deininger 2002 | certain |
+| Maize B73 genome | about 2.3 Gb; about 85 percent transposable elements | Schnable et al. 2009 | certain |
+| Active human LINE-1 copies | fewer than 100 estimated | standard literature | standard figure |
+| Alu copy arithmetic | 1e6 times 300 bp gives 10 percent of 3.0 Gb | calculated | certain |
+| Coding and TE shares | 1.5 percent coding (45 Mb); 45 percent TE (1.35 Gb); ratio about 30 | calculated | certain (assumption stated) |
+| piRNA defence | mutants show raised transposon expression and germ cell DNA damage | Aravin et al. 2007 | certain |
+| LINE-1 in haemophilia A | insertion in factor VIII, 1988, Kazazian team | Kazazian 2004; standard record | certain |
+| New Alu insertions | about one in twenty births | Batzer and Deininger 2002 | standard figure |
+| Syncytin capture | from retroviral envelope gene; occurred in primates and mice | Chuong et al. 2016; Bourque et al. 2018 | standard figure |
+| IGF2 imprinting | paternal allele expressed, maternal silent in mouse embryo | DeChiara et al. 1991 | certain |
+| Imprinted gene count | more than 100 known in mouse | Barlow and Bartolomei 2014; standard figure | standard figure |
+| Imprint reset | erased in germline and rewritten in gametes; methylation at control regions | Barlow and Bartolomei 2014 | certain |
+| IGF2 and H19 location | human chromosome 11p15; mouse chromosome 7 | standard gene map | standard figure |
+| CTCF insulator model | maternal unmethylated control region binds CTCF; paternal region methylated | Barlow and Bartolomei 2014 | standard figure |
+| Chromosome 15 syndromes | 15q11-q13 loss of paternal copy, maternal UPD or imprint fault in Prader-Willi; loss of maternal copy or UBE3A in Angelman | Cassidy et al. 2012; Buiting et al. 2016 | certain |
+| UBE3A silencing | paternal copy silenced in neurons by long RNA | Buiting et al. 2016 | certain |
+| Bimaternal mouse | 2004; 13 kb deletion in H19 region; reached adulthood and reproduced | Kono et al. 2004 | certain |
+| Relatedness arithmetic | B = 0.10, C = 0.25: maternal copy resists (0.10 < 0.125), paternal copy favours growth | calculated from Hamilton rule | certain (model stated) |
+| Endosperm imprinting | 2 maternal to 1 paternal genome; prediction in Haig and Westoby 1989; imprinting found in maize and Arabidopsis | Haig and Westoby 1989 | standard figure |
+| Carnivorous plant origins | at least six independent origins in five angiosperm orders | Ellison and Gotelli 2009 | certain |
+| Trap types | five broad types | Ellison and Adamec 2018 | standard figure |
+| Nepenthes peristome | wet peristome makes ants slip (aquaplaning) | Bohn and Federle 2004 | certain |
+| Venus flytrap counting | two action potentials close trap; jasmonic acid after second; more than three trigger hydrolase genes; proportional to touches; DmHKT1 sodium uptake | Bohm et al. 2016 | certain |
+| Ammonium uptake | DmAMT1 brings in ammonium from prey | Scherzer et al. 2013 | certain |
+| Utricularia gibba genome | about 82 Mb; typical gene number; at least three whole-genome duplications; few or no active retrotransposons | Ibarra-Laclette et al. 2013 | certain |
+| Trap energetics | energetics hypothesis favoured over predictable prey capture | Ellison and Gotelli 2009 | certain |
+| Trap budget arithmetic | 50 mg at 1.5 percent N is 0.75 mg; 2 mg ant at 10 percent N is 0.2 mg; 3.8 ants break even; 3 ants give 80 percent, 1 ant gives 27 percent | calculated | certain (illustrative assumptions) |
+| Flytrap genes | skills come from rearranging plant genes, not genes captured from prey | Hedrich and Neher 2018 | certain |
+| Venus flytrap wild range | small area of coastal North and South Carolina | standard literature | standard figure |
+
 ## Not yet verified
 
 These lessons were written before this file existed and have not been read
