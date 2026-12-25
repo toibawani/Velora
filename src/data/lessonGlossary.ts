@@ -7793,6 +7793,21 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'Living on dung. About 10 percent of myxomycete species are fimicolous and cycle organic matter from animal droppings.',
   },
+  {
+    term: 'hexaploid',
+    definition:
+      'An organism or cell with six sets of chromosomes. Bread wheat is hexaploid, with A, B and D subgenomes from three ancestral species.',
+  },
+  {
+    term: 'rna-directed dna methylation',
+    definition:
+      'A plant pathway in which small RNAs guide the addition of methyl groups to matching DNA. It silences many transposons and some genes.',
+  },
+  {
+    term: 'transposition',
+    definition:
+      'The movement of a transposable element to a new position in the genome, either by cutting out and pasting elsewhere or by making a new copy.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
