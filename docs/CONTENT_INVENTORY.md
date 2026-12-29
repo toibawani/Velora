@@ -17,17 +17,17 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 36 |
 | Disciplines | 68 |
 | Atlas topics | 1215 |
-| Topics that open a read | 365 (30%) |
-| Lessons | 330 (198 done to the bar) |
+| Topics that open a read | 366 (30%) |
+| Lessons | 331 (199 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
 | Written but below the bar | 136 |
-| Empty (no read) | 850 |
+| Empty (no read) | 849 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 4 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 2710 / 2710 |
+| Inline glossary links, resolved / total | 2718 / 2718 |
 
 ## By field
 
@@ -50,7 +50,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Cognitive Science & Perception | 25 | 25 (25) | 0 (0) | 0 | 0 | 1323 | 1291 | 25 | 25 | 0 |
 | Weird Biology & Unusual Life Forms | 37 | 37 (37) | 0 (0) | 0 | 0 | 2132 | 1766 | 37 | 37 | 0 |
 | Ancient Engineering & Forgotten Technologies | 25 | 23 (23) | 0 (0) | 0 | 2 | 1283 | 1202 | 23 | 23 | 0 |
-| Linguistic Mysteries & Unusual Languages | 25 | 1 (1) | 0 (0) | 0 | 24 | 1247 | 1247 | 1 | 1 | 0 |
+| Linguistic Mysteries & Unusual Languages | 25 | 2 (2) | 0 (0) | 0 | 23 | 1224 | 1247 | 2 | 2 | 0 |
 | Law, Crime & Forensic Science | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Oceanography & Deep-Sea Mysteries | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Architecture, Urbanism & Design | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
@@ -111,12 +111,12 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Economics / Macroeconomics | 7 | 1 (1) | 0 (0) | 0 | 6 | 3706 | 3706 | 1 | 1 | 0 |
 | Economics / Microeconomics | 7 | 1 (1) | 0 (0) | 0 | 6 | 2308 | 2308 | 1 | 1 | 0 |
 | Medicine / Medical Sciences | 6 | 1 (0) | 0 (0) | 1 | 5 | 1398 | 1398 | 1 | 1 | 0 |
-| Linguistic Mysteries & Unusual Languages / Linguistics | 25 | 1 (1) | 0 (0) | 0 | 24 | 1247 | 1247 | 1 | 1 | 0 |
 | History / Indian History | 16 | 2 (0) | 0 (0) | 2 | 14 | 1695 | 2127 | 2 | 2 | 0 |
 | Political Science / Indian Politics | 16 | 2 (2) | 0 (0) | 0 | 14 | 2960 | 3451 | 2 | 2 | 0 |
 | Political Science / International Relations | 13 | 2 (1) | 0 (0) | 1 | 11 | 1428 | 1983 | 2 | 2 | 0 |
 | Literature / Literary Movements | 15 | 2 (1) | 0 (0) | 1 | 13 | 1231 | 1601 | 2 | 2 | 0 |
 | Literature / Literary Analysis | 13 | 2 (1) | 0 (0) | 1 | 11 | 1651 | 2074 | 2 | 2 | 0 |
+| Linguistic Mysteries & Unusual Languages / Linguistics | 25 | 2 (2) | 0 (0) | 0 | 23 | 1224 | 1247 | 2 | 2 | 0 |
 | Philosophy / Philosophical Traditions | 25 | 2 (0) | 1 (1) | 2 | 22 | 415 | 479 | 3 | 1 | 0 |
 | Political Science / Political Institutions | 10 | 3 (0) | 0 (0) | 3 | 7 | 881 | 900 | 3 | 3 | 0 |
 | Mathematics / Pure Mathematics | 9 | 3 (2) | 0 (0) | 1 | 6 | 1621 | 1632 | 3 | 3 | 0 |
@@ -145,7 +145,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 365 rows.
+Every topic that opens a read, with its measured length. 366 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -275,6 +275,7 @@ Every topic that opens a read, with its measured length. 365 rows.
 | Law / Law | The Rule of Law | lesson | 1637 | 14 | 4 | 25 | 6 | done |
 | Law / Law | Torture and necessity | lesson | 2277 | 12 | 5 | 8 | 2 | done |
 | Linguistic Mysteries & Unusual Languages / Linguistics | The Piraha Language Debate | lesson | 1247 | 7 | 3 | 9 | 0 | done |
+| Linguistic Mysteries & Unusual Languages / Linguistics | Whistled Languages | lesson | 1201 | 7 | 3 | 8 | 0 | done |
 | Literature / Literary Analysis | Allegory | lesson | 2074 | 10 | 4 | 14 | 0 | done |
 | Literature / Literary Forms | Epic | lesson | 1590 | 8 | 4 | 8 | 0 | done |
 | Literature / Literary Forms | Ghazal | lesson | 806 | 10 | 3 | 6 | 0 | thin |
