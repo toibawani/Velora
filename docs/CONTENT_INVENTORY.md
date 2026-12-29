@@ -17,17 +17,17 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 36 |
 | Disciplines | 68 |
 | Atlas topics | 1215 |
-| Topics that open a read | 809 (67%) |
-| Lessons | 771 (639 done to the bar) |
+| Topics that open a read | 821 (68%) |
+| Lessons | 783 (651 done to the bar) |
 | Concept entries | 38 (34 done to the bar) |
 | Written but below the bar | 136 |
-| Empty (no read) | 406 |
+| Empty (no read) | 394 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 4 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 9 |
-| Inline glossary links, resolved / total | 13023 / 13023 |
+| Inline glossary links, resolved / total | 13393 / 13393 |
 
 ## By field
 
@@ -39,7 +39,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Political Science | 73 | 14 (7) | 0 (0) | 7 | 59 | 1512 | 1576 | 14 | 14 | 0 |
 | Geography | 55 | 8 (0) | 0 (0) | 8 | 47 | 907 | 862 | 8 | 8 | 0 |
 | Literature | 92 | 11 (3) | 0 (0) | 8 | 81 | 1128 | 871 | 11 | 11 | 0 |
-| Mathematics | 15 | 3 (2) | 0 (0) | 1 | 12 | 1621 | 1632 | 3 | 3 | 0 |
+| Mathematics | 15 | 15 (14) | 0 (0) | 1 | 0 | 1359 | 1304 | 15 | 15 | 0 |
 | Psychology | 14 | 1 (0) | 0 (0) | 1 | 13 | 1364 | 1364 | 1 | 1 | 0 |
 | Economics | 14 | 2 (2) | 0 (0) | 0 | 12 | 3007 | 3706 | 2 | 2 | 0 |
 | Medicine | 9 | 9 (7) | 0 (0) | 2 | 0 | 1186 | 1258 | 9 | 9 | 0 |
@@ -86,7 +86,6 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Geography / Geospatial Science | 6 | 0 (0) | 0 (0) | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | Literature / World Literature | 12 | 0 (0) | 0 (0) | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
 | Literature / Indian Literature | 12 | 0 (0) | 0 (0) | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
-| Mathematics / Applied Mathematics | 6 | 0 (0) | 0 (0) | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | Psychology / Social Psychology | 7 | 0 (0) | 0 (0) | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
 | Geography / Human Geography | 9 | 1 (0) | 0 (0) | 1 | 8 | 871 | 871 | 1 | 1 | 0 |
 | Literature / Major Authors | 18 | 1 (0) | 0 (0) | 1 | 17 | 871 | 871 | 1 | 1 | 0 |
@@ -100,16 +99,17 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Literature / Literary Analysis | 13 | 2 (1) | 0 (0) | 1 | 11 | 1651 | 2074 | 2 | 2 | 0 |
 | Philosophy / Philosophical Traditions | 25 | 2 (0) | 1 (1) | 2 | 22 | 415 | 479 | 3 | 1 | 0 |
 | Political Science / Political Institutions | 10 | 3 (0) | 0 (0) | 3 | 7 | 881 | 900 | 3 | 3 | 0 |
-| Mathematics / Pure Mathematics | 9 | 3 (2) | 0 (0) | 1 | 6 | 1621 | 1632 | 3 | 3 | 0 |
 | Medicine / Public Health | 3 | 3 (2) | 0 (0) | 1 | 0 | 965 | 1207 | 3 | 3 | 0 |
 | History / Modern History | 12 | 0 (0) | 4 (4) | 0 | 8 | 285 | 276 | 4 | 4 | 0 |
 | Science / Earth & Environmental Science | 16 | 5 (0) | 0 (0) | 5 | 11 | 905 | 778 | 5 | 5 | 0 |
 | Literature / Literary Forms | 22 | 6 (1) | 0 (0) | 5 | 16 | 963 | 854 | 6 | 6 | 0 |
+| Mathematics / Applied Mathematics | 6 | 6 (6) | 0 (0) | 0 | 0 | 1243 | 1245 | 6 | 6 | 0 |
 | Medicine / Medical Sciences | 6 | 6 (5) | 0 (0) | 1 | 0 | 1296 | 1284 | 6 | 6 | 0 |
 | History / Ancient History | 11 | 4 (0) | 3 (3) | 4 | 4 | 1224 | 1761 | 7 | 7 | 0 |
 | History / Early Modern History | 7 | 2 (0) | 5 (5) | 2 | 0 | 569 | 302 | 7 | 7 | 0 |
 | Political Science / Political Theory | 19 | 7 (4) | 0 (0) | 3 | 12 | 1394 | 1576 | 7 | 7 | 0 |
 | Geography / Physical Geography | 20 | 7 (0) | 0 (0) | 7 | 13 | 913 | 850 | 7 | 7 | 0 |
+| Mathematics / Pure Mathematics | 9 | 9 (8) | 0 (0) | 1 | 0 | 1437 | 1377 | 9 | 9 | 0 |
 | Law / Law | 10 | 10 (10) | 0 (0) | 0 | 0 | 2321 | 2277 | 10 | 10 | 0 |
 | Religion / Religion | 10 | 10 (10) | 0 (0) | 0 | 0 | 2094 | 2160 | 10 | 10 | 0 |
 | Sociology / Sociology | 10 | 10 (10) | 0 (0) | 0 | 0 | 1852 | 1841 | 10 | 10 | 0 |
@@ -145,7 +145,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 809 rows.
+Every topic that opens a read, with its measured length. 821 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -502,8 +502,20 @@ Every topic that opens a read, with its measured length. 809 rows.
 | Literature / Literary Forms | Short Story | lesson | 832 | 10 | 3 | 4 | 0 | thin |
 | Literature / Literary Forms | Sonnet | lesson | 876 | 10 | 3 | 8 | 0 | thin |
 | Literature / Literary Forms | Tragedy | lesson | 820 | 10 | 3 | 8 | 0 | thin |
+| Mathematics / Applied Mathematics | Chaos Theory | lesson | 1222 | 15 | 2 | 41 | 0 | done |
+| Mathematics / Applied Mathematics | Differential Equations | lesson | 1212 | 14 | 2 | 37 | 2 | done |
+| Mathematics / Pure Mathematics | Euclidean Geometry | lesson | 1313 | 13 | 2 | 26 | 1 | done |
+| Mathematics / Pure Mathematics | Groups | lesson | 1377 | 11 | 2 | 20 | 4 | done |
 | Mathematics / Pure Mathematics | Infinity | lesson | 1765 | 8 | 4 | 10 | 5 | done |
+| Mathematics / Pure Mathematics | Linear Algebra | lesson | 1304 | 12 | 2 | 25 | 1 | done |
+| Mathematics / Pure Mathematics | Modular Arithmetic | lesson | 1615 | 11 | 2 | 21 | 4 | done |
+| Mathematics / Applied Mathematics | Optimisation | lesson | 1245 | 15 | 2 | 41 | 3 | done |
+| Mathematics / Pure Mathematics | Polynomials | lesson | 1227 | 11 | 2 | 20 | 3 | done |
 | Mathematics / Pure Mathematics | Prime Numbers | lesson | 1466 | 9 | 3 | 2 | 3 | thin |
+| Mathematics / Applied Mathematics | Probability | lesson | 1210 | 13 | 2 | 31 | 7 | done |
+| Mathematics / Applied Mathematics | Regression | lesson | 1258 | 14 | 2 | 37 | 3 | done |
+| Mathematics / Applied Mathematics | Statistics | lesson | 1309 | 14 | 2 | 39 | 2 | done |
+| Mathematics / Pure Mathematics | Symmetry | lesson | 1236 | 13 | 2 | 32 | 3 | done |
 | Mathematics / Pure Mathematics | Topology | lesson | 1632 | 8 | 4 | 8 | 1 | done |
 | Media, Information & Digital Culture / Media Studies | Algorithmic Radicalisation | lesson | 4548 | 9 | 2 | 24 | 0 | done |
 | Media, Information & Digital Culture / Media Studies | Context Collapse on Social Media | lesson | 4581 | 9 | 2 | 24 | 0 | done |
