@@ -47,6 +47,7 @@ export const DEEP_ANCIENT_C = {
           heading: 'Why the screw is still used',
           body:
             'The Archimedes screw survives because it solves a problem that modern pumps do not solve well. Modern centrifugal pumps are efficient for clean water at moderate heights. But they clog, they wear, and they need maintenance. The screw handles dirty water, it is self-cleaning, and it has few moving parts. For wastewater, sewage, and agricultural drainage, the screw is often the best choice.\\n\\nThe screw is also used in fish farms, where it must lift water containing fish and debris. It is used in biogas plants, where it pumps slurry. It is used in the food industry, where it conveys grain, nuts, and other solids. In each case, the screw\'s ability to handle mixed and dirty materials is the reason for its selection.\\n\\nThe Archimedes screw is a reminder that old technology is not always obsolete. Sometimes the simplest solution is the best, and the device that worked two thousand years ago still works today.',
+        },
       ],
       connections: [
         'Physics: the screw is an inclined plane, a fundamental simple machine.',

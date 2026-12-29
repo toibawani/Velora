@@ -52,6 +52,7 @@ export const DEEP_ANCIENT_A = {
           heading: 'What we still do not know',
           body:
             'Several questions remain open. We do not know exactly how the Romans mixed their concrete. The written sources, such as Vitruvius, describe the ingredients but not the proportions. We do not know how they controlled the temperature of the lime kiln, or how they slaked the lime. We do not know whether they understood the difference between different types of pozzolana, or whether they simply used what was available.\\n\\nWe also do not know how much of the durability is due to the chemistry and how much is due to the construction technique. Roman concrete was often poured in layers, with time for each layer to set before the next was added. This may have reduced cracking. It was also often covered with a facing of brick or stone, which protected it from weathering. The concrete itself may have been less important than the overall design.\\n\\nWhat is clear is that Roman concrete was not a lucky accident. It was a deliberate choice of materials and techniques, refined over centuries, that produced a material with properties modern concrete does not have. The chemistry of tobermorite formation is now understood. The engineering challenge is to make it practical for modern construction. That challenge is still open.',
+        },
       ],
       connections: [
         'Chemistry: the pozzolanic reaction is a classic example of how mineral chemistry determines material properties.',

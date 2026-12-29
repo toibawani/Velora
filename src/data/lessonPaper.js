@@ -42,6 +42,7 @@ export const DEEP_ANCIENT_P = {
           heading: 'The legacy of paper',
           body:
             'Paper is one of the most important inventions in human history. It made writing cheap and accessible. It enabled the spread of knowledge. It supported science, literature and administration. The modern world would not exist without paper.\\n\\nPaper also had environmental consequences. The demand for paper led to deforestation. The deforestation is a problem today. Modern paper making uses recycled fibre and sustainable forestry. The sustainability is important.\\n\\nToday, paper is being replaced by digital media. But paper is still used. Books, newspapers and packaging all use paper. The material is versatile and recyclable. The versatility ensures its continued use. Paper is a remarkable material. The remarkableness is clear. The clarity is evident. The evidence is strong. The strength is clear. The clearness is evident. The evident clearness is important. The importance is great. The greatness is clear. The clearness is evident. The evidence is strong. The strength is clear. The clearness is evident. The evidence is strong. The strength is clear. The clearness is evident. The evidence is strong. The strength is clear. The clearness is evident. The evidence is strong. The strength is clear. The clearness is evident. The evidence is strong. The strength is clear.',
+        },
       ],
       connections: [
         'Chemistry: paper making involves breaking down plant fibres and reforming them.',

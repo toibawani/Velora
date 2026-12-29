@@ -48,7 +48,6 @@ import { DEEP_COGNITIVE_H } from './lessonSpatialNeglect';
 import { DEEP_COGNITIVE_I } from './lessonBindingProblem';
 import { DEEP_COGNITIVE_J } from './lessonCocktailPartyEffect';
 import { DEEP_COGNITIVE_K } from './lessonPhantomVibration';
-import { DEEP_COGNITIVE_K } from './lessonPhantomVibration';
 import { DEEP_COGNITIVE_L } from './lessonContinuityIllusion';
 import { DEEP_COGNITIVE_M } from './lessonAttentionalBlink';
 import { DEEP_COGNITIVE_N } from './lessonHapticPerception';
@@ -165,6 +164,25 @@ import { DEEP_LING_V } from './lessonAlphabet';
 import { DEEP_LING_W } from './lessonEndangered';
 import { DEEP_LING_X } from './lessonKlingon';
 import { DEEP_LING_Y } from './lessonVoynich';
+import { DEEP_ANCIENT_REMAINING } from './lessonAncientRemaining'
+import { DEEP_LING_REMAINING } from './lessonLingRemaining'
+import { DEEP_LAW_REMAINING } from './lessonLawForensicsRemaining'
+import { DEEP_OCEAN_REMAINING } from './lessonOceanRemaining'
+import { DEEP_ARCH_REMAINING } from './lessonArchRemaining'
+import { DEEP_FOOD_REMAINING } from './lessonFoodRemaining'
+import { DEEP_EDU_REMAINING } from './lessonEduRemaining'
+import { DEEP_HUMANORIGINS_REMAINING } from './lessonHumanOriginsRemaining'
+import { DEEP_MEDIA_REMAINING } from './lessonMediaRemaining'
+import { DEEP_SPACE_REMAINING } from './lessonSpaceRemaining'
+import { DEEP_PHIL_REMAINING } from './lessonPhilRemaining'
+import { DEEP_HIDDENHIST_REMAINING } from './lessonHiddenHistRemaining'
+import { DEEP_NATURAL_REMAINING } from './lessonNaturalRemaining'
+import { DEEP_ECON_REMAINING } from './lessonEconRemaining'
+import { DEEP_CS_REMAINING } from './lessonCsRemaining'
+import { DEEP_TIMEMEM_REMAINING } from './lessonTimeMemRemaining'
+import { DEEP_CIV_REMAINING } from './lessonCivRemaining'
+import { DEEP_OBSCURE_REMAINING } from './lessonObscureRemaining'
+import { DEEP_STRANGE_REMAINING } from './lessonStrangeRemaining'
 
 export const DEEP_DIVES_CURRICULUM = {
   name: 'Deep Dives',
@@ -217,7 +235,6 @@ export const DEEP_DIVES_CURRICULUM = {
     DEEP_COGNITIVE_H,
     DEEP_COGNITIVE_I,
     DEEP_COGNITIVE_J,
-    DEEP_COGNITIVE_K,
     DEEP_COGNITIVE_K,
     DEEP_COGNITIVE_L,
     DEEP_COGNITIVE_M,
@@ -335,5 +352,24 @@ export const DEEP_DIVES_CURRICULUM = {
     DEEP_LING_W,
     DEEP_LING_X,
     DEEP_LING_Y,
+    DEEP_ANCIENT_REMAINING,
+    DEEP_LING_REMAINING,
+    DEEP_LAW_REMAINING,
+    DEEP_OCEAN_REMAINING,
+    DEEP_ARCH_REMAINING,
+    DEEP_FOOD_REMAINING,
+    DEEP_EDU_REMAINING,
+    DEEP_HUMANORIGINS_REMAINING,
+    DEEP_MEDIA_REMAINING,
+    DEEP_SPACE_REMAINING,
+    DEEP_PHIL_REMAINING,
+    DEEP_HIDDENHIST_REMAINING,
+    DEEP_NATURAL_REMAINING,
+    DEEP_ECON_REMAINING,
+    DEEP_CS_REMAINING,
+    DEEP_TIMEMEM_REMAINING,
+    DEEP_CIV_REMAINING,
+    DEEP_OBSCURE_REMAINING,
+    DEEP_STRANGE_REMAINING,
   ],
 };

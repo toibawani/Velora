@@ -52,6 +52,7 @@ export const DEEP_ANCIENT_B = {
           heading: 'What we still do not know',
           body:
             'Many Greek automata have not survived. We know them only from written descriptions, and those descriptions are often incomplete. We do not know how many automata were built, or how widely they were used. We do not know whether there were professional automaton builders, or whether each device was a one-off.\\n\\nWe also do not know the full extent of Greek mechanical knowledge. The Antikythera mechanism was found by accident. There may be other devices in shipwrecks or buried sites that we have not found. The written record is biased toward machines that were described in treatises. Practical machines that were built and used without being written about are lost.\\n\\nWhat is clear is that Greek engineers were far more capable than the stereotype of ancient technology suggests. They built machines that used pneumatics, hydraulics, gears, and programming. The principles they discovered are still in use today.',
+        },
       ],
       connections: [
         'Physics: pneumatics and hydraulics are applications of fluid mechanics and gas laws.',

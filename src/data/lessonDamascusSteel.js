@@ -47,6 +47,7 @@ export const DEEP_ANCIENT_I = {
           heading: 'The legacy of Damascus steel',
           body:
             'Damascus steel is more than a historical curiosity. It is a reminder that ancient craftsmen achieved results that modern science is still trying to understand. The steel was made without knowledge of chemistry or metallurgy, using only observation and skill. The fact that it took modern science decades to begin to understand it shows the sophistication of the ancient smiths.\\n\\nThe study of Damascus steel has also advanced modern [[metal]]lurgy. It has inspired new research into high-performance alloys. The discovery of carbon nanotubes in the steel has led to new research into nanostructured materials. The importance of trace elements in steel is now well understood, and modern steelmaking uses this knowledge.\\n\\nToday, Damascus steel is used for high-end knives and [[sword]]s. The blades are valued for their beauty and their performance. The wavy pattern is still produced by forging, and the blades are still sharp and durable. The technique may have been lost, but the spirit of the ancient smiths lives on in the work of modern bladesmiths. Their blades remain the benchmark for sharpness and durability.',
+        },
       ],
       connections: [
         'Chemistry: wootz steel is a high-carbon steel with trace elements that form carbides.',

@@ -42,6 +42,7 @@ export const DEEP_ANCIENT_J = {
           heading: 'Recovering lost techniques',
           body:
             'Modern science has several tools for recovering lost techniques. Archaeological analysis can identify the materials and structures of surviving objects. Experimental archaeology can test hypotheses by recreating the process. Materials science can explain why a technique worked and what made it effective.\\n\\nThe recovery of Roman concrete, wootz steel and Damascus blades has all relied on these methods. The results have been significant, but they are not complete. The original processes involved details of temperature, timing and technique that cannot be recovered from the objects alone. The recovered techniques are approximations, not exact replicas. The approximations are good enough for many purposes, but they are not the same as the original.\\n\\nThe study of lost metallurgical techniques is a reminder that technological knowledge is fragile. It can be lost, and it can be recovered, but the recovery is never perfect. The ancient world had capabilities that we are still trying to understand. The capabilities were the result of centuries of accumulated skill and observation. The observation was empirical, not theoretical. The empirical approach was effective but not systematic. The systematic approach came later, with the scientific method.',
+        },
       ],
       connections: [
         'History: the loss of techniques was driven by social and economic change.',

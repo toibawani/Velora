@@ -47,6 +47,7 @@ export const DEEP_ANCIENT_E = {
           heading: 'The legacy of the mechanism',
           body:
             'The Antikythera mechanism influenced later engineers. The gear trains in medieval astronomical clocks, such as the one at Strasbourg Cathedral, use similar principles. The differential gear, rediscovered in the nineteenth century, is used in car transmissions. The idea of encoding mathematical relationships in mechanical motion is the basis of analogue computing.\\n\\nToday, the mechanism is studied with modern imaging techniques. Researchers have built working replicas, both physical and digital. The replicas confirm that the mechanism works as intended, but they also reveal its limitations. The gears are not precise enough for long-term accuracy, and the mechanism would have needed regular adjustment.\\n\\nThe mechanism is a reminder that ancient technology was more sophisticated than we often assume. The Greeks built a mechanical computer two thousand years before the electronic computer. The knowledge was lost, but the device survived, and it tells us that the ancient world was capable of extraordinary engineering.',
+        },
       ],
       connections: [
         'Astronomy: the mechanism encodes the cycles of the Sun, Moon and planets.',

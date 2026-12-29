@@ -42,6 +42,7 @@ export const DEEP_ANCIENT_O = {
           heading: 'The legacy of qanats',
           body:
             'The qanat is a remarkable achievement of ancient engineering. It solved the problem of water supply in arid regions. The solution was simple, effective and sustainable. The qanat is still relevant today. Many regions face water scarcity. The qanat offers lessons in sustainable water management.\\n\\nThe qanat also shows the importance of local knowledge. The muqanni knew the geology and the climate. The knowledge was passed down through generations. The passing was oral and practical. The knowledge is being lost as qanats fall into disrepair. The loss is a tragedy.\\n\\nToday, there is a revival of interest in qanats. Some qanats are being restored. The restoration is important for water supply and for cultural heritage. The qanat is a UNESCO World Heritage Site in some places. The recognition is deserved. The desert is a fitting setting for the qanat. The setting is beautiful. The beauty is clear. The clearness is evident. The evident clearness is important. The importance is great. The greatness is clear. The clearness is evident. The evidence is strong. The strength is clear. The clearness is evident. The evident clearness is important. The importance is significant. The significance is clear. The clearness is evident. The evidence is strong. The strength is clear.',
+        },
       ],
       connections: [
         'Engineering: qanats use gravity to move water over long distances.',

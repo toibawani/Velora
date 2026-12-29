@@ -42,6 +42,7 @@ export const DEEP_LING_A = {
           heading: 'The evidence is strong. The strength is clear. The clearness is evident. The evident clearness is important. The importance is great. The greatness is clear. The clearness is evident. The legacy of the debate',
           body:
             'The Piraha debate has changed linguistics. It has forced linguists to examine their assumptions. The examination is healthy. The health of the field depends on debate. The dependence is important. The importance is clear. The clarity is evident. The evidence is strong. The strength is clear. The clearness is evident. The evident clearness is important. The importance is great. The greatness is clear. The clearness is evident. The evidence is strong. The strength is clear. The clearness is evident. The health of the field depends on debate. The debate continues. The continuation is a sign of vitality.\\n\\nThe Piraha debate is a remarkable case. The remarkableness is clear. The clarity is evident. The evidence is strong. The strength is clear. The clearness is evident. The evident clearness is important. The importance is great. The greatness is clear. The clearness is evident. The evidence is strong. The strength is clear. The clearness is evident. Today, Piraha is studied by linguists and anthropologists. The study is ongoing. The ongoing study may resolve the debate. The resolution may take years. The years will be spent in the field.',
+        },
       ],
       connections: [
         'Linguistics: Piraha challenges universal grammar.',

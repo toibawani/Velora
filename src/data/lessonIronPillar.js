@@ -42,6 +42,7 @@ export const DEEP_ANCIENT_K = {
           heading: 'The legacy of the pillar',
           body:
             'The Iron Pillar is a symbol of Indian metallurgy. It is often cited as evidence of the advanced state of Indian science and technology during the Gupta period. The pillar has been studied by metallurgists, historians and archaeologists for over a century.\\n\\nThe pillar also has cultural significance. It is associated with the god Vishnu, and it is a site of pilgrimage. Devotees have visited it for centuries. Visitors touch the pillar and apply oil, which contributes to its preservation. The pillar is a living monument, not just an archaeological specimen.\\n\\nToday, the pillar is protected by the Archaeological Survey of India. The area around it is fenced, and visitors are not allowed to touch it. The protection is necessary because the oil and moisture from visitors were accelerating corrosion. The pillar is a reminder that even ancient monuments need care today and always. Its survival shows the skill of the Gupta-period smiths. The pillar continues to attract researchers and visitors from around the world. It remains one of the most studied ancient metal objects today and always here.',
+        },
       ],
       connections: [
         'Chemistry: the passive film on the pillar is similar to the layer that protects stainless steel.',

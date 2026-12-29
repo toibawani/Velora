@@ -52,6 +52,7 @@ export const DEEP_ANCIENT_D = {
           heading: 'What the debate tells us about ancient technology',
           body:
             'The Baghdad battery debate is not really about a single object. It is about how we understand ancient technology. The ancient world was more technologically sophisticated than we often assume. The Greeks built automata, the Romans built concrete that lasts millennia, and the Parthians built complex metalwork. It is possible that they also experimented with electricity.\\n\\nBut possibility is not proof. The battery interpretation requires us to assume that the Parthians understood galvanic cells, that they used them for electroplating, and that they connected multiple cells in series. None of these assumptions is supported by other evidence. The storage vessel interpretation requires fewer assumptions and fits the archaeological context better.\\n\\nThe debate also shows how easily a sensational interpretation can outrun the evidence. The Baghdad battery has been featured in documentaries, books, and websites as proof that ancient people had batteries. The actual evidence is much weaker. The object is ambiguous, and the battery interpretation is one of several possibilities. The most responsible conclusion is that the object is probably a storage vessel, but that the battery interpretation cannot be entirely ruled out.',
+        },
       ],
       connections: [
         'Chemistry: galvanic cells are the basis of modern batteries.',
