@@ -9024,6 +9024,26 @@ const TERMS: LessonGlossaryEntry[] = [
       'A language of Greece. Greek is recorded in Linear B.',
   },
   {
+    term: 'sign language',
+    definition:
+      'A language that uses hand signs and movements. Sign languages are full languages.',
+  },
+  {
+    term: 'community',
+    definition:
+      'A group of people with shared interests. Language evolves in communities.',
+  },
+  {
+    term: 'modality',
+    definition:
+      'The mode of expression, such as speech or sign. Language can be expressed in different modalities.',
+  },
+  {
+    term: 'deaf',
+    definition:
+      'Having little or no hearing. Deaf communities create sign languages.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
