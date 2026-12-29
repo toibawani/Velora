@@ -17,17 +17,17 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 36 |
 | Disciplines | 68 |
 | Atlas topics | 1215 |
-| Topics that open a read | 378 (31%) |
-| Lessons | 343 (211 done to the bar) |
+| Topics that open a read | 379 (31%) |
+| Lessons | 344 (212 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
 | Written but below the bar | 136 |
-| Empty (no read) | 837 |
+| Empty (no read) | 836 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 4 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 2835 / 2835 |
+| Inline glossary links, resolved / total | 2844 / 2844 |
 
 ## By field
 
@@ -50,7 +50,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Cognitive Science & Perception | 25 | 25 (25) | 0 (0) | 0 | 0 | 1323 | 1291 | 25 | 25 | 0 |
 | Weird Biology & Unusual Life Forms | 37 | 37 (37) | 0 (0) | 0 | 0 | 2132 | 1766 | 37 | 37 | 0 |
 | Ancient Engineering & Forgotten Technologies | 25 | 23 (23) | 0 (0) | 0 | 2 | 1283 | 1202 | 23 | 23 | 0 |
-| Linguistic Mysteries & Unusual Languages | 25 | 14 (14) | 0 (0) | 0 | 11 | 1834 | 2061 | 14 | 14 | 0 |
+| Linguistic Mysteries & Unusual Languages | 25 | 15 (15) | 0 (0) | 0 | 10 | 1849 | 2060 | 15 | 15 | 0 |
 | Law, Crime & Forensic Science | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Oceanography & Deep-Sea Mysteries | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Architecture, Urbanism & Design | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
@@ -134,7 +134,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Science / Space Science | 23 | 11 (5) | 0 (0) | 6 | 12 | 1606 | 1277 | 11 | 11 | 0 |
 | Science / Computer Science | 19 | 1 (0) | 11 (8) | 4 | 7 | 446 | 389 | 12 | 9 | 0 |
 | Kashmiri Culture, Religion & History / Kashmir Studies | 12 | 12 (12) | 0 (0) | 0 | 0 | 1778 | 1756 | 12 | 12 | 0 |
-| Linguistic Mysteries & Unusual Languages / Linguistics | 25 | 14 (14) | 0 (0) | 0 | 11 | 1834 | 2061 | 14 | 14 | 0 |
+| Linguistic Mysteries & Unusual Languages / Linguistics | 25 | 15 (15) | 0 (0) | 0 | 10 | 1849 | 2060 | 15 | 15 | 0 |
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | 25 | 23 (23) | 0 (0) | 0 | 2 | 1283 | 1202 | 23 | 23 | 0 |
 | Philosophy / Branches | 37 | 14 (0) | 10 (9) | 15 | 13 | 786 | 479 | 24 | 15 | 0 |
 | Advanced Physics & Theoretical Science / Theoretical Physics | 25 | 25 (25) | 0 (0) | 0 | 0 | 1784 | 1750 | 25 | 25 | 0 |
@@ -145,7 +145,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 378 rows.
+Every topic that opens a read, with its measured length. 379 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -283,6 +283,7 @@ Every topic that opens a read, with its measured length. 378 rows.
 | Linguistic Mysteries & Unusual Languages / Linguistics | The Linguistic Relativity of Colour | lesson | 2044 | 6 | 3 | 11 | 0 | done |
 | Linguistic Mysteries & Unusual Languages / Linguistics | The Origins of Pidgin and Creole Languages | lesson | 2104 | 6 | 3 | 9 | 0 | done |
 | Linguistic Mysteries & Unusual Languages / Linguistics | The Origins of Proto-Indo-European | lesson | 1498 | 6 | 3 | 8 | 0 | done |
+| Linguistic Mysteries & Unusual Languages / Linguistics | The Origins of the Brahmi Script | lesson | 2060 | 6 | 3 | 9 | 0 | done |
 | Linguistic Mysteries & Unusual Languages / Linguistics | The Phaistos Disc | lesson | 2104 | 6 | 3 | 11 | 0 | done |
 | Linguistic Mysteries & Unusual Languages / Linguistics | The Piraha Language Debate | lesson | 1247 | 7 | 3 | 9 | 0 | done |
 | Linguistic Mysteries & Unusual Languages / Linguistics | The Rongorongo Script | lesson | 2066 | 6 | 3 | 11 | 0 | done |
