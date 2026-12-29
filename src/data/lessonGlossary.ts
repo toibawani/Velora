@@ -9009,6 +9009,21 @@ const TERMS: LessonGlossaryEntry[] = [
       'A written account of something. Records preserve information.',
   },
   {
+    term: 'grid',
+    definition:
+      'A network of lines forming squares. Ventris used a grid to decipher Linear B.',
+  },
+  {
+    term: 'frequency',
+    definition:
+      'How often something occurs. Frequency analysis helps decipher scripts.',
+  },
+  {
+    term: 'greek',
+    definition:
+      'A language of Greece. Greek is recorded in Linear B.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
