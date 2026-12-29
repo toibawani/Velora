@@ -214,7 +214,7 @@ export const KNOWLEDGE_FIELDS = [
       },
       {
         id: 'indian-politics', name: 'Indian Politics', description: 'The institutions and constitutional ideas of India.',
-        modules: [makeModule('Indian Political System', ['Indian Constitution', 'Parliament', 'President', 'Prime Minister & Council of Ministers', 'Supreme Court', 'High Courts', 'State Governments', 'Panchayati Raj', 'Election Commission', 'Political Parties', 'Centre-State Relations', 'Fundamental Rights', 'Directive Principles', 'Public Policy'])]
+        modules: [makeModule('Indian Political System', ['Indian Constitution', 'Parliament', 'President', 'Prime Minister & Council of Ministers', 'Supreme Court', 'High Courts', 'State Governments', 'Panchayati Raj', 'Election Commission', 'Political Parties', 'Centre-State Relations', 'Fundamental Rights', 'Directive Principles', 'Public Policy', 'Kashmir', 'India after independence'])]
       },
       {
         id: 'international-relations', name: 'International Relations', description: 'How states and institutions interact across borders.',

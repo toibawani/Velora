@@ -14,7 +14,7 @@
 import { PHILOSOPHY_LEVELS, TOTAL_ENTRIES } from './index';
 import { GLOSSARY, GLOSSARY_TERMS, lookupTerm } from './glossary';
 import { GLOSSARY as PHYSICS_GLOSSARY } from '../blackholes/glossary';
-import { INLINE_TERM } from '../../components/GlossaryTerm';
+import { inlineTermKeys } from '../../components/GlossaryTerm';
 
 const allEntries = PHILOSOPHY_LEVELS.flatMap((level) => level.entries ?? []);
 const allText = PHILOSOPHY_LEVELS.map(
@@ -66,9 +66,7 @@ describe('the philosophy glossary', () => {
 });
 
 describe('inline terms in the level content', () => {
-  const usedTerms = Array.from(allText.matchAll(new RegExp(INLINE_TERM.source, 'g'))).map(
-    (match) => match[1].trim()
-  );
+  const usedTerms = inlineTermKeys(allText);
 
   test('every inline term resolves to a real glossary entry', () => {
     // A term with no definition renders as a dead control, which is worse than

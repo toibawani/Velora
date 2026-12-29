@@ -18,12 +18,12 @@ const http = require('http');
 const path = require('path');
 const puppeteer = require('puppeteer-core');
 const { requireChrome } = require('./chrome');
-const { stripBase } = require('./auditServe');
+const { stripBase, basePath } = require('./auditServe');
 const fixture = require('./lib/fixtureBackend');
 
 const ROOT = path.resolve(__dirname, '..');
 const PORT = 4192;
-const BASE = `http://127.0.0.1:${PORT}/Velora`;
+const BASE = `http://127.0.0.1:${PORT}${basePath()}`;
 const MIME = {
   '.html': 'text/html',
   '.js': 'text/javascript',

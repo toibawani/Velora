@@ -55,7 +55,7 @@ export const DEEP_COGNITIVE_G = {
         'Neuropsychologists, neurologists, vision scientists, rehabilitation specialists and philosophers of mind.',
       sources: [
         { label: 'Wikipedia, "Blindsight"', url: 'https://en.wikipedia.org/wiki/Blindsight' },
-        { label: 'Scholarpedia, "Blindsight"', url: 'http://www.scholarpedia.org/article/Blindsight' },
+        { label: 'Scholarpedia, "Blindsight"', url: 'https://www.scholarpedia.org/article/Blindsight' },
         { label: 'Internet Encyclopedia of Philosophy, "Blindsight"', url: 'https://iep.utm.edu/blindsight/' },
       ],
     },

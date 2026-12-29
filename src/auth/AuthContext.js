@@ -423,6 +423,24 @@ export function AuthProvider({ children }) {
     [user]
   );
 
+  /**
+   * Set a new password from a recovery link.
+   *
+   * The recovery link carries its own session, so there is no current password
+   * to prove. This is separate from updatePassword(), which re-checks the old
+   * password before changing it on the account page.
+   */
+  const setNewPassword = useCallback(
+    async (password) => {
+      if (!user) throw new AuthError(AUTH_ERROR.UNKNOWN, 'Open the link from your email first.');
+      const { error } = await supabase.auth.updateUser({ password });
+      if (error) {
+        throw new AuthError(AUTH_ERROR.UNKNOWN, 'That password could not be saved. Try again.');
+      }
+    },
+    [user]
+  );
+
   const updateEmail = useCallback(
     async (email, currentPassword) => {
       if (!user) throw new AuthError(AUTH_ERROR.UNKNOWN, 'Sign in first.');
@@ -513,6 +531,7 @@ export function AuthProvider({ children }) {
       signOutEverywhere,
       requestPasswordReset,
       updatePassword,
+      setNewPassword,
       updateDisplayName,
       updateEmail,
       verifyPassword,
@@ -533,6 +552,7 @@ export function AuthProvider({ children }) {
       signOutEverywhere,
       requestPasswordReset,
       updatePassword,
+      setNewPassword,
       updateDisplayName,
       updateEmail,
       verifyPassword,

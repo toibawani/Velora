@@ -91,5 +91,10 @@ begin
 end;
 $$;
 
+-- The zero-argument overload from the first quota migration is replaced by this
+-- one. Leaving both in place made consume_minds_message() ambiguous because
+-- every argument here has a default.
+drop function if exists public.consume_minds_message();
 revoke all on function public.consume_minds_message(uuid, integer, integer) from public, anon, authenticated;
 grant execute on function public.consume_minds_message(uuid, integer, integer) to service_role;
+grant execute on function public.consume_minds_message(uuid, integer, integer) to authenticated;

@@ -19,7 +19,7 @@ import { GLOSSARY, GLOSSARY_TERMS, lookupTerm } from './glossary';
 import { GLOSSARY as PHYSICS_GLOSSARY } from '../blackholes/glossary';
 import { GLOSSARY as PHILOSOPHY_GLOSSARY } from '../philosophy/glossary';
 import { GLOSSARY as HISTORY_GLOSSARY } from '../history/glossary';
-import { INLINE_TERM, lookupTerm as lookupJoined } from '../../components/GlossaryTerm';
+import { inlineTermKeys, lookupTerm as lookupJoined } from '../../components/GlossaryTerm';
 import { KNOWLEDGE_FIELDS } from '../knowledgeFields';
 import { resolveAtlasTopic, slugify } from '../atlasResolution';
 
@@ -75,9 +75,7 @@ describe('the computer science glossary', () => {
 });
 
 describe('inline terms in the level content', () => {
-  const usedTerms = Array.from(allText.matchAll(new RegExp(INLINE_TERM.source, 'g'))).map(
-    (match) => match[1].trim()
-  );
+  const usedTerms = inlineTermKeys(allText);
 
   test('every inline term resolves to a real glossary entry', () => {
     // Checked against the JOINED lookup, not this subject's own, because an entry

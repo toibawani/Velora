@@ -19,7 +19,7 @@ import SetupNotice from '../../components/SetupNotice';
  * must never be.
  */
 export default function ResetPassword() {
-  const { user, ready, backendEnabled, updatePassword } = useAuth();
+  const { user, ready, backendEnabled, setNewPassword } = useAuth();
   const navigate = useNavigate();
   const [values, setValues] = useState({ password: '', confirmPassword: '' });
   const [errors, setErrors] = useState({});
@@ -33,6 +33,18 @@ export default function ResetPassword() {
 
   if (!backendEnabled) return <SetupNotice />;
 
+  // Wait for the recovery session before showing a form: rendering the form
+  // first would offer to save a password with no session behind it.
+  if (!ready) {
+    return (
+      <AuthLayout title="New password">
+        <p className="auth-note" role="status">
+          Checking the link from your email…
+        </p>
+      </AuthLayout>
+    );
+  }
+
   const submit = async (event) => {
     event.preventDefault();
     setFormError(null);
@@ -42,7 +54,7 @@ export default function ResetPassword() {
 
     setPending(true);
     try {
-      await updatePassword(values.password);
+      await setNewPassword(values.password);
       navigate('/home', { replace: true });
     } catch (error) {
       setFormError('That password could not be saved. Open the link again and retry.');

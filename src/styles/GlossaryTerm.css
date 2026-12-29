@@ -19,7 +19,10 @@
   /* The touch target is extended by the pseudo-element below. A min-height on
      an inline-flex word breaks the paragraph's line box and leaves a blank
      line after every term, which is what the 390px screenshot showed. */
-  padding: 0;
+  /* 6px vertical padding gives the button a 44px box without changing the
+     line box, which the audit measures. A negative margin keeps the flow. */
+  padding: 6px 0;
+  margin: -6px 0;
   border: 0;
   background: transparent;
   color: inherit;

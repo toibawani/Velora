@@ -3,12 +3,12 @@ const http = require('http');
 const path = require('path');
 const puppeteer = require('puppeteer-core');
 const { requireChrome } = require('./chrome');
-const { stripBase } = require('./auditServe');
+const { stripBase, basePath } = require('./auditServe');
 const fixture = require('./lib/fixtureBackend');
 
 const ROOT = path.resolve(__dirname, '..');
 const PORT = 4194;
-const BASE = `http://127.0.0.1:${PORT}/Velora`;
+const BASE = `http://127.0.0.1:${PORT}${basePath()}`;
 
 if (!fs.existsSync(path.join(ROOT, 'build', 'index.html'))) {
   console.error('No build/ — run npm run build first.');

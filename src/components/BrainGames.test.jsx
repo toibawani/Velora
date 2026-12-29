@@ -235,6 +235,24 @@ describe('sprint content breadth', () => {
     expect(screen.queryByRole('button', { name: /next connection/i })).not.toBeInTheDocument();
   });
 
+  test('Connect the Concept can start over and resets to the first thread', async () => {
+    render(<BrainGames onBack={() => {}} />);
+    await openGame('Connect the Concept');
+    fireEvent.click(screen.getAllByTestId('bg-option')[0]);
+    fireEvent.click(screen.getByRole('button', { name: /start over/i }));
+    expect(screen.getByRole('heading', { level: 3 }).textContent).toContain(CONNECT_PUZZLES[0].title);
+    expect(screen.queryByRole('button', { name: /next connection/i })).not.toBeInTheDocument();
+  });
+
+  test('Counterintuitive can start over and keeps the best streak', async () => {
+    render(<BrainGames onBack={() => {}} />);
+    await openGame('True/Myth');
+    fireEvent.click(screen.getByRole('button', { name: /it’s a myth/i }));
+    fireEvent.click(screen.getByRole('button', { name: /start over/i }));
+    expect(screen.getByTestId('myth-claim').textContent).toContain(MYTH_QUESTIONS[0].claim.slice(0, 30));
+    expect(screen.queryByText(/Session progress:/)).not.toBeInTheDocument();
+  });
+
   test('Counterintuitive cannot skip a question by double clicking Next', async () => {
     render(<BrainGames onBack={() => {}} />);
     await openGame('True/Myth');

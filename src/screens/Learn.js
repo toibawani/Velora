@@ -141,6 +141,7 @@ function Learn({ setScreen, selectedSubject, setSelectedSubject, initialView = '
     law: Scales,
     religion: Church,
     sociology: UsersThree,
+    'deep-dives': Compass,
   };
   // Topic titles the learner has spent real time on in this subject.
   //

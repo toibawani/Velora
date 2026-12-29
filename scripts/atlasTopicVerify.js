@@ -84,8 +84,19 @@ const main = async () => {
       }))
     );
     // A field with one discipline redirects straight to it; measure that page.
-    if (disciplines.length === 0 && (await page.$('.topic-rows a.topic-row'))) {
-      disciplines.push({ href: new URL(page.url()).pathname, text: fieldTitle || fieldPath });
+    // When nothing is written in that discipline yet, the honest end state is
+    // the empty note, and there are no rows to measure.
+    if (disciplines.length === 0) {
+      const emptyNote = await page.evaluate(
+        () => /Nothing written here yet\./.test(document.body.innerText)
+      );
+      if (emptyNote) {
+        console.log(`field ${fieldPath}: nothing written yet (empty note shown)`);
+        continue;
+      }
+      if (await page.$('.topic-rows a.topic-row')) {
+        disciplines.push({ href: new URL(page.url()).pathname, text: fieldTitle || fieldPath });
+      }
     }
     if (!fieldTitle) failures.push({ field: fieldPath, reason: 'no h1 on field page' });
     if (disciplines.length === 0) failures.push({ field: fieldPath, reason: 'no disciplines listed' });

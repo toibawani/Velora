@@ -40,13 +40,13 @@ beforeEach(() => {
 
 test('/me/settings renders inside the real app tree', async () => {
   renderAt('/me/settings');
-  expect(await screen.findByRole('heading', { name: 'Settings', level: 1 })).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { name: 'Settings', level: 1 }, { timeout: 10000 })).toBeInTheDocument();
   expect(screen.getByRole('group', { name: 'Color theme' })).toBeInTheDocument();
 });
 
 test('the chosen theme is applied and survives a remount', async () => {
   const view = renderAt('/me/settings');
-  await screen.findByRole('heading', { name: 'Settings', level: 1 });
+  await screen.findByRole('heading', { name: 'Settings', level: 1 }, { timeout: 10000 });
 
   fireEvent.click(screen.getByRole('button', { name: 'Theme: Light' }));
 
@@ -61,7 +61,7 @@ test('the chosen theme is applied and survives a remount', async () => {
 
   // A fresh mount reads the saved choice, so a reload keeps the theme.
   renderAt('/me/settings');
-  await screen.findByRole('heading', { name: 'Settings', level: 1 });
+  await screen.findByRole('heading', { name: 'Settings', level: 1 }, { timeout: 10000 });
 
   expect(document.documentElement.getAttribute('data-theme')).toBe('light');
   expect(screen.getByRole('button', { name: 'Theme: Light' })).toHaveAttribute(

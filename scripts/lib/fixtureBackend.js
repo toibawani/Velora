@@ -590,7 +590,7 @@ const cors = (request) => {
  * page has no token and therefore reads 401 from the model, exactly as the old
  * boolean fixture did.
  */
-async function installFixture(page, { mode = 'signed-in', verifier = null } = {}) {
+async function installFixture(page, { mode = 'signed-in', verifier = null, delayMs = 0, delayPath = '/auth/v1/token' } = {}) {
   // Seed or clear once per tab, not on every document. A seeder that runs on
   // every navigation would resurrect a session the page just signed out of, and
   // a clearer that runs on every navigation would delete the session a login
@@ -650,12 +650,22 @@ async function installFixture(page, { mode = 'signed-in', verifier = null } = {}
       headers: request.headers(),
       body: request.postData(),
     });
-    request.respond({
-      status: answered.status,
-      contentType: 'application/json',
-      headers: { ...cors(request), ...answered.headers },
-      body: answered.body === null || answered.body === undefined ? '' : JSON.stringify(answered.body),
-    });
+    const respond = () =>
+      request.respond({
+        status: answered.status,
+        contentType: 'application/json',
+        headers: { ...cors(request), ...answered.headers },
+        body: answered.body === null || answered.body === undefined ? '' : JSON.stringify(answered.body),
+      });
+    // Slow-network checks ask for one class of request to arrive late, so a
+    // pending state can be observed rather than guessed from the code.
+    if (delayMs > 0 && url.includes(delayPath)) {
+      setTimeout(() => {
+        respond().catch(() => {});
+      }, delayMs);
+      return;
+    }
+    respond().catch(() => {});
   });
 }
 

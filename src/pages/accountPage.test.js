@@ -17,6 +17,7 @@ const baseAuth = (overrides = {}) => ({
   updateEmail: jest.fn().mockResolvedValue(undefined),
   verifyPassword: jest.fn().mockResolvedValue(undefined),
   exportData: jest.fn().mockResolvedValue(new Blob(['{}'], { type: 'application/json' })),
+  signOut: jest.fn().mockResolvedValue(undefined),
   signOutEverywhere: jest.fn(),
   deleteAccount: jest.fn().mockResolvedValue(undefined),
   ...overrides,

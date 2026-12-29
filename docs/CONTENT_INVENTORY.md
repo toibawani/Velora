@@ -16,18 +16,18 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 |---|---:|
 | Fields | 36 |
 | Disciplines | 68 |
-| Atlas topics | 1213 |
-| Topics that open a read | 335 (28%) |
-| Lessons | 300 (168 done to the bar) |
+| Atlas topics | 1215 |
+| Topics that open a read | 338 (28%) |
+| Lessons | 303 (171 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
 | Written but below the bar | 136 |
-| Empty (no read) | 878 |
+| Empty (no read) | 877 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 4 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 2376 / 2376 |
+| Inline glossary links, resolved / total | 2443 / 2443 |
 
 ## By field
 
@@ -36,7 +36,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Science | 188 | 110 (28) | 12 (9) | 85 | 66 | 992 | 801 | 122 | 97 | 8 |
 | Philosophy | 88 | 16 (0) | 11 (10) | 17 | 61 | 744 | 479 | 27 | 16 | 0 |
 | History | 78 | 8 (0) | 12 (12) | 8 | 58 | 854 | 330 | 20 | 20 | 0 |
-| Political Science | 71 | 12 (5) | 0 (0) | 7 | 59 | 1271 | 932 | 12 | 12 | 0 |
+| Political Science | 73 | 14 (7) | 0 (0) | 7 | 59 | 1512 | 1576 | 14 | 14 | 0 |
 | Geography | 55 | 8 (0) | 0 (0) | 8 | 47 | 907 | 862 | 8 | 8 | 0 |
 | Literature | 92 | 11 (3) | 0 (0) | 8 | 81 | 1128 | 871 | 11 | 11 | 0 |
 | Mathematics | 15 | 3 (2) | 0 (0) | 1 | 12 | 1621 | 1632 | 3 | 3 | 0 |
@@ -48,7 +48,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Sociology | 10 | 10 (10) | 0 (0) | 0 | 0 | 1852 | 1841 | 10 | 10 | 0 |
 | Advanced Physics & Theoretical Science | 25 | 25 (25) | 0 (0) | 0 | 0 | 1784 | 1750 | 25 | 25 | 0 |
 | Cognitive Science & Perception | 25 | 25 (25) | 0 (0) | 0 | 0 | 1323 | 1291 | 25 | 25 | 0 |
-| Weird Biology & Unusual Life Forms | 37 | 36 (36) | 0 (0) | 0 | 1 | 2099 | 1766 | 36 | 36 | 0 |
+| Weird Biology & Unusual Life Forms | 37 | 37 (37) | 0 (0) | 0 | 0 | 2132 | 1766 | 37 | 37 | 0 |
 | Ancient Engineering & Forgotten Technologies | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Linguistic Mysteries & Unusual Languages | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Law, Crime & Forensic Science | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
@@ -80,7 +80,6 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | History / Regional History | 6 | 0 (0) | 0 (0) | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | History / History Themes | 10 | 0 (0) | 0 (0) | 0 | 10 | 0 | 0 | 0 | 0 | 0 |
 | Political Science / Comparative Politics | 7 | 0 (0) | 0 (0) | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
-| Political Science / Indian Politics | 14 | 0 (0) | 0 (0) | 0 | 14 | 0 | 0 | 0 | 0 | 0 |
 | Political Science / Public Administration & Policy | 8 | 0 (0) | 0 (0) | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
 | Geography / Economic Geography | 8 | 0 (0) | 0 (0) | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
 | Geography / Regional Geography | 12 | 0 (0) | 0 (0) | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
@@ -116,6 +115,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Economics / Microeconomics | 7 | 1 (1) | 0 (0) | 0 | 6 | 2308 | 2308 | 1 | 1 | 0 |
 | Medicine / Medical Sciences | 6 | 1 (0) | 0 (0) | 1 | 5 | 1398 | 1398 | 1 | 1 | 0 |
 | History / Indian History | 16 | 2 (0) | 0 (0) | 2 | 14 | 1695 | 2127 | 2 | 2 | 0 |
+| Political Science / Indian Politics | 16 | 2 (2) | 0 (0) | 0 | 14 | 2960 | 3451 | 2 | 2 | 0 |
 | Political Science / International Relations | 13 | 2 (1) | 0 (0) | 1 | 11 | 1428 | 1983 | 2 | 2 | 0 |
 | Literature / Literary Movements | 15 | 2 (1) | 0 (0) | 1 | 13 | 1231 | 1601 | 2 | 2 | 0 |
 | Literature / Literary Analysis | 13 | 2 (1) | 0 (0) | 1 | 11 | 1651 | 2074 | 2 | 2 | 0 |
@@ -140,12 +140,12 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Advanced Physics & Theoretical Science / Theoretical Physics | 25 | 25 (25) | 0 (0) | 0 | 0 | 1784 | 1750 | 25 | 25 | 0 |
 | Cognitive Science & Perception / Cognitive Science | 25 | 25 (25) | 0 (0) | 0 | 0 | 1323 | 1291 | 25 | 25 | 0 |
 | Science / Chemistry | 32 | 32 (15) | 0 (0) | 17 | 0 | 1198 | 1006 | 32 | 25 | 0 |
-| Weird Biology & Unusual Life Forms / Unusual Biology | 37 | 36 (36) | 0 (0) | 0 | 1 | 2099 | 1766 | 36 | 36 | 0 |
+| Weird Biology & Unusual Life Forms / Unusual Biology | 37 | 37 (37) | 0 (0) | 0 | 0 | 2132 | 1766 | 37 | 37 | 0 |
 | Science / Physics | 55 | 50 (6) | 1 (1) | 44 | 4 | 887 | 782 | 51 | 44 | 8 |
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 335 rows.
+Every topic that opens a read, with its measured length. 338 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -300,7 +300,9 @@ Every topic that opens a read, with its measured length. 335 rows.
 | Political Science / Political Institutions | Electoral Systems | lesson | 900 | 10 | 3 | 10 | 4 | thin |
 | Political Science / Political Institutions | Federalism | lesson | 842 | 10 | 3 | 6 | 2 | thin |
 | Political Science / Political Theory | Feminism | lesson | 932 | 10 | 3 | 6 | 0 | thin |
+| Political Science / Indian Politics | India after independence | lesson | 2468 | 15 | 4 | 20 | 4 | done |
 | Political Science / Political Theory | Justice | lesson | 1576 | 9 | 4 | 9 | 1 | done |
+| Political Science / Indian Politics | Kashmir | lesson | 3451 | 19 | 5 | 32 | 1 | done |
 | Political Science / International Relations | Nuclear Politics | lesson | 1983 | 11 | 5 | 8 | 2 | done |
 | Political Science / Political Theory | Rights | lesson | 1600 | 7 | 4 | 8 | 4 | done |
 | Political Science / Political Theory | Sovereignty | lesson | 2024 | 11 | 5 | 8 | 2 | done |
@@ -481,6 +483,7 @@ Every topic that opens a read, with its measured length. 335 rows.
 | Weird Biology & Unusual Life Forms / Unusual Biology | The Immortal Lineages of Hydra | lesson | 1495 | 10 | 3 | 15 | 0 | done |
 | Weird Biology & Unusual Life Forms / Unusual Biology | The Immune Systems of Insects | lesson | 1543 | 10 | 3 | 10 | 2 | done |
 | Weird Biology & Unusual Life Forms / Unusual Biology | The Mystery of Animal Migration | lesson | 1823 | 10 | 4 | 13 | 2 | done |
+| Weird Biology & Unusual Life Forms / Unusual Biology | The Origins of Eusocial Insects | lesson | 3306 | 14 | 25 | 15 | 2 | done |
 | Weird Biology & Unusual Life Forms / Unusual Biology | The Origins of Multicellularity | lesson | 1568 | 10 | 4 | 8 | 2 | done |
 | Weird Biology & Unusual Life Forms / Unusual Biology | The Wood-Wide Web Debate | lesson | 1737 | 10 | 3 | 8 | 6 | done |
 | Weird Biology & Unusual Life Forms / Unusual Biology | Zombie Ant Fungi | lesson | 1611 | 10 | 3 | 9 | 1 | done |

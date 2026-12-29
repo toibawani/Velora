@@ -23,6 +23,7 @@ import {
   circularSpeed,
   escapeSpeed,
   orbitType,
+  fringeSpacing,
 } from '../utils/physics';
 
 /**
@@ -951,7 +952,9 @@ function WaveInterferenceSim() {
           </div>
           <div className="sim-telemetry-item">
             <span className="telemetry-label">Central Fringe Spacing</span>
-            <span className="telemetry-val">{(wavelength * 300 / slitSeparation).toFixed(1)} px (y = λL/d)</span>
+            <span className="telemetry-val">
+              {fringeSpacing(wavelength, slitSeparation, 300).toFixed(1)} px (y = λL/d)
+            </span>
           </div>
         </div>
       </div>

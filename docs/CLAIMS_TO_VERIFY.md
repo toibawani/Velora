@@ -718,6 +718,31 @@ The Woolf quotation is a paraphrase of a famous sentence, not a verbatim quotati
 | Flytrap threats and lineages | decline driven mainly by land conversion, fire suppression and illegal harvesting or poaching; four lineages; two recent bottlenecks in Cape Fear Arch lineages; shorter peduncles in Sandhills populations | Zhou et al. 2026 (preprint, not peer reviewed) | standard threats; lineage detail is preprint evidence |
 | Trap door force arithmetic | 15 kPa over 1 square millimetre gives 0.015 N, the weight of about 1.5 g; over 0.1 square millimetres gives 0.0015 N | calculated | certain (illustrative flat-plate model) |
 
+### Weird Biology coverage pass: origins of eusocial insects
+
+| Claim | Value in lesson | Source | Confidence |
+|---|---|---|---|
+| Termite classification | molecular phylogeny places termites within the cockroach group Blattodea; the old order Isoptera is no longer separate from cockroaches | Inward, Beccaloni and Eggleton 2007 | certain |
+| Termite origin date and genomes | eusocial termites evolved from within cockroaches around 150 Ma, about 50 Myr before eusocial Hymenoptera; 2-Gb genome of German cockroach and 1.3-Gb genome of drywood termite Cryptotermes secundus; adaptive changes in pheromone genes, gene regulation and caste determination; convergence with Hymenoptera with partly different specific genes | Harrison et al. 2018 | certain |
+| Termite wood-dwelling hypothesis | ancestors lived inside wood like Termopsidae; competition between colonies and accelerated inheritance; fertile soldier-like forms occur under crowded conditions | Thorne, Breisch and Muscedere 2003 | certain (hypothesis with experimental evidence) |
+| Diploid and haplodiploid relatedness | outbred haplodiploid worker shares 0.5 with mother and daughter, 0.75 with full sister, 0.25 with full brother; equal-sex sibling average 0.5; diploid termite worker shares 0.5 with full sisters, brothers and offspring | Hamilton 1964; Trivers and Hare 1976; standard genetics | certain (outbred, full sibs) |
+| Corbiculate bees | eusociality evolved once in common ancestor; advanced eusociality evolved independently in honey bees and stingless bees; lost in orchid bees; first origin at least 87 Ma (range 78 to 95 Ma) | Cardinal and Danforth 2011 | certain |
+| Halictid bees | three origins of eusociality, not six or more; as many as 12 reversals to solitary; three origins dated 20 to 22 Ma; link to global warming suggested | Danforth 2002; Brady et al. 2006 | certain |
+| Vespid wasps | two independent origins of eusociality: once in Polistinae+Vespinae and once in Stenogastrinae | Hines et al. 2007 | certain |
+| Lifetime monogamy | obligatory sterile castes arose via lifetime monogamous parents and offspring; average relatedness to siblings and to offspring both about 0.5 | Boomsma 2009 | certain |
+| Mating frequency test | 267 eusocial bee, wasp and ant species; single mating ancestral in all eight independent eusocial lineages; multiple mating derived; high polyandry only where workers lost reproductive totipotency | Hughes et al. 2008 | certain |
+| Multiple mating arithmetic | r = 0.25 + 0.5/k; k=1 gives 0.75, k=2 gives 0.5, k=3 gives 0.417, k=10 gives 0.30 | calculated | certain (outbred, equal sperm use, assumptions stated) |
+| Gall thrips | eusociality reported in Australian gall thrips; relatedness 0.64 to 0.92 and F_IS 0.33 to 0.64 in lineages where eusociality originated; inbreeding raises relatedness and reduces haplodiploid asymmetry | Crespi 1992; Chapman et al. 2000 | certain |
+| Social aphids | soldiers are altruistic larvae that protect the colony; soldiers known in five tribes from two families; at least five evolutionary events in Hormaphididae (four origins and one loss, or five origins) | Benton and Foster 1992; Stern 1994 | certain |
+| Aphid clonal mixing | Pemphigus obesinymphae colonies are invaded by other clones; intruders avoid risky defence and speed development into reproductive stages; soldier-producing aphids normally live in clonal groups barring movement | Abbot, Withgott and Moran 2001 | certain |
+| Policing | cooperation among workers and seeming altruism result from strict policing by nestmates; intermediate relatedness too low to explain extreme altruism directly; workers frequently coerced | Wenseleers and Ratnieks 2006; Ratnieks and Wenseleers 2008 | certain |
+| Independent origins | eusociality has arisen independently at least 11 times in insects; 9 bee species plus honey bee; 3,647 ortholog sets; 212 shared accelerated genes, 173 highly eusocial, 218 primitively eusocial; signal transduction, gland development and carbohydrate metabolism among fastest evolving | Woodard et al. 2011 | certain |
+| Bee genomes | 10 bee species; relaxed selection; no single road map; shared features include constrained protein evolution, greater potential for gene regulation and fewer, less diverse transposable elements; gene network complexity increases | Kapheim et al. 2015 | certain |
+| Ant insulin signalling | ilp2 is up-regulated in ant reproductives; larval signals suppress ilp2 and inhibit adult reproduction in clonal raider ants; extra ILP2 breaks the colony cycle and induces stable division of labour | Chandra et al. 2018 | certain |
+| Maternal care and haplodiploidy | maternal care may evolve more readily in haplodiploids, especially with inbreeding; heterochrony can redirect maternal care to siblings; extended maternal care is a precondition | Linksvayer and Wade 2005 | certain (review and model) |
+| Rival emphasis | group selection proposed as strong binding force; close kinship may be a consequence of eusociality; eusociality rare because suitable environmental pressures are rare; point of no return when workers are anatomically differentiated | Wilson and Hölldobler 2005 | certain (authors' position) |
+| Superorganism comparison | increase in colony size in ants, bees, wasps and termites compared with the evolution of multicellularity | Boomsma 2009 | certain (comparison) |
+
 ## Not yet verified
 
 These lessons were written before this file existed and have not been read

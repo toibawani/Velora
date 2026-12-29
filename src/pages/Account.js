@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
 import { useAuth } from '../auth/AuthContext';
 import {
@@ -26,9 +27,11 @@ export default function Account() {
     updateEmail,
     verifyPassword,
     exportData,
+    signOut,
     signOutEverywhere,
     deleteAccount,
   } = useAuth();
+  const navigate = useNavigate();
 
   const [name, setName] = useState(user?.displayName || '');
   const [nameMessage, setNameMessage] = useState(null);
@@ -45,6 +48,7 @@ export default function Account() {
   const [confirmEmail, setConfirmEmail] = useState('');
   const [deletePassword, setDeletePassword] = useState('');
   const [deleteError, setDeleteError] = useState(null);
+  const [sessionError, setSessionError] = useState(null);
 
   const [busy, setBusy] = useState(null);
   const [saved, setSaved] = useState(null);
@@ -129,6 +133,20 @@ export default function Account() {
           ? 'Current password is wrong.'
           : 'That email could not be changed. Try again.'
       );
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const signOutHere = async () => {
+    setSaved(null);
+    setSessionError(null);
+    setBusy('signout');
+    try {
+      await signOut();
+      navigate('/', { replace: true });
+    } catch (error) {
+      setSessionError('Could not sign out. Try again.');
     } finally {
       setBusy(null);
     }
@@ -378,12 +396,25 @@ export default function Account() {
           <button
             type="button"
             className="ui-btn ui-btn-outline"
+            onClick={signOutHere}
+            disabled={busy === 'signout'}
+          >
+            {busy === 'signout' ? 'Signing out…' : 'Sign out'}
+          </button>
+          <button
+            type="button"
+            className="ui-btn ui-btn-outline"
             onClick={signOutEverywhere}
             disabled={busy === 'signout'}
           >
             Sign out everywhere
           </button>
         </div>
+        {sessionError ? (
+          <p className="auth-error" role="alert">
+            {sessionError}
+          </p>
+        ) : null}
       </section>
 
       <section className="ui-section" aria-labelledby="account-delete-title">

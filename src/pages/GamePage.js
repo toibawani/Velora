@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
 import ConceptScrabble from '../games/ConceptScrabble';
 import QuantumQuiz from '../games/QuantumQuiz';
@@ -22,6 +22,10 @@ const GAME_COMPONENTS = {
 
 export default function GamePage() {
   const { gameId } = useParams();
+  const navigate = useNavigate();
+  // Every game and simulation draws its own Back button. The route used to hand
+  // it an empty function, so those buttons existed and did nothing.
+  const backToPractice = () => navigate('/practice');
   const simulation = gameId && gameId.startsWith('sim-') ? PHYSICS_SIMULATIONS.find((item) => `sim-${item.id}` === gameId) : null;
   const game = CLASSIC_GAMES.find((item) => item.id === gameId);
   const Component = GAME_COMPONENTS[gameId];
@@ -30,7 +34,7 @@ export default function GamePage() {
     return (
       <div className="ui-page ui-full">
         <PageHeader trail={[{ label: 'Practice', to: '/practice' }, { label: simulation.label }]} title={simulation.label} />
-        <PhysicsSimulations key={simulation.id} defaultSim={simulation.id} onBack={() => {}} />
+        <PhysicsSimulations key={simulation.id} defaultSim={simulation.id} onBack={backToPractice} />
       </div>
     );
   }
@@ -55,7 +59,7 @@ export default function GamePage() {
         title={game ? game.name : 'Brain games'}
         description={game ? game.description : 'Connect the concept, true or myth, and explain it back in thirty seconds'}
       />
-      <Component onBack={() => {}} />
+      <Component onBack={backToPractice} />
     </div>
   );
 }

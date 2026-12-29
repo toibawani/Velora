@@ -187,6 +187,23 @@ const normaliseBrackets = (text) =>
     second ? `{{${second.trim()}|${first.trim()}}}` : `{{${first.trim()}}}`
   );
 
+/**
+ * The lookup keys of every inline term in a piece of content, in either syntax.
+ * Tests use this instead of rebuilding the pattern: a copy without the `u` flag
+ * turns \p{L} into a literal and silently matches nothing.
+ */
+export const inlineTermKeys = (text) => {
+  const keys = [];
+  const source = normaliseBrackets(String(text || ''));
+  const pattern = new RegExp(INLINE_TERM.source, 'gu');
+  let match = pattern.exec(source);
+  while (match !== null) {
+    keys.push(match[1].trim());
+    match = pattern.exec(source);
+  }
+  return keys;
+};
+
 export const parseInlineTerms = (text, seen) => {
   if (typeof text !== 'string' || (!text.includes('{{') && !text.includes('[['))) {
     return text;

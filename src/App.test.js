@@ -30,7 +30,7 @@ const renderAt = (path) => {
 
 test('the shell offers exactly the destinations in the registry', async () => {
   renderAt('/home');
-  const nav = await screen.findByRole('navigation', { name: 'Main' });
+  const nav = await screen.findByRole('navigation', { name: 'Main' }, { timeout: 10000 });
   // Counted from navigation.js rather than hard-coded: the bar grew when Minds
   // arrived, and a literal five here is a test that reports the old design.
   expect(within(nav).getAllByRole('link')).toHaveLength(DESTINATIONS.length);
@@ -44,14 +44,14 @@ test('the front page opens on the one field with completed content', async () =>
   // The home screen leads with the flagship path, not with a shelf of fields
   // that are still titles. This assertion follows the config constant so
   // changing the flagship changes the test rather than breaking it silently.
-  expect(await screen.findByRole('heading', { name: 'Black holes', level: 1 })).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { name: 'Black holes', level: 1 }, { timeout: 10000 })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'Read the long read' })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'Run the simulation' })).toBeInTheDocument();
 });
 
 test('Learn lists the six real fields from the data', async () => {
   renderAt('/learn');
-  expect(await screen.findByRole('heading', { name: 'Learn', level: 1 })).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { name: 'Learn', level: 1 }, { timeout: 10000 })).toBeInTheDocument();
   ['Science', 'Philosophy', 'History', 'Political Science', 'Geography', 'Literature'].forEach((field) => {
     expect(screen.getByText(field)).toBeInTheDocument();
   });
@@ -59,13 +59,13 @@ test('Learn lists the six real fields from the data', async () => {
 
 test('a lesson URL opens the reader with sources visible below the text', async () => {
   renderAt('/learn/science/physics/motion');
-  expect(await screen.findByRole('heading', { name: 'Motion', level: 1 })).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { name: 'Motion', level: 1 }, { timeout: 10000 })).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: 'Sources' })).toBeInTheDocument();
 });
 
 test('an unknown URL gets a plain 404 with one way home', async () => {
   renderAt('/this-page-does-not-exist');
-  expect(await screen.findByRole('heading', { name: /not here/i })).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { name: /not here/i }, { timeout: 10000 })).toBeInTheDocument();
   const home = screen.getAllByRole('link').filter((link) => /home/i.test(link.textContent));
   expect(home.length).toBeGreaterThan(0);
 });

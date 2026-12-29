@@ -14,7 +14,7 @@
  */
 import { BLACK_HOLE_LEVELS } from './index';
 import { GLOSSARY, GLOSSARY_TERMS, lookupTerm } from './glossary';
-import { INLINE_TERM } from '../../components/GlossaryTerm';
+import { inlineTermKeys, lookupTerm as resolveTerm } from '../../components/GlossaryTerm';
 
 const allText = BLACK_HOLE_LEVELS.map(
   (level) => [level.title, level.blurb, level.intro ?? '', ...(level.entries ?? []).flatMap((e) => [e.name, e.simple, e.deeper, e.matters])].join(' ')
@@ -71,15 +71,13 @@ describe('the glossary', () => {
 describe('inline terms in the level content', () => {
   // Array.from rather than spreading: the build targets es5, where spreading an
   // iterator is a type error.
-  const usedTerms = Array.from(allText.matchAll(new RegExp(INLINE_TERM.source, 'g'))).map(
-    (match) => match[1].trim()
-  );
+  const usedTerms = inlineTermKeys(allText);
 
   test('every inline term resolves to a real glossary entry', () => {
     // A typo in a term name, or a term added to the content before it was added
     // to the glossary, would otherwise render as a button that opens nothing.
     expect(usedTerms.length).toBeGreaterThan(0);
-    const unresolved = Array.from(new Set(usedTerms)).filter((term) => !GLOSSARY[term]);
+    const unresolved = Array.from(new Set(usedTerms)).filter((term) => !resolveTerm(term));
     expect(unresolved).toEqual([]);
   });
 

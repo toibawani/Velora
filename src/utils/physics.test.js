@@ -9,6 +9,8 @@ import {
   circularSpeed,
   escapeSpeed,
   orbitType,
+  fringeSpacing,
+  interferenceIntensity,
 } from './physics';
 
 describe('free fall and terminal velocity', () => {
@@ -109,6 +111,33 @@ describe('projectile motion', () => {
 
   test('a negative angle is treated as a flat shot, not a backwards range', () => {
     expect(projectileRange(20, -45)).toBe(0);
+  });
+});
+
+describe('double-slit interference', () => {
+  test('fringe spacing follows y = lambda L / d', () => {
+    expect(fringeSpacing(24, 70, 300)).toBeCloseTo((24 * 300) / 70, 6);
+  });
+
+  test('doubling the wavelength doubles the fringe spacing', () => {
+    expect(fringeSpacing(48, 70, 300)).toBeCloseTo(2 * fringeSpacing(24, 70, 300), 6);
+  });
+
+  test('moving the slits closer widens the fringes', () => {
+    expect(fringeSpacing(24, 35, 300)).toBeGreaterThan(fringeSpacing(24, 70, 300));
+  });
+
+  test('a zero slit separation does not divide by zero', () => {
+    expect(fringeSpacing(24, 0, 300)).toBe(0);
+  });
+
+  test('the central point has full intensity and a half-wavelength shift is dark', () => {
+    expect(interferenceIntensity(0, 24)).toBeCloseTo(1, 6);
+    expect(interferenceIntensity(12, 24)).toBeCloseTo(0, 6);
+  });
+
+  test('a whole-wavelength path difference is a bright fringe again', () => {
+    expect(interferenceIntensity(24, 24)).toBeCloseTo(1, 6);
   });
 });
 
