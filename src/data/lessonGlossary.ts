@@ -9169,6 +9169,21 @@ const TERMS: LessonGlossaryEntry[] = [
       'Native to a place. The indigenous origin of Brahmi is favoured.',
   },
   {
+    term: 'articulation',
+    definition:
+      'The production of speech sounds. Articulation is classified by place.',
+  },
+  {
+    term: 'generative',
+    definition:
+      'A system that generates structures. Generative grammar is a modern concept.',
+  },
+  {
+    term: 'system',
+    definition:
+      'An organised set of parts. Language is a system of rules.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
