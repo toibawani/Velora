@@ -17,17 +17,17 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 36 |
 | Disciplines | 68 |
 | Atlas topics | 1215 |
-| Topics that open a read | 821 (68%) |
-| Lessons | 783 (651 done to the bar) |
+| Topics that open a read | 826 (68%) |
+| Lessons | 788 (656 done to the bar) |
 | Concept entries | 38 (34 done to the bar) |
 | Written but below the bar | 136 |
-| Empty (no read) | 394 |
+| Empty (no read) | 389 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 4 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 9 |
-| Inline glossary links, resolved / total | 13393 / 13393 |
+| Inline glossary links, resolved / total | 13583 / 13583 |
 
 ## By field
 
@@ -40,7 +40,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Geography | 55 | 8 (0) | 0 (0) | 8 | 47 | 907 | 862 | 8 | 8 | 0 |
 | Literature | 92 | 11 (3) | 0 (0) | 8 | 81 | 1128 | 871 | 11 | 11 | 0 |
 | Mathematics | 15 | 15 (14) | 0 (0) | 1 | 0 | 1359 | 1304 | 15 | 15 | 0 |
-| Psychology | 14 | 1 (0) | 0 (0) | 1 | 13 | 1364 | 1364 | 1 | 1 | 0 |
+| Psychology | 14 | 6 (5) | 0 (0) | 1 | 8 | 1280 | 1272 | 6 | 6 | 0 |
 | Economics | 14 | 2 (2) | 0 (0) | 0 | 12 | 3007 | 3706 | 2 | 2 | 0 |
 | Medicine | 9 | 9 (7) | 0 (0) | 2 | 0 | 1186 | 1258 | 9 | 9 | 0 |
 | Law | 10 | 10 (10) | 0 (0) | 0 | 0 | 2321 | 2277 | 10 | 10 | 0 |
@@ -89,7 +89,6 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Psychology / Social Psychology | 7 | 0 (0) | 0 (0) | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
 | Geography / Human Geography | 9 | 1 (0) | 0 (0) | 1 | 8 | 871 | 871 | 1 | 1 | 0 |
 | Literature / Major Authors | 18 | 1 (0) | 0 (0) | 1 | 17 | 871 | 871 | 1 | 1 | 0 |
-| Psychology / Cognitive Psychology | 7 | 1 (0) | 0 (0) | 1 | 6 | 1364 | 1364 | 1 | 1 | 0 |
 | Economics / Macroeconomics | 7 | 1 (1) | 0 (0) | 0 | 6 | 3706 | 3706 | 1 | 1 | 0 |
 | Economics / Microeconomics | 7 | 1 (1) | 0 (0) | 0 | 6 | 2308 | 2308 | 1 | 1 | 0 |
 | History / Indian History | 16 | 2 (0) | 0 (0) | 2 | 14 | 1695 | 2127 | 2 | 2 | 0 |
@@ -104,6 +103,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Science / Earth & Environmental Science | 16 | 5 (0) | 0 (0) | 5 | 11 | 905 | 778 | 5 | 5 | 0 |
 | Literature / Literary Forms | 22 | 6 (1) | 0 (0) | 5 | 16 | 963 | 854 | 6 | 6 | 0 |
 | Mathematics / Applied Mathematics | 6 | 6 (6) | 0 (0) | 0 | 0 | 1243 | 1245 | 6 | 6 | 0 |
+| Psychology / Cognitive Psychology | 7 | 6 (5) | 0 (0) | 1 | 1 | 1280 | 1272 | 6 | 6 | 0 |
 | Medicine / Medical Sciences | 6 | 6 (5) | 0 (0) | 1 | 0 | 1296 | 1284 | 6 | 6 | 0 |
 | History / Ancient History | 11 | 4 (0) | 3 (3) | 4 | 4 | 1224 | 1761 | 7 | 7 | 0 |
 | History / Early Modern History | 7 | 2 (0) | 5 (5) | 2 | 0 | 569 | 302 | 7 | 7 | 0 |
@@ -145,7 +145,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 821 rows.
+Every topic that opens a read, with its measured length. 826 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -642,7 +642,12 @@ Every topic that opens a read, with its measured length. 821 rows.
 | Political Science / Political Theory | Rights | lesson | 1600 | 7 | 4 | 8 | 4 | done |
 | Political Science / Political Theory | Sovereignty | lesson | 2024 | 11 | 5 | 8 | 2 | done |
 | Political Science / Political Theory | State | lesson | 868 | 10 | 3 | 6 | 1 | thin |
+| Psychology / Cognitive Psychology | Attention | lesson | 1292 | 10 | 2 | 39 | 0 | done |
+| Psychology / Cognitive Psychology | Decision Making | lesson | 1227 | 10 | 2 | 28 | 3 | done |
+| Psychology / Cognitive Psychology | Language Processing | lesson | 1266 | 10 | 2 | 27 | 1 | done |
 | Psychology / Cognitive Psychology | Memory | lesson | 1364 | 9 | 3 | 5 | 2 | thin |
+| Psychology / Cognitive Psychology | Neurotransmitters | lesson | 1272 | 12 | 2 | 51 | 3 | done |
+| Psychology / Cognitive Psychology | The Brain | lesson | 1258 | 11 | 2 | 45 | 2 | done |
 | Psychology of Time, Memory & Identity / Psychology of Time and Self | Autobiographical Memory | lesson | 4548 | 9 | 2 | 24 | 0 | done |
 | Psychology of Time, Memory & Identity / Psychology of Time and Self | Childhood Amnesia | lesson | 4548 | 9 | 2 | 24 | 0 | done |
 | Psychology of Time, Memory & Identity / Psychology of Time and Self | Chronesthesia | lesson | 4537 | 9 | 2 | 24 | 0 | done |

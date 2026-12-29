@@ -1,3 +1,4 @@
+import { PSYCHOLOGY_GENUINE } from './lessonPsychologyGenuine';
 /**
  * Psychology lessons.
  *
@@ -88,5 +89,12 @@ export const PSYCHOLOGY_CURRICULUM = {
         },
       ],
     },
+  {
+    id: 'core-topics',
+    title: 'Core Topics',
+    intro: 'Attention, decision making, language, the brain and neurotransmitters.',
+    topics: PSYCHOLOGY_GENUINE.topics,
+  },
   ],
 };
+
