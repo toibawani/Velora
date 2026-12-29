@@ -9184,6 +9184,31 @@ const TERMS: LessonGlossaryEntry[] = [
       'An organised set of parts. Language is a system of rules.',
   },
   {
+    term: 'writing',
+    definition:
+      'A system of symbols representing language. Writing is a recent invention.',
+  },
+  {
+    term: 'ideograph',
+    definition:
+      'A symbol representing an idea. Ideographs are used in early writing.',
+  },
+  {
+    term: 'phonetic',
+    definition:
+      'Relating to sounds. Phonetic writing represents speech sounds.',
+  },
+  {
+    term: 'abstraction',
+    definition:
+      'The process of making something general. Abstraction leads to writing.',
+  },
+  {
+    term: 'civilisation',
+    definition:
+      'An advanced human society. Civilisation is linked to writing.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
