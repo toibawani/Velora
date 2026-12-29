@@ -8604,6 +8604,36 @@ const TERMS: LessonGlossaryEntry[] = [
       'A luminous body in the sky. Stars are used for navigation and timekeeping.',
   },
   {
+    term: 'dam',
+    definition:
+      'A barrier that holds back water. Dams create reservoirs for storage.',
+  },
+  {
+    term: 'reservoir',
+    definition:
+      'A place where water is stored. Reservoirs can be natural or artificial.',
+  },
+  {
+    term: 'canal',
+    definition:
+      'A channel that carries water. Canals are used for irrigation and transport.',
+  },
+  {
+    term: 'irrigation',
+    definition:
+      'The artificial application of water to crops. Irrigation allows farming in arid regions.',
+  },
+  {
+    term: 'pipe',
+    definition:
+      'A tube that carries water or other fluids. Pipes are used in urban water systems.',
+  },
+  {
+    term: 'flood',
+    definition:
+      'An overflow of water onto land. Floods can damage crops and settlements.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
