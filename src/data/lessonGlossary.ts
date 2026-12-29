@@ -8874,6 +8874,46 @@ const TERMS: LessonGlossaryEntry[] = [
       'A systematic way of doing something. The comparative method reconstructs past languages.',
   },
   {
+    term: 'isolate',
+    definition:
+      'A language with no known relatives. Language isolates are rare and mysterious.',
+  },
+  {
+    term: 'alphabet',
+    definition:
+      'A writing system where symbols represent sounds. Alphabets are derived from earlier scripts.',
+  },
+  {
+    term: 'inscription',
+    definition:
+      'Writing carved or written on a surface. Inscriptions are key evidence for ancient languages.',
+  },
+  {
+    term: 'decipherment',
+    definition:
+      'The process of decoding a script or language. Decipherment requires bilingual texts.',
+  },
+  {
+    term: 'script',
+    definition:
+      'A writing system. Scripts can be alphabetic, syllabic or logographic.',
+  },
+  {
+    term: 'context',
+    definition:
+      'The circumstances surrounding a text or event. Context helps interpret inscriptions.',
+  },
+  {
+    term: 'comparison',
+    definition:
+      'The act of comparing things. Comparison is the basis of the comparative method.',
+  },
+  {
+    term: 'meaning',
+    definition:
+      'The significance of a word or text. Meaning is what linguists seek to uncover.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
