@@ -132,6 +132,7 @@ import { DEEP_ANCIENT_M } from './lessonEarthquakeArch';
 import { DEEP_ANCIENT_N } from './lessonGobekliTepe';
 import { DEEP_ANCIENT_O } from './lessonQanats';
 import { DEEP_ANCIENT_P } from './lessonPaper';
+import { DEEP_ANCIENT_Q } from './lessonZero';
 
 export const DEEP_DIVES_CURRICULUM = {
   name: 'Deep Dives',
@@ -269,5 +270,6 @@ export const DEEP_DIVES_CURRICULUM = {
     DEEP_ANCIENT_N,
     DEEP_ANCIENT_O,
     DEEP_ANCIENT_P,
+    DEEP_ANCIENT_Q,
   ],
 };
