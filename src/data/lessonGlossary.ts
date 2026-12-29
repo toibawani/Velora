@@ -8944,6 +8944,46 @@ const TERMS: LessonGlossaryEntry[] = [
       'A repeated design or structure. Patterns are found in writing and decoration.',
   },
   {
+    term: 'disc',
+    definition:
+      'A flat circular object. The Phaistos Disc is a famous clay disc with symbols.',
+  },
+  {
+    term: 'symbol',
+    definition:
+      'A mark that represents something. Symbols are the basis of writing.',
+  },
+  {
+    term: 'spiral',
+    definition:
+      'A curve that winds around a centre. The Phaistos Disc is read in a spiral.',
+  },
+  {
+    term: 'clay',
+    definition:
+      'A fine-grained soil used for pottery. Clay tablets preserve ancient writing.',
+  },
+  {
+    term: 'artifact',
+    definition:
+      'An object made by humans. Artifacts are studied by archaeologists.',
+  },
+  {
+    term: 'analysis',
+    definition:
+      'The detailed examination of something. Analysis is needed to decipher scripts.',
+  },
+  {
+    term: 'minoan',
+    definition:
+      'Relating to the Minoan civilisation of Crete. The Minoans were an ancient people.',
+  },
+  {
+    term: 'stamp',
+    definition:
+      'A tool used to imprint a design. The Phaistos Disc symbols were stamped.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
