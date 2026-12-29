@@ -17,17 +17,17 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 36 |
 | Disciplines | 68 |
 | Atlas topics | 1215 |
-| Topics that open a read | 353 (29%) |
-| Lessons | 318 (186 done to the bar) |
+| Topics that open a read | 354 (29%) |
+| Lessons | 319 (187 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
 | Written but below the bar | 136 |
-| Empty (no read) | 862 |
+| Empty (no read) | 861 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 4 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 2599 / 2599 |
+| Inline glossary links, resolved / total | 2612 / 2612 |
 
 ## By field
 
@@ -49,7 +49,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Advanced Physics & Theoretical Science | 25 | 25 (25) | 0 (0) | 0 | 0 | 1784 | 1750 | 25 | 25 | 0 |
 | Cognitive Science & Perception | 25 | 25 (25) | 0 (0) | 0 | 0 | 1323 | 1291 | 25 | 25 | 0 |
 | Weird Biology & Unusual Life Forms | 37 | 37 (37) | 0 (0) | 0 | 0 | 2132 | 1766 | 37 | 37 | 0 |
-| Ancient Engineering & Forgotten Technologies | 25 | 12 (12) | 0 (0) | 0 | 13 | 1354 | 1204 | 12 | 12 | 0 |
+| Ancient Engineering & Forgotten Technologies | 25 | 13 (13) | 0 (0) | 0 | 12 | 1342 | 1202 | 13 | 13 | 0 |
 | Linguistic Mysteries & Unusual Languages | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Law, Crime & Forensic Science | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Oceanography & Deep-Sea Mysteries | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
@@ -134,8 +134,8 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Science / Biology | 43 | 11 (2) | 0 (0) | 9 | 32 | 896 | 739 | 11 | 3 | 0 |
 | Science / Space Science | 23 | 11 (5) | 0 (0) | 6 | 12 | 1606 | 1277 | 11 | 11 | 0 |
 | Science / Computer Science | 19 | 1 (0) | 11 (8) | 4 | 7 | 446 | 389 | 12 | 9 | 0 |
-| Ancient Engineering & Forgotten Technologies / Ancient Engineering | 25 | 12 (12) | 0 (0) | 0 | 13 | 1354 | 1204 | 12 | 12 | 0 |
 | Kashmiri Culture, Religion & History / Kashmir Studies | 12 | 12 (12) | 0 (0) | 0 | 0 | 1778 | 1756 | 12 | 12 | 0 |
+| Ancient Engineering & Forgotten Technologies / Ancient Engineering | 25 | 13 (13) | 0 (0) | 0 | 12 | 1342 | 1202 | 13 | 13 | 0 |
 | Philosophy / Branches | 37 | 14 (0) | 10 (9) | 15 | 13 | 786 | 479 | 24 | 15 | 0 |
 | Advanced Physics & Theoretical Science / Theoretical Physics | 25 | 25 (25) | 0 (0) | 0 | 0 | 1784 | 1750 | 25 | 25 | 0 |
 | Cognitive Science & Perception / Cognitive Science | 25 | 25 (25) | 0 (0) | 0 | 0 | 1323 | 1291 | 25 | 25 | 0 |
@@ -145,7 +145,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 353 rows.
+Every topic that opens a read, with its measured length. 354 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -174,6 +174,7 @@ Every topic that opens a read, with its measured length. 353 rows.
 | Advanced Physics & Theoretical Science / Theoretical Physics | The Unruh Effect | lesson | 1980 | 9 | 3 | 10 | 4 | done |
 | Advanced Physics & Theoretical Science / Theoretical Physics | The Wheeler-DeWitt Equation | lesson | 1750 | 8 | 3 | 8 | 5 | done |
 | Advanced Physics & Theoretical Science / Theoretical Physics | Vacuum Energy | lesson | 1587 | 7 | 3 | 15 | 2 | done |
+| Ancient Engineering & Forgotten Technologies / Ancient Engineering | Ancient Earthquake-Resistant Architecture | lesson | 1201 | 7 | 3 | 13 | 0 | done |
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | Ancient Greek Automata | lesson | 1564 | 9 | 3 | 8 | 2 | done |
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | Ancient Water Clocks | lesson | 1200 | 7 | 3 | 8 | 1 | done |
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | Inca Stone Masonry | lesson | 1200 | 7 | 3 | 10 | 0 | done |

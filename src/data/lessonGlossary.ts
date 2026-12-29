@@ -8384,6 +8384,31 @@ const TERMS: LessonGlossaryEntry[] = [
       'An element that in steel determines hardness. Carbon content ranges from low to high.',
   },
   {
+    term: 'building',
+    definition:
+      'A structure with walls and a roof, used for shelter or other purposes.',
+  },
+  {
+    term: 'flexible',
+    definition:
+      'Able to bend without breaking. Flexible structures absorb energy and resist damage.',
+  },
+  {
+    term: 'column',
+    definition:
+      'A vertical structural element that supports weight. Columns can be made of stone, wood or concrete.',
+  },
+  {
+    term: 'roof',
+    definition:
+      'The top covering of a building, protecting it from weather.',
+  },
+  {
+    term: 'wood',
+    definition:
+      'A hard material from trees, used for building and tools. Wood is flexible and light.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
