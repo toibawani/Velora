@@ -211,3 +211,9 @@ Status: Not started.
 - Added glossary term: large language model.
 - Added deep-dive lesson: Large Language Models (deep-dives/large-language-model) with 3 sections.
 - Lesson is in baseline; needs expansion to meet 1,200-word bar.
+
+## Content batch (2026-12-29) continued 4
+
+- Added glossary term: reinforcement learning.
+- Added deep-dive lesson: Reinforcement Learning (deep-dives/reinforcement-learning) with 3 sections.
+- Lesson is in baseline; needs expansion to meet 1,200-word bar.
