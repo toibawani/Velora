@@ -4,6 +4,8 @@
  * The first one is antibiotics: a discovery that changed the length of a human
  * life and a resistance problem that is now the price of using it.
  */
+import { MEDICINE_EPIDEMIOLOGY } from './lessonEpidemiology';
+
 export const MEDICINE_CURRICULUM = {
   title: 'Medicine',
   modules: [
@@ -87,6 +89,14 @@ export const MEDICINE_CURRICULUM = {
           ],
         },
       ],
+    },
+    {
+      id: 'public-health',
+      title: 'Public Health',
+      intro: 'Health at the scale of a population.',
+      topics: [
+        MEDICINE_EPIDEMIOLOGY.topics[0]
+      ]
     },
   ],
 };

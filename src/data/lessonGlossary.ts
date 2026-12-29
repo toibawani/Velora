@@ -8033,6 +8033,11 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The science of collecting, analyzing, interpreting, and presenting data. Statistics provides the tools for understanding uncertainty, testing hypotheses, and making inferences from samples to populations.',
   },
+  {
+    term: 'epidemiology',
+    definition:
+      'The study of how diseases spread and can be controlled in populations. Epidemiology tracks disease patterns, identifies risk factors, and evaluates interventions to improve public health.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
