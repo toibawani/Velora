@@ -111,7 +111,7 @@ All browser checks used the fixture build unless stated.
 | `npm run test:naming` | PASS `[fixture]` |
 | `npm run test:popover` | PASS — all popover checks passed `[fixture]` |
 | `npm run db:all` (from PR #78 earlier, unchanged) | PASS — 104 RLS + 24 delete checks |
-| Full Jest suite (from PR #78 earlier) | PASS — 156 suites, 1508 tests before this stage; this stage's focused suites rerun above |
+| Full Jest suite | PASS — 157 suites, 1519 tests |
 | Live staging sign-up → reset → delete with a real inbox | BLOCKED — owner steps pending |
 
 ## Stage 2 — Velora Minds
