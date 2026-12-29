@@ -103,6 +103,7 @@ import { DEEP_ML_A } from './lessonGradientDescent';
 import { DEEP_ML_B } from './lessonBackpropagation';
 import { DEEP_ML_C } from './lessonTransformers';
 import { DEEP_ML_D } from './lessonAttention';
+import { DEEP_ML_E } from './lessonLLM';
 
 export const DEEP_DIVES_CURRICULUM = {
   name: 'Deep Dives',
@@ -211,5 +212,6 @@ export const DEEP_DIVES_CURRICULUM = {
     DEEP_ML_B,
     DEEP_ML_C,
     DEEP_ML_D,
+    DEEP_ML_E,
   ],
 };

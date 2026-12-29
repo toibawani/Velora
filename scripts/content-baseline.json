@@ -135,6 +135,7 @@
     "deep-dives/gradient-descent",
     "deep-dives/backpropagation",
     "deep-dives/transformers",
-    "deep-dives/attention"
+    "deep-dives/attention",
+    "deep-dives/large-language-model"
   ]
 }

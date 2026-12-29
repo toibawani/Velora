@@ -7943,6 +7943,11 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A mechanism that lets a model focus on the most relevant parts of its input when making a prediction. In transformers, attention computes a weighted sum of all input positions, with the weights determined by how relevant each position is to the current one.',
   },
+  {
+    term: 'large language model',
+    definition:
+      'A type of artificial intelligence model trained on vast amounts of text data. Large language models can generate text, answer questions, write code, and perform many other language tasks. They are typically based on the transformer architecture.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
