@@ -17,17 +17,17 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 36 |
 | Disciplines | 68 |
 | Atlas topics | 1215 |
-| Topics that open a read | 804 (66%) |
-| Lessons | 766 (634 done to the bar) |
+| Topics that open a read | 809 (67%) |
+| Lessons | 771 (639 done to the bar) |
 | Concept entries | 38 (34 done to the bar) |
 | Written but below the bar | 136 |
-| Empty (no read) | 411 |
+| Empty (no read) | 406 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 4 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 9 |
-| Inline glossary links, resolved / total | 12954 / 12954 |
+| Inline glossary links, resolved / total | 13023 / 13023 |
 
 ## By field
 
@@ -42,7 +42,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Mathematics | 15 | 3 (2) | 0 (0) | 1 | 12 | 1621 | 1632 | 3 | 3 | 0 |
 | Psychology | 14 | 1 (0) | 0 (0) | 1 | 13 | 1364 | 1364 | 1 | 1 | 0 |
 | Economics | 14 | 2 (2) | 0 (0) | 0 | 12 | 3007 | 3706 | 2 | 2 | 0 |
-| Medicine | 9 | 4 (2) | 0 (0) | 2 | 5 | 1073 | 1229 | 4 | 4 | 0 |
+| Medicine | 9 | 9 (7) | 0 (0) | 2 | 0 | 1186 | 1258 | 9 | 9 | 0 |
 | Law | 10 | 10 (10) | 0 (0) | 0 | 0 | 2321 | 2277 | 10 | 10 | 0 |
 | Religion | 10 | 10 (10) | 0 (0) | 0 | 0 | 2094 | 2160 | 10 | 10 | 0 |
 | Sociology | 10 | 10 (10) | 0 (0) | 0 | 0 | 1852 | 1841 | 10 | 10 | 0 |
@@ -93,7 +93,6 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Psychology / Cognitive Psychology | 7 | 1 (0) | 0 (0) | 1 | 6 | 1364 | 1364 | 1 | 1 | 0 |
 | Economics / Macroeconomics | 7 | 1 (1) | 0 (0) | 0 | 6 | 3706 | 3706 | 1 | 1 | 0 |
 | Economics / Microeconomics | 7 | 1 (1) | 0 (0) | 0 | 6 | 2308 | 2308 | 1 | 1 | 0 |
-| Medicine / Medical Sciences | 6 | 1 (0) | 0 (0) | 1 | 5 | 1398 | 1398 | 1 | 1 | 0 |
 | History / Indian History | 16 | 2 (0) | 0 (0) | 2 | 14 | 1695 | 2127 | 2 | 2 | 0 |
 | Political Science / Indian Politics | 16 | 2 (2) | 0 (0) | 0 | 14 | 2960 | 3451 | 2 | 2 | 0 |
 | Political Science / International Relations | 13 | 2 (1) | 0 (0) | 1 | 11 | 1428 | 1983 | 2 | 2 | 0 |
@@ -106,6 +105,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | History / Modern History | 12 | 0 (0) | 4 (4) | 0 | 8 | 285 | 276 | 4 | 4 | 0 |
 | Science / Earth & Environmental Science | 16 | 5 (0) | 0 (0) | 5 | 11 | 905 | 778 | 5 | 5 | 0 |
 | Literature / Literary Forms | 22 | 6 (1) | 0 (0) | 5 | 16 | 963 | 854 | 6 | 6 | 0 |
+| Medicine / Medical Sciences | 6 | 6 (5) | 0 (0) | 1 | 0 | 1296 | 1284 | 6 | 6 | 0 |
 | History / Ancient History | 11 | 4 (0) | 3 (3) | 4 | 4 | 1224 | 1761 | 7 | 7 | 0 |
 | History / Early Modern History | 7 | 2 (0) | 5 (5) | 2 | 0 | 569 | 302 | 7 | 7 | 0 |
 | Political Science / Political Theory | 19 | 7 (4) | 0 (0) | 3 | 12 | 1394 | 1576 | 7 | 7 | 0 |
@@ -145,7 +145,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 804 rows.
+Every topic that opens a read, with its measured length. 809 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -531,9 +531,14 @@ Every topic that opens a read, with its measured length. 804 rows.
 | Media, Information & Digital Culture / Media Studies | The Psychology of Online Outrage | lesson | 4581 | 9 | 2 | 24 | 0 | done |
 | Media, Information & Digital Culture / Media Studies | The Sociology of Internet Fame | lesson | 4581 | 9 | 2 | 24 | 0 | done |
 | Medicine / Medical Sciences | Antibiotics | lesson | 1398 | 9 | 3 | 4 | 2 | thin |
+| Medicine / Medical Sciences | Cancer | lesson | 1284 | 9 | 3 | 14 | 0 | done |
 | Medicine / Public Health | Clinical Trials | lesson | 1229 | 7 | 3 | 14 | 1 | done |
 | Medicine / Public Health | Epidemiology | lesson | 458 | 6 | 2 | 1 | 0 | thin |
+| Medicine / Medical Sciences | Immunity | lesson | 1258 | 9 | 2 | 13 | 1 | done |
+| Medicine / Medical Sciences | Pandemics | lesson | 1301 | 9 | 3 | 14 | 0 | done |
 | Medicine / Public Health | Screening | lesson | 1207 | 7 | 2 | 8 | 1 | done |
+| Medicine / Medical Sciences | The Heart | lesson | 1254 | 9 | 3 | 15 | 0 | done |
+| Medicine / Medical Sciences | Vaccines | lesson | 1283 | 8 | 3 | 13 | 0 | done |
 | Obscure & Fascinating Research Fields / Interdisciplinary Research | Astrobiology - The Study of Life Beyond Earth | lesson | 4614 | 9 | 2 | 24 | 0 | done |
 | Obscure & Fascinating Research Fields / Interdisciplinary Research | Biosemiotics - Signs and Communication in Living Systems | lesson | 4614 | 9 | 2 | 24 | 0 | done |
 | Obscure & Fascinating Research Fields / Interdisciplinary Research | Chronobiology - The Study of Biological Time | lesson | 4603 | 9 | 2 | 24 | 0 | done |

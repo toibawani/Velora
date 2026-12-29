@@ -7,6 +7,7 @@
 import { MEDICINE_EPIDEMIOLOGY } from './lessonEpidemiology';
 import { MEDICINE_CLINICAL_TRIALS } from './lessonClinicalTrials';
 import { MEDICINE_SCREENING } from './lessonScreening';
+import { MEDICINE_GENUINE } from './lessonMedicineGenuine';
 
 export const MEDICINE_CURRICULUM = {
   title: 'Medicine',
@@ -101,6 +102,12 @@ export const MEDICINE_CURRICULUM = {
         MEDICINE_CLINICAL_TRIALS.topics[0],
         MEDICINE_SCREENING.topics[0],
       ]
+    },
+    {
+      id: 'core-topics',
+      title: 'Core Topics',
+      intro: 'Vaccines, pandemics, immunity, cancer and the heart.',
+      topics: MEDICINE_GENUINE.topics,
     },
   ],
 };
