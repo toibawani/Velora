@@ -7993,6 +7993,11 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The process of assessing the performance of a machine learning model using metrics like accuracy, precision, recall, and F1 score. Model evaluation helps determine if a model is ready for deployment.',
   },
+  {
+    term: 'capstone project',
+    definition:
+      'A final project that demonstrates mastery of a subject by applying knowledge and skills to a real-world problem. Capstone projects integrate learning from multiple courses or modules.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
