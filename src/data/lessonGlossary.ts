@@ -8464,6 +8464,41 @@ const TERMS: LessonGlossaryEntry[] = [
       'The angle of a surface relative to horizontal. A gentle slope allows water to flow slowly.',
   },
   {
+    term: 'paper',
+    definition:
+      'A thin material made from plant fibres, used for writing. Paper was invented in China.',
+  },
+  {
+    term: 'fibre',
+    definition:
+      'A thin thread-like structure. Plant fibres are the building blocks of paper.',
+  },
+  {
+    term: 'papyrus',
+    definition:
+      'An early writing material made from strips of the papyrus plant. Used in ancient Egypt.',
+  },
+  {
+    term: 'parchment',
+    definition:
+      'A writing material made from animal skin. Parchment was used before paper.',
+  },
+  {
+    term: 'slurry',
+    definition:
+      'A thin mixture of fibres and water. Slurry is the starting point for paper making.',
+  },
+  {
+    term: 'screen',
+    definition:
+      'A mesh used to drain water from slurry. The screen leaves a layer of fibres.',
+  },
+  {
+    term: 'press',
+    definition:
+      'A device that applies pressure. Pressing removes water from wet paper.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
