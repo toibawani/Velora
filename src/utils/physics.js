@@ -76,6 +76,34 @@ export const escapeSpeed = (mu, r) => {
 };
 
 /**
+ * Double-slit fringe spacing on a screen: y = λL / d.
+ *
+ * The simulation draws in pixels, so the caller passes the screen distance in
+ * the same units (300 px on the simulation canvas). This is the small-angle
+ * approximation, valid when d is much smaller than L, which the simulation
+ * labels on the page.
+ */
+export const fringeSpacing = (wavelength, slitSeparation, screenDistance = 300) => {
+  if (!Number.isFinite(wavelength) || !Number.isFinite(slitSeparation) || slitSeparation <= 0) {
+    return 0;
+  }
+  return (wavelength * screenDistance) / slitSeparation;
+};
+
+/**
+ * Relative intensity of two coherent waves at a point with path difference
+ * Δr: I / I_max = cos²(π Δr / λ). Zero at half a wavelength, one at a
+ * whole-wavelength maximum.
+ */
+export const interferenceIntensity = (pathDifference, wavelength) => {
+  if (!Number.isFinite(pathDifference) || !Number.isFinite(wavelength) || wavelength <= 0) {
+    return 0;
+  }
+  const phase = (Math.PI * pathDifference) / wavelength;
+  return Math.cos(phase) * Math.cos(phase);
+};
+
+/**
  * Orbit classification. A satellite is captured below escape velocity, in a
  * near-circular orbit close to circular speed, and lost above escape.
  */
