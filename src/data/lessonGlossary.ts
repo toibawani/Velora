@@ -8714,6 +8714,36 @@ const TERMS: LessonGlossaryEntry[] = [
       'A thick cord made of fibres. Rope is used for sewing and rigging.',
   },
   {
+    term: 'geometry',
+    definition:
+      'The branch of mathematics dealing with shapes and spatial relationships. Geometry is used in architecture.',
+  },
+  {
+    term: 'mandala',
+    definition:
+      'A sacred diagram in Hindu and Buddhist tradition. The mandala represents the cosmos.',
+  },
+  {
+    term: 'gnomon',
+    definition:
+      'A vertical stick used to tell time by its shadow. The gnomon is an early astronomical instrument.',
+  },
+  {
+    term: 'cubit',
+    definition:
+      'An ancient unit of length based on the forearm. The cubit is about 45 centimetres.',
+  },
+  {
+    term: 'ratio',
+    definition:
+      'The relationship between two quantities. Ratios are used to create harmonious proportions.',
+  },
+  {
+    term: 'fractal',
+    definition:
+      'A pattern that repeats at different scales. Fractals create a sense of infinity.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
