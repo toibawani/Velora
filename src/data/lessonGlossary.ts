@@ -8439,6 +8439,31 @@ const TERMS: LessonGlossaryEntry[] = [
       'A space surrounded by a wall or fence. Enclosures can be ritual or practical.',
   },
   {
+    term: 'qanat',
+    definition:
+      'An underground channel that carries water from an aquifer to a surface outlet. Qanats were invented in Persia.',
+  },
+  {
+    term: 'aquifer',
+    definition:
+      'An underground layer of water-bearing rock. Aquifers supply water to wells and qanats.',
+  },
+  {
+    term: 'tunnel',
+    definition:
+      'An underground passage. Tunnels can carry water, trains or people.',
+  },
+  {
+    term: 'outlet',
+    definition:
+      'The point where water emerges from a pipe or channel to the surface.',
+  },
+  {
+    term: 'slope',
+    definition:
+      'The angle of a surface relative to horizontal. A gentle slope allows water to flow slowly.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
