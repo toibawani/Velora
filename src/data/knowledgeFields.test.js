@@ -1,8 +1,8 @@
 import { KNOWLEDGE_FIELDS, KNOWLEDGE_STATS, findKnowledgeTopic } from './knowledgeFields';
 
 describe('VELORA knowledge atlas', () => {
-  test('publishes the six requested major fields in editorial order', () => {
-    expect(KNOWLEDGE_FIELDS.map((field) => field.label)).toEqual([
+  test('publishes the original fields first and includes the later deep-dive fields', () => {
+    expect(KNOWLEDGE_FIELDS.slice(0, 10).map((field) => field.label)).toEqual([
       'Science',
       'Philosophy',
       'History',
@@ -14,7 +14,9 @@ describe('VELORA knowledge atlas', () => {
       'Economics',
       'Medicine',
     ]);
-    expect(KNOWLEDGE_STATS).toEqual({ fields: 10, disciplines: 42, topics: 624 });
+    expect(KNOWLEDGE_FIELDS.map((field) => field.label)).toContain('Weird Biology & Unusual Life Forms');
+    expect(KNOWLEDGE_FIELDS).toHaveLength(36);
+    expect(KNOWLEDGE_STATS).toEqual({ fields: 36, disciplines: 68, topics: 1215 });
   });
 
   test('keeps every field, discipline, and module addressable', () => {

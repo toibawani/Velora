@@ -277,6 +277,11 @@ const FIELD_SUBJECT: Record<string, string> = {
   psychology: 'psychology',
   economics: 'economics',
   medicine: 'medicine',
+  // Single-discipline fields. These also map by discipline id, but the field
+  // map keeps a field-only lookup from falling through to 'unmapped-field'.
+  law: 'law',
+  religion: 'religion',
+  sociology: 'sociology',
   'advanced-physics': 'deep-dives',
   'cognitive-science': 'deep-dives',
   'weird-biology': 'deep-dives',

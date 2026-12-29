@@ -7873,13 +7873,66 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A shallow, oval depression on the Atlantic coastal plain of the United States. The wet rims of Carolina bays are the native habitat of the Venus flytrap.',
   },
+  {
+    term: 'subsocial',
+    definition:
+      'Describing animals whose parents care for their young but whose offspring do not help rear later broods. Subsocial families are the ancestors from which eusociality evolved.',
+  },
+  {
+    term: 'monogamy',
+    definition:
+      'A mating system in which a female mates with one male and a male with one female. Lifetime monogamy is proposed as a precondition for the origin of permanent sterile castes.',
+  },
+  {
+    term: 'facultative eusociality',
+    definition:
+      'A social system in which individuals or populations can be eusocial or solitary, depending on ecology and season. Many sweat bees are facultatively eusocial.',
+  },
+  {
+    term: 'worker policing',
+    definition:
+      'Conflict control in which workers stop other workers from reproducing, for example by eating worker-laid eggs. It is common in bees, wasps and ants.',
+  },
+  {
+    term: 'major transition',
+    definition:
+      'A change in how life is organised, such as the origin of cells, multicellularity or eusocial societies. Eusocial insects are a standard example.',
+  },
+  {
+    term: 'gall',
+    definition:
+      'A swelling of plant tissue caused by an insect, mite or other organism. Gall thrips and some social aphids live and feed inside galls they induce.',
+  },
+  {
+    term: 'thrips',
+    definition:
+      'Small insects of the order Thysanoptera. Some Australian gall-forming thrips are eusocial, with soldiers that defend the gall.',
+  },
+  {
+    term: 'termite',
+    definition:
+      'A social cockroach, not an ant. Termites are diploid insects with workers of both sexes and soldier castes, and they evolved eusociality about 150 million years ago.',
+  },
+  {
+    term: 'social aphid',
+    definition:
+      'An aphid that lives in colonies with specialised soldier nymphs. Some social aphids live in galls and have clonal colonies, while others mix clones.',
+  },
+  {
+    term: 'superorganism',
+    definition:
+      'A colony whose members cooperate so closely that the colony behaves like a single organism. The word is a useful description when workers share interests, not a literal claim.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
 export const LESSON_GLOSSARY: Record<string, LessonGlossaryEntry> = TERMS.reduce(
   (all, entry) => {
-    if (all[entry.term]) throw new Error(`lesson glossary: "${entry.term}" is defined twice`);
-    return { ...all, [entry.term]: entry };
+    // lookupTerm lower-cases its key, so store the lower-case key too; 44 terms
+    // in this file are proper nouns or sentence-initial capitals.
+    const key = entry.term.trim().toLowerCase();
+    if (all[entry.term] || all[key]) throw new Error(`lesson glossary: "${entry.term}" is defined twice`);
+    return { ...all, [entry.term]: entry, [key]: entry };
   },
   {} as Record<string, LessonGlossaryEntry>
 );

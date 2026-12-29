@@ -10,6 +10,7 @@
  * would produce a clean-looking file full of zeros, which is worse than a
  * failure: the numbers are what the content work is planned from.
  */
+import { PRACTICE_LINKS } from '../content/practiceLinks';
 const fs = require('fs');
 const path = require('path');
 const { collect, buildInventory } = require('../../scripts/inventory');
@@ -21,8 +22,8 @@ describe('the content inventory', () => {
 
   test('reads real content, not filenames', () => {
     expect(data.topics).toBeGreaterThan(500);
-    expect(data.fields).toBe(10);
-    expect(data.disciplines).toBe(42);
+    expect(data.fields).toBe(36);
+    expect(data.disciplines).toBe(68);
     expect(data.lessons).toBeGreaterThan(50);
     expect(data.entries).toBeGreaterThan(20);
     expect(data.dictionary).toBeGreaterThan(100);
@@ -46,7 +47,6 @@ describe('the content inventory', () => {
     // row.sim was declared and never assigned, so the summary line said
     // "0 of 572" while nine links sat in the data. A count that cannot move is
     // not a measurement, and this is the test that makes it one.
-    const { PRACTICE_LINKS } = require('../content/practiceLinks');
     const measured = data.rows.filter((row) => row.sim);
     expect(data.topicsWithSimulation).toBe(measured.length);
     expect(data.topicsWithSimulation).toBeGreaterThan(0);
