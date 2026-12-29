@@ -7923,6 +7923,16 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A colony whose members cooperate so closely that the colony behaves like a single organism. The word is a useful description when workers share interests, not a literal claim.',
   },
+  {
+    term: 'force',
+    definition:
+      'An interaction between two things that can change their motion. A force has a size and a direction, and it is never a property a body carries alone.',
+  },
+  {
+    term: 'newton',
+    definition:
+      'The unit of force. One newton is the force needed to give a one kilogram mass an acceleration of one metre per second squared.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
