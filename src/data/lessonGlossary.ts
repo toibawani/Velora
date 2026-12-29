@@ -8499,6 +8499,46 @@ const TERMS: LessonGlossaryEntry[] = [
       'A device that applies pressure. Pressing removes water from wet paper.',
   },
   {
+    term: 'zero',
+    definition:
+      'A number representing the absence of quantity. Zero is also a placeholder in the decimal system.',
+  },
+  {
+    term: 'number',
+    definition:
+      'A mathematical object used for counting and measuring. Numbers can be whole, fractional or negative.',
+  },
+  {
+    term: 'placeholder',
+    definition:
+      'A symbol that holds a position in a number. Zero serves as a placeholder in the decimal system.',
+  },
+  {
+    term: 'decimal',
+    definition:
+      'A number system based on ten. The decimal system uses ten digits, including zero.',
+  },
+  {
+    term: 'arithmetic',
+    definition:
+      'The branch of mathematics dealing with addition, subtraction, multiplication and division.',
+  },
+  {
+    term: 'algebra',
+    definition:
+      'A branch of mathematics using symbols to represent numbers. Algebra relies on zero and negative numbers.',
+  },
+  {
+    term: 'calculus',
+    definition:
+      'A branch of mathematics dealing with rates of change and accumulation. Calculus relies on zero.',
+  },
+  {
+    term: 'infinity',
+    definition:
+      'A concept representing something without limit. Infinity is not a number in the usual sense.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
