@@ -7988,6 +7988,11 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The study of moral principles and values that should guide the development and use of artificial intelligence. AI ethics addresses issues like bias, fairness, transparency, and accountability.',
   },
+  {
+    term: 'model evaluation',
+    definition:
+      'The process of assessing the performance of a machine learning model using metrics like accuracy, precision, recall, and F1 score. Model evaluation helps determine if a model is ready for deployment.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
