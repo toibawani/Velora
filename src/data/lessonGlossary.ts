@@ -8819,6 +8819,36 @@ const TERMS: LessonGlossaryEntry[] = [
       'A vibration that travels through a medium. Sound is the basis of speech.',
   },
   {
+    term: 'cognate',
+    definition:
+      'A word that shares a common origin with a word in another language. Cognates reveal language relationships.',
+  },
+  {
+    term: 'isolation',
+    definition:
+      'The state of being separated from others. Isolation can preserve languages and cultures.',
+  },
+  {
+    term: 'population',
+    definition:
+      'The number of individuals in a group. Population size affects language vitality.',
+  },
+  {
+    term: 'contact',
+    definition:
+      'Interaction between different groups. Contact can change languages and cultures.',
+  },
+  {
+    term: 'ethics',
+    definition:
+      'The study of right and wrong. Ethics guides decisions about contact with uncontacted peoples.',
+  },
+  {
+    term: 'classification',
+    definition:
+      'The process of grouping things by similarity. Linguistic classification groups languages into families.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
