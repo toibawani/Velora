@@ -7998,6 +7998,36 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A final project that demonstrates mastery of a subject by applying knowledge and skills to a real-world problem. Capstone projects integrate learning from multiple courses or modules.',
   },
+  {
+    term: 'learning rate',
+    definition:
+      'A hyperparameter that controls the step size in gradient descent. A large learning rate can cause the training to overshoot the minimum, while a small learning rate makes training very slow. Learning rates are often decreased over time using a scheduler.',
+  },
+  {
+    term: 'gradient',
+    definition:
+      'A vector of partial derivatives that points in the direction of steepest increase of a function. In machine learning, the gradient tells the model which way to adjust its parameters to reduce error.',
+  },
+  {
+    term: 'loss',
+    definition:
+      'A measure of how wrong a model predictions are. The loss function quantifies the error between predicted and actual values. Minimizing the loss is the goal of training.',
+  },
+  {
+    term: 'parameter',
+    definition:
+      'A value that the model learns during training. Parameters include weights and biases in neural networks. The goal of training is to find the best parameter values.',
+  },
+  {
+    term: 'convex',
+    definition:
+      'A property of a function where the line segment between any two points on the graph lies above or on the graph. Convex functions have a single global minimum, making optimization easier.',
+  },
+  {
+    term: 'overfitting',
+    definition:
+      'When a model learns the training data too well, including its noise, and fails to generalize to new data. Overfitting is a common problem in machine learning.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
