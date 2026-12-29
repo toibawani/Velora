@@ -1,3 +1,4 @@
+import { PHYSICS_REMAINING } from './lessonPhysicsRemaining';
 import { EARTH_SCIENCE_CURRICULUM } from './earthScienceCurriculum';
 import { SPACE_SCIENCE_CURRICULUM } from './spaceScienceCurriculum';
 import { COMPUTER_SCIENCE_CURRICULUM } from './computerScienceCurriculum';
@@ -1188,3 +1189,5 @@ PHYSICS_CURRICULUM.modules.push(LESSON_DARKENERGY);
 PHYSICS_CURRICULUM.modules.push(LESSON_EXPANSIONOFUNIVERSE);
 PHYSICS_CURRICULUM.modules.push(LESSON_STELLARPHYSICS);
 PHYSICS_CURRICULUM.modules.push(LESSON_MULTIVERSETHEORIES);
+
+PHYSICS_CURRICULUM.modules.push(PHYSICS_REMAINING);

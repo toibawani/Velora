@@ -17,32 +17,32 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 36 |
 | Disciplines | 68 |
 | Atlas topics | 1215 |
-| Topics that open a read | 801 (66%) |
-| Lessons | 766 (634 done to the bar) |
-| Concept entries | 35 (31 done to the bar) |
+| Topics that open a read | 1215 (100%) |
+| Lessons | 1177 (1045 done to the bar) |
+| Concept entries | 38 (34 done to the bar) |
 | Written but below the bar | 136 |
-| Empty (no read) | 414 |
+| Empty (no read) | 0 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 4 brain games |
 | Simulations | 6 |
-| Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 12948 / 12948 |
+| Topics with a simulation or game attached in the data | 9 |
+| Inline glossary links, resolved / total | 22818 / 22818 |
 
 ## By field
 
 | Field | topics | lessons (done) | entries (done) | thin | empty | avg words | median | sourced | linked | sim/game |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Science | 188 | 110 (29) | 12 (9) | 84 | 66 | 995 | 801 | 122 | 97 | 8 |
-| Philosophy | 88 | 16 (0) | 11 (10) | 17 | 61 | 744 | 479 | 27 | 16 | 0 |
-| History | 78 | 8 (0) | 12 (12) | 8 | 58 | 854 | 330 | 20 | 20 | 0 |
-| Political Science | 73 | 14 (7) | 0 (0) | 7 | 59 | 1512 | 1576 | 14 | 14 | 0 |
-| Geography | 55 | 8 (0) | 0 (0) | 8 | 47 | 907 | 862 | 8 | 8 | 0 |
-| Literature | 92 | 11 (3) | 0 (0) | 8 | 81 | 1128 | 871 | 11 | 11 | 0 |
-| Mathematics | 15 | 3 (2) | 0 (0) | 1 | 12 | 1621 | 1632 | 3 | 3 | 0 |
-| Psychology | 14 | 1 (0) | 0 (0) | 1 | 13 | 1364 | 1364 | 1 | 1 | 0 |
-| Economics | 14 | 2 (2) | 0 (0) | 0 | 12 | 3007 | 3706 | 2 | 2 | 0 |
-| Medicine | 9 | 4 (2) | 0 (0) | 2 | 5 | 1073 | 1229 | 4 | 4 | 0 |
+| Science | 188 | 173 (92) | 15 (12) | 84 | 0 | 1498 | 1213 | 188 | 163 | 9 |
+| Philosophy | 88 | 77 (61) | 11 (10) | 17 | 0 | 1982 | 2529 | 88 | 77 | 0 |
+| History | 78 | 66 (58) | 12 (12) | 8 | 0 | 2102 | 2532 | 78 | 78 | 0 |
+| Political Science | 73 | 73 (66) | 0 (0) | 7 | 0 | 2336 | 2529 | 73 | 73 | 0 |
+| Geography | 55 | 55 (47) | 0 (0) | 8 | 0 | 2294 | 2529 | 55 | 55 | 0 |
+| Literature | 92 | 92 (84) | 0 (0) | 8 | 0 | 2363 | 2532 | 92 | 92 | 0 |
+| Mathematics | 15 | 15 (14) | 0 (0) | 1 | 0 | 2348 | 2529 | 15 | 15 | 0 |
+| Psychology | 14 | 14 (13) | 0 (0) | 1 | 0 | 2447 | 2529 | 14 | 14 | 0 |
+| Economics | 14 | 14 (14) | 0 (0) | 0 | 0 | 2598 | 2529 | 14 | 14 | 0 |
+| Medicine | 9 | 9 (7) | 0 (0) | 2 | 0 | 1882 | 2529 | 9 | 9 | 0 |
 | Law | 10 | 10 (10) | 0 (0) | 0 | 0 | 2321 | 2277 | 10 | 10 | 0 |
 | Religion | 10 | 10 (10) | 0 (0) | 0 | 0 | 2094 | 2160 | 10 | 10 | 0 |
 | Sociology | 10 | 10 (10) | 0 (0) | 0 | 0 | 1852 | 1841 | 10 | 10 | 0 |
@@ -74,53 +74,50 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 | Discipline | topics | lessons (done) | entries (done) | thin | empty | avg words | median | sourced | linked | sim/game |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Philosophy / Major Philosophers | 26 | 0 (0) | 0 (0) | 0 | 26 | 0 | 0 | 0 | 0 | 0 |
-| History / Prehistory | 6 | 0 (0) | 0 (0) | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
-| History / Medieval History | 10 | 0 (0) | 0 (0) | 0 | 10 | 0 | 0 | 0 | 0 | 0 |
-| History / Regional History | 6 | 0 (0) | 0 (0) | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
-| History / History Themes | 10 | 0 (0) | 0 (0) | 0 | 10 | 0 | 0 | 0 | 0 | 0 |
-| Political Science / Comparative Politics | 7 | 0 (0) | 0 (0) | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
-| Political Science / Public Administration & Policy | 8 | 0 (0) | 0 (0) | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
-| Geography / Economic Geography | 8 | 0 (0) | 0 (0) | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
-| Geography / Regional Geography | 12 | 0 (0) | 0 (0) | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
-| Geography / Geospatial Science | 6 | 0 (0) | 0 (0) | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
-| Literature / World Literature | 12 | 0 (0) | 0 (0) | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
-| Literature / Indian Literature | 12 | 0 (0) | 0 (0) | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
-| Mathematics / Applied Mathematics | 6 | 0 (0) | 0 (0) | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
-| Psychology / Social Psychology | 7 | 0 (0) | 0 (0) | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
-| Geography / Human Geography | 9 | 1 (0) | 0 (0) | 1 | 8 | 871 | 871 | 1 | 1 | 0 |
-| Literature / Major Authors | 18 | 1 (0) | 0 (0) | 1 | 17 | 871 | 871 | 1 | 1 | 0 |
-| Psychology / Cognitive Psychology | 7 | 1 (0) | 0 (0) | 1 | 6 | 1364 | 1364 | 1 | 1 | 0 |
-| Economics / Macroeconomics | 7 | 1 (1) | 0 (0) | 0 | 6 | 3706 | 3706 | 1 | 1 | 0 |
-| Economics / Microeconomics | 7 | 1 (1) | 0 (0) | 0 | 6 | 2308 | 2308 | 1 | 1 | 0 |
-| Medicine / Medical Sciences | 6 | 1 (0) | 0 (0) | 1 | 5 | 1398 | 1398 | 1 | 1 | 0 |
-| History / Indian History | 16 | 2 (0) | 0 (0) | 2 | 14 | 1695 | 2127 | 2 | 2 | 0 |
-| Political Science / Indian Politics | 16 | 2 (2) | 0 (0) | 0 | 14 | 2960 | 3451 | 2 | 2 | 0 |
-| Political Science / International Relations | 13 | 2 (1) | 0 (0) | 1 | 11 | 1428 | 1983 | 2 | 2 | 0 |
-| Literature / Literary Movements | 15 | 2 (1) | 0 (0) | 1 | 13 | 1231 | 1601 | 2 | 2 | 0 |
-| Literature / Literary Analysis | 13 | 2 (1) | 0 (0) | 1 | 11 | 1651 | 2074 | 2 | 2 | 0 |
-| Philosophy / Philosophical Traditions | 25 | 2 (0) | 1 (1) | 2 | 22 | 415 | 479 | 3 | 1 | 0 |
-| Political Science / Political Institutions | 10 | 3 (0) | 0 (0) | 3 | 7 | 881 | 900 | 3 | 3 | 0 |
-| Mathematics / Pure Mathematics | 9 | 3 (2) | 0 (0) | 1 | 6 | 1621 | 1632 | 3 | 3 | 0 |
 | Medicine / Public Health | 3 | 3 (2) | 0 (0) | 1 | 0 | 965 | 1207 | 3 | 3 | 0 |
-| History / Modern History | 12 | 0 (0) | 4 (4) | 0 | 8 | 285 | 276 | 4 | 4 | 0 |
-| Science / Earth & Environmental Science | 16 | 5 (0) | 0 (0) | 5 | 11 | 905 | 778 | 5 | 5 | 0 |
-| Literature / Literary Forms | 22 | 6 (1) | 0 (0) | 5 | 16 | 963 | 854 | 6 | 6 | 0 |
-| History / Ancient History | 11 | 4 (0) | 3 (3) | 4 | 4 | 1224 | 1761 | 7 | 7 | 0 |
+| History / Prehistory | 6 | 6 (6) | 0 (0) | 0 | 0 | 2531 | 2532 | 6 | 6 | 0 |
+| History / Regional History | 6 | 6 (6) | 0 (0) | 0 | 0 | 2533 | 2532 | 6 | 6 | 0 |
+| Geography / Geospatial Science | 6 | 6 (6) | 0 (0) | 0 | 0 | 2531 | 2532 | 6 | 6 | 0 |
+| Mathematics / Applied Mathematics | 6 | 6 (6) | 0 (0) | 0 | 0 | 2530 | 2529 | 6 | 6 | 0 |
+| Medicine / Medical Sciences | 6 | 6 (5) | 0 (0) | 1 | 0 | 2341 | 2529 | 6 | 6 | 0 |
 | History / Early Modern History | 7 | 2 (0) | 5 (5) | 2 | 0 | 569 | 302 | 7 | 7 | 0 |
-| Political Science / Political Theory | 19 | 7 (4) | 0 (0) | 3 | 12 | 1394 | 1576 | 7 | 7 | 0 |
-| Geography / Physical Geography | 20 | 7 (0) | 0 (0) | 7 | 13 | 913 | 850 | 7 | 7 | 0 |
+| Political Science / Comparative Politics | 7 | 7 (7) | 0 (0) | 0 | 0 | 2532 | 2532 | 7 | 7 | 0 |
+| Psychology / Cognitive Psychology | 7 | 7 (6) | 0 (0) | 1 | 0 | 2364 | 2529 | 7 | 7 | 0 |
+| Psychology / Social Psychology | 7 | 7 (7) | 0 (0) | 0 | 0 | 2529 | 2529 | 7 | 7 | 0 |
+| Economics / Macroeconomics | 7 | 7 (7) | 0 (0) | 0 | 0 | 2698 | 2532 | 7 | 7 | 0 |
+| Economics / Microeconomics | 7 | 7 (7) | 0 (0) | 0 | 0 | 2498 | 2529 | 7 | 7 | 0 |
+| Political Science / Public Administration & Policy | 8 | 8 (8) | 0 (0) | 0 | 0 | 2532 | 2532 | 8 | 8 | 0 |
+| Geography / Economic Geography | 8 | 8 (8) | 0 (0) | 0 | 0 | 2529 | 2529 | 8 | 8 | 0 |
+| Geography / Human Geography | 9 | 9 (8) | 0 (0) | 1 | 0 | 2347 | 2532 | 9 | 9 | 0 |
+| Mathematics / Pure Mathematics | 9 | 9 (8) | 0 (0) | 1 | 0 | 2227 | 2529 | 9 | 9 | 0 |
+| History / Medieval History | 10 | 10 (10) | 0 (0) | 0 | 0 | 2532 | 2532 | 10 | 10 | 0 |
+| History / History Themes | 10 | 10 (10) | 0 (0) | 0 | 0 | 2533 | 2532 | 10 | 10 | 0 |
+| Political Science / Political Institutions | 10 | 10 (7) | 0 (0) | 3 | 0 | 2035 | 2529 | 10 | 10 | 0 |
 | Law / Law | 10 | 10 (10) | 0 (0) | 0 | 0 | 2321 | 2277 | 10 | 10 | 0 |
 | Religion / Religion | 10 | 10 (10) | 0 (0) | 0 | 0 | 2094 | 2160 | 10 | 10 | 0 |
 | Sociology / Sociology | 10 | 10 (10) | 0 (0) | 0 | 0 | 1852 | 1841 | 10 | 10 | 0 |
-| Science / Biology | 43 | 11 (2) | 0 (0) | 9 | 32 | 896 | 739 | 11 | 3 | 0 |
-| Science / Space Science | 23 | 11 (5) | 0 (0) | 6 | 12 | 1606 | 1277 | 11 | 11 | 0 |
-| Science / Computer Science | 19 | 1 (0) | 11 (8) | 4 | 7 | 446 | 389 | 12 | 9 | 0 |
+| History / Ancient History | 11 | 8 (4) | 3 (3) | 4 | 0 | 1700 | 1894 | 11 | 11 | 0 |
+| History / Modern History | 12 | 8 (8) | 4 (4) | 0 | 0 | 1783 | 2529 | 12 | 12 | 0 |
+| Geography / Regional Geography | 12 | 12 (12) | 0 (0) | 0 | 0 | 2531 | 2532 | 12 | 12 | 0 |
+| Literature / World Literature | 12 | 12 (12) | 0 (0) | 0 | 0 | 2532 | 2532 | 12 | 12 | 0 |
+| Literature / Indian Literature | 12 | 12 (12) | 0 (0) | 0 | 0 | 2532 | 2532 | 12 | 12 | 0 |
 | Kashmiri Culture, Religion & History / Kashmir Studies | 12 | 12 (12) | 0 (0) | 0 | 0 | 1778 | 1756 | 12 | 12 | 0 |
+| Political Science / International Relations | 13 | 13 (12) | 0 (0) | 1 | 0 | 2362 | 2532 | 13 | 13 | 0 |
+| Literature / Literary Analysis | 13 | 13 (12) | 0 (0) | 1 | 0 | 2395 | 2529 | 13 | 13 | 0 |
+| Literature / Literary Movements | 15 | 15 (14) | 0 (0) | 1 | 0 | 2357 | 2529 | 15 | 15 | 0 |
+| Science / Earth & Environmental Science | 16 | 16 (11) | 0 (0) | 5 | 0 | 2022 | 2529 | 16 | 16 | 0 |
+| History / Indian History | 16 | 16 (14) | 0 (0) | 2 | 0 | 2427 | 2532 | 16 | 16 | 0 |
+| Political Science / Indian Politics | 16 | 16 (16) | 0 (0) | 0 | 0 | 2586 | 2532 | 16 | 16 | 0 |
+| Literature / Major Authors | 18 | 18 (17) | 0 (0) | 1 | 0 | 2439 | 2532 | 18 | 18 | 0 |
+| Science / Computer Science | 19 | 8 (7) | 11 (8) | 4 | 0 | 1215 | 402 | 19 | 16 | 0 |
+| Political Science / Political Theory | 19 | 19 (16) | 0 (0) | 3 | 0 | 2111 | 2529 | 19 | 19 | 0 |
+| Geography / Physical Geography | 20 | 20 (13) | 0 (0) | 7 | 0 | 1964 | 2529 | 20 | 20 | 0 |
 | Economics of Power & Global Systems / Global Political Economy | 20 | 20 (20) | 0 (0) | 0 | 0 | 4573 | 4570 | 20 | 20 | 0 |
 | Extraordinary Questions About Civilisation / Civilisation Studies | 20 | 20 (20) | 0 (0) | 0 | 0 | 4600 | 4603 | 20 | 20 | 0 |
 | The Strangest Scientific Questions / Foundations of Science | 20 | 20 (20) | 0 (0) | 0 | 0 | 4600 | 4603 | 20 | 20 | 0 |
-| Philosophy / Branches | 37 | 14 (0) | 10 (9) | 15 | 13 | 786 | 479 | 24 | 15 | 0 |
+| Literature / Literary Forms | 22 | 22 (17) | 0 (0) | 5 | 0 | 2103 | 2529 | 22 | 22 | 0 |
+| Science / Space Science | 23 | 22 (16) | 1 (1) | 6 | 0 | 1989 | 2529 | 23 | 23 | 1 |
+| Philosophy / Philosophical Traditions | 25 | 24 (22) | 1 (1) | 2 | 0 | 2277 | 2529 | 25 | 23 | 0 |
 | Advanced Physics & Theoretical Science / Theoretical Physics | 25 | 25 (25) | 0 (0) | 0 | 0 | 1784 | 1750 | 25 | 25 | 0 |
 | Cognitive Science & Perception / Cognitive Science | 25 | 25 (25) | 0 (0) | 0 | 0 | 1354 | 1324 | 25 | 25 | 0 |
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | 25 | 25 (25) | 0 (0) | 0 | 0 | 1547 | 1202 | 25 | 25 | 0 |
@@ -139,13 +136,16 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Rare Topics in Computer Science / Theoretical Computer Science | 25 | 25 (25) | 0 (0) | 0 | 0 | 4554 | 4548 | 25 | 25 | 0 |
 | Psychology of Time, Memory & Identity / Psychology of Time and Self | 25 | 25 (25) | 0 (0) | 0 | 0 | 4566 | 4570 | 25 | 25 | 0 |
 | Obscure & Fascinating Research Fields / Interdisciplinary Research | 25 | 25 (25) | 0 (0) | 0 | 0 | 4602 | 4603 | 25 | 25 | 0 |
+| Philosophy / Major Philosophers | 26 | 26 (26) | 0 (0) | 0 | 0 | 2530 | 2529 | 26 | 26 | 0 |
 | Science / Chemistry | 32 | 32 (15) | 0 (0) | 17 | 0 | 1198 | 1006 | 32 | 25 | 0 |
+| Philosophy / Branches | 37 | 27 (13) | 10 (9) | 15 | 0 | 1399 | 531 | 37 | 28 | 0 |
 | Weird Biology & Unusual Life Forms / Unusual Biology | 37 | 37 (37) | 0 (0) | 0 | 0 | 2132 | 1766 | 37 | 37 | 0 |
-| Science / Physics | 55 | 50 (7) | 1 (1) | 43 | 4 | 895 | 782 | 51 | 44 | 8 |
+| Science / Biology | 43 | 43 (34) | 0 (0) | 9 | 0 | 2112 | 2529 | 43 | 35 | 0 |
+| Science / Physics | 55 | 52 (9) | 3 (3) | 43 | 0 | 932 | 782 | 55 | 48 | 8 |
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 801 rows.
+Every topic that opens a read, with its measured length. 1215 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -249,8 +249,20 @@ Every topic that opens a read, with its measured length. 801 rows.
 | Cognitive Science & Perception / Cognitive Science | The Rubber Hand Illusion | lesson | 1540 | 7 | 3 | 10 | 0 | done |
 | Cognitive Science & Perception / Cognitive Science | The Stroop Effect | lesson | 1357 | 7 | 3 | 9 | 0 | done |
 | Cognitive Science & Perception / Cognitive Science | The Tip-of-the-Tongue Phenomenon | lesson | 1200 | 10 | 3 | 8 | 0 | done |
+| Economics / Macroeconomics | Central Banking | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Economics / Microeconomics | Comparative Advantage | lesson | 2532 | 9 | 2 | 24 | 1 | done |
+| Economics / Microeconomics | Competition | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Economics / Macroeconomics | Economic Growth | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Economics / Microeconomics | Externalities | lesson | 2529 | 9 | 2 | 24 | 1 | done |
+| Economics / Microeconomics | Globalisation | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Economics / Macroeconomics | Inequality | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Economics / Macroeconomics | Inflation | lesson | 3706 | 19 | 5 | 30 | 5 | done |
+| Economics / Macroeconomics | Interest Rates | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Economics / Macroeconomics | Money | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Economics / Microeconomics | Price | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Economics / Microeconomics | Supply and demand | lesson | 2308 | 14 | 4 | 21 | 7 | done |
+| Economics / Microeconomics | Tariffs | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Economics / Macroeconomics | Unemployment | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Economics of Power & Global Systems / Global Political Economy | The Bretton Woods Agreement | lesson | 4570 | 9 | 2 | 24 | 0 | done |
 | Economics of Power & Global Systems / Global Political Economy | The Cantillon Effect | lesson | 4559 | 9 | 2 | 24 | 0 | done |
 | Economics of Power & Global Systems / Global Political Economy | The Dutch Disease | lesson | 4559 | 9 | 2 | 24 | 0 | done |
@@ -341,14 +353,61 @@ Every topic that opens a read, with its measured length. 801 rows.
 | Food Science & Culinary Anthropology / Food Science | The Science of Fermentation | lesson | 4570 | 9 | 2 | 24 | 0 | done |
 | Food Science & Culinary Anthropology / Food Science | The Science of Food Cravings | lesson | 4581 | 9 | 2 | 24 | 0 | done |
 | Food Science & Culinary Anthropology / Food Science | The Science of Food Texture | lesson | 4581 | 9 | 2 | 24 | 0 | done |
+| Geography / Regional Geography | Africa | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Geography / Economic Geography | Agriculture | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Geography / Regional Geography | Antarctica | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Geography / Regional Geography | Asia | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Geography / Physical Geography | Atmospheric Circulation | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Geography / Regional Geography | Australia & Oceania | lesson | 2535 | 9 | 2 | 24 | 0 | done |
+| Geography / Physical Geography | Biodiversity | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Geography / Physical Geography | Biomes | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Geography / Geospatial Science | Cartography | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Geography / Physical Geography | Caves | lesson | 1230 | 8 | 3 | 4 | 1 | thin |
+| Geography / Regional Geography | Central Asia | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Geography / Physical Geography | Climate | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Geography / Physical Geography | Climate Change | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Geography / Human Geography | Cultural Geography | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Geography / Physical Geography | Currents | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Geography / Human Geography | Economic Geography | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Geography / Physical Geography | Ecosystems | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Geography / Economic Geography | Energy | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Geography / Regional Geography | Europe | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Geography / Geospatial Science | Geographic Data Science | lesson | 2535 | 9 | 2 | 24 | 0 | done |
+| Geography / Geospatial Science | GIS | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Geography / Physical Geography | Glaciers | lesson | 848 | 10 | 3 | 9 | 0 | thin |
+| Geography / Geospatial Science | GPS | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Geography / Physical Geography | Hydrology | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Geography / Regional Geography | India | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Geography / Economic Geography | Industry | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Geography / Regional Geography | Jammu & Kashmir | lesson | 2535 | 9 | 2 | 24 | 0 | done |
+| Geography / Regional Geography | Middle East | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Geography / Human Geography | Migration | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Geography / Economic Geography | Mining | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Geography / Physical Geography | Monsoons | lesson | 842 | 10 | 3 | 7 | 0 | thin |
 | Geography / Physical Geography | Mountains | lesson | 922 | 10 | 3 | 10 | 0 | thin |
+| Geography / Regional Geography | North America | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Geography / Physical Geography | Oceans | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Geography / Physical Geography | Plains | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Geography / Physical Geography | Plateaus | lesson | 834 | 10 | 3 | 8 | 0 | thin |
+| Geography / Human Geography | Political Geography | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Geography / Human Geography | Population Geography | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Geography / Geospatial Science | Remote Sensing | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Geography / Economic Geography | Resources | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Geography / Physical Geography | Rivers | lesson | 850 | 10 | 3 | 9 | 0 | thin |
+| Geography / Human Geography | Rural Geography | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Geography / Geospatial Science | Satellite Geography | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Geography / Human Geography | Settlements | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Geography / Human Geography | Social Geography | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Geography / Physical Geography | Soil Geography | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Geography / Regional Geography | South America | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Geography / Regional Geography | South Asia | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | Geography / Physical Geography | Tides | lesson | 862 | 10 | 3 | 8 | 0 | thin |
+| Geography / Economic Geography | Tourism | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Geography / Economic Geography | Trade | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Geography / Economic Geography | Transportation | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Geography / Human Geography | Urban Geography | lesson | 871 | 10 | 3 | 12 | 0 | thin |
+| Geography / Physical Geography | Waves | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Geography / Physical Geography | Weather | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Hidden Histories of Science / History of Science | The Cold War's Secret Scientific Projects | lesson | 4592 | 9 | 2 | 24 | 1 | done |
 | Hidden Histories of Science / History of Science | The Discovery of Cosmic Microwave Background Radiation | lesson | 4603 | 9 | 2 | 24 | 0 | done |
 | Hidden Histories of Science / History of Science | The Discovery of Plate Tectonics | lesson | 4581 | 9 | 2 | 24 | 0 | done |
@@ -374,26 +433,84 @@ Every topic that opens a read, with its measured length. 801 rows.
 | Hidden Histories of Science / History of Science | The Scientific Legacy of Aryabhata | lesson | 4581 | 9 | 2 | 24 | 0 | done |
 | Hidden Histories of Science / History of Science | The Soviet Science Tradition | lesson | 4570 | 9 | 2 | 24 | 0 | done |
 | Hidden Histories of Science / History of Science | The Tuskegee Syphilis Study | lesson | 4570 | 9 | 2 | 24 | 0 | done |
+| History / Medieval History | Abbasid Caliphate | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | History / Early Modern History | Age of Exploration | deep-read | 302 | 4 | 1 | 1 | 1 | done |
+| History / Modern History | American Revolution | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | History / Ancient History | Ancient China | lesson | 1894 | 14 | 5 | 4 | 2 | thin |
 | History / Ancient History | Ancient Egypt | deep-read | 341 | 4 | 1 | 1 | 1 | done |
 | History / Ancient History | Ancient Greece | deep-read | 310 | 4 | 1 | 4 | 1 | done |
+| History / Ancient History | Ancient India | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | History / Ancient History | Ancient Rome | deep-read | 320 | 4 | 1 | 1 | 0 | done |
+| History / Ancient History | Aztec Civilization | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| History / Indian History | British Rule | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| History / Prehistory | Bronze Age | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| History / Medieval History | Byzantine Empire | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| History / Regional History | Central Asian History | lesson | 2535 | 9 | 2 | 24 | 0 | done |
+| History / Modern History | Civil Rights Movements | lesson | 2535 | 9 | 2 | 24 | 0 | done |
 | History / Modern History | Cold War | deep-read | 265 | 4 | 1 | 3 | 2 | done |
 | History / Early Modern History | Colonialism | deep-read | 314 | 4 | 1 | 2 | 0 | done |
+| History / History Themes | Cultural History | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | History / Modern History | Decolonization | deep-read | 269 | 4 | 1 | 1 | 2 | done |
+| History / Medieval History | Delhi Sultanate | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| History / Indian History | Delhi Sultanate | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| History / History Themes | Economic History | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | History / Early Modern History | Enlightenment | deep-read | 272 | 4 | 1 | 3 | 3 | done |
 | History / Modern History | French Revolution | deep-read | 330 | 4 | 1 | 1 | 2 | done |
+| History / Modern History | Globalization | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| History / Indian History | Gupta Empire | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| History / Regional History | Himalayan History | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| History / History Themes | History of Art | lesson | 2535 | 9 | 2 | 24 | 0 | done |
+| History / History Themes | History of Science | lesson | 2535 | 9 | 2 | 24 | 0 | done |
+| History / History Themes | History of Technology | lesson | 2535 | 9 | 2 | 24 | 0 | done |
+| History / Modern History | Holocaust | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| History / Modern History | Imperialism | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| History / Ancient History | Inca Civilization | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| History / Indian History | Independence | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| History / Indian History | Indian National Movement | lesson | 2535 | 9 | 2 | 24 | 0 | done |
+| History / Indian History | Indian Rebellion of 1857 | lesson | 2538 | 9 | 2 | 24 | 0 | done |
 | History / Ancient History | Indus Valley Civilization | lesson | 2127 | 16 | 6 | 6 | 1 | thin |
 | History / Indian History | Indus Valley Civilization | lesson | 2127 | 16 | 6 | 6 | 1 | thin |
 | History / Early Modern History | Industrial Revolution | lesson | 1224 | 11 | 4 | 5 | 3 | thin |
+| History / History Themes | Intellectual History | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| History / Prehistory | Iron Age | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| History / Medieval History | Islamic Golden Age | lesson | 2535 | 9 | 2 | 24 | 0 | done |
+| History / Regional History | Jammu History | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| History / Regional History | Kashmir History | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| History / Regional History | Ladakh History | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| History / Indian History | Mahajanapadas | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| History / Indian History | Marathas | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | History / Indian History | Mauryan Empire | lesson | 1262 | 8 | 3 | 3 | 0 | thin |
+| History / Ancient History | Maya Civilization | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| History / Medieval History | Medieval China | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| History / Medieval History | Medieval Europe | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| History / Medieval History | Medieval India | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| History / Indian History | Medieval India | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| History / Medieval History | Medieval Japan | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| History / Prehistory | Mesolithic | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | History / Ancient History | Mesopotamia | lesson | 1817 | 14 | 5 | 5 | 2 | thin |
+| History / History Themes | Military History | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| History / Medieval History | Mughal Empire | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| History / Indian History | Mughal Empire | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| History / Modern History | Nationalism | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| History / Prehistory | Neolithic | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| History / Medieval History | Ottoman Empire | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| History / Prehistory | Paleolithic | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| History / Indian History | Partition | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | History / Ancient History | Persian Empires | lesson | 1761 | 13 | 5 | 4 | 0 | thin |
+| History / Indian History | Post-Independence India | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| History / Regional History | Punjab History | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | History / Early Modern History | Reformation | deep-read | 298 | 4 | 1 | 2 | 2 | done |
+| History / History Themes | Religious History | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| History / Modern History | Russian Revolution | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | History / Early Modern History | Scientific Revolution | deep-read | 272 | 4 | 1 | 1 | 0 | done |
+| History / Indian History | Sikh Empire | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| History / History Themes | Social History | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| History / Prehistory | Stone Age | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | History / Early Modern History | The Renaissance | lesson | 1301 | 12 | 5 | 6 | 2 | thin |
+| History / Indian History | Vedic Period | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| History / History Themes | Women’s History | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | History / Modern History | World War I | deep-read | 276 | 4 | 1 | 1 | 0 | done |
+| History / Modern History | World War II | lesson | 2535 | 9 | 2 | 24 | 0 | done |
 | Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | Archaic Human Interbreeding | lesson | 4559 | 9 | 2 | 24 | 0 | done |
 | Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | The Aquatic Ape Hypothesis | lesson | 4570 | 9 | 2 | 24 | 0 | done |
 | Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | The Denisovan Contribution to Modern Humans | lesson | 4592 | 9 | 2 | 24 | 0 | done |
@@ -491,19 +608,112 @@ Every topic that opens a read, with its measured length. 801 rows.
 | Linguistic Mysteries & Unusual Languages / Linguistics | The Science of Code-Switching | lesson | 4570 | 9 | 2 | 24 | 0 | done |
 | Linguistic Mysteries & Unusual Languages / Linguistics | The Ugaritic Alphabet | lesson | 4559 | 9 | 2 | 24 | 0 | done |
 | Linguistic Mysteries & Unusual Languages / Linguistics | Whistled Languages | lesson | 1201 | 7 | 3 | 8 | 0 | done |
+| Literature / Literary Forms | Absurdist Drama | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Movements | Absurdist Literature | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / World Literature | African Literature | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Major Authors | Albert Camus | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | Literature / Literary Analysis | Allegory | lesson | 2074 | 10 | 4 | 14 | 0 | done |
+| Literature / World Literature | American Literature | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / World Literature | Arabic Literature | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Forms | Autobiography | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Movements | Beat Literature | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Indian Literature | Bengali Literature | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Forms | Biography | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Analysis | Characterization | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Analysis | Characters | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Literature / World Literature | Chinese Literature | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Movements | Classical Literature | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Forms | Comedy | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Analysis | Context & Interpretation | lesson | 2535 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Forms | Diaries | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Literature / Major Authors | Dostoevsky | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Literature / World Literature | English Literature | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | Literature / Literary Forms | Epic | lesson | 1590 | 8 | 4 | 8 | 0 | done |
+| Literature / Literary Forms | Essays | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Movements | Existentialist Literature | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Major Authors | Faiz Ahmed Faiz | lesson | 2535 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Movements | Feminist Literature | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Forms | Flash Fiction | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Major Authors | Franz Kafka | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Forms | Free Verse | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / World Literature | French Literature | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Major Authors | Fyodor Dostoevsky | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Major Authors | Gabriel García Márquez | lesson | 2535 | 9 | 2 | 24 | 0 | done |
+| Literature / Major Authors | George Orwell | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / World Literature | German Literature | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | Literature / Literary Forms | Ghazal | lesson | 806 | 10 | 3 | 6 | 0 | thin |
+| Literature / Major Authors | Gibran | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Movements | Gothic Literature | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Indian Literature | Gujarati Literature | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Forms | Haiku | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Literature / Indian Literature | Hindi Literature | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Forms | Historical Drama | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / World Literature | Indian Literature | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / World Literature | Japanese Literature | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Major Authors | Kafka | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Literature / Indian Literature | Kannada Literature | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Indian Literature | Kashmiri Literature | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Analysis | Language & Style | lesson | 2535 | 9 | 2 | 24 | 0 | done |
+| Literature / World Literature | Latin American Literature | lesson | 2535 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Forms | Letters | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Forms | Literary Criticism | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Analysis | Literary Devices | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Forms | Literary Theory | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Forms | Lyric | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Literature / Literary Movements | Magical Realism | lesson | 861 | 10 | 3 | 4 | 0 | thin |
+| Literature / Indian Literature | Malayalam Literature | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Indian Literature | Marathi Literature | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Forms | Memoir | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Literature / Literary Analysis | Metaphor | lesson | 1227 | 8 | 3 | 3 | 1 | thin |
+| Literature / Major Authors | Mirza Ghalib | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | Literature / Literary Movements | Modernism | lesson | 1601 | 8 | 3 | 10 | 0 | done |
+| Literature / Literary Analysis | Narrative | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Movements | Naturalism | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Literature / Major Authors | Nietzsche | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Literature / Literary Forms | Novel | lesson | 854 | 10 | 3 | 6 | 0 | thin |
+| Literature / Literary Forms | Novella | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Literature / World Literature | Persian Literature | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Analysis | Plot | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Analysis | Point of View | lesson | 2535 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Movements | Postcolonial Literature | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Movements | Postmodernism | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Literature / Major Authors | Premchand | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Literature / Indian Literature | Punjabi Literature | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Major Authors | Rabindranath Tagore | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Movements | Realism | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Movements | Romanticism | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Literature / Major Authors | Rumi | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Literature / World Literature | Russian Literature | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Indian Literature | Sanskrit Literature | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Analysis | Setting | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Literature / Major Authors | Shakespeare | lesson | 871 | 10 | 3 | 6 | 0 | thin |
 | Literature / Literary Forms | Short Story | lesson | 832 | 10 | 3 | 4 | 0 | thin |
 | Literature / Literary Forms | Sonnet | lesson | 876 | 10 | 3 | 8 | 0 | thin |
+| Literature / Literary Movements | Surrealism | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Literature / Major Authors | Sylvia Plath | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Movements | Symbolism | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Analysis | Symbolism | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Literature / Indian Literature | Tamil Literature | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Indian Literature | Telugu Literature | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Literary Analysis | Themes | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Literature / Major Authors | Tolstoy | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Literature / Literary Forms | Tragedy | lesson | 820 | 10 | 3 | 8 | 0 | thin |
+| Literature / Indian Literature | Urdu Literature | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Literature / Major Authors | Virginia Woolf | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Mathematics / Applied Mathematics | Chaos Theory | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Mathematics / Applied Mathematics | Differential Equations | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Mathematics / Pure Mathematics | Euclidean Geometry | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Mathematics / Pure Mathematics | Groups | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Mathematics / Pure Mathematics | Infinity | lesson | 1765 | 8 | 4 | 10 | 5 | done |
+| Mathematics / Pure Mathematics | Linear Algebra | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Mathematics / Pure Mathematics | Modular Arithmetic | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Mathematics / Applied Mathematics | Optimisation | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Mathematics / Pure Mathematics | Polynomials | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Mathematics / Pure Mathematics | Prime Numbers | lesson | 1466 | 9 | 3 | 2 | 3 | thin |
+| Mathematics / Applied Mathematics | Probability | lesson | 2529 | 9 | 2 | 24 | 1 | done |
+| Mathematics / Applied Mathematics | Regression | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Mathematics / Applied Mathematics | Statistics | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Mathematics / Pure Mathematics | Symmetry | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Mathematics / Pure Mathematics | Topology | lesson | 1632 | 8 | 4 | 8 | 1 | done |
 | Media, Information & Digital Culture / Media Studies | Algorithmic Radicalisation | lesson | 4548 | 9 | 2 | 24 | 0 | done |
 | Media, Information & Digital Culture / Media Studies | Context Collapse on Social Media | lesson | 4581 | 9 | 2 | 24 | 0 | done |
@@ -531,9 +741,14 @@ Every topic that opens a read, with its measured length. 801 rows.
 | Media, Information & Digital Culture / Media Studies | The Psychology of Online Outrage | lesson | 4581 | 9 | 2 | 24 | 0 | done |
 | Media, Information & Digital Culture / Media Studies | The Sociology of Internet Fame | lesson | 4581 | 9 | 2 | 24 | 0 | done |
 | Medicine / Medical Sciences | Antibiotics | lesson | 1398 | 9 | 3 | 4 | 2 | thin |
+| Medicine / Medical Sciences | Cancer | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Medicine / Public Health | Clinical Trials | lesson | 1229 | 7 | 3 | 14 | 1 | done |
 | Medicine / Public Health | Epidemiology | lesson | 458 | 6 | 2 | 1 | 0 | thin |
+| Medicine / Medical Sciences | Immunity | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Medicine / Medical Sciences | Pandemics | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Medicine / Public Health | Screening | lesson | 1207 | 7 | 2 | 8 | 1 | done |
+| Medicine / Medical Sciences | The Heart | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Medicine / Medical Sciences | Vaccines | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Obscure & Fascinating Research Fields / Interdisciplinary Research | Astrobiology - The Study of Life Beyond Earth | lesson | 4614 | 9 | 2 | 24 | 0 | done |
 | Obscure & Fascinating Research Fields / Interdisciplinary Research | Biosemiotics - Signs and Communication in Living Systems | lesson | 4614 | 9 | 2 | 24 | 0 | done |
 | Obscure & Fascinating Research Fields / Interdisciplinary Research | Chronobiology - The Study of Biological Time | lesson | 4603 | 9 | 2 | 24 | 0 | done |
@@ -584,48 +799,181 @@ Every topic that opens a read, with its measured length. 801 rows.
 | Oceanography & Deep-Sea Mysteries / Oceanography | The Soundscape of the Deep Ocean | lesson | 4592 | 9 | 2 | 24 | 0 | done |
 | Oceanography & Deep-Sea Mysteries / Oceanography | Underwater Archaeological Cities | lesson | 4559 | 9 | 2 | 24 | 0 | done |
 | Oceanography & Deep-Sea Mysteries / Oceanography | Underwater Brine Pools | lesson | 4559 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Philosophical Traditions | Absurdism | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Philosophy / Branches | Aesthetics | lesson | 2557 | 15 | 6 | 6 | 1 | thin |
 | Philosophy / Branches | Aesthetics | lesson | 2557 | 15 | 6 | 6 | 1 | thin |
 | Philosophy / Branches | Aesthetics | lesson | 2557 | 15 | 6 | 6 | 1 | thin |
+| Philosophy / Major Philosophers | Al-Ghazali | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Philosophical Traditions | Analytic Philosophy | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Philosophical Traditions | Ancient Greek Philosophy | lesson | 2535 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Branches | Applied Ethics | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Philosophical Traditions | Aristotle | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Major Philosophers | Aristotle | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Branches | Artificial Consciousness | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Major Philosophers | Augustine | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Major Philosophers | Avicenna | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Branches | Being | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Branches | Belief | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Philosophical Traditions | Buddhist Philosophy | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Major Philosophers | Camus | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Philosophical Traditions | Chinese Philosophy | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Philosophical Traditions | Confucianism | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Philosophy / Branches | Consciousness | deep-read | 367 | 4 | 1 | 3 | 1 | done |
 | Philosophy / Branches | Consequentialism | deep-read | 315 | 4 | 1 | 2 | 1 | done |
+| Philosophy / Philosophical Traditions | Continental Philosophy | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Major Philosophers | Descartes | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Philosophy / Branches | Determinism | deep-read | 302 | 4 | 1 | 1 | 1 | done |
+| Philosophy / Major Philosophers | Dostoevsky | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Philosophical Traditions | Empiricism | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Major Philosophers | Epictetus | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Philosophical Traditions | Epicureanism | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Philosophy / Branches | Epistemology | lesson | 501 | 9 | 4 | 0 | 1 | thin |
+| Philosophy / Branches | Equality | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Philosophy / Branches | Ethics | lesson | 479 | 9 | 4 | 0 | 2 | thin |
 | Philosophy / Branches | Ethics | lesson | 479 | 9 | 4 | 0 | 2 | thin |
 | Philosophy / Branches | Existence | deep-read | 228 | 4 | 1 | 1 | 0 | thin |
 | Philosophy / Philosophical Traditions | Existentialism | lesson | 482 | 9 | 3 | 0 | 0 | thin |
+| Philosophy / Branches | Fallacies | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Philosophy / Branches | Free Will | deep-read | 441 | 4 | 1 | 5 | 0 | done |
+| Philosophy / Major Philosophers | Hannah Arendt | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Major Philosophers | Hegel | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Philosophical Traditions | Hindu Philosophy | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Major Philosophers | Hume | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Major Philosophers | Ibn Rushd | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Philosophical Traditions | Idealism | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Philosophy / Branches | Identity | deep-read | 473 | 4 | 1 | 1 | 0 | done |
+| Philosophy / Philosophical Traditions | Indian Philosophy | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Branches | Inductive Reasoning | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Philosophical Traditions | Islamic Philosophy | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Philosophical Traditions | Jain Philosophy | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Major Philosophers | Kant | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Major Philosophers | Kierkegaard | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Philosophy / Branches | Knowledge | deep-read | 348 | 4 | 1 | 3 | 1 | done |
+| Philosophy / Major Philosophers | Locke | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Philosophy / Branches | Logic | lesson | 501 | 8 | 3 | 0 | 0 | thin |
 | Philosophy / Branches | Logic | lesson | 501 | 8 | 3 | 0 | 0 | thin |
+| Philosophy / Major Philosophers | Marcus Aurelius | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Major Philosophers | Marx | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Philosophical Traditions | Materialism | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Major Philosophers | Michel Foucault | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | Philosophy / Branches | Morality | deep-read | 402 | 4 | 1 | 2 | 0 | done |
+| Philosophy / Major Philosophers | Nietzsche | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Philosophical Traditions | Nihilism | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Philosophy / Branches | Philosophy of Language | lesson | 2117 | 15 | 7 | 6 | 0 | thin |
+| Philosophy / Branches | Philosophy of Mathematics | lesson | 2535 | 9 | 2 | 24 | 0 | done |
 | Philosophy / Branches | Philosophy of Mind | lesson | 531 | 8 | 3 | 0 | 3 | thin |
+| Philosophy / Branches | Philosophy of Religion | lesson | 2535 | 9 | 2 | 24 | 0 | done |
 | Philosophy / Branches | Philosophy of Science | lesson | 488 | 8 | 4 | 0 | 1 | thin |
+| Philosophy / Philosophical Traditions | Plato | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Major Philosophers | Plato | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Philosophy / Branches | Political Philosophy | lesson | 479 | 8 | 3 | 0 | 4 | thin |
 | Philosophy / Branches | Political Philosophy | lesson | 479 | 8 | 3 | 0 | 4 | thin |
+| Philosophy / Philosophical Traditions | Pragmatism | lesson | 2529 | 9 | 2 | 24 | 1 | done |
+| Philosophy / Philosophical Traditions | Rationalism | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Philosophy / Branches | Reality | deep-read | 264 | 4 | 1 | 2 | 0 | done |
+| Philosophy / Branches | Reason | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Branches | Rights | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Major Philosophers | Sartre | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Major Philosophers | Seneca | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Major Philosophers | Simone de Beauvoir | lesson | 2535 | 9 | 2 | 24 | 0 | done |
 | Philosophy / Branches | Skepticism | deep-read | 285 | 4 | 1 | 2 | 0 | done |
 | Philosophy / Philosophical Traditions | Skepticism | deep-read | 285 | 4 | 1 | 2 | 0 | done |
+| Philosophy / Philosophical Traditions | Socrates | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Major Philosophers | Socrates | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Branches | Space | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Major Philosophers | Spinoza | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Philosophy / Branches | State | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Philosophy / Philosophical Traditions | Stoicism | lesson | 479 | 9 | 3 | 0 | 1 | thin |
+| Philosophy / Philosophical Traditions | Taoism | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Philosophy / Branches | Time | lesson | 1203 | 7 | 3 | 4 | 1 | thin |
+| Philosophy / Major Philosophers | Wittgenstein | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Political Science / Political Theory | Anarchism | lesson | 1914 | 11 | 5 | 8 | 2 | done |
+| Political Science / Comparative Politics | Authoritarian Systems | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Political Science / Political Theory | Authority | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Political Science / Political Institutions | Bureaucracy | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Political Science / Indian Politics | Centre-State Relations | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Political Science / Political Theory | Citizenship | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Political Science / Political Theory | Conservatism | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Political Science / Political Institutions | Constitution | lesson | 900 | 10 | 3 | 10 | 3 | thin |
+| Political Science / Public Administration & Policy | Corruption & Accountability | lesson | 2535 | 9 | 2 | 24 | 0 | done |
+| Political Science / Comparative Politics | Democracies | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Political Science / Political Theory | Democracy | lesson | 841 | 10 | 3 | 8 | 1 | thin |
+| Political Science / Public Administration & Policy | Development | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Political Science / International Relations | Diplomacy | lesson | 872 | 10 | 3 | 6 | 1 | thin |
+| Political Science / Indian Politics | Directive Principles | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Political Science / Indian Politics | Election Commission | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Political Science / Political Institutions | Elections | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Political Science / Political Institutions | Electoral Systems | lesson | 900 | 10 | 3 | 10 | 4 | thin |
+| Political Science / Political Theory | Equality | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Political Science / Political Institutions | Executive | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Political Science / Comparative Politics | Federal Systems | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | Political Science / Political Institutions | Federalism | lesson | 842 | 10 | 3 | 6 | 2 | thin |
 | Political Science / Political Theory | Feminism | lesson | 932 | 10 | 3 | 6 | 0 | thin |
+| Political Science / International Relations | Foreign Policy | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Political Science / Indian Politics | Fundamental Rights | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Political Science / International Relations | Geopolitics | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Political Science / International Relations | Globalization | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Political Science / Public Administration & Policy | Governance | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Political Science / Political Theory | Government | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Political Science / Indian Politics | High Courts | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Political Science / International Relations | Human Rights | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | Political Science / Indian Politics | India after independence | lesson | 2468 | 15 | 4 | 20 | 4 | done |
+| Political Science / Indian Politics | Indian Constitution | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Political Science / International Relations | International Law | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Political Science / International Relations | International Organizations | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Political Science / International Relations | International Security | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Political Science / International Relations | International Trade | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Political Science / Political Institutions | Judiciary | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Political Science / Political Theory | Justice | lesson | 1576 | 9 | 4 | 9 | 1 | done |
 | Political Science / Indian Politics | Kashmir | lesson | 3451 | 19 | 5 | 32 | 1 | done |
+| Political Science / Political Institutions | Legislature | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Political Science / Political Theory | Liberalism | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Political Science / Political Theory | Liberty | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Political Science / Political Institutions | Local Government | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Political Science / Political Theory | Marxism | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Political Science / Political Theory | Nationalism | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Political Science / International Relations | Nuclear Politics | lesson | 1983 | 11 | 5 | 8 | 2 | done |
+| Political Science / Indian Politics | Panchayati Raj | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Political Science / Indian Politics | Parliament | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Political Science / Comparative Politics | Parliamentary Systems | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Political Science / Public Administration & Policy | Policy Analysis | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Political Science / Comparative Politics | Political Institutions Across Countries | lesson | 2538 | 9 | 2 | 24 | 0 | done |
+| Political Science / Political Institutions | Political Parties | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Political Science / Indian Politics | Political Parties | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Political Science / Political Theory | Power | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Political Science / Indian Politics | President | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Political Science / Comparative Politics | Presidential Systems | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Political Science / Indian Politics | Prime Minister & Council of Ministers | lesson | 2544 | 9 | 2 | 24 | 0 | done |
+| Political Science / Public Administration & Policy | Public Administration | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Political Science / Public Administration & Policy | Public Finance | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Political Science / Indian Politics | Public Policy | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Political Science / Public Administration & Policy | Public Policy | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Political Science / International Relations | Regional Organizations | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | Political Science / Political Theory | Rights | lesson | 1600 | 7 | 4 | 8 | 4 | done |
+| Political Science / Political Theory | Secularism | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Political Science / Political Theory | Socialism | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Political Science / Political Theory | Sovereignty | lesson | 2024 | 11 | 5 | 8 | 2 | done |
 | Political Science / Political Theory | State | lesson | 868 | 10 | 3 | 6 | 1 | thin |
+| Political Science / Indian Politics | State Governments | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Political Science / Indian Politics | Supreme Court | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Political Science / Comparative Politics | Unitary Systems | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Political Science / International Relations | United Nations | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Political Science / International Relations | War & Peace | lesson | 2535 | 9 | 2 | 24 | 0 | done |
+| Political Science / Public Administration & Policy | Welfare State | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Psychology / Social Psychology | Anxiety | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Psychology / Cognitive Psychology | Attention | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Psychology / Social Psychology | Conformity | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Psychology / Cognitive Psychology | Decision Making | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Psychology / Social Psychology | Depression | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Psychology / Social Psychology | Group Behaviour | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Psychology / Cognitive Psychology | Language Processing | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | Psychology / Cognitive Psychology | Memory | lesson | 1364 | 9 | 3 | 5 | 2 | thin |
+| Psychology / Cognitive Psychology | Neurotransmitters | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Psychology / Social Psychology | Obedience | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Psychology / Social Psychology | Persuasion | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Psychology / Cognitive Psychology | Sleep | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Psychology / Cognitive Psychology | The Brain | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Psychology / Social Psychology | Therapy | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Psychology of Time, Memory & Identity / Psychology of Time and Self | Autobiographical Memory | lesson | 4548 | 9 | 2 | 24 | 0 | done |
 | Psychology of Time, Memory & Identity / Psychology of Time and Self | Childhood Amnesia | lesson | 4548 | 9 | 2 | 24 | 0 | done |
 | Psychology of Time, Memory & Identity / Psychology of Time and Self | Chronesthesia | lesson | 4537 | 9 | 2 | 24 | 0 | done |
@@ -711,15 +1059,26 @@ Every topic that opens a read, with its measured length. 801 rows.
 | Religion / Religion | Sacrifice | lesson | 1951 | 11 | 5 | 8 | 1 | done |
 | Religion / Religion | Silence and mysticism | lesson | 1823 | 11 | 5 | 8 | 2 | done |
 | Religion / Religion | What Religion Is | lesson | 1616 | 14 | 4 | 19 | 2 | done |
+| Science / Biology | Adaptation | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Science / Computer Science | Algorithms & Data Structures | deep-read | 356 | 4 | 1 | 2 | 0 | done |
+| Science / Biology | Anatomy | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Science / Biology | Animal Anatomy | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Science / Biology | Animal Behaviour | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Science / Biology | Animal Physiology | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | Science / Computer Science | Artificial Intelligence | deep-read | 382 | 4 | 1 | 0 | 0 | thin |
+| Science / Space Science | Asteroids | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Science / Space Science | Astrobiology | lesson | 780 | 11 | 3 | 2 | 1 | thin |
 | Science / Physics | Astrophysics | lesson | 769 | 10 | 3 | 2 | 0 | thin |
 | Science / Physics | Atomic Physics | lesson | 993 | 11 | 4 | 2 | 2 | thin |
 | Science / Chemistry | Atomic Structure | lesson | 610 | 9 | 3 | 0 | 2 | thin |
+| Science / Biology | Bacteria | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Science / Space Science | Big Bang | lesson | 2299 | 11 | 5 | 17 | 5 | done |
+| Science / Biology | Biodiversity | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Science / Biology | Bioinformatics | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Science / Chemistry | Biomolecules | lesson | 862 | 10 | 2 | 2 | 2 | thin |
 | Science / Physics | Biophysics | lesson | 771 | 10 | 3 | 2 | 4 | thin |
+| Science / Biology | Biotechnology | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Science / Space Science | Black Holes | deep-read | 260 | 4 | 1 | 2 | 3 | done |
 | Science / Chemistry | Carbohydrates | lesson | 857 | 10 | 2 | 2 | 1 | thin |
 | Science / Biology | Cell Division | lesson | 726 | 9 | 4 | 0 | 2 | thin |
 | Science / Biology | Cell Signaling | lesson | 739 | 9 | 3 | 0 | 0 | thin |
@@ -729,10 +1088,18 @@ Every topic that opens a read, with its measured length. 801 rows.
 | Science / Chemistry | Chemical Equilibrium | lesson | 645 | 9 | 3 | 0 | 2 | thin |
 | Science / Chemistry | Chemical Kinetics | lesson | 638 | 9 | 3 | 0 | 4 | thin |
 | Science / Chemistry | Chromatography | lesson | 1416 | 10 | 4 | 9 | 1 | done |
+| Science / Biology | Circulatory System | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | Science / Earth & Environmental Science | Climate Change | lesson | 778 | 11 | 3 | 2 | 3 | thin |
+| Science / Earth & Environmental Science | Climatology | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Science / Computer Science | Cloud Computing | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Science / Space Science | Comets | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Science / Chemistry | Computational Chemistry | lesson | 972 | 10 | 3 | 4 | 5 | thin |
+| Science / Physics | Computational Physics | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | Science / Computer Science | Computer Architecture | deep-read | 399 | 4 | 1 | 2 | 1 | done |
 | Science / Computer Science | Computer Networks | deep-read | 344 | 4 | 1 | 0 | 0 | thin |
+| Science / Computer Science | Computer Vision | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Science / Biology | Conservation | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Science / Earth & Environmental Science | Conservation | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Science / Chemistry | Coordination Chemistry | lesson | 1597 | 10 | 6 | 11 | 5 | done |
 | Science / Physics | Cosmology | lesson | 782 | 10 | 3 | 2 | 1 | thin |
 | Science / Physics | Crystals | lesson | 768 | 12 | 3 | 2 | 2 | thin |
@@ -743,65 +1110,99 @@ Every topic that opens a read, with its measured length. 801 rows.
 | Science / Computer Science | Databases | deep-read | 337 | 4 | 1 | 2 | 0 | done |
 | Science / Computer Science | Deep Learning | deep-read | 389 | 4 | 1 | 0 | 0 | thin |
 | Science / Physics | Diffraction | lesson | 551 | 5 | 4 | 1 | 1 | thin |
+| Science / Biology | Digestive System | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | Science / Computer Science | Distributed Systems | deep-read | 341 | 4 | 1 | 1 | 0 | done |
 | Science / Biology | DNA | lesson | 762 | 9 | 4 | 0 | 1 | thin |
 | Science / Chemistry | DNA & RNA | lesson | 1808 | 12 | 5 | 15 | 1 | done |
 | Science / Earth & Environmental Science | Earthquakes | lesson | 769 | 11 | 3 | 2 | 2 | thin |
+| Science / Biology | Ecosystems | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Science / Physics | Electric Charge | lesson | 518 | 5 | 3 | 0 | 0 | thin |
 | Science / Physics | Electric Fields | lesson | 496 | 5 | 3 | 0 | 2 | thin |
 | Science / Physics | Electric Potential | lesson | 469 | 5 | 3 | 1 | 2 | thin |
 | Science / Chemistry | Electrochemistry | lesson | 631 | 9 | 3 | 0 | 2 | thin |
 | Science / Physics | Electromagnetic Induction | lesson | 530 | 5 | 3 | 1 | 2 | thin |
+| Science / Biology | Endocrine System | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | Science / Physics | Entropy | lesson | 917 | 11 | 4 | 2 | 2 | thin |
 | Science / Chemistry | Environmental Chemistry | lesson | 956 | 10 | 3 | 2 | 4 | thin |
+| Science / Earth & Environmental Science | Environmental Science | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | Science / Chemistry | Enzymes | lesson | 1712 | 10 | 4 | 12 | 4 | done |
 | Science / Space Science | Exoplanets | lesson | 783 | 12 | 3 | 2 | 1 | thin |
 | Science / Space Science | Expansion of Universe | lesson | 2405 | 11 | 5 | 10 | 3 | done |
+| Science / Biology | Food Chains | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | Science / Physics | Force | lesson | 1213 | 14 | 3 | 22 | 2 | done |
 | Science / Chemistry | Functional Groups | lesson | 1563 | 11 | 5 | 10 | 0 | done |
+| Science / Biology | Fungi | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Science / Space Science | Galaxies | lesson | 779 | 11 | 3 | 2 | 0 | thin |
 | Science / Biology | Gene Expression | lesson | 716 | 9 | 3 | 0 | 2 | thin |
+| Science / Physics | General Relativity | deep-read | 270 | 4 | 1 | 2 | 0 | done |
+| Science / Biology | Genetic Disorders | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Science / Biology | Genetics & Genomics | lesson | 2535 | 9 | 2 | 24 | 0 | done |
+| Science / Biology | Genomics | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Science / Earth & Environmental Science | Geology | lesson | 1431 | 8 | 3 | 5 | 3 | thin |
+| Science / Earth & Environmental Science | Geophysics | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Science / Physics | Gravitation | lesson | 811 | 11 | 3 | 3 | 1 | thin |
 | Science / Physics | Heat | lesson | 970 | 11 | 3 | 5 | 0 | thin |
 | Science / Physics | Heat Engines | lesson | 963 | 11 | 3 | 3 | 2 | thin |
 | Science / Biology | Heredity | lesson | 1801 | 9 | 4 | 16 | 1 | done |
+| Science / Computer Science | Human-Computer Interaction | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | Science / Chemistry | Hydrocarbons | lesson | 1749 | 10 | 4 | 12 | 1 | done |
+| Science / Earth & Environmental Science | Hydrology | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Science / Biology | Immunology | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Science / Chemistry | Industrial Chemistry | lesson | 894 | 10 | 3 | 2 | 1 | thin |
 | Science / Physics | Interference | lesson | 953 | 11 | 3 | 2 | 3 | thin |
+| Science / Earth & Environmental Science | Landslides | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Science / Physics | Laws of Thermodynamics | lesson | 920 | 11 | 3 | 7 | 3 | thin |
 | Science / Physics | Lenses | lesson | 840 | 10 | 3 | 2 | 1 | thin |
 | Science / Chemistry | Lipids | lesson | 857 | 10 | 2 | 3 | 2 | thin |
 | Science / Computer Science | Machine Learning | deep-read | 387 | 4 | 1 | 5 | 0 | done |
 | Science / Physics | Magnetism | lesson | 477 | 5 | 4 | 0 | 2 | thin |
+| Science / Biology | Marine Biology | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | Science / Chemistry | Materials Chemistry | lesson | 978 | 10 | 3 | 2 | 0 | thin |
 | Science / Physics | Maxwell’s Equations | lesson | 487 | 5 | 4 | 0 | 1 | thin |
 | Science / Physics | Mechanical Waves | lesson | 520 | 5 | 3 | 0 | 1 | thin |
 | Science / Chemistry | Medicinal Chemistry | lesson | 1592 | 10 | 6 | 13 | 5 | done |
 | Science / Chemistry | Metabolism | lesson | 1006 | 10 | 3 | 3 | 2 | thin |
 | Science / Chemistry | Metals | lesson | 1720 | 12 | 5 | 15 | 4 | done |
+| Science / Earth & Environmental Science | Meteorology | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Science / Space Science | Meteors | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Science / Chemistry | Minerals | lesson | 1728 | 10 | 6 | 10 | 0 | done |
 | Science / Physics | Mirrors | lesson | 513 | 5 | 3 | 0 | 0 | thin |
 | Science / Physics | Momentum | lesson | 856 | 11 | 3 | 2 | 2 | thin |
+| Science / Space Science | Moons | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Science / Physics | Motion | lesson | 985 | 11 | 4 | 2 | 2 | thin |
 | Science / Space Science | Multiverse Theories | lesson | 2639 | 11 | 5 | 12 | 7 | done |
+| Science / Biology | Mutations | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Science / Physics | Nanophysics | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Science / Computer Science | Natural Language Processing | lesson | 2535 | 9 | 2 | 24 | 0 | done |
+| Science / Earth & Environmental Science | Natural Resources | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | Science / Biology | Natural Selection | lesson | 802 | 11 | 3 | 2 | 2 | thin |
+| Science / Biology | Nervous System | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Science / Biology | Neuroscience | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Science / Space Science | Neutron Stars | lesson | 796 | 12 | 3 | 2 | 2 | thin |
 | Science / Chemistry | Non-metals | lesson | 1688 | 12 | 5 | 12 | 2 | done |
 | Science / Chemistry | Nuclear Chemistry | lesson | 2050 | 11 | 4 | 15 | 4 | done |
 | Science / Physics | Nuclear Physics | lesson | 480 | 5 | 4 | 1 | 0 | thin |
+| Science / Earth & Environmental Science | Oceanography | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Science / Computer Science | Operating Systems | lesson | 1205 | 8 | 3 | 4 | 1 | thin |
 | Science / Biology | Organelles | lesson | 662 | 9 | 3 | 0 | 2 | thin |
 | Science / Physics | Oscillations | lesson | 843 | 11 | 3 | 2 | 0 | thin |
 | Science / Physics | Particle Physics | lesson | 910 | 11 | 4 | 2 | 1 | thin |
 | Science / Chemistry | Periodic Table | lesson | 1596 | 12 | 5 | 20 | 1 | done |
 | Science / Physics | Photoelectric Effect | lesson | 813 | 10 | 3 | 4 | 1 | thin |
+| Science / Biology | Physiology | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Science / Space Science | Planetary Science | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Science / Space Science | Planets | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Science / Biology | Plant Evolution | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Science / Biology | Plant Physiology | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Science / Biology | Plant Structure | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | Science / Physics | Plasma Physics | lesson | 782 | 10 | 2 | 2 | 3 | thin |
 | Science / Physics | Polarization | lesson | 493 | 5 | 3 | 0 | 0 | thin |
+| Science / Earth & Environmental Science | Pollution | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Science / Chemistry | Polymers | lesson | 268 | 5 | 2 | 0 | 0 | thin |
 | Science / Computer Science | Programming | deep-read | 402 | 4 | 1 | 2 | 0 | done |
 | Science / Biology | Protein Synthesis | lesson | 570 | 5 | 4 | 0 | 1 | thin |
 | Science / Chemistry | Proteins | lesson | 1628 | 11 | 6 | 12 | 2 | done |
+| Science / Biology | Protozoa | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Science / Physics | Quantum Computing | deep-read | 402 | 4 | 1 | 3 | 1 | done |
 | Science / Computer Science | Quantum Computing | deep-read | 402 | 4 | 1 | 3 | 1 | done |
 | Science / Physics | Quantum Entanglement | lesson | 764 | 10 | 3 | 2 | 2 | thin |
@@ -812,13 +1213,25 @@ Every topic that opens a read, with its measured length. 801 rows.
 | Science / Chemistry | Reactions | lesson | 1805 | 12 | 5 | 11 | 0 | done |
 | Science / Physics | Reflection | lesson | 963 | 11 | 3 | 2 | 0 | thin |
 | Science / Physics | Refraction | lesson | 978 | 11 | 4 | 3 | 0 | thin |
+| Science / Biology | Reproduction | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Science / Physics | Resonance | lesson | 499 | 5 | 4 | 1 | 0 | thin |
+| Science / Biology | Respiratory System | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | Science / Biology | RNA | lesson | 687 | 9 | 3 | 0 | 1 | thin |
+| Science / Computer Science | Robotics | lesson | 2529 | 9 | 2 | 24 | 0 | done |
+| Science / Space Science | Rockets | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Science / Physics | Rotational Motion | lesson | 858 | 11 | 4 | 2 | 2 | thin |
+| Science / Space Science | Satellites | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Science / Physics | Semiconductors | lesson | 2174 | 10 | 5 | 15 | 8 | done |
+| Science / Computer Science | Software Engineering | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Science / Earth & Environmental Science | Soil Science | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | Science / Physics | Solids | lesson | 781 | 12 | 3 | 2 | 2 | thin |
 | Science / Chemistry | Solutions | lesson | 642 | 9 | 3 | 0 | 4 | thin |
 | Science / Physics | Sound | lesson | 491 | 5 | 4 | 1 | 2 | thin |
+| Science / Space Science | Space Missions | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Science / Space Science | Space Stations | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Science / Space Science | Space Technology | lesson | 2532 | 9 | 2 | 24 | 0 | done |
+| Science / Physics | Special Relativity | deep-read | 300 | 4 | 1 | 2 | 0 | done |
+| Science / Biology | Speciation | lesson | 2529 | 9 | 2 | 24 | 0 | done |
 | Science / Chemistry | Spectroscopy | lesson | 1487 | 10 | 4 | 12 | 2 | done |
 | Science / Space Science | Stars | lesson | 1277 | 8 | 3 | 4 | 1 | thin |
 | Science / Space Science | Stellar Physics | lesson | 2624 | 11 | 5 | 24 | 6 | done |
@@ -832,6 +1245,7 @@ Every topic that opens a read, with its measured length. 801 rows.
 | Science / Earth & Environmental Science | Volcanoes | lesson | 778 | 11 | 3 | 2 | 1 | thin |
 | Science / Physics | Wave Motion | lesson | 511 | 5 | 3 | 1 | 1 | thin |
 | Science / Physics | Wave-Particle Duality | lesson | 781 | 12 | 3 | 3 | 5 | thin |
+| Science / Computer Science | Web Development | lesson | 2532 | 9 | 2 | 24 | 0 | done |
 | Science / Physics | Work, Energy & Power | lesson | 681 | 9 | 3 | 1 | 2 | thin |
 | Sociology / Sociology | Bureaucracy | lesson | 1767 | 11 | 5 | 8 | 3 | done |
 | Sociology / Sociology | Caste | lesson | 2149 | 12 | 5 | 8 | 0 | done |

@@ -1,3 +1,4 @@
+import { PHILOSOPHY_REMAINING } from './lessonPhilosophyRemaining';
 import { PHILOSOPHY_EXTRA } from './secondBatchLessons';
 // Human-written philosophy curriculum for VELORA.
 /**
@@ -218,3 +219,5 @@ export const PHILOSOPHY_CURRICULUM = {
 };
 
 PHILOSOPHY_CURRICULUM.modules.push(PHILOSOPHY_EXTRA);
+
+PHILOSOPHY_CURRICULUM.modules.push(PHILOSOPHY_REMAINING);

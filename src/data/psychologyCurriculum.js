@@ -1,3 +1,4 @@
+import { PSYCHOLOGY_REMAINING } from './lessonPsychologyRemaining';
 /**
  * Psychology lessons.
  *
@@ -90,3 +91,5 @@ export const PSYCHOLOGY_CURRICULUM = {
     },
   ],
 };
+
+PSYCHOLOGY_CURRICULUM.modules.push(PSYCHOLOGY_REMAINING);
