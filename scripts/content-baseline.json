@@ -137,6 +137,7 @@
     "deep-dives/transformers",
     "deep-dives/attention",
     "deep-dives/large-language-model",
-    "deep-dives/reinforcement-learning"
+    "deep-dives/reinforcement-learning",
+    "deep-dives/deep-learning"
   ]
 }

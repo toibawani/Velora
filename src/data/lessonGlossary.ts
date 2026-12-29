@@ -7953,6 +7953,11 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A type of machine learning where an agent learns to make decisions by interacting with an environment and receiving rewards or penalties. The agent learns a policy that maximizes cumulative reward over time.',
   },
+  {
+    term: 'deep learning',
+    definition:
+      'A type of machine learning that uses neural networks with many layers. Deep learning has driven breakthroughs in computer vision, natural language processing, and speech recognition.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
