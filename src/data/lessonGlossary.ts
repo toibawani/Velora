@@ -8274,6 +8274,116 @@ const TERMS: LessonGlossaryEntry[] = [
       'A container for holding liquid. In experiments, vessel shape affects flow and timing.',
   },
   {
+    term: 'carbide',
+    definition:
+      'A compound of carbon with a metal, often very hard. Carbides give steel its hardness and wear resistance.',
+  },
+  {
+    term: 'carbon nanotube',
+    definition:
+      'A cylindrical molecule of carbon atoms, extremely strong and light. Found in some ancient Damascus steel blades.',
+  },
+  {
+    term: 'cementite',
+    definition:
+      'A hard, brittle compound of iron and carbon (Fe3C) found in steel. It forms the hard phase in Damascus steel.',
+  },
+  {
+    term: 'delhiite',
+    definition:
+      'A phosphate mineral found on the surface of the Iron Pillar of Delhi. It forms a protective layer against corrosion.',
+  },
+  {
+    term: 'bloomery',
+    definition:
+      'A furnace for smelting iron ore without melting it. The iron forms a spongy bloom that is hammered into shape.',
+  },
+  {
+    term: 'forge welding',
+    definition:
+      'The process of joining two pieces of metal by heating them and hammering them together.',
+  },
+  {
+    term: 'staircase',
+    definition:
+      'A set of steps leading from one level to another. In a stepwell, the staircase descends to the water.',
+  },
+  {
+    term: 'climate',
+    definition:
+      'The long-term pattern of weather in a region. Climate determines what crops grow and how water is managed.',
+  },
+  {
+    term: 'drought',
+    definition:
+      'A prolonged period of abnormally low rainfall. Droughts make water storage essential.',
+  },
+  {
+    term: 'stepwell',
+    definition:
+      'A well with a staircase leading down to the water level, built in dry regions of India.',
+  },
+  {
+    term: 'forging',
+    definition:
+      'The process of shaping metal by heating and hammering. Forging aligns the grain and strengthens the metal.',
+  },
+  {
+    term: 'sword',
+    definition:
+      'A bladed weapon used for cutting and thrusting. Swords require hard, tough steel.',
+  },
+  {
+    term: 'crucible',
+    definition:
+      'A container that can withstand very high temperatures. Used to melt and refine metals.',
+  },
+  {
+    term: 'phosphorus',
+    definition:
+      'A chemical element that in small amounts can form a protective oxide layer on iron.',
+  },
+  {
+    term: 'wrought',
+    definition:
+      'Iron that has been heated and worked by hammering. Wrought iron is tough and fibrous.',
+  },
+  {
+    term: 'iron',
+    definition:
+      'A strong, hard metal used for tools and construction. Iron is extracted from ore and is prone to rust.',
+  },
+  {
+    term: 'bloom',
+    definition:
+      'A spongy mass of iron produced in a bloomery furnace. The bloom is hammered to remove impurities.',
+  },
+  {
+    term: 'oxide',
+    definition:
+      'A compound of oxygen with another element. Iron oxide is rust.',
+  },
+  {
+    term: 'well',
+    definition:
+      'A hole dug to reach water underground. Wells can be deep or shallow.',
+  },
+  {
+    term: 'shaft',
+    definition:
+      'A vertical passage or hole. In a stepwell, the shaft is the well opening.',
+  },
+  {
+    term: 'stone',
+    definition:
+      'A hard, solid material from the earth. Stone is used for building and carving.',
+  },
+  {
+    term: 'carbon',
+    definition:
+      'An element that in steel determines hardness. Carbon content ranges from low to high.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
