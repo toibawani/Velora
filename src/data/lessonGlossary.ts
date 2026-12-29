@@ -7948,6 +7948,11 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A type of artificial intelligence model trained on vast amounts of text data. Large language models can generate text, answer questions, write code, and perform many other language tasks. They are typically based on the transformer architecture.',
   },
+  {
+    term: 'reinforcement learning',
+    definition:
+      'A type of machine learning where an agent learns to make decisions by interacting with an environment and receiving rewards or penalties. The agent learns a policy that maximizes cumulative reward over time.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
