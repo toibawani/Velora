@@ -1,4 +1,3 @@
-import { MEDICINE_REMAINING } from './lessonMedicineRemaining';
 /**
  * Medicine lessons.
  *
@@ -105,5 +104,3 @@ export const MEDICINE_CURRICULUM = {
     },
   ],
 };
-
-MEDICINE_CURRICULUM.modules.push(MEDICINE_REMAINING);

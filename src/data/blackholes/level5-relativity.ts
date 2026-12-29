@@ -95,32 +95,6 @@ const LEVEL_5: BlackHoleLevel = {
       source: 'Penrose (1969). The maximum idealised efficiency is about 20.7 percent; no practical extraction scheme has been demonstrated',
       sourceUrl: 'https://en.wikipedia.org/wiki/Penrose_process',
     },
-    {
-      id: 'special-relativity',
-      name: 'Special Relativity',
-      simple:
-        'Time and space are not fixed stages. They stretch and shrink depending on how fast you move, and no experiment can tell you who is really moving.',
-      deeper:
-        'Special relativity says the laws of physics are the same for everyone in steady motion, and the speed of light is the same for all of them. From those two facts it follows that moving clocks run slow, moving rulers shrink, and two events that one observer calls simultaneous another does not. None of this is about perception or illusion: the measurements are real, and they have been checked to many digits. The theory applies whenever gravity is weak enough to ignore, which is most of the universe most of the time. It is the reason mass and energy are the same quantity, written E equals m c squared, and the reason a fast particle weighs more than a slow one. The geometry behind it is {{spacetime}}, a four-dimensional continuum in which space and time are not separate stages but one fabric. Once you accept that fabric, the strange effects follow from ordinary geometry. The effects are not subtle at high speeds: a particle moving at ninety nine percent of the speed of light has a lifetime many times longer than the same particle at rest, and this has been measured in accelerators. The mathematics is the same mathematics that GPS satellites use every day to keep their clocks aligned.',
-      matters:
-        'It removes absolute time from physics and replaces it with a four-dimensional spacetime in which different observers slice time differently. It is the foundation on which general relativity builds, and it is tested every day by particle accelerators and GPS satellites, which would drift by kilometres per day without the correction. The same {{spacetime}} geometry reappears in every later level of this subject.',
-      status: 'established',
-      source: 'Einstein (1905); tested by particle accelerators and GPS to extreme precision',
-      sourceUrl: 'https://en.wikipedia.org/wiki/Special_relativity',
-    },
-    {
-      id: 'general-relativity',
-      name: 'General Relativity',
-      simple:
-        'Gravity is not a force pulling things together. It is the shape of space and time, and things fall because the ground is curved.',
-      deeper:
-        'General relativity says mass and energy curve spacetime, and objects move along the straightest paths available through that curve. There is no force of gravity in this picture: a falling apple and a planet in orbit are both coasting. The theory predicts that time runs slower in a gravitational field, that light bends around mass, and that accelerating masses send ripples through spacetime called gravitational waves. All three have been measured, the last in 2015. The theory is not a small correction to Newton: it replaces the whole mechanism, and Newton\'s laws emerge as the approximation that works when gravity is weak and speeds are slow. The curvature is the geometry of {{spacetime}} itself, and a black hole is simply a place where that curvature becomes extreme enough to trap light. The predictions are not merely qualitative: the bending of light by the Sun was measured during the 1919 eclipse, and the precession of Mercury\'s orbit, unexplained for decades, falls out of the equations without any adjustment. Gravitational waves, predicted in 1916, were detected a century later, confirming the dynamical part of the theory.',
-      matters:
-        'It is the theory that describes black holes, the expansion of the universe, and the bending of light by galaxies. It is the most precisely tested theory in physics in the strong-field regime, and it is also the one that refuses to join quantum mechanics, which is the open problem at the frontier. The {{spacetime}} picture is what makes the subject consistent.',
-      status: 'established',
-      source: 'Einstein (1915); gravitational waves detected by LIGO in 2015',
-      sourceUrl: 'https://en.wikipedia.org/wiki/General_relativity',
-    },
   ],
 };
 

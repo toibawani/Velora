@@ -1,4 +1,3 @@
-import { BIOLOGY_REMAINING } from './lessonBiologyRemaining';
 import { BIOLOGY_VIRUSES } from './lessonViruses';
 import { BIOLOGY_HEREDITY } from './lessonHeredity';
 /**
@@ -294,5 +293,3 @@ export const BIOLOGY_CURRICULUM = {
 };
 BIOLOGY_CURRICULUM.modules.push(BIOLOGY_VIRUSES);
 BIOLOGY_CURRICULUM.modules.push(BIOLOGY_HEREDITY);
-
-BIOLOGY_CURRICULUM.modules.push(BIOLOGY_REMAINING);

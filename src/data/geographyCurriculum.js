@@ -1,4 +1,3 @@
-import { GEOGRAPHY_REMAINING } from './lessonGeographyRemaining';
 import { GEOGRAPHY_EXTRA } from './secondBatchLessons';
 // Human-written curriculum for VELORA. Geography had 55 Atlas topics and no
 // curriculum at all. These lessons sit at the Atlas topic names, so a tap on
@@ -438,5 +437,3 @@ export const GEOGRAPHY_CURRICULUM = {
 };
 
 GEOGRAPHY_CURRICULUM.modules.push(GEOGRAPHY_EXTRA);
-
-GEOGRAPHY_CURRICULUM.modules.push(GEOGRAPHY_REMAINING);

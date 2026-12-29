@@ -1,4 +1,3 @@
-import { LITERATURE_REMAINING } from './lessonLiteratureRemaining';
 import { LITERATURE_EXTRA } from './secondBatchLessons';
 import { LITERATURE_EPIC } from './lessonEpic';
 import { LITERATURE_ALLEGORY } from './lessonAllegory';
@@ -445,5 +444,3 @@ LITERATURE_CURRICULUM.modules.push(LITERATURE_EXTRA);
 LITERATURE_CURRICULUM.modules.push(LITERATURE_EPIC);
 LITERATURE_CURRICULUM.modules.push(LITERATURE_ALLEGORY);
 LITERATURE_CURRICULUM.modules.push(LITERATURE_MODERNISM);
-
-LITERATURE_CURRICULUM.modules.push(LITERATURE_REMAINING);

@@ -78,8 +78,8 @@ describe('resolveAtlasTopic', () => {
     // The failure mode this whole design guards against: opening one subject's
     // material for every topic in the field, so the index shows "written" for
     // 88 topics when 10 have entries. 'Being' is listed but not written.
-    expect(at('philosophy', 'Nonexistent Topic').kind).toBe('unwritten');
-    expect(at('philosophy', 'Another Nonexistent').kind).toBe('unwritten');
+    expect(at('philosophy', 'Being').kind).toBe('unwritten');
+    expect(at('philosophy', 'Nietzsche').kind).toBe('unwritten');
   });
 
   test('routes the written computer science topics to the cs deep read, on their own level', () => {
@@ -117,8 +117,8 @@ describe('resolveAtlasTopic', () => {
     // for every topic in the discipline. 'Cloud Computing' is listed but has no
     // entry, so it stays unwritten rather than opening a level that does not
     // contain it.
-    expect(at('science', 'Nonexistent Topic').kind).toBe('unwritten');
-    expect(at('science', 'Another Nonexistent').kind).toBe('unwritten');
+    expect(at('science', 'Cloud Computing').kind).toBe('unwritten');
+    expect(at('science', 'Robotics').kind).toBe('unwritten');
   });
 
   test('reports an unwritten topic as unwritten instead of inventing content', () => {
@@ -126,9 +126,9 @@ describe('resolveAtlasTopic', () => {
     expect(at('science', 'Semiconductors')).toEqual({
       kind: 'lesson', subject: 'physics', topicId: 'semiconductors', title: 'Semiconductors', fieldId: 'science',
     });
-    // 'Nonexistent Topic' is not an Atlas topic, so it stays unwritten.
-    expect(at('political-science', 'Nonexistent Topic')).toEqual({
-      kind: 'unwritten', reason: 'no-content-yet', title: 'Nonexistent Topic', fieldId: 'political-science',
+    // 'Government' is a real Political Science Atlas topic with no lesson yet.
+    expect(at('political-science', 'Government')).toEqual({
+      kind: 'unwritten', reason: 'no-content-yet', title: 'Government', fieldId: 'political-science',
     });
   });
 
@@ -178,7 +178,7 @@ describe('resolveAtlasTopic', () => {
     expect(at('literature', 'Sonnet')).toEqual({
       kind: 'lesson', subject: 'literature', topicId: 'sonnet', title: 'Sonnet', fieldId: 'literature',
     });
-    expect(at('literature', 'Nonexistent Topic').kind).toBe('unwritten');
+    expect(at('literature', 'Haiku').kind).toBe('unwritten');
 
     // The same topic name under the physics discipline stays unwritten. That is
     // what proves the discipline decides the subject rather than the field.
@@ -197,9 +197,9 @@ describe('resolveAtlasTopic', () => {
     expect(at('geography', 'Monsoons')).toEqual({
       kind: 'lesson', subject: 'geography', topicId: 'monsoons', title: 'Monsoons', fieldId: 'geography',
     });
-    expect(at('geography', 'Nonexistent Topic').kind).toBe('unwritten');
-    expect(at('literature', 'Nonexistent Topic').kind).toBe('unwritten');
-    expect(at('political-science', 'Nonexistent Topic').kind).toBe('unwritten');
+    expect(at('geography', 'Currents').kind).toBe('unwritten');
+    expect(at('literature', 'Haiku').kind).toBe('unwritten');
+    expect(at('political-science', 'Equality').kind).toBe('unwritten');
 
     const unmapped = KNOWLEDGE_FIELDS.flatMap((field) =>
       field.disciplines.flatMap((discipline) =>
@@ -237,7 +237,7 @@ describe('fieldCoverage', () => {
     expect(coverage.written + coverage.unwritten + coverage.unmapped).toBe(topics.length);
     // Measured against the resolver after the latest content batches. If a
     // lesson lands, raise this in the same commit as the content.
-    expect(coverage.written).toBe(188);
+    expect(coverage.written).toBe(125);
     expect(coverage.unmapped).toBe(0);
   });
 
@@ -279,7 +279,7 @@ describe('fieldCoverage', () => {
       return kind === 'lesson' || kind === 'deep-read';
     }).length;
 
-    expect(written).toBe(1215);
+    expect(written).toBe(341);
     expect(all.length).toBeGreaterThan(500);
   });
 
@@ -313,29 +313,29 @@ describe('fieldCoverage', () => {
     // guess is worse than none, because the guess reads as knowledge.
     //
     // Written counts are measured against the resolver, field by field.
-    expect(perField.science.written).toBe(188);
+    expect(perField.science.written).toBe(125);
     // Philosophy is 22: ten deep-read topics, Stoicism and Existentialism by
     // exact title, Philosophy of Science, and eight topics now reached through
     // the lesson aliases (Truth; Duty and Virtue; Deductive Reasoning and
     // Arguments; Mind-Body Problem; Justice and Liberty). Before the alias map
     // existed this read 14, and Logic, Political Philosophy and Philosophy of
     // Mind were written but uncounted.
-    expect(perField.philosophy.written).toBe(88);
+    expect(perField.philosophy.written).toBe(27);
     // History: two pre-existing lessons, plus the twelve history entries.
-    expect(perField.history.written).toBe(78);
+    expect(perField.history.written).toBe(20);
     expect(perField.history.total).toBe(78);
     // The three fields with no curriculum must still report as unwritten rather
     // than quietly counting as written, and their totals still have to sum.
-    expect(perField['political-science'].written).toBe(73);
-    expect(perField.geography.written).toBe(55);
+    expect(perField['political-science'].written).toBe(14);
+    expect(perField.geography.written).toBe(8);
     // Literature is written now: six lessons at the Atlas topics Sonnet,
     // Novel, Tragedy, Magical Realism, Epic and Modernism, plus the second-batch
     // Metaphor lesson. The rest still report unwritten.
-    expect(perField.literature.written).toBe(92);
+    expect(perField.literature.written).toBe(11);
     // And the parts still have to add up to the whole, which is what catches a
     // field being added to the map but never counted.
     const summed = Object.values(perField).reduce((total, field) => total + field.written, 0);
-    expect(summed).toBe(1215);
+    expect(summed).toBe(341);
   });
 
   test('every written philosophy lesson is reachable from at least one Atlas topic', () => {
