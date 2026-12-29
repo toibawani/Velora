@@ -9374,6 +9374,31 @@ const TERMS: LessonGlossaryEntry[] = [
       'A visual representation. Early letters were pictures.',
   },
   {
+    term: 'endangered',
+    definition:
+      'At risk of extinction. Endangered languages are losing speakers.',
+  },
+  {
+    term: 'speaker',
+    definition:
+      'A person who speaks a language. Speakers are the life of a language.',
+  },
+  {
+    term: 'diversity',
+    definition:
+      'Variety. Linguistic diversity is vast.',
+  },
+  {
+    term: 'cognition',
+    definition:
+      'Mental processes. Languages reveal cognition.',
+  },
+  {
+    term: 'death',
+    definition:
+      'The end of a language. Language death is tragic.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
