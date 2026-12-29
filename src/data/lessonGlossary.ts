@@ -8744,6 +8744,46 @@ const TERMS: LessonGlossaryEntry[] = [
       'A pattern that repeats at different scales. Fractals create a sense of infinity.',
   },
   {
+    term: 'language',
+    definition:
+      'A system of communication using words and grammar. Languages can be spoken, signed or written.',
+  },
+  {
+    term: 'grammar',
+    definition:
+      'The rules that govern the structure of a language. Grammar includes syntax and morphology.',
+  },
+  {
+    term: 'recursion',
+    definition:
+      'The embedding of a structure within itself. In language, recursion allows clauses within clauses.',
+  },
+  {
+    term: 'clause',
+    definition:
+      'A group of words with a subject and a verb. Clauses can be embedded in other clauses.',
+  },
+  {
+    term: 'vocabulary',
+    definition:
+      'The set of words in a language. Vocabulary size varies greatly between languages.',
+  },
+  {
+    term: 'tonal',
+    definition:
+      'A language in which pitch changes meaning. Many languages, including Piraha, are tonal.',
+  },
+  {
+    term: 'speech',
+    definition:
+      'The production of sounds for communication. Speech is the primary mode of language.',
+  },
+  {
+    term: 'syntax',
+    definition:
+      'The rules for combining words into sentences. Syntax is a core part of grammar.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
