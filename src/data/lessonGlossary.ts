@@ -9274,6 +9274,46 @@ const TERMS: LessonGlossaryEntry[] = [
       'A unit of language. Words can be euphemisms.',
   },
   {
+    term: 'code-switching',
+    definition:
+      'Alternating between languages in conversation. Code-switching is common.',
+  },
+  {
+    term: 'bilingual',
+    definition:
+      'Fluent in two languages. Bilinguals code-switch.',
+  },
+  {
+    term: 'fluency',
+    definition:
+      'The ability to speak smoothly. Fluency is needed for code-switching.',
+  },
+  {
+    term: 'constraint',
+    definition:
+      'A limitation. Code-switching has grammatical constraints.',
+  },
+  {
+    term: 'competence',
+    definition:
+      'The ability to use language. Bilingual competence is real.',
+  },
+  {
+    term: 'identity',
+    definition:
+      'A sense of self. Code-switching reflects identity.',
+  },
+  {
+    term: 'sentence',
+    definition:
+      'A grammatical unit. Code-switching can occur within sentences.',
+  },
+  {
+    term: 'conversation',
+    definition:
+      'An exchange of speech. Code-switching occurs in conversation.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
