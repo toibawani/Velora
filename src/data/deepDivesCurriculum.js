@@ -153,6 +153,7 @@ import { DEEP_LING_K } from './lessonPidgin';
 import { DEEP_LING_L } from './lessonAnimalComm';
 import { DEEP_LING_M } from './lessonColour';
 import { DEEP_LING_N } from './lessonSapirWhorf';
+import { DEEP_LING_O } from './lessonBrahmi';
 
 export const DEEP_DIVES_CURRICULUM = {
   name: 'Deep Dives',
@@ -311,5 +312,6 @@ export const DEEP_DIVES_CURRICULUM = {
     DEEP_LING_L,
     DEEP_LING_M,
     DEEP_LING_N,
+    DEEP_LING_O,
   ],
 };

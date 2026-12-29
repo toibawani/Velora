@@ -9149,6 +9149,26 @@ const TERMS: LessonGlossaryEntry[] = [
       'A test to discover something. Experiments test the Sapir-Whorf hypothesis.',
   },
   {
+    term: 'diacritic',
+    definition:
+      'A mark added to a letter. Diacritics indicate vowels in Brahmi.',
+  },
+  {
+    term: 'origin',
+    definition:
+      'The beginning or source. The origin of Brahmi is debated.',
+  },
+  {
+    term: 'evidence',
+    definition:
+      'Facts that support a conclusion. Evidence is used to determine origins.',
+  },
+  {
+    term: 'indigenous',
+    definition:
+      'Native to a place. The indigenous origin of Brahmi is favoured.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
