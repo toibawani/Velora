@@ -9424,6 +9424,41 @@ const TERMS: LessonGlossaryEntry[] = [
       'A system of ideas. Linguistic theories can be tested with constructed languages.',
   },
   {
+    term: 'manuscript',
+    definition:
+      'A handwritten document. The Voynich Manuscript is undeciphered.',
+  },
+  {
+    term: 'voynich',
+    definition:
+      'Relating to the Voynich Manuscript. The Voynich Manuscript is mysterious.',
+  },
+  {
+    term: 'cryptanalysis',
+    definition:
+      'The study of breaking codes. Cryptanalysis has failed on the Voynich.',
+  },
+  {
+    term: 'botanical',
+    definition:
+      'Relating to plants. The Voynich has botanical illustrations.',
+  },
+  {
+    term: 'illustration',
+    definition:
+      'A picture in a book. The Voynich has strange illustrations.',
+  },
+  {
+    term: 'mystery',
+    definition:
+      'Something unexplained. The Voynich Manuscript is a mystery.',
+  },
+  {
+    term: 'unknown',
+    definition:
+      'Not known. The Voynich script is unknown.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
