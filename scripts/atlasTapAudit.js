@@ -70,7 +70,9 @@ const main = async () => {
 
   for (const field of fields) {
     await page.goto(`${url}${field.href}`, { waitUntil: 'domcontentloaded' });
-    await page.waitForSelector('.discipline-list a.discipline-row, .topic-rows a.topic-row', { timeout: 20000 });
+    // A field with one discipline redirects straight to it; when nothing is
+    // written there yet the page is the honest empty note, not a topic list.
+    await page.waitForSelector('.discipline-list a.discipline-row, .topic-rows a.topic-row, .ui-empty-note', { timeout: 20000 });
     const disciplines = await page.evaluate(() =>
       [...document.querySelectorAll('.discipline-list a.discipline-row')].map((row) => ({
         href: row.getAttribute('href'),
@@ -79,8 +81,16 @@ const main = async () => {
     );
     if (disciplines.length === 0) {
       // One-discipline field: the redirect landed on the discipline itself.
-      const title = await page.$eval('main h1', (h1) => h1.textContent.trim()).catch(() => null);
-      disciplines.push({ href: new URL(page.url()).pathname, text: title || field.href });
+      // An empty discipline has no topic rows, so record what it says instead.
+      const state = await page.evaluate(() => ({
+        title: document.querySelector('main h1')?.textContent.trim() || null,
+        empty: /Nothing written here yet\./.test(document.body.innerText),
+      }));
+      if (state.empty) {
+        console.log(`field ${field.href}: nothing written yet (empty note shown)`);
+        continue;
+      }
+      disciplines.push({ href: new URL(page.url()).pathname, text: state.title || field.href });
     }
 
     for (const discipline of disciplines) {
