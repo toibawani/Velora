@@ -265,3 +265,9 @@ Status: Not started.
 - Added glossary term: AI ethics.
 - Added deep-dive lesson: AI Ethics (deep-dives/ai-ethics) with 3 sections.
 - Lesson is in baseline; needs expansion to meet 1,200-word bar.
+
+## Content batch (2026-12-29) continued 13
+
+- Added glossary term: model evaluation.
+- Added deep-dive lesson: Model Evaluation (deep-dives/model-evaluation) with 3 sections.
+- Lesson is in baseline; needs expansion to meet 1,200-word bar.
