@@ -8118,6 +8118,141 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The rate at which new cases of a condition appear in a population over time. Incidence matters more than prevalence for screening decisions.',
   },
+  {
+    term: 'water-cement ratio',
+    definition:
+      'The mass of water divided by the mass of cement in a concrete mix. A lower ratio makes stronger, denser concrete but is harder to pour.',
+  },
+  {
+    term: 'automaton',
+    definition:
+      'A machine that moves or acts on its own, without a person pushing it at every moment. The word is Greek for self-moving.',
+  },
+  {
+    term: 'pneumatics',
+    definition:
+      'The branch of engineering that uses compressed air to transmit force and motion. Air is springy, so pneumatic machines feel softer than hydraulic ones.',
+  },
+  {
+    term: 'hydraulics',
+    definition:
+      'The branch of engineering that uses liquid under pressure to transmit force. Because water is incompressible, hydraulic systems can carry very large forces.',
+  },
+  {
+    term: 'aeolipile',
+    definition:
+      'A hollow sphere with bent nozzles that spins when steam escapes from them. Hero of Alexandria described it in the first century AD; it is an early reaction turbine.',
+  },
+  {
+    term: 'flight',
+    definition:
+      'In a screw, the helical blade that pushes the material along. The word comes from the idea of a thing that flies along a path.',
+  },
+  {
+    term: 'inclined plane',
+    definition:
+      'A flat surface tilted at an angle, one of the simple machines. It trades distance for force: a load is easier to lift along the slope than straight up.',
+  },
+  {
+    term: 'shaduf',
+    definition:
+      'A counterweighted lever with a bucket, used since ancient times to lift water from a river or well. One person can operate it.',
+  },
+  {
+    term: 'noria',
+    definition:
+      'A large water wheel with buckets or pots attached to its rim, turned by a river to lift water. It is a passive pump that needs no fuel.',
+  },
+  {
+    term: 'chain pump',
+    definition:
+      'A loop of chain with buckets or discs that lifts water as it turns. It can reach deeper than a shaduf and is simple to maintain.',
+  },
+  {
+    term: 'galvanic cell',
+    definition:
+      'A device that produces electricity from a chemical reaction between two different metals in an electrolyte. It is the basic unit of a battery.',
+  },
+  {
+    term: 'acid',
+    definition:
+      'A substance that donates hydrogen ions in solution. Acids taste sour and react with metals and carbonates.',
+  },
+  {
+    term: 'aggregate',
+    definition:
+      'The stones, gravel, or sand mixed into concrete or mortar. It makes up most of the volume and gives the material its bulk.',
+  },
+  {
+    term: 'aluminous tobermorite',
+    definition:
+      'A crystalline mineral that forms when volcanic ash reacts with lime in seawater. It grows in concrete pores and strengthens the material over centuries.',
+  },
+  {
+    term: 'battery',
+    definition:
+      'A device that stores chemical energy and releases it as electricity. A single cell produces a small voltage; cells in series add their voltages.',
+  },
+  {
+    term: 'copper',
+    definition:
+      'A reddish metal that conducts electricity and heat well. It is used in wires, pipes, and coins.',
+  },
+  {
+    term: 'concrete',
+    definition:
+      'A building material made by mixing cement, water, and aggregate. It is strong in compression but weak in tension unless reinforced.',
+  },
+  {
+    term: 'crystalline',
+    definition:
+      'Having atoms arranged in a regular, repeating pattern. Crystals grow from solutions and have flat faces and sharp edges.',
+  },
+  {
+    term: 'current',
+    definition:
+      'A flow of electric charge through a conductor. It is measured in amperes, and it requires a complete circuit to flow.',
+  },
+  {
+    term: 'electrolyte',
+    definition:
+      'A liquid or solution that conducts electricity by carrying ions. Salt water, vinegar, and battery acid are all electrolytes.',
+  },
+  {
+    term: 'hydraulic',
+    definition:
+      'Relating to the use of liquid under pressure to transmit force. Hydraulic systems can lift heavy loads with small inputs.',
+  },
+  {
+    term: 'lime',
+    definition:
+      'Calcium oxide or calcium hydroxide, made by heating limestone. It is a binder in mortar and concrete and sets by reacting with carbon dioxide or water.',
+  },
+  {
+    term: 'pozzolana',
+    definition:
+      'A volcanic ash that reacts with lime to form a cement that sets underwater. Named after Pozzuoli, near Naples.',
+  },
+  {
+    term: 'pressure',
+    definition:
+      'Force divided by area, measured in pascals. It describes how hard a fluid or solid pushes on a surface.',
+  },
+  {
+    term: 'pump',
+    definition:
+      'A machine that moves fluid by mechanical action. Pumps can be positive-displacement, like a screw, or dynamic, like a centrifugal pump.',
+  },
+  {
+    term: 'self-healing',
+    definition:
+      'The ability of a material to repair cracks on its own. Roman concrete heals through slow mineral reactions with water.',
+  },
+  {
+    term: 'turbine',
+    definition:
+      'A machine that extracts energy from a moving fluid, such as steam, water, or air, by turning a shaft. Turbines drive generators and jet engines.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */

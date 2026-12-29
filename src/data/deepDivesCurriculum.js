@@ -116,6 +116,10 @@ import { DEEP_ML_N } from './lessonAIEthics';
 import { DEEP_ML_O } from './lessonModelEvaluation';
 import { DEEP_ML_P } from './lessonCapstone';
 import { DEEP_ML_Q } from './lessonStatistics';
+import { DEEP_ANCIENT_A } from './lessonRomanConcrete';
+import { DEEP_ANCIENT_B } from './lessonGreekAutomata';
+import { DEEP_ANCIENT_C } from './lessonArchimedesScrew';
+import { DEEP_ANCIENT_D } from './lessonBaghdadBattery';
 
 export const DEEP_DIVES_CURRICULUM = {
   name: 'Deep Dives',
@@ -237,5 +241,9 @@ export const DEEP_DIVES_CURRICULUM = {
     DEEP_ML_O,
     DEEP_ML_P,
     DEEP_ML_Q,
+    DEEP_ANCIENT_A,
+    DEEP_ANCIENT_B,
+    DEEP_ANCIENT_C,
+    DEEP_ANCIENT_D,
   ],
 };
