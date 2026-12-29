@@ -17,17 +17,17 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 36 |
 | Disciplines | 68 |
 | Atlas topics | 1215 |
-| Topics that open a read | 846 (70%) |
-| Lessons | 808 (676 done to the bar) |
+| Topics that open a read | 851 (70%) |
+| Lessons | 813 (681 done to the bar) |
 | Concept entries | 38 (34 done to the bar) |
 | Written but below the bar | 136 |
-| Empty (no read) | 369 |
+| Empty (no read) | 364 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 4 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 9 |
-| Inline glossary links, resolved / total | 14702 / 14702 |
+| Inline glossary links, resolved / total | 14996 / 14996 |
 
 ## By field
 
@@ -35,7 +35,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Science | 188 | 110 (29) | 15 (12) | 84 | 63 | 978 | 785 | 125 | 100 | 9 |
 | Philosophy | 88 | 16 (0) | 11 (10) | 17 | 61 | 744 | 479 | 27 | 16 | 0 |
-| History | 78 | 8 (0) | 12 (12) | 8 | 58 | 854 | 330 | 20 | 20 | 0 |
+| History | 78 | 13 (5) | 12 (12) | 8 | 53 | 932 | 1203 | 25 | 25 | 0 |
 | Political Science | 73 | 14 (7) | 0 (0) | 7 | 59 | 1512 | 1576 | 14 | 14 | 0 |
 | Geography | 55 | 8 (0) | 0 (0) | 8 | 47 | 907 | 862 | 8 | 8 | 0 |
 | Literature | 92 | 11 (3) | 0 (0) | 8 | 81 | 1128 | 871 | 11 | 11 | 0 |
@@ -75,7 +75,6 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Discipline | topics | lessons (done) | entries (done) | thin | empty | avg words | median | sourced | linked | sim/game |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Philosophy / Major Philosophers | 26 | 0 (0) | 0 (0) | 0 | 26 | 0 | 0 | 0 | 0 | 0 |
-| History / Prehistory | 6 | 0 (0) | 0 (0) | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | History / Medieval History | 10 | 0 (0) | 0 (0) | 0 | 10 | 0 | 0 | 0 | 0 | 0 |
 | History / Regional History | 6 | 0 (0) | 0 (0) | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | History / History Themes | 10 | 0 (0) | 0 (0) | 0 | 10 | 0 | 0 | 0 | 0 | 0 |
@@ -94,6 +93,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Literature / Literary Movements | 15 | 2 (1) | 0 (0) | 1 | 13 | 1231 | 1601 | 2 | 2 | 0 |
 | Literature / Literary Analysis | 13 | 2 (1) | 0 (0) | 1 | 11 | 1651 | 2074 | 2 | 2 | 0 |
 | Philosophy / Philosophical Traditions | 25 | 2 (0) | 1 (1) | 2 | 22 | 415 | 479 | 3 | 1 | 0 |
+| History / Prehistory | 6 | 3 (3) | 0 (0) | 0 | 3 | 1232 | 1225 | 3 | 3 | 0 |
 | Political Science / Political Institutions | 10 | 3 (0) | 0 (0) | 3 | 7 | 881 | 900 | 3 | 3 | 0 |
 | Medicine / Public Health | 3 | 3 (2) | 0 (0) | 1 | 0 | 965 | 1207 | 3 | 3 | 0 |
 | History / Modern History | 12 | 0 (0) | 4 (4) | 0 | 8 | 285 | 276 | 4 | 4 | 0 |
@@ -101,7 +101,6 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Literature / Literary Forms | 22 | 6 (1) | 0 (0) | 5 | 16 | 963 | 854 | 6 | 6 | 0 |
 | Mathematics / Applied Mathematics | 6 | 6 (6) | 0 (0) | 0 | 0 | 1243 | 1245 | 6 | 6 | 0 |
 | Medicine / Medical Sciences | 6 | 6 (5) | 0 (0) | 1 | 0 | 1296 | 1284 | 6 | 6 | 0 |
-| History / Ancient History | 11 | 4 (0) | 3 (3) | 4 | 4 | 1224 | 1761 | 7 | 7 | 0 |
 | History / Early Modern History | 7 | 2 (0) | 5 (5) | 2 | 0 | 569 | 302 | 7 | 7 | 0 |
 | Political Science / Political Theory | 19 | 7 (4) | 0 (0) | 3 | 12 | 1394 | 1576 | 7 | 7 | 0 |
 | Geography / Physical Geography | 20 | 7 (0) | 0 (0) | 7 | 13 | 913 | 850 | 7 | 7 | 0 |
@@ -109,6 +108,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Psychology / Social Psychology | 7 | 7 (7) | 0 (0) | 0 | 0 | 1242 | 1246 | 7 | 7 | 0 |
 | Economics / Macroeconomics | 7 | 7 (7) | 0 (0) | 0 | 0 | 1606 | 1257 | 7 | 7 | 0 |
 | Economics / Microeconomics | 7 | 7 (7) | 0 (0) | 0 | 0 | 1258 | 1266 | 7 | 7 | 0 |
+| History / Ancient History | 11 | 6 (2) | 3 (3) | 4 | 2 | 1232 | 1286 | 9 | 9 | 0 |
 | Mathematics / Pure Mathematics | 9 | 9 (8) | 0 (0) | 1 | 0 | 1437 | 1377 | 9 | 9 | 0 |
 | Law / Law | 10 | 10 (10) | 0 (0) | 0 | 0 | 2321 | 2277 | 10 | 10 | 0 |
 | Religion / Religion | 10 | 10 (10) | 0 (0) | 0 | 0 | 2094 | 2160 | 10 | 10 | 0 |
@@ -145,7 +145,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 846 rows.
+Every topic that opens a read, with its measured length. 851 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -390,7 +390,9 @@ Every topic that opens a read, with its measured length. 846 rows.
 | History / Ancient History | Ancient China | lesson | 1894 | 14 | 5 | 4 | 2 | thin |
 | History / Ancient History | Ancient Egypt | deep-read | 341 | 4 | 1 | 1 | 1 | done |
 | History / Ancient History | Ancient Greece | deep-read | 310 | 4 | 1 | 4 | 1 | done |
+| History / Ancient History | Ancient India | lesson | 1286 | 15 | 2 | 65 | 0 | done |
 | History / Ancient History | Ancient Rome | deep-read | 320 | 4 | 1 | 1 | 0 | done |
+| History / Prehistory | Bronze Age | lesson | 1267 | 14 | 2 | 59 | 1 | done |
 | History / Modern History | Cold War | deep-read | 265 | 4 | 1 | 3 | 2 | done |
 | History / Early Modern History | Colonialism | deep-read | 314 | 4 | 1 | 2 | 0 | done |
 | History / Modern History | Decolonization | deep-read | 269 | 4 | 1 | 1 | 2 | done |
@@ -399,11 +401,14 @@ Every topic that opens a read, with its measured length. 846 rows.
 | History / Ancient History | Indus Valley Civilization | lesson | 2127 | 16 | 6 | 6 | 1 | thin |
 | History / Indian History | Indus Valley Civilization | lesson | 2127 | 16 | 6 | 6 | 1 | thin |
 | History / Early Modern History | Industrial Revolution | lesson | 1224 | 11 | 4 | 5 | 3 | thin |
+| History / Prehistory | Iron Age | lesson | 1225 | 14 | 2 | 58 | 1 | done |
 | History / Indian History | Mauryan Empire | lesson | 1262 | 8 | 3 | 3 | 0 | thin |
+| History / Ancient History | Maya Civilization | lesson | 1231 | 14 | 2 | 58 | 1 | done |
 | History / Ancient History | Mesopotamia | lesson | 1817 | 14 | 5 | 5 | 2 | thin |
 | History / Ancient History | Persian Empires | lesson | 1761 | 13 | 5 | 4 | 0 | thin |
 | History / Early Modern History | Reformation | deep-read | 298 | 4 | 1 | 2 | 2 | done |
 | History / Early Modern History | Scientific Revolution | deep-read | 272 | 4 | 1 | 1 | 0 | done |
+| History / Prehistory | Stone Age | lesson | 1203 | 13 | 2 | 54 | 1 | done |
 | History / Early Modern History | The Renaissance | lesson | 1301 | 12 | 5 | 6 | 2 | thin |
 | History / Modern History | World War I | deep-read | 276 | 4 | 1 | 1 | 0 | done |
 | Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | Archaic Human Interbreeding | lesson | 4559 | 9 | 2 | 24 | 0 | done |
