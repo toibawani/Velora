@@ -271,3 +271,9 @@ Status: Not started.
 - Added glossary term: model evaluation.
 - Added deep-dive lesson: Model Evaluation (deep-dives/model-evaluation) with 3 sections.
 - Lesson is in baseline; needs expansion to meet 1,200-word bar.
+
+## Content batch (2026-12-29) continued 14
+
+- Added glossary term: capstone project.
+- Added deep-dive lesson: Capstone Projects (deep-dives/capstone-project) with 3 sections.
+- Lesson is in baseline; needs expansion to meet 1,200-word bar.
