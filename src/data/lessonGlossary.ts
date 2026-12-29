@@ -9234,6 +9234,46 @@ const TERMS: LessonGlossaryEntry[] = [
       'An institution for education. Schools brought deaf children together.',
   },
   {
+    term: 'euphemism',
+    definition:
+      'A polite word replacing an unpleasant one. Euphemisms are common.',
+  },
+  {
+    term: 'treadmill',
+    definition:
+      'A cycle that repeats. The euphemism treadmill is a repeating cycle.',
+  },
+  {
+    term: 'polite',
+    definition:
+      'Socially acceptable. Polite words are used to avoid offence.',
+  },
+  {
+    term: 'taint',
+    definition:
+      'To become associated with something negative. Euphemisms become tainted.',
+  },
+  {
+    term: 'association',
+    definition:
+      'A connection between ideas. Association causes tainting.',
+  },
+  {
+    term: 'disability',
+    definition:
+      'A condition limiting abilities. Disability terms show the treadmill.',
+  },
+  {
+    term: 'social',
+    definition:
+      'Relating to society. Euphemisms are social phenomena.',
+  },
+  {
+    term: 'word',
+    definition:
+      'A unit of language. Words can be euphemisms.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',

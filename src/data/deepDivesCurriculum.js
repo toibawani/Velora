@@ -157,6 +157,7 @@ import { DEEP_LING_O } from './lessonBrahmi';
 import { DEEP_LING_P } from './lessonSanskrit';
 import { DEEP_LING_Q } from './lessonWriting';
 import { DEEP_LING_R } from './lessonNicaraguan';
+import { DEEP_LING_S } from './lessonEuphemism';
 
 export const DEEP_DIVES_CURRICULUM = {
   name: 'Deep Dives',
@@ -319,5 +320,6 @@ export const DEEP_DIVES_CURRICULUM = {
     DEEP_LING_P,
     DEEP_LING_Q,
     DEEP_LING_R,
+    DEEP_LING_S,
   ],
 };
