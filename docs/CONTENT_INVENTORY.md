@@ -17,17 +17,17 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 36 |
 | Disciplines | 68 |
 | Atlas topics | 1215 |
-| Topics that open a read | 369 (30%) |
-| Lessons | 334 (202 done to the bar) |
+| Topics that open a read | 370 (30%) |
+| Lessons | 335 (203 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
 | Written but below the bar | 136 |
-| Empty (no read) | 846 |
+| Empty (no read) | 845 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 4 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 2744 / 2744 |
+| Inline glossary links, resolved / total | 2755 / 2755 |
 
 ## By field
 
@@ -50,7 +50,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Cognitive Science & Perception | 25 | 25 (25) | 0 (0) | 0 | 0 | 1323 | 1291 | 25 | 25 | 0 |
 | Weird Biology & Unusual Life Forms | 37 | 37 (37) | 0 (0) | 0 | 0 | 2132 | 1766 | 37 | 37 | 0 |
 | Ancient Engineering & Forgotten Technologies | 25 | 23 (23) | 0 (0) | 0 | 2 | 1283 | 1202 | 23 | 23 | 0 |
-| Linguistic Mysteries & Unusual Languages | 25 | 5 (5) | 0 (0) | 0 | 20 | 1397 | 1247 | 5 | 5 | 0 |
+| Linguistic Mysteries & Unusual Languages | 25 | 6 (6) | 0 (0) | 0 | 19 | 1508 | 1498 | 6 | 6 | 0 |
 | Law, Crime & Forensic Science | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Oceanography & Deep-Sea Mysteries | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Architecture, Urbanism & Design | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
@@ -122,8 +122,8 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Medicine / Public Health | 3 | 3 (2) | 0 (0) | 1 | 0 | 965 | 1207 | 3 | 3 | 0 |
 | History / Modern History | 12 | 0 (0) | 4 (4) | 0 | 8 | 285 | 276 | 4 | 4 | 0 |
 | Science / Earth & Environmental Science | 16 | 5 (0) | 0 (0) | 5 | 11 | 905 | 778 | 5 | 5 | 0 |
-| Linguistic Mysteries & Unusual Languages / Linguistics | 25 | 5 (5) | 0 (0) | 0 | 20 | 1397 | 1247 | 5 | 5 | 0 |
 | Literature / Literary Forms | 22 | 6 (1) | 0 (0) | 5 | 16 | 963 | 854 | 6 | 6 | 0 |
+| Linguistic Mysteries & Unusual Languages / Linguistics | 25 | 6 (6) | 0 (0) | 0 | 19 | 1508 | 1498 | 6 | 6 | 0 |
 | History / Ancient History | 11 | 4 (0) | 3 (3) | 4 | 4 | 1224 | 1761 | 7 | 7 | 0 |
 | History / Early Modern History | 7 | 2 (0) | 5 (5) | 2 | 0 | 569 | 302 | 7 | 7 | 0 |
 | Political Science / Political Theory | 19 | 7 (4) | 0 (0) | 3 | 12 | 1394 | 1576 | 7 | 7 | 0 |
@@ -145,7 +145,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 369 rows.
+Every topic that opens a read, with its measured length. 370 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -278,6 +278,7 @@ Every topic that opens a read, with its measured length. 369 rows.
 | Linguistic Mysteries & Unusual Languages / Linguistics | The Language of the Sentinelese | lesson | 1209 | 6 | 3 | 8 | 0 | done |
 | Linguistic Mysteries & Unusual Languages / Linguistics | The Origins of Proto-Indo-European | lesson | 1498 | 6 | 3 | 8 | 0 | done |
 | Linguistic Mysteries & Unusual Languages / Linguistics | The Piraha Language Debate | lesson | 1247 | 7 | 3 | 9 | 0 | done |
+| Linguistic Mysteries & Unusual Languages / Linguistics | The Rongorongo Script | lesson | 2066 | 6 | 3 | 11 | 0 | done |
 | Linguistic Mysteries & Unusual Languages / Linguistics | Whistled Languages | lesson | 1201 | 7 | 3 | 8 | 0 | done |
 | Literature / Literary Analysis | Allegory | lesson | 2074 | 10 | 4 | 14 | 0 | done |
 | Literature / Literary Forms | Epic | lesson | 1590 | 8 | 4 | 8 | 0 | done |

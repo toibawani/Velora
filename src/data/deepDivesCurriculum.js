@@ -144,6 +144,7 @@ import { DEEP_LING_B } from './lessonWhistled';
 import { DEEP_LING_C } from './lessonSentinelese';
 import { DEEP_LING_D } from './lessonProtoIE';
 import { DEEP_LING_E } from './lessonEtruscan';
+import { DEEP_LING_F } from './lessonRongorongo';
 
 export const DEEP_DIVES_CURRICULUM = {
   name: 'Deep Dives',
@@ -293,5 +294,6 @@ export const DEEP_DIVES_CURRICULUM = {
     DEEP_LING_C,
     DEEP_LING_D,
     DEEP_LING_E,
+    DEEP_LING_F,
   ],
 };
