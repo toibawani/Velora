@@ -9089,6 +9089,36 @@ const TERMS: LessonGlossaryEntry[] = [
       'A partner for reproduction. Animals communicate to find mates.',
   },
   {
+    term: 'colour',
+    definition:
+      'The visual perception of light. Colour terms vary across languages.',
+  },
+  {
+    term: 'perception',
+    definition:
+      'The process of interpreting sensory information. Perception can be affected by language.',
+  },
+  {
+    term: 'relativity',
+    definition:
+      'The idea that language affects thought. Linguistic relativity is debated.',
+  },
+  {
+    term: 'term',
+    definition:
+      'A word with a specific meaning. Terms vary across languages.',
+  },
+  {
+    term: 'culture',
+    definition:
+      'The customs and beliefs of a group. Culture influences language.',
+  },
+  {
+    term: 'effect',
+    definition:
+      'A change or result. Language can have effects on perception.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',

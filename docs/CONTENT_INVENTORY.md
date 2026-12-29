@@ -17,17 +17,17 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 36 |
 | Disciplines | 68 |
 | Atlas topics | 1215 |
-| Topics that open a read | 376 (31%) |
-| Lessons | 341 (209 done to the bar) |
+| Topics that open a read | 377 (31%) |
+| Lessons | 342 (210 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
 | Written but below the bar | 136 |
-| Empty (no read) | 839 |
+| Empty (no read) | 838 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 4 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 2815 / 2815 |
+| Inline glossary links, resolved / total | 2826 / 2826 |
 
 ## By field
 
@@ -50,7 +50,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Cognitive Science & Perception | 25 | 25 (25) | 0 (0) | 0 | 0 | 1323 | 1291 | 25 | 25 | 0 |
 | Weird Biology & Unusual Life Forms | 37 | 37 (37) | 0 (0) | 0 | 0 | 2132 | 1766 | 37 | 37 | 0 |
 | Ancient Engineering & Forgotten Technologies | 25 | 23 (23) | 0 (0) | 0 | 2 | 1283 | 1202 | 23 | 23 | 0 |
-| Linguistic Mysteries & Unusual Languages | 25 | 12 (12) | 0 (0) | 0 | 13 | 1800 | 2066 | 12 | 12 | 0 |
+| Linguistic Mysteries & Unusual Languages | 25 | 13 (13) | 0 (0) | 0 | 12 | 1818 | 2061 | 13 | 13 | 0 |
 | Law, Crime & Forensic Science | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Oceanography & Deep-Sea Mysteries | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Architecture, Urbanism & Design | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
@@ -133,8 +133,8 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Science / Biology | 43 | 11 (2) | 0 (0) | 9 | 32 | 896 | 739 | 11 | 3 | 0 |
 | Science / Space Science | 23 | 11 (5) | 0 (0) | 6 | 12 | 1606 | 1277 | 11 | 11 | 0 |
 | Science / Computer Science | 19 | 1 (0) | 11 (8) | 4 | 7 | 446 | 389 | 12 | 9 | 0 |
-| Linguistic Mysteries & Unusual Languages / Linguistics | 25 | 12 (12) | 0 (0) | 0 | 13 | 1800 | 2066 | 12 | 12 | 0 |
 | Kashmiri Culture, Religion & History / Kashmir Studies | 12 | 12 (12) | 0 (0) | 0 | 0 | 1778 | 1756 | 12 | 12 | 0 |
+| Linguistic Mysteries & Unusual Languages / Linguistics | 25 | 13 (13) | 0 (0) | 0 | 12 | 1818 | 2061 | 13 | 13 | 0 |
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | 25 | 23 (23) | 0 (0) | 0 | 2 | 1283 | 1202 | 23 | 23 | 0 |
 | Philosophy / Branches | 37 | 14 (0) | 10 (9) | 15 | 13 | 786 | 479 | 24 | 15 | 0 |
 | Advanced Physics & Theoretical Science / Theoretical Physics | 25 | 25 (25) | 0 (0) | 0 | 0 | 1784 | 1750 | 25 | 25 | 0 |
@@ -145,7 +145,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 376 rows.
+Every topic that opens a read, with its measured length. 377 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -280,6 +280,7 @@ Every topic that opens a read, with its measured length. 376 rows.
 | Linguistic Mysteries & Unusual Languages / Linguistics | The Language of Animal Communication | lesson | 2061 | 6 | 3 | 9 | 0 | done |
 | Linguistic Mysteries & Unusual Languages / Linguistics | The Language of the Sentinelese | lesson | 1209 | 6 | 3 | 8 | 0 | done |
 | Linguistic Mysteries & Unusual Languages / Linguistics | The Linear A Script | lesson | 2096 | 6 | 3 | 11 | 0 | done |
+| Linguistic Mysteries & Unusual Languages / Linguistics | The Linguistic Relativity of Colour | lesson | 2044 | 6 | 3 | 11 | 0 | done |
 | Linguistic Mysteries & Unusual Languages / Linguistics | The Origins of Pidgin and Creole Languages | lesson | 2104 | 6 | 3 | 9 | 0 | done |
 | Linguistic Mysteries & Unusual Languages / Linguistics | The Origins of Proto-Indo-European | lesson | 1498 | 6 | 3 | 8 | 0 | done |
 | Linguistic Mysteries & Unusual Languages / Linguistics | The Phaistos Disc | lesson | 2104 | 6 | 3 | 11 | 0 | done |
