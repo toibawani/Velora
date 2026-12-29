@@ -7963,6 +7963,11 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The field of study that enables computers to interpret and understand visual information from images, videos, and other visual inputs. Computer vision tasks include image classification, object detection, and image segmentation.',
   },
+  {
+    term: 'natural language processing',
+    definition:
+      'A subfield of artificial intelligence concerned with the interaction between computers and human language. NLP tasks include text classification, named entity recognition, machine translation, and sentiment analysis.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
