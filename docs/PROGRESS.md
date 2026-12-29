@@ -247,3 +247,9 @@ Status: Not started.
 - Added glossary term: neural network.
 - Added deep-dive lesson: Neural Networks (deep-dives/neural-network) with 3 sections.
 - Lesson is in baseline; needs expansion to meet 1,200-word bar.
+
+## Content batch (2026-12-29) continued 10
+
+- Added deep-dive lesson: Generative Models (deep-dives/generative-model) with 3 sections.
+- Used existing glossary entry for "generative model".
+- Lesson is in baseline; needs expansion to meet 1,200-word bar.
