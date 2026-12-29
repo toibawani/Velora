@@ -17,17 +17,17 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 36 |
 | Disciplines | 68 |
 | Atlas topics | 1215 |
-| Topics that open a read | 362 (30%) |
-| Lessons | 327 (195 done to the bar) |
+| Topics that open a read | 363 (30%) |
+| Lessons | 328 (196 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
 | Written but below the bar | 136 |
-| Empty (no read) | 853 |
+| Empty (no read) | 852 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 4 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 2684 / 2684 |
+| Inline glossary links, resolved / total | 2693 / 2693 |
 
 ## By field
 
@@ -49,7 +49,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Advanced Physics & Theoretical Science | 25 | 25 (25) | 0 (0) | 0 | 0 | 1784 | 1750 | 25 | 25 | 0 |
 | Cognitive Science & Perception | 25 | 25 (25) | 0 (0) | 0 | 0 | 1323 | 1291 | 25 | 25 | 0 |
 | Weird Biology & Unusual Life Forms | 37 | 37 (37) | 0 (0) | 0 | 0 | 2132 | 1766 | 37 | 37 | 0 |
-| Ancient Engineering & Forgotten Technologies | 25 | 21 (21) | 0 (0) | 0 | 4 | 1289 | 1202 | 21 | 21 | 0 |
+| Ancient Engineering & Forgotten Technologies | 25 | 22 (22) | 0 (0) | 0 | 3 | 1285 | 1202 | 22 | 22 | 0 |
 | Linguistic Mysteries & Unusual Languages | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Law, Crime & Forensic Science | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Oceanography & Deep-Sea Mysteries | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
@@ -135,7 +135,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Science / Space Science | 23 | 11 (5) | 0 (0) | 6 | 12 | 1606 | 1277 | 11 | 11 | 0 |
 | Science / Computer Science | 19 | 1 (0) | 11 (8) | 4 | 7 | 446 | 389 | 12 | 9 | 0 |
 | Kashmiri Culture, Religion & History / Kashmir Studies | 12 | 12 (12) | 0 (0) | 0 | 0 | 1778 | 1756 | 12 | 12 | 0 |
-| Ancient Engineering & Forgotten Technologies / Ancient Engineering | 25 | 21 (21) | 0 (0) | 0 | 4 | 1289 | 1202 | 21 | 21 | 0 |
+| Ancient Engineering & Forgotten Technologies / Ancient Engineering | 25 | 22 (22) | 0 (0) | 0 | 3 | 1285 | 1202 | 22 | 22 | 0 |
 | Philosophy / Branches | 37 | 14 (0) | 10 (9) | 15 | 13 | 786 | 479 | 24 | 15 | 0 |
 | Advanced Physics & Theoretical Science / Theoretical Physics | 25 | 25 (25) | 0 (0) | 0 | 0 | 1784 | 1750 | 25 | 25 | 0 |
 | Cognitive Science & Perception / Cognitive Science | 25 | 25 (25) | 0 (0) | 0 | 0 | 1323 | 1291 | 25 | 25 | 0 |
@@ -145,7 +145,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 362 rows.
+Every topic that opens a read, with its measured length. 363 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -176,6 +176,7 @@ Every topic that opens a read, with its measured length. 362 rows.
 | Advanced Physics & Theoretical Science / Theoretical Physics | Vacuum Energy | lesson | 1587 | 7 | 3 | 15 | 2 | done |
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | Ancient Earthquake-Resistant Architecture | lesson | 1201 | 7 | 3 | 13 | 0 | done |
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | Ancient Greek Automata | lesson | 1564 | 9 | 3 | 8 | 2 | done |
+| Ancient Engineering & Forgotten Technologies / Ancient Engineering | Ancient Indian Shipbuilding | lesson | 1219 | 7 | 3 | 9 | 0 | done |
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | Ancient Water Clocks | lesson | 1200 | 7 | 3 | 8 | 1 | done |
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | Ancient Water Management Systems | lesson | 1204 | 7 | 3 | 8 | 0 | done |
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | Inca Stone Masonry | lesson | 1200 | 7 | 3 | 10 | 0 | done |

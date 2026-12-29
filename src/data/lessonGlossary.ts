@@ -8669,6 +8669,51 @@ const TERMS: LessonGlossaryEntry[] = [
       'A device that provides heat. Furnaces are used in metallurgy and chemistry.',
   },
   {
+    term: 'ship',
+    definition:
+      'A large boat used for travel and trade. Ships carry goods and people across water.',
+  },
+  {
+    term: 'boat',
+    definition:
+      'A small vessel for travel on water. Boats are used for fishing and transport.',
+  },
+  {
+    term: 'teak',
+    definition:
+      'A hardwood resistant to rot and insects. Teak is ideal for shipbuilding.',
+  },
+  {
+    term: 'coir',
+    definition:
+      'Fibre from the coconut husk. Coir is used for rope and caulking.',
+  },
+  {
+    term: 'dhow',
+    definition:
+      'A type of ship used in the Indian Ocean. Dhows have lateen sails.',
+  },
+  {
+    term: 'sail',
+    definition:
+      'A piece of fabric that catches the wind. Sails propel ships.',
+  },
+  {
+    term: 'hull',
+    definition:
+      'The body of a ship. The hull holds the cargo and passengers.',
+  },
+  {
+    term: 'plank',
+    definition:
+      'A flat piece of wood. Planks are used to build ship hulls.',
+  },
+  {
+    term: 'rope',
+    definition:
+      'A thick cord made of fibres. Rope is used for sewing and rigging.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
