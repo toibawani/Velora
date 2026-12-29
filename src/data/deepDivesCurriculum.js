@@ -161,6 +161,7 @@ import { DEEP_LING_S } from './lessonEuphemism';
 import { DEEP_LING_T } from './lessonCodeSwitch';
 import { DEEP_LING_U } from './lessonInternetSlang';
 import { DEEP_LING_V } from './lessonAlphabet';
+import { DEEP_LING_W } from './lessonEndangered';
 
 export const DEEP_DIVES_CURRICULUM = {
   name: 'Deep Dives',
@@ -327,5 +328,6 @@ export const DEEP_DIVES_CURRICULUM = {
     DEEP_LING_T,
     DEEP_LING_U,
     DEEP_LING_V,
+    DEEP_LING_W,
   ],
 };
