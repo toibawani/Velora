@@ -199,3 +199,9 @@ Status: Not started.
 - Added glossary term: transformer.
 - Added deep-dive lesson: Transformers (deep-dives/transformers) with 3 sections.
 - Lesson is in baseline; needs expansion to meet 1,200-word bar.
+
+## Content batch (2026-12-29) continued 2
+
+- Added glossary term: attention.
+- Added deep-dive lesson: Attention (deep-dives/attention) with 3 sections.
+- Lesson is in baseline; needs expansion to meet 1,200-word bar.
