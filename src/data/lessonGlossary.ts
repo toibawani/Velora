@@ -9044,6 +9044,26 @@ const TERMS: LessonGlossaryEntry[] = [
       'Having little or no hearing. Deaf communities create sign languages.',
   },
   {
+    term: 'pidgin',
+    definition:
+      'A simplified contact language. Pidgins have limited vocabulary and grammar.',
+  },
+  {
+    term: 'creole',
+    definition:
+      'A full language that develops from a pidgin. Creoles have complex grammar.',
+  },
+  {
+    term: 'colony',
+    definition:
+      'A territory under foreign rule. Creoles often arise in colonial contexts.',
+  },
+  {
+    term: 'bioprogram',
+    definition:
+      'A theory that children have innate language structures. The bioprogram shapes creoles.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
