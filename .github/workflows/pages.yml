@@ -6,12 +6,31 @@ on:
   workflow_dispatch:
 
 permissions:
+  contents: read
   pages: write
   id-token: write
-  contents: read
+
+# One deployment at a time. Two pushes used to race: each built its own
+# `github-pages` artifact in its own run, and deploy-pages lists artifacts by
+# name within the run it is in. Queueing rather than cancelling is deliberate:
+# a cancelled deploy leaves the previous site serving, which is the safer
+# failure than a half-uploaded one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
+  # Build and deploy used to be steps of one job, and that is what broke run
+  # 45546526627. The artifact uploaded fine ("Artifact github-pages has been
+  # successfully uploaded", ID 14991528473) and 286 ms later deploy-pages
+  # listed the run's artifacts and got "Found 0 artifact(s)": the artifacts API
+  # had not indexed the upload yet, and deploy-pages does not retry. Splitting
+  # the work into two jobs puts the deploy on a fresh runner that starts only
+  # after the build job is finished, so the artifact exists and is indexed
+  # before anything goes looking for it. It also gives Pages the `github-pages`
+  # environment it expects, which the single-job version never declared.
+  build:
+    name: build the site
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,7 +46,19 @@ jobs:
           REACT_APP_SUPABASE_URL: ${{ secrets.REACT_APP_SUPABASE_URL }}
           REACT_APP_SUPABASE_ANON_KEY: ${{ secrets.REACT_APP_SUPABASE_ANON_KEY }}
       - uses: actions/configure-pages@v4
-      - uses: actions/upload-pages-artifact@v3
+      - name: upload the build as the pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
           path: build
-      - uses: actions/deploy-pages@v4
+
+  deploy:
+    name: deploy to Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
