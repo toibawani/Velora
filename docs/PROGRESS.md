@@ -193,3 +193,9 @@ Status: Not started.
 - Added deep-dive lesson: Gradient Descent (deep-dives/gradient-descent).
 - Added deep-dive lesson: Backpropagation (deep-dives/backpropagation).
 - Both added to content-baseline for now; need to expand to meet 1,200-word bar.
+
+## Content batch (2026-12-29) continued
+
+- Added glossary term: transformer.
+- Added deep-dive lesson: Transformers (deep-dives/transformers) with 3 sections.
+- Lesson is in baseline; needs expansion to meet 1,200-word bar.
