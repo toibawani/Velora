@@ -283,3 +283,9 @@ Status: Not started.
 - Added glossary term: learning rate.
 - Expanded gradient descent lesson to meet 1,200-word bar (removed from baseline).
 - Lesson now has 9 links, 3 sources, 7 sections, 1350 words.
+
+## Content batch (2026-12-29) continued 16
+
+- Added glossary term: statistics.
+- Added deep-dive lesson: Statistics for Machine Learning (deep-dives/statistics) with 3 sections.
+- Lesson is in baseline; needs expansion to meet 1,200-word bar.
