@@ -99,6 +99,7 @@ import { DEEP_BIOLOGY_AH } from './lessonTransposons';
 import { DEEP_BIOLOGY_AI } from './lessonGenomicImprinting';
 import { DEEP_BIOLOGY_AJ } from './lessonCarnivorousPlants';
 import { DEEP_BIOLOGY_AK } from './lessonEusocialInsects';
+import { DEEP_ML_A } from './lessonGradientDescent';
 
 export const DEEP_DIVES_CURRICULUM = {
   name: 'Deep Dives',
@@ -203,5 +204,6 @@ export const DEEP_DIVES_CURRICULUM = {
     DEEP_BIOLOGY_AI,
     DEEP_BIOLOGY_AJ,
     DEEP_BIOLOGY_AK,
+    DEEP_ML_A,
   ],
 };
