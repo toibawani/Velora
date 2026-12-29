@@ -17,17 +17,17 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 36 |
 | Disciplines | 68 |
 | Atlas topics | 1215 |
-| Topics that open a read | 345 (28%) |
-| Lessons | 310 (178 done to the bar) |
+| Topics that open a read | 349 (29%) |
+| Lessons | 314 (182 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
 | Written but below the bar | 136 |
-| Empty (no read) | 870 |
+| Empty (no read) | 866 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 4 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 2518 / 2518 |
+| Inline glossary links, resolved / total | 2555 / 2555 |
 
 ## By field
 
@@ -49,7 +49,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Advanced Physics & Theoretical Science | 25 | 25 (25) | 0 (0) | 0 | 0 | 1784 | 1750 | 25 | 25 | 0 |
 | Cognitive Science & Perception | 25 | 25 (25) | 0 (0) | 0 | 0 | 1323 | 1291 | 25 | 25 | 0 |
 | Weird Biology & Unusual Life Forms | 37 | 37 (37) | 0 (0) | 0 | 0 | 2132 | 1766 | 37 | 37 | 0 |
-| Ancient Engineering & Forgotten Technologies | 25 | 4 (4) | 0 (0) | 0 | 21 | 1622 | 1745 | 4 | 4 | 0 |
+| Ancient Engineering & Forgotten Technologies | 25 | 8 (8) | 0 (0) | 0 | 17 | 1430 | 1365 | 8 | 8 | 0 |
 | Linguistic Mysteries & Unusual Languages | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Law, Crime & Forensic Science | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Oceanography & Deep-Sea Mysteries | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
@@ -122,13 +122,13 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Mathematics / Pure Mathematics | 9 | 3 (2) | 0 (0) | 1 | 6 | 1621 | 1632 | 3 | 3 | 0 |
 | Medicine / Public Health | 3 | 3 (2) | 0 (0) | 1 | 0 | 965 | 1207 | 3 | 3 | 0 |
 | History / Modern History | 12 | 0 (0) | 4 (4) | 0 | 8 | 285 | 276 | 4 | 4 | 0 |
-| Ancient Engineering & Forgotten Technologies / Ancient Engineering | 25 | 4 (4) | 0 (0) | 0 | 21 | 1622 | 1745 | 4 | 4 | 0 |
 | Science / Earth & Environmental Science | 16 | 5 (0) | 0 (0) | 5 | 11 | 905 | 778 | 5 | 5 | 0 |
 | Literature / Literary Forms | 22 | 6 (1) | 0 (0) | 5 | 16 | 963 | 854 | 6 | 6 | 0 |
 | History / Ancient History | 11 | 4 (0) | 3 (3) | 4 | 4 | 1224 | 1761 | 7 | 7 | 0 |
 | History / Early Modern History | 7 | 2 (0) | 5 (5) | 2 | 0 | 569 | 302 | 7 | 7 | 0 |
 | Political Science / Political Theory | 19 | 7 (4) | 0 (0) | 3 | 12 | 1394 | 1576 | 7 | 7 | 0 |
 | Geography / Physical Geography | 20 | 7 (0) | 0 (0) | 7 | 13 | 913 | 850 | 7 | 7 | 0 |
+| Ancient Engineering & Forgotten Technologies / Ancient Engineering | 25 | 8 (8) | 0 (0) | 0 | 17 | 1430 | 1365 | 8 | 8 | 0 |
 | Law / Law | 10 | 10 (10) | 0 (0) | 0 | 0 | 2321 | 2277 | 10 | 10 | 0 |
 | Religion / Religion | 10 | 10 (10) | 0 (0) | 0 | 0 | 2094 | 2160 | 10 | 10 | 0 |
 | Sociology / Sociology | 10 | 10 (10) | 0 (0) | 0 | 0 | 1852 | 1841 | 10 | 10 | 0 |
@@ -145,7 +145,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 345 rows.
+Every topic that opens a read, with its measured length. 349 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -175,9 +175,13 @@ Every topic that opens a read, with its measured length. 345 rows.
 | Advanced Physics & Theoretical Science / Theoretical Physics | The Wheeler-DeWitt Equation | lesson | 1750 | 8 | 3 | 8 | 5 | done |
 | Advanced Physics & Theoretical Science / Theoretical Physics | Vacuum Energy | lesson | 1587 | 7 | 3 | 15 | 2 | done |
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | Ancient Greek Automata | lesson | 1564 | 9 | 3 | 8 | 2 | done |
+| Ancient Engineering & Forgotten Technologies / Ancient Engineering | Ancient Water Clocks | lesson | 1200 | 7 | 3 | 8 | 1 | done |
+| Ancient Engineering & Forgotten Technologies / Ancient Engineering | Inca Stone Masonry | lesson | 1200 | 7 | 3 | 10 | 0 | done |
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | Roman Concrete and Its Durability | lesson | 1745 | 9 | 3 | 8 | 0 | done |
+| Ancient Engineering & Forgotten Technologies / Ancient Engineering | The Antikythera Gear System | lesson | 1351 | 8 | 3 | 8 | 0 | done |
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | The Archimedes Screw | lesson | 1365 | 8 | 3 | 8 | 0 | done |
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | The Baghdad Battery Debate | lesson | 1813 | 9 | 3 | 8 | 1 | done |
+| Ancient Engineering & Forgotten Technologies / Ancient Engineering | The Roman Aqueduct Network | lesson | 1202 | 7 | 3 | 11 | 1 | done |
 | Cognitive Science & Perception / Cognitive Science | Blindsight | lesson | 1385 | 7 | 3 | 8 | 1 | done |
 | Cognitive Science & Perception / Cognitive Science | Change Blindness | lesson | 1384 | 7 | 3 | 8 | 3 | done |
 | Cognitive Science & Perception / Cognitive Science | Inattentional Blindness | lesson | 1426 | 7 | 3 | 12 | 1 | done |

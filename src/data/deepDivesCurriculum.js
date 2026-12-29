@@ -120,6 +120,10 @@ import { DEEP_ANCIENT_A } from './lessonRomanConcrete';
 import { DEEP_ANCIENT_B } from './lessonGreekAutomata';
 import { DEEP_ANCIENT_C } from './lessonArchimedesScrew';
 import { DEEP_ANCIENT_D } from './lessonBaghdadBattery';
+import { DEEP_ANCIENT_E } from './lessonAntikythera';
+import { DEEP_ANCIENT_F } from './lessonWaterClocks';
+import { DEEP_ANCIENT_G } from './lessonAqueducts';
+import { DEEP_ANCIENT_H } from './lessonIncaMasonry';
 
 export const DEEP_DIVES_CURRICULUM = {
   name: 'Deep Dives',
@@ -245,5 +249,9 @@ export const DEEP_DIVES_CURRICULUM = {
     DEEP_ANCIENT_B,
     DEEP_ANCIENT_C,
     DEEP_ANCIENT_D,
+    DEEP_ANCIENT_E,
+    DEEP_ANCIENT_F,
+    DEEP_ANCIENT_G,
+    DEEP_ANCIENT_H,
   ],
 };
