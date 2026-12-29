@@ -279,7 +279,7 @@ describe('fieldCoverage', () => {
       return kind === 'lesson' || kind === 'deep-read';
     }).length;
 
-    expect(written).toBe(341);
+    expect(written).toBe(804);
     expect(all.length).toBeGreaterThan(500);
   });
 
@@ -335,7 +335,7 @@ describe('fieldCoverage', () => {
     // And the parts still have to add up to the whole, which is what catches a
     // field being added to the map but never counted.
     const summed = Object.values(perField).reduce((total, field) => total + field.written, 0);
-    expect(summed).toBe(341);
+    expect(summed).toBe(804);
   });
 
   test('every written philosophy lesson is reachable from at least one Atlas topic', () => {

@@ -17,23 +17,23 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 36 |
 | Disciplines | 68 |
 | Atlas topics | 1215 |
-| Topics that open a read | 801 (66%) |
+| Topics that open a read | 804 (66%) |
 | Lessons | 766 (634 done to the bar) |
-| Concept entries | 35 (31 done to the bar) |
+| Concept entries | 38 (34 done to the bar) |
 | Written but below the bar | 136 |
-| Empty (no read) | 414 |
+| Empty (no read) | 411 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 4 brain games |
 | Simulations | 6 |
-| Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 12948 / 12948 |
+| Topics with a simulation or game attached in the data | 9 |
+| Inline glossary links, resolved / total | 12954 / 12954 |
 
 ## By field
 
 | Field | topics | lessons (done) | entries (done) | thin | empty | avg words | median | sourced | linked | sim/game |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Science | 188 | 110 (29) | 12 (9) | 84 | 66 | 995 | 801 | 122 | 97 | 8 |
+| Science | 188 | 110 (29) | 15 (12) | 84 | 63 | 978 | 785 | 125 | 100 | 9 |
 | Philosophy | 88 | 16 (0) | 11 (10) | 17 | 61 | 744 | 479 | 27 | 16 | 0 |
 | History | 78 | 8 (0) | 12 (12) | 8 | 58 | 854 | 330 | 20 | 20 | 0 |
 | Political Science | 73 | 14 (7) | 0 (0) | 7 | 59 | 1512 | 1576 | 14 | 14 | 0 |
@@ -114,7 +114,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Religion / Religion | 10 | 10 (10) | 0 (0) | 0 | 0 | 2094 | 2160 | 10 | 10 | 0 |
 | Sociology / Sociology | 10 | 10 (10) | 0 (0) | 0 | 0 | 1852 | 1841 | 10 | 10 | 0 |
 | Science / Biology | 43 | 11 (2) | 0 (0) | 9 | 32 | 896 | 739 | 11 | 3 | 0 |
-| Science / Space Science | 23 | 11 (5) | 0 (0) | 6 | 12 | 1606 | 1277 | 11 | 11 | 0 |
+| Science / Space Science | 23 | 11 (5) | 1 (1) | 6 | 11 | 1494 | 1277 | 12 | 12 | 1 |
 | Science / Computer Science | 19 | 1 (0) | 11 (8) | 4 | 7 | 446 | 389 | 12 | 9 | 0 |
 | Kashmiri Culture, Religion & History / Kashmir Studies | 12 | 12 (12) | 0 (0) | 0 | 0 | 1778 | 1756 | 12 | 12 | 0 |
 | Economics of Power & Global Systems / Global Political Economy | 20 | 20 (20) | 0 (0) | 0 | 0 | 4573 | 4570 | 20 | 20 | 0 |
@@ -141,11 +141,11 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Obscure & Fascinating Research Fields / Interdisciplinary Research | 25 | 25 (25) | 0 (0) | 0 | 0 | 4602 | 4603 | 25 | 25 | 0 |
 | Science / Chemistry | 32 | 32 (15) | 0 (0) | 17 | 0 | 1198 | 1006 | 32 | 25 | 0 |
 | Weird Biology & Unusual Life Forms / Unusual Biology | 37 | 37 (37) | 0 (0) | 0 | 0 | 2132 | 1766 | 37 | 37 | 0 |
-| Science / Physics | 55 | 50 (7) | 1 (1) | 43 | 4 | 895 | 782 | 51 | 44 | 8 |
+| Science / Physics | 55 | 50 (7) | 3 (3) | 43 | 2 | 872 | 782 | 53 | 46 | 8 |
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 801 rows.
+Every topic that opens a read, with its measured length. 804 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -720,6 +720,7 @@ Every topic that opens a read, with its measured length. 801 rows.
 | Science / Space Science | Big Bang | lesson | 2299 | 11 | 5 | 17 | 5 | done |
 | Science / Chemistry | Biomolecules | lesson | 862 | 10 | 2 | 2 | 2 | thin |
 | Science / Physics | Biophysics | lesson | 771 | 10 | 3 | 2 | 4 | thin |
+| Science / Space Science | Black Holes | deep-read | 260 | 4 | 1 | 2 | 3 | done |
 | Science / Chemistry | Carbohydrates | lesson | 857 | 10 | 2 | 2 | 1 | thin |
 | Science / Biology | Cell Division | lesson | 726 | 9 | 4 | 0 | 2 | thin |
 | Science / Biology | Cell Signaling | lesson | 739 | 9 | 3 | 0 | 0 | thin |
@@ -761,6 +762,7 @@ Every topic that opens a read, with its measured length. 801 rows.
 | Science / Chemistry | Functional Groups | lesson | 1563 | 11 | 5 | 10 | 0 | done |
 | Science / Space Science | Galaxies | lesson | 779 | 11 | 3 | 2 | 0 | thin |
 | Science / Biology | Gene Expression | lesson | 716 | 9 | 3 | 0 | 2 | thin |
+| Science / Physics | General Relativity | deep-read | 270 | 4 | 1 | 2 | 0 | done |
 | Science / Earth & Environmental Science | Geology | lesson | 1431 | 8 | 3 | 5 | 3 | thin |
 | Science / Physics | Gravitation | lesson | 811 | 11 | 3 | 3 | 1 | thin |
 | Science / Physics | Heat | lesson | 970 | 11 | 3 | 5 | 0 | thin |
@@ -819,6 +821,7 @@ Every topic that opens a read, with its measured length. 801 rows.
 | Science / Physics | Solids | lesson | 781 | 12 | 3 | 2 | 2 | thin |
 | Science / Chemistry | Solutions | lesson | 642 | 9 | 3 | 0 | 4 | thin |
 | Science / Physics | Sound | lesson | 491 | 5 | 4 | 1 | 2 | thin |
+| Science / Physics | Special Relativity | deep-read | 300 | 4 | 1 | 2 | 0 | done |
 | Science / Chemistry | Spectroscopy | lesson | 1487 | 10 | 4 | 12 | 2 | done |
 | Science / Space Science | Stars | lesson | 1277 | 8 | 3 | 4 | 1 | thin |
 | Science / Space Science | Stellar Physics | lesson | 2624 | 11 | 5 | 24 | 6 | done |

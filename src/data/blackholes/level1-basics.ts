@@ -135,6 +135,19 @@ const LEVEL_1: BlackHoleLevel = {
       source: 'Predicted by Schwarzschild (1916); interpretation as a real object is not established',
       sourceUrl: 'https://en.wikipedia.org/wiki/Singular_black_hole',
     },
+    {
+      id: 'black-holes',
+      name: 'Black Holes',
+      simple:
+        'A black hole is a place where gravity has become so strong that nothing can get out, not even light. Stars make them when they run out of fuel and collapse.',
+      deeper:
+        'A black hole forms when a massive star exhausts its nuclear fuel and its core collapses under its own gravity. The escape velocity at the surface exceeds the speed of light, so no light escapes and the object is dark. It has no solid surface: the boundary is the event horizon, the point of no return. Supermassive black holes, millions to billions of times the mass of the Sun, sit at the centres of most galaxies. The first photograph, made in 2019, is really a picture of the glowing gas around the hole, not the hole itself. Everything else in this subject is about what happens at and beyond that boundary. The geometry is that of {{spacetime}} curved so far that all paths lead inward. The first image, released in 2019, shows a bright ring of hot gas around a dark central shadow, exactly as the theory predicted. Gravitational waves from merging black holes have been detected since 2015, giving a second, independent way to weigh them and to test the theory in the strongest possible field.',
+      matters:
+        'It is the one place where gravity becomes strong enough to test general relativity to its limit, and it is the source of the information paradox that drives the frontier level. It also powers the brightest objects in the universe, the quasars, by accreting matter. The {{spacetime}} curvature is the whole story.',
+      status: 'established',
+      source: 'First image by the Event Horizon Telescope, 2019; gravitational waves from mergers detected from 2015',
+      sourceUrl: 'https://en.wikipedia.org/wiki/Black_hole',
+    },
   ],
 };
 
