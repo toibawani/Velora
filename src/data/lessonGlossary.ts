@@ -9459,6 +9459,41 @@ const TERMS: LessonGlossaryEntry[] = [
       'Not known. The Voynich script is unknown.',
   },
   {
+    term: 'expectation',
+    definition:
+      'A belief about what will happen. Expectations affect perception.',
+  },
+  {
+    term: 'sensation',
+    definition:
+      'A physical feeling. Sensations can be false.',
+  },
+  {
+    term: 'priming',
+    definition:
+      'Preparing the mind for a stimulus. Priming causes false detection.',
+  },
+  {
+    term: 'detection',
+    definition:
+      'The act of noticing. Detection can be erroneous.',
+  },
+  {
+    term: 'error',
+    definition:
+      'A mistake. Perceptual errors are systematic.',
+  },
+  {
+    term: 'phone',
+    definition:
+      'A mobile device. Phone use is linked to phantom vibrations.',
+  },
+  {
+    term: 'brain',
+    definition:
+      'The organ of thought. The brain generates sensations.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',

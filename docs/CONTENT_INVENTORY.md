@@ -27,7 +27,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Games | 4 + 4 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 2863 / 2863 |
+| Inline glossary links, resolved / total | 2868 / 2868 |
 
 ## By field
 
@@ -47,7 +47,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Religion | 10 | 10 (10) | 0 (0) | 0 | 0 | 2094 | 2160 | 10 | 10 | 0 |
 | Sociology | 10 | 10 (10) | 0 (0) | 0 | 0 | 1852 | 1841 | 10 | 10 | 0 |
 | Advanced Physics & Theoretical Science | 25 | 25 (25) | 0 (0) | 0 | 0 | 1784 | 1750 | 25 | 25 | 0 |
-| Cognitive Science & Perception | 25 | 25 (25) | 0 (0) | 0 | 0 | 1323 | 1291 | 25 | 25 | 0 |
+| Cognitive Science & Perception | 25 | 25 (25) | 0 (0) | 0 | 0 | 1354 | 1324 | 25 | 25 | 0 |
 | Weird Biology & Unusual Life Forms | 37 | 37 (37) | 0 (0) | 0 | 0 | 2132 | 1766 | 37 | 37 | 0 |
 | Ancient Engineering & Forgotten Technologies | 25 | 23 (23) | 0 (0) | 0 | 2 | 1283 | 1202 | 23 | 23 | 0 |
 | Linguistic Mysteries & Unusual Languages | 25 | 17 (17) | 0 (0) | 0 | 8 | 1873 | 2056 | 17 | 17 | 0 |
@@ -138,7 +138,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | 25 | 23 (23) | 0 (0) | 0 | 2 | 1283 | 1202 | 23 | 23 | 0 |
 | Philosophy / Branches | 37 | 14 (0) | 10 (9) | 15 | 13 | 786 | 479 | 24 | 15 | 0 |
 | Advanced Physics & Theoretical Science / Theoretical Physics | 25 | 25 (25) | 0 (0) | 0 | 0 | 1784 | 1750 | 25 | 25 | 0 |
-| Cognitive Science & Perception / Cognitive Science | 25 | 25 (25) | 0 (0) | 0 | 0 | 1323 | 1291 | 25 | 25 | 0 |
+| Cognitive Science & Perception / Cognitive Science | 25 | 25 (25) | 0 (0) | 0 | 0 | 1354 | 1324 | 25 | 25 | 0 |
 | Science / Chemistry | 32 | 32 (15) | 0 (0) | 17 | 0 | 1198 | 1006 | 32 | 25 | 0 |
 | Weird Biology & Unusual Life Forms / Unusual Biology | 37 | 37 (37) | 0 (0) | 0 | 0 | 2132 | 1766 | 37 | 37 | 0 |
 | Science / Physics | 55 | 50 (7) | 1 (1) | 43 | 4 | 895 | 782 | 51 | 44 | 8 |
@@ -217,7 +217,7 @@ Every topic that opens a read, with its measured length. 381 rows.
 | Cognitive Science & Perception / Cognitive Science | The McGurk Effect | lesson | 1436 | 7 | 3 | 12 | 1 | done |
 | Cognitive Science & Perception / Cognitive Science | The Memory Consolidation Process | lesson | 1219 | 10 | 3 | 15 | 1 | done |
 | Cognitive Science & Perception / Cognitive Science | The Peak-End Rule | lesson | 1218 | 9 | 3 | 8 | 1 | done |
-| Cognitive Science & Perception / Cognitive Science | The Phantom Vibration Phenomenon | lesson | 1265 | 10 | 3 | 9 | 0 | done |
+| Cognitive Science & Perception / Cognitive Science | The Phantom Vibration Phenomenon | lesson | 2035 | 6 | 3 | 14 | 0 | done |
 | Cognitive Science & Perception / Cognitive Science | The Positivity Effect | lesson | 1324 | 9 | 3 | 9 | 1 | done |
 | Cognitive Science & Perception / Cognitive Science | The Rubber Hand Illusion | lesson | 1540 | 7 | 3 | 10 | 0 | done |
 | Cognitive Science & Perception / Cognitive Science | The Stroop Effect | lesson | 1357 | 7 | 3 | 9 | 0 | done |
