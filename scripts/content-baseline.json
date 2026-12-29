@@ -142,6 +142,7 @@
     "deep-dives/computer-vision",
     "deep-dives/natural-language-processing",
     "deep-dives/machine-learning",
-    "deep-dives/neural-network"
+    "deep-dives/neural-network",
+    "deep-dives/generative-model"
   ]
 }
