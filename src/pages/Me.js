@@ -7,7 +7,7 @@ const ITEMS = [
   { to: '/me/notes', title: 'Notes and questions', note: 'What you wrote against a topic, and what you asked' },
   { to: '/me/shelf', title: 'Things you can explain', note: 'Lessons you have explained, and ones ready to try again' },
   { to: '/me/next-up', title: 'Next up', note: 'Things you noticed while reading and want to return to' },
-  { to: '/me/settings', title: 'Settings', note: 'Theme, and the data kept on this device' },
+  { to: '/me/settings', title: 'Settings', note: 'Theme, reading size, Persian audio and your account' },
   { to: '/me/account', title: 'Account', note: 'Your name, password, and signing out' },
   { to: '/me/about', title: 'About', note: 'Roadmap, privacy and terms' },
 ];
