@@ -3,6 +3,11 @@
 Four jobs only you can do. Each one is timed as it takes, on a real project.
 Nothing here has been applied to the hosted project from this branch.
 
+> **Stage 1 staging first:** the click-by-click steps for a private staging
+> Supabase project, its SQL, Auth URLs, email and the private Vercel preview are
+> in `docs/STAGING.md`. Use that file for Stage 1. The sections below are the
+> older production and local `.env` steps.
+
 ---
 
 ## 0. Current launch path: Vercel for the app and the API, at the root
