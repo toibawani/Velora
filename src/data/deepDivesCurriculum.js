@@ -48,6 +48,7 @@ import { DEEP_COGNITIVE_H } from './lessonSpatialNeglect';
 import { DEEP_COGNITIVE_I } from './lessonBindingProblem';
 import { DEEP_COGNITIVE_J } from './lessonCocktailPartyEffect';
 import { DEEP_COGNITIVE_K } from './lessonPhantomVibration';
+import { DEEP_COGNITIVE_K } from './lessonPhantomVibration';
 import { DEEP_COGNITIVE_L } from './lessonContinuityIllusion';
 import { DEEP_COGNITIVE_M } from './lessonAttentionalBlink';
 import { DEEP_COGNITIVE_N } from './lessonHapticPerception';
@@ -216,6 +217,7 @@ export const DEEP_DIVES_CURRICULUM = {
     DEEP_COGNITIVE_H,
     DEEP_COGNITIVE_I,
     DEEP_COGNITIVE_J,
+    DEEP_COGNITIVE_K,
     DEEP_COGNITIVE_K,
     DEEP_COGNITIVE_L,
     DEEP_COGNITIVE_M,
