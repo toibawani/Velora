@@ -253,3 +253,9 @@ Status: Not started.
 - Added deep-dive lesson: Generative Models (deep-dives/generative-model) with 3 sections.
 - Used existing glossary entry for "generative model".
 - Lesson is in baseline; needs expansion to meet 1,200-word bar.
+
+## Content batch (2026-12-29) continued 11
+
+- Added glossary term: MLOps.
+- Added deep-dive lesson: MLOps (deep-dives/mlops) with 3 sections.
+- Lesson is in baseline; needs expansion to meet 1,200-word bar.
