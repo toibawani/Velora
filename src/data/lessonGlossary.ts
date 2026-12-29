@@ -7973,6 +7973,11 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A type of artificial intelligence that enables computers to learn from data without being explicitly programmed. Machine learning algorithms find patterns in data and use them to make predictions or decisions.',
   },
+  {
+    term: 'neural network',
+    definition:
+      'A computational model inspired by the structure of the human brain. Neural networks consist of interconnected nodes (neurons) organized in layers. They are used to recognize patterns and make predictions from data.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
