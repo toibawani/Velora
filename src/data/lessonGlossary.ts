@@ -8849,6 +8849,31 @@ const TERMS: LessonGlossaryEntry[] = [
       'The process of grouping things by similarity. Linguistic classification groups languages into families.',
   },
   {
+    term: 'reconstruction',
+    definition:
+      'The process of rebuilding a past language from its descendants. Reconstruction uses the comparative method.',
+  },
+  {
+    term: 'phonology',
+    definition:
+      'The sound system of a language. Phonology studies how sounds are organised and used.',
+  },
+  {
+    term: 'consonant',
+    definition:
+      'A speech sound produced with a constriction in the vocal tract. Consonants are the edges of syllables.',
+  },
+  {
+    term: 'homeland',
+    definition:
+      'The place where a language or people originated. The homeland of Proto-Indo-European is debated.',
+  },
+  {
+    term: 'method',
+    definition:
+      'A systematic way of doing something. The comparative method reconstructs past languages.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
