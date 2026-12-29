@@ -1,5 +1,6 @@
 import { PSYCHOLOGY_GENUINE } from './lessonPsychologyGenuine';
 import { PSYCHOLOGY_GENUINE2 } from './lessonPsychologyGenuine2';
+import { PSYCHOLOGY_GENUINE3 } from './lessonPsychologyGenuine3';
 /**
  * Psychology lessons.
  *
@@ -101,6 +102,12 @@ export const PSYCHOLOGY_CURRICULUM = {
     title: 'Core Topics II',
     intro: 'Sleep, conformity, obedience and group behaviour.',
     topics: PSYCHOLOGY_GENUINE2.topics,
+  },
+  {
+    id: 'core-topics-3',
+    title: 'Core Topics III',
+    intro: 'Persuasion, anxiety, depression and therapy.',
+    topics: PSYCHOLOGY_GENUINE3.topics,
   },
   ],
 };
