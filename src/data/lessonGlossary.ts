@@ -9314,6 +9314,46 @@ const TERMS: LessonGlossaryEntry[] = [
       'An exchange of speech. Code-switching occurs in conversation.',
   },
   {
+    term: 'slang',
+    definition:
+      'Informal language. Internet slang is widespread.',
+  },
+  {
+    term: 'internet',
+    definition:
+      'A global network. Internet slang spreads online.',
+  },
+  {
+    term: 'abbreviation',
+    definition:
+      'A shortened form. Abbreviations are common in slang.',
+  },
+  {
+    term: 'meme',
+    definition:
+      'A cultural unit spreading online. Memes are part of slang.',
+  },
+  {
+    term: 'platform',
+    definition:
+      'A digital service. Platforms drive slang evolution.',
+  },
+  {
+    term: 'technology',
+    definition:
+      'Applied science. Technology drives language change.',
+  },
+  {
+    term: 'change',
+    definition:
+      'The process of becoming different. Language change is constant.',
+  },
+  {
+    term: 'evolution',
+    definition:
+      'The process of development. Slang evolution is rapid.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
