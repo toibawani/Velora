@@ -88,6 +88,10 @@ const audit = (page) =>
     return { unnamed, exposedIcons: exposedIcons.slice(0, 10), unnamedCount: unnamed.length };
   });
 
+const languagesEnabled = /languages:\s*true/.test(
+  fs.readFileSync(path.join(__dirname, '..', 'src', 'config', 'features.js'), 'utf8')
+);
+
 const readRoutes = () => {
   const source = fs.readFileSync(path.join(__dirname, '..', 'src', 'navigation.js'), 'utf8');
   const start = source.indexOf('export const ROUTES = [');
@@ -140,7 +144,11 @@ const main = async () => {
       for (const [key, value] of Object.entries(seed)) localStorage.setItem(key, value);
     }, SEED);
 
-    for (const route of ROUTES.filter((item) => !SKIP.has(item.id))) {
+    for (const route of ROUTES.filter(
+      (item) =>
+        !SKIP.has(item.id) &&
+        (languagesEnabled || (item.id !== 'languages' && !item.id.startsWith('language-')))
+    )) {
       await page.goto(`${url}${BASE}${route.path}`, { waitUntil: 'domcontentloaded' });
       await page.waitForSelector('main h1', { timeout: 20000 }).catch(() => {});
       const result = await audit(page);

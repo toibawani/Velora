@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import AuthLayout from './AuthLayout';
 import Field from './Field';
@@ -26,6 +26,7 @@ export default function SignUp() {
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState(null);
   const [pending, setPending] = useState(false);
+  const pendingRef = useRef(false);
 
   const set = (key) => (value) => {
     setValues((current) => ({ ...current, [key]: value }));
@@ -39,11 +40,15 @@ export default function SignUp() {
 
   const submit = async (event) => {
     event.preventDefault();
+    // A double click or double tap arrives before the disabled button has
+    // rendered, so the guard is a ref rather than the pending state.
+    if (pendingRef.current) return;
     setFormError(null);
     const next = schemaErrors(signUpSchema, values);
     setErrors(next);
     if (Object.values(next).some(Boolean)) return;
 
+    pendingRef.current = true;
     setPending(true);
     try {
       const { needsVerification } = await signUp({
@@ -62,6 +67,7 @@ export default function SignUp() {
       // "Could not be created" reads like a validation problem. When nothing
       // answered, say so: the notice above the form names the host.
       const messages = {
+        [AUTH_ERROR.EMAIL_EXISTS]: 'That email already has an account. Sign in instead.',
         [AUTH_ERROR.RATE_LIMITED]: 'Too many attempts. Wait a minute and try again.',
         [AUTH_ERROR.NETWORK]: 'Could not reach the sign-in service. Try again.',
         [AUTH_ERROR.PROVIDER_DISABLED]:
@@ -69,6 +75,7 @@ export default function SignUp() {
       };
       setFormError(messages[error?.code] || 'That account could not be created. Try again.');
     } finally {
+      pendingRef.current = false;
       setPending(false);
     }
   };

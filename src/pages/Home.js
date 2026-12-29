@@ -13,6 +13,7 @@ import { CURIOUS_TERMS } from '../data/dictionary';
 import { PHYSICS_SIMULATIONS } from '../components/PhysicsSimulations';
 import { KEYS, readValue } from '../utils/storage';
 import { FLAGSHIP, isFieldLive } from '../config/flagship';
+import { isFeatureEnabled } from '../config/features';
 import { BLACK_HOLE_LEVELS } from '../data/blackholes';
 import FirstTopicQuestion from '../components/FirstTopicQuestion';
 import { isFirstTopicQuestionPending } from '../utils/firstTopicQuestion';
@@ -268,15 +269,17 @@ export default function Home() {
         </Link>
       </section>
 
-      <section className="home-section dialogue-row" aria-labelledby="languages-title">
-        <div>
-          <h2 id="languages-title">Languages</h2>
-          <p>Learn a language, from first sounds to poetry. Persian is ready; more are coming.</p>
-        </div>
-        <Link className="ui-textlink" to="/languages">
-          Open <Translate size={14} aria-hidden="true" />
-        </Link>
-      </section>
+      {isFeatureEnabled('languages') ? (
+        <section className="home-section dialogue-row" aria-labelledby="languages-title">
+          <div>
+            <h2 id="languages-title">Languages</h2>
+            <p>Learn a language, from first sounds to poetry. Persian is ready; more are coming.</p>
+          </div>
+          <Link className="ui-textlink" to="/languages">
+            Open <Translate size={14} aria-hidden="true" />
+          </Link>
+        </section>
+      ) : null}
     </div>
   );
 }

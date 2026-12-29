@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import AuthLayout from './AuthLayout';
 import Field from './Field';
@@ -20,21 +20,25 @@ export default function ForgotPassword() {
   const [sent, setSent] = useState(false);
   const [rateLimited, setRateLimited] = useState(false);
   const [pending, setPending] = useState(false);
+  const pendingRef = useRef(false);
 
   if (!backendEnabled) return <SetupNotice />;
 
   const submit = async (event) => {
     event.preventDefault();
+    if (pendingRef.current) return;
     const message = fieldError(emailSchema, email);
     setError(message);
     if (message) return;
 
+    pendingRef.current = true;
     setPending(true);
     try {
       await requestPasswordReset(email.trim());
     } catch (requestError) {
       setRateLimited(requestError?.code === AUTH_ERROR.RATE_LIMITED);
     } finally {
+      pendingRef.current = false;
       setPending(false);
       setSent(true);
     }

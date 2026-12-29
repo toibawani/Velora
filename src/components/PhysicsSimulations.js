@@ -805,7 +805,7 @@ function FreeFallSim() {
       <div className="sim-explanation-box">
         <Info size={18} className="sim-info-icon" />
         <p>
-          <strong>What to notice:</strong> Switch to 'Vacuum Chamber' and release both together. They hit the stone pavement at the exact same millisecond. Earth pulls four hundred times harder on the iron ball, but the iron ball is also four hundred times harder to accelerate because of its inertia. The two effects cancel out with surgical precision.
+          <strong>What to notice:</strong> Switch to 'Vacuum Chamber' and release both together. They hit the stone pavement at the exact same millisecond. Earth pulls four thousand times harder on the 20 kg iron ball than on the 5 g feather, but the iron ball is also four thousand times harder to accelerate because of its inertia. The two effects cancel out with surgical precision.
         </p>
       </div>
     </div>
@@ -825,6 +825,13 @@ function WaveInterferenceSim() {
   // Someone who has asked for less motion gets a still frame and a play button,
   // not a faster animation.
   const [isPlaying, setIsPlaying] = useState(() => !prefersReducedMotion);
+
+  const resetWave = () => {
+    setWavelength(24);
+    setSlitSeparation(70);
+    setFrequency(1.4);
+    setIsPlaying(!prefersReducedMotion);
+  };
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -920,6 +927,9 @@ function WaveInterferenceSim() {
           >
             {isPlaying ? <Pause size={15} /> : <Play size={15} />}
             {isPlaying ? 'Pause' : 'Play'}
+          </button>
+          <button type="button" className="sim-btn sim-btn-ghost" onClick={resetWave}>
+            <RotateCcw size={15} /> Reset
           </button>
         </div>
       </div>
@@ -1038,10 +1048,21 @@ function OrbitalMechanicsSim() {
 
   const posRef = useRef({ x: 0, y: -85, vx: 2.1, vy: 0 });
   const animRef = useRef(null);
+  // A burn changes posRef in place. Without a render tick the readout kept
+  // showing the old speed until the next animation frame, so while paused the
+  // burn looked like it had done nothing.
+  const [, setBurnTick] = useState(0);
 
   const centerX = 300;
   const centerY = 110;
   const GM = 380; // gravitational parameter, in arbitrary display units
+
+  // Live values for the readout. posRef changes every frame and setTrail
+  // triggers the re-render, so these read the current state on each paint.
+  const liveRadius = Math.hypot(posRef.current.x, posRef.current.y) || altitude;
+  const liveSpeed = Math.hypot(posRef.current.vx, posRef.current.vy);
+  const liveCircularSpeed = circularSpeed(GM, liveRadius);
+  const liveEscapeSpeed = escapeSpeed(GM, liveRadius);
 
   const resetOrbit = useCallback((targetRadius = 85, speedFactor = 1.0) => {
     const r = targetRadius;
@@ -1057,11 +1078,13 @@ function OrbitalMechanicsSim() {
   const nudgePrograde = () => {
     posRef.current.vx *= 1.15;
     posRef.current.vy *= 1.15;
+    setBurnTick((tick) => tick + 1);
   };
 
   const nudgeRetrograde = () => {
     posRef.current.vx *= 0.85;
     posRef.current.vy *= 0.85;
+    setBurnTick((tick) => tick + 1);
   };
 
   useEffect(() => {
@@ -1231,12 +1254,14 @@ function OrbitalMechanicsSim() {
             <span className="telemetry-val highlight">{orbitStatus}</span>
           </div>
           <div className="sim-telemetry-item">
-            <span className="telemetry-label">Circular Orbital Velocity</span>
-            <span className="telemetry-val">v_circ = √(GM/r)</span>
+            <span className="telemetry-label">Current Speed (v)</span>
+            <span className="telemetry-val">{liveSpeed.toFixed(2)} units</span>
           </div>
           <div className="sim-telemetry-item">
-            <span className="telemetry-label">Escape Velocity Threshold</span>
-            <span className="telemetry-val">v_esc = √2 · v_circ</span>
+            <span className="telemetry-label">Circular / Escape (√(GM/r) and √2 · v_circ)</span>
+            <span className="telemetry-val">
+              circular {liveCircularSpeed.toFixed(2)} · escape {liveEscapeSpeed.toFixed(2)}
+            </span>
           </div>
         </div>
       </div>
@@ -1276,7 +1301,7 @@ const SIM_ASSUMPTIONS = {
   projectile:
     'Assumes constant gravity, no air resistance, flat ground and a single point mass. A real projectile at this speed would lose range to drag.',
   freefall:
-    'Assumes the same drop height and a spherical object; the air case uses a simple quadratic drag model with a fixed drag coefficient.',
+    'Assumes the same drop height for both objects. In the air case the iron ball still falls as if there were no drag, and the feather falls at a fixed 3.2 m/s terminal speed; that is a simple model, not a full simulation of air resistance.',
   waves:
     'Assumes two point sources of equal frequency in a linear medium. Amplitude falls with distance, but no dispersion or reflection is modelled.',
   orbit:

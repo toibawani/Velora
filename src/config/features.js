@@ -14,6 +14,9 @@ export const FEATURES = {
   streakTracker: false,
   // Personalised dashboard: not implemented yet.
   personalizedDashboard: false,
+  // Languages is hidden until its audio is approved by a speaker. The pages,
+  // routes and code stay in place; flip this on to bring them back.
+  languages: false,
 };
 
 export function isFeatureEnabled(name) {

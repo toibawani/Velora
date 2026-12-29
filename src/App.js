@@ -8,6 +8,7 @@ import { AuthProvider } from './auth/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { BASENAME } from './utils/basePath';
 import { KEY_PREFIX } from './utils/storage';
+import { isFeatureEnabled } from './config/features';
 
 const Landing = lazy(() => import('./pages/Landing'));
 const LogIn = lazy(() => import('./pages/auth/LogIn'));
@@ -145,6 +146,7 @@ function SyncWatcher() {
 }
 
 export default function App() {
+  const languagesEnabled = isFeatureEnabled('languages');
   return (
     <ErrorBoundary>
       {/* The provider was missing from the tree, so the Appearance control in
@@ -184,14 +186,14 @@ export default function App() {
                 <Route path="/minds" element={<MindsPage />} />
                 <Route path="/minds/:slug" element={<MindsPage />} />
 
-                <Route path="/languages" element={<LanguagesPage />} />
-                <Route path="/languages/:langId" element={<LanguageHome />} />
-                <Route path="/languages/:langId/lesson/:lessonId" element={<OldLessonRedirect />} />
-                <Route path="/languages/:langId/words" element={<LanguageWords />} />
-                <Route path="/languages/:langId/revision" element={<LanguageRevision />} />
-                <Route path="/languages/:langId/dictionary" element={<LanguageDictionary />} />
-                <Route path="/languages/:langId/partner" element={<LanguagePartner />} />
-                <Route path="/languages/:langId/alphabet" element={<LanguageAlphabet />} />
+                {languagesEnabled && <Route path="/languages" element={<LanguagesPage />} />}
+                {languagesEnabled && <Route path="/languages/:langId" element={<LanguageHome />} />}
+                {languagesEnabled && <Route path="/languages/:langId/lesson/:lessonId" element={<OldLessonRedirect />} />}
+                {languagesEnabled && <Route path="/languages/:langId/words" element={<LanguageWords />} />}
+                {languagesEnabled && <Route path="/languages/:langId/revision" element={<LanguageRevision />} />}
+                {languagesEnabled && <Route path="/languages/:langId/dictionary" element={<LanguageDictionary />} />}
+                {languagesEnabled && <Route path="/languages/:langId/partner" element={<LanguagePartner />} />}
+                {languagesEnabled && <Route path="/languages/:langId/alphabet" element={<LanguageAlphabet />} />}
                 <Route path="/learn/:fieldId" element={<LearnField />} />
                 <Route path="/learn/:fieldId/:disciplineId" element={<LearnDiscipline />} />
                 <Route path="/learn/:fieldId/:disciplineId/:topicSlug" element={<LessonPage />} />
@@ -216,30 +218,36 @@ export default function App() {
 
               {/* Focus mode: no shell, no bottom nav. A lesson is the whole
                   screen, and closing it is a button, not a navigation hunt. */}
-              <Route
-                path="/languages/:langId/lessons/:lessonId"
-                element={
-                  <ProtectedRoute>
-                    <LanguageLesson />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/languages/:langId/warm-up"
-                element={
-                  <ProtectedRoute>
-                    <LanguageWarmup />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/languages/:langId/studio"
-                element={
-                  <ProtectedRoute>
-                    <LanguageStudio />
-                  </ProtectedRoute>
-                }
-              />
+              {languagesEnabled && (
+                <Route
+                  path="/languages/:langId/lessons/:lessonId"
+                  element={
+                    <ProtectedRoute>
+                      <LanguageLesson />
+                    </ProtectedRoute>
+                  }
+                />
+              )}
+              {languagesEnabled && (
+                <Route
+                  path="/languages/:langId/warm-up"
+                  element={
+                    <ProtectedRoute>
+                      <LanguageWarmup />
+                    </ProtectedRoute>
+                  }
+                />
+              )}
+              {languagesEnabled && (
+                <Route
+                  path="/languages/:langId/studio"
+                  element={
+                    <ProtectedRoute>
+                      <LanguageStudio />
+                    </ProtectedRoute>
+                  }
+                />
+              )}
 
               <Route path="*" element={<NotFound />} />
             </Routes>

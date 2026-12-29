@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import AuthLayout from './AuthLayout';
 import Field from './Field';
@@ -25,6 +25,7 @@ export default function ResetPassword() {
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState(null);
   const [pending, setPending] = useState(false);
+  const pendingRef = useRef(false);
 
   const set = (key) => (value) => {
     setValues((current) => ({ ...current, [key]: value }));
@@ -47,11 +48,13 @@ export default function ResetPassword() {
 
   const submit = async (event) => {
     event.preventDefault();
+    if (pendingRef.current) return;
     setFormError(null);
     const next = schemaErrors(newPasswordSchema, values);
     setErrors(next);
     if (Object.values(next).some(Boolean)) return;
 
+    pendingRef.current = true;
     setPending(true);
     try {
       await setNewPassword(values.password);
@@ -59,6 +62,7 @@ export default function ResetPassword() {
     } catch (error) {
       setFormError('That password could not be saved. Open the link again and retry.');
     } finally {
+      pendingRef.current = false;
       setPending(false);
     }
   };

@@ -5,6 +5,7 @@ import TextSizeToggle from '../components/TextSizeToggle';
 import ThemeToggle from '../components/ThemeToggle';
 import { useAuth } from '../auth/AuthContext';
 import { syntheticAllowed, setSyntheticAllowed } from '../languages/tutor/audio';
+import { isFeatureEnabled } from '../config/features';
 
 /**
  * Settings.
@@ -41,25 +42,27 @@ export default function Settings() {
         </p>
       </section>
 
-      <section className="ui-section">
-        <h2 className="ui-section-title">Persian audio</h2>
-        <label className="ui-check">
-          <input
-            type="checkbox"
-            checked={synthetic}
-            onChange={(event) => {
-              setSynthetic(event.target.checked);
-              setSyntheticAllowed(event.target.checked);
-            }}
-          />
-          <span>Use unchecked synthetic audio (testing only)</span>
-        </label>
-        <p className="ui-note">
-          Off by default. The Persian course plays only recordings a Persian speaker has
-          approved. The synthetic clips were made by a machine and nobody has heard them;
-          turn this on only to test the player, never to learn from.
-        </p>
-      </section>
+      {isFeatureEnabled('languages') ? (
+        <section className="ui-section">
+          <h2 className="ui-section-title">Persian audio</h2>
+          <label className="ui-check">
+            <input
+              type="checkbox"
+              checked={synthetic}
+              onChange={(event) => {
+                setSynthetic(event.target.checked);
+                setSyntheticAllowed(event.target.checked);
+              }}
+            />
+            <span>Use unchecked synthetic audio (testing only)</span>
+          </label>
+          <p className="ui-note">
+            Off by default. The Persian course plays only recordings a Persian speaker has
+            approved. The synthetic clips were made by a machine and nobody has heard them;
+            turn this on only to test the player, never to learn from.
+          </p>
+        </section>
+      ) : null}
 
       <section className="ui-section">
         <h2 className="ui-section-title">Account</h2>
