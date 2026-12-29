@@ -8409,6 +8409,36 @@ const TERMS: LessonGlossaryEntry[] = [
       'A hard material from trees, used for building and tools. Wood is flexible and light.',
   },
   {
+    term: 'pillar',
+    definition:
+      'A tall vertical stone or column, often carved. Pillars support roofs or stand as monuments.',
+  },
+  {
+    term: 'temple',
+    definition:
+      'A building used for religious worship. Temples are found in many ancient cultures.',
+  },
+  {
+    term: 'agriculture',
+    definition:
+      'The practice of growing crops and raising animals. Agriculture supports settled communities.',
+  },
+  {
+    term: 'hunter-gatherer',
+    definition:
+      'A person who obtains food by hunting animals and gathering plants, not by farming.',
+  },
+  {
+    term: 'carving',
+    definition:
+      'The act of cutting a design into stone or wood. Carvings can be decorative or symbolic.',
+  },
+  {
+    term: 'enclosure',
+    definition:
+      'A space surrounded by a wall or fence. Enclosures can be ritual or practical.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
