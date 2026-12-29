@@ -8574,6 +8574,36 @@ const TERMS: LessonGlossaryEntry[] = [
       'The measured progression of events. Timekeeping devices measure time.',
   },
   {
+    term: 'astrolabe',
+    definition:
+      'An instrument that measures the altitude of stars. The astrolabe can tell time and find directions.',
+  },
+  {
+    term: 'observatory',
+    definition:
+      'A building equipped for observing the heavens. Observatories house instruments for astronomy.',
+  },
+  {
+    term: 'quadrant',
+    definition:
+      'An instrument that measures the altitude of stars. A quadrant is simpler than an astrolabe.',
+  },
+  {
+    term: 'armillary',
+    definition:
+      'A model of the heavens made of rings. The armillary sphere demonstrates celestial motions.',
+  },
+  {
+    term: 'pi',
+    definition:
+      'The ratio of a circle\'s circumference to its diameter. Pi is approximately 3.14159.',
+  },
+  {
+    term: 'star',
+    definition:
+      'A luminous body in the sky. Stars are used for navigation and timekeeping.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
