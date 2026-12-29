@@ -17,13 +17,20 @@ const shell = read('components', 'AppShell.js');
 const mobile = read('components', 'MobileNav.js');
 const home = read('pages', 'Home.js');
 
-test('the top nav is Learn, Minds, Dictionary and Languages', () => {
+test('the top nav is Learn, Minds and Dictionary while Languages is hidden', () => {
   expect(DESTINATIONS.map((destination) => destination.id)).toEqual([
     'learn',
     'minds',
     'dictionary',
-    'languages',
   ]);
+});
+
+test('every Languages route is gated by the languages feature flag', () => {
+  const languageRoutes = ROUTES.filter((route) => route.destination === 'languages');
+  expect(languageRoutes.length).toBeGreaterThan(0);
+  languageRoutes.forEach((route) => expect(route.feature).toBe('languages'));
+  expect(app).toContain("isFeatureEnabled('languages')");
+  expect(home).toContain("isFeatureEnabled('languages')");
 });
 
 test('the logo goes Home and the account menu is in the bar', () => {
@@ -32,8 +39,8 @@ test('the logo goes Home and the account menu is in the bar', () => {
   expect(shell).toContain('DESTINATIONS.map');
 });
 
-test('a fifth destination cannot be added quietly', () => {
-  expect(DESTINATIONS.length).toBe(4);
+test('a fourth destination cannot be added quietly', () => {
+  expect(DESTINATIONS.length).toBe(3);
 });
 
 test('every destination is labelled, described and drawn with an icon', () => {
@@ -56,7 +63,6 @@ test('the phone bar keeps Home and Me as labelled targets', () => {
     'learn',
     'minds',
     'dictionary',
-    'languages',
     'me',
   ]);
   expect(mobile).toContain('MOBILE_DESTINATIONS.map');

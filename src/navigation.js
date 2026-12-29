@@ -10,8 +10,9 @@
  * those surfaces, so the bar cannot grow a sixth item by accident.
  */
 import { Books, BookOpenText, Brain, House, Translate, UserCircle } from '@phosphor-icons/react';
+import { isFeatureEnabled } from './config/features';
 
-export const DESTINATIONS = [
+const ALL_DESTINATIONS = [
   {
     id: 'learn',
     label: 'Learn',
@@ -39,8 +40,14 @@ export const DESTINATIONS = [
     path: '/languages',
     icon: Translate,
     description: 'Learn a language, from first sounds to poetry',
+    feature: 'languages',
   },
 ];
+
+/** Destinations whose feature flag is on. Languages is off until audio is approved. */
+export const DESTINATIONS = ALL_DESTINATIONS.filter(
+  (item) => !item.feature || isFeatureEnabled(item.feature)
+);
 
 /**
  * The phone bar keeps Home and Me as tap targets even though they are not in
@@ -106,10 +113,10 @@ export const ROUTES = [
   },
   { id: 'dictionary', name: 'Dictionary', path: '/dictionary', destination: 'dictionary' },
   { id: 'dictionary-term', name: 'Dictionary: entry', path: '/dictionary/momentum', pattern: '/dictionary/:termId', destination: 'dictionary' },
-  { id: 'languages', name: 'Languages', path: '/languages', destination: 'languages' },
-  { id: 'language-home', name: 'Language: home', path: '/languages/persian', pattern: '/languages/:langId', destination: 'languages' },
-  { id: 'language-lesson', name: 'Language: lesson', path: '/languages/persian/lesson/persian-words-you-know', pattern: '/languages/:langId/lesson/:lessonId', destination: 'languages' },
-  { id: 'language-partner', name: 'Language: partner', path: '/languages/persian/partner', pattern: '/languages/:langId/partner', destination: 'languages' },
+  { id: 'languages', name: 'Languages', path: '/languages', destination: 'languages', feature: 'languages' },
+  { id: 'language-home', name: 'Language: home', path: '/languages/persian', pattern: '/languages/:langId', destination: 'languages', feature: 'languages' },
+  { id: 'language-lesson', name: 'Language: lesson', path: '/languages/persian/lesson/persian-words-you-know', pattern: '/languages/:langId/lesson/:lessonId', destination: 'languages', feature: 'languages' },
+  { id: 'language-partner', name: 'Language: partner', path: '/languages/persian/partner', pattern: '/languages/:langId/partner', destination: 'languages', feature: 'languages' },
   { id: 'practice', name: 'Practice', path: '/practice', destination: 'practice' },
   { id: 'practice-game', name: 'Practice: game', path: '/practice/games/quiz', pattern: '/practice/games/:gameId', destination: 'practice' },
   { id: 'me', name: 'Me', path: '/me', destination: 'me' },

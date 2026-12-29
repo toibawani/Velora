@@ -73,6 +73,10 @@ const SEED = {
  * route stops matching this shape the audit fails rather than quietly walking
  * fewer pages and reporting a pass.
  */
+const languagesEnabled = /languages:\s*true/.test(
+  fs.readFileSync(path.join(__dirname, '..', 'src', 'config', 'features.js'), 'utf8')
+);
+
 const readRoutes = () => {
   const source = fs.readFileSync(path.join(__dirname, '..', 'src', 'navigation.js'), 'utf8');
   const start = source.indexOf('export const ROUTES = [');
@@ -170,7 +174,11 @@ const main = async () => {
   });
 
   const failures = [];
-  const routes = ROUTES.filter((route) => !PUBLIC_ONLY.has(route.id));
+  const routes = ROUTES.filter(
+    (route) =>
+      !PUBLIC_ONLY.has(route.id) &&
+      (languagesEnabled || (route.id !== 'languages' && !route.id.startsWith('language-')))
+  );
 
   for (const width of WIDTHS) {
     const page = await browser.newPage();

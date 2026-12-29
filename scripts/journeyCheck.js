@@ -450,9 +450,34 @@ const stepGame = () =>
     await page.goto(`${BASE}/me/account`, { waitUntil: 'networkidle2' });
     await page.waitForSelector('#account-delete-email', { timeout: 10000 });
     await page.type('#account-delete-email', EMAIL);
-    await page.type('#account-delete-password', PASSWORD);
+    await page.type('#account-delete-password', 'wrong-password');
     await clickButton(page, /^Delete account$/);
+    await waitForText(page, 'Current password is wrong.', 10000);
+    const survivedWrongPassword = fixture.getState().users.has(user.id);
+    check('deletion with a wrong password is refused and the account stays', survivedWrongPassword);
+
+    await page.click('#account-delete-password', { clickCount: 3 });
+    await page.type('#account-delete-password', PASSWORD);
+    // Two clicks in one tick: the button must not send two delete requests.
+    await page.evaluate(() => {
+      const button = [...document.querySelectorAll('button')].find((item) =>
+        /^Delete account$/.test(item.textContent.trim())
+      );
+      if (button) {
+        button.click();
+        button.click();
+      }
+    });
     await waitForPath(page, '/login', 15000);
+    const deleteCalls = fixture
+      .getState()
+      .requests.filter((entry) => entry === `DELETE /auth/v1/admin/users/${user.id}`)
+      .length;
+    check(
+      'double-clicking delete removes the account once',
+      deleteCalls === 1,
+      `DELETE calls: ${deleteCalls}`
+    );
     const stillThere = fixture.getState().users.has(user.id);
     const leftover = Object.keys(fixture.OWNER_COLUMN).filter(
       (table) => fixture.rowsFor(table, user.id).length > 0

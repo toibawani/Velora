@@ -34,6 +34,7 @@ export const AUTH_ERROR = {
   NETWORK: 'network',
   PROVIDER_DISABLED: 'provider_disabled',
   CURRENT_PASSWORD: 'current_password_wrong',
+  EMAIL_EXISTS: 'email_exists',
   UNKNOWN: 'unknown',
 };
 
@@ -103,6 +104,13 @@ const classify = (error) => {
   const message = String(error?.message || '');
   if (code === 'email_not_confirmed' || /email not confirmed/i.test(message)) {
     return new AuthError(AUTH_ERROR.UNVERIFIED, 'Confirm your email before signing in.');
+  }
+  if (
+    code === 'user_already_exists' ||
+    code === 'email_exists' ||
+    /already registered|already exists/i.test(message)
+  ) {
+    return new AuthError(AUTH_ERROR.EMAIL_EXISTS, 'That email already has an account.');
   }
   if (status === 429 || code === 'over_email_send_rate_limit' || /rate limit/i.test(message)) {
     return new AuthError(AUTH_ERROR.RATE_LIMITED, 'Too many attempts. Wait a minute and try again.');

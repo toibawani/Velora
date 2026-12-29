@@ -81,4 +81,23 @@ describe('Physics simulations', () => {
     fireEvent.change(mass, { target: { value: '4' } });
     expect(screen.getByText(/2\.50 m\/s²/)).toBeInTheDocument();
   });
+
+  test('the free-fall lesson states the real 20 kg to 5 g mass ratio', () => {
+    render(<PhysicsSimulations />);
+    openTab('Drop');
+
+    // 20 kg / 0.005 kg is 4,000, not 400.
+    expect(screen.getByText(/four thousand times harder/i)).toBeInTheDocument();
+    expect(screen.queryByText(/four hundred times/i)).not.toBeInTheDocument();
+    expect(screen.getByRole('note')).toHaveTextContent(/fixed 3\.2 m\/s terminal speed/i);
+  });
+
+  test('the orbital sim shows live speed next to circular and escape speeds', async () => {
+    render(<PhysicsSimulations />);
+    await openTab('Orbital');
+
+    // At r = 85 and GM = 380: v_circ = sqrt(380 / 85) = 2.11, v_esc = 2.99.
+    expect(screen.getByText(/^Current Speed \(v\)$/i)).toBeInTheDocument();
+    expect(screen.getByText(/circular 2\.11 · escape 2\.99/i)).toBeInTheDocument();
+  });
 });

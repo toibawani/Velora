@@ -9,6 +9,14 @@ const fixture = require('./lib/fixtureBackend');
 const ROOT = path.resolve(__dirname, '..');
 const PORT = 4194;
 const BASE = `http://127.0.0.1:${PORT}${basePath()}`;
+const languagesEnabled = /languages:\s*true/.test(
+  fs.readFileSync(path.join(ROOT, 'src', 'config', 'features.js'), 'utf8')
+);
+
+if (!languagesEnabled) {
+  console.log('languages-a11y: Languages is hidden behind the languages flag; skipped.');
+  process.exit(0);
+}
 
 if (!fs.existsSync(path.join(ROOT, 'build', 'index.html'))) {
   console.error('No build/ — run npm run build first.');

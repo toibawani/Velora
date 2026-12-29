@@ -227,13 +227,18 @@ function ColourClash() {
   const [combo, setCombo] = useState(0);
   const [left, setLeft] = useState(30);
   const [message, setMessage] = useState('');
+  const [finished, setFinished] = useState(false);
   const [best, setBest] = useState(() => readBest('arcade-stroop'));
   const endRef = useRef(0);
   const scoreRef = useRef(0);
   const answerRef = useRef(null);
+  const doneRef = useRef(false);
 
   const finish = useCallback(() => {
+    if (doneRef.current) return;
+    doneRef.current = true;
     setActive(false);
+    setFinished(true);
     const record = recordGameResult('arcade-stroop', { score: scoreRef.current });
     setBest(record.best);
   }, []);
@@ -251,6 +256,7 @@ function ColourClash() {
   }, [active, finish]);
 
   const start = () => {
+    doneRef.current = false;
     scoreRef.current = 0;
     setScore(0);
     setCombo(0);
@@ -258,6 +264,7 @@ function ColourClash() {
     setPrompt(makeClash());
     endRef.current = Date.now() + ROUND_MS;
     setLeft(30);
+    setFinished(false);
     setActive(true);
   };
 
@@ -306,7 +313,7 @@ function ColourClash() {
 
       {!active ? (
         <div className="ba-intro">
-          {score > 0 ? (
+          {finished ? (
             <EndCard
               gameId="arcade-stroop"
               score={score}
@@ -516,15 +523,20 @@ function OddOneBlitz() {
   const [odd, setOdd] = useState(0);
   const [left, setLeft] = useState(30);
   const [message, setMessage] = useState('');
+  const [finished, setFinished] = useState(false);
   const [best, setBest] = useState(() => readBest('arcade-blitz'));
   const [hits, setHits] = useState(0);
   const endRef = useRef(0);
   const scoreRef = useRef(0);
   const sizeRef = useRef(3);
   const flashRef = useRef(null);
+  const doneRef = useRef(false);
 
   const finish = useCallback(() => {
+    if (doneRef.current) return;
+    doneRef.current = true;
     setActive(false);
+    setFinished(true);
     const record = recordGameResult('arcade-blitz', { score: scoreRef.current });
     setBest(record.best);
   }, []);
@@ -556,6 +568,7 @@ function OddOneBlitz() {
   };
 
   const start = () => {
+    doneRef.current = false;
     scoreRef.current = 0;
     setScore(0);
     setHits(0);
@@ -563,6 +576,7 @@ function OddOneBlitz() {
     newRound(3);
     endRef.current = Date.now() + ROUND_MS;
     setLeft(30);
+    setFinished(false);
     setActive(true);
   };
 
@@ -603,7 +617,7 @@ function OddOneBlitz() {
 
       {!active ? (
         <div className="ba-intro">
-          {score > 0 ? (
+          {finished ? (
             <EndCard
               gameId="arcade-blitz"
               score={score}

@@ -41,6 +41,10 @@ const MIME = {
   '.ico': 'image/x-icon',
 };
 
+const languagesEnabled = /languages:\s*true/.test(
+  fs.readFileSync(path.join(ROOT, 'src', 'config', 'features.js'), 'utf8')
+);
+
 const routes = () => {
   const source = fs.readFileSync(path.join(ROOT, 'src', 'navigation.js'), 'utf8');
   const found = [];
@@ -49,7 +53,9 @@ const routes = () => {
   while ((match = re.exec(source))) {
     if (!match[1].includes(':')) found.push(match[1]);
   }
-  return [...new Set(found)];
+  return [...new Set(found)].filter(
+    (route) => languagesEnabled || !route.startsWith('/languages')
+  );
 };
 
 const serve = (root) =>

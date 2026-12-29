@@ -22,6 +22,10 @@ const PORT = 4188;
 const BASE = `http://127.0.0.1:${PORT}${basePath()}`;
 const MODES = (process.env.UI_MODES || 'signed-out,signed-in').split(',').filter(Boolean);
 
+const languagesEnabled = /languages:\s*true/.test(
+  fs.readFileSync(path.join(ROOT, 'src', 'config', 'features.js'), 'utf8')
+);
+
 const routes = () => {
   const source = fs.readFileSync(path.join(ROOT, 'src', 'navigation.js'), 'utf8');
   const found = [];
@@ -30,7 +34,9 @@ const routes = () => {
   while ((match = re.exec(source))) {
     if (!match[1].includes(':')) found.push(match[1]);
   }
-  return [...new Set(found)];
+  return [...new Set(found)].filter(
+    (route) => languagesEnabled || !route.startsWith('/languages')
+  );
 };
 
 const MIME = {
@@ -260,9 +266,11 @@ const PUBLIC = new Set(['/', '/login', '/signup', '/forgot-password', '/reset-pa
         shell: Boolean(document.querySelector('.ui-shell')),
         account: Boolean(document.querySelector('.ui-topbar-actions')),
       }));
-      const wanted = ['Learn', 'Minds', 'Dictionary', 'Languages'];
+      const wanted = languagesEnabled
+        ? ['Learn', 'Minds', 'Dictionary', 'Languages']
+        : ['Learn', 'Minds', 'Dictionary'];
       if (nav.shell && JSON.stringify(nav.items) === JSON.stringify(wanted) && nav.logo && nav.account) {
-        pass('/home', 'nav (signed-in) is logo + Learn + Minds + Dictionary + Languages + account');
+        pass('/home', `nav (signed-in) is logo + ${wanted.join(' + ')} + account`);
       } else {
         fail('/home', 'nav (signed-in)',
           `shell=${nav.shell} items=${JSON.stringify(nav.items)} logo=${nav.logo} account=${nav.account}`);

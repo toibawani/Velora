@@ -315,6 +315,10 @@ function DefinitionDuel({ onBack }) {
   const tickRef = useRef(null);
   const advanceRef = useRef(null);
   const settledRef = useRef(false);
+  const definitionRef = useRef(null);
+  const inputGroupRef = useRef(null);
+  const inputRef = useRef(null);
+  const [keyboardOpen, setKeyboardOpen] = useState(false);
 
   const timeRemaining = useCallback(
     () => Math.max(0, Math.ceil(((deadlineRef.current || 0) - Date.now()) / 1000)),
@@ -370,6 +374,74 @@ function DefinitionDuel({ onBack }) {
     },
     []
   );
+
+  /*
+   * Keep the definition and the answer box above the phone keyboard.
+   *
+   * A phone keyboard covers the lower part of the page without shrinking the
+   * layout viewport, so the ordinary page scroll has no idea the fields are
+   * hidden. visualViewport reports the part that is actually visible: when it
+   * shrinks, compact the round, then scroll so the definition and input are
+   * both inside that visible band. The input does not autofocus on a touch
+   * screen, so the keyboard opens only when the reader taps the box.
+   */
+  useEffect(() => {
+    if (!gameActive) return undefined;
+    const viewport = window.visualViewport;
+    const isTyping = () => document.activeElement === inputRef.current;
+
+    const keepVisible = () => {
+      // jsdom (and older browsers) have no visual viewport; nothing to align.
+      if (!viewport) return;
+      const definition = definitionRef.current;
+      const group = inputGroupRef.current;
+      if (!definition || !group) return;
+      const top = viewport ? viewport.offsetTop : 0;
+      const bottom = top + (viewport ? viewport.height : window.innerHeight);
+      const definitionRect = definition.getBoundingClientRect();
+      const groupRect = group.getBoundingClientRect();
+      // The sticky game header sits over the top of the visible band.
+      const safeTop = top + (document.querySelector('.game-header')?.offsetHeight || 0) + 8;
+      const safeBottom = bottom - 8;
+      if (definitionRect.top < safeTop) {
+        window.scrollBy(0, definitionRect.top - safeTop);
+      } else if (groupRect.bottom > safeBottom) {
+        const shift = groupRect.bottom - safeBottom;
+        if (definitionRect.top - shift < safeTop) {
+          window.scrollBy(0, definitionRect.top - safeTop);
+        } else {
+          window.scrollBy(0, shift);
+        }
+      }
+    };
+
+    const update = () => {
+      const height = viewport ? viewport.height : window.innerHeight;
+      const shrunk = Boolean(viewport && window.innerHeight - viewport.height > 120);
+      const open = shrunk || (isTyping() && height < 560);
+      setKeyboardOpen(open);
+      if (isTyping()) {
+        window.requestAnimationFrame(() => window.requestAnimationFrame(keepVisible));
+      }
+    };
+
+    update();
+    if (viewport) {
+      viewport.addEventListener('resize', update);
+      viewport.addEventListener('scroll', update);
+    }
+    window.addEventListener('resize', update);
+    const input = inputRef.current;
+    if (input) input.addEventListener('focus', update);
+    return () => {
+      if (viewport) {
+        viewport.removeEventListener('resize', update);
+        viewport.removeEventListener('scroll', update);
+      }
+      window.removeEventListener('resize', update);
+      if (input) input.removeEventListener('focus', update);
+    };
+  }, [gameActive]);
 
   useEffect(() => {
     if (gameActive) {
@@ -536,7 +608,7 @@ function DefinitionDuel({ onBack }) {
         <div className="game-score">Score: {score}</div>
       </div>
 
-      <div className="duel-game">
+      <div className={`duel-game${keyboardOpen ? ' keyboard-open' : ''}`}>
         {isPractice ? (
           <p className="duel-practice-flag" data-testid="duel-practice-flag">
             Practice round: no clock, just these {deck.length}.
@@ -565,19 +637,27 @@ function DefinitionDuel({ onBack }) {
 
         {gameActive ? (
           <>
-            <div className="duel-definition">
+            <div className="duel-definition" ref={definitionRef}>
               <p>{pair.definition}</p>
             </div>
 
-            <div className="duel-input-group">
+            <div className="duel-input-group" ref={inputGroupRef}>
               <input
+                ref={inputRef}
                 type="text"
                 placeholder="Type the term..."
                 aria-label="Type the term being defined"
                 value={userInput}
                 onChange={(e) => setUserInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleSubmit()}
-                autoFocus
+                enterKeyHint="done"
+                autoCapitalize="words"
+                autoCorrect="off"
+                autoFocus={
+                  typeof window !== 'undefined' &&
+                  typeof window.matchMedia === 'function' &&
+                  window.matchMedia('(pointer: fine)').matches
+                }
                 className={feedback ? (correct ? 'success' : 'error') : ''}
               />
               <button className="btn-duel-submit" onClick={handleSubmit} disabled={!userInput.trim()}>

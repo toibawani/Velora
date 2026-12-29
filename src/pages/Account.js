@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
 import { useAuth } from '../auth/AuthContext';
@@ -52,6 +52,7 @@ export default function Account() {
 
   const [busy, setBusy] = useState(null);
   const [saved, setSaved] = useState(null);
+  const deleteRef = useRef(false);
 
   const saveName = async (event) => {
     event.preventDefault();
@@ -173,6 +174,7 @@ export default function Account() {
   };
 
   const remove = async () => {
+    if (deleteRef.current) return;
     setDeleteError(null);
     setSaved(null);
     if (confirmEmail.trim().toLowerCase() !== (user?.email || '').toLowerCase()) {
@@ -183,6 +185,7 @@ export default function Account() {
       setDeleteError('Enter your current password.');
       return;
     }
+    deleteRef.current = true;
     setBusy('delete');
     try {
       // Recent sign-in, re-proven with the password, before the server is asked.
@@ -195,6 +198,7 @@ export default function Account() {
           : 'The account could not be deleted. Try again.'
       );
     } finally {
+      deleteRef.current = false;
       setBusy(null);
     }
   };

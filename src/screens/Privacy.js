@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 import React from 'react';
+import { isFeatureEnabled } from '../config/features';
 import '../styles/Legal.css';
 
 /**
@@ -97,6 +98,7 @@ function Privacy({ setScreen }) {
             </p>
           </section>
 
+          {isFeatureEnabled('languages') ? (
           <section className="legal-section">
             <h2>Language practice and speech recognition</h2>
             <p>
@@ -112,6 +114,7 @@ function Privacy({ setScreen }) {
               are sent as context, not your email or name.
             </p>
           </section>
+          ) : null}
 
           <section className="legal-section">
             <h2>What is not collected</h2>

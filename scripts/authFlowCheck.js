@@ -331,6 +331,7 @@ const waitForAccountMenu = (page, timeout = 8000) =>
 
     /* ----------------------- 9. recovery link saves a new password ---------- */
     fixture.resetState();
+    let usedRecoveryCode = '';
     {
       const recovery = fixture.addUser({
         email: 'recovery-reader@example.com',
@@ -338,10 +339,16 @@ const waitForAccountMenu = (page, timeout = 8000) =>
         displayName: 'Recovery Reader',
         confirmed: true,
       });
+      // The link is a PKCE code, the same shape Supabase puts in the email.
+      // The verifier stays in the browser that asked for the reset.
+      const code = fixture.issueCode({ email: recovery.email, type: 'recovery' });
+      usedRecoveryCode = code;
       const context = await browser.createBrowserContext();
-      const page = await openPage(context, { mode: 'signed-out' });
-      await seedSession(page, fixture.sessionFor(recovery.id, 'recovery'));
-      await page.goto(`${BASE}/reset-password`, { waitUntil: 'networkidle2' });
+      const page = await openPage(context, {
+        mode: 'signed-out',
+        verifier: 'fixture-recovery-verifier',
+      });
+      await page.goto(`${BASE}/reset-password?code=${code}`, { waitUntil: 'networkidle2' });
       await page.waitForSelector('#reset-password', { timeout: 10000 });
       await page.type('#reset-password', 'new-password-here');
       await page.type('#reset-confirm', 'new-password-here');
@@ -365,6 +372,170 @@ const waitForAccountMenu = (page, timeout = 8000) =>
       await waitForPath(page, '/home');
       check('the new password signs in after recovery', await waitForAccountMenu(page));
       await context.close();
+    }
+
+    /* ---------------- 10. recovery link opened on another device ----------- */
+    fixture.resetState();
+    {
+      const recovery = fixture.addUser({
+        email: 'elsewhere-reader@example.com',
+        password: 'old-password',
+        displayName: 'Elsewhere Reader',
+        confirmed: true,
+      });
+      const code = fixture.issueCode({ email: recovery.email, type: 'recovery' });
+      const context = await browser.createBrowserContext();
+      const page = await openPage(context, { mode: 'signed-out' });
+      await page.goto(`${BASE}/reset-password?code=${code}`, { waitUntil: 'networkidle2' });
+      await waitForText(page, 'This page only works from the link in your email', 12000);
+      const screen = await readableScreen(page);
+      const offersNewLink = await page.evaluate(() => document.body.innerText.includes('Send a new link'));
+      const unchanged = fixture.findUserByEmail(recovery.email).password === 'old-password';
+      check(
+        'a reset link opened on another device explains itself and offers a new link',
+        screen.ok && offersNewLink && unchanged,
+        screen.ok ? '' : screen.text
+      );
+      await context.close();
+    }
+
+    /* ---------------- 11. reset link reused on another device -------------- */
+    {
+      const context = await browser.createBrowserContext();
+      const page = await openPage(context, { mode: 'signed-out' });
+      await page.goto(`${BASE}/reset-password?code=${usedRecoveryCode}`, { waitUntil: 'networkidle2' });
+      await waitForText(page, 'This page only works from the link in your email', 12000);
+      const screen = await readableScreen(page);
+      check('a used reset link no longer works and says so', screen.ok, screen.ok ? '' : screen.text);
+      await context.close();
+    }
+
+    /* -------------------- 12. already-registered email --------------------- */
+    fixture.resetState();
+    {
+      const context = await browser.createBrowserContext();
+      const page = await openPage(context, { mode: 'signed-out' });
+      await page.goto(`${BASE}/signup`, { waitUntil: 'networkidle2' });
+      await page.waitForSelector('#signup-name', { timeout: 10000 });
+      await page.type('#signup-name', 'Second Reader');
+      await page.type('#signup-email', 'fixture-reader@example.com');
+      await page.type('#signup-password', 'a-good-password');
+      await page.type('#signup-confirm', 'a-good-password');
+      await clickButton(page, 'Create account');
+      await waitForText(page, 'That email already has an account. Sign in instead.');
+      const screen = await readableScreen(page);
+      const usersWithEmail = [...fixture.getState().users.values()].filter(
+        (user) => user.email === 'fixture-reader@example.com'
+      );
+      check(
+        'an already-registered email says so and keeps one account',
+        screen.ok && usersWithEmail.length === 1,
+        screen.ok ? '' : screen.text
+      );
+      await context.close();
+    }
+
+    /* -------------------------- 13. weak password --------------------------- */
+    fixture.resetState();
+    {
+      const context = await browser.createBrowserContext();
+      const page = await openPage(context, { mode: 'signed-out' });
+      await page.goto(`${BASE}/signup`, { waitUntil: 'networkidle2' });
+      await page.waitForSelector('#signup-name', { timeout: 10000 });
+      await page.type('#signup-name', 'Weak Password');
+      await page.type('#signup-email', 'weak-reader@example.com');
+      await page.type('#signup-password', 'short');
+      await page.type('#signup-confirm', 'short');
+      await clickButton(page, 'Create account');
+      await waitForText(page, 'Use at least 8 characters.');
+      const noAccount = !fixture.findUserByEmail('weak-reader@example.com');
+      check('a weak password is refused before an account is made', noAccount);
+      await context.close();
+    }
+
+    /* ------------------------ 14. double-click sign in ---------------------- */
+    fixture.resetState();
+    {
+      const context = await browser.createBrowserContext();
+      const page = await openPage(context, {
+        mode: 'signed-out',
+        delayMs: 700,
+        delayPath: '/auth/v1/token',
+      });
+      await page.goto(`${BASE}/login`, { waitUntil: 'networkidle2' });
+      await page.waitForSelector('#login-email', { timeout: 10000 });
+      await page.type('#login-email', 'fixture-reader@example.com');
+      await page.type('#login-password', 'fixture-password');
+      await page.evaluate(() => {
+        const button = document.querySelector('button[type="submit"]');
+        button.click();
+        button.click();
+      });
+      await waitForPath(page, '/home', 20000);
+      const tokenPosts = fixture
+        .getState()
+        .requests.filter((entry) => entry === 'POST /auth/v1/token').length;
+      check(
+        'double-clicking sign in sends one request and signs in once',
+        tokenPosts === 1 && (await waitForAccountMenu(page)),
+        `token requests: ${tokenPosts}`
+      );
+      await context.close();
+    }
+
+    /* --------------------- 15. expired and reused email link --------------- */
+    fixture.resetState();
+    {
+      const user = fixture.addUser({
+        email: 'link-reader@example.com',
+        password: 'a-good-password',
+        displayName: 'Link Reader',
+        confirmed: false,
+      });
+      const expiredCode = fixture.issueCode({ email: user.email, type: 'signup', expired: true });
+      const context = await browser.createBrowserContext();
+      const page = await openPage(context, {
+        mode: 'signed-out',
+        verifier: 'fixture-link-verifier',
+      });
+      await page.goto(`${BASE}/auth/callback?code=${expiredCode}`, { waitUntil: 'networkidle2' });
+      await waitForText(page, 'That link did not work', 12000);
+      const screen = await readableScreen(page);
+      const stillUnconfirmed = fixture.getState().users.get(user.id).confirmed === false;
+      check(
+        'an expired email link explains itself and does not confirm the address',
+        screen.ok && stillUnconfirmed,
+        screen.ok ? '' : screen.text
+      );
+      await context.close();
+    }
+    {
+      const user = fixture.addUser({
+        email: 'reuse-reader@example.com',
+        password: 'a-good-password',
+        displayName: 'Reuse Reader',
+        confirmed: false,
+      });
+      const code = fixture.issueCode({ email: user.email, type: 'signup' });
+      const firstContext = await browser.createBrowserContext();
+      const first = await openPage(firstContext, {
+        mode: 'signed-out',
+        verifier: 'fixture-reuse-verifier',
+      });
+      await first.goto(`${BASE}/auth/callback?code=${code}`, { waitUntil: 'networkidle2' });
+      await waitForPath(first, '/home', 12000);
+      await firstContext.close();
+
+      const secondContext = await browser.createBrowserContext();
+      const second = await openPage(secondContext, {
+        mode: 'signed-out',
+        verifier: 'fixture-reuse-verifier',
+      });
+      await second.goto(`${BASE}/auth/callback?code=${code}`, { waitUntil: 'networkidle2' });
+      await waitForText(second, 'That link did not work', 12000);
+      const screen = await readableScreen(second);
+      check('a used email link cannot be used again', screen.ok, screen.ok ? '' : screen.text);
+      await secondContext.close();
     }
 
     fixture.assertNoUnmatched();

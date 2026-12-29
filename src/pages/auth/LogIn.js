@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import AuthLayout from './AuthLayout';
 import Field from './Field';
@@ -33,6 +33,7 @@ export default function LogIn() {
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState(null);
   const [pending, setPending] = useState(false);
+  const pendingRef = useRef(false);
 
   // No configuration, no sign-in: a form here would collect a password it
   // cannot check. Fail closed and say what is missing.
@@ -56,6 +57,7 @@ export default function LogIn() {
 
   const submit = async (event) => {
     event.preventDefault();
+    if (pendingRef.current) return;
     setFormError(null);
     const next = {
       email: fieldError(emailSchema, email),
@@ -64,6 +66,7 @@ export default function LogIn() {
     setErrors(next);
     if (next.email || next.password) return;
 
+    pendingRef.current = true;
     setPending(true);
     try {
       await signIn({ email: email.trim(), password });
@@ -83,6 +86,7 @@ export default function LogIn() {
           : 'Email or password is wrong.'
       );
     } finally {
+      pendingRef.current = false;
       setPending(false);
     }
   };
