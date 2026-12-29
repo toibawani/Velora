@@ -140,6 +140,7 @@ import { DEEP_ANCIENT_U } from './lessonAlchemy';
 import { DEEP_ANCIENT_V } from './lessonShipbuilding';
 import { DEEP_ANCIENT_W } from './lessonTempleMath';
 import { DEEP_LING_A } from './lessonPiraha';
+import { DEEP_LING_B } from './lessonWhistled';
 
 export const DEEP_DIVES_CURRICULUM = {
   name: 'Deep Dives',
@@ -285,5 +286,6 @@ export const DEEP_DIVES_CURRICULUM = {
     DEEP_ANCIENT_V,
     DEEP_ANCIENT_W,
     DEEP_LING_A,
+    DEEP_LING_B,
   ],
 };

@@ -8784,6 +8784,41 @@ const TERMS: LessonGlossaryEntry[] = [
       'The rules for combining words into sentences. Syntax is a core part of grammar.',
   },
   {
+    term: 'whistle',
+    definition:
+      'A high-pitched sound produced by forcing air through the lips. Whistles can carry over long distances.',
+  },
+  {
+    term: 'formant',
+    definition:
+      'A resonant frequency of the vocal tract. Formants shape the sound of vowels.',
+  },
+  {
+    term: 'prosody',
+    definition:
+      'The rhythm, stress and intonation of speech. Prosody conveys emotion and emphasis.',
+  },
+  {
+    term: 'vowel',
+    definition:
+      'A speech sound produced with an open vocal tract. Vowels are the core of syllables.',
+  },
+  {
+    term: 'pitch',
+    definition:
+      'The perceived frequency of a sound. Pitch is central to tone and melody.',
+  },
+  {
+    term: 'acoustics',
+    definition:
+      'The science of sound. Acoustics studies how sound is produced and transmitted.',
+  },
+  {
+    term: 'sound',
+    definition:
+      'A vibration that travels through a medium. Sound is the basis of speech.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
