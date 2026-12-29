@@ -21,6 +21,13 @@ const ALL_DESTINATIONS = [
     description: 'The library: six fields, their disciplines, and what is written',
   },
   {
+    id: 'courses',
+    label: 'Courses',
+    path: '/courses',
+    icon: Books,
+    description: 'Structured courses from zero to advanced, with lessons, examples and quizzes',
+  },
+  {
     id: 'minds',
     label: 'Minds',
     path: '/minds',
@@ -85,6 +92,7 @@ export const ROUTES = [
   { id: 'front', name: 'Front', path: '/', public: true },
   { id: 'home', name: 'Home', path: '/home', destination: 'home' },
   { id: 'learn', name: 'Learn', path: '/learn', destination: 'learn' },
+  { id: 'courses', name: 'Courses', path: '/courses', destination: 'courses' },
   { id: 'learn-field', name: 'Learn: field', path: '/learn/science', pattern: '/learn/:fieldId', destination: 'learn' },
   { id: 'learn-discipline', name: 'Learn: discipline', path: '/learn/science/physics', pattern: '/learn/:fieldId/:disciplineId', destination: 'learn' },
   {
