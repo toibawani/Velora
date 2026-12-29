@@ -9119,6 +9119,36 @@ const TERMS: LessonGlossaryEntry[] = [
       'A change or result. Language can have effects on perception.',
   },
   {
+    term: 'thought',
+    definition:
+      'The process of thinking. Thought can occur without language.',
+  },
+  {
+    term: 'hypothesis',
+    definition:
+      'A proposed explanation. The Sapir-Whorf hypothesis links language and thought.',
+  },
+  {
+    term: 'determinism',
+    definition:
+      'The idea that one thing determines another. Linguistic determinism is rejected.',
+  },
+  {
+    term: 'spatial',
+    definition:
+      'Relating to space. Spatial language varies across languages.',
+  },
+  {
+    term: 'memory',
+    definition:
+      'The ability to store information. Memory can be affected by language.',
+  },
+  {
+    term: 'experiment',
+    definition:
+      'A test to discover something. Experiments test the Sapir-Whorf hypothesis.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
