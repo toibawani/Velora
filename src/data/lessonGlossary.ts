@@ -7978,6 +7978,11 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A computational model inspired by the structure of the human brain. Neural networks consist of interconnected nodes (neurons) organized in layers. They are used to recognize patterns and make predictions from data.',
   },
+  {
+    term: 'MLOps',
+    definition:
+      'Machine Learning Operations. The practice of deploying, monitoring, and maintaining machine learning models in production. MLOps bridges the gap between data science and software engineering.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
