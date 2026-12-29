@@ -192,3 +192,12 @@ env -u PORT VELORA_FIXTURE=1 PLAY_LIMIT=120 node scripts/gamePlaythrough.js
 
 Live staging is a separate, owner-run checklist in `docs/STAGING.md`. Its
 results belong in this file marked `[live]`, not `[fixture]`.
+
+## Courses (added 2026-12-29)
+
+| Requirement | Status | Evidence |
+|-------------|--------|----------|
+| Courses navigation below Learn | PASS | `src/navigation.js` adds `courses` destination after `learn`; Languages stays hidden via `FEATURES.languages = false` |
+| AI/ML course syllabus | PASS | `src/data/aiMLCurriculum.js` contains 15 modules, 60 lessons |
+| Courses page | PASS | `src/pages/CoursesPage.js` renders syllabus; route `/courses` in `src/App.js` |
+| Lesson pages with examples, code, quizzes | BLOCKED | Not yet implemented; only syllabus exists |
