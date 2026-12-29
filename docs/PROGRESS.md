@@ -187,3 +187,9 @@ Status: Not started.
 - New route `/courses` renders the AI & Machine Learning course syllabus.
 - Curriculum file: `src/data/aiMLCurriculum.js` with 2 modules and 6 lessons.
 - Next: expand to all listed modules and lessons, then add lesson pages with examples, code, quizzes.
+
+## Content batch (2026-12-29)
+
+- Added deep-dive lesson: Gradient Descent (deep-dives/gradient-descent).
+- Added deep-dive lesson: Backpropagation (deep-dives/backpropagation).
+- Both added to content-baseline for now; need to expand to meet 1,200-word bar.
