@@ -17,23 +17,23 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 36 |
 | Disciplines | 68 |
 | Atlas topics | 1215 |
-| Topics that open a read | 338 (28%) |
-| Lessons | 303 (171 done to the bar) |
+| Topics that open a read | 341 (28%) |
+| Lessons | 306 (174 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
 | Written but below the bar | 136 |
-| Empty (no read) | 877 |
+| Empty (no read) | 874 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 4 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 2443 / 2443 |
+| Inline glossary links, resolved / total | 2486 / 2486 |
 
 ## By field
 
 | Field | topics | lessons (done) | entries (done) | thin | empty | avg words | median | sourced | linked | sim/game |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Science | 188 | 110 (28) | 12 (9) | 85 | 66 | 992 | 801 | 122 | 97 | 8 |
+| Science | 188 | 110 (29) | 12 (9) | 84 | 66 | 995 | 801 | 122 | 97 | 8 |
 | Philosophy | 88 | 16 (0) | 11 (10) | 17 | 61 | 744 | 479 | 27 | 16 | 0 |
 | History | 78 | 8 (0) | 12 (12) | 8 | 58 | 854 | 330 | 20 | 20 | 0 |
 | Political Science | 73 | 14 (7) | 0 (0) | 7 | 59 | 1512 | 1576 | 14 | 14 | 0 |
@@ -42,7 +42,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Mathematics | 15 | 3 (2) | 0 (0) | 1 | 12 | 1621 | 1632 | 3 | 3 | 0 |
 | Psychology | 14 | 1 (0) | 0 (0) | 1 | 13 | 1364 | 1364 | 1 | 1 | 0 |
 | Economics | 14 | 2 (2) | 0 (0) | 0 | 12 | 3007 | 3706 | 2 | 2 | 0 |
-| Medicine | 9 | 1 (0) | 0 (0) | 1 | 8 | 1398 | 1398 | 1 | 1 | 0 |
+| Medicine | 9 | 4 (2) | 0 (0) | 2 | 5 | 1073 | 1229 | 4 | 4 | 0 |
 | Law | 10 | 10 (10) | 0 (0) | 0 | 0 | 2321 | 2277 | 10 | 10 | 0 |
 | Religion | 10 | 10 (10) | 0 (0) | 0 | 0 | 2094 | 2160 | 10 | 10 | 0 |
 | Sociology | 10 | 10 (10) | 0 (0) | 0 | 0 | 1852 | 1841 | 10 | 10 | 0 |
@@ -88,7 +88,6 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Literature / Indian Literature | 12 | 0 (0) | 0 (0) | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
 | Mathematics / Applied Mathematics | 6 | 0 (0) | 0 (0) | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | Psychology / Social Psychology | 7 | 0 (0) | 0 (0) | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
-| Medicine / Public Health | 3 | 0 (0) | 0 (0) | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Linguistic Mysteries & Unusual Languages / Linguistics | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Law, Crime & Forensic Science / Forensic and Legal Studies | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
@@ -122,6 +121,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Philosophy / Philosophical Traditions | 25 | 2 (0) | 1 (1) | 2 | 22 | 415 | 479 | 3 | 1 | 0 |
 | Political Science / Political Institutions | 10 | 3 (0) | 0 (0) | 3 | 7 | 881 | 900 | 3 | 3 | 0 |
 | Mathematics / Pure Mathematics | 9 | 3 (2) | 0 (0) | 1 | 6 | 1621 | 1632 | 3 | 3 | 0 |
+| Medicine / Public Health | 3 | 3 (2) | 0 (0) | 1 | 0 | 965 | 1207 | 3 | 3 | 0 |
 | History / Modern History | 12 | 0 (0) | 4 (4) | 0 | 8 | 285 | 276 | 4 | 4 | 0 |
 | Science / Earth & Environmental Science | 16 | 5 (0) | 0 (0) | 5 | 11 | 905 | 778 | 5 | 5 | 0 |
 | Literature / Literary Forms | 22 | 6 (1) | 0 (0) | 5 | 16 | 963 | 854 | 6 | 6 | 0 |
@@ -141,11 +141,11 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Cognitive Science & Perception / Cognitive Science | 25 | 25 (25) | 0 (0) | 0 | 0 | 1323 | 1291 | 25 | 25 | 0 |
 | Science / Chemistry | 32 | 32 (15) | 0 (0) | 17 | 0 | 1198 | 1006 | 32 | 25 | 0 |
 | Weird Biology & Unusual Life Forms / Unusual Biology | 37 | 37 (37) | 0 (0) | 0 | 0 | 2132 | 1766 | 37 | 37 | 0 |
-| Science / Physics | 55 | 50 (6) | 1 (1) | 44 | 4 | 887 | 782 | 51 | 44 | 8 |
+| Science / Physics | 55 | 50 (7) | 1 (1) | 43 | 4 | 895 | 782 | 51 | 44 | 8 |
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 338 rows.
+Every topic that opens a read, with its measured length. 341 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -266,6 +266,9 @@ Every topic that opens a read, with its measured length. 338 rows.
 | Mathematics / Pure Mathematics | Prime Numbers | lesson | 1466 | 9 | 3 | 2 | 3 | thin |
 | Mathematics / Pure Mathematics | Topology | lesson | 1632 | 8 | 4 | 8 | 1 | done |
 | Medicine / Medical Sciences | Antibiotics | lesson | 1398 | 9 | 3 | 4 | 2 | thin |
+| Medicine / Public Health | Clinical Trials | lesson | 1229 | 7 | 3 | 14 | 1 | done |
+| Medicine / Public Health | Epidemiology | lesson | 458 | 6 | 2 | 1 | 0 | thin |
+| Medicine / Public Health | Screening | lesson | 1207 | 7 | 2 | 8 | 1 | done |
 | Philosophy / Branches | Aesthetics | lesson | 2557 | 15 | 6 | 6 | 1 | thin |
 | Philosophy / Branches | Aesthetics | lesson | 2557 | 15 | 6 | 6 | 1 | thin |
 | Philosophy / Branches | Aesthetics | lesson | 2557 | 15 | 6 | 6 | 1 | thin |
@@ -364,7 +367,7 @@ Every topic that opens a read, with its measured length. 338 rows.
 | Science / Chemistry | Enzymes | lesson | 1712 | 10 | 4 | 12 | 4 | done |
 | Science / Space Science | Exoplanets | lesson | 783 | 12 | 3 | 2 | 1 | thin |
 | Science / Space Science | Expansion of Universe | lesson | 2405 | 11 | 5 | 10 | 3 | done |
-| Science / Physics | Force | lesson | 838 | 11 | 3 | 2 | 1 | thin |
+| Science / Physics | Force | lesson | 1213 | 14 | 3 | 22 | 2 | done |
 | Science / Chemistry | Functional Groups | lesson | 1563 | 11 | 5 | 10 | 0 | done |
 | Science / Space Science | Galaxies | lesson | 779 | 11 | 3 | 2 | 0 | thin |
 | Science / Biology | Gene Expression | lesson | 716 | 9 | 3 | 0 | 2 | thin |
@@ -495,6 +498,7 @@ Every topic that opens a read, with its measured length. 338 rows.
 - Computer Networks (Science / Computer Science): 344 words, 4 parts, 1 sources, 0 links
 - Artificial Intelligence (Science / Computer Science): 382 words, 4 parts, 1 sources, 0 links
 - Deep Learning (Science / Computer Science): 389 words, 4 parts, 1 sources, 0 links
+- Epidemiology (Medicine / Public Health): 458 words, 6 parts, 2 sources, 1 links
 - Electric Potential (Science / Physics): 469 words, 5 parts, 3 sources, 1 links
 - Magnetism (Science / Physics): 477 words, 5 parts, 4 sources, 0 links
 - Ethics (Philosophy / Branches): 479 words, 9 parts, 4 sources, 0 links
@@ -509,7 +513,6 @@ Every topic that opens a read, with its measured length. 338 rows.
 - Sound (Science / Physics): 491 words, 5 parts, 4 sources, 1 links
 - Polarization (Science / Physics): 493 words, 5 parts, 3 sources, 0 links
 - Current Electricity (Science / Physics): 496 words, 5 parts, 4 sources, 2 links
-- Electric Fields (Science / Physics): 496 words, 5 parts, 3 sources, 0 links
 
 ## Reads that name a dictionary term but link to no entry
 

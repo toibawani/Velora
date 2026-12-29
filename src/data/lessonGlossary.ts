@@ -8038,6 +8038,86 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The study of how diseases spread and can be controlled in populations. Epidemiology tracks disease patterns, identifies risk factors, and evaluates interventions to improve public health.',
   },
+  {
+    term: 'control group',
+    definition:
+      'The group in a trial that does not receive the experimental treatment, used as a comparison. The control group captures what would happen without the intervention.',
+  },
+  {
+    term: 'double-blind',
+    definition:
+      'A trial design in which neither the participants nor the researchers know who receives the active treatment. It removes expectation bias from both sides.',
+  },
+  {
+    term: 'bias',
+    definition:
+      'A systematic error that pushes results away from the truth in one direction. Randomisation and blinding are the main tools to reduce it.',
+  },
+  {
+    term: 'efficacy',
+    definition:
+      'How well a treatment works under the controlled conditions of a trial. It is not the same as effectiveness, which measures how it works in ordinary practice.',
+  },
+  {
+    term: 'phase',
+    definition:
+      'A stage of clinical development, from first-in-human safety testing through large confirmatory trials and post-approval monitoring.',
+  },
+  {
+    term: 'endpoint',
+    definition:
+      'The outcome a trial is designed to measure, such as survival or symptom reduction. A trial is only as good as the endpoint it chooses.',
+  },
+  {
+    term: 'cohort',
+    definition:
+      'A group of people followed over time in a study. A birth cohort is everyone born in a given period.',
+  },
+  {
+    term: 'blinding',
+    definition:
+      'Keeping some or all participants and researchers unaware of who received which treatment. It prevents expectations from shaping the results.',
+  },
+  {
+    term: 'sensitivity',
+    definition:
+      'In screening, the probability that a test is positive when the disease is present. A highly sensitive test rarely misses true cases.',
+  },
+  {
+    term: 'specificity',
+    definition:
+      'In screening, the probability that a test is negative when the disease is absent. High specificity means few false alarms.',
+  },
+  {
+    term: 'false positive',
+    definition:
+      'A test result that says disease is present when it is not. False positives cause anxiety and unnecessary follow-up procedures.',
+  },
+  {
+    term: 'false negative',
+    definition:
+      'A test result that says disease is absent when it is present. False negatives delay diagnosis and treatment.',
+  },
+  {
+    term: 'lead time',
+    definition:
+      'The interval between detecting a disease by screening and when it would have been diagnosed from symptoms. Lead time can make survival look longer without saving lives.',
+  },
+  {
+    term: 'overdiagnosis',
+    definition:
+      'Diagnosing a condition that would never have caused symptoms or death in the person\u2019s lifetime. It is a real harm of screening.',
+  },
+  {
+    term: 'prevalence',
+    definition:
+      'The proportion of a population that has a condition at a given time. It shapes how many false positives a screening test produces.',
+  },
+  {
+    term: 'incidence',
+    definition:
+      'The rate at which new cases of a condition appear in a population over time. Incidence matters more than prevalence for screening decisions.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */

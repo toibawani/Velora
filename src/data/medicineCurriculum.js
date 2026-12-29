@@ -5,6 +5,8 @@
  * life and a resistance problem that is now the price of using it.
  */
 import { MEDICINE_EPIDEMIOLOGY } from './lessonEpidemiology';
+import { MEDICINE_CLINICAL_TRIALS } from './lessonClinicalTrials';
+import { MEDICINE_SCREENING } from './lessonScreening';
 
 export const MEDICINE_CURRICULUM = {
   title: 'Medicine',
@@ -95,7 +97,9 @@ export const MEDICINE_CURRICULUM = {
       title: 'Public Health',
       intro: 'Health at the scale of a population.',
       topics: [
-        MEDICINE_EPIDEMIOLOGY.topics[0]
+        MEDICINE_EPIDEMIOLOGY.topics[0],
+        MEDICINE_CLINICAL_TRIALS.topics[0],
+        MEDICINE_SCREENING.topics[0],
       ]
     },
   ],
