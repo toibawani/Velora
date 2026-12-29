@@ -5,6 +5,7 @@ import { ECONOMICS_DEVELOPMENT } from './lessonDevelopment';
 import { ECONOMICS_TRADE } from './lessonTrade';
 import { ECONOMICS_MONEY_BANKING } from './lessonMoneyBanking';
 import { ECONOMICS_SUPPLY_DEMAND } from './lessonSupplyDemand';
+import { ECONOMICS_GENUINE } from './lessonEconomicsGenuine';
 /**
  * Economics lessons.
  *
@@ -165,3 +166,4 @@ ECONOMICS_CURRICULUM.modules.push(ECONOMICS_DEVELOPMENT);
 ECONOMICS_CURRICULUM.modules.push(ECONOMICS_LABOUR);
 ECONOMICS_CURRICULUM.modules.push(ECONOMICS_PUBLIC);
 ECONOMICS_CURRICULUM.modules.push(ECONOMICS_BEHAVIOURAL);
+ECONOMICS_CURRICULUM.modules.push(ECONOMICS_GENUINE);
