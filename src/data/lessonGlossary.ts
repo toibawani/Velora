@@ -7938,6 +7938,11 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A model architecture that uses attention to relate different positions of a single input sequence. Transformers power models like GPT and BERT, and they have replaced RNNs for many natural language processing tasks.',
   },
+  {
+    term: 'attention',
+    definition:
+      'A mechanism that lets a model focus on the most relevant parts of its input when making a prediction. In transformers, attention computes a weighted sum of all input positions, with the weights determined by how relevant each position is to the current one.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */

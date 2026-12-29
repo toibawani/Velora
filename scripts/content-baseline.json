@@ -134,6 +134,7 @@
     "psychology/memory",
     "deep-dives/gradient-descent",
     "deep-dives/backpropagation",
-    "deep-dives/transformers"
+    "deep-dives/transformers",
+    "deep-dives/attention"
   ]
 }
