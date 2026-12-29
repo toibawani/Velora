@@ -7933,6 +7933,11 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The unit of force. One newton is the force needed to give a one kilogram mass an acceleration of one metre per second squared.',
   },
+  {
+    term: 'transformer',
+    definition:
+      'A model architecture that uses attention to relate different positions of a single input sequence. Transformers power models like GPT and BERT, and they have replaced RNNs for many natural language processing tasks.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */

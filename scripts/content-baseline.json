@@ -133,6 +133,7 @@
     "political-science/state",
     "psychology/memory",
     "deep-dives/gradient-descent",
-    "deep-dives/backpropagation"
+    "deep-dives/backpropagation",
+    "deep-dives/transformers"
   ]
 }
