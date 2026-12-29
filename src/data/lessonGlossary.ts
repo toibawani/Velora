@@ -9399,6 +9399,31 @@ const TERMS: LessonGlossaryEntry[] = [
       'The end of a language. Language death is tragic.',
   },
   {
+    term: 'constructed',
+    definition:
+      'Invented or created. Constructed languages are deliberately made.',
+  },
+  {
+    term: 'klingon',
+    definition:
+      'A constructed language from Star Trek. Klingon has a complex grammar.',
+  },
+  {
+    term: 'esperanto',
+    definition:
+      'A constructed language for international use. Esperanto was created in 1887.',
+  },
+  {
+    term: 'design',
+    definition:
+      'The process of planning. Language design is possible.',
+  },
+  {
+    term: 'theory',
+    definition:
+      'A system of ideas. Linguistic theories can be tested with constructed languages.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
