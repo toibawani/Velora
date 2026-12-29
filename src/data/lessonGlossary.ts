@@ -9354,6 +9354,26 @@ const TERMS: LessonGlossaryEntry[] = [
       'The process of development. Slang evolution is rapid.',
   },
   {
+    term: 'letter',
+    definition:
+      'A symbol in an alphabet. Letters represent sounds.',
+  },
+  {
+    term: 'acrophony',
+    definition:
+      'Using a picture for its initial sound. Acrophony is used in early alphabets.',
+  },
+  {
+    term: 'form',
+    definition:
+      'The shape of a letter. Letter forms evolved over time.',
+  },
+  {
+    term: 'picture',
+    definition:
+      'A visual representation. Early letters were pictures.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
