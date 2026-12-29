@@ -235,3 +235,9 @@ Status: Not started.
 - Added glossary term: natural language processing.
 - Added deep-dive lesson: Natural Language Processing (deep-dives/natural-language-processing) with 3 sections.
 - Lesson is in baseline; needs expansion to meet 1,200-word bar.
+
+## Content batch (2026-12-29) continued 8
+
+- Added glossary term: machine learning.
+- Added deep-dive lesson: Machine Learning Introduction (deep-dives/machine-learning) with 3 sections.
+- Lesson is in baseline; needs expansion to meet 1,200-word bar.
