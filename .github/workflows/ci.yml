@@ -156,6 +156,9 @@ jobs:
       # must work; a pending email must not replace the current address; a reset
       # request must not reveal whether the address has an account.
       - run: npm run test:account
+      # Wrong password, slow network, refresh, expiry, two tabs, sign-up and the
+      # recovery link, all against the same fixture backend.
+      - run: npm run test:authflows
       # One account, from sign-up to deletion, in one Chrome session. It runs
       # the real api/*.js handlers against the same fixture, so the export and
       # the deletion are proved end to end rather than assumed: the fixture
