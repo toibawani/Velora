@@ -17,17 +17,17 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 36 |
 | Disciplines | 68 |
 | Atlas topics | 1215 |
-| Topics that open a read | 839 (69%) |
-| Lessons | 801 (669 done to the bar) |
+| Topics that open a read | 843 (69%) |
+| Lessons | 805 (673 done to the bar) |
 | Concept entries | 38 (34 done to the bar) |
 | Written but below the bar | 136 |
-| Empty (no read) | 376 |
+| Empty (no read) | 372 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 4 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 9 |
-| Inline glossary links, resolved / total | 14235 / 14235 |
+| Inline glossary links, resolved / total | 14517 / 14517 |
 
 ## By field
 
@@ -41,7 +41,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Literature | 92 | 11 (3) | 0 (0) | 8 | 81 | 1128 | 871 | 11 | 11 | 0 |
 | Mathematics | 15 | 15 (14) | 0 (0) | 1 | 0 | 1359 | 1304 | 15 | 15 | 0 |
 | Psychology | 14 | 14 (13) | 0 (0) | 1 | 0 | 1261 | 1266 | 14 | 14 | 0 |
-| Economics | 14 | 7 (7) | 0 (0) | 0 | 7 | 1752 | 1257 | 7 | 7 | 0 |
+| Economics | 14 | 11 (11) | 0 (0) | 0 | 3 | 1478 | 1257 | 11 | 11 | 0 |
 | Medicine | 9 | 9 (7) | 0 (0) | 2 | 0 | 1186 | 1258 | 9 | 9 | 0 |
 | Law | 10 | 10 (10) | 0 (0) | 0 | 0 | 2321 | 2277 | 10 | 10 | 0 |
 | Religion | 10 | 10 (10) | 0 (0) | 0 | 0 | 2094 | 2160 | 10 | 10 | 0 |
@@ -88,7 +88,6 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Literature / Indian Literature | 12 | 0 (0) | 0 (0) | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
 | Geography / Human Geography | 9 | 1 (0) | 0 (0) | 1 | 8 | 871 | 871 | 1 | 1 | 0 |
 | Literature / Major Authors | 18 | 1 (0) | 0 (0) | 1 | 17 | 871 | 871 | 1 | 1 | 0 |
-| Economics / Microeconomics | 7 | 1 (1) | 0 (0) | 0 | 6 | 2308 | 2308 | 1 | 1 | 0 |
 | History / Indian History | 16 | 2 (0) | 0 (0) | 2 | 14 | 1695 | 2127 | 2 | 2 | 0 |
 | Political Science / Indian Politics | 16 | 2 (2) | 0 (0) | 0 | 14 | 2960 | 3451 | 2 | 2 | 0 |
 | Political Science / International Relations | 13 | 2 (1) | 0 (0) | 1 | 11 | 1428 | 1983 | 2 | 2 | 0 |
@@ -98,10 +97,10 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Political Science / Political Institutions | 10 | 3 (0) | 0 (0) | 3 | 7 | 881 | 900 | 3 | 3 | 0 |
 | Medicine / Public Health | 3 | 3 (2) | 0 (0) | 1 | 0 | 965 | 1207 | 3 | 3 | 0 |
 | History / Modern History | 12 | 0 (0) | 4 (4) | 0 | 8 | 285 | 276 | 4 | 4 | 0 |
+| Economics / Microeconomics | 7 | 4 (4) | 0 (0) | 0 | 3 | 1255 | 1272 | 4 | 4 | 0 |
 | Science / Earth & Environmental Science | 16 | 5 (0) | 0 (0) | 5 | 11 | 905 | 778 | 5 | 5 | 0 |
 | Literature / Literary Forms | 22 | 6 (1) | 0 (0) | 5 | 16 | 963 | 854 | 6 | 6 | 0 |
 | Mathematics / Applied Mathematics | 6 | 6 (6) | 0 (0) | 0 | 0 | 1243 | 1245 | 6 | 6 | 0 |
-| Economics / Macroeconomics | 7 | 6 (6) | 0 (0) | 0 | 1 | 1660 | 1257 | 6 | 6 | 0 |
 | Medicine / Medical Sciences | 6 | 6 (5) | 0 (0) | 1 | 0 | 1296 | 1284 | 6 | 6 | 0 |
 | History / Ancient History | 11 | 4 (0) | 3 (3) | 4 | 4 | 1224 | 1761 | 7 | 7 | 0 |
 | History / Early Modern History | 7 | 2 (0) | 5 (5) | 2 | 0 | 569 | 302 | 7 | 7 | 0 |
@@ -109,6 +108,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Geography / Physical Geography | 20 | 7 (0) | 0 (0) | 7 | 13 | 913 | 850 | 7 | 7 | 0 |
 | Psychology / Cognitive Psychology | 7 | 7 (6) | 0 (0) | 1 | 0 | 1280 | 1272 | 7 | 7 | 0 |
 | Psychology / Social Psychology | 7 | 7 (7) | 0 (0) | 0 | 0 | 1242 | 1246 | 7 | 7 | 0 |
+| Economics / Macroeconomics | 7 | 7 (7) | 0 (0) | 0 | 0 | 1606 | 1257 | 7 | 7 | 0 |
 | Mathematics / Pure Mathematics | 9 | 9 (8) | 0 (0) | 1 | 0 | 1437 | 1377 | 9 | 9 | 0 |
 | Law / Law | 10 | 10 (10) | 0 (0) | 0 | 0 | 2321 | 2277 | 10 | 10 | 0 |
 | Religion / Religion | 10 | 10 (10) | 0 (0) | 0 | 0 | 2094 | 2160 | 10 | 10 | 0 |
@@ -145,7 +145,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 839 rows.
+Every topic that opens a read, with its measured length. 843 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -250,11 +250,15 @@ Every topic that opens a read, with its measured length. 839 rows.
 | Cognitive Science & Perception / Cognitive Science | The Stroop Effect | lesson | 1357 | 7 | 3 | 9 | 0 | done |
 | Cognitive Science & Perception / Cognitive Science | The Tip-of-the-Tongue Phenomenon | lesson | 1200 | 10 | 3 | 8 | 0 | done |
 | Economics / Macroeconomics | Central Banking | lesson | 1257 | 13 | 2 | 55 | 3 | done |
+| Economics / Microeconomics | Competition | lesson | 1272 | 15 | 2 | 65 | 2 | done |
 | Economics / Macroeconomics | Economic Growth | lesson | 1241 | 13 | 2 | 54 | 2 | done |
+| Economics / Microeconomics | Externalities | lesson | 1245 | 14 | 2 | 60 | 2 | done |
+| Economics / Macroeconomics | Inequality | lesson | 1284 | 14 | 2 | 61 | 2 | done |
 | Economics / Macroeconomics | Inflation | lesson | 3706 | 19 | 5 | 30 | 5 | done |
 | Economics / Macroeconomics | Interest Rates | lesson | 1240 | 12 | 2 | 45 | 4 | done |
 | Economics / Macroeconomics | Money | lesson | 1269 | 13 | 2 | 47 | 2 | done |
-| Economics / Microeconomics | Supply and demand | lesson | 2308 | 14 | 4 | 21 | 7 | done |
+| Economics / Microeconomics | Price | lesson | 1219 | 14 | 2 | 59 | 2 | done |
+| Economics / Microeconomics | Supply and Demand | lesson | 1284 | 14 | 2 | 58 | 4 | done |
 | Economics / Macroeconomics | Unemployment | lesson | 1245 | 13 | 2 | 54 | 2 | done |
 | Economics of Power & Global Systems / Global Political Economy | The Bretton Woods Agreement | lesson | 4570 | 9 | 2 | 24 | 0 | done |
 | Economics of Power & Global Systems / Global Political Economy | The Cantillon Effect | lesson | 4559 | 9 | 2 | 24 | 0 | done |
