@@ -8634,6 +8634,41 @@ const TERMS: LessonGlossaryEntry[] = [
       'An overflow of water onto land. Floods can damage crops and settlements.',
   },
   {
+    term: 'alchemy',
+    definition:
+      'An ancient practice combining chemistry, metallurgy and mysticism. Alchemists sought to turn base metals into gold.',
+  },
+  {
+    term: 'gold',
+    definition:
+      'A precious yellow metal. Alchemists sought to turn base metals into gold.',
+  },
+  {
+    term: 'distillation',
+    definition:
+      'A process of heating a liquid and condensing the vapour. Distillation separates mixtures.',
+  },
+  {
+    term: 'sublimation',
+    definition:
+      'A process of heating a solid and condensing the vapour. Sublimation bypasses the liquid phase.',
+  },
+  {
+    term: 'calcination',
+    definition:
+      'A process of heating a substance in air. Calcination drives off volatile components.',
+  },
+  {
+    term: 'alembic',
+    definition:
+      'A distillation apparatus used by alchemists. The alembic consists of a boiler and a condenser.',
+  },
+  {
+    term: 'furnace',
+    definition:
+      'A device that provides heat. Furnaces are used in metallurgy and chemistry.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
