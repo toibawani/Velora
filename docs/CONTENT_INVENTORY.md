@@ -17,17 +17,17 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 36 |
 | Disciplines | 68 |
 | Atlas topics | 1215 |
-| Topics that open a read | 380 (31%) |
-| Lessons | 345 (213 done to the bar) |
+| Topics that open a read | 381 (31%) |
+| Lessons | 346 (214 done to the bar) |
 | Concept entries | 35 (31 done to the bar) |
 | Written but below the bar | 136 |
-| Empty (no read) | 835 |
+| Empty (no read) | 834 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 4 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 8 |
-| Inline glossary links, resolved / total | 2853 / 2853 |
+| Inline glossary links, resolved / total | 2863 / 2863 |
 
 ## By field
 
@@ -50,7 +50,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Cognitive Science & Perception | 25 | 25 (25) | 0 (0) | 0 | 0 | 1323 | 1291 | 25 | 25 | 0 |
 | Weird Biology & Unusual Life Forms | 37 | 37 (37) | 0 (0) | 0 | 0 | 2132 | 1766 | 37 | 37 | 0 |
 | Ancient Engineering & Forgotten Technologies | 25 | 23 (23) | 0 (0) | 0 | 2 | 1283 | 1202 | 23 | 23 | 0 |
-| Linguistic Mysteries & Unusual Languages | 25 | 16 (16) | 0 (0) | 0 | 9 | 1862 | 2060 | 16 | 16 | 0 |
+| Linguistic Mysteries & Unusual Languages | 25 | 17 (17) | 0 (0) | 0 | 8 | 1873 | 2056 | 17 | 17 | 0 |
 | Law, Crime & Forensic Science | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Oceanography & Deep-Sea Mysteries | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Architecture, Urbanism & Design | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
@@ -134,7 +134,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Science / Space Science | 23 | 11 (5) | 0 (0) | 6 | 12 | 1606 | 1277 | 11 | 11 | 0 |
 | Science / Computer Science | 19 | 1 (0) | 11 (8) | 4 | 7 | 446 | 389 | 12 | 9 | 0 |
 | Kashmiri Culture, Religion & History / Kashmir Studies | 12 | 12 (12) | 0 (0) | 0 | 0 | 1778 | 1756 | 12 | 12 | 0 |
-| Linguistic Mysteries & Unusual Languages / Linguistics | 25 | 16 (16) | 0 (0) | 0 | 9 | 1862 | 2060 | 16 | 16 | 0 |
+| Linguistic Mysteries & Unusual Languages / Linguistics | 25 | 17 (17) | 0 (0) | 0 | 8 | 1873 | 2056 | 17 | 17 | 0 |
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | 25 | 23 (23) | 0 (0) | 0 | 2 | 1283 | 1202 | 23 | 23 | 0 |
 | Philosophy / Branches | 37 | 14 (0) | 10 (9) | 15 | 13 | 786 | 479 | 24 | 15 | 0 |
 | Advanced Physics & Theoretical Science / Theoretical Physics | 25 | 25 (25) | 0 (0) | 0 | 0 | 1784 | 1750 | 25 | 25 | 0 |
@@ -145,7 +145,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 380 rows.
+Every topic that opens a read, with its measured length. 381 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -276,6 +276,7 @@ Every topic that opens a read, with its measured length. 380 rows.
 | Law / Law | Torture and necessity | lesson | 2277 | 12 | 5 | 8 | 2 | done |
 | Linguistic Mysteries & Unusual Languages / Linguistics | The Decipherment of Linear B | lesson | 2090 | 6 | 3 | 10 | 0 | done |
 | Linguistic Mysteries & Unusual Languages / Linguistics | The Etruscan Language Mystery | lesson | 1829 | 6 | 3 | 10 | 0 | done |
+| Linguistic Mysteries & Unusual Languages / Linguistics | The Evolution of Human Writing | lesson | 2037 | 6 | 3 | 10 | 0 | done |
 | Linguistic Mysteries & Unusual Languages / Linguistics | The Evolution of Sign Languages | lesson | 2090 | 6 | 3 | 10 | 0 | done |
 | Linguistic Mysteries & Unusual Languages / Linguistics | The Grammar of Ancient Sanskrit | lesson | 2056 | 6 | 3 | 9 | 0 | done |
 | Linguistic Mysteries & Unusual Languages / Linguistics | The Language of Animal Communication | lesson | 2061 | 6 | 3 | 9 | 0 | done |
