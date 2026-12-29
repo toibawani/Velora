@@ -9064,6 +9064,31 @@ const TERMS: LessonGlossaryEntry[] = [
       'A theory that children have innate language structures. The bioprogram shapes creoles.',
   },
   {
+    term: 'communication',
+    definition:
+      'The transfer of information between individuals. Communication is widespread in nature.',
+  },
+  {
+    term: 'productivity',
+    definition:
+      'The ability to create new expressions. Productivity is a feature of human language.',
+  },
+  {
+    term: 'biology',
+    definition:
+      'The study of living organisms. Biology includes the study of animal communication.',
+  },
+  {
+    term: 'information',
+    definition:
+      'Data or knowledge. Information is transferred in communication.',
+  },
+  {
+    term: 'mate',
+    definition:
+      'A partner for reproduction. Animals communicate to find mates.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
