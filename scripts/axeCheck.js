@@ -24,7 +24,7 @@ const { installFixture, assertNoUnmatched } = require('./lib/fixtureBackend');
 
 const ROOT = path.resolve(__dirname, '..');
 const PORT = 4190;
-const BASE = `http://127.0.0.1:${PORT}/Velora`;
+const BASE = `http://127.0.0.1:${PORT}${basePath()}`;
 const AXE = fs.readFileSync(path.join(ROOT, 'node_modules', 'axe-core', 'axe.min.js'), 'utf8');
 const THEMES = ['dark', 'light'];
 const MODES = ['signed-out', 'signed-in'];

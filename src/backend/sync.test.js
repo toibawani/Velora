@@ -87,10 +87,10 @@ describe('the local copy is written first', () => {
             name: 'lesson_completed',
             lesson: 'Motion',
             subject: 'physics',
-            timestamp: '2026-11-20T10:00:00.000Z',
+            timestamp: new Date().toISOString(),
           },
           // A lesson that is not a curriculum topic cannot be given an id.
-          { name: 'lesson_completed', lesson: 'Nowhere', subject: 'physics', timestamp: '2026-11-20T10:00:00.000Z' },
+          { name: 'lesson_completed', lesson: 'Nowhere', subject: 'physics', timestamp: new Date().toISOString() },
         ],
       }),
     );

@@ -78,7 +78,9 @@ test('the return question asks about the idea, not a definition', () => {
 
 test('a completed return saves the new answer and moves the date forward', () => {
   const entry = seed();
-  const dayLater = new Date(NOW.getTime() + DAY_MS);
+  // seed() saves at the real clock, so schedule from the entry's own next review date
+  // rather than from the fixed NOW above.
+  const dayLater = new Date(Date.parse(entry.nextReviewAt));
   expect(getDueExplanations(dayLater)).toHaveLength(1);
 
   const result = completeExplanationReview(entry.id, 'A clearer answer.', dayLater);

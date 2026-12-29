@@ -14,12 +14,12 @@ const http = require('http');
 const path = require('path');
 const puppeteer = require('puppeteer-core');
 const { requireChrome } = require('./chrome');
-const { stripBase } = require('./auditServe');
+const { stripBase, basePath } = require('./auditServe');
 const { installFixture, assertNoUnmatched } = require('./lib/fixtureBackend');
 
 const ROOT = path.resolve(__dirname, '..');
 const PORT = 4188;
-const BASE = `http://127.0.0.1:${PORT}/Velora`;
+const BASE = `http://127.0.0.1:${PORT}${basePath()}`;
 const MODES = (process.env.UI_MODES || 'signed-out,signed-in').split(',').filter(Boolean);
 
 const routes = () => {

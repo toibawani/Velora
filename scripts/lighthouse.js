@@ -15,11 +15,11 @@ const http = require('http');
 const path = require('path');
 const lighthouse = require('lighthouse').default;
 const chromeLauncher = require('chrome-launcher');
-const { stripBase } = require('./auditServe');
+const { stripBase, basePath } = require('./auditServe');
 
 const ROOT = path.resolve(__dirname, '..');
 const PORT = 4192;
-const BASE = `http://127.0.0.1:${PORT}/Velora`;
+const BASE = `http://127.0.0.1:${PORT}${basePath()}`;
 const ROUTES = ['/', '/login', '/privacy'];
 
 const MIME = {

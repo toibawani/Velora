@@ -14,13 +14,13 @@ const path = require('path');
 const { execSync } = require('child_process');
 const puppeteer = require('puppeteer-core');
 const { requireChrome } = require('./chrome');
-const { stripBase } = require('./auditServe');
+const { stripBase, basePath } = require('./auditServe');
 const { installFixture } = require('./lib/fixtureBackend');
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'docs', 'screenshots');
 const PORT = 4189;
-const BASE = `http://127.0.0.1:${PORT}/Velora`;
+const BASE = `http://127.0.0.1:${PORT}${basePath()}`;
 const SHA = process.env.VELORA_SHA || execSync('git rev-parse --short HEAD', { cwd: ROOT }).toString().trim();
 
 const MIME = {

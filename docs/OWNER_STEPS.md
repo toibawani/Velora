@@ -3,6 +3,90 @@
 Four jobs only you can do. Each one is timed as it takes, on a real project.
 Nothing here has been applied to the hosted project from this branch.
 
+---
+
+## 0. Current launch path: Vercel for the app and the API, at the root
+
+Decision: one host, Vercel, serves the static app and `/api/*`. The app is served
+at the root (`https://<your-project>.vercel.app`), not under `/Velora`. The
+`/Velora` path stays only on GitHub Pages, which this path replaces.
+`package.json` now has `homepage: "/"`, and `vercel.json` has the build command,
+the output directory, the SPA rewrite (all non-`/api` paths go to `index.html`)
+and the security headers.
+
+Do these in order. Nothing below has been run against your accounts.
+
+### 0.1 Create the Vercel project (about 3 minutes)
+
+1. Open https://vercel.com/new and sign in with GitHub.
+2. Find `toibawani/Velora` and click **Import**.
+3. Framework preset: **Create React App**. Root directory: `./`.
+   Build command `npm run build` and output directory `build` come from
+   `vercel.json`; leave them.
+4. Before the first deploy, open **Settings → Environment Variables** and add
+   these for **Production** (and Preview if you want previews):
+   - `REACT_APP_SUPABASE_URL` — the Supabase project URL (public).
+   - `REACT_APP_SUPABASE_ANON_KEY` — the Supabase anon key (public).
+   - `REACT_APP_APP_ORIGIN` — `https://<your-project>.vercel.app` (no trailing
+     slash), so confirmation links point at the deployed site.
+   - `SUPABASE_URL` — same project URL (server only).
+   - `SUPABASE_ANON_KEY` — same anon key (server only).
+   - `SUPABASE_SERVICE_ROLE_KEY` — service role key (server only; account
+     deletion and the Minds quota).
+   - `ANTHROPIC_API_KEY` — the Minds model key (server only).
+   - `MINDS_ALLOWED_ORIGIN` — `https://<your-project>.vercel.app` (no path, no
+     trailing slash). Same-origin calls do not need it; set it for a custom
+     domain.
+   Never add a server key with the `REACT_APP_` prefix.
+5. Click **Deploy**. The API functions in `api/` are deployed by the same
+   project, so the app calls its own `/api/*` and no API base URL is needed.
+   `REACT_APP_API_BASE_URL` stays unset.
+6. Note the deployed URL. Run from the repo:
+
+   ```
+   SMOKE_ALLOWED_ORIGIN=https://<your-project>.vercel.app npm run smoke -- https://<your-project>.vercel.app
+   ```
+
+   Every check should print PASS. The health check must say `ok: true` and must
+   not leak config.
+
+### 0.2 Apply the schema to Supabase (about 5 minutes)
+
+The steps in section 1 below are unchanged. Apply `supabase/apply_all.sql`
+inside `begin; ... commit;`, then run `supabase/verify.sql` and `npm run doctor`.
+The bundle now drops the old zero-argument `consume_minds_message()` overload
+before creating the three-argument one, so the two cannot be ambiguous. It
+contains no `DROP TABLE`, `DELETE` or `TRUNCATE`.
+
+### 0.3 Supabase Auth settings (about 4 minutes)
+
+In the Supabase dashboard for the project, open **Authentication**:
+
+1. **URL Configuration**:
+   - Site URL: `https://<your-project>.vercel.app`
+   - Redirect URLs: add
+     `https://<your-project>.vercel.app/auth/callback`,
+     `https://<your-project>.vercel.app/reset-password`,
+     `http://localhost:3000/auth/callback` and
+     `http://localhost:3000/reset-password`.
+2. **Providers → Email**: confirm **Enable email confirmations** is on. Keep
+   **Secure email change** and **Secure password change** on.
+3. **SMTP Settings**: turn on **Custom SMTP** and enter your provider's host,
+   port, username, password and sender address. The built-in sender is
+   rate-limited and is not suitable for real users. Verify with **Send test
+   email** and check the inbox.
+4. **Rate limits**: check the email rate limit shown and note it in your report.
+
+### 0.4 Nothing else to click
+
+CORS is handled inside `api/lib/auth.js`. With the app and API on the same
+Vercel origin, the browser makes same-origin requests and no CORS header is
+needed; `MINDS_ALLOWED_ORIGIN` only matters for a second origin such as a custom
+domain.
+
+Do not merge the feature branch to `main` until steps 0.1 to 0.3 are done and
+`npm run smoke` passes against the deployed URL.
+
 Read `docs/SUPABASE_APPLY_AUDIT.md` first if you want to know exactly what the
 SQL can and cannot destroy. The short version: no `DROP TABLE`, no `DELETE`, no
 `TRUNCATE`; the only drops are policies and triggers, and each is re-created by

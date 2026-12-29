@@ -126,10 +126,10 @@ describe('editorial knowledge atlas', () => {
     // topic index and silently drop the topic. The case has had to move as
     // content landed: Entropy, Electric Charge, Mirrors, Nuclear Physics,
     // Quantum Tunneling, so it tracks the content rather than staying put.
-    fireEvent.change(screen.getByLabelText('Search the knowledge atlas'), { target: { value: 'Quantum States' } });
-    fireEvent.click(screen.getByRole('button', { name: /Quantum States.*Science/i }));
+    fireEvent.change(screen.getByLabelText('Search the knowledge atlas'), { target: { value: 'Nanophysics' } });
+    fireEvent.click(screen.getByRole('button', { name: /Nanophysics.*Science/i }));
 
-    expect(screen.getByRole('heading', { name: 'Quantum States' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Nanophysics' })).toBeInTheDocument();
     // Every unwritten topic now carries the status in its accessible name, so
     // the call to action has to be found by exact label rather than by a loose
     // /Not written yet/ match that would hit 180 topic lines as well.
@@ -185,7 +185,7 @@ describe('editorial knowledge atlas', () => {
     // 78 science entries are listed and marked unwritten.
     const coverage = screen.getByText((_, element) =>
       element?.className === 'uh-coverage' &&
-      /Science:\s*116\s*of 188 topics written/.test(element.textContent || '')
+      /Science:\s*125\s*of 188 topics written/.test(element.textContent || '')
     );
     expect(coverage).toBeInTheDocument();
   });
@@ -226,8 +226,8 @@ describe('atlas index', () => {
     // 78 are listed and honestly marked unwritten. If the content grows, raise
     // these in the same commit as the content.
     const unwritten = index.getAllByRole('button', { name: /, not written yet$/ });
-    expect(unwritten).toHaveLength(72);
-    expect(entries.length - unwritten.length).toBe(116);
+    expect(unwritten).toHaveLength(63);
+    expect(entries.length - unwritten.length).toBe(125);
   });
 
   test('says "not written yet" in the accessible name, not just in colour', () => {
@@ -237,7 +237,7 @@ describe('atlas index', () => {
     // to anyone who cannot separate the accent from the tertiary ink. Quantum
     // States is on Science, which is the field open on arrival, and it is
     // still unwritten now that the Modern Physics lessons have been written.
-    expect(screen.getByRole('button', { name: 'Quantum States, not written yet' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Nanophysics, not written yet' })).toBeInTheDocument();
 
     // A written topic carries no such suffix, so the two states are
     // distinguishable by name alone. Black Holes sits under Astrophysics and
@@ -253,7 +253,7 @@ describe('atlas index', () => {
     // is 110 of 188. Literature moved off zero when the sonnet and the novel
     // landed, which is the comparison this line exists to make visible.
     // Nothing in the old layout made it possible.
-    expect(screen.getByRole('button', { name: /^Science, .*116 of 188 topics written$/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Science, .*125 of 188 topics written$/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^Literature, .*11 of 92 topics written$/ })).toBeInTheDocument();
   });
 });

@@ -30,6 +30,7 @@ const basePath = () => {
     const path = require('path');
     const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'));
     if (!pkg.homepage) return '';
+    if (pkg.homepage.startsWith('/')) return pkg.homepage.replace(/\/$/, '');
     return new URL(pkg.homepage).pathname.replace(/\/$/, '');
   } catch (error) {
     return '';
