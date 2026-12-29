@@ -112,6 +112,7 @@ import { DEEP_ML_J } from './lessonMachineLearning';
 import { DEEP_ML_K } from './lessonNeuralNetwork';
 import { DEEP_ML_L } from './lessonGenerativeModel';
 import { DEEP_ML_M } from './lessonMLOps';
+import { DEEP_ML_N } from './lessonAIEthics';
 
 export const DEEP_DIVES_CURRICULUM = {
   name: 'Deep Dives',
@@ -229,5 +230,6 @@ export const DEEP_DIVES_CURRICULUM = {
     DEEP_ML_K,
     DEEP_ML_L,
     DEEP_ML_M,
+    DEEP_ML_N,
   ],
 };

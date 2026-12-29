@@ -144,6 +144,7 @@
     "deep-dives/machine-learning",
     "deep-dives/neural-network",
     "deep-dives/generative-model",
-    "deep-dives/mlops"
+    "deep-dives/mlops",
+    "deep-dives/ai-ethics"
   ]
 }

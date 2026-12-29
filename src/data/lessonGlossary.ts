@@ -7983,6 +7983,11 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'Machine Learning Operations. The practice of deploying, monitoring, and maintaining machine learning models in production. MLOps bridges the gap between data science and software engineering.',
   },
+  {
+    term: 'AI ethics',
+    definition:
+      'The study of moral principles and values that should guide the development and use of artificial intelligence. AI ethics addresses issues like bias, fairness, transparency, and accountability.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
