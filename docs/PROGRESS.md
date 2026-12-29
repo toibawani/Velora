@@ -223,3 +223,9 @@ Status: Not started.
 - Added glossary term: deep learning.
 - Added deep-dive lesson: Deep Learning (deep-dives/deep-learning) with 3 sections.
 - Lesson is in baseline; needs expansion to meet 1,200-word bar.
+
+## Content batch (2026-12-29) continued 6
+
+- Added glossary term: computer vision.
+- Added deep-dive lesson: Computer Vision (deep-dives/computer-vision) with 3 sections.
+- Lesson is in baseline; needs expansion to meet 1,200-word bar.
