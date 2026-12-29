@@ -8984,6 +8984,31 @@ const TERMS: LessonGlossaryEntry[] = [
       'A tool used to imprint a design. The Phaistos Disc symbols were stamped.',
   },
   {
+    term: 'syllable',
+    definition:
+      'A unit of pronunciation. Syllables are the building blocks of speech.',
+  },
+  {
+    term: 'syllabary',
+    definition:
+      'A writing system where symbols represent syllables. Syllabaries are used in many languages.',
+  },
+  {
+    term: 'sign',
+    definition:
+      'A symbol used in writing. Signs represent sounds or meanings.',
+  },
+  {
+    term: 'transaction',
+    definition:
+      'An exchange or deal. Linear A tablets record transactions.',
+  },
+  {
+    term: 'record',
+    definition:
+      'A written account of something. Records preserve information.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
