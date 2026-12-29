@@ -140,6 +140,7 @@
     "deep-dives/reinforcement-learning",
     "deep-dives/deep-learning",
     "deep-dives/computer-vision",
-    "deep-dives/natural-language-processing"
+    "deep-dives/natural-language-processing",
+    "deep-dives/machine-learning"
   ]
 }

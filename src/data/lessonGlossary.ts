@@ -7968,6 +7968,11 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A subfield of artificial intelligence concerned with the interaction between computers and human language. NLP tasks include text classification, named entity recognition, machine translation, and sentiment analysis.',
   },
+  {
+    term: 'machine learning',
+    definition:
+      'A type of artificial intelligence that enables computers to learn from data without being explicitly programmed. Machine learning algorithms find patterns in data and use them to make predictions or decisions.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
