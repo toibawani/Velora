@@ -365,9 +365,24 @@ function RelativityLab({ onBack }) {
       {/* Header */}
       <header className="rel-header">
         <div className="rel-header-left">
-          <button className="rel-back-btn" onClick={onBack}>
-            ← Back to Physics
-          </button>
+          <div className="rel-header-actions">
+            <button type="button" className="rel-back-btn" onClick={onBack}>
+              ← Back
+            </button>
+            <button
+              type="button"
+              className="rel-back-btn"
+              onClick={() => {
+                const preset = PRESETS.find((item) => item.id === 'sag-a') || PRESETS[0];
+                setSelectedPreset(preset.id);
+                setLogMass(Math.log10(preset.massInSolar));
+                setRadiusRatio(preset.radiusMultiplier);
+                setLocalHours(1);
+              }}
+            >
+              Reset
+            </button>
+          </div>
           <h1 className="rel-title">
             <Atom size={18} aria-hidden="true" style={{ verticalAlign: '-3px', marginRight: 8 }} />General Relativity & Spacetime Laboratory
           </h1>
@@ -429,7 +444,7 @@ function RelativityLab({ onBack }) {
           {/* Mass Slider */}
           <div className="rel-slider-group">
             <div className="rel-slider-header">
-              <span className="rel-slider-label">Black Hole Mass ($M$)</span>
+              <span className="rel-slider-label">Black Hole Mass (M)</span>
               <span className="rel-slider-value">
                 {massSolar < 1e-3
                   ? `${(massSolar * (SOLAR_MASS / EARTH_MASS)).toFixed(2)} M⊕ (Earth Masses)`
@@ -449,16 +464,18 @@ function RelativityLab({ onBack }) {
                 setSelectedPreset('custom');
               }}
               className="rel-slider"
+              aria-label="Black hole mass"
             />
             <p className="rel-slider-subtext">
-              Logarithmic range from planetary micro-masses ($10^{-6} M_\odot$) to ultra-massive quasar cores ($10^{10} M_\odot$).
+              A logarithmic range from planetary micro-masses (10⁻⁶ M☉) to ultra-massive
+              quasar cores (10¹⁰ M☉).
             </p>
           </div>
 
           {/* Proximity / Coordinate Distance Slider */}
           <div className="rel-slider-group">
             <div className="rel-slider-header">
-              <span className="rel-slider-label">Proximity Ratio ($r / r_s$)</span>
+              <span className="rel-slider-label">Proximity Ratio (r / r_s)</span>
               <span className="rel-slider-value">{radiusRatio.toFixed(2)} × Horizon</span>
             </div>
             <input
@@ -472,9 +489,11 @@ function RelativityLab({ onBack }) {
                 setSelectedPreset('custom');
               }}
               className="rel-slider"
+              aria-label="Proximity ratio to the event horizon"
             />
             <p className="rel-slider-subtext">
-              At $r = 1.0 r_s$, time stops relative to distant clocks. At $r = 1.5 r_s$, light orbits in a closed loop.
+              At r = 1.0 r_s the dilation factor diverges. At r = 1.5 r_s, light can orbit in a
+              closed loop.
             </p>
           </div>
 
@@ -492,19 +511,20 @@ function RelativityLab({ onBack }) {
               value={localHours}
               onChange={(e) => setLocalHours(parseInt(e.target.value, 10))}
               className="rel-slider"
+              aria-label="Local observer duration in hours"
             />
           </div>
 
           {/* Live Physics Metrics */}
           <div className="rel-metrics-grid">
             <div className="rel-metric-box">
-              <span className="rel-metric-title">Event Horizon Radius ($r_s$)</span>
+              <span className="rel-metric-title">Event Horizon Radius (r_s)</span>
               <span className="rel-metric-number">{formatDistance(rSchwarzschild)}</span>
               <span className="rel-metric-desc">Point of zero photon escape</span>
             </div>
 
             <div className="rel-metric-box">
-              <span className="rel-metric-title">Dilation Factor ($\gamma_g$)</span>
+              <span className="rel-metric-title">Dilation Factor (γg)</span>
               <span className="rel-metric-number" style={{ color: '#f59e0b' }}>
                 {isFinite(timeDilationFactor) ? `${timeDilationFactor.toFixed(2)}x` : '∞'}
               </span>
@@ -520,7 +540,7 @@ function RelativityLab({ onBack }) {
             </div>
 
             <div className="rel-metric-box">
-              <span className="rel-metric-title">Light Deflection ($\theta$)</span>
+              <span className="rel-metric-title">Light Deflection (θ)</span>
               <span className="rel-metric-number">
                 {lightDeflectionArcsec > 3600
                   ? `${(lightDeflectionArcsec / 3600).toFixed(2)}°`
@@ -539,14 +559,14 @@ function RelativityLab({ onBack }) {
           <div className="rel-formula-block">
             <span className="rel-formula-code">r_s = 2GM / c²</span>
             <p className="rel-formula-explanation">
-              <strong>Schwarzschild Radius:</strong> Karl Schwarzschild (1916) derived this exact solution to Einstein's Field Equations. Any mass compressed inside its $r_s$ inevitably forms a gravitational singularity.
+              <strong>Schwarzschild Radius:</strong> Karl Schwarzschild (1916) derived this exact solution to Einstein's Field Equations. Any mass compressed inside its r_s inevitably forms a gravitational singularity.
             </p>
           </div>
 
           <div className="rel-formula-block">
             <span className="rel-formula-code">Δt = Δt₀ / √(1 - r_s / r)</span>
             <p className="rel-formula-explanation">
-              <strong>Gravitational Time Dilation:</strong> Clocks deeper in a gravitational well run slower than clocks farther out. As $r \to r_s$, the denominator approaches zero and external time approaches infinity.
+              <strong>Gravitational Time Dilation:</strong> Clocks deeper in a gravitational well run slower than clocks farther out. As r approaches r_s, the denominator approaches zero and external time approaches infinity.
             </p>
           </div>
 
