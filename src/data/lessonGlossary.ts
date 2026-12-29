@@ -8914,6 +8914,36 @@ const TERMS: LessonGlossaryEntry[] = [
       'The significance of a word or text. Meaning is what linguists seek to uncover.',
   },
   {
+    term: 'glyph',
+    definition:
+      'A carved or written symbol. Glyphs are the building blocks of scripts.',
+  },
+  {
+    term: 'tablet',
+    definition:
+      'A flat piece of material used for writing. Tablets preserve ancient texts.',
+  },
+  {
+    term: 'boustrophedon',
+    definition:
+      'A writing pattern that alternates direction line by line. The term means ox-turning.',
+  },
+  {
+    term: 'pictograph',
+    definition:
+      'A picture that represents a word or idea. Pictographs are early forms of writing.',
+  },
+  {
+    term: 'deforestation',
+    definition:
+      'The clearing of forests. Deforestation on Easter Island reduced wood for tablets.',
+  },
+  {
+    term: 'pattern',
+    definition:
+      'A repeated design or structure. Patterns are found in writing and decoration.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
