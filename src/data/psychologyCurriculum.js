@@ -1,4 +1,5 @@
 import { PSYCHOLOGY_GENUINE } from './lessonPsychologyGenuine';
+import { PSYCHOLOGY_GENUINE2 } from './lessonPsychologyGenuine2';
 /**
  * Psychology lessons.
  *
@@ -94,6 +95,12 @@ export const PSYCHOLOGY_CURRICULUM = {
     title: 'Core Topics',
     intro: 'Attention, decision making, language, the brain and neurotransmitters.',
     topics: PSYCHOLOGY_GENUINE.topics,
+  },
+  {
+    id: 'core-topics-2',
+    title: 'Core Topics II',
+    intro: 'Sleep, conformity, obedience and group behaviour.',
+    topics: PSYCHOLOGY_GENUINE2.topics,
   },
   ],
 };
