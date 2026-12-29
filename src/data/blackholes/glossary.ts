@@ -151,12 +151,6 @@ const TERMS: GlossaryEntry[] = [
     definition:
       'Light arriving stretched to a longer, lower frequency. Anything moving away from us does this, and so does light climbing out of a gravitational field: it loses energy on the way, which is what "red" means here.',
   },
-  {
-    term: 'Doppler beaming',
-    definition:
-      'Light from something moving towards you arriving brighter, and from something moving away arriving dimmer. The same effect that makes a siren drop in pitch as it passes.',
-  },
-
   // --- Stars and formation ----------------------------------------------
   {
     term: 'hydrostatic equilibrium',
@@ -398,22 +392,21 @@ const TERMS: GlossaryEntry[] = [
       'An attempt to combine quantum mechanics with gravity by proposing that space itself has a fine-grained structure built from loops. It differs sharply from string theory about what the fundamental objects are.',
     see: 'quantum gravity',
   },
-  {
-    term: 'Planck scale',
-    definition:
-      'The length below which the known theories stop agreeing with each other, roughly 10^-34 metres. Gravity is expected to become as important as the other forces there, and nothing describes what happens at that size.',
-  },
 ];
 
 /** Term -> entry, for lookup by whatever is written inside the double braces. */
 export const GLOSSARY: Record<string, GlossaryEntry> = TERMS.reduce(
   (acc, entry) => {
-    if (acc[entry.term]) {
+    // GlossaryTerm lower-cases every lookup key, so a term written with a
+    // capital letter has to be reachable under its lower-case form as well.
+    const key = entry.term.trim().toLowerCase();
+    if (acc[entry.term] || acc[key]) {
       // Two definitions for one term is exactly the drift this file exists to
       // prevent, so it is a build failure rather than a silent overwrite.
       throw new Error(`glossary: "${entry.term}" is defined twice`);
     }
     acc[entry.term] = entry;
+    acc[key] = entry;
     return acc;
   },
   {} as Record<string, GlossaryEntry>

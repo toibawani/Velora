@@ -282,12 +282,16 @@ const TERMS: GlossaryEntry[] = [
 /** Term -> entry, for lookup by whatever is written inside the double braces. */
 export const GLOSSARY: Record<string, GlossaryEntry> = TERMS.reduce(
   (acc, entry) => {
-    if (acc[entry.term]) {
+    // GlossaryTerm lower-cases every lookup key, so a capitalised term is also
+    // reachable under its lower-case form.
+    const key = entry.term.trim().toLowerCase();
+    if (acc[entry.term] || acc[key]) {
       // Two definitions for one term is exactly the drift this file exists to
       // prevent, so it is a build failure rather than a silent overwrite.
       throw new Error(`philosophy glossary: "${entry.term}" is defined twice`);
     }
     acc[entry.term] = entry;
+    acc[key] = entry;
     return acc;
   },
   {} as Record<string, GlossaryEntry>

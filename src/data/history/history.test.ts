@@ -19,7 +19,7 @@ import { HISTORY_LEVELS, TOTAL_ENTRIES } from './index';
 import { GLOSSARY, GLOSSARY_TERMS, lookupTerm } from './glossary';
 import { GLOSSARY as PHYSICS_GLOSSARY } from '../blackholes/glossary';
 import { GLOSSARY as PHILOSOPHY_GLOSSARY } from '../philosophy/glossary';
-import { INLINE_TERM } from '../../components/GlossaryTerm';
+import { inlineTermKeys } from '../../components/GlossaryTerm';
 import { lookupTerm as lookupJoined } from '../../components/GlossaryTerm';
 import { KNOWLEDGE_FIELDS } from '../knowledgeFields';
 import { resolveAtlasTopic, slugify } from '../atlasResolution';
@@ -72,9 +72,7 @@ describe('the history glossary', () => {
 });
 
 describe('inline terms in the level content', () => {
-  const usedTerms = Array.from(allText.matchAll(new RegExp(INLINE_TERM.source, 'g'))).map(
-    (match) => match[1].trim()
-  );
+  const usedTerms = inlineTermKeys(allText);
 
   test('every inline term resolves to a real glossary entry', () => {
     // Checked against the JOINED lookup, not the history one, because a history

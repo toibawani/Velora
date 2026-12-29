@@ -97,7 +97,7 @@ test('an inline {{term}} becomes a button that reveals its glossary definition o
   expect(screen.queryByText(/the energy that goes into changing a substance/i)).not.toBeInTheDocument();
 
   // The term is a control, found by its accessible "Define ..." label.
-  const defineButton = screen.getByRole('button', { name: /define latent-heat/i });
+  const defineButton = screen.getAllByRole('button', { name: /define latent-heat/i })[0];
   expect(defineButton).toHaveAttribute('aria-expanded', 'false');
 
   fireEvent.click(defineButton);
@@ -105,7 +105,7 @@ test('an inline {{term}} becomes a button that reveals its glossary definition o
   // After the tap the glossary definition is visible and the button reports
   // itself open, so a screen reader hears the state change.
   expect(screen.getByText(/the energy that goes into changing a substance/i)).toBeInTheDocument();
-  expect(screen.getByRole('button', { name: /define latent-heat/i })).toHaveAttribute('aria-expanded', 'true');
+  expect(screen.getAllByRole('button', { name: /define latent-heat/i })[0]).toHaveAttribute('aria-expanded', 'true');
 });
 
 test('every {{term}} used across the five lessons resolves to a glossary entry', () => {

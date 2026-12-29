@@ -18,7 +18,7 @@ import { GLOSSARY as PHILOSOPHY_GLOSSARY } from '../philosophy/glossary';
 import { GLOSSARY as HISTORY_GLOSSARY } from '../history/glossary';
 import { GLOSSARY as CS_GLOSSARY } from '../computerscience/glossary';
 import { LITERATURE_CURRICULUM } from '../literatureCurriculum';
-import { INLINE_TERM } from '../../components/GlossaryTerm';
+import { inlineTermKeys, lookupTerm as resolveTerm } from '../../components/GlossaryTerm';
 
 const OTHERS = {
   physics: PHYSICS_GLOSSARY,
@@ -79,14 +79,12 @@ describe('inline terms in the literature lessons', () => {
     .map((topic) => [topic.story, ...topic.sections.map((section) => section.body)].join(' '))
     .join(' ');
 
-  const usedTerms = Array.from(allText.matchAll(new RegExp(INLINE_TERM.source, 'g'))).map((match) =>
-    match[1].trim()
-  );
+  const usedTerms = inlineTermKeys(allText);
 
   test('every inline term resolves to a real glossary entry', () => {
     expect(usedTerms.length).toBeGreaterThan(2);
     usedTerms.forEach((term) =>
-      expect({ term, defined: Boolean(lookupTerm(term)) }).toEqual({ term, defined: true })
+      expect({ term, defined: Boolean(resolveTerm(term)) }).toEqual({ term, defined: true })
     );
   });
 
