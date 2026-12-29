@@ -7958,6 +7958,11 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A type of machine learning that uses neural networks with many layers. Deep learning has driven breakthroughs in computer vision, natural language processing, and speech recognition.',
   },
+  {
+    term: 'computer vision',
+    definition:
+      'The field of study that enables computers to interpret and understand visual information from images, videos, and other visual inputs. Computer vision tasks include image classification, object detection, and image segmentation.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */

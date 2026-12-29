@@ -138,6 +138,7 @@
     "deep-dives/attention",
     "deep-dives/large-language-model",
     "deep-dives/reinforcement-learning",
-    "deep-dives/deep-learning"
+    "deep-dives/deep-learning",
+    "deep-dives/computer-vision"
   ]
 }
