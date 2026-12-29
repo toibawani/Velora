@@ -17,17 +17,17 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 36 |
 | Disciplines | 68 |
 | Atlas topics | 1215 |
-| Topics that open a read | 851 (70%) |
-| Lessons | 813 (681 done to the bar) |
+| Topics that open a read | 856 (70%) |
+| Lessons | 818 (686 done to the bar) |
 | Concept entries | 38 (34 done to the bar) |
 | Written but below the bar | 136 |
-| Empty (no read) | 364 |
+| Empty (no read) | 359 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 4 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 9 |
-| Inline glossary links, resolved / total | 14996 / 14996 |
+| Inline glossary links, resolved / total | 15314 / 15314 |
 
 ## By field
 
@@ -36,7 +36,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Science | 188 | 110 (29) | 15 (12) | 84 | 63 | 978 | 785 | 125 | 100 | 9 |
 | Philosophy | 88 | 16 (0) | 11 (10) | 17 | 61 | 744 | 479 | 27 | 16 | 0 |
 | History | 78 | 13 (5) | 12 (12) | 8 | 53 | 932 | 1203 | 25 | 25 | 0 |
-| Political Science | 73 | 14 (7) | 0 (0) | 7 | 59 | 1512 | 1576 | 14 | 14 | 0 |
+| Political Science | 73 | 19 (12) | 0 (0) | 7 | 54 | 1438 | 1234 | 19 | 19 | 0 |
 | Geography | 55 | 8 (0) | 0 (0) | 8 | 47 | 907 | 862 | 8 | 8 | 0 |
 | Literature | 92 | 11 (3) | 0 (0) | 8 | 81 | 1128 | 871 | 11 | 11 | 0 |
 | Mathematics | 15 | 15 (14) | 0 (0) | 1 | 0 | 1359 | 1304 | 15 | 15 | 0 |
@@ -102,7 +102,6 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Mathematics / Applied Mathematics | 6 | 6 (6) | 0 (0) | 0 | 0 | 1243 | 1245 | 6 | 6 | 0 |
 | Medicine / Medical Sciences | 6 | 6 (5) | 0 (0) | 1 | 0 | 1296 | 1284 | 6 | 6 | 0 |
 | History / Early Modern History | 7 | 2 (0) | 5 (5) | 2 | 0 | 569 | 302 | 7 | 7 | 0 |
-| Political Science / Political Theory | 19 | 7 (4) | 0 (0) | 3 | 12 | 1394 | 1576 | 7 | 7 | 0 |
 | Geography / Physical Geography | 20 | 7 (0) | 0 (0) | 7 | 13 | 913 | 850 | 7 | 7 | 0 |
 | Psychology / Cognitive Psychology | 7 | 7 (6) | 0 (0) | 1 | 0 | 1280 | 1272 | 7 | 7 | 0 |
 | Psychology / Social Psychology | 7 | 7 (7) | 0 (0) | 0 | 0 | 1242 | 1246 | 7 | 7 | 0 |
@@ -116,6 +115,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Science / Biology | 43 | 11 (2) | 0 (0) | 9 | 32 | 896 | 739 | 11 | 3 | 0 |
 | Science / Space Science | 23 | 11 (5) | 1 (1) | 6 | 11 | 1494 | 1277 | 12 | 12 | 1 |
 | Science / Computer Science | 19 | 1 (0) | 11 (8) | 4 | 7 | 446 | 389 | 12 | 9 | 0 |
+| Political Science / Political Theory | 19 | 12 (9) | 0 (0) | 3 | 7 | 1326 | 1239 | 12 | 12 | 0 |
 | Kashmiri Culture, Religion & History / Kashmir Studies | 12 | 12 (12) | 0 (0) | 0 | 0 | 1778 | 1756 | 12 | 12 | 0 |
 | Economics of Power & Global Systems / Global Political Economy | 20 | 20 (20) | 0 (0) | 0 | 0 | 4573 | 4570 | 20 | 20 | 0 |
 | Extraordinary Questions About Civilisation / Civilisation Studies | 20 | 20 (20) | 0 (0) | 0 | 0 | 4600 | 4603 | 20 | 20 | 0 |
@@ -145,7 +145,7 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 851 rows.
+Every topic that opens a read, with its measured length. 856 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -646,16 +646,21 @@ Every topic that opens a read, with its measured length. 851 rows.
 | Philosophy / Philosophical Traditions | Stoicism | lesson | 479 | 9 | 3 | 0 | 1 | thin |
 | Philosophy / Branches | Time | lesson | 1203 | 7 | 3 | 4 | 1 | thin |
 | Political Science / Political Theory | Anarchism | lesson | 1914 | 11 | 5 | 8 | 2 | done |
+| Political Science / Political Theory | Authority | lesson | 1217 | 15 | 2 | 64 | 0 | done |
 | Political Science / Political Institutions | Constitution | lesson | 900 | 10 | 3 | 10 | 3 | thin |
 | Political Science / Political Theory | Democracy | lesson | 841 | 10 | 3 | 8 | 1 | thin |
 | Political Science / International Relations | Diplomacy | lesson | 872 | 10 | 3 | 6 | 1 | thin |
 | Political Science / Political Institutions | Electoral Systems | lesson | 900 | 10 | 3 | 10 | 4 | thin |
+| Political Science / Political Theory | Equality | lesson | 1219 | 15 | 2 | 63 | 0 | done |
 | Political Science / Political Institutions | Federalism | lesson | 842 | 10 | 3 | 6 | 2 | thin |
 | Political Science / Political Theory | Feminism | lesson | 932 | 10 | 3 | 6 | 0 | thin |
+| Political Science / Political Theory | Government | lesson | 1250 | 15 | 2 | 63 | 0 | done |
 | Political Science / Indian Politics | India after independence | lesson | 2468 | 15 | 4 | 20 | 4 | done |
 | Political Science / Political Theory | Justice | lesson | 1576 | 9 | 4 | 9 | 1 | done |
 | Political Science / Indian Politics | Kashmir | lesson | 3451 | 19 | 5 | 32 | 1 | done |
+| Political Science / Political Theory | Liberty | lesson | 1234 | 15 | 2 | 64 | 0 | done |
 | Political Science / International Relations | Nuclear Politics | lesson | 1983 | 11 | 5 | 8 | 2 | done |
+| Political Science / Political Theory | Power | lesson | 1239 | 15 | 2 | 64 | 1 | done |
 | Political Science / Political Theory | Rights | lesson | 1600 | 7 | 4 | 8 | 4 | done |
 | Political Science / Political Theory | Sovereignty | lesson | 2024 | 11 | 5 | 8 | 2 | done |
 | Political Science / Political Theory | State | lesson | 868 | 10 | 3 | 6 | 1 | thin |
