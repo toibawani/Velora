@@ -9209,6 +9209,31 @@ const TERMS: LessonGlossaryEntry[] = [
       'An advanced human society. Civilisation is linked to writing.',
   },
   {
+    term: 'gesture',
+    definition:
+      'A movement of the body. Gestures are used in sign languages.',
+  },
+  {
+    term: 'structure',
+    definition:
+      'The arrangement of parts. Language has structure.',
+  },
+  {
+    term: 'emergence',
+    definition:
+      'The process of coming into being. Language emergence is studied.',
+  },
+  {
+    term: 'spontaneity',
+    definition:
+      'The quality of being unplanned. Spontaneous language creation occurs.',
+  },
+  {
+    term: 'school',
+    definition:
+      'An institution for education. Schools brought deaf children together.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
