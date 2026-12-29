@@ -8169,6 +8169,136 @@ const TERMS: LessonGlossaryEntry[] = [
       'A loop of chain with buckets or discs that lifts water as it turns. It can reach deeper than a shaduf and is simple to maintain.',
   },
   {
+    term: 'gear',
+    definition:
+      'A rotating machine part with teeth that meshes with another gear to transmit motion or change speed.',
+  },
+  {
+    term: 'eclipse',
+    definition:
+      'An event where one body in space blocks light from another, such as the Moon covering the Sun.',
+  },
+  {
+    term: 'calendar',
+    definition:
+      'A system for organising days into months and years, usually based on the cycles of the Sun or Moon.',
+  },
+  {
+    term: 'bronze',
+    definition:
+      'An alloy of copper and tin, used since ancient times for tools, weapons and statues.',
+  },
+  {
+    term: 'astronomy',
+    definition:
+      'The study of celestial objects and their motions. Ancient astronomy tracked the Sun, Moon and planets to make calendars.',
+  },
+  {
+    term: 'outflow',
+    definition:
+      'The flow of liquid out of a vessel. In a water clock, the outflow rate determines how time is measured.',
+  },
+  {
+    term: 'aqueduct',
+    definition:
+      'A channel or bridge that carries water by gravity from a source to a city.',
+  },
+  {
+    term: 'surveying',
+    definition:
+      'The process of measuring distances, angles and elevations to plan construction.',
+  },
+  {
+    term: 'castellum',
+    definition:
+      'A distribution tank in a Roman city where aqueduct water was divided among public and private uses.',
+  },
+  {
+    term: 'ashlar',
+    definition:
+      'Masonry made of squared stones fitted together, usually without mortar. Ashlar walls are precise and durable.',
+  },
+  {
+    term: 'water',
+    definition:
+      'The liquid that flows in rivers, rain and pipes. It is the most common solvent and is essential to life.',
+  },
+  {
+    term: 'gravity',
+    definition:
+      'The force that pulls masses together. On Earth, gravity gives weight and makes water flow downhill.',
+  },
+  {
+    term: 'channel',
+    definition:
+      'A passage or groove that carries water or other fluid. Channels can be natural or built.',
+  },
+  {
+    term: 'mortar',
+    definition:
+      'A paste of cement, sand and water that hardens and binds stones or bricks together.',
+  },
+  {
+    term: 'joint',
+    definition:
+      'The gap or seam between two stones or bricks in a wall. Tight joints make a wall stronger and watertight.',
+  },
+  {
+    term: 'inca',
+    definition:
+      'The Inca were an empire in the Andes, centred on Cusco, that built stone structures of extraordinary precision.',
+  },
+  {
+    term: 'earthquake',
+    definition:
+      'A sudden shaking of the ground caused by movement of the Earth\'s crust. Earthquakes test the strength of buildings.',
+  },
+  {
+    term: 'wall',
+    definition:
+      'A vertical structure that encloses or divides space. Walls can be load-bearing or decorative.',
+  },
+  {
+    term: 'inflow',
+    definition:
+      'The flow of liquid into a vessel. In a water clock, a constant inflow gives a steady time measure.',
+  },
+  {
+    term: 'clock',
+    definition:
+      'A device that measures and displays time. Clocks can be water-driven, mechanical or electronic.',
+  },
+  {
+    term: 'vessel',
+    definition:
+      'A container for holding liquid. In experiments, vessel shape affects flow and timing.',
+  },
+  {
+    term: 'batter',
+    definition:
+      'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
+  },
+  {
+    term: 'mita',
+    definition:
+      'A labour system in the Inca Empire where citizens owed periodic service to the state. Mita labour built roads, temples and terraces.',
+  },
+  {
+    term: 'cyclopean masonry',
+    definition:
+      'A form of stone construction using large, irregular blocks fitted without mortar. The name comes from the belief that only giants could move such stones.',
+  },
+  {
+    term: 'boleadoras',
+    definition:
+      'Hard stone hammers used by Inca masons to shape and peck stone. They were made of tough rocks like diorite or granite.',
+  },
+  {
+    term: 'dry stone',
+    definition:
+      'Construction without mortar, where stones are fitted by shape and weight alone. Dry stone walls can flex and resist earthquakes better than mortared walls.',
+  },
+  {
     term: 'galvanic cell',
     definition:
       'A device that produces electricity from a chemical reaction between two different metals in an electrolyte. It is the basic unit of a battery.',
