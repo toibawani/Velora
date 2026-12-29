@@ -12,6 +12,7 @@ import { Question as HelpCircle } from '@phosphor-icons/react/dist/csr/Question'
 import { Timer } from '@phosphor-icons/react/dist/csr/Timer';
 import { XCircle } from '@phosphor-icons/react/dist/csr/XCircle';
 import BrainArcade from './BrainArcade';
+import { formatResult, getGameResult, recordGameResult } from '../utils/gameResults';
 import { sanitizeText } from '../utils/sanitize';
 import { KEYS, EXPLANATION_BOARD, readValue, writeValue } from '../utils/storage';
 import { trackEvent } from '../utils/analytics';
@@ -183,6 +184,10 @@ function ConnectConceptGame() {
   const [selectedOption, setSelectedOption] = useState(null);
   const [isAnswered, setIsAnswered] = useState(false);
   const [revealedClues, setRevealedClues] = useState({});
+  // One round is all six threads. The best round is kept on this device, the
+  // same record the other games write, so progress survives a reload.
+  const [solvedCount, setSolvedCount] = useState(0);
+  const [bestRound, setBestRound] = useState(() => getGameResult('brain-connect'));
 
   const puzzle = CONNECT_PUZZLES[puzzleIdx];
 
@@ -211,20 +216,41 @@ function ConnectConceptGame() {
     setRevealedClues((prev) => ({ ...prev, [idx]: !prev[idx] }));
   };
 
+  const isCorrect = chosenOptionText === puzzle.options[puzzle.correctIdx];
+
   const handleSelect = (idx) => {
     if (isAnswered) return;
     setSelectedOption(idx);
     setIsAnswered(true);
+    if (puzzle.options[optionOrder[idx]] === puzzle.options[puzzle.correctIdx]) {
+      setSolvedCount((count) => count + 1);
+    }
   };
 
   const nextPuzzle = () => {
     setSelectedOption(null);
     setIsAnswered(false);
     setRevealedClues({});
-    setPuzzleIdx((prev) => (prev + 1) % CONNECT_PUZZLES.length);
+    if (puzzleIdx === CONNECT_PUZZLES.length - 1) {
+      const round = recordGameResult('brain-connect', {
+        score: solvedCount,
+        max: CONNECT_PUZZLES.length,
+      });
+      if (round) setBestRound(round);
+      setSolvedCount(0);
+      setPuzzleIdx(0);
+      return;
+    }
+    setPuzzleIdx((prev) => prev + 1);
   };
 
-  const isCorrect = chosenOptionText === puzzle.options[puzzle.correctIdx];
+  const restartRound = () => {
+    setPuzzleIdx(0);
+    setSolvedCount(0);
+    setSelectedOption(null);
+    setIsAnswered(false);
+    setRevealedClues({});
+  };
 
   return (
     <div data-testid="brain-games" className="bg-game-card">
@@ -233,7 +259,12 @@ function ConnectConceptGame() {
           <span className="bg-game-kicker">DAILY CONCEPT THREAD</span>
           <h3 className="bg-game-title">Connect the Concept: {puzzle.title}</h3>
         </div>
-        <span className="bg-difficulty-badge">{puzzle.difficulty}</span>
+        <div className="bg-header-badges">
+          {bestRound && bestRound.plays > 0 && (
+            <span className="bg-difficulty-badge">Best {formatResult(bestRound)}</span>
+          )}
+          <span className="bg-difficulty-badge">{puzzle.difficulty}</span>
+        </div>
       </div>
 
       <p className="bg-game-prompt">
@@ -310,6 +341,9 @@ function ConnectConceptGame() {
           <div className="bg-result-actions">
             <button type="button" className="bg-btn bg-btn-primary" onClick={nextPuzzle}>
               Next Connection <ArrowRight size={15} />
+            </button>
+            <button type="button" className="bg-btn bg-btn-ghost" onClick={restartRound}>
+              <RotateCcw size={14} /> Start over
             </button>
           </div>
         </div>
@@ -422,6 +456,15 @@ function TrueOrMythGame() {
     setCurrentIdx((prev) => (prev + 1) % MYTH_QUESTIONS.length);
   };
 
+  const restartQuiz = () => {
+    setCurrentIdx(0);
+    setStreak(0);
+    setSelectedAnswer(null);
+    setIsAnswered(false);
+    setTotalAnswered(0);
+    setCorrectCount(0);
+  };
+
   const isCorrect = selectedAnswer === question.answer;
 
   return (
@@ -437,6 +480,11 @@ function TrueOrMythGame() {
           <small>(Best: {bestStreak})</small>
         </div>
       </div>
+
+      <p className="bg-game-prompt">
+        Decide whether the claim is real or a myth. The explanation and a source to check
+        appear after you choose.
+      </p>
 
       <div className="bg-myth-question-box">
         <span className="bg-myth-subject-tag">{question.subject}</span>
@@ -494,9 +542,12 @@ function TrueOrMythGame() {
         </div>
       )}
 
-      {totalAnswered >= 5 && (
+      {totalAnswered >= 1 && (
         <div className="bg-session-summary">
           <span>Session progress: <strong>{correctCount} / {totalAnswered}</strong> intuition checks mastered.</span>
+          <button type="button" className="bg-btn bg-btn-ghost" onClick={restartQuiz}>
+            <RotateCcw size={14} /> Start over
+          </button>
         </div>
       )}
     </div>
