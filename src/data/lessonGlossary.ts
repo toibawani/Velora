@@ -8539,6 +8539,41 @@ const TERMS: LessonGlossaryEntry[] = [
       'A concept representing something without limit. Infinity is not a number in the usual sense.',
   },
   {
+    term: 'escapement',
+    definition:
+      'A device that converts continuous motion into discrete steps. The escapement is the heart of a mechanical clock.',
+  },
+  {
+    term: 'pendulum',
+    definition:
+      'A weight swinging from a fixed point. A pendulum regulates the speed of a clock.',
+  },
+  {
+    term: 'foliot',
+    definition:
+      'A horizontal bar with weights, used in early clocks to regulate speed.',
+  },
+  {
+    term: 'verge',
+    definition:
+      'A vertical shaft with pallets, part of the escapement in early clocks.',
+  },
+  {
+    term: 'weight',
+    definition:
+      'A mass that provides power to a clock. The weight pulls a cord to drive the mechanism.',
+  },
+  {
+    term: 'spring',
+    definition:
+      'A coiled metal strip that stores energy. Springs power many clocks and watches.',
+  },
+  {
+    term: 'time',
+    definition:
+      'The measured progression of events. Timekeeping devices measure time.',
+  },
+  {
     term: 'batter',
     definition:
       'A slight inward slope given to a wall so that it leans toward its own base. Batter increases stability and earthquake resistance.',
