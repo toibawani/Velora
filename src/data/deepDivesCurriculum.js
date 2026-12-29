@@ -115,6 +115,7 @@ import { DEEP_ML_M } from './lessonMLOps';
 import { DEEP_ML_N } from './lessonAIEthics';
 import { DEEP_ML_O } from './lessonModelEvaluation';
 import { DEEP_ML_P } from './lessonCapstone';
+import { DEEP_ML_Q } from './lessonStatistics';
 
 export const DEEP_DIVES_CURRICULUM = {
   name: 'Deep Dives',
@@ -235,5 +236,6 @@ export const DEEP_DIVES_CURRICULUM = {
     DEEP_ML_N,
     DEEP_ML_O,
     DEEP_ML_P,
+    DEEP_ML_Q,
   ],
 };

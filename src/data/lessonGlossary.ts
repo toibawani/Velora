@@ -8028,6 +8028,11 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'When a model learns the training data too well, including its noise, and fails to generalize to new data. Overfitting is a common problem in machine learning.',
   },
+  {
+    term: 'statistics',
+    definition:
+      'The science of collecting, analyzing, interpreting, and presenting data. Statistics provides the tools for understanding uncertainty, testing hypotheses, and making inferences from samples to populations.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
