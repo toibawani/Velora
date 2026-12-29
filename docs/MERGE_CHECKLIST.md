@@ -2,6 +2,10 @@
 
 One ordered list. Do it top to bottom. Check each box when done.
 
+> Current host decision: Vercel serves the app and the API at the root. Use
+> section 0 of `docs/OWNER_STEPS.md` for the click-by-click steps. The Pages
+> `/Velora` path below is superseded.
+
 ## 1. Throwaway Supabase project and live test
 - [ ] Create a throwaway Supabase project (free tier is fine). Note its URL, anon key, service role key.
 - [ ] Run the repo's SQL: open `supabase/migrations` (or the files in `supabase/`) and apply them in the SQL editor, in filename order. Then run `npm run db:all` pointed at it (set `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`).
