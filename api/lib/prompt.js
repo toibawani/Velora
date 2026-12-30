@@ -325,16 +325,24 @@ function buildSystemPrompt(mind, dossier, chunks = [], options = {}) {
     teachingSection(dossier),
     lessonSection(options.lesson),
     memorySection(options.summary),
-    retrievalSection(chunks),
   ].filter(Boolean);
 
-  let prompt = parts.join('\n\n');
-  // Hard ceiling. Retrieved chunks are the first thing to give way: the
-  // dossier core and the rules matter more than the twelfth paragraph of
-  // context. This should never fire with the tuned retrieval, but an unusual
-  // dossier must not become an expensive request.
-  if (prompt.length > MAX_PROMPT_CHARS) {
-    prompt = prompt.slice(0, MAX_PROMPT_CHARS) + '\n\n[reference material truncated]';
+  // A provider with a tight per-minute token budget can pass a smaller ceiling
+  // here. Retrieved chunks give way first, lowest-ranked first; the rules,
+  // dossier core and conversation memory stay. The hard cap still applies.
+  const ceiling = Math.min(
+    Number.isFinite(options.maxChars) && options.maxChars > 0 ? Math.floor(options.maxChars) : MAX_PROMPT_CHARS,
+    MAX_PROMPT_CHARS
+  );
+  let usable = Array.isArray(chunks) ? chunks.slice() : [];
+  const assemble = () => [...parts, retrievalSection(usable)].filter(Boolean).join('\n\n');
+  let prompt = assemble();
+  while (prompt.length > ceiling && usable.length > 0) {
+    usable = usable.slice(0, -1);
+    prompt = assemble();
+  }
+  if (prompt.length > ceiling) {
+    prompt = prompt.slice(0, ceiling) + '\n\n[reference material truncated]';
   }
   return prompt;
 }

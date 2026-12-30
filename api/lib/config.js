@@ -56,14 +56,18 @@ function getConfig() {
     provider,
     model,
     baseUrl: String(process.env.MINDS_BASE_URL || entry.defaultBaseUrl).replace(/\/+$/, ''),
-    apiKey: process.env[entry.keyEnv] || '',
+    // Trim whitespace: a key pasted with a trailing space is otherwise sent
+    // in the Authorization header and refused as invalid.
+    apiKey: String(process.env[entry.keyEnv] || '').trim(),
     keyEnv: entry.keyEnv,
     maxOutputTokens: positiveInt(
       process.env.MINDS_MAX_TOKENS,
       DEFAULT_MAX_OUTPUT_TOKENS,
       HARD_MAX_OUTPUT_TOKENS
     ),
-    summaryTokens: positiveInt(process.env.MINDS_SUMMARY_TOKENS, 400, 500),
+    // Groq's free tier counts input and output against one small per-minute
+    // budget, so the summary is kept shorter there.
+    summaryTokens: positiveInt(process.env.MINDS_SUMMARY_TOKENS, provider === 'openai' ? 220 : 400, 500),
   };
 }
 

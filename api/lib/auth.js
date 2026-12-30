@@ -199,6 +199,15 @@ function claimIdempotency(userId, key) {
   return true;
 }
 
+/**
+ * Free a key whose attempt failed before any answer was sent, so the reader's
+ * "Try again" is not refused as a duplicate of the attempt that just failed.
+ */
+function releaseIdempotency(userId, key) {
+  if (!key) return;
+  idempotencyKeys.delete(`${userId}:${key}`);
+}
+
 /* ------------------------------------------------------------------- cors --- */
 /**
  * Strict CORS.
@@ -258,6 +267,7 @@ module.exports = {
   rateLimit,
   costCap,
   claimIdempotency,
+  releaseIdempotency,
   clientIp,
   corsHeaders,
   blockedOrigin,

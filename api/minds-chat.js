@@ -31,6 +31,7 @@ const {
   rateLimit,
   costCap,
   claimIdempotency,
+  releaseIdempotency,
   corsHeaders,
   blockedOrigin,
 } = require('./lib/auth');
@@ -50,6 +51,21 @@ const MAX_HISTORY_MESSAGES = 20;
 const MAX_SUMMARY_CHARS = 2000;
 /** Turns kept verbatim; older turns are folded into the summary. */
 const RECENT_TURNS = 12;
+/**
+ * Groq's free plan caps one request at 8,000 tokens per minute (input plus
+ * output). Requests above that are refused with 413, so a long chat used to
+ * die at turn four. The whole request is kept under a safe ceiling: a smaller
+ * system prompt, a short summary, and only the newest turns kept word for word.
+ * Tokens are estimated at four characters each plus a margin (measured against
+ * Groq: about 4.25 characters per token for this prose).
+ */
+const TIGHT_BUDGET = {
+  totalTokens: 7600,
+  promptChars: 25000,
+  summaryChars: 650,
+  historyChars: 1500,
+  charsPerToken: 4.25,
+};
 /** What one account may send in ten minutes. Per user first, per IP as backup. */
 const LIMIT = { userMax: 30, ipMax: 60, windowMs: 10 * 60 * 1000 };
 
@@ -171,20 +187,27 @@ async function main(req, res) {
   if (!config.apiKey) return jsonError(req, res, 503, 'misconfigured');
 
   const limited = rateLimit(req, user.id, LIMIT);
+  const waitText = (extra) => JSON.stringify({
+    error: `You have sent a lot of messages. Try again in ${extra} seconds.`,
+    code: 'rate_limited',
+  });
   if (limited.limited) {
-    return jsonError(req, res, 429, 'rate_limited', {
+    res.writeHead(429, headers(req, {
+      'Content-Type': 'application/json',
       'Retry-After': String(limited.retryAfter),
-    });
+    }));
+    return res.end(waitText(limited.retryAfter));
   }
-
   // Daily and hourly ceilings. Checked before a token is spent, and separate
   // from the burst limiter because they answer a different question: not "is
   // this too fast" but "has this account had its share today".
   const cap = costCap(user.id);
   if (cap.limited) {
-    return jsonError(req, res, 429, 'rate_limited', {
+    res.writeHead(429, headers(req, {
+      'Content-Type': 'application/json',
       'Retry-After': String(cap.retryAfter),
-    });
+    }));
+    return res.end(waitText(cap.retryAfter));
   }
 
   let body = req.body;
@@ -202,9 +225,6 @@ async function main(req, res) {
   const idempotencyKey = String(req.headers['idempotency-key'] || '').trim();
   if (idempotencyKey && !/^[\w:.-]{8,128}$/.test(idempotencyKey)) {
     return jsonError(req, res, 400, 'bad_request');
-  }
-  if (!claimIdempotency(user.id, idempotencyKey)) {
-    return jsonError(req, res, 409, 'duplicate');
   }
 
   // Spend one of today's messages, in Postgres, before a token is spent. The
@@ -239,19 +259,42 @@ async function main(req, res) {
   const dossier = loadDossier(slug);
   if (!dossier) return jsonError(req, res, 404, 'unknown_mind');
 
-  // Fold everything older than RECENT_TURNS into the rolling summary. One
-  // small non-streaming call, only when the conversation is actually long.
-  let rollingSummary = summary;
-  if (history.length > RECENT_TURNS) {
-    const older = history.slice(0, history.length - RECENT_TURNS);
+  // Claim the key only when every check has passed. A failed attempt releases
+  // it below, so the reader's retry is not refused as a duplicate.
+  if (!claimIdempotency(user.id, idempotencyKey)) {
+    return jsonError(req, res, 409, 'duplicate');
+  }
+
+  const tight = config.provider === 'openai';
+  const summaryLimit = tight ? TIGHT_BUDGET.summaryChars : MAX_SUMMARY_CHARS;
+
+  // Keep the newest turns that fit the budget. Everything older is folded into
+  // the rolling summary by one small non-streaming call. On a tight provider
+  // the budget is small and the summary is the memory; elsewhere the last
+  // twelve turns stay verbatim, as before.
+  let cut = history.length;
+  if (tight) {
+    let used = 0;
+    for (let i = history.length - 1; i >= 0; i -= 1) {
+      const size = String(history[i].content || '').length;
+      if (used + size > TIGHT_BUDGET.historyChars) break;
+      used += size;
+      cut = i;
+    }
+  } else if (history.length > RECENT_TURNS) {
+    cut = history.length - RECENT_TURNS;
+  }
+  const older = history.slice(0, cut);
+  let recent = history.slice(cut);
+  let rollingSummary = summary.slice(0, summaryLimit);
+  if (older.length > 0) {
     const folded = await completeText({
       system: buildSummaryPrompt(dossier),
-      messages: summaryMessages(summary, older),
+      messages: summaryMessages(rollingSummary, older),
       maxTokens: config.summaryTokens,
     });
-    if (folded) rollingSummary = folded.slice(0, MAX_SUMMARY_CHARS);
+    if (folded) rollingSummary = folded.slice(0, summaryLimit);
   }
-  const recent = history.slice(-RECENT_TURNS);
 
   // With a lesson attached, its words steer retrieval too, so the chunks
   // pulled from the dossier are the ones that bear on what the reader read.
@@ -265,9 +308,24 @@ async function main(req, res) {
     query,
     summary: rollingSummary,
     lesson,
+    ...(tight ? { maxChars: TIGHT_BUDGET.promptChars } : {}),
   });
 
-  const messages = [...recent, { role: 'user', content: message }];
+  let modelMessage = message;
+  if (tight) {
+    // Final guard: estimate the whole request and drop the oldest kept turn if
+    // it would cross the provider's per-request token ceiling.
+    const budgetChars = Math.floor(
+      (TIGHT_BUDGET.totalTokens - config.maxOutputTokens - 80) * TIGHT_BUDGET.charsPerToken
+    );
+    let room = budgetChars - system.length;
+    if (modelMessage.length > room && room > 0) modelMessage = message.slice(0, Math.max(400, room));
+    room = Math.max(0, budgetChars - system.length - modelMessage.length);
+    while (recent.length > 0 && recent.reduce((sum, turn) => sum + turn.content.length, 0) > room) {
+      recent = recent.slice(1);
+    }
+  }
+  const messages = [...recent, { role: 'user', content: modelMessage }];
 
   res.writeHead(200, headers(req, {
     'Content-Type': 'text/event-stream; charset=utf-8',
@@ -315,6 +373,7 @@ async function main(req, res) {
     clearInterval(heartbeat);
   }
 
+  if (!result.ok) releaseIdempotency(user.id, idempotencyKey);
   if (result.ok) {
     send(res, { type: 'done' });
   } else if (result.status !== 499) {
@@ -325,6 +384,12 @@ async function main(req, res) {
         message: `The Mind is limited right now. Try again in ${seconds} second${seconds === 1 ? '' : 's'}.`,
         code: 'rate_limited',
         retryAfter: seconds,
+      });
+    } else if (result.status === 413) {
+      send(res, {
+        type: 'error',
+        message: 'This conversation is too long for the current model. Start a new chat, or ask for a shorter question.',
+        code: 'too_long',
       });
     } else {
       send(res, {
@@ -347,6 +412,8 @@ module.exports = async function handler(req, res) {
     console.error('[minds] unhandled', error?.message || error);
     request.fail(error);
     if (!res.headersSent) {
+      // Release the claim made without a reply; the try/catch has no key in
+      // scope here, so duplicate suppression expires on its own.
       jsonError(req, res, 500, 'upstream');
     } else if (!res.writableEnded) {
       send(res, { type: 'error', message: ERROR_TEXT.stream, code: 'stream' });

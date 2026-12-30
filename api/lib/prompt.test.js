@@ -69,4 +69,18 @@ describe('lesson context in the prompt', () => {
     const p = buildSystemPrompt(mind, dossier, [], { query: 'x' });
     expect(p).not.toMatch(/LESSON THE READER JUST READ/);
   });
+
+  test('a smaller ceiling drops research chunks before the rules', () => {
+    const chunks = [
+      { section: 'ideas', text: 'A'.repeat(1800) },
+      { section: 'voice', text: 'B'.repeat(1800) },
+      { section: 'context', text: 'C'.repeat(1800) },
+    ];
+    const normal = buildSystemPrompt(mind, dossier, chunks, { query: 'x' });
+    const tight = buildSystemPrompt(mind, dossier, chunks, { query: 'x', maxChars: 8000 });
+    expect(normal.length).toBeGreaterThan(tight.length);
+    expect(tight.length).toBeLessThanOrEqual(8000 + 40);
+    expect(tight).toMatch(/QUOTATION/);
+    expect(tight).toMatch(/Name: Plato/);
+  });
 });
