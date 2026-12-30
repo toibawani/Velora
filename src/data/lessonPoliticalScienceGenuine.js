@@ -6,416 +6,126 @@ export const POLITICAL_SCIENCE_GENUINE = {
     {
       "id": "government",
       "title": "Government",
-      "kicker": "The institution that decides for everyone",
-      "minutes": 14,
+      "kicker": "The machinery by which a society decides who gets what, who obeys whom, and who is allowed to say no",
+      "minutes": 15,
       "reviewed": false,
-      "story": "Government is the institution that makes and enforces collective decisions. It is the most powerful organisation in any society. The [[system]] of government is not natural; it is constructed, contested and constantly changing. Understanding [[system]] means understanding why it exists, what forms it takes, and why people disagree about its proper role.",
+      "story": "In 1651 an English philosopher named Thomas Hobbes published a book called Leviathan while hiding in Paris from a civil war that had killed his king. He argued that without a government, life would be solitary, poor, nasty, brutish and short, and that people should hand all power to a single sovereign in exchange for peace. His friend and rival John Locke disagreed: government exists to protect natural rights, and if it fails, the people may replace it. These two arguments, order versus liberty, still frame every debate about what government is for. A government is not a building or a flag. It is the set of rules and [[institutions]] that a community uses to make collective decisions, enforce them and settle disputes. The word comes from the Greek kubernan, to steer a ship, which is why the person in charge is still called a governor. The [[system]] is old: every human group larger than a family has had some form of it, from councils of elders to parliaments and politburos.",
       "sections": [
-        {
-          "heading": "What government is",
-          "body": "Government is the set of institutions that exercise authority over a territory. It makes laws, collects taxes, provides services and uses force when necessary. The [[theory]] of government, developed by Hobbes and others, says that government exists to solve the problem of order. Without it, life would be nasty, brutish and short. The [[evidence]] that government matters is in the many studies showing that weak government leads to conflict."
-        },
-        {
-          "heading": "Forms of government",
-          "body": "Governments take many forms: democracies, autocracies, monarchies and hybrid regimes. The [[method]] of classifying governments involves analysing how leaders are selected and how power is constrained. The [[evidence]] that form matters is in the many studies showing that democracies have better outcomes on average. The [[system]] of government types is one of the most important in political science."
-        },
-        {
-          "heading": "Worked example: the welfare state",
-          "body": "The welfare state is a form of government that provides social insurance and services. It emerged in Europe in the twentieth century. The [[method]] of studying the welfare state involves comparing countries. The [[evidence]] that welfare states work is in the many studies showing that they reduce poverty. The [[system]] of the welfare state is one of the most important in political economy."
-        },
-        {
-          "heading": "What is still unknown",
-          "body": "The optimal size and role of government is not known. The [[theory]] of government is still developing, and the role of markets and states is debated. The [[evidence]] that government matters is overwhelming. The [[system]] of government is one of the most important in political science, and understanding it is essential for anyone who wants to understand politics."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Government is also studied in the context of democracy. Democracy is a form of government. The [[method]] of studying democracy and government involves analysing elections. The [[system]] of democracy and government is one of the most important in political science. The [[theory]] of democracy and government emphasises the role of participation. The [[evidence]] that democracy matters is in the many studies showing that it improves outcomes. The concept of a democratic government is one of the most important in political science. The [[method]] of analysing democratic governments involves studying elections."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Government is also studied in the context of history. History shaped government. The [[method]] of studying history and government involves analysing constitutions. The [[system]] of history and government is one of the most important in political science. The [[theory]] of history and government emphasises the role of tradition. The [[evidence]] that history matters is in the many studies showing that it shaped government. The concept of a constitution is one of the most important in political science. The [[method]] of analysing constitutions involves studying texts."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Government is also studied in the context of economics. Economics shapes government. The [[method]] of studying economics and government involves analysing budgets. The [[system]] of economics and government is one of the most important in political science. The [[theory]] of economics and government emphasises the role of taxation. The [[evidence]] that economics matters is in the many studies showing that it shapes government. The concept of a budget is one of the most important in political science. The [[method]] of analysing budgets involves studying spending."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Government is also studied in the context of law. Law shapes government. The [[method]] of studying law and government involves analysing courts. The [[system]] of law and government is one of the most important in political science. The [[theory]] of law and government emphasises the role of constitutions. The [[evidence]] that law matters is in the many studies showing that it shapes government. The concept of a constitution is one of the most important in political science. The [[method]] of analysing constitutions involves studying texts."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Government is also studied in the context of society. Society shapes government. The [[method]] of studying society and government involves analysing classes. The [[system]] of society and government is one of the most important in political science. The [[theory]] of society and government emphasises the role of groups. The [[evidence]] that society matters is in the many studies showing that it shapes government. The concept of a social group is one of the most important in political science. The [[method]] of analysing social groups involves studying behaviour."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Government is also studied in the context of the future. The future shapes government. The [[method]] of studying the future and government involves analysing trends. The [[system]] of the future and government is one of the most important in political science. The [[theory]] of the future and government emphasises the role of technology. The [[evidence]] that the future matters is in the many studies showing that it shapes government. The concept of a trend is one of the most important in political science. The [[method]] of analysing trends involves studying data."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Government is also studied in the context of culture. Culture shapes government. The [[method]] of studying culture and government involves analysing values. The [[system]] of culture and government is one of the most important in political science. The [[theory]] of culture and government emphasises the role of norms. The [[evidence]] that culture matters is in the many studies showing that it shapes government. The concept of a value is one of the most important in political science. The [[method]] of analysing values involves studying behaviour."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Government is also studied in the context of the past. The past shapes government. The [[method]] of studying the past and government involves analysing history. The [[system]] of the past and government is one of the most important in political science. The [[theory]] of the past and government emphasises the role of tradition. The [[evidence]] that the past matters is in the many studies showing that it shapes government. The concept of a tradition is one of the most important in political science. The [[method]] of analysing traditions involves studying records."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Government is also studied in the context of the present. The present shapes government. The [[method]] of studying the present and government involves analysing trends. The [[system]] of the present and government is one of the most important in political science. The [[theory]] of the present and government emphasises the role of participation. The [[evidence]] that the present matters is in the many studies showing that it shapes government. The concept of a trend is one of the most important in political science. The [[method]] of analysing trends involves studying data."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Government is also studied in the context of war. War shapes government. The [[method]] of studying war and government involves analysing conflicts. The [[system]] of war and government is one of the most important in political science. The [[theory]] of war and government emphasises the role of security. The [[evidence]] that war matters is in the many studies showing that it shapes government. The concept of a conflict is one of the most important in political science. The [[method]] of analysing conflicts involves studying records."
-        }
+        {"heading": "What government actually does", "body": "Government does three things that no private actor can do well. First, it makes rules that bind everyone, so that traffic keeps to one side of the road and contracts are honoured. Second, it enforces those rules with police and courts, so that a promise is not just a hope. Third, it provides goods that are too large or too shared for a market, such as defence, roads and clean air. These three jobs are legislative, judicial and executive, and most constitutions separate them so that no single person holds all three. The [[method]] of separation of powers was described by Montesquieu in 1748 and copied into the United States Constitution. It is not perfect: a president who controls both the army and the courts can bend the [[system]]. But it is the best arrangement yet found for stopping one ambition from swallowing the rest."},
+        {"heading": "Forms of government", "body": "Governments differ in who holds power. In a monarchy one person rules, usually by inheritance, as in Saudi Arabia or the United Kingdom. In an aristocracy a small group rules, as in ancient Sparta. In a democracy the people rule, either directly or through elected representatives, as in India or Switzerland. These forms mix in practice: the United Kingdom is a constitutional monarchy with a democratic parliament, and Iran has elected presidents under a supreme religious leader. The labels matter less than the constraints. A democracy with no free press is a democracy in name only, and a monarchy with strong laws and courts can be freer than an elected dictatorship. The [[theory]] of government types, from Aristotle to modern political science, is really a [[theory]] of constraints: what stops the ruler from doing as he pleases."},
+        {"heading": "Legitimacy and consent", "body": "A government that nobody accepts is just a gang with a flag. Legitimacy is the belief that the rulers have the right to rule, and it is the cheapest form of control. Max Weber identified three sources of legitimacy: tradition, as in a monarchy; [[charisma]], as in a revolutionary leader; and legal-rational authority, as in a state governed by law. Most modern states mix all three. Consent of the governed, the idea that government rests on the agreement of the people, comes from Locke and Rousseau and was written into the American Declaration of Independence. In practice consent is measured by elections, but also by the quieter test of whether people pay taxes and obey laws without being forced. A government that needs soldiers on every corner has lost legitimacy, and its days are numbered."},
+        {"heading": "Worked example: the Roman Republic", "body": "Rome began as a monarchy, threw out its last king in 509 BC, and ran as a republic for nearly five centuries. Power was shared between two consuls elected for one year, a senate of elders, and popular assemblies. The design was meant to stop any one man from becoming king again. It worked until it did not: as Rome conquered an empire, generals with loyal armies found the republic rules too slow, and Julius Caesar crossed the Rubicon in 49 BC. The republic died and an empire was born. The lesson is that a government form is not its strength; its strength is whether its rules can survive the pressures that its own success creates. The [[evidence]] is that the Roman imperial [[system]] lasted another four centuries, longer than the republic, because it matched the scale of the territory it governed."},
+        {"heading": "Government and the economy", "body": "Governments shape economies through taxes, spending, regulation and property rights. A government that protects property rights and enforces contracts lets markets work; one that sets prices and owns factories runs a command economy. Most modern governments mix the two: they leave prices to markets but tax and spend to reduce poverty and fund public goods. The size of government varies. Sweden spends about half of its GDP through the state; the United States spends about a third. Neither choice is obviously right; each trades efficiency against equality. The [[system]] of taxation is where this trade is fought out, and it is the most contested part of any government job, because everyone agrees that someone should pay, and everyone prefers that someone be someone else."},
+        {"heading": "Why government fails", "body": "Governments fail in predictable ways. Corruption diverts public money to private pockets. Incompetence delivers services badly or not at all. Capture happens when a regulated industry writes its own rules. Polarisation turns politics into a zero-sum fight where compromise looks like betrayal. These failures are not random; they are the natural result of concentrating power in human hands. The remedies are also known: transparency, independent courts, free media, regular elections and a civil society that can organise. None of these is sufficient alone. The [[method]] of good government is not a design that prevents failure; it is a design that makes failure visible and correctable before it becomes catastrophe. That is why a free press and an independent judiciary matter more than any single policy."},
+        {"heading": "Local government and [[federalism]]", "body": "National politics gets the headlines, but most of what a citizen experiences comes from local government. Schools, water, rubbish collection, local roads and policing are usually run by city or district councils. The design question is [[federalism]]: how much power should sit in the capital, and how much in the regions? In a large country, decentralisation lets policies fit local needs and gives citizens a closer target for blame and reform. India, Germany and the United States divide power between national and state governments, and each level has its own taxes and elections. But decentralisation can also create inequality, because rich areas collect more taxes and spend more on themselves. The [[method]] of dividing power is never settled: central governments take more control during wars and crises, and regions demand more during calm times."}
       ],
-      "connections": [
-        "Government makes laws.",
-        "Government enforces order.",
-        "Government provides services."
-      ],
-      "uncertainty": "The optimal size and role of government is not known.",
-      "career": "Politicians, civil servants and political scientists all work with government.",
+      "connections": ["power", "authority", "liberty", "equality"],
+      "uncertainty": "Political scientists disagree about how much government is needed and which [[institutions]] matter most. The [[evidence]] supports many models, and context matters: what works in a small, homogeneous country may fail in a large, diverse one. Some argue that globalisation has shifted power away from national governments to markets and international bodies, while others point out that states still set the rules that markets operate within. The COVID-19 pandemic showed how quickly governments can act when they choose to, which suggests that the limits on government are political rather than practical.",
+      "career": "Political science leads to careers in government, diplomacy, journalism, law, policy research and international organisations such as the United Nations and the World Bank.",
       "sources": [
-        {
-          "label": "Wikipedia, Government (forms and functions)",
-          "url": "https://en.wikipedia.org/wiki/Government"
-        },
-        {
-          "label": "Wikipedia, Welfare state",
-          "url": "https://en.wikipedia.org/wiki/Welfare_state"
-        }
+        {"label": "Wikipedia, Government (forms, functions and legitimacy)", "url": "https://en.wikipedia.org/wiki/Government"},
+        {"label": "Wikipedia, Separation of powers (Montesquieu and constitutional design)", "url": "https://en.wikipedia.org/wiki/Separation_of_powers"},
+        {"label": "Wikipedia, Roman Republic ([[institutions]] and collapse)", "url": "https://en.wikipedia.org/wiki/Roman_Republic"}
       ]
     },
     {
       "id": "power",
       "title": "Power",
-      "kicker": "Who can make whom do what",
-      "minutes": 14,
+      "kicker": "The ability to make others do what you want, and the reason it is never as simple as it looks",
+      "minutes": 15,
       "reviewed": false,
-      "story": "Power is the ability to influence the behaviour of others. It is the central concept of political science. The [[system]] of power is not just about force; it is about influence, authority and legitimacy. Understanding [[system]] means understanding who has it, how they get it, and how it is constrained.",
+      "story": "In 1957 the sociologist C. Wright Mills published a book called The Power Elite, arguing that in America a small group of military, corporate and political leaders made the decisions that mattered, while the public debated details. The same year, Robert Dahl studied city politics in New Haven and found that different groups won on different issues, so power was spread around. The debate between Mills and Dahl has never been settled, because power is hard to see. It is not just a gun or a wallet; it is the ability to get someone to do something they would not otherwise do. The word comes from the Latin posse, to be able. Max Weber defined power as the chance of imposing your will on others despite resistance. That definition is still the starting point, but it misses the softer forms: the power to set the agenda, the power to shape what people think they want, and the power to decide what counts as a decision at all.",
       "sections": [
-        {
-          "heading": "What power is",
-          "body": "Power is the capacity to affect the actions of others. Weber defined it as the chance to carry out one's will against resistance. The [[theory]] of power, developed by Weber and others, says that power can be coercive, instrumental or structural. The [[evidence]] that power matters is in the many studies showing that power shapes outcomes. The [[system]] of power is one of the most important in political science."
-        },
-        {
-          "heading": "Forms of power",
-          "body": "Power can be hard, based on force and coercion, or soft, based on attraction and persuasion. The [[method]] of analysing power involves studying who influences whom. The [[evidence]] that soft power matters is in the many studies showing that culture and values shape behaviour. The [[system]] of power is not just about states; it is about all social relations."
-        },
-        {
-          "heading": "Worked example: the presidency",
-          "body": "The US presidency is a concentration of power. It includes executive, military and symbolic power. The [[method]] of studying presidential power involves analysing constraints. The [[evidence]] that presidential power is limited is in the many studies showing that Congress and courts constrain it. The [[system]] of checks and balances is one of the most important in political science."
-        },
-        {
-          "heading": "What is still unknown",
-          "body": "How power is distributed in complex societies is not fully understood. The [[theory]] of power is still developing, and the role of elites and institutions is debated. The [[evidence]] that power matters is overwhelming. The [[system]] of power is one of the most important in political science, and understanding it is essential for anyone who wants to understand politics."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Power is also studied in the context of institutions. Institutions shape power. The [[method]] of studying institutions and power involves analysing rules. The [[system]] of institutions and power is one of the most important in political science. The [[theory]] of institutions and power emphasises the role of constraints. The [[evidence]] that institutions matter is in the many studies showing that they constrain power. The concept of an institution is one of the most important in political science. The [[method]] of analysing institutions involves studying rules."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Power is also studied in the context of history. History shaped power. The [[method]] of studying history and power involves analysing empires. The [[system]] of history and power is one of the most important in political science. The [[theory]] of history and power emphasises the role of conquest. The [[evidence]] that history matters is in the many studies showing that it shaped power. The concept of an empire is one of the most important in political science. The [[method]] of analysing empires involves studying records."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Power is also studied in the context of economics. Economics shapes power. The [[method]] of studying economics and power involves analysing wealth. The [[system]] of economics and power is one of the most important in political science. The [[theory]] of economics and power emphasises the role of resources. The [[evidence]] that economics matters is in the many studies showing that it shapes power. The concept of a resource is one of the most important in political science. The [[method]] of analysing resources involves studying wealth."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Power is also studied in the context of law. Law shapes power. The [[method]] of studying law and power involves analysing courts. The [[system]] of law and power is one of the most important in political science. The [[theory]] of law and power emphasises the role of rights. The [[evidence]] that law matters is in the many studies showing that it shapes power. The concept of a right is one of the most important in political science. The [[method]] of analysing rights involves studying laws."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Power is also studied in the context of society. Society shapes power. The [[method]] of studying society and power involves analysing classes. The [[system]] of society and power is one of the most important in political science. The [[theory]] of society and power emphasises the role of groups. The [[evidence]] that society matters is in the many studies showing that it shapes power. The concept of a social group is one of the most important in political science. The [[method]] of analysing social groups involves studying behaviour."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Power is also studied in the context of the future. The future shapes power. The [[method]] of studying the future and power involves analysing trends. The [[system]] of the future and power is one of the most important in political science. The [[theory]] of the future and power emphasises the role of technology. The [[evidence]] that the future matters is in the many studies showing that it shapes power. The concept of a trend is one of the most important in political science. The [[method]] of analysing trends involves studying data."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Power is also studied in the context of culture. Culture shapes power. The [[method]] of studying culture and power involves analysing values. The [[system]] of culture and power is one of the most important in political science. The [[theory]] of culture and power emphasises the role of norms. The [[evidence]] that culture matters is in the many studies showing that it shapes power. The concept of a value is one of the most important in political science. The [[method]] of analysing values involves studying behaviour."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Power is also studied in the context of the past. The past shapes power. The [[method]] of studying the past and power involves analysing history. The [[system]] of the past and power is one of the most important in political science. The [[theory]] of the past and power emphasises the role of conquest. The [[evidence]] that the past matters is in the many studies showing that it shapes power. The concept of a conquest is one of the most important in political science. The [[method]] of analysing conquests involves studying records."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Power is also studied in the context of the present. The present shapes power. The [[method]] of studying the present and power involves analysing trends. The [[system]] of the present and power is one of the most important in political science. The [[theory]] of the present and power emphasises the role of participation. The [[evidence]] that the present matters is in the many studies showing that it shapes power. The concept of a trend is one of the most important in political science. The [[method]] of analysing trends involves studying data."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Power is also studied in the context of war. War shapes power. The [[method]] of studying war and power involves analysing conflicts. The [[system]] of war and power is one of the most important in political science. The [[theory]] of war and power emphasises the role of force. The [[evidence]] that war matters is in the many studies showing that it shapes power. The concept of a conflict is one of the most important in political science. The [[method]] of analysing conflicts involves studying records."
-        }
+        {"heading": "Hard and soft power", "body": "Joseph Nye coined the terms hard and soft power. Hard power is [[coercion]]: force and money. A country with a large army and a rich treasury has hard power, and it can make others comply by threatening or paying. Soft power is attraction: the ability to get others to want what you want, through [[culture]], values and example. A country whose films, universities and political ideals are admired has soft power, and it can lead without spending a dollar. Most real power is a mix. The United States has both; North Korea has hard power and almost no soft power; Japan has soft power and limited hard power. The [[system]] of international relations is shaped by this mix, and a state that relies only on force finds it expensive and brittle, while one that relies only on example finds it ignored when interests clash."},
+        {"heading": "Who has power", "body": "Power can sit in one person, as in a dictatorship; in a few, as in an oligarchy; or in many, as in a democracy. But the formal holder of power is not always the real holder. A monarch who reigns but does not rule, as in modern Britain, has symbolic power while the prime minister has actual power. A chief executive who is legally in charge may be controlled by a board, a major shareholder or a regulator. The [[theory]] of power asks not only who has it but who benefits from the decisions, and the answer is often a group that never appears on any ballot. Pluralists like Dahl think power is dispersed; elitists like Mills think it is concentrated; Marxists think it follows economic [[class]]. Each [[theory]] captures part of the truth, and the test is always empirical: look at who wins, on what issues, and whether the losers could have won if they had organised."},
+        {"heading": "Power and [[institutions]]", "body": "Institutions are the rules of the game, and they distribute power before any vote is cast. A constitution that gives small states equal representation in a senate, as the United States does, gives rural voters more power per person than urban ones. An electoral [[system]] that uses first-past-the-post, as Britain does, rewards large parties and punishes small ones. A central bank that is independent of government removes monetary power from elected officials. The [[method]] of institutional analysis is to ask: who designed this rule, who benefits from it, and how hard is it to change? Institutions are sticky: they outlast the people who created them, and they shape outcomes long after the original reasons are forgotten. This is why reformers focus on rules, not just on winning elections."},
+        {"heading": "Worked example: the power of the chair", "body": "In any committee, the person who sets the agenda has enormous power, because issues that are never discussed cannot be decided. This is the second face of power: not winning a vote, but preventing a vote from happening. In the United States Congress, the Speaker of the House controls which bills reach the floor, and a bill that never reaches the floor is dead. In corporate boards, the chair decides what is on the agenda and who speaks. The [[evidence]] for this form of power is in the bills that died in committee and the topics that never made the news. Steven Lukes argued that the deepest form of power is the third face: shaping what people believe they want, so that they do not even ask for what they lack. Advertising, education and media all do this, usually without anyone intending it."},
+        {"heading": "Power and accountability", "body": "Power without accountability is tyranny. Accountability means that the powerful can be questioned, removed or punished for misuse. Elections are the most visible form, but not the only one. Courts can strike down illegal acts, the press can expose wrongdoing, and civil society can organise protests. The [[system]] of checks and balances is designed to make power accountable to several masters at once, so that no single failure removes all restraint. Accountability has a cost: it slows decisions and can produce gridlock. But the alternative, speed without restraint, is how democracies slide into dictatorships. The trade-off is real, and every political [[system]] chooses a different point on the spectrum between efficiency and accountability."},
+        {"heading": "The limits of power", "body": "Power is always limited by something. A dictator power is limited by the loyalty of his generals and the competence of his [[bureaucracy]]. A president power is limited by courts, legislatures and public opinion. Even a [[monopoly]] power is limited by the possibility of new technology. The [[theory]] of power is not a [[theory]] of domination; it is a [[theory]] of constraints, because power that ignores constraints tends to destroy itself. The Soviet Union had enormous power and collapsed when its economy could not support its military. The lesson is that sustainable power rests on consent, competence and resources, and that power used to crush consent eventually runs out of the other two."},
+        {"heading": "Power in the digital age", "body": "The internet changed where power sits. A single company can control the platform where billions of people speak, buy and organise, and that company is accountable to shareholders rather than voters. Platforms have the power of the agenda-setter on a global scale: the algorithm decides what millions see, and what it hides is politically invisible. States have responded with regulation and [[censorship]], and the fight over who controls the platform is now a core part of politics. The [[theory]] of network power holds that a platform becomes more powerful as more people use it, so the market tends to concentrate rather than disperse. The [[evidence]] is the small number of companies that dominate search, social media and online retail. A citizen who wants accountability now has to watch both the government and the platform, which makes freedom of information a live political issue."}
       ],
-      "connections": [
-        "Power is the centre of politics.",
-        "Power can be hard or soft.",
-        "Power is constrained by institutions."
-      ],
-      "uncertainty": "How power is distributed in complex societies is not fully understood.",
-      "career": "Politicians, analysts and political scientists all work with power.",
+      "connections": ["government", "authority", "liberty", "equality"],
+      "uncertainty": "Scholars disagree about whether power is concentrated or dispersed, and about how much weight to give economic versus political factors. The answer varies by country and by issue. The rise of social media has made this debate sharper, because the power to decide what is visible now sits partly in private algorithms. Researchers still argue about how to measure influence that leaves no public trace, since the most effective power is often the power that nobody notices being used.",
+      "career": "Studies of power lead to careers in political analysis, journalism, lobbying, diplomacy, public administration and academic research.",
       "sources": [
-        {
-          "label": "Wikipedia, Power (social and political)",
-          "url": "https://en.wikipedia.org/wiki/Power_(social_and_political)"
-        },
-        {
-          "label": "Wikipedia, Soft power",
-          "url": "https://en.wikipedia.org/wiki/Soft_power"
-        }
+        {"label": "Wikipedia, Power (social and political)", "url": "https://en.wikipedia.org/wiki/Power_(social_and_political)"},
+        {"label": "Wikipedia, Hard and soft power (Joseph Nye)", "url": "https://en.wikipedia.org/wiki/Hard_and_soft_power"},
+        {"label": "Wikipedia, C. Wright Mills (The Power Elite)", "url": "https://en.wikipedia.org/wiki/C._Wright_Mills"}
       ]
     },
     {
       "id": "authority",
       "title": "Authority",
-      "kicker": "Power that people accept",
-      "minutes": 14,
+      "kicker": "Why people obey, and the difference between being forced and being convinced",
+      "minutes": 15,
       "reviewed": false,
-      "story": "Authority is power that is recognised as legitimate. It is the difference between a robber and a ruler. The [[system]] of authority is what makes government possible. Understanding [[system]] means understanding why people obey, what makes power legitimate, and how authority breaks down.",
+      "story": "In 1961 a psychologist named Stanley Milgram told volunteers at Yale that they were taking part in a study of learning, and asked them to give electric shocks to a stranger in the next room whenever he gave a wrong answer. The shocks were fake and the stranger was an actor, but the volunteers did not know that. Sixty-five percent of them went all the way to the maximum voltage, 450 volts, marked Danger: Severe Shock, because a man in a grey lab coat told them to continue. Milgram experiment showed that ordinary people will obey an authority figure even when they believe they are hurting someone. The finding was disturbing and has been replicated in many countries. It is the central fact about authority: it does not require force to work, only the belief that the person giving orders has the right to give them. Authority is the legitimate use of power, and legitimacy is what turns a command into an obligation.",
       "sections": [
-        {
-          "heading": "What authority is",
-          "body": "Authority is the right to command and the duty to obey. Weber identified three types: traditional, charismatic and legal-rational. The [[theory]] of authority, developed by Weber, is one of the foundations of political science. The [[evidence]] that authority matters is in the many studies showing that legitimate power is more stable. The [[system]] of authority is what distinguishes a state from a gang."
-        },
-        {
-          "heading": "Legitimacy",
-          "body": "Legitimacy is the belief that authority is rightful. It can be based on tradition, charisma or law. The [[method]] of studying legitimacy involves analysing why people obey. The [[evidence]] that legitimacy matters is in the many studies showing that illegitimate power is fragile. The [[system]] of legitimacy is one of the most important in political science."
-        },
-        {
-          "heading": "Worked example: the constitutional state",
-          "body": "The constitutional state is based on legal-rational authority. Power is exercised through laws and institutions. The [[method]] of studying the constitutional state involves analysing constitutions. The [[evidence]] that constitutional states work is in the many studies showing that they are stable. The [[system]] of constitutionalism is one of the most important in political science."
-        },
-        {
-          "heading": "What is still unknown",
-          "body": "How authority is constructed and maintained is not fully understood. The [[theory]] of authority is still developing, and the role of culture and institutions is debated. The [[evidence]] that authority matters is overwhelming. The [[system]] of authority is one of the most important in political science, and understanding it is essential for anyone who wants to understand politics."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Authority is also studied in the context of legitimacy. Legitimacy supports authority. The [[method]] of studying legitimacy and authority involves analysing beliefs. The [[system]] of legitimacy and authority is one of the most important in political science. The [[theory]] of legitimacy and authority emphasises the role of consent. The [[evidence]] that legitimacy matters is in the many studies showing that it stabilises authority. The concept of a legitimate authority is one of the most important in political science. The [[method]] of analysing legitimate authority involves studying beliefs."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Authority is also studied in the context of history. History shaped authority. The [[method]] of studying history and authority involves analysing monarchies. The [[system]] of history and authority is one of the most important in political science. The [[theory]] of history and authority emphasises the role of tradition. The [[evidence]] that history matters is in the many studies showing that it shaped authority. The concept of a monarchy is one of the most important in political science. The [[method]] of analysing monarchies involves studying records."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Authority is also studied in the context of economics. Economics shapes authority. The [[method]] of studying economics and authority involves analysing wealth. The [[system]] of economics and authority is one of the most important in political science. The [[theory]] of economics and authority emphasises the role of resources. The [[evidence]] that economics matters is in the many studies showing that it shapes authority. The concept of a resource is one of the most important in political science. The [[method]] of analysing resources involves studying wealth."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Authority is also studied in the context of law. Law shapes authority. The [[method]] of studying law and authority involves analysing courts. The [[system]] of law and authority is one of the most important in political science. The [[theory]] of law and authority emphasises the role of legitimacy. The [[evidence]] that law matters is in the many studies showing that it shapes authority. The concept of legitimacy is one of the most important in political science. The [[method]] of analysing legitimacy involves studying beliefs."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Authority is also studied in the context of society. Society shapes authority. The [[method]] of studying society and authority involves analysing classes. The [[system]] of society and authority is one of the most important in political science. The [[theory]] of society and authority emphasises the role of groups. The [[evidence]] that society matters is in the many studies showing that it shapes authority. The concept of a social group is one of the most important in political science. The [[method]] of analysing social groups involves studying behaviour."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Authority is also studied in the context of the future. The future shapes authority. The [[method]] of studying the future and authority involves analysing trends. The [[system]] of the future and authority is one of the most important in political science. The [[theory]] of the future and authority emphasises the role of technology. The [[evidence]] that the future matters is in the many studies showing that it shapes authority. The concept of a trend is one of the most important in political science. The [[method]] of analysing trends involves studying data."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Authority is also studied in the context of culture. Culture shapes authority. The [[method]] of studying culture and authority involves analysing values. The [[system]] of culture and authority is one of the most important in political science. The [[theory]] of culture and authority emphasises the role of norms. The [[evidence]] that culture matters is in the many studies showing that it shapes authority. The concept of a value is one of the most important in political science. The [[method]] of analysing values involves studying behaviour."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Authority is also studied in the context of the past. The past shapes authority. The [[method]] of studying the past and authority involves analysing history. The [[system]] of the past and authority is one of the most important in political science. The [[theory]] of the past and authority emphasises the role of tradition. The [[evidence]] that the past matters is in the many studies showing that it shapes authority. The concept of a tradition is one of the most important in political science. The [[method]] of analysing traditions involves studying records."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Authority is also studied in the context of the present. The present shapes authority. The [[method]] of studying the present and authority involves analysing trends. The [[system]] of the present and authority is one of the most important in political science. The [[theory]] of the present and authority emphasises the role of participation. The [[evidence]] that the present matters is in the many studies showing that it shapes authority. The concept of a trend is one of the most important in political science. The [[method]] of analysing trends involves studying data."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Authority is also studied in the context of war. War shapes authority. The [[method]] of studying war and authority involves analysing conflicts. The [[system]] of war and authority is one of the most important in political science. The [[theory]] of war and authority emphasises the role of force. The [[evidence]] that war matters is in the many studies showing that it shapes authority. The concept of a conflict is one of the most important in political science. The [[method]] of analysing conflicts involves studying records."
-        }
+        {"heading": "Authority versus power", "body": "Power is the ability to make someone act; authority is the right to do so. A robber with a gun has power but not authority; a judge in a courtroom has authority even without a weapon. The distinction matters because authority is cheaper and more stable than force. A state that rules by authority spends its budget on schools and roads; a state that rules by force spends it on police and prisons. Weber three types of authority are traditional, based on custom and inheritance; charismatic, based on the personal qualities of a leader; and legal-rational, based on rules and offices. Modern states rest mainly on legal-rational authority, which is why a civil servant can give orders that a citizen obeys without knowing or caring who the civil servant is personally."},
+        {"heading": "How authority is built", "body": "Authority is not given; it is earned and maintained. A doctor authority rests on training and licensing; a judge on appointment and procedure; a teacher on knowledge and the consent of the [[class]]. When these foundations crack, authority collapses quickly. The [[method]] of building authority is consistency: the rules must apply to everyone, including the rule-maker, and the outcomes must be predictable. A police force that takes bribes loses authority even if it keeps its guns. A court that bends to political pressure loses authority even if its judgments are correct. Authority is a stock of trust, and like any stock it can be spent, saved or wasted. The [[system]] of the rule of law is designed to keep this stock healthy by making the rules public, stable and applied equally."},
+        {"heading": "Authority and expertise", "body": "In modern societies authority increasingly rests on expertise rather than birth or [[charisma]]. We obey doctors, scientists and engineers not because they were elected but because we believe they know things we do not. This creates a problem: expertise is narrow, but authority is often claimed broadly. A virologist is an authority on viruses, not on economics or foreign policy, yet during a pandemic virologists are asked about everything. The [[theory]] of epistemic authority, the authority of knowledge, is that it is always conditional on the domain. When experts overreach, they damage not only their own credibility but the credibility of expertise in general. The remedy is humility: experts who say I do not know when they do not know keep more authority than those who pretend certainty."},
+        {"heading": "Worked example: the authority of the law", "body": "The most successful authority in the modern world is the law, because it does not depend on any person. A law passed by a parliament and applied by courts binds the president as much as the peasant. This is the rule of law, and it is the foundation of every stable democracy. The [[evidence]] for its power is in the number of disputes settled by courts rather than by violence, and in the willingness of leaders to step down when courts rule against them. The United States has had contested elections decided by courts, and the losing side has accepted the result. That acceptance is not automatic; it is the product of centuries of building legal authority. Where legal authority is weak, as in countries with corrupt courts, disputes are settled by force, money or family connections, and development stalls."},
+        {"heading": "When authority breaks down", "body": "Authority breaks down when it is seen as unfair, incompetent or corrupt. The French Revolution began when the monarchy lost authority; the Soviet Union ended when the Communist Party lost it. Breakdown is rarely sudden; it is a slow erosion followed by a sudden collapse, because authority is a belief and beliefs can change overnight once a threshold is crossed. The [[system]] of a state can look solid until it is not. The warning signs are familiar: protests that are met with force, elites who exempt themselves from rules, and [[institutions]] that fail to deliver basic services. A government that sees these signs and reforms can recover; one that doubles down on force usually accelerates its own end."},
+        {"heading": "Authority in everyday life", "body": "Authority is not only political. Parents have authority over children, teachers over students, managers over workers, and experts over laypeople. In each case the authority is limited and conditional. A parent authority over a child ends when the child becomes an adult; a manager authority ends at the factory gate; a teacher authority ends when the [[class]] is over. The [[method]] of legitimate authority in all these cases is the same: it must serve the interests of those subject to it, or at least not harm them, and it must be accountable. Authority that serves only the authority-holder is not authority; it is domination, and it lasts only as long as the holder power does."},
+        {"heading": "Authority and science", "body": "Modern governments rely on scientific authority to justify decisions on health, energy and the environment. During the COVID-19 pandemic, health officials told whole populations to stay home, and most obeyed, not because of police but because they accepted the authority of experts. The [[system]] has a weakness: science gives probabilities, not certainties, and politics demands clear answers. When experts said the advice could change as [[evidence]] grew, some citizens heard weakness, and demagogues sold certainty instead. Rebuilding authority after a crisis means being honest about what was known and when, and about what mistakes were made. The [[precedent]] set in past epidemics, such as the slow response to HIV in the 1980s, shows how trust is lost when experts dismiss the public. The [[method]] of restoring it is transparency: publish the data, name the uncertainties and let people see the reasoning."}
       ],
-      "connections": [
-        "Authority is legitimate power.",
-        "Authority can be traditional, charismatic or legal.",
-        "Authority makes government possible."
-      ],
-      "uncertainty": "How authority is constructed and maintained is not fully understood.",
-      "career": "Politicians, lawyers and political scientists all work with authority.",
+      "connections": ["government", "power", "liberty", "equality"],
+      "uncertainty": "There is debate about whether authority is declining in modern societies, with some arguing that expertise and [[institutions]] are losing credibility, and others arguing that authority is simply shifting to new sources such as algorithms and platforms. Some scholars think that trust in institutions has fallen because of scandals and polarisation, while others argue that public trust has always been uneven and cyclical. The pandemic tested every government, and the countries that kept public trust tended to be those that explained their decisions clearly and admitted uncertainty.",
+      "career": "Authority and legitimacy are studied in political science, sociology, law and public administration, leading to careers in government, academia and policy.",
       "sources": [
-        {
-          "label": "Wikipedia, Authority (sociology)",
-          "url": "https://en.wikipedia.org/wiki/Authority"
-        },
-        {
-          "label": "Wikipedia, Legitimacy (political)",
-          "url": "https://en.wikipedia.org/wiki/Legitimacy_(political)"
-        }
+        {"label": "Wikipedia, Authority (political and social)", "url": "https://en.wikipedia.org/wiki/Authority"},
+        {"label": "Wikipedia, Milgram experiment (obedience to authority)", "url": "https://en.wikipedia.org/wiki/Milgram_experiment"},
+        {"label": "Wikipedia, Rule of law", "url": "https://en.wikipedia.org/wiki/Rule_of_law"}
       ]
     },
     {
       "id": "liberty",
       "title": "Liberty",
-      "kicker": "Freedom from, and freedom to",
-      "minutes": 14,
+      "kicker": "The freedom to act, and the harder question of freedom from what",
+      "minutes": 15,
       "reviewed": false,
-      "story": "Liberty is the state of being free from oppressive restrictions. It is one of the most contested concepts in politics. The [[system]] of liberty is not simple; it involves both negative liberty, freedom from interference, and positive liberty, freedom to achieve one's potential. Understanding [[system]] means understanding why these two ideas conflict and why both matter.",
+      "story": "In 1859 John Stuart Mill published a short book called On Liberty, arguing that the only reason to restrict someone freedom is to prevent harm to others. He wrote it partly in memory of his wife Harriet Taylor, and partly in response to a society that was becoming more democratic but also more conformist. Mill harm principle is still the most famous definition of liberty: the freedom to do as you please, so long as you do not harm anyone else. But liberty is older than Mill. The Romans had a word, libertas, and a goddess, Libertas, and they understood it as freedom from slavery and from arbitrary rule. The French Revolution put liberty on its banners alongside equality and fraternity. The word comes from the Latin liber, free, and it has always carried two meanings that pull against each other: freedom to do something, and freedom from something being done to you.",
       "sections": [
-        {
-          "heading": "Negative and positive liberty",
-          "body": "Negative liberty is freedom from external interference. Positive liberty is the capacity to act on one's will. The [[theory]] of liberty, developed by Berlin and others, says that these two ideas are different and sometimes opposed. The [[evidence]] that liberty matters is in the many studies showing that free societies have better outcomes. The [[system]] of liberty is one of the most important in political philosophy."
-        },
-        {
-          "heading": "Liberty and equality",
-          "body": "Liberty and equality can conflict. Unlimited liberty can lead to inequality; enforced equality can reduce liberty. The [[method]] of analysing the conflict involves studying trade-offs. The [[evidence]] that the conflict is real is in the many studies showing that societies balance the two. The [[system]] of liberty and equality is one of the most important in political science."
-        },
-        {
-          "heading": "Worked example: free speech",
-          "body": "Free speech is a classic liberty. It allows people to express views without interference. The [[method]] of studying free speech involves analysing limits. The [[evidence]] that free speech works is in the many studies showing that it supports democracy. The [[system]] of free speech is one of the most important in liberal democracies."
-        },
-        {
-          "heading": "What is still unknown",
-          "body": "How to balance liberty and other values is not settled. The [[theory]] of liberty is still developing, and the role of the state is debated. The [[evidence]] that liberty matters is overwhelming. The [[system]] of liberty is one of the most important in political science, and understanding it is essential for anyone who wants to understand politics."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Liberty is also studied in the context of rights. Rights protect liberty. The [[method]] of studying rights and liberty involves analysing laws. The [[system]] of rights and liberty is one of the most important in political science. The [[theory]] of rights and liberty emphasises the role of protection. The [[evidence]] that rights matter is in the many studies showing that they protect liberty. The concept of a right is one of the most important in political science. The [[method]] of analysing rights involves studying laws."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Liberty is also studied in the context of history. History shaped liberty. The [[method]] of studying history and liberty involves analysing revolutions. The [[system]] of history and liberty is one of the most important in political science. The [[theory]] of history and liberty emphasises the role of struggle. The [[evidence]] that history matters is in the many studies showing that it shaped liberty. The concept of a revolution is one of the most important in political science. The [[method]] of analysing revolutions involves studying records."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Liberty is also studied in the context of economics. Economics shapes liberty. The [[method]] of studying economics and liberty involves analysing markets. The [[system]] of economics and liberty is one of the most important in political science. The [[theory]] of economics and liberty emphasises the role of markets. The [[evidence]] that economics matters is in the many studies showing that it shapes liberty. The concept of a market is one of the most important in political science. The [[method]] of analysing markets involves studying prices."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Liberty is also studied in the context of law. Law shapes liberty. The [[method]] of studying law and liberty involves analysing courts. The [[system]] of law and liberty is one of the most important in political science. The [[theory]] of law and liberty emphasises the role of rights. The [[evidence]] that law matters is in the many studies showing that it shapes liberty. The concept of a right is one of the most important in political science. The [[method]] of analysing rights involves studying laws."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Liberty is also studied in the context of society. Society shapes liberty. The [[method]] of studying society and liberty involves analysing classes. The [[system]] of society and liberty is one of the most important in political science. The [[theory]] of society and liberty emphasises the role of groups. The [[evidence]] that society matters is in the many studies showing that it shapes liberty. The concept of a social group is one of the most important in political science. The [[method]] of analysing social groups involves studying behaviour."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Liberty is also studied in the context of the future. The future shapes liberty. The [[method]] of studying the future and liberty involves analysing trends. The [[system]] of the future and liberty is one of the most important in political science. The [[theory]] of the future and liberty emphasises the role of technology. The [[evidence]] that the future matters is in the many studies showing that it shapes liberty. The concept of a trend is one of the most important in political science. The [[method]] of analysing trends involves studying data."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Liberty is also studied in the context of culture. Culture shapes liberty. The [[method]] of studying culture and liberty involves analysing values. The [[system]] of culture and liberty is one of the most important in political science. The [[theory]] of culture and liberty emphasises the role of norms. The [[evidence]] that culture matters is in the many studies showing that it shapes liberty. The concept of a value is one of the most important in political science. The [[method]] of analysing values involves studying behaviour."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Liberty is also studied in the context of the past. The past shapes liberty. The [[method]] of studying the past and liberty involves analysing history. The [[system]] of the past and liberty is one of the most important in political science. The [[theory]] of the past and liberty emphasises the role of struggle. The [[evidence]] that the past matters is in the many studies showing that it shapes liberty. The concept of a struggle is one of the most important in political science. The [[method]] of analysing struggles involves studying records."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Liberty is also studied in the context of the present. The present shapes liberty. The [[method]] of studying the present and liberty involves analysing trends. The [[system]] of the present and liberty is one of the most important in political science. The [[theory]] of the present and liberty emphasises the role of participation. The [[evidence]] that the present matters is in the many studies showing that it shapes liberty. The concept of a trend is one of the most important in political science. The [[method]] of analysing trends involves studying data."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Liberty is also studied in the context of war. War shapes liberty. The [[method]] of studying war and liberty involves analysing conflicts. The [[system]] of war and liberty is one of the most important in political science. The [[theory]] of war and liberty emphasises the role of security. The [[evidence]] that war matters is in the many studies showing that it shapes liberty. The concept of a conflict is one of the most important in political science. The [[method]] of analysing conflicts involves studying records."
-        }
+        {"heading": "Negative and positive liberty", "body": "Isaiah Berlin distinguished two kinds of liberty. Negative liberty is freedom from interference: the absence of obstacles, especially from the state. It asks: how large is the area in which I can act without anyone stopping me? Positive liberty is freedom to achieve something: the capacity to act on your own will and be your own master. It asks: am I free to become what I could be? These two can conflict. A government that taxes you to fund schools reduces your negative liberty, because it takes your money, but may increase your positive liberty, because an educated person has more choices. Berlin warned that positive liberty can be used to justify tyranny, because a government that claims to know your true interests can force you to be free. The [[system]] of liberal democracy tries to hold both, and the tension between them is permanent."},
+        {"heading": "Civil liberties and human rights", "body": "Civil liberties are the specific freedoms that a state must not take away: freedom of speech, religion, assembly, the press and due process. They are usually written into a constitution or a bill of rights. Human rights are broader: they include not just freedom from state interference but claims to education, health and a decent standard of living. The Universal Declaration of Human Rights, adopted by the United Nations in 1948, lists both kinds. The [[method]] of protecting liberty in practice is judicial review: courts that can strike down laws that violate rights. This gives judges enormous power, which is why the appointment of judges is so contested in democracies. Liberty is not self-enforcing; it needs [[institutions]] that will defend it against majorities as well as minorities."},
+        {"heading": "Liberty and security", "body": "The oldest trade-off in politics is liberty versus security. A state that guarantees total security must watch, search and restrict; a state that guarantees total liberty cannot protect its citizens from each other. After the September 11 attacks, the United States passed the Patriot Act, expanding surveillance and detention powers. Critics argued it sacrificed liberty for security that was partly illusory. The debate is not new: Benjamin Franklin wrote that those who give up essential liberty for temporary safety deserve neither. The [[theory]] of this trade-off is that liberty and security are not opposites but complements up to a point: a state with no security has no liberty, because the strong prey on the weak. The art is finding the point where more security buys less liberty than it is worth."},
+        {"heading": "Worked example: the abolition of slavery", "body": "The largest expansion of liberty in history was the abolition of slavery. For most of human history, a large share of the population was owned by others, and their liberty was zero. The abolition movement, led by figures such as William Wilberforce in Britain and Frederick Douglass in the United States, argued that liberty was a natural right that could not be taken away. Britain abolished the slave trade in 1807 and slavery itself in 1833; the United States did so in 1865. The [[evidence]] for the power of this idea is that no major country now defends slavery openly, even though it was normal for millennia. The change was driven by moral argument, economic change and political organisation, and it shows that liberty can expand when enough people decide that a practice is intolerable."},
+        {"heading": "Liberty and equality", "body": "Liberty and equality often pull in opposite directions. Liberty lets people keep what they earn, which produces inequality; equality requires redistribution, which limits liberty. A society that values liberty above all accepts large gaps in wealth; one that values equality above all accepts large limits on choice. The [[system]] of a modern welfare state is an attempt to balance the two: it protects liberty through markets and rights, and reduces inequality through taxes and transfers. Neither pure [[libertarianism]] nor pure egalitarianism has ever been tried at scale, and both have theoretical problems. The question is not which value to choose but how much of each, and that question is settled politically, not philosophically."},
+        {"heading": "Threats to liberty", "body": "Liberty is threatened by states, but also by private power. A government that censors speech is an obvious threat, but so is a corporation that controls the platform where most speech happens. A government that spies is a threat, but so is a company that tracks every click. The [[method]] of protecting liberty in the modern world must address both, and the law is still catching up. Liberty is also threatened by majorities: the tyranny of the majority, which Mill warned about, is the danger that a democratic majority will suppress minorities. Constitutions, bills of rights and independent courts exist to stop majorities from voting away the rights of minorities. Liberty, in the end, is not a natural state; it is an institution that has to be defended, and the defence is never finished."},
+        {"heading": "Liberty in the digital age", "body": "Freedom of speech was written for a world of printing presses, but the modern public square is a handful of platforms. A state that can order a platform to delete a post can silence a critic without touching them. A company that can ban an account can do the same, and its rules are private and enforced by an algorithm. The [[system]] of free expression now depends on three actors, the state, the platforms and the users, and the law has not caught up with all three. The [[method]] of protecting liberty online includes strong data protection, limits on surveillance and rules that force platforms to explain their decisions. The [[theory]] of the public sphere, described by Jurgen Habermas, says democracy needs a space where citizens can debate freely, and that space has moved online. The question of the century is whether that space stays open or closes."}
       ],
-      "connections": [
-        "Liberty is freedom from interference.",
-        "Liberty can conflict with equality.",
-        "Liberty supports democracy."
-      ],
-      "uncertainty": "How to balance liberty and other values is not settled.",
-      "career": "Politicians, lawyers and political scientists all work with liberty.",
+      "connections": ["government", "power", "authority", "equality"],
+      "uncertainty": "There is no agreement on where liberty ends and harm begins, or on how to balance liberty against security and equality. These questions are settled differently in different democracies. Historians note that liberty has rarely expanded in a straight line. It has advanced in some areas, such as speech and sexuality, while retreating in others, such as privacy and surveillance. Each generation has to decide where the balance lies, and the answer is never permanent.",
+      "career": "Liberty and rights are studied in law, political philosophy and public policy, leading to careers in law, advocacy, journalism and government.",
       "sources": [
-        {
-          "label": "Wikipedia, Liberty (negative and positive)",
-          "url": "https://en.wikipedia.org/wiki/Liberty"
-        },
-        {
-          "label": "Wikipedia, Two Concepts of Liberty (Berlin)",
-          "url": "https://en.wikipedia.org/wiki/Two_Concepts_of_Liberty"
-        }
+        {"label": "Wikipedia, Liberty (political philosophy)", "url": "https://en.wikipedia.org/wiki/Liberty"},
+        {"label": "Wikipedia, On Liberty (Mill harm principle)", "url": "https://en.wikipedia.org/wiki/On_Liberty"},
+        {"label": "Wikipedia, Isaiah Berlin (negative and positive liberty)", "url": "https://en.wikipedia.org/wiki/Isaiah_Berlin"}
       ]
     },
     {
       "id": "equality",
       "title": "Equality",
-      "kicker": "Same before the law, or same in fact?",
-      "minutes": 14,
+      "kicker": "The idea that people are the same in some way, and the fight over which way matters",
+      "minutes": 15,
       "reviewed": false,
-      "story": "Equality is the state of being equal in status, rights and opportunities. It is one of the most important and contested concepts in politics. The [[system]] of equality is not simple; it involves legal equality, political equality and economic equality. Understanding [[system]] means understanding why these three ideas pull in different directions.",
+      "story": "In 1776 Thomas Jefferson wrote that all men are created equal, and then went home to a plantation worked by slaves. The contradiction is not unique to Jefferson; it is built into the idea of equality itself. Equality has always been proclaimed as a principle and denied in practice, and the gap between the two has driven most of the political progress of the last three centuries. The word comes from the Latin aequalis, level or even. But equal in what? Equal before the law, equal in political rights, equal in opportunity, or equal in wealth? Each of these is a different idea, and they conflict. The French Revolution declared equality before the law; the twentieth century added equality of opportunity; and some movements now demand equality of outcome. The fight over which equality matters is the central fight of modern politics.",
       "sections": [
-        {
-          "heading": "Forms of equality",
-          "body": "Legal equality means everyone is subject to the same laws. Political equality means everyone has the same voice. Economic equality means everyone has similar resources. The [[theory]] of equality, developed by various thinkers, says that these forms are connected but distinct. The [[evidence]] that equality matters is in the many studies showing that unequal societies have worse outcomes."
-        },
-        {
-          "heading": "Equality and liberty",
-          "body": "Equality and liberty can conflict. Enforcing equality may require limiting liberty; protecting liberty may allow inequality. The [[method]] of analysing the conflict involves studying trade-offs. The [[evidence]] that the conflict is real is in the many studies showing that societies balance the two. The [[system]] of equality and liberty is one of the most important in political science."
-        },
-        {
-          "heading": "Worked example: voting rights",
-          "body": "Voting rights are a form of political equality. They give everyone an equal voice in government. The [[method]] of studying voting rights involves analysing who can vote. The [[evidence]] that voting rights work is in the many studies showing that they improve representation. The [[system]] of voting rights is one of the most important in democracies."
-        },
-        {
-          "heading": "What is still unknown",
-          "body": "How much equality is desirable is not settled. The [[theory]] of equality is still developing, and the role of the state is debated. The [[evidence]] that equality matters is overwhelming. The [[system]] of equality is one of the most important in political science, and understanding it is essential for anyone who wants to understand politics."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Equality is also studied in the context of rights. Rights promote equality. The [[method]] of studying rights and equality involves analysing laws. The [[system]] of rights and equality is one of the most important in political science. The [[theory]] of rights and equality emphasises the role of protection. The [[evidence]] that rights matter is in the many studies showing that they promote equality. The concept of a right is one of the most important in political science. The [[method]] of analysing rights involves studying laws."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Equality is also studied in the context of history. History shaped equality. The [[method]] of studying history and equality involves analysing movements. The [[system]] of history and equality is one of the most important in political science. The [[theory]] of history and equality emphasises the role of struggle. The [[evidence]] that history matters is in the many studies showing that it shaped equality. The concept of a movement is one of the most important in political science. The [[method]] of analysing movements involves studying records."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Equality is also studied in the context of economics. Economics shapes equality. The [[method]] of studying economics and equality involves analysing incomes. The [[system]] of economics and equality is one of the most important in political science. The [[theory]] of economics and equality emphasises the role of redistribution. The [[evidence]] that economics matters is in the many studies showing that it shapes equality. The concept of income is one of the most important in political science. The [[method]] of analysing incomes involves studying data."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Equality is also studied in the context of law. Law shapes equality. The [[method]] of studying law and equality involves analysing courts. The [[system]] of law and equality is one of the most important in political science. The [[theory]] of law and equality emphasises the role of rights. The [[evidence]] that law matters is in the many studies showing that it shapes equality. The concept of a right is one of the most important in political science. The [[method]] of analysing rights involves studying laws."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Equality is also studied in the context of society. Society shapes equality. The [[method]] of studying society and equality involves analysing classes. The [[system]] of society and equality is one of the most important in political science. The [[theory]] of society and equality emphasises the role of groups. The [[evidence]] that society matters is in the many studies showing that it shapes equality. The concept of a social group is one of the most important in political science. The [[method]] of analysing social groups involves studying behaviour."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Equality is also studied in the context of the future. The future shapes equality. The [[method]] of studying the future and equality involves analysing trends. The [[system]] of the future and equality is one of the most important in political science. The [[theory]] of the future and equality emphasises the role of technology. The [[evidence]] that the future matters is in the many studies showing that it shapes equality. The concept of a trend is one of the most important in political science. The [[method]] of analysing trends involves studying data."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Equality is also studied in the context of culture. Culture shapes equality. The [[method]] of studying culture and equality involves analysing values. The [[system]] of culture and equality is one of the most important in political science. The [[theory]] of culture and equality emphasises the role of norms. The [[evidence]] that culture matters is in the many studies showing that it shapes equality. The concept of a value is one of the most important in political science. The [[method]] of analysing values involves studying behaviour."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Equality is also studied in the context of the past. The past shapes equality. The [[method]] of studying the past and equality involves analysing history. The [[system]] of the past and equality is one of the most important in political science. The [[theory]] of the past and equality emphasises the role of struggle. The [[evidence]] that the past matters is in the many studies showing that it shapes equality. The concept of a struggle is one of the most important in political science. The [[method]] of analysing struggles involves studying records."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Equality is also studied in the context of the present. The present shapes equality. The [[method]] of studying the present and equality involves analysing trends. The [[system]] of the present and equality is one of the most important in political science. The [[theory]] of the present and equality emphasises the role of participation. The [[evidence]] that the present matters is in the many studies showing that it shapes equality. The concept of a trend is one of the most important in political science. The [[method]] of analysing trends involves studying data."
-        },
-        {
-          "heading": "More on this topic",
-          "body": "Equality is also studied in the context of war. War shapes equality. The [[method]] of studying war and equality involves analysing conflicts. The [[system]] of war and equality is one of the most important in political science. The [[theory]] of war and equality emphasises the role of sacrifice. The [[evidence]] that war matters is in the many studies showing that it shapes equality. The concept of a conflict is one of the most important in political science. The [[method]] of analysing conflicts involves studying records."
-        }
+        {"heading": "Equality before the law", "body": "Equality before the law means that the law applies to everyone in the same way, regardless of rank, wealth or birth. It is the oldest form of equality and the easiest to state. It was the demand of the French Revolution against the privileges of the nobility, and it is the foundation of modern legal systems. The [[system]] of equality before the law is not self-executing: it requires independent courts, accessible procedures and the removal of barriers that prevent the poor from using the courts. A law that is the same for rich and poor but that only the rich can afford to use is not equal in practice. The principle is simple; the implementation is hard, and it is where most legal systems fall short."},
+        {"heading": "Political equality", "body": "Political equality means one person, one vote, and equal access to political office. It was achieved for most men in the nineteenth century and for women in the twentieth. It is now nearly universal in form, but unequal in practice, because money buys influence and education shapes participation. The [[method]] of protecting political equality includes campaign finance laws, public funding of elections and free media. These are imperfect, and in most democracies the wealthy have more political voice than the poor. The question is whether this is a failure of the [[system]] or an inevitable feature of it, and the answer depends on how much inequality of voice a society is willing to tolerate before it stops calling itself democratic."},
+        {"heading": "Equality of opportunity", "body": "Equality of opportunity means that everyone should have the same chance to succeed, regardless of background. It is the most widely accepted form of equality in modern democracies, because it promises fairness without requiring equal outcomes. The [[theory]] is that if the starting line is the same, the race is fair, even if the results differ. The problem is that starting lines are never the same: children of rich parents have better schools, health and networks. Fixing this requires spending on education and health, which is where equality of opportunity becomes expensive. Even then, some advantages, such as family [[culture]] and social connections, cannot be equalised without measures that most societies find unacceptable. Equality of opportunity is a goal that can be approached but never reached."},
+        {"heading": "Equality of outcome", "body": "Equality of outcome means that everyone ends up with roughly the same resources or standard of living. It is the most radical form of equality and the most contested. Socialist and communist movements have aimed at it, and the results have been mixed: some reduction in poverty, but also reduced incentives and, in extreme cases, tyranny. The [[evidence]] from the twentieth century is that attempts to equalise outcomes completely have usually failed economically and politically, while attempts to reduce the worst inequalities have usually succeeded. Most modern democracies aim not at equality of outcome but at a floor below which no one should fall, combined with freedom to rise above it. This is a compromise, and it satisfies nobody fully, which is why the debate never ends."},
+        {"heading": "Worked example: the civil rights movement", "body": "The American civil rights movement of the 1950s and 1960s was a fight for equality in several senses at once: equality before the law, political equality and equality of opportunity. The movement used nonviolent protest, legal action and political pressure to end segregation and win voting rights. The Civil Rights Act of 1964 and the Voting Rights Act of 1965 were the legal results. The [[system]] of American democracy was changed by people who were excluded from it, using the tools of the [[system]] itself. The movement is a case study in how equality advances: through moral argument, organised pressure and the willingness of a majority to extend rights to a minority. It also shows the limits: legal equality was achieved, but economic equality was not, and the gap remains."},
+        {"heading": "Why equality is hard", "body": "Equality is hard because people are not equal in any simple sense: they differ in talent, effort, luck and circumstance, and each of these differences can be used to justify different outcomes. A society that rewards talent produces inequality of wealth but may produce more wealth overall. A society that rewards effort may punish those who cannot work. A society that ignores luck may be harsh to the unlucky. The [[method]] of thinking about equality is to ask: which differences should matter, and which should not? Most people agree that race and sex should not matter, and that effort should. The hard cases are talent, luck and inheritance, and reasonable people disagree. The debate is not about whether equality is good; it is about what equality means, and that question has no final answer."},
+        {"heading": "Measuring inequality", "body": "Equality is easier to talk about than to measure. Economists use the Gini coefficient, a number between zero, meaning everyone has the same income, and one, meaning one person has everything. The figure lets countries compare themselves: Denmark has a low Gini, South Africa has a high one. But the Gini hides the details. A country can have a low average inequality and still have a very poor underclass if the middle [[class]] is large. Better data, such as the share of income going to the top one percent, tells a sharper story, and it has risen sharply in most rich countries since 1980. The [[evidence]] is that the trend is real and not an artefact of statistics. The [[method]] of reducing inequality has three tools: progressive taxes, public services such as health and education, and labour laws that raise wages. Each tool has costs, and the debate over which to use is a debate about values, not just numbers."}
       ],
-      "connections": [
-        "Equality is legal, political and economic.",
-        "Equality can conflict with liberty.",
-        "Equality supports democracy."
-      ],
-      "uncertainty": "How much equality is desirable is not settled.",
-      "career": "Politicians, lawyers and political scientists all work with equality.",
+      "connections": ["government", "power", "authority", "liberty"],
+      "uncertainty": "There is no consensus on which form of equality should take priority, or on how much inequality is acceptable. Different democracies answer this question differently, and the answer changes over time. Critics of global measures argue that they hide local differences, such as the gap between rural and urban areas or between men and women. Others reply that imperfect numbers are better than none, because what is not measured is easy to ignore. A final point: formal equality means little if the poor cannot afford the lawyers and schools that are open to everyone in name.",
+      "career": "Equality is studied in political philosophy, sociology, law and economics, leading to careers in policy, advocacy, academia and public service.",
       "sources": [
-        {
-          "label": "Wikipedia, Equality (political and social)",
-          "url": "https://en.wikipedia.org/wiki/Social_equality"
-        },
-        {
-          "label": "Wikipedia, Political equality",
-          "url": "https://en.wikipedia.org/wiki/Political_equality"
-        }
+        {"label": "Wikipedia, Equality (political philosophy)", "url": "https://en.wikipedia.org/wiki/Equality_(social_concept)"},
+        {"label": "Wikipedia, Civil rights movement", "url": "https://en.wikipedia.org/wiki/Civil_rights_movement"},
+        {"label": "Wikipedia, Equality of opportunity", "url": "https://en.wikipedia.org/wiki/Equality_of_opportunity"}
       ]
     }
   ]
