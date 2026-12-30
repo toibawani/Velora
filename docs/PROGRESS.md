@@ -289,3 +289,63 @@ Status: Not started.
 - Added glossary term: statistics.
 - Added deep-dive lesson: Statistics for Machine Learning (deep-dives/statistics) with 3 sections.
 - Lesson is in baseline; needs expansion to meet 1,200-word bar.
+
+## 2026-12-30 — verification, Minds, persistence, quality gate
+
+**Verified state**
+
+- The only listening port before this work was 49193, owned by the Freebuff
+  orchestrator, not Velora. Velora was not running. `npm run dev` picked up
+  the ambient `PORT=49193`, which is why the app did not come up on 3000.
+- Running with `PORT=3000 DEV_API_PORT=3001 npm run dev` starts the app on
+  http://127.0.0.1:3000/ (HTTP 200) and the API on 3001 (`/api/health` → 200).
+
+**Minds**
+
+- `.env` has the right names, but `OPENAI_API_KEY` is empty (length 0).
+  `api/lib/config.js` therefore reports `configured=false`, and the endpoint
+  returns `misconfigured`. Only the owner can add the Groq key.
+- `policy: openai` default model was Anthropic's id; now `openai/gpt-oss-120b`.
+- 429 responses now read Retry-After or the provider's "try again in Ns" and
+  stream `The Mind is limited right now. Try again in N seconds.`
+- Rolling summary default raised 260 → 400 tokens (still capped at 500).
+- Output cap kept at 1100 (existing contract and test).
+- Not live-tested: no model key on this machine.
+
+**Account persistence ("Not saved to your account yet")**
+
+Two causes found and fixed in code, one needs the owner:
+
+- `topic_notes.id`, `next_up.id` and `game_results.id` are `uuid`, but pushes
+  sent local strings (`note-...`, `gameId:at`). Every push failed on the uuid
+  type. `src/backend/accountSync.js` now derives a stable UUID from the row's
+  natural key (`toStableUuid`), so the same row survives push and pull.
+- The hosted tables had RLS policies but no table GRANTs: an anon probe
+  answered `42501 permission denied for table topic_notes`. Added
+  `supabase/migrations/20261230_006_grants.sql` and appended it to
+  `supabase/apply_all.sql`. **The owner must run this in the Supabase SQL
+  editor**; it cannot be applied from the browser key.
+
+**Content quality gate**
+
+- Added `npm run content:quality` (`scripts/contentQuality.js`). It fails on
+  repeated sentences, cross-lesson template sentences, padding phrases,
+  repeated headings and near-copy sections.
+- First run: **490 of 851 lessons flagged** — deep-dives 439, psychology 13,
+  economics 13, mathematics 12, history 6, physics 2, medicine 2, biology 1,
+  literature 1, religion 1.
+- `content:check` still passes (it checks length/sources/links, not repetition).
+
+**Still open / broken**
+
+- 359 topics empty.
+- 490 lessons flagged by content:quality; not yet rewritten.
+- AI/ML course has modules but not the full list; course lesson depth not built.
+- Simulations and games not yet opened in a real browser this session.
+- Mind count: 5 dossiers; new Minds per group not added.
+
+**Owner-only steps**
+
+1. Put the Groq key in `.env` as `OPENAI_API_KEY=...` and restart the dev
+   server (`unset PORT; PORT=3000 npm run dev`).
+2. Run `supabase/migrations/20261230_006_grants.sql` in the Supabase SQL editor.
