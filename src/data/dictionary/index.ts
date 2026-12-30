@@ -75,17 +75,84 @@ export const verifiedTermCount = CURIOUS_TERMS.filter((term) => term.verified ==
 /** The filter value the console uses for "every subject". */
 export type SubjectFilter = DictionarySubjectId | 'all';
 
+/** Lowercase, strip accents and punctuation, and collapse spaces. */
+const foldText = (value: string): string =>
+  String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[’']/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+
+const QUERY_STOP_WORDS = new Set(['the', 'a', 'an', 'of', 'in', 'on', 'and', 'or', 'to', 'for', 'is', 'are']);
+
+/** A crude singular form so "horizons" finds "horizon" and "theories" finds "theory". */
+const stemWord = (word: string): string => {
+  if (word.length > 4 && word.endsWith('ies')) return `${word.slice(0, -3)}y`;
+  if (word.length > 4 && word.endsWith('es')) return word.slice(0, -2);
+  if (word.length > 3 && word.endsWith('s')) return word.slice(0, -1);
+  return word;
+};
+
+/** Levenshtein distance with an early exit once it passes `limit`. */
+function editDistance(a: string, b: string, limit: number): number {
+  if (Math.abs(a.length - b.length) > limit) return limit + 1;
+  let previous = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i += 1) {
+    const current = [i];
+    let rowMin = i;
+    for (let j = 1; j <= b.length; j += 1) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      const value = Math.min(previous[j] + 1, current[j - 1] + 1, previous[j - 1] + cost);
+      current.push(value);
+      if (value < rowMin) rowMin = value;
+    }
+    if (rowMin > limit) return limit + 1;
+    previous = current;
+  }
+  return previous[b.length];
+}
+
+/** Does one query word match one haystack word, forgiving case, plural and small typos? */
+function wordMatches(queryWord: string, targetWord: string): boolean {
+  const q = stemWord(queryWord);
+  const t = stemWord(targetWord);
+  if (q === t) return true;
+  if (q.length >= 3 && t.startsWith(q)) return true;
+  if (q.length >= 3 && q.startsWith(t) && t.length >= 3) return true;
+  if (q.length >= 4 && t.length >= 4) {
+    const allowed = q.length >= 7 ? 2 : 1;
+    if (editDistance(q, t, allowed) <= allowed) return true;
+  }
+  return false;
+}
+
 /**
  * What a term has to contain for the search box to show it. The term, the
  * tagline, the explanation, the example, or the subject name - so searching
  * "physics" finds every physics entry rather than nothing.
+ *
+ * Search is forgiving: accents, punctuation, capitals, plurals and one-letter
+ * typos do not stop a match. A two-word query needs both words somewhere in
+ * the entry, so "event horizn" still finds Event Horizon without matching
+ * every entry that mentions only "event".
  */
 export function matchesQuery(term: DictionaryTerm, query: string): boolean {
-  const needle = query.trim().toLowerCase();
+  const needle = foldText(query);
   if (!needle) return true;
-  return [term.term, term.tagline, term.explanation, term.example, term.subject].some(
-    (field) => field.toLowerCase().includes(needle)
-  );
+
+  const fields = [term.term, term.tagline, term.explanation, term.example, term.subject];
+  const haystack = fields.map(foldText).join(' ');
+  if (haystack.includes(needle)) return true;
+  if (haystack.replace(/ /g, '').includes(needle.replace(/ /g, ''))) return true;
+
+  const queryWords = needle
+    .split(' ')
+    .filter((word) => word && !QUERY_STOP_WORDS.has(word));
+  if (!queryWords.length) return true;
+  const hayWords = haystack.split(' ').filter(Boolean);
+  return queryWords.every((queryWord) => hayWords.some((target) => wordMatches(queryWord, target)));
 }
 
 export interface TermFilter {

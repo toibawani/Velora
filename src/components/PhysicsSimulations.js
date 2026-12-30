@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import PropTypes from 'prop-types';
+import '../styles/PhysicsSimulations.css';
 import { ArrowCounterClockwise as RotateCcw } from '@phosphor-icons/react/dist/csr/ArrowCounterClockwise';
 import { ArrowDown } from '@phosphor-icons/react/dist/csr/ArrowDown';
 import { Fire as Flame } from '@phosphor-icons/react/dist/csr/Fire';

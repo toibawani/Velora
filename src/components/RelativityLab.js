@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import '../styles/RelativityLab.css';
 import { Atom } from '@phosphor-icons/react/dist/csr/Atom';
 import { CircleDashed as CircleDot } from '@phosphor-icons/react/dist/csr/CircleDashed';
 import { FilmSlate as Clapperboard } from '@phosphor-icons/react/dist/csr/FilmSlate';

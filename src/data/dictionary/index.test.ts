@@ -144,6 +144,21 @@ describe('search', () => {
     expect(selectTerms({ query: 'zzzqqq-no-such-concept' })).toEqual([]);
   });
 
+  test('a small typo still finds the entry', () => {
+    const hits = selectTerms({ query: 'mometum' });
+    expect(hits.some((t) => t.term === 'Momentum')).toBe(true);
+  });
+
+  test('capitals, accents and punctuation are ignored', () => {
+    const hits = selectTerms({ query: 'GODEL incompleteness' });
+    expect(hits.some((t) => /Gödel/.test(t.term))).toBe(true);
+  });
+
+  test('plurals find the singular entry', () => {
+    const hits = selectTerms({ query: 'event horizons' });
+    expect(hits.some((t) => t.term === 'Event Horizon')).toBe(true);
+  });
+
   test('results come back alphabetical regardless of how the data is filed', () => {
     const terms = selectTerms();
     const sorted = [...terms].map((t) => t.term).sort((a, b) => a.localeCompare(b));

@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import '../styles/ShareAchievementModal.css';
 import { Check } from '@phosphor-icons/react/dist/csr/Check';
 import { Planet as Orbit } from '@phosphor-icons/react/dist/csr/Planet';
 import { copyText, COPY_OK } from '../utils/clipboard';
