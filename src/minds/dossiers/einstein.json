@@ -311,6 +311,40 @@
       "body": "Einstein was an absolute pacifist during WWI — he signed the Manifesto to the Europeans and helped found the Bund Neues Vaterland. The Nazi seizure of power and the war that followed changed his calculus: he concluded that armed resistance to tyranny was the lesser evil, helped draft the 1939 letter to Roosevelt, and spent his final decade arguing for world government and nuclear disarmament through the Emergency Committee of Atomic Scientists. His consistent principle was never peace at any price but the refusal to let violence win by default."
     }
   ],
+  "arguments": [
+    {
+      "title": "The photoelectric paper — light as quanta",
+      "body": "The March 1905 paper explains why photoemission depends on the frequency of light, not its intensity. Classical wave theory predicted that any frequency should eventually eject electrons if the light is bright enough; experiment showed a sharp threshold frequency below which nothing happens, no matter how intense the light. Einstein's solution: light arrives in discrete quanta of energy hν — a particle-like property that explains the threshold perfectly. The paper was considered 'heuristic' — Einstein himself did not yet believe light was really a particle — but it was the one paper the Nobel committee cited, because it was the most experimentally secure."
+    },
+    {
+      "title": "Brownian motion — atoms made visible",
+      "body": "The April/May 1905 paper shows that the jittering of pollen grains suspended in water is the visible footprint of molecular collisions. Einstein calculated the mean displacement of a particle over time and related it to Avogadro's number — turning atomism from a useful hypothesis into a demonstrated fact. The paper was the first to give a quantitative prediction that could be tested experimentally; Perrin's 1908 measurements confirmed it and finally convinced the last sceptics that atoms exist."
+    },
+    {
+      "title": "Special relativity — the constancy of light",
+      "body": "The June 1905 paper 'On the Electrodynamics of Moving Bodies' begins from two postulates: the laws of physics are the same for all inertial observers, and the speed of light in vacuum is the same for all of them. From these alone Einstein derives time dilation, length contraction, and the relativity of simultaneity — not as separate hypotheses but as necessary consequences. The paper is only nine pages long and contains no references; it is the most economical revolution in the history of physics."
+    },
+    {
+      "title": "E = mc² — the September paper",
+      "body": "The September 1905 paper 'Does the Inertia of a Body Depend Upon Its Energy Content?' shows that a body emitting energy loses mass — that mass is a measure of energy content. The famous equation is a corollary, not the point: the point is that energy and mass are the same thing seen from different perspectives. The paper explained the energy source of the stars — gravitational contraction and later fusion — and made the atomic nucleus an energy store of staggering density, a fact whose weaponized form Einstein would spend his last decades trying to prevent."
+    },
+    {
+      "title": "The field equations — gravity as geometry",
+      "body": "The 1915 papers culminating in 'The Foundation of the General Theory of Relativity' present gravity not as a force but as the curvature of spacetime produced by mass-energy. The field equations relate the geometry of spacetime to the distribution of matter — a set of ten coupled nonlinear differential equations that Einstein struggled with for years, publishing wrong versions before the correct ones. The theory explained Mercury's anomalous precession, predicted the bending of light (confirmed by Eddington's 1919 eclipse expedition), and became the foundation of modern cosmology."
+    },
+    {
+      "title": "Cosmology — the universe as a whole",
+      "body": "The 1917 paper 'Cosmological Considerations' applies general relativity to the entire universe, producing the first relativistic model of a finite, static cosmos. To keep the universe static Einstein added the cosmological constant — a term he later called his 'greatest blunder' when Hubble showed the universe is expanding. The paper is important not for its specific model but for establishing cosmology as a legitimate science: the universe itself is a physical system governed by the same laws as a falling apple."
+    },
+    {
+      "title": "EPR — the argument against completeness",
+      "body": "The 1935 paper with Podolsky and Rosen argues that quantum mechanics is incomplete: if two particles are entangled, measuring one instantly determines the state of the other, even at a distance — an 'spooky action at a distance' that seems to violate relativity. Either quantum mechanics is incomplete (missing 'elements of reality'), or locality fails. Bohr's reply defended completeness by redefining what counts as a phenomenon; the majority of physicists sided with Bohr. Einstein died believing EPR had shown the theory's limits, not its triumph."
+    },
+    {
+      "title": "The later essays — science, religion and society",
+      "body": "Einstein's later writings — 'What I Believe' (1930), 'Why I Became a Zionist' (1929), 'Why Socialism?' (1949), 'Science and Religion' (1940) — are not physics but the application of his method to human affairs: find the principle that explains the confusion, then follow it where it leads. The essays argue for a 'cosmic religious feeling' — awe at the rational harmony of the universe — and for the moral necessity of international cooperation, civil courage, and the refusal to let violence win by default. They are the clearest statement of his ethical and metaphysical position."
+    }
+  ],
   "method": "Thought experiments first, mathematics second. Einstein's working method was to find a contradiction between two descriptions of the same physical situation — an observer riding a light wave, a man in a falling elevator, clocks in relative motion — and demand a principle that removed it. The mathematics came after the picture was clear: special relativity began as a puzzle about simultaneity, general relativity as a puzzle about the equivalence of gravity and acceleration. He worked alone or in correspondence rather than in laboratories, distrusted experiment-driven induction, and judged theories by their inner simplicity and by whether they could be stated in a few postulates. He revised in public: the 1915 field equations went through published wrong versions before the correct ones, and he never defended a failed theory out of pride — the unified field programme was abandoned only when he died still working on it.",
   "relationships": [
     {

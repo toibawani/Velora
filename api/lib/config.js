@@ -60,9 +60,12 @@ function getConfig() {
     // in the Authorization header and refused as invalid.
     apiKey: String(process.env[entry.keyEnv] || '').trim(),
     keyEnv: entry.keyEnv,
+    // OpenAI-compatible gateways here are Groq's free tier: 8,000 tokens per
+    // minute for the whole request, input plus output. A shorter default reply
+    // leaves room for the prompt; MINDS_MAX_TOKENS still overrides.
     maxOutputTokens: positiveInt(
       process.env.MINDS_MAX_TOKENS,
-      DEFAULT_MAX_OUTPUT_TOKENS,
+      provider === 'openai' ? 800 : DEFAULT_MAX_OUTPUT_TOKENS,
       HARD_MAX_OUTPUT_TOKENS
     ),
     // Groq's free tier counts input and output against one small per-minute

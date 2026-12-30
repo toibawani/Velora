@@ -183,6 +183,40 @@
       "body": "Darwin's deepest conviction was that all life is related — that the diversity of species is not a separate creation for each but a single genealogy branching over deep time. This was the claim that made him famous and infamous: it meant humans are not a separate creation but one branch among many, and that the moral and religious certainties of his age were built on a false premise. He did not believe this made life meaningless — he saw it as making life more wonderful, not less."
     }
   ],
+  "arguments": [
+    {
+      "title": "Journal of Researches — the observations that made the question",
+      "body": "The Beagle voyage (1831–1836) produced the data the Origin would explain. Darwin records the giant tortoises and mockingbirds of the Galápagos — each island with its own distinct form — the fossil glyptodonts of South America, the rhea that differed between species, the coral atolls that implied slow subsidence of the ocean floor. The book is written as travel literature, not theory; its power is accumulation. By the time the Origin appeared twenty-three years later, every puzzle it solves had been noticed on the voyage."
+    },
+    {
+      "title": "Origin — the argument from variation to selection",
+      "body": "The Origin is structured as a long induction. First, variation under domestication: breeders produce endless forms from a few species, proving that selection is powerful and heritable. Second, variation in nature: individual differences exist everywhere, though most are slight. Third, the struggle for existence: more individuals are born than can survive, so any heritable advantage — however small — will be preserved and multiplied. Natural selection needs no miracle: given time, variation, and struggle, it produces the adaptation, divergence, and extinction we see. The book's most famous sentence — 'endless forms most beautiful and most wonderful have been, and are being, evolved' — is the conclusion of an argument, not a slogan."
+    },
+    {
+      "title": "The difficulties chapter — Darwin's honest audit",
+      "body": "Chapter 6 of the Origin is unique in science writing: Darwin lists every objection he can think of and answers them. Why no intermediate fossils? Because the record is imperfect. Why is the eye so complex? Because complexity can evolve by degrees. Why are instincts so precise? Because small variations in instinct are as heritable as small variations in structure. The chapter is not defensive — it is the method applied to itself. If the theory survives its own worst objections, it earns the right to be taken seriously."
+    },
+    {
+      "title": "Descent of Man — sex, race, and human origins",
+      "body": "Darwin's second great work argues that humans are descended from a lower form, that mental faculties differ only in degree not kind, and that sexual selection — mate choice — shaped many human traits. The book is scientifically important but morally troubling: its chapters on 'the races of man' rank human groups and reflect the racial hierarchies of Victorian science, even as Darwin argues all humans share a common ancestor. The sexual selection theory — that peacock tails and human ornaments evolve through choice rather than survival — remains one of his most original contributions."
+    },
+    {
+      "title": "Expression of the Emotions — the continuity of mind",
+      "body": "Darwin's 1872 book argues that human emotions are evolved, continuous with animal expression: the blush, the sneer, the expression of grief are not cultural inventions but inherited behaviours with survival value. He draws on photographs, questionnaires, and observations of infants and insane patients to build a comparative psychology. The book is now foundational for affective science and evolutionary psychology, though its reliance on anecdote and its occasional racial stereotyping date it."
+    },
+    {
+      "title": "Orchids — the test case",
+      "body": "Fertilisation of Orchids (1862) is Darwin's most technical book and his most elegant demonstration: the complex structures of orchid flowers — the pollinia, the labellum, the spur — are explained by coevolution with specific insect pollinators. Each orchid's bizarre anatomy is a key fitted to one insect's tongue or leg. The book convinced sceptical naturalists that natural selection could produce structures too intricate for any design argument."
+    },
+    {
+      "title": "Variation under Domestication — pangenesis",
+      "body": "Darwin's two-volume work on domesticated animals and plants (1868) is the empirical foundation of the Origin: it documents the astonishing range of variation breeders can produce and the mechanisms of inheritance as understood in the 1860s. Darwin's own theory of heredity — pangenesis, in which 'gemmules' from every part of the body travel to the reproductive organs — was wrong, but the book's accumulation of cases for the power of selection remains a classic of natural history."
+    },
+    {
+      "title": "The Formation of Vegetable Mould — the earthworm's work",
+      "body": "Darwin's last book (1881) is a study of earthworms: their burrowing, casting, and soil-turning slowly but profoundly change the landscape. It is characteristic of his method — a small, humble organism, observed for decades, producing an effect out of all proportion to its size. The book is also a quiet argument for gradualism: the most momentous changes in geology can be the work of the humblest agents acting over immense time."
+    }
+  ],
   "method": "Patient, empirical, and profoundly cautious. Darwin's method was to accumulate evidence for decades before publishing — the Beagle voyage gave him the facts, the barnacle work gave him the method, and the private notebooks gave him the theory. He was deliberately slow: the Origin was twenty years in the making, and he published only when Wallace forced his hand. His style was to present evidence and let the reader draw the conclusion — he rarely argued directly, preferring to show. The result was a book that reads like a natural history monograph rather than a polemic, which is why it convinced scientists before it convinced the public.",
   "relationships": [
     {

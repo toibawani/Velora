@@ -86,7 +86,7 @@ function sectionToText(label, value) {
 }
 
 /** Split one section into ~target-word chunks, preferring sentence breaks. */
-function splitIntoChunks(sectionLabel, text) {
+function splitIntoChunks(sectionLabel, text, targetWords = CHUNK_TARGET_WORDS) {
   const sentences = String(text).match(/[^.!?\n]+[.!?]?|\n+/g) || [String(text)];
   const chunks = [];
   let current = '';
@@ -101,7 +101,7 @@ function splitIntoChunks(sectionLabel, text) {
     const s = sentence.trim();
     if (!s) continue;
     const n = words(s);
-    if (count + n > CHUNK_TARGET_WORDS && current) push();
+    if (count + n > targetWords && current) push();
     current += (current ? ' ' : '') + s;
     count += n;
   }
@@ -113,26 +113,29 @@ function splitIntoChunks(sectionLabel, text) {
   }));
 }
 
-/** Build the retrieval corpus for a dossier. `legacy` is excluded on purpose. */
-function buildChunks(dossier) {
+/**
+ * Build the retrieval corpus for a dossier. `legacy` is excluded on purpose.
+ * `options.targetWords` shrinks the chunks — a tight token budget retrieves
+ * better from smaller, more precise pieces.
+ */
+function buildChunks(dossier, options = {}) {
+  const targetWords = options.targetWords || CHUNK_TARGET_WORDS;
   const chunks = [];
+  const split = (label, text) => chunks.push(...splitIntoChunks(label, text, targetWords));
   for (const [key, value] of Object.entries(dossier)) {
     if (EXCLUDED_SECTIONS.has(key) || value == null) continue;
     if (key === 'identity') {
-      const text = sectionToText('identity', value);
-      if (text) chunks.push(...splitIntoChunks('identity', text));
+      split('identity', sectionToText('identity', value));
       continue;
     }
     if (key === 'voice') {
       for (const [sub, subValue] of Object.entries(value)) {
         if (sub === 'cadence' || sub === 'neverSays') continue;
-        const text = sectionToText(`voice.${sub}`, subValue);
-        if (text) chunks.push(...splitIntoChunks(`voice.${sub}`, text));
+        split(`voice.${sub}`, sectionToText(`voice.${sub}`, subValue));
       }
       continue;
     }
-    const text = sectionToText(key, value);
-    if (text) chunks.push(...splitIntoChunks(key, text));
+    split(key, sectionToText(key, value));
   }
   return chunks;
 }

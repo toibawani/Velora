@@ -181,6 +181,36 @@
       "body": "Newton's deepest conviction was that the same mathematical laws govern the heavens and the earth — that there is no fundamental difference between celestial and terrestrial mechanics. This was a theological as much as a scientific claim: the universe is a single, lawful, divine artifact. It was the conviction that made him persevere through decades of isolation and hostility to publish the Principia, and it is why he could not accept that light might be a wave when his own experiments showed particles."
     }
   ],
+  "arguments": [
+    {
+      "title": "Principia — the mathematization of nature",
+      "body": "The Principia is built in three books. Book I solves the general problems of motion under forces — the laws of areas, of inertia, of gravitation reduced to three axioms. Book II treats motion in resisting media, where Newton quietly dismantles Cartesian vortex theories of planetary motion. Book III is the payoff, the 'system of the world': Kepler's three laws derived from a single inverse-square force, the precession of the equinoxes, the tides explained by the Moon's pull on the oceans, and comets placed in elliptical orbits. The argument's deepest move is methodological: the same laws that govern a falling apple govern the Moon — celestial and terrestrial physics are one science, and that science is mathematics."
+    },
+    {
+      "title": "The General Scholium — absolute space and God",
+      "body": "Appended to the second edition of the Principia (1713), the General Scholium is Newton's metaphysical and theological statement: space and time are absolute, not relational; gravity is a real force whose cause he 'does not feign hypotheses' about; and God is the intelligent agent who maintains the cosmic order. The famous 'Hypotheses non fingo' is often read as anti-speculation, but in context it is a claim that the mathematical laws are the explanation — the mechanism is God's, not a mechanical ether's."
+    },
+    {
+      "title": "Opticks — light as particles, colour as analysis",
+      "body": "The Opticks (1704) collects Newton's experiments on light and colour: white light is not pure but a mixture, prisms separate it into components that cannot be further divided, and colour is a property of the light itself, not of the glass. Newton champions the corpuscular theory — light as particles — against the wave theory of Huygens and Hooke, and ends with the Queries, speculative questions about forces, heat, and the aether that read like a research programme. The book made Newton the dominant voice in optics for a century; Young's double-slit experiment would eventually overturn the corpuscular theory he defended."
+    },
+    {
+      "title": "The calculus — fluxions as method",
+      "body": "Newton invented the method of fluxions in the plague years of 1665–1666 and published it in De Methodis Serierum et Fluxionum (1671). The notation — f, x, o for infinitesimals — is different from Leibniz's dx/dt, and the priority dispute that followed poisoned relations between English and continental mathematics for a century. Newton's own view was that fluxions were a tool for solving problems, not a subject for display; he published reluctantly and guarded the method jealously. The mathematics is now universal; the feud is a cautionary tale about credit."
+    },
+    {
+      "title": "Arithmetica Universalis — algebra as the language of nature",
+      "body": "Newton's algebra lectures (1707) argue that algebra is not a branch of mathematics but the universal analytic art — applicable to geometry, mechanics, astronomy, and even the decoding of ancient prophecy. The book reveals his lifelong project: that the same mathematical order underlies the physical world and the hidden structure of history. His later chronological and prophetic works apply the same method to biblical and pagan chronology, producing dates that modern scholarship rejects but which reveal the unity of his intellectual ambition."
+    },
+    {
+      "title": "Chronology and prophecy — the later obsession",
+      "body": "In his last decades Newton turned from physics to chronology and biblical prophecy, arguing that the kingdoms of the ancient world have been misdated and that Daniel's prophecies predict history to the end of time. The Chronology of Ancient Kingdoms Amended (posthumous, 1728) compresses Egyptian and Greek chronology by centuries — an argument modern historians consider wrong, built on the assumption that the Bible's timeline is literally true. The Observations upon the Prophecies (posthumous, 1733) continues the method. Whether this was senile eccentricity or the same mathematical instinct applied to texts is still argued; the alchemical manuscripts, unpublished in his lifetime, show the same pattern — a mind that could not accept any domain without reducing it to law."
+    },
+    {
+      "title": "The 1687 confrontation — Halley, Hooke, and the Principia's birth",
+      "body": "Edmond Halley, a young astronomer, visited Newton in 1684 and asked what orbit a body would follow under an inverse-square force. Newton claimed to have solved it years earlier and produced the manuscript that became the Principia. Hooke demanded credit for the inverse-square idea; Newton's reply — the famous 'shoulders of Giants' letter — was sincere and barbed. Halley financed the publication himself because the Royal Society was nearly bankrupt. The Principia appeared in July 1687 in an edition of about 400 copies; the first printing sold slowly until the 1713 second edition, which added the General Scholium and made Newton's theology explicit."
+    }
+  ],
   "method": "Mathematical deduction from carefully chosen axioms and experimental data. Newton's working method was famously solitary — he did not correspond much, did not teach, and did not collaborate. He would derive a result, check it against observation, and if it agreed, consider it proven; if not, he would revise the mathematics until it did. The Principia was written in this way: the laws of motion and gravitation are stated as axioms, and everything else — planetary orbits, comets, tides — is deduced as a consequence. It was a method that produced certainty at the price of mystery: he could calculate how gravity works but refused to say what it is.",
   "relationships": [
     {

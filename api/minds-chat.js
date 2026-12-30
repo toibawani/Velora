@@ -60,11 +60,16 @@ const RECENT_TURNS = 12;
  * Groq: about 4.25 characters per token for this prose).
  */
 const TIGHT_BUDGET = {
-  totalTokens: 7600,
-  promptChars: 25000,
-  summaryChars: 650,
-  historyChars: 1500,
-  charsPerToken: 4.25,
+  // Groq's free tier allows 8,000 tokens per minute for the whole request.
+  // The old ceiling (7,600) let a ~5,300-token prompt through, so a second
+  // message inside the same minute was always refused with 429 and the Mind
+  // looked "limited". The prompt is now built compact and capped near 15k
+  // chars (~3,500 tokens), leaving room for the reply and a second question.
+  totalTokens: 6000,
+  promptChars: 16000,
+  summaryChars: 450,
+  historyChars: 900,
+  charsPerToken: 4.2,
 };
 /** What one account may send in ten minutes. Per user first, per IP as backup. */
 const LIMIT = { userMax: 30, ipMax: 60, windowMs: 10 * 60 * 1000 };
@@ -311,14 +316,21 @@ async function main(req, res) {
   // pulled from the dossier are the ones that bear on what the reader read.
   const lessonQuery = lesson ? ` ${lesson.title} ${String(lesson.idea || '').slice(0, 1200)}` : '';
   const query = `${buildRetrievalQuery(message, recent)}${lessonQuery}`;
-  const chunks = bm25Search(buildChunks(dossier), query, {
-    topK: 4,
-    boosts: SECTION_BOOSTS,
-  });
+  const chunks = bm25Search(
+    buildChunks(dossier, tight ? { targetWords: 130 } : {}),
+    query,
+    {
+      // Extra candidates on a tight provider: the prompt ceiling trims the
+      // lowest-ranked ones, so retrieval can still find the section that fits.
+      topK: tight ? 8 : 4,
+      boosts: SECTION_BOOSTS,
+    }
+  );
   const system = buildSystemPrompt(mind, dossier, chunks, {
     query,
     summary: rollingSummary,
     lesson,
+    compact: tight,
     ...(tight ? { maxChars: TIGHT_BUDGET.promptChars } : {}),
   });
 
