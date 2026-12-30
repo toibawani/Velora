@@ -21,6 +21,8 @@ const AuthCallback = lazy(() => import('./pages/auth/AuthCallback'));
 const Home = lazy(() => import('./pages/Home'));
 const LearnIndex = lazy(() => import('./pages/LearnIndex'));
 const CoursesPage = lazy(() => import('./pages/CoursesPage'));
+const CourseOverviewPage = lazy(() => import('./pages/CourseOverviewPage'));
+const CourseLessonPage = lazy(() => import('./pages/CourseLessonPage'));
 const LearnField = lazy(() => import('./pages/LearnField'));
 const LearnDiscipline = lazy(() => import('./pages/LearnDiscipline'));
 const LessonPage = lazy(() => import('./pages/LessonPage'));
@@ -183,6 +185,8 @@ export default function App() {
 
                 <Route path="/learn" element={<LearnIndex />} />
                 <Route path="/courses" element={<CoursesPage />} />
+                <Route path="/courses/:courseId" element={<CourseOverviewPage />} />
+                <Route path="/courses/:courseId/:moduleId/:lessonId" element={<CourseLessonPage />} />
                 <Route path="/learn/dialogues" element={<Dialogues />} />
                 <Route path="/learn/dialogues/:figureId" element={<Dialogues />} />
                 <Route path="/minds" element={<MindsPage />} />

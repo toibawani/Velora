@@ -93,6 +93,20 @@ export const ROUTES = [
   { id: 'home', name: 'Home', path: '/home', destination: 'home' },
   { id: 'learn', name: 'Learn', path: '/learn', destination: 'learn' },
   { id: 'courses', name: 'Courses', path: '/courses', destination: 'courses' },
+  {
+    id: 'course-overview',
+    name: 'Course: overview',
+    path: '/courses/ai-ml',
+    pattern: '/courses/:courseId',
+    destination: 'courses',
+  },
+  {
+    id: 'course-lesson',
+    name: 'Course: lesson',
+    path: '/courses/ai-ml/m1/m1-l1',
+    pattern: '/courses/:courseId/:moduleId/:lessonId',
+    destination: 'courses',
+  },
   { id: 'learn-field', name: 'Learn: field', path: '/learn/science', pattern: '/learn/:fieldId', destination: 'learn' },
   { id: 'learn-discipline', name: 'Learn: discipline', path: '/learn/science/physics', pattern: '/learn/:fieldId/:disciplineId', destination: 'learn' },
   {

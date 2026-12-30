@@ -108,6 +108,7 @@ export const KEYS = {
   LANGUAGE_TUTOR: 'velora_language_tutor',
   LANGUAGE_MISTAKES: 'velora_language_mistakes',
   LANGUAGE_SYNTHETIC_AUDIO: 'velora_language_synthetic_audio',
+  COURSE_PROGRESS: 'velora_course_progress',
 };
 
 /**
@@ -194,6 +195,7 @@ const KEY_LABELS = {
   [KEYS.LANGUAGE_TUTOR]: 'Persian lesson progress',
   [KEYS.LANGUAGE_MISTAKES]: 'Persian mistakes',
   [KEYS.LANGUAGE_SYNTHETIC_AUDIO]: 'Persian synthetic audio (testing)',
+  [KEYS.COURSE_PROGRESS]: 'Course progress',
 };
 
 /**
