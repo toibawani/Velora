@@ -30,7 +30,7 @@ const PROVIDERS = {
   openai: {
     keyEnv: 'OPENAI_API_KEY',
     defaultBaseUrl: 'https://api.openai.com/v1',
-    defaultModel: 'claude-sonnet-5-5',
+    defaultModel: 'openai/gpt-oss-120b',
   },
 };
 
@@ -63,7 +63,7 @@ function getConfig() {
       DEFAULT_MAX_OUTPUT_TOKENS,
       HARD_MAX_OUTPUT_TOKENS
     ),
-    summaryTokens: positiveInt(process.env.MINDS_SUMMARY_TOKENS, 260, 500),
+    summaryTokens: positiveInt(process.env.MINDS_SUMMARY_TOKENS, 400, 500),
   };
 }
 

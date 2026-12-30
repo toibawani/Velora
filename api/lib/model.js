@@ -116,6 +116,24 @@ const RETRY_BASE_MS = 500;
 
 const RETRYABLE_STATUS = new Set([429, 529, 500, 502, 503, 504]);
 
+/**
+ * How long the provider asked us to wait, in whole seconds.
+ *
+ * Groq's 429 body says "Please try again in 7.5s" and also sends Retry-After.
+ * Reading both lets the browser show a real countdown instead of "wait a
+ * moment". Returns 0 when the provider gave no usable hint.
+ */
+function retrySeconds(header, body) {
+  const fromHeader = Number(header);
+  if (Number.isFinite(fromHeader) && fromHeader > 0) return Math.ceil(fromHeader);
+  const fromBody = /try again in ([0-9.]+)\s*s/i.exec(body || '');
+  if (fromBody) {
+    const n = Number(fromBody[1]);
+    if (Number.isFinite(n) && n > 0) return Math.ceil(n);
+  }
+  return 0;
+}
+
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** Full jitter: uniform between 0 and the exponential ceiling. */
@@ -186,10 +204,11 @@ async function streamChat({ system, messages, maxTokens, signal, onDelta }) {
       if (upstream.ok && upstream.body) break;
       const detail = await upstream.text().catch(() => '');
       console.error('[minds] upstream error', upstream.status, detail.slice(0, 400));
+      const retryAfter = retrySeconds(upstream.headers?.get?.('retry-after'), detail);
       const retryable = RETRYABLE_STATUS.has(upstream.status) && attempt < MAX_RETRIES;
       if (!retryable) {
         signal?.removeEventListener?.('abort', opened.forward);
-        return { ok: false, status: upstream.status };
+        return { ok: false, status: upstream.status, retryAfter };
       }
       const wait = backoff(attempt, upstream.headers?.get?.('retry-after'));
       signal?.removeEventListener?.('abort', opened.forward);

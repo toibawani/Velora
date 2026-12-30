@@ -51,6 +51,40 @@ const KEY_TO_TABLE = {
   [KEYS.GAME_RESULTS]: 'game_results',
 };
 
+/**
+ * Deterministic UUID from a stable natural key.
+ *
+ * The server tables use `id uuid primary key`, while local rows carry string
+ * ids such as `note-...`. Sending those strings made every push fail with
+ * "invalid input syntax for type uuid", so the badge stayed on "Not saved".
+ * Deriving the id from the row's own stable fields keeps the same row across
+ * pushes and pulls without a schema change or any crypto API.
+ */
+function cyrb128(str) {
+  let h1 = 1779033703;
+  let h2 = 3144134277;
+  let h3 = 1013904242;
+  let h4 = 2773480762;
+  for (let i = 0; i < str.length; i += 1) {
+    const k = str.charCodeAt(i);
+    h1 = h2 ^ Math.imul(h1 ^ k, 597399067);
+    h2 = h3 ^ Math.imul(h2 ^ k, 2869860233);
+    h3 = h4 ^ Math.imul(h3 ^ k, 951274213);
+    h4 = h1 ^ Math.imul(h4 ^ k, 2716044179);
+  }
+  h1 = Math.imul(h3 ^ (h1 >>> 18), 597399067);
+  h2 = Math.imul(h4 ^ (h2 >>> 22), 2869860233);
+  h3 = Math.imul(h1 ^ (h3 >>> 17), 951274213);
+  h4 = Math.imul(h2 ^ (h4 >>> 19), 2716044179);
+  return [(h1 ^ h2 ^ h3 ^ h4) >>> 0, (h2 ^ h1) >>> 0, (h3 ^ h1) >>> 0, (h4 ^ h1) >>> 0];
+}
+const hex8 = (n) => (n >>> 0).toString(16).padStart(8, '0');
+export const toStableUuid = (input) => {
+  const [a, b, c, d] = cyrb128(String(input));
+  const h = hex8(a) + hex8(b) + hex8(c) + hex8(d);
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-8${h.slice(17, 20)}-${h.slice(20, 32)}`;
+};
+
 const RETRY_MS = [2000, 5000, 15000, 60000];
 
 /**
@@ -136,7 +170,7 @@ const localGames = () => {
 const pushSnapshot = async (table, userId) => {
   if (table === 'topic_notes') {
     const rows = localNotes().map((note) => ({
-      id: String(note.id).slice(0, 200),
+      id: toStableUuid(`note:${note.topicId || 'general'}:${note.createdAt || note.id || ''}`),
       user_id: userId,
       topic_id: String(note.topicId || 'general').slice(0, 200),
       body: String(note.body || '').slice(0, 10000),
@@ -151,7 +185,7 @@ const pushSnapshot = async (table, userId) => {
 
   if (table === 'next_up') {
     const rows = localTasks().map((task) => ({
-      id: String(task.id).slice(0, 200),
+      id: toStableUuid(`task:${task.text || ''}:${task.createdAt || task.id || ''}`),
       user_id: userId,
       body: String(task.text || '').slice(0, 2000),
       topic_id: task.topicId ? String(task.topicId).slice(0, 200) : null,
@@ -169,7 +203,7 @@ const pushSnapshot = async (table, userId) => {
     Object.entries(localGames()).forEach(([gameId, record]) => {
       (record.rounds || []).forEach((round) => {
         rows.push({
-          id: `${gameId}:${round.at}`.slice(0, 200),
+          id: toStableUuid(`game:${gameId}:${round.at}`),
           user_id: userId,
           game_id: gameId.slice(0, 120),
           score: Math.max(0, Math.round(Number(round.score) || 0)),

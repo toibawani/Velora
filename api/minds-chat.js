@@ -98,7 +98,8 @@ const ERROR_TEXT = {
   quota_exhausted: 'You have used today\'s messages. The count resets at midnight UTC.',
   busy: 'The Mind is not answering right now. Try again in a moment.',
   duplicate: 'That message is already being answered.',
-  misconfigured: 'Minds is misconfigured on this deployment.',
+  misconfigured:
+    'Minds has no model key on this server. Set OPENAI_API_KEY (with MINDS_PROVIDER=openai) or ANTHROPIC_API_KEY, then restart it.',
   disabled: 'Minds chat is turned off on this deployment right now.',
   timeout: 'The sign-in service took too long to answer. Try again.',
   upstream: 'The Mind could not answer just now. Your message was not lost — try again.',
@@ -317,11 +318,21 @@ async function main(req, res) {
   if (result.ok) {
     send(res, { type: 'done' });
   } else if (result.status !== 499) {
-    send(res, {
-      type: 'error',
-      message: result.status === 429 ? ERROR_TEXT.busy : ERROR_TEXT.upstream,
-      code: result.status === 429 ? 'busy' : 'upstream',
-    });
+    if (result.status === 429) {
+      const seconds = Math.max(1, Math.ceil(Number(result.retryAfter) || 0));
+      send(res, {
+        type: 'error',
+        message: `The Mind is limited right now. Try again in ${seconds} second${seconds === 1 ? '' : 's'}.`,
+        code: 'rate_limited',
+        retryAfter: seconds,
+      });
+    } else {
+      send(res, {
+        type: 'error',
+        message: ERROR_TEXT.upstream,
+        code: 'upstream',
+      });
+    }
   }
   res.end();
 }
