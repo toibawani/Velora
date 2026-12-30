@@ -349,3 +349,70 @@ Two causes found and fixed in code, one needs the owner:
 1. Put the Groq key in `.env` as `OPENAI_API_KEY=...` and restart the dev
    server (`unset PORT; PORT=3000 npm run dev`).
 2. Run `supabase/migrations/20261230_006_grants.sql` in the Supabase SQL editor.
+
+## 2026-12-30 — second run: Minds live, game styling, dictionary search
+
+**Minds (live browser checks)**
+
+- Server ran on 3000 with the Groq key corrected in the shell: `.env` still has
+  a trailing space and one extra final character. `api/lib/config.js` trims
+  whitespace; the owner must delete that final character from `.env`.
+- Fixed: failed replies release the idempotency key, so Try again is accepted;
+  429 replies state the wait in seconds; provider token budget folds older
+  turns into the summary; a 413 says the chat is too long for the model.
+- Found in browser tests and fixed: a model stream with no text was treated as
+  success (blank bubble); it is now an upstream error and releases the turn.
+- Found in browser tests and fixed: a reply over 2,500 characters made every
+  later turn fail with "That message could not be read"; history items are cut
+  to 2,400 characters before sending.
+- Ten-turn real-browser runs: Einstein and Newton on the configured
+  `openai/gpt-oss-120b`; Plato on `qwen/qwen3.8-27b`; Virginia Woolf and Darwin
+  on `openai/gpt-oss-20b`. Every run gave 10 non-empty replies, no truncation
+  notes, and 10 messages after reload. Fresh-context sign-in showed 0 messages
+  because account tables still answer 403 / 42501 (see below).
+- The configured Groq model hit its 200,000 tokens-per-day limit after two
+  full runs; the other three used separate model quotas. On the 20b fallback,
+  Virginia Woolf turn 5 was only 3 characters: short-model quality, not a
+  crash, and not seen on the configured model.
+- `npm run test:api`: 52 pass. `MindChat.test.jsx`: 2 pass.
+
+**Simulations and games**
+
+- All 11 routes opened at 1280×900 and 390×844: quiz, scrabble, chain, duel,
+  relativity, brain, and the four physics sims. No blank page, no "not here",
+  no horizontal page overflow; main interactions responded; 22 screenshots in
+  `docs/screenshots/games/`.
+- Fixed: `PhysicsSimulations.css`, `RelativityLab.css`, `FlowStateGame.css`,
+  `PeerExplanations.css` and `ShareAchievementModal.css` were never imported.
+  All are imported now; Relativity Lab heading and presets fit a phone.
+- Game tests: 181 pass. Production build passes.
+
+**Dictionary**
+
+- Forgiving search: case, accents, punctuation, plurals, multiword AND and
+  1–2 letter typos. Dictionary tests: 24 pass.
+- Lesson glossary scan: 1,906 entries, 1,906 unique terms. No duplicate
+  dictionary terms found. 294 definitions mention their own term; spot checks
+  show normal example usage, not circular definitions.
+
+**Still open / broken**
+
+- Supabase table grants are still not active. A fresh test-user JWT receives
+  `403 / 42501` on profiles, topic_notes and mind_chats, so notes, chats and
+  progress are not saved to the account and the "Not saved to your account
+  yet" banner stays. The SQL in `supabase/migrations/20261230_006_grants.sql`
+  is correct; it must be run in project `ytybijzeocmjpwqktawf.supabase.co`.
+- 490 of 851 lessons flagged by `content:quality`; 359 empty topics. No
+  content batch was rewritten this run.
+- AI/ML course: syllabus has 15 modules and 64 lesson summaries, but no lesson
+  pages, code, exercises, quizzes or saved course progress yet.
+- Minds: 5 dossiers; new Minds (at least 3 per group, 25 more) not added.
+- Game play audit script needs a CI-fixture build; not a product bug.
+- `.env` Groq key still needs its final stray character removed by the owner.
+
+**Commits this run (all pushed to main)**
+
+- `e0573e7` Fix Minds retries, wait messages and the Groq token budget
+- `40e6a6f` Load missing game styles and make dictionary search forgiving
+- `69ab480` Reject empty Minds streams and log bad request fields
+- `6df4043` Cap Mind chat history items before sending
