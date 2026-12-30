@@ -219,7 +219,18 @@ async function main(req, res) {
     }
   }
   const parsed = requestSchema.safeParse(body);
-  if (!parsed.success) return jsonError(req, res, 400, 'bad_request');
+  if (!parsed.success) {
+    // Field paths and codes only, never the reader's text.
+    console.error(
+      '[minds] bad request',
+      JSON.stringify(parsed.error.issues.map((issue) => ({
+        path: issue.path.join('.'),
+        code: issue.code,
+        message: issue.message,
+      })))
+    );
+    return jsonError(req, res, 400, 'bad_request');
+  }
   const { slug, message, history, summary, lesson } = parsed.data;
 
   const idempotencyKey = String(req.headers['idempotency-key'] || '').trim();

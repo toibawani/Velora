@@ -233,6 +233,7 @@ async function streamChat({ system, messages, maxTokens, signal, onDelta }) {
   const reader = upstream.body.getReader();
   const decoder = new TextDecoder();
   let buffer = '';
+  let wroteText = false;
   try {
     for (;;) {
       const { done, value } = await reader.read();
@@ -258,9 +259,22 @@ async function streamChat({ system, messages, maxTokens, signal, onDelta }) {
           return { ok: false, status: 502 };
         }
         const text = deltaFromEvent(config.provider, event);
-        if (text) onDelta(text);
-        if (doneFromEvent(config.provider, event)) return { ok: true, status: 200 };
+        if (text) {
+          wroteText = true;
+          onDelta(text);
+        }
+        if (doneFromEvent(config.provider, event)) {
+          if (!wroteText) {
+            console.error('[minds] stream ended without text');
+            return { ok: false, status: 502 };
+          }
+          return { ok: true, status: 200 };
+        }
       }
+    }
+    if (!wroteText) {
+      console.error('[minds] stream ended without text');
+      return { ok: false, status: 502 };
     }
     return { ok: true, status: 200 };
   } catch (error) {
