@@ -624,7 +624,9 @@ function MindChat({ mind, onBack }) {
 
       const history = messages
         .filter((m) => !m.pending && m.content && !m.error)
-        .map((m) => ({ role: m.role, content: m.content }));
+        // A long reply can be longer than the server accepts per history item,
+        // and one oversized item made every later turn fail as unreadable.
+        .map((m) => ({ role: m.role, content: String(m.content).slice(0, 2400) }));
 
       const userMsg = { role: 'user', content, ts: Date.now() };
       const assistantMsg = { role: 'assistant', content: '', pending: true, ts: Date.now() };
