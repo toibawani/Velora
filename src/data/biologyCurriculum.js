@@ -31,6 +31,10 @@ import { BIOLOGY_CELL_STRUCTURE } from './lessonCellStructure';
 import { BIOLOGY_ORGANELLES } from './lessonOrganelles';
 import { BIOLOGY_CELL_DIVISION } from './lessonCellDivision';
 import { BIOLOGY_CELL_SIGNALING } from './lessonCellSignaling';
+import { BIOLOGY_DNA } from './lessonDNA';
+import { BIOLOGY_RNA } from './lessonRNA';
+import { BIOLOGY_GENE_EXPRESSION } from './lessonGeneExpression';
+import { BIOLOGY_PROTEIN_SYNTHESIS } from './lessonProteinSynthesis';
 /**
  * Biology curriculum for VELORA.
  *
@@ -355,3 +359,7 @@ BIOLOGY_CURRICULUM.modules.push(BIOLOGY_CELL_STRUCTURE);
 BIOLOGY_CURRICULUM.modules.push(BIOLOGY_ORGANELLES);
 BIOLOGY_CURRICULUM.modules.push(BIOLOGY_CELL_DIVISION);
 BIOLOGY_CURRICULUM.modules.push(BIOLOGY_CELL_SIGNALING);
+BIOLOGY_CURRICULUM.modules.push(BIOLOGY_DNA);
+BIOLOGY_CURRICULUM.modules.push(BIOLOGY_RNA);
+BIOLOGY_CURRICULUM.modules.push(BIOLOGY_GENE_EXPRESSION);
+BIOLOGY_CURRICULUM.modules.push(BIOLOGY_PROTEIN_SYNTHESIS);
