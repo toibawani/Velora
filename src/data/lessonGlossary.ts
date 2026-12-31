@@ -8693,6 +8693,266 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The time that has passed since death. In forensic work it is usually estimated as a minimum, because the evidence can only prove the body has been dead at least that long.',
   },
+  {
+    term: 'artificial intelligence',
+    definition:
+      'The broad field of building machines that perform tasks associated with human intelligence. Machine learning is the current dominant approach inside it.',
+  },
+  {
+    term: 'model',
+    definition:
+      'In machine learning, a model is the artifact produced by training: a set of parameters, plus the code that turns an input into a prediction using them.',
+  },
+  {
+    term: 'feature',
+    definition:
+      'One measurable property of an input that a model can use, such as square metres or word count. Choosing good features was the core craft of machine learning before deep learning learned its own.',
+  },
+  {
+    term: 'label',
+    definition:
+      'The correct answer attached to a training example: "spam" for an email, a price for a house sale. Supervised learning is learning the mapping from inputs to labels.',
+  },
+  {
+    term: 'classification',
+    definition:
+      'A task where the model assigns each input to one of a fixed set of categories, such as disease present or absent on a scan.',
+  },
+  {
+    term: 'regression',
+    definition:
+      'A task where the model predicts a continuous number, such as next quarter\'s revenue or a house price, ratherthan a category.',
+  },
+  {
+    term: 'f1 score',
+    definition:
+      'A single number summarising classification performance as the harmonic mean of precision (of the cases called positive, how many were) and recall (of all actual positives, how many were found). It punishes a model that ignores a rare but important class.',
+  },
+  {
+    term: 'unsupervised learning',
+    definition:
+      'Learning from data with no labels attached. The system finds structure on its own, such as clusters of similar items, and is evaluated by whether the structure is useful rather than by an answer key.',
+  },
+  {
+    term: 'loss function',
+    definition:
+      'The formula that turns "how wrong was this prediction" into a single number. Training is the process of adjusting the model to make this number smaller.',
+  },
+  {
+    term: 'epoch',
+    definition:
+      'One full pass of the training algorithm over the entire training dataset. Models typically train for tens or hundreds of epochs.',
+  },
+  {
+    term: 'gpu',
+    definition:
+      'Graphics processing unit, a chip built for massively parallel arithmetic. Machine learning training is dominated by the same matrix operations that render graphics, which is why GPUs became the engine of the field.',
+  },
+  {
+    term: 'validation',
+    definition:
+      'A held-out slice of the data used during training to check progress and tune settings, kept separate from the final test set so it is not contaminated by repeated peeking.',
+  },
+  {
+    term: 'test set',
+    definition:
+      'Data the model never sees during training or tuning, used exactly once at the end to estimate real-world performance honestly.',
+  },
+  {
+    term: 'training data',
+    definition:
+      'The examples a model learns from. Its coverage and biases bound everything the model can ever learn: a model cannot know what its data never showed it.',
+  },
+  {
+    term: 'concept drift',
+    definition:
+      'The slow change in what a label means or how the world behaves after a model is deployed, such as fraud patterns shifting or "cancelled" acquiring a new slang meaning. It is why deployed models need retraining.',
+  },
+  {
+    term: 'confidence score',
+    definition:
+      'A model\'s own estimate of how likely a prediction is to be right. Confidence scores are often miscalibrated: a model can be sure and wrong, so they are useful for ranking but not for proof.',
+  },
+  {
+    term: 'convolutional neural network',
+    definition:
+      'A neural network architecture built around small filters that slide across an image, letting the same pattern detector work anywhere in the frame. It drove the deep learning breakthrough on image tasks.',
+  },
+  {
+    term: 'imagenet',
+    definition:
+      'A dataset of over 14 million labelled images across 20,000 categories, built by Princeton researchers. The annual ImageNet challenge was the scoreboard on which deep learning announced itself in 2012.',
+  },
+  {
+    term: 'scaling laws',
+    definition:
+      'Empirical regularities showing that model performance improves predictably as parameters, data and compute grow by fixed ratios. They are the closest thing the field has to a law of nature, and the reason labs race to train bigger models.',
+  },
+  {
+    term: 'supervised learning',
+    definition:
+      'Learning from examples that each carry the correct answer, so the model learns a mapping from inputs to outputs. It is the most common form of machine learning because labels are easy to collect at scale.',
+  },
+  {
+    term: 'baseline',
+    definition:
+      'The simplest reasonable model or method a new approach must beat to prove it is worth its complexity, such as always predicting the majority class or a linear model before a neural network.',
+  },
+  {
+    term: 'evaluation',
+    definition:
+      'The practice of measuring model performance on held-out data with metrics chosen before training starts. Skipping it is how teams ship models that ace the demo and fail in production.',
+  },
+  {
+    term: 'token',
+    definition:
+      'The unit of text a language model reads: roughly a word fragment. "Unbelievable" might split into "un", "believ" and "able". Models process sequences of tokens, not characters or words.',
+  },
+  {
+    term: 'embedding',
+    definition:
+      'A vector of numbers representing a word, token or item in a space where similar things sit close together. Embeddings let a model do arithmetic on meaning.',
+  },
+  {
+    term: 'inference',
+    definition:
+      'Running a trained model to produce predictions on new inputs, as opposed to training it. Inference is what users actually pay for, and it is usually where the money and the latency go.',
+  },
+  {
+    term: 'prompt',
+    definition:
+      'The instruction or context given to a language model at inference time. Because the model has no memory between calls, the prompt is the entire briefing it gets.',
+  },
+  {
+    term: 'corpus',
+    definition:
+      'A large structured collection of texts used for training or analysis, such as books, web pages or transcripts. The corpus defines what a language model has "read".',
+  },
+  {
+    term: 'ambiguity',
+    definition:
+      'The property of a sentence or word having more than one valid reading, such as "bank" meaning a river edge or a money institution. Resolving ambiguity is a core problem in language understanding.',
+  },
+  {
+    term: 'semantics',
+      definition:
+      'The study of meaning: what words, sentences and texts actually refer to and imply, as opposed to syntax, which is about structure.',
+  },
+  {
+    term: 'translation',
+    definition:
+      'Rendering meaning from one language into another. Machine translation is the flagship NLP task and the one where [[transformer|Transformers]] first proved themselves.',
+  },
+  {
+    term: 'bleu',
+    definition:
+      'Bilingual Evaluation Understudy, a metric that scores machine translation by comparing its output to reference translations using overlapping word sequences. Higher is better, though it measures similarity to references rather than true adequacy.',
+  },
+  {
+    term: 'data drift',
+    definition:
+      'The change in the distribution of inputs a deployed model receives compared with its training data, such as a sudden shift in what customers ask about. It degrades performance silently until monitored.',
+  },
+  {
+    term: 'deployment',
+    definition:
+      'The process of putting a trained model into production where real users or systems can call it, with all the engineering that implies: serving infrastructure, monitoring and rollback plans.',
+  },
+  {
+    term: 'monitoring',
+    definition:
+      'Watching a deployed model\'s predictions, latency and input distributions in production so drift and failures are caught early rather than discovered by users.',
+  },
+  {
+    term: 'reproducibility',
+    definition:
+      'The ability to recreate a model\'s results from the same data, code and settings. In machine learning it requires versioning data, code and hyperparameters together, not just the model file.',
+  },
+  {
+    term: 'pipeline',
+    definition:
+      'An automated chain that takes raw data through cleaning, feature construction, training, evaluation and deployment. Pipelines are how machine learning stops being notebook scripts and becomes a system.',
+  },
+  {
+    term: 'kubernetes',
+    definition:
+      'An open-source system for running and scaling containerised applications across a cluster of machines. It is the default orchestration layer for production ML serving.',
+  },
+  {
+    term: 'docker',
+    definition:
+      'A tool that packages an application and its dependencies into a container that runs identically on any machine. Containers are how models move from a researcher\'s laptop to production without "works on my machine" failures.',
+  },
+  {
+    term: 'api',
+    definition:
+      'Application programming interface: the defined way one piece of software asks another for a service. Most deployed models are exposed as an API endpoint that takes input and returns a prediction.',
+  },
+  {
+    term: 'fairness',
+    definition:
+      'In algorithmic contexts, the requirement that a system\'s error rates and outcomes not systematically disadvantage a protected group, such as a facial recognition system failing more often on darker skin.',
+  },
+  {
+    term: 'transparency',
+    definition:
+      'The requirement that the operation of an algorithmic system be understandable to those affected by it, ranging from publishing the training data to explaining an individual decision.',
+  },
+  {
+    term: 'accountability',
+    definition:
+      'The requirement that a named person or organisation can be held responsible for an algorithmic system\'s harms, including having the power and the duty to fix them.',
+  },
+  {
+    term: 'algorithmic bias',
+    definition:
+      'Systematic and repeatable errors in an algorithm that create unfair outcomes, usually inherited from biased training data, biased labels or biased design choices.',
+  },
+  {
+    term: 'technical debt',
+    definition:
+      'Borrowed from software engineering: the future cost of shortcuts taken now. In ML systems the debt is often invisible, accumulating in entangled pipelines and undeclared dependencies on data that keeps changing.',
+  },
+  {
+    term: 'automation',
+    definition:
+      'Replacing manual steps with machines. In MLOps it means automated retraining, testing and deployment, so that a model does not depend on a person remembering to update it.',
+  },
+  {
+    term: 'distributional hypothesis',
+    definition:
+      'The idea that words appearing in similar contexts tend to have similar meanings. It is the foundation of modern word embeddings: meaning is inferred from usage, not defined by rules.',
+  },
+  {
+    term: 'word2vec',
+    definition:
+      'A 2013 algorithm by Mikolov and colleagues that learns word embeddings by predicting neighbouring words. It showed that simple neural networks could learn rich semantic relationships from raw text.',
+  },
+  {
+    term: 'recurrent neural network',
+    definition:
+      'A neural network that processes sequences one element at a time, carrying a hidden state forward. It dominated sequence modelling before Transformers replaced it, but struggled with long-range dependencies.',
+  },
+  {
+    term: 'named entity recognition',
+    definition:
+      'The task of identifying and classifying named entities in text, such as people, organisations, locations and dates. It is a core information extraction task in NLP.',
+  },
+  {
+    term: 'hallucination',
+    definition:
+      'When a language model generates confident, fluent text that is false or unsupported by its training data. It is the field\'s most serious unsolved problem because the model has no mechanism to distinguish knowledge from plausible generation.',
+  },
+  {
+    term: 'accuracy',
+    definition:
+      'The proportion of predictions a model gets right. It is the simplest evaluation metric but can be misleading when classes are imbalanced: a model that always predicts the majority class can have high accuracy and be useless.',
+  },
+  {
+    term: 'scalability',
+    definition:
+      'The ability of a system to handle more load by adding resources, rather than breaking or slowing down. A model that serves ten users and one that serves ten million are different engineering problems.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
