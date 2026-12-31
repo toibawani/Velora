@@ -206,3 +206,30 @@ test('no module outside storage.js spells a velora key itself', () => {
 
   expect(offenders).toEqual([]);
 });
+
+test('every registered key and runtime family resolves to a Zod schema', () => {
+  // eslint-disable-next-line global-require
+  const { schemaForStoredKey } = require('./storage');
+  Object.values(KEYS).forEach((key) => {
+    expect(schemaForStoredKey(key)).toBeTruthy();
+  });
+  [
+    `${KEYS.PREFERENCE_PREFIX}sort`,
+    `${KEYS.EXPLANATION_BOARD_PREFIX}momentum`,
+    `${KEYS.MIND_CHAT_PREFIX}einstein`,
+    `${KEYS.MIND_SUMMARY_PREFIX}einstein`,
+    `${KEYS.DIALOGUE_PREFIX}socrates`,
+  ].forEach((key) => expect(schemaForStoredKey(key)).toBeTruthy());
+});
+
+test('a payload with the wrong shape reads as the fallback and stays on disk', () => {
+  window.localStorage.setItem(KEYS.EVENTS, JSON.stringify({ v: 1, data: { wrong: 'shape' } }));
+  expect(readValue(KEYS.EVENTS, [])).toEqual([]);
+  // The raw value was not deleted, so a recovery path still has it.
+  expect(window.localStorage.getItem(KEYS.EVENTS)).toContain('wrong');
+});
+
+test('a corrupted local profile is rejected rather than rendered', () => {
+  window.localStorage.setItem(KEYS.LOCAL_PROFILE, JSON.stringify({ v: 1, data: { name: 42 } }));
+  expect(readValue(KEYS.LOCAL_PROFILE, null)).toBeNull();
+});
