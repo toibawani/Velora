@@ -22,6 +22,8 @@ import { HUMAN_DIGESTIVE_SYSTEM } from './lessonDigestiveSystem';
 import { HUMAN_ENDOCRINE_SYSTEM } from './lessonEndocrineSystem';
 import { BIOLOGY_ECOSYSTEMS } from './lessonEcosystems';
 import { BIOLOGY_FOOD_CHAINS } from './lessonFoodChains';
+import { BIOLOGY_BIODIVERSITY } from './lessonBiodiversity';
+import { BIOLOGY_CONSERVATION } from './lessonConservation';
 /**
  * Biology curriculum for VELORA.
  *
@@ -337,3 +339,5 @@ BIOLOGY_CURRICULUM.modules.push(HUMAN_DIGESTIVE_SYSTEM);
 BIOLOGY_CURRICULUM.modules.push(HUMAN_ENDOCRINE_SYSTEM);
 BIOLOGY_CURRICULUM.modules.push(BIOLOGY_ECOSYSTEMS);
 BIOLOGY_CURRICULUM.modules.push(BIOLOGY_FOOD_CHAINS);
+BIOLOGY_CURRICULUM.modules.push(BIOLOGY_BIODIVERSITY);
+BIOLOGY_CURRICULUM.modules.push(BIOLOGY_CONSERVATION);

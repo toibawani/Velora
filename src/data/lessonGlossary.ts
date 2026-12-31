@@ -1103,6 +1103,16 @@ const TERMS: LessonGlossaryEntry[] = [
       'The network of glands that release [[hormone|hormones]] into the blood to coordinate metabolism, growth, reproduction and stress responses throughout the body.',
   },
   {
+    term: 'biodiversity',
+    definition:
+      'The variety of life at three levels: genetic diversity within species, species diversity within communities, and ecosystem diversity across landscapes. It underpins ecosystem services and resilience.',
+  },
+  {
+    term: 'biosphere',
+    definition:
+      'The thin shell of Earth where life exists — from the deepest ocean trenches to the highest atmosphere. It is the largest [[ecosystem]], encompassing all others.',
+  },
+  {
     term: 'free indirect discourse',
     definition:
       'A narrative mode in which a character\'s thoughts are reported in the character\'s own idiom, without quotation marks, so narrator and character blur.',
