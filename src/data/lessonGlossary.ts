@@ -1113,6 +1113,11 @@ const TERMS: LessonGlossaryEntry[] = [
       'The thin shell of Earth where life exists — from the deepest ocean trenches to the highest atmosphere. It is the largest [[ecosystem]], encompassing all others.',
   },
   {
+    term: 'immune system',
+    definition:
+      'The network of cells, tissues and organs that defends the body against pathogens — innate barriers plus adaptive antibodies and T cells, with memory of past infections.',
+  },
+  {
     term: 'free indirect discourse',
     definition:
       'A narrative mode in which a character\'s thoughts are reported in the character\'s own idiom, without quotation marks, so narrator and character blur.',
