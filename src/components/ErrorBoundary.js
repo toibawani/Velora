@@ -11,7 +11,7 @@ import { isChunkError, recoverFromChunkError } from '../utils/chunkRecovery';
 class ErrorBoundary extends React.Component {
   constructor(props) {
     super(props);
-    this.state = { hasError: false, error: null, errorInfo: null };
+    this.state = { hasError: false, error: null, errorInfo: null, remountKey: 0 };
   }
 
   static getDerivedStateFromError(error) {
@@ -36,6 +36,16 @@ class ErrorBoundary extends React.Component {
     window.location.reload();
   };
 
+  /** Clear the error and remount the children, without reloading the page. */
+  handleRetry = () => {
+    this.setState((current) => ({
+      hasError: false,
+      error: null,
+      errorInfo: null,
+      remountKey: current.remountKey + 1,
+    }));
+  };
+
   render() {
     if (this.state.hasError) {
       return (
@@ -47,20 +57,18 @@ class ErrorBoundary extends React.Component {
               VELORA encountered an unexpected error. This might be a temporary issue.
             </p>
 
-            {this.state.error && (
-              <details className="error-details">
-                <summary>Error details</summary>
-                <pre className="error-stack">
-                  {this.state.error.toString()}
-                  {this.state.errorInfo && this.state.errorInfo.componentStack}
-                </pre>
-              </details>
-            )}
-
+            {/* Error details stay in the console and on-device storage. The
+                screen never shows a stack trace or a raw provider message. */}
             <div className="error-actions">
               <button
-                onClick={this.handleReset}
+                onClick={this.handleRetry}
                 className="error-button primary"
+              >
+                Try again
+              </button>
+              <button
+                onClick={this.handleReset}
+                className="error-button secondary"
               >
                 Refresh without clearing data
               </button>
@@ -76,7 +84,7 @@ class ErrorBoundary extends React.Component {
       );
     }
 
-    return this.props.children;
+    return <React.Fragment key={this.state.remountKey}>{this.props.children}</React.Fragment>;
   }
 }
 

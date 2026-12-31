@@ -1,5 +1,5 @@
 import React, { lazy, Suspense } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import ErrorBoundary from './components/ErrorBoundary';
 import AppShell from './components/AppShell';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -55,6 +55,18 @@ const TermsPage = lazy(() => import('./pages/Legal').then((module) => ({ default
 const PrivacyPage = lazy(() => import('./pages/Legal').then((module) => ({ default: module.PrivacyPage })));
 const RoadmapPage = lazy(() => import('./pages/Legal').then((module) => ({ default: module.RoadmapPage })));
 const NotFound = lazy(() => import('./pages/NotFound'));
+
+/**
+ * One error boundary per feature. Navigating to another page remounts the
+ * boundary, so a broken module never blocks the rest of the app.
+ */
+function FeatureBoundary({ children }) {
+  const location = useLocation();
+  return <ErrorBoundary key={location.pathname}>{children}</ErrorBoundary>;
+}
+
+/** Wrap a page element in its own boundary. */
+const guarded = (element) => <FeatureBoundary>{element}</FeatureBoundary>;
 
 /** The lesson URL moved so the player can sit outside the shell. */
 function OldLessonRedirect() {
@@ -161,18 +173,18 @@ export default function App() {
           <BrowserRouter basename={BASENAME}>
           <Suspense fallback={<Loading />}>
             <Routes>
-              <Route path="/" element={<Landing />} />
-              <Route path="/login" element={<LogIn />} />
-              <Route path="/signup" element={<SignUp />} />
-              <Route path="/forgot-password" element={<ForgotPassword />} />
-              <Route path="/reset-password" element={<ResetPassword />} />
-              <Route path="/verify-email" element={<VerifyEmail />} />
-              <Route path="/auth/callback" element={<AuthCallback />} />
+              <Route path="/" element={guarded(<Landing />)} />
+              <Route path="/login" element={guarded(<LogIn />)} />
+              <Route path="/signup" element={guarded(<SignUp />)} />
+              <Route path="/forgot-password" element={guarded(<ForgotPassword />)} />
+              <Route path="/reset-password" element={guarded(<ResetPassword />)} />
+              <Route path="/verify-email" element={guarded(<VerifyEmail />)} />
+              <Route path="/auth/callback" element={guarded(<AuthCallback />)} />
               {process.env.NODE_ENV === 'development' && (
                 <Route path="/dev/reset" element={<DevResetPage />} />
               )}
-              <Route path="/privacy" element={<PrivacyPage />} />
-              <Route path="/terms" element={<TermsPage />} />
+              <Route path="/privacy" element={guarded(<PrivacyPage />)} />
+              <Route path="/terms" element={guarded(<TermsPage />)} />
 
               <Route
                 element={
@@ -181,45 +193,47 @@ export default function App() {
                   </ProtectedRoute>
                 }
               >
-                <Route path="/home" element={<Home />} />
+                {/* Each feature has its own boundary: a crash in one cannot
+                    blank the shell or any other feature. */}
+                <Route path="/home" element={guarded(<Home />)} />
 
-                <Route path="/learn" element={<LearnIndex />} />
-                <Route path="/courses" element={<CoursesPage />} />
-                <Route path="/courses/:courseId" element={<CourseOverviewPage />} />
-                <Route path="/courses/:courseId/:moduleId/:lessonId" element={<CourseLessonPage />} />
-                <Route path="/learn/dialogues" element={<Dialogues />} />
-                <Route path="/learn/dialogues/:figureId" element={<Dialogues />} />
-                <Route path="/minds" element={<MindsPage />} />
-                <Route path="/minds/:slug" element={<MindsPage />} />
+                <Route path="/learn" element={guarded(<LearnIndex />)} />
+                <Route path="/courses" element={guarded(<CoursesPage />)} />
+                <Route path="/courses/:courseId" element={guarded(<CourseOverviewPage />)} />
+                <Route path="/courses/:courseId/:moduleId/:lessonId" element={guarded(<CourseLessonPage />)} />
+                <Route path="/learn/dialogues" element={guarded(<Dialogues />)} />
+                <Route path="/learn/dialogues/:figureId" element={guarded(<Dialogues />)} />
+                <Route path="/minds" element={guarded(<MindsPage />)} />
+                <Route path="/minds/:slug" element={guarded(<MindsPage />)} />
 
-                {languagesEnabled && <Route path="/languages" element={<LanguagesPage />} />}
-                {languagesEnabled && <Route path="/languages/:langId" element={<LanguageHome />} />}
-                {languagesEnabled && <Route path="/languages/:langId/lesson/:lessonId" element={<OldLessonRedirect />} />}
-                {languagesEnabled && <Route path="/languages/:langId/words" element={<LanguageWords />} />}
-                {languagesEnabled && <Route path="/languages/:langId/revision" element={<LanguageRevision />} />}
-                {languagesEnabled && <Route path="/languages/:langId/dictionary" element={<LanguageDictionary />} />}
-                {languagesEnabled && <Route path="/languages/:langId/partner" element={<LanguagePartner />} />}
-                {languagesEnabled && <Route path="/languages/:langId/alphabet" element={<LanguageAlphabet />} />}
-                <Route path="/learn/:fieldId" element={<LearnField />} />
-                <Route path="/learn/:fieldId/:disciplineId" element={<LearnDiscipline />} />
-                <Route path="/learn/:fieldId/:disciplineId/:topicSlug" element={<LessonPage />} />
-                <Route path="/deep/:readId" element={<DeepReadPage />} />
+                {languagesEnabled && <Route path="/languages" element={guarded(<LanguagesPage />)} />}
+                {languagesEnabled && <Route path="/languages/:langId" element={guarded(<LanguageHome />)} />}
+                {languagesEnabled && <Route path="/languages/:langId/lesson/:lessonId" element={guarded(<OldLessonRedirect />)} />}
+                {languagesEnabled && <Route path="/languages/:langId/words" element={guarded(<LanguageWords />)} />}
+                {languagesEnabled && <Route path="/languages/:langId/revision" element={guarded(<LanguageRevision />)} />}
+                {languagesEnabled && <Route path="/languages/:langId/dictionary" element={guarded(<LanguageDictionary />)} />}
+                {languagesEnabled && <Route path="/languages/:langId/partner" element={guarded(<LanguagePartner />)} />}
+                {languagesEnabled && <Route path="/languages/:langId/alphabet" element={guarded(<LanguageAlphabet />)} />}
+                <Route path="/learn/:fieldId" element={guarded(<LearnField />)} />
+                <Route path="/learn/:fieldId/:disciplineId" element={guarded(<LearnDiscipline />)} />
+                <Route path="/learn/:fieldId/:disciplineId/:topicSlug" element={guarded(<LessonPage />)} />
+                <Route path="/deep/:readId" element={guarded(<DeepReadPage />)} />
 
-                <Route path="/dictionary" element={<DictionaryList />} />
-                <Route path="/dictionary/:termId" element={<DictionaryEntry />} />
+                <Route path="/dictionary" element={guarded(<DictionaryList />)} />
+                <Route path="/dictionary/:termId" element={guarded(<DictionaryEntry />)} />
 
-                <Route path="/practice" element={<Practice />} />
-                <Route path="/practice/games/:gameId" element={<GamePage />} />
+                <Route path="/practice" element={guarded(<Practice />)} />
+                <Route path="/practice/games/:gameId" element={guarded(<GamePage />)} />
 
-                <Route path="/me" element={<Me />} />
-                <Route path="/me/progress" element={<Progress />} />
-                <Route path="/me/notes" element={<Notes />} />
-                <Route path="/me/next-up" element={<NextUp />} />
-                <Route path="/me/shelf" element={<Shelf />} />
-                <Route path="/me/settings" element={<Settings />} />
-                <Route path="/me/account" element={<Account />} />
-                <Route path="/me/about" element={<About />} />
-                <Route path="/me/about/roadmap" element={<RoadmapPage />} />
+                <Route path="/me" element={guarded(<Me />)} />
+                <Route path="/me/progress" element={guarded(<Progress />)} />
+                <Route path="/me/notes" element={guarded(<Notes />)} />
+                <Route path="/me/next-up" element={guarded(<NextUp />)} />
+                <Route path="/me/shelf" element={guarded(<Shelf />)} />
+                <Route path="/me/settings" element={guarded(<Settings />)} />
+                <Route path="/me/account" element={guarded(<Account />)} />
+                <Route path="/me/about" element={guarded(<About />)} />
+                <Route path="/me/about/roadmap" element={guarded(<RoadmapPage />)} />
               </Route>
 
               {/* Focus mode: no shell, no bottom nav. A lesson is the whole
@@ -229,7 +243,9 @@ export default function App() {
                   path="/languages/:langId/lessons/:lessonId"
                   element={
                     <ProtectedRoute>
-                      <LanguageLesson />
+                      <FeatureBoundary>
+                        <LanguageLesson />
+                      </FeatureBoundary>
                     </ProtectedRoute>
                   }
                 />
@@ -239,7 +255,9 @@ export default function App() {
                   path="/languages/:langId/warm-up"
                   element={
                     <ProtectedRoute>
-                      <LanguageWarmup />
+                      <FeatureBoundary>
+                        <LanguageWarmup />
+                      </FeatureBoundary>
                     </ProtectedRoute>
                   }
                 />
@@ -249,13 +267,15 @@ export default function App() {
                   path="/languages/:langId/studio"
                   element={
                     <ProtectedRoute>
-                      <LanguageStudio />
+                      <FeatureBoundary>
+                        <LanguageStudio />
+                      </FeatureBoundary>
                     </ProtectedRoute>
                   }
                 />
               )}
 
-              <Route path="*" element={<NotFound />} />
+              <Route path="*" element={guarded(<NotFound />)} />
             </Routes>
           </Suspense>
           {process.env.NODE_ENV === 'development' && (process.env.REACT_APP_BUILD_SHA || process.env.REACT_APP_BUILD_BRANCH) && (
