@@ -9703,6 +9703,126 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The largest and most powerful space telescope, launched in 2021, capable of analyzing the atmospheres of exoplanets through infrared spectroscopy.',
   },
+  {
+    term: 'brine rejection',
+    definition:
+      'The exclusion of salt from ice crystals as seawater freezes, creating a layer of super-salty brine that is denser than surrounding water and sinks.',
+  },
+  {
+    term: 'brinicle',
+    definition:
+      'A hollow tube of ice that grows downward from sea ice as sinking brine freezes the surrounding water, forming an underwater ice stalactite.',
+  },
+  {
+    term: 'brutalism',
+    definition:
+      'An architectural style emerging in 1950s Britain that uses exposed raw concrete, angular geometric forms and minimal ornament, emphasizing honesty of materials and function.',
+  },
+  {
+    term: 'distributed system',
+    definition:
+      'A system composed of multiple independent computers that appear as a single coherent system to users, requiring coordination despite failures and network issues.',
+  },
+  {
+    term: 'seawater',
+    definition:
+      'Ordinary ocean water — about 3.5% dissolved salts — whose freezing point is slightly below 0°C and which rejects salt as it freezes into sea ice.',
+  },
+  {
+    term: 'salinity',
+    definition:
+      'The concentration of dissolved salts in water, usually measured in parts per thousand; seawater averages about 35 parts per thousand.',
+  },
+  {
+    term: 'social housing',
+    definition:
+      'Housing built or subsidized by government to provide affordable homes for lower-income residents, often in large multi-unit estates.',
+  },
+  {
+    term: 'urban',
+    definition:
+      'Relating to a city or densely populated area — as in urban planning, urban renewal and urban design.',
+  },
+  {
+    term: 'pruitt-igoe',
+    definition:
+      'A public housing project in St. Louis demolished in 1972, which became a symbol of the failure of modernist urban planning and brutalist architecture.',
+  },
+  {
+    term: 'subglacial lake',
+    definition:
+      'A lake found beneath a glacier or ice sheet, where liquid water exists above the melting point of ice under high pressure.',
+  },
+  {
+    term: 'glacier',
+    definition:
+      'A persistent body of ice that moves slowly downslope or outward under its own weight, formed from compacted snow over centuries or millennia.',
+  },
+  {
+    term: 'sea ice',
+    definition:
+      'Frozen seawater that forms on the ocean surface in polar regions, excluding most salt as it freezes and creating brine channels within the ice.',
+  },
+  {
+    term: 'ocean',
+    definition:
+      'The interconnected body of saltwater covering about 71% of Earth\'s surface, divided into the Pacific, Atlantic, Indian, Southern and Arctic oceans.',
+  },
+  {
+    term: 'salt',
+    definition:
+      'A compound of sodium and chlorine (NaCl) that lowers the freezing point of water; seawater contains about 35 grams of salt per liter.',
+  },
+  {
+    term: 'consensus',
+    definition:
+      'The process by which multiple parties in a distributed system agree on a single value or decision, despite failures or disagreement.',
+  },
+  {
+    term: 'blockchain',
+    definition:
+      'A distributed ledger technology that records transactions in a chain of blocks, secured by cryptography and maintained by a network of nodes without a central authority.',
+  },
+  {
+    term: 'digital signature',
+    definition:
+      'A cryptographic mechanism that verifies the authenticity and integrity of a digital message, ensuring it was created by the claimed sender and not altered.',
+  },
+  {
+    term: 'node',
+    definition:
+      'A single computer or participant in a distributed network that stores data, processes transactions and communicates with other nodes.',
+  },
+  {
+    term: 'fault',
+    definition:
+      'A failure or error in a system component that may cause incorrect behavior; Byzantine faults are those where different observers see different symptoms.',
+  },
+  {
+    term: 'network',
+    definition:
+      'A system of interconnected computers that communicate with each other, forming the infrastructure of distributed systems and the internet.',
+  },
+  {
+    term: 'computer',
+    definition:
+      'An electronic device that processes data according to instructions, forming the basis of all modern computing and distributed systems.',
+  },
+  {
+    term: 'data',
+    definition:
+      'Information processed or stored by a computer system, represented in digital form as bits and bytes.',
+  },
+  {
+    term: 'security',
+    definition:
+      'The protection of systems and data from unauthorized access, modification or destruction, a core concern of distributed systems and cryptography.',
+  },
+  {
+    term: 'protocol',
+    definition:
+      'A set of rules governing how computers communicate and exchange data, ensuring interoperability and reliability in networks.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
