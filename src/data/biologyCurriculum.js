@@ -20,6 +20,8 @@ import { HUMAN_CIRCULATORY_SYSTEM } from './lessonCirculatorySystem';
 import { HUMAN_RESPIRATORY_SYSTEM } from './lessonRespiratorySystem';
 import { HUMAN_DIGESTIVE_SYSTEM } from './lessonDigestiveSystem';
 import { HUMAN_ENDOCRINE_SYSTEM } from './lessonEndocrineSystem';
+import { BIOLOGY_ECOSYSTEMS } from './lessonEcosystems';
+import { BIOLOGY_FOOD_CHAINS } from './lessonFoodChains';
 /**
  * Biology curriculum for VELORA.
  *
@@ -333,3 +335,5 @@ BIOLOGY_CURRICULUM.modules.push(HUMAN_CIRCULATORY_SYSTEM);
 BIOLOGY_CURRICULUM.modules.push(HUMAN_RESPIRATORY_SYSTEM);
 BIOLOGY_CURRICULUM.modules.push(HUMAN_DIGESTIVE_SYSTEM);
 BIOLOGY_CURRICULUM.modules.push(HUMAN_ENDOCRINE_SYSTEM);
+BIOLOGY_CURRICULUM.modules.push(BIOLOGY_ECOSYSTEMS);
+BIOLOGY_CURRICULUM.modules.push(BIOLOGY_FOOD_CHAINS);
