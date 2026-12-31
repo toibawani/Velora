@@ -186,6 +186,11 @@ const PUBLIC = new Set(['/', '/login', '/signup', '/forgot-password', '/reset-pa
           const rect = el.getBoundingClientRect();
           if (rect.width === 0 || rect.height === 0) return;
           if (el.tagName === 'A' && el.closest('p, li, figcaption')) return;
+          // Inline glossary words sit in prose like a link, and their hit area
+          // is extended by the pseudo-element in GlossaryTerm.css. WCAG 2.2
+          // exempts inline text targets; a short word cannot be 44px wide
+          // without breaking the line.
+          if (el.classList.contains('gt-trigger') && el.closest('p, li, figcaption')) return;
           if (Math.min(rect.width, rect.height) < 44) {
             small.push(`${el.tagName.toLowerCase()}${el.className ? `.${String(el.className).split(' ')[0]}` : ''} ${Math.round(rect.width)}x${Math.round(rect.height)}`);
           }
@@ -267,8 +272,8 @@ const PUBLIC = new Set(['/', '/login', '/signup', '/forgot-password', '/reset-pa
         account: Boolean(document.querySelector('.ui-topbar-actions')),
       }));
       const wanted = languagesEnabled
-        ? ['Learn', 'Minds', 'Dictionary', 'Languages']
-        : ['Learn', 'Minds', 'Dictionary'];
+        ? ['Learn', 'Courses', 'Minds', 'Dictionary', 'Languages']
+        : ['Learn', 'Courses', 'Minds', 'Dictionary'];
       if (nav.shell && JSON.stringify(nav.items) === JSON.stringify(wanted) && nav.logo && nav.account) {
         pass('/home', `nav (signed-in) is logo + ${wanted.join(' + ')} + account`);
       } else {
