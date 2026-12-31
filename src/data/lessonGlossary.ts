@@ -1098,6 +1098,11 @@ const TERMS: LessonGlossaryEntry[] = [
       'A [[hormone]] released by the pancreas that lowers blood sugar by helping cells absorb glucose. Its absence or resistance causes diabetes.',
   },
   {
+    term: 'endocrine system',
+    definition:
+      'The network of glands that release [[hormone|hormones]] into the blood to coordinate metabolism, growth, reproduction and stress responses throughout the body.',
+  },
+  {
     term: 'free indirect discourse',
     definition:
       'A narrative mode in which a character\'s thoughts are reported in the character\'s own idiom, without quotation marks, so narrator and character blur.',
