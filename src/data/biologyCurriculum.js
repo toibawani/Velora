@@ -38,6 +38,9 @@ import { BIOLOGY_PROTEIN_SYNTHESIS } from './lessonProteinSynthesis';
 import { BIOLOGY_IMMUNOLOGY } from './lessonImmunology';
 import { BIOLOGY_NEUROSCIENCE } from './lessonNeuroscience';
 import { BIOLOGY_MARINE_BIOLOGY } from './lessonMarineBiology';
+import { BIOLOGY_BIOTECHNOLOGY } from './lessonBiotechnology';
+import { BIOLOGY_BIOINFORMATICS } from './lessonBioinformatics';
+import { BIOLOGY_GENETICS_GENOMICS } from './lessonGeneticsGenomics';
 /**
  * Biology curriculum for VELORA.
  *
@@ -369,3 +372,6 @@ BIOLOGY_CURRICULUM.modules.push(BIOLOGY_PROTEIN_SYNTHESIS);
 BIOLOGY_CURRICULUM.modules.push(BIOLOGY_IMMUNOLOGY);
 BIOLOGY_CURRICULUM.modules.push(BIOLOGY_NEUROSCIENCE);
 BIOLOGY_CURRICULUM.modules.push(BIOLOGY_MARINE_BIOLOGY);
+BIOLOGY_CURRICULUM.modules.push(BIOLOGY_BIOTECHNOLOGY);
+BIOLOGY_CURRICULUM.modules.push(BIOLOGY_BIOINFORMATICS);
+BIOLOGY_CURRICULUM.modules.push(BIOLOGY_GENETICS_GENOMICS);
