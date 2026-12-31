@@ -123,6 +123,13 @@
   margin-bottom: var(--space-8);
 }
 
+/* Grid children default to min-width:auto, so a canvas or long label can push
+   the column wider than the phone viewport. Let them shrink. */
+.rel-grid > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
 @media (max-width: 900px) {
   .rel-grid {
     grid-template-columns: 1fr;
@@ -361,5 +368,17 @@
   .rel-presets-bar {
     flex-wrap: wrap;
     overflow-x: visible;
+  }
+
+  .rel-canvas-card,
+  .rel-controls-card {
+    padding: var(--space-4);
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .rel-canvas {
+    max-width: 100%;
+    height: auto;
   }
 }
