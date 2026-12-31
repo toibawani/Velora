@@ -8944,6 +8944,66 @@ const TERMS: LessonGlossaryEntry[] = [
       'When a language model generates confident, fluent text that is false or unsupported by its training data. It is the field\'s most serious unsolved problem because the model has no mechanism to distinguish knowledge from plausible generation.',
   },
   {
+    term: 'rectified linear unit',
+    definition:
+      'An activation function that outputs zero for negative inputs and the input itself for positive inputs. It is the default choice in modern neural networks because it trains faster and avoids vanishing gradients.',
+  },
+  {
+    term: 'feedforward network',
+    definition:
+      'A neural network where information flows in one direction from input to output through layers, without cycles. It is the simplest and most common architecture.',
+  },
+  {
+    term: 'batch',
+    definition:
+      'A group of training examples processed together in one pass through the network. Batching enables parallel computation on GPUs and stabilises gradient estimates.',
+  },
+  {
+    term: 'receiver operating characteristic',
+    definition:
+      'A curve plotting the true positive rate against the false positive rate at different classification thresholds. The area under it (AUC) summarises classifier performance across all thresholds.',
+  },
+  {
+    term: 'cross-validation',
+    definition:
+      'A resampling technique that splits data into k folds, trains on k-1 and validates on the remaining one, rotating until every fold has been validation. It gives a more stable performance estimate when data is scarce.',
+  },
+  {
+    term: 'independent and identically distributed',
+    definition:
+      'The statistical assumption that data examples are independent of each other and drawn from the same distribution. It underlies most machine learning evaluation but fails for time series, grouped data and structured datasets.',
+  },
+  {
+    term: 'central limit theorem',
+    definition:
+      'The theorem that the sum of many independent random variables tends toward a normal distribution, regardless of the original distribution. It explains why normal distributions appear throughout statistics and machine learning.',
+  },
+  {
+    term: 'correlation',
+    definition:
+      'A measure of the linear association between two variables, ranging from -1 to 1. Correlation does not imply causation: two variables can be perfectly correlated without either causing the other.',
+  },
+  {
+    term: 'variance',
+    definition:
+      'In statistics, the spread of an estimator across samples; in machine learning, the sensitivity of a model\'s predictions to the specific training data. High variance means the model is too complex and overfits.',
+  },
+  {
+    term: 'batch normalization',
+    definition:
+      'A technique that normalises the inputs to each layer during training, stabilising learning and allowing higher learning rates. It was one of the key innovations that made very deep networks trainable.',
+  },
+  {
+    term: 'logistic regression',
+    definition:
+      'A statistical method for binary classification that models the probability of the positive class as a sigmoid of a linear combination of features. It is a simple, interpretable baseline that often performs surprisingly well.',
+  },
+  {
+    term: 'language model',
+    definition:
+      'A model that assigns probabilities to sequences of text, typically by predicting each token given the preceding context. Modern language models are [[transformer|Transformer]]-based and trained on massive text corpora.',
+  },
+  {
     term: 'accuracy',
     definition:
       'The proportion of predictions a model gets right. It is the simplest evaluation metric but can be misleading when classes are imbalanced: a model that always predicts the majority class can have high accuracy and be useless.',
