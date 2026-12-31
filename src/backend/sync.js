@@ -1,4 +1,4 @@
-import { CURRICULUM } from '../data/curriculum';
+import { TOPIC_TITLE_INDEX } from '../data/topicTitleIndex';
 import { KEYS, FAILURE, readValue, writeValue } from '../utils/storage';
 import { getAnalytics } from '../utils/analytics';
 import { backendEnabled } from './supabaseClient';
@@ -64,17 +64,7 @@ export const subscribe = (listener) => {
 
 /* ------------------------------------------------------------------ ids --- */
 
-const titleIndex = (() => {
-  const index = new Map();
-  Object.entries(CURRICULUM).forEach(([subject, record]) => {
-    (record.modules || []).forEach((module) => {
-      (module.topics || []).forEach((topic) => {
-        if (topic && topic.id) index.set(`${subject}:${String(topic.title).trim().toLowerCase()}`, `${subject}:${topic.id}`);
-      });
-    });
-  });
-  return index;
-})();
+const titleIndex = new Map(Object.entries(TOPIC_TITLE_INDEX));
 
 /** `physics:motion`. The stable id, built from the slug rather than the title. */
 export const topicIdFor = (subject, topicSlug) =>

@@ -54,6 +54,20 @@ export default function AppShell() {
     return startAccountSync(user);
   }, [user]);
 
+  // Progress sync is only useful inside the signed-in shell. Running it on
+  // public pages used to pull the curriculum bundle into the landing page.
+  useEffect(() => {
+    let stop;
+    import('../backend/sync')
+      .then((module) => {
+        stop = module.initSync();
+      })
+      .catch(() => {});
+    return () => {
+      if (typeof stop === 'function') stop();
+    };
+  }, []);
+
   useEffect(() => {
     const onKey = (event) => {
       const target = event.target;

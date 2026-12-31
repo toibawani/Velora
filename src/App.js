@@ -1,7 +1,6 @@
 import React, { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import ErrorBoundary from './components/ErrorBoundary';
-import AppShell from './components/AppShell';
 import ProtectedRoute from './components/ProtectedRoute';
 import Skeleton from './components/Skeleton';
 import { AuthProvider } from './auth/AuthContext';
@@ -10,6 +9,7 @@ import { BASENAME } from './utils/basePath';
 import { KEY_PREFIX } from './utils/storage';
 import { isFeatureEnabled } from './config/features';
 
+const AppShell = lazy(() => import('./components/AppShell'));
 const Landing = lazy(() => import('./pages/Landing'));
 const LogIn = lazy(() => import('./pages/auth/LogIn'));
 const SignUp = lazy(() => import('./pages/auth/SignUp'));
@@ -133,33 +133,6 @@ function DevResetPage() {
   );
 }
 
-/**
- * Starts the progress watcher once, for the life of the app.
- *
- * sync.js had the whole local-first push path — dedupe, retry, the signed-in
- * state — and nothing mounted it, so `recordProgressEvent` always saw
- * signedIn: false and a finished lesson never reached progress_events. The
- * journey test found it by exporting the account and finding the table empty.
- *
- * The import is dynamic on purpose: sync.js reads the whole curriculum to
- * resolve a lesson title to a slug, and a static import moved that data into the
- * main chunk and took it from 599 KB to 1010 KB past the perf budget.
- */
-function SyncWatcher() {
-  React.useEffect(() => {
-    let stop;
-    import('./backend/sync')
-      .then((module) => {
-        stop = module.initSync();
-      })
-      .catch(() => {});
-    return () => {
-      if (typeof stop === 'function') stop();
-    };
-  }, []);
-  return null;
-}
-
 export default function App() {
   const languagesEnabled = isFeatureEnabled('languages');
   return (
@@ -169,7 +142,6 @@ export default function App() {
           app could show. */}
       <ThemeProvider>
         <AuthProvider>
-          <SyncWatcher />
           <BrowserRouter basename={BASENAME}>
           <Suspense fallback={<Loading />}>
             <Routes>
