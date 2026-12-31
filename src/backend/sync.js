@@ -142,11 +142,9 @@ export const recordProgressEvent = ({ subject, topicId, kind = 'lesson_read', da
     const isFirst = before.length === 0;
     recordEvent(isFirst ? 'first_topic_completed' : 'topic_completed', id);
     if (isFirst) {
-      try {
-        window.localStorage.setItem(KEYS.FIRST_TOPIC_QUESTION_PENDING, '1');
-      } catch {
-        // Storage may be blocked; the question simply will not appear.
-      }
+      // Through the registry so the flag has the same envelope as every other
+      // key; a blocked write just hides the question.
+      writeValue(KEYS.FIRST_TOPIC_QUESTION_PENDING, true);
     }
     // A push is a copy, so it is allowed to be slow and is never awaited by the
     // reader. The retry ladder picks it up if it fails.

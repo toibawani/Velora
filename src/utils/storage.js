@@ -409,7 +409,8 @@ const SCHEMAS = {
   [KEYS.PROGRESS_EVENTS]: list,
   [KEYS.LAST_LESSON]: record,
   [KEYS.GAME_RESULTS]: record,
-  [KEYS.FIRST_TOPIC_QUESTION_PENDING]: z.boolean(),
+  // Older builds wrote a raw '1'/1; accept it so the first-topic question still shows.
+  [KEYS.FIRST_TOPIC_QUESTION_PENDING]: z.union([z.boolean(), z.number(), z.string()]),
   [KEYS.FIRST_TOPIC_FEEDBACK]: record,
   [KEYS.SYNC_OUTBOX]: list,
   [KEYS.SYNC_MERGED]: list,

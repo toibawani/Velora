@@ -233,3 +233,11 @@ test('a corrupted local profile is rejected rather than rendered', () => {
   window.localStorage.setItem(KEYS.LOCAL_PROFILE, JSON.stringify({ v: 1, data: { name: 42 } }));
   expect(readValue(KEYS.LOCAL_PROFILE, null)).toBeNull();
 });
+
+test('legacy raw first-topic flag still reads as pending', () => {
+  window.localStorage.setItem(KEYS.FIRST_TOPIC_QUESTION_PENDING, '1');
+  expect(Boolean(readValue(KEYS.FIRST_TOPIC_QUESTION_PENDING, false))).toBe(true);
+  writeValue(KEYS.FIRST_TOPIC_QUESTION_PENDING, true);
+  expect(Boolean(readValue(KEYS.FIRST_TOPIC_QUESTION_PENDING, false))).toBe(true);
+});
+
