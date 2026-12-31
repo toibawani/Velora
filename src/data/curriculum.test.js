@@ -62,4 +62,26 @@ describe('VELORA curriculum', () => {
       expect(topic.uncertainty).toBeUndefined();
     });
   });
+
+  test('duplicate topic ids resolve to the written lesson, never an empty stub', () => {
+    // Biology lists planned genetics stubs and separately pushes the written
+    // lessons. Opening a stub crashed at lesson.sections.reduce in production.
+    const broken = [];
+    Object.entries(CURRICULUM).forEach(([subject, data]) => {
+      const byId = new Map();
+      data.modules.forEach((module) => module.topics.forEach((topic) => {
+        const list = byId.get(topic.id) || [];
+        list.push(topic);
+        byId.set(topic.id, list);
+      }));
+      byId.forEach((topics, id) => {
+        if (topics.some((topic) => Array.isArray(topic.sections) && topic.sections.length > 0)) {
+          const chosen = getTopic(subject, id);
+          if (!Array.isArray(chosen.sections) || chosen.sections.length === 0) broken.push(`${subject}:${id}`);
+        }
+      });
+    });
+    expect(broken).toEqual([]);
+    expect(getTopic('biology', 'heredity').sections.length).toBeGreaterThan(0);
+  });
 });

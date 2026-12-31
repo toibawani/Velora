@@ -36,4 +36,16 @@ const visibleCurriculum = (subject, curriculum) => ({
 export const CURRICULUM = Object.fromEntries(
   Object.entries(SUBJECTS).map(([subject, curriculum]) => [subject, visibleCurriculum(subject, curriculum)])
 );
-export const getTopic = (subjectId, topicId) => (CURRICULUM[subjectId]?.modules || []).flatMap((module) => module.topics.map((topic) => ({ ...topic, moduleTitle: module.title }))).find((topic) => topic.id === topicId);
+const hasContent = (topic) =>
+  typeof topic?.story === 'string' && topic.story.trim().length > 0 &&
+  Array.isArray(topic?.sections) && topic.sections.length > 0;
+
+// A topic id can appear twice: a planned stub in one module and the written
+// lesson in another (the biology genetics stubs, for example). Prefer the copy
+// that actually carries sections so a lesson never opens against an empty stub.
+export const getTopic = (subjectId, topicId) => {
+  const matches = (CURRICULUM[subjectId]?.modules || [])
+    .flatMap((module) => module.topics.map((topic) => ({ ...topic, moduleTitle: module.title })))
+    .filter((topic) => topic.id === topicId);
+  return matches.find(hasContent) || matches[0];
+};
