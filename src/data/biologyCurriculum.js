@@ -6,6 +6,8 @@ import { BIOLOGY_GENOMICS } from './lessonGenomics';
 import { BIOLOGY_BACTERIA } from './lessonBacteria';
 import { BIOLOGY_FUNGI } from './lessonFungi';
 import { BIOLOGY_PROTOZOA } from './lessonProtozoa';
+import { BIOLOGY_PLANT_STRUCTURE } from './lessonPlantStructure';
+import { BIOLOGY_PLANT_PHYSIOLOGY } from './lessonPlantPhysiology';
 /**
  * Biology curriculum for VELORA.
  *
@@ -305,3 +307,5 @@ BIOLOGY_CURRICULUM.modules.push(BIOLOGY_GENOMICS);
 BIOLOGY_CURRICULUM.modules.push(BIOLOGY_BACTERIA);
 BIOLOGY_CURRICULUM.modules.push(BIOLOGY_FUNGI);
 BIOLOGY_CURRICULUM.modules.push(BIOLOGY_PROTOZOA);
+BIOLOGY_CURRICULUM.modules.push(BIOLOGY_PLANT_STRUCTURE);
+BIOLOGY_CURRICULUM.modules.push(BIOLOGY_PLANT_PHYSIOLOGY);

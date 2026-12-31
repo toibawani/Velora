@@ -903,6 +903,41 @@ const TERMS: LessonGlossaryEntry[] = [
       'An organism that transmits a pathogen from one host to another without being infected itself. Mosquitoes are the vector for malaria; ticks carry Lyme disease.',
   },
   {
+    term: 'xylem',
+    definition:
+      'The plant tissue that carries water and dissolved minerals from roots to leaves. Water is pulled upward by transpiration, not pushed from below.',
+  },
+  {
+    term: 'phloem',
+    definition:
+      'The plant tissue that carries sugars and other organic molecules from leaves to roots, stems and fruits. Flow can go in either direction.',
+  },
+  {
+    term: 'transpiration',
+    definition:
+      'The evaporation of water from plant leaves through pores called stomata. It pulls water up through the xylem and drives the plant\'s water transport.',
+  },
+  {
+    term: 'stomata',
+    definition:
+      'Microscopic pores on the underside of leaves, flanked by guard cells that open and close them. They let carbon dioxide in for photosynthesis while controlling water loss.',
+  },
+  {
+    term: 'auxin',
+    definition:
+      'A plant hormone that controls cell elongation and growth direction. It makes stems bend toward light and roots grow downward.',
+  },
+  {
+    term: 'ethylene',
+    definition:
+      'A plant hormone that promotes fruit ripening and leaf fall. It is a gas, so it can signal neighbouring plants as well as the plant that produces it.',
+  },
+  {
+    term: 'meristem',
+    definition:
+      'A region of actively dividing plant cells that produces new growth. Apical meristems lengthen roots and shoots; the cambium thickens stems.',
+  },
+  {
     term: 'free indirect discourse',
     definition:
       'A narrative mode in which a character\'s thoughts are reported in the character\'s own idiom, without quotation marks, so narrator and character blur.',
