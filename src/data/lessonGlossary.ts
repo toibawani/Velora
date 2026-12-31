@@ -938,6 +938,46 @@ const TERMS: LessonGlossaryEntry[] = [
       'A region of actively dividing plant cells that produces new growth. Apical meristems lengthen roots and shoots; the cambium thickens stems.',
   },
   {
+    term: 'seed',
+    definition:
+      'A fertilised plant ovule packaged with a food supply and a protective coat. It can survive drying and dormancy until conditions favour germination.',
+  },
+  {
+    term: 'pollen',
+    definition:
+      'The male gametophyte of seed plants, packaged for dispersal by wind or animals. It carries sperm to the ovule without needing water.',
+  },
+  {
+    term: 'flower',
+    definition:
+      'The reproductive structure of angiosperms, with sepals, petals, stamens and carpels arranged to attract pollinators and produce seeds.',
+  },
+  {
+    term: 'embryo',
+    definition:
+      'The early stage of a developing organism, from fertilisation until birth or hatching. In plants it is the part of the seed that becomes the seedling.',
+  },
+  {
+    term: 'fertilisation',
+    definition:
+      'The fusion of male and female gametes to form a zygote. In animals it happens inside or outside the body; in plants it happens inside the ovule.',
+  },
+  {
+    term: 'species',
+    definition:
+      'A group of organisms that can interbreed and produce fertile offspring. The definition is contested for asexual organisms and ring species.',
+  },
+  {
+    term: 'fossil',
+    definition:
+      'The preserved remains or traces of an ancient organism, usually mineralised or compressed in rock. Fossils are the primary evidence for evolution.',
+  },
+  {
+    term: 'evolution',
+    definition:
+      'Change in the heritable characteristics of populations over generations, driven by mutation, selection, drift and other mechanisms.',
+  },
+  {
     term: 'free indirect discourse',
     definition:
       'A narrative mode in which a character\'s thoughts are reported in the character\'s own idiom, without quotation marks, so narrator and character blur.',
