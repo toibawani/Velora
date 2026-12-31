@@ -15,7 +15,12 @@
  *      lessons (template text shared across the corpus);
  *   3. it uses a known padding phrase;
  *   4. the same section heading is used more than once in one lesson;
- *   5. two sections in the lesson are near-copies of each other.
+ *   5. two sections in the lesson are near-copies of each other;
+ *   6. a run of short "The X is Y." sentences where each predicate becomes
+ *      the next subject - the circular chain machine filler writes
+ *      ("The evidence is strong. The strength is clear. The clearness is
+ *      evident."). One such sentence is a style tic; eight in a row is a
+ *      generator.
  *
  * Run: npm run content:quality [-- --all]
  * Without --all it prints the offenders and a count per subject.
@@ -53,6 +58,40 @@ const normal = (s) =>
     .trim();
 
 const tokenSet = (text) => new Set(normal(text).split(' ').filter(Boolean));
+
+// A circular-chain sentence is a short "The <noun phrase> is <predicate>."
+// with almost no function words: real explanation needs "because", "which",
+// "that", "when" and friends, and filler cannot afford them. The chain itself
+// - "The evidence is strong. The strength is clear." - is what makes the
+// text say nothing while looking like prose.
+const CHAIN_STOPWORDS = new Set(
+  'because which that when where however therefore although while since if but and or not no never always often sometimes usually really very more most much many some such each every all both few other another same different new old first last next this these those it its they their them he she we you i me him her us has have had been being can could will would may might must shall should do does did is are was were be the a an of to in on for with by from as at into about over under between'.split(' ')
+);
+const isChainSentence = (s) => {
+  const words = s.split(' ').length;
+  if (words < 4 || words > 14) return false;
+  const m = s.match(/^(?:the\s+)?([a-z][a-z' -]{1,50}?)\s+is\s+([a-z][a-z' -]{1,50}?)\.?$/i);
+  if (!m) return false;
+  const contentWords = `${m[1]} ${m[2]}`.toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(Boolean);
+  const stops = contentWords.filter((w) => CHAIN_STOPWORDS.has(w)).length;
+  return stops <= 1 && contentWords.length >= 2;
+};
+
+/** Longest run of circular-chain sentences in a text. Exported for tests. */
+const longestChainRun = (text) => {
+  let run = 0;
+  let max = 0;
+  sentenceList(text).forEach((s) => {
+    if (isChainSentence(s)) {
+      run += 1;
+      if (run > max) max = run;
+    } else {
+      run = 0;
+    }
+  });
+  return max;
+};
+
 const jaccard = (a, b) => {
   if (!a.size || !b.size) return 0;
   let inter = 0;
@@ -132,6 +171,12 @@ function main() {
     }
     if (copyPairs) reasons.push(`${copyPairs} pair(s) of sections are near-copies`);
 
+    // 6. circular sentence chains
+    const chainRun = longestChainRun(text);
+    if (chainRun >= 8) {
+      reasons.push(`${chainRun}-sentence circular chain ("The X is Y" filler)`);
+    }
+
     if (reasons.length) offenders.push({ where, reasons });
   });
 
@@ -159,3 +204,4 @@ function main() {
 }
 
 if (require.main === module) main();
+module.exports = { longestChainRun, isChainSentence };

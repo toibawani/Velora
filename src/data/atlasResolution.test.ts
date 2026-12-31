@@ -126,9 +126,9 @@ describe('resolveAtlasTopic', () => {
     expect(at('science', 'Semiconductors')).toEqual({
       kind: 'lesson', subject: 'physics', topicId: 'semiconductors', title: 'Semiconductors', fieldId: 'science',
     });
-    // 'Government' is a real Political Science Atlas topic with no lesson yet.
-    expect(at('political-science', 'Government')).toEqual({
-      kind: 'unwritten', reason: 'no-content-yet', title: 'Government', fieldId: 'political-science',
+    // 'Citizenship' is a real Political Science Atlas topic with no lesson yet.
+    expect(at('political-science', 'Citizenship')).toEqual({
+      kind: 'unwritten', reason: 'no-content-yet', title: 'Citizenship', fieldId: 'political-science',
     });
   });
 
@@ -199,7 +199,7 @@ describe('resolveAtlasTopic', () => {
     });
     expect(at('geography', 'Currents').kind).toBe('unwritten');
     expect(at('literature', 'Haiku').kind).toBe('unwritten');
-    expect(at('political-science', 'Equality').kind).toBe('unwritten');
+    expect(at('political-science', 'Nationalism').kind).toBe('unwritten');
 
     const unmapped = KNOWLEDGE_FIELDS.flatMap((field) =>
       field.disciplines.flatMap((discipline) =>
@@ -279,7 +279,10 @@ describe('fieldCoverage', () => {
       return kind === 'lesson' || kind === 'deep-read';
     }).length;
 
-    expect(written).toBe(857);
+    // 411 after the generated filler lessons were hidden: they resolved as
+    // 'lesson' while they existed, and now honestly report 'unwritten'. The
+    // count rose by four when the first hand-written rewrites went live.
+    expect(written).toBe(411);
     expect(all.length).toBeGreaterThan(500);
   });
 
@@ -322,11 +325,11 @@ describe('fieldCoverage', () => {
     // Mind were written but uncounted.
     expect(perField.philosophy.written).toBe(27);
     // History: two pre-existing lessons, plus the twelve history entries.
-    expect(perField.history.written).toBe(20);
+    expect(perField.history.written).toBe(25);
     expect(perField.history.total).toBe(78);
     // The three fields with no curriculum must still report as unwritten rather
     // than quietly counting as written, and their totals still have to sum.
-    expect(perField['political-science'].written).toBe(14);
+    expect(perField['political-science'].written).toBe(19);
     expect(perField.geography.written).toBe(8);
     // Literature is written now: six lessons at the Atlas topics Sonnet,
     // Novel, Tragedy, Magical Realism, Epic and Modernism, plus the second-batch
@@ -335,7 +338,7 @@ describe('fieldCoverage', () => {
     // And the parts still have to add up to the whole, which is what catches a
     // field being added to the map but never counted.
     const summed = Object.values(perField).reduce((total, field) => total + field.written, 0);
-    expect(summed).toBe(857);
+    expect(summed).toBe(411);
   });
 
   test('every written philosophy lesson is reachable from at least one Atlas topic', () => {

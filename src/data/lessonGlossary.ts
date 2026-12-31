@@ -4808,21 +4808,6 @@ const TERMS: LessonGlossaryEntry[] = [
       "Processes that group sound into separate sources and streams, studied by Albert Bregman.",
   },
   {
-    term: "phantom vibration syndrome",
-    definition:
-      "Feeling a phone vibrate or ring when it did not, common among frequent phone users.",
-  },
-  {
-    term: "signal detection theory",
-    definition:
-      "Framework that separates sensitivity to a signal from the decision criterion used to report it.",
-  },
-  {
-    term: "interoception",
-    definition:
-      "Sense of the internal state of the body, including heartbeat, breathing and gut feelings.",
-  },
-  {
     term: "mechanoreceptor",
     definition:
       "Sensory cell that responds to mechanical deformation, such as pressure, stretch or vibration.",
@@ -8384,124 +8369,9 @@ const TERMS: LessonGlossaryEntry[] = [
       'An element that in steel determines hardness. Carbon content ranges from low to high.',
   },
   {
-    term: 'building',
-    definition:
-      'A structure with walls and a roof, used for shelter or other purposes.',
-  },
-  {
-    term: 'flexible',
-    definition:
-      'Able to bend without breaking. Flexible structures absorb energy and resist damage.',
-  },
-  {
-    term: 'column',
-    definition:
-      'A vertical structural element that supports weight. Columns can be made of stone, wood or concrete.',
-  },
-  {
-    term: 'roof',
-    definition:
-      'The top covering of a building, protecting it from weather.',
-  },
-  {
-    term: 'wood',
-    definition:
-      'A hard material from trees, used for building and tools. Wood is flexible and light.',
-  },
-  {
-    term: 'pillar',
-    definition:
-      'A tall vertical stone or column, often carved. Pillars support roofs or stand as monuments.',
-  },
-  {
-    term: 'temple',
-    definition:
-      'A building used for religious worship. Temples are found in many ancient cultures.',
-  },
-  {
-    term: 'agriculture',
-    definition:
-      'The practice of growing crops and raising animals. Agriculture supports settled communities.',
-  },
-  {
-    term: 'hunter-gatherer',
-    definition:
-      'A person who obtains food by hunting animals and gathering plants, not by farming.',
-  },
-  {
-    term: 'carving',
-    definition:
-      'The act of cutting a design into stone or wood. Carvings can be decorative or symbolic.',
-  },
-  {
-    term: 'enclosure',
-    definition:
-      'A space surrounded by a wall or fence. Enclosures can be ritual or practical.',
-  },
-  {
-    term: 'qanat',
-    definition:
-      'An underground channel that carries water from an aquifer to a surface outlet. Qanats were invented in Persia.',
-  },
-  {
-    term: 'aquifer',
-    definition:
-      'An underground layer of water-bearing rock. Aquifers supply water to wells and qanats.',
-  },
-  {
-    term: 'tunnel',
-    definition:
-      'An underground passage. Tunnels can carry water, trains or people.',
-  },
-  {
-    term: 'outlet',
-    definition:
-      'The point where water emerges from a pipe or channel to the surface.',
-  },
-  {
-    term: 'slope',
-    definition:
-      'The angle of a surface relative to horizontal. A gentle slope allows water to flow slowly.',
-  },
-  {
-    term: 'paper',
-    definition:
-      'A thin material made from plant fibres, used for writing. Paper was invented in China.',
-  },
-  {
-    term: 'fibre',
-    definition:
-      'A thin thread-like structure. Plant fibres are the building blocks of paper.',
-  },
-  {
-    term: 'papyrus',
-    definition:
-      'An early writing material made from strips of the papyrus plant. Used in ancient Egypt.',
-  },
-  {
     term: 'parchment',
     definition:
       'A writing material made from animal skin. Parchment was used before paper.',
-  },
-  {
-    term: 'slurry',
-    definition:
-      'A thin mixture of fibres and water. Slurry is the starting point for paper making.',
-  },
-  {
-    term: 'screen',
-    definition:
-      'A mesh used to drain water from slurry. The screen leaves a layer of fibres.',
-  },
-  {
-    term: 'press',
-    definition:
-      'A device that applies pressure. Pressing removes water from wet paper.',
-  },
-  {
-    term: 'zero',
-    definition:
-      'A number representing the absence of quantity. Zero is also a placeholder in the decimal system.',
   },
   {
     term: 'number',
@@ -8539,244 +8409,14 @@ const TERMS: LessonGlossaryEntry[] = [
       'A concept representing something without limit. Infinity is not a number in the usual sense.',
   },
   {
-    term: 'escapement',
-    definition:
-      'A device that converts continuous motion into discrete steps. The escapement is the heart of a mechanical clock.',
-  },
-  {
-    term: 'pendulum',
-    definition:
-      'A weight swinging from a fixed point. A pendulum regulates the speed of a clock.',
-  },
-  {
-    term: 'foliot',
-    definition:
-      'A horizontal bar with weights, used in early clocks to regulate speed.',
-  },
-  {
-    term: 'verge',
-    definition:
-      'A vertical shaft with pallets, part of the escapement in early clocks.',
-  },
-  {
-    term: 'weight',
-    definition:
-      'A mass that provides power to a clock. The weight pulls a cord to drive the mechanism.',
-  },
-  {
-    term: 'spring',
-    definition:
-      'A coiled metal strip that stores energy. Springs power many clocks and watches.',
-  },
-  {
-    term: 'time',
-    definition:
-      'The measured progression of events. Timekeeping devices measure time.',
-  },
-  {
-    term: 'astrolabe',
-    definition:
-      'An instrument that measures the altitude of stars. The astrolabe can tell time and find directions.',
-  },
-  {
-    term: 'observatory',
-    definition:
-      'A building equipped for observing the heavens. Observatories house instruments for astronomy.',
-  },
-  {
-    term: 'quadrant',
-    definition:
-      'An instrument that measures the altitude of stars. A quadrant is simpler than an astrolabe.',
-  },
-  {
-    term: 'armillary',
-    definition:
-      'A model of the heavens made of rings. The armillary sphere demonstrates celestial motions.',
-  },
-  {
-    term: 'pi',
-    definition:
-      'The ratio of a circle\'s circumference to its diameter. Pi is approximately 3.14159.',
-  },
-  {
-    term: 'star',
-    definition:
-      'A luminous body in the sky. Stars are used for navigation and timekeeping.',
-  },
-  {
-    term: 'dam',
-    definition:
-      'A barrier that holds back water. Dams create reservoirs for storage.',
-  },
-  {
-    term: 'reservoir',
-    definition:
-      'A place where water is stored. Reservoirs can be natural or artificial.',
-  },
-  {
-    term: 'canal',
-    definition:
-      'A channel that carries water. Canals are used for irrigation and transport.',
-  },
-  {
-    term: 'irrigation',
-    definition:
-      'The artificial application of water to crops. Irrigation allows farming in arid regions.',
-  },
-  {
-    term: 'pipe',
-    definition:
-      'A tube that carries water or other fluids. Pipes are used in urban water systems.',
-  },
-  {
-    term: 'flood',
-    definition:
-      'An overflow of water onto land. Floods can damage crops and settlements.',
-  },
-  {
-    term: 'alchemy',
-    definition:
-      'An ancient practice combining chemistry, metallurgy and mysticism. Alchemists sought to turn base metals into gold.',
-  },
-  {
-    term: 'gold',
-    definition:
-      'A precious yellow metal. Alchemists sought to turn base metals into gold.',
-  },
-  {
-    term: 'distillation',
-    definition:
-      'A process of heating a liquid and condensing the vapour. Distillation separates mixtures.',
-  },
-  {
-    term: 'sublimation',
-    definition:
-      'A process of heating a solid and condensing the vapour. Sublimation bypasses the liquid phase.',
-  },
-  {
-    term: 'calcination',
-    definition:
-      'A process of heating a substance in air. Calcination drives off volatile components.',
-  },
-  {
-    term: 'alembic',
-    definition:
-      'A distillation apparatus used by alchemists. The alembic consists of a boiler and a condenser.',
-  },
-  {
-    term: 'furnace',
-    definition:
-      'A device that provides heat. Furnaces are used in metallurgy and chemistry.',
-  },
-  {
-    term: 'ship',
-    definition:
-      'A large boat used for travel and trade. Ships carry goods and people across water.',
-  },
-  {
-    term: 'boat',
-    definition:
-      'A small vessel for travel on water. Boats are used for fishing and transport.',
-  },
-  {
-    term: 'teak',
-    definition:
-      'A hardwood resistant to rot and insects. Teak is ideal for shipbuilding.',
-  },
-  {
-    term: 'coir',
-    definition:
-      'Fibre from the coconut husk. Coir is used for rope and caulking.',
-  },
-  {
-    term: 'dhow',
-    definition:
-      'A type of ship used in the Indian Ocean. Dhows have lateen sails.',
-  },
-  {
-    term: 'sail',
-    definition:
-      'A piece of fabric that catches the wind. Sails propel ships.',
-  },
-  {
-    term: 'hull',
-    definition:
-      'The body of a ship. The hull holds the cargo and passengers.',
-  },
-  {
-    term: 'plank',
-    definition:
-      'A flat piece of wood. Planks are used to build ship hulls.',
-  },
-  {
-    term: 'rope',
-    definition:
-      'A thick cord made of fibres. Rope is used for sewing and rigging.',
-  },
-  {
-    term: 'geometry',
-    definition:
-      'The branch of mathematics dealing with shapes and spatial relationships. Geometry is used in architecture.',
-  },
-  {
-    term: 'mandala',
-    definition:
-      'A sacred diagram in Hindu and Buddhist tradition. The mandala represents the cosmos.',
-  },
-  {
-    term: 'gnomon',
-    definition:
-      'A vertical stick used to tell time by its shadow. The gnomon is an early astronomical instrument.',
-  },
-  {
-    term: 'cubit',
-    definition:
-      'An ancient unit of length based on the forearm. The cubit is about 45 centimetres.',
-  },
-  {
-    term: 'ratio',
-    definition:
-      'The relationship between two quantities. Ratios are used to create harmonious proportions.',
-  },
-  {
-    term: 'fractal',
-    definition:
-      'A pattern that repeats at different scales. Fractals create a sense of infinity.',
-  },
-  {
     term: 'language',
     definition:
       'A system of communication using words and grammar. Languages can be spoken, signed or written.',
   },
   {
-    term: 'grammar',
-    definition:
-      'The rules that govern the structure of a language. Grammar includes syntax and morphology.',
-  },
-  {
     term: 'recursion',
     definition:
       'The embedding of a structure within itself. In language, recursion allows clauses within clauses.',
-  },
-  {
-    term: 'clause',
-    definition:
-      'A group of words with a subject and a verb. Clauses can be embedded in other clauses.',
-  },
-  {
-    term: 'vocabulary',
-    definition:
-      'The set of words in a language. Vocabulary size varies greatly between languages.',
-  },
-  {
-    term: 'tonal',
-    definition:
-      'A language in which pitch changes meaning. Many languages, including Piraha, are tonal.',
-  },
-  {
-    term: 'speech',
-    definition:
-      'The production of sounds for communication. Speech is the primary mode of language.',
   },
   {
     term: 'syntax',
@@ -8794,11 +8434,6 @@ const TERMS: LessonGlossaryEntry[] = [
       'A resonant frequency of the vocal tract. Formants shape the sound of vowels.',
   },
   {
-    term: 'prosody',
-    definition:
-      'The rhythm, stress and intonation of speech. Prosody conveys emotion and emphasis.',
-  },
-  {
     term: 'vowel',
     definition:
       'A speech sound produced with an open vocal tract. Vowels are the core of syllables.',
@@ -8809,64 +8444,9 @@ const TERMS: LessonGlossaryEntry[] = [
       'The perceived frequency of a sound. Pitch is central to tone and melody.',
   },
   {
-    term: 'acoustics',
-    definition:
-      'The science of sound. Acoustics studies how sound is produced and transmitted.',
-  },
-  {
-    term: 'sound',
-    definition:
-      'A vibration that travels through a medium. Sound is the basis of speech.',
-  },
-  {
-    term: 'cognate',
-    definition:
-      'A word that shares a common origin with a word in another language. Cognates reveal language relationships.',
-  },
-  {
-    term: 'isolation',
-    definition:
-      'The state of being separated from others. Isolation can preserve languages and cultures.',
-  },
-  {
-    term: 'population',
-    definition:
-      'The number of individuals in a group. Population size affects language vitality.',
-  },
-  {
-    term: 'contact',
-    definition:
-      'Interaction between different groups. Contact can change languages and cultures.',
-  },
-  {
-    term: 'ethics',
-    definition:
-      'The study of right and wrong. Ethics guides decisions about contact with uncontacted peoples.',
-  },
-  {
-    term: 'classification',
-    definition:
-      'The process of grouping things by similarity. Linguistic classification groups languages into families.',
-  },
-  {
-    term: 'reconstruction',
-    definition:
-      'The process of rebuilding a past language from its descendants. Reconstruction uses the comparative method.',
-  },
-  {
-    term: 'phonology',
-    definition:
-      'The sound system of a language. Phonology studies how sounds are organised and used.',
-  },
-  {
     term: 'consonant',
     definition:
       'A speech sound produced with a constriction in the vocal tract. Consonants are the edges of syllables.',
-  },
-  {
-    term: 'homeland',
-    definition:
-      'The place where a language or people originated. The homeland of Proto-Indo-European is debated.',
   },
   {
     term: 'method',
@@ -8874,44 +8454,9 @@ const TERMS: LessonGlossaryEntry[] = [
       'A systematic way of doing something. The comparative method reconstructs past languages.',
   },
   {
-    term: 'isolate',
-    definition:
-      'A language with no known relatives. Language isolates are rare and mysterious.',
-  },
-  {
-    term: 'alphabet',
-    definition:
-      'A writing system where symbols represent sounds. Alphabets are derived from earlier scripts.',
-  },
-  {
-    term: 'inscription',
-    definition:
-      'Writing carved or written on a surface. Inscriptions are key evidence for ancient languages.',
-  },
-  {
-    term: 'decipherment',
-    definition:
-      'The process of decoding a script or language. Decipherment requires bilingual texts.',
-  },
-  {
     term: 'script',
     definition:
       'A writing system. Scripts can be alphabetic, syllabic or logographic.',
-  },
-  {
-    term: 'context',
-    definition:
-      'The circumstances surrounding a text or event. Context helps interpret inscriptions.',
-  },
-  {
-    term: 'comparison',
-    definition:
-      'The act of comparing things. Comparison is the basis of the comparative method.',
-  },
-  {
-    term: 'meaning',
-    definition:
-      'The significance of a word or text. Meaning is what linguists seek to uncover.',
   },
   {
     term: 'glyph',
@@ -8919,174 +8464,9 @@ const TERMS: LessonGlossaryEntry[] = [
       'A carved or written symbol. Glyphs are the building blocks of scripts.',
   },
   {
-    term: 'tablet',
-    definition:
-      'A flat piece of material used for writing. Tablets preserve ancient texts.',
-  },
-  {
-    term: 'boustrophedon',
-    definition:
-      'A writing pattern that alternates direction line by line. The term means ox-turning.',
-  },
-  {
-    term: 'pictograph',
-    definition:
-      'A picture that represents a word or idea. Pictographs are early forms of writing.',
-  },
-  {
-    term: 'deforestation',
-    definition:
-      'The clearing of forests. Deforestation on Easter Island reduced wood for tablets.',
-  },
-  {
-    term: 'pattern',
-    definition:
-      'A repeated design or structure. Patterns are found in writing and decoration.',
-  },
-  {
-    term: 'disc',
-    definition:
-      'A flat circular object. The Phaistos Disc is a famous clay disc with symbols.',
-  },
-  {
-    term: 'symbol',
-    definition:
-      'A mark that represents something. Symbols are the basis of writing.',
-  },
-  {
-    term: 'spiral',
-    definition:
-      'A curve that winds around a centre. The Phaistos Disc is read in a spiral.',
-  },
-  {
-    term: 'clay',
-    definition:
-      'A fine-grained soil used for pottery. Clay tablets preserve ancient writing.',
-  },
-  {
-    term: 'artifact',
-    definition:
-      'An object made by humans. Artifacts are studied by archaeologists.',
-  },
-  {
-    term: 'analysis',
-    definition:
-      'The detailed examination of something. Analysis is needed to decipher scripts.',
-  },
-  {
-    term: 'minoan',
-    definition:
-      'Relating to the Minoan civilisation of Crete. The Minoans were an ancient people.',
-  },
-  {
-    term: 'stamp',
-    definition:
-      'A tool used to imprint a design. The Phaistos Disc symbols were stamped.',
-  },
-  {
-    term: 'syllable',
-    definition:
-      'A unit of pronunciation. Syllables are the building blocks of speech.',
-  },
-  {
-    term: 'syllabary',
-    definition:
-      'A writing system where symbols represent syllables. Syllabaries are used in many languages.',
-  },
-  {
-    term: 'sign',
-    definition:
-      'A symbol used in writing. Signs represent sounds or meanings.',
-  },
-  {
-    term: 'transaction',
-    definition:
-      'An exchange or deal. Linear A tablets record transactions.',
-  },
-  {
-    term: 'record',
-    definition:
-      'A written account of something. Records preserve information.',
-  },
-  {
-    term: 'grid',
-    definition:
-      'A network of lines forming squares. Ventris used a grid to decipher Linear B.',
-  },
-  {
     term: 'frequency',
     definition:
       'How often something occurs. Frequency analysis helps decipher scripts.',
-  },
-  {
-    term: 'greek',
-    definition:
-      'A language of Greece. Greek is recorded in Linear B.',
-  },
-  {
-    term: 'sign language',
-    definition:
-      'A language that uses hand signs and movements. Sign languages are full languages.',
-  },
-  {
-    term: 'community',
-    definition:
-      'A group of people with shared interests. Language evolves in communities.',
-  },
-  {
-    term: 'modality',
-    definition:
-      'The mode of expression, such as speech or sign. Language can be expressed in different modalities.',
-  },
-  {
-    term: 'deaf',
-    definition:
-      'Having little or no hearing. Deaf communities create sign languages.',
-  },
-  {
-    term: 'pidgin',
-    definition:
-      'A simplified contact language. Pidgins have limited vocabulary and grammar.',
-  },
-  {
-    term: 'creole',
-    definition:
-      'A full language that develops from a pidgin. Creoles have complex grammar.',
-  },
-  {
-    term: 'colony',
-    definition:
-      'A territory under foreign rule. Creoles often arise in colonial contexts.',
-  },
-  {
-    term: 'bioprogram',
-    definition:
-      'A theory that children have innate language structures. The bioprogram shapes creoles.',
-  },
-  {
-    term: 'communication',
-    definition:
-      'The transfer of information between individuals. Communication is widespread in nature.',
-  },
-  {
-    term: 'productivity',
-    definition:
-      'The ability to create new expressions. Productivity is a feature of human language.',
-  },
-  {
-    term: 'biology',
-    definition:
-      'The study of living organisms. Biology includes the study of animal communication.',
-  },
-  {
-    term: 'information',
-    definition:
-      'Data or knowledge. Information is transferred in communication.',
-  },
-  {
-    term: 'mate',
-    definition:
-      'A partner for reproduction. Animals communicate to find mates.',
   },
   {
     term: 'colour',
@@ -9099,44 +8479,9 @@ const TERMS: LessonGlossaryEntry[] = [
       'The process of interpreting sensory information. Perception can be affected by language.',
   },
   {
-    term: 'relativity',
-    definition:
-      'The idea that language affects thought. Linguistic relativity is debated.',
-  },
-  {
-    term: 'term',
-    definition:
-      'A word with a specific meaning. Terms vary across languages.',
-  },
-  {
     term: 'culture',
     definition:
       'The customs and beliefs of a group. Culture influences language.',
-  },
-  {
-    term: 'effect',
-    definition:
-      'A change or result. Language can have effects on perception.',
-  },
-  {
-    term: 'thought',
-    definition:
-      'The process of thinking. Thought can occur without language.',
-  },
-  {
-    term: 'hypothesis',
-    definition:
-      'A proposed explanation. The Sapir-Whorf hypothesis links language and thought.',
-  },
-  {
-    term: 'determinism',
-    definition:
-      'The idea that one thing determines another. Linguistic determinism is rejected.',
-  },
-  {
-    term: 'spatial',
-    definition:
-      'Relating to space. Spatial language varies across languages.',
   },
   {
     term: 'memory',
@@ -9144,279 +8489,14 @@ const TERMS: LessonGlossaryEntry[] = [
       'The ability to store information. Memory can be affected by language.',
   },
   {
-    term: 'experiment',
-    definition:
-      'A test to discover something. Experiments test the Sapir-Whorf hypothesis.',
-  },
-  {
-    term: 'diacritic',
-    definition:
-      'A mark added to a letter. Diacritics indicate vowels in Brahmi.',
-  },
-  {
-    term: 'origin',
-    definition:
-      'The beginning or source. The origin of Brahmi is debated.',
-  },
-  {
     term: 'evidence',
     definition:
       'Facts that support a conclusion. Evidence is used to determine origins.',
   },
   {
-    term: 'indigenous',
-    definition:
-      'Native to a place. The indigenous origin of Brahmi is favoured.',
-  },
-  {
-    term: 'articulation',
-    definition:
-      'The production of speech sounds. Articulation is classified by place.',
-  },
-  {
-    term: 'generative',
-    definition:
-      'A system that generates structures. Generative grammar is a modern concept.',
-  },
-  {
     term: 'system',
     definition:
       'An organised set of parts. Language is a system of rules.',
-  },
-  {
-    term: 'writing',
-    definition:
-      'A system of symbols representing language. Writing is a recent invention.',
-  },
-  {
-    term: 'ideograph',
-    definition:
-      'A symbol representing an idea. Ideographs are used in early writing.',
-  },
-  {
-    term: 'phonetic',
-    definition:
-      'Relating to sounds. Phonetic writing represents speech sounds.',
-  },
-  {
-    term: 'abstraction',
-    definition:
-      'The process of making something general. Abstraction leads to writing.',
-  },
-  {
-    term: 'civilisation',
-    definition:
-      'An advanced human society. Civilisation is linked to writing.',
-  },
-  {
-    term: 'gesture',
-    definition:
-      'A movement of the body. Gestures are used in sign languages.',
-  },
-  {
-    term: 'structure',
-    definition:
-      'The arrangement of parts. Language has structure.',
-  },
-  {
-    term: 'emergence',
-    definition:
-      'The process of coming into being. Language emergence is studied.',
-  },
-  {
-    term: 'spontaneity',
-    definition:
-      'The quality of being unplanned. Spontaneous language creation occurs.',
-  },
-  {
-    term: 'school',
-    definition:
-      'An institution for education. Schools brought deaf children together.',
-  },
-  {
-    term: 'euphemism',
-    definition:
-      'A polite word replacing an unpleasant one. Euphemisms are common.',
-  },
-  {
-    term: 'treadmill',
-    definition:
-      'A cycle that repeats. The euphemism treadmill is a repeating cycle.',
-  },
-  {
-    term: 'polite',
-    definition:
-      'Socially acceptable. Polite words are used to avoid offence.',
-  },
-  {
-    term: 'taint',
-    definition:
-      'To become associated with something negative. Euphemisms become tainted.',
-  },
-  {
-    term: 'association',
-    definition:
-      'A connection between ideas. Association causes tainting.',
-  },
-  {
-    term: 'disability',
-    definition:
-      'A condition limiting abilities. Disability terms show the treadmill.',
-  },
-  {
-    term: 'social',
-    definition:
-      'Relating to society. Euphemisms are social phenomena.',
-  },
-  {
-    term: 'word',
-    definition:
-      'A unit of language. Words can be euphemisms.',
-  },
-  {
-    term: 'code-switching',
-    definition:
-      'Alternating between languages in conversation. Code-switching is common.',
-  },
-  {
-    term: 'bilingual',
-    definition:
-      'Fluent in two languages. Bilinguals code-switch.',
-  },
-  {
-    term: 'fluency',
-    definition:
-      'The ability to speak smoothly. Fluency is needed for code-switching.',
-  },
-  {
-    term: 'constraint',
-    definition:
-      'A limitation. Code-switching has grammatical constraints.',
-  },
-  {
-    term: 'competence',
-    definition:
-      'The ability to use language. Bilingual competence is real.',
-  },
-  {
-    term: 'identity',
-    definition:
-      'A sense of self. Code-switching reflects identity.',
-  },
-  {
-    term: 'sentence',
-    definition:
-      'A grammatical unit. Code-switching can occur within sentences.',
-  },
-  {
-    term: 'conversation',
-    definition:
-      'An exchange of speech. Code-switching occurs in conversation.',
-  },
-  {
-    term: 'slang',
-    definition:
-      'Informal language. Internet slang is widespread.',
-  },
-  {
-    term: 'internet',
-    definition:
-      'A global network. Internet slang spreads online.',
-  },
-  {
-    term: 'abbreviation',
-    definition:
-      'A shortened form. Abbreviations are common in slang.',
-  },
-  {
-    term: 'meme',
-    definition:
-      'A cultural unit spreading online. Memes are part of slang.',
-  },
-  {
-    term: 'platform',
-    definition:
-      'A digital service. Platforms drive slang evolution.',
-  },
-  {
-    term: 'technology',
-    definition:
-      'Applied science. Technology drives language change.',
-  },
-  {
-    term: 'change',
-    definition:
-      'The process of becoming different. Language change is constant.',
-  },
-  {
-    term: 'evolution',
-    definition:
-      'The process of development. Slang evolution is rapid.',
-  },
-  {
-    term: 'letter',
-    definition:
-      'A symbol in an alphabet. Letters represent sounds.',
-  },
-  {
-    term: 'acrophony',
-    definition:
-      'Using a picture for its initial sound. Acrophony is used in early alphabets.',
-  },
-  {
-    term: 'form',
-    definition:
-      'The shape of a letter. Letter forms evolved over time.',
-  },
-  {
-    term: 'picture',
-    definition:
-      'A visual representation. Early letters were pictures.',
-  },
-  {
-    term: 'endangered',
-    definition:
-      'At risk of extinction. Endangered languages are losing speakers.',
-  },
-  {
-    term: 'speaker',
-    definition:
-      'A person who speaks a language. Speakers are the life of a language.',
-  },
-  {
-    term: 'diversity',
-    definition:
-      'Variety. Linguistic diversity is vast.',
-  },
-  {
-    term: 'cognition',
-    definition:
-      'Mental processes. Languages reveal cognition.',
-  },
-  {
-    term: 'death',
-    definition:
-      'The end of a language. Language death is tragic.',
-  },
-  {
-    term: 'constructed',
-    definition:
-      'Invented or created. Constructed languages are deliberately made.',
-  },
-  {
-    term: 'klingon',
-    definition:
-      'A constructed language from Star Trek. Klingon has a complex grammar.',
-  },
-  {
-    term: 'esperanto',
-    definition:
-      'A constructed language for international use. Esperanto was created in 1887.',
-  },
-  {
-    term: 'design',
-    definition:
-      'The process of planning. Language design is possible.',
   },
   {
     term: 'theory',
@@ -9427,66 +8507,6 @@ const TERMS: LessonGlossaryEntry[] = [
     term: 'manuscript',
     definition:
       'A handwritten document. The Voynich Manuscript is undeciphered.',
-  },
-  {
-    term: 'voynich',
-    definition:
-      'Relating to the Voynich Manuscript. The Voynich Manuscript is mysterious.',
-  },
-  {
-    term: 'cryptanalysis',
-    definition:
-      'The study of breaking codes. Cryptanalysis has failed on the Voynich.',
-  },
-  {
-    term: 'botanical',
-    definition:
-      'Relating to plants. The Voynich has botanical illustrations.',
-  },
-  {
-    term: 'illustration',
-    definition:
-      'A picture in a book. The Voynich has strange illustrations.',
-  },
-  {
-    term: 'mystery',
-    definition:
-      'Something unexplained. The Voynich Manuscript is a mystery.',
-  },
-  {
-    term: 'unknown',
-    definition:
-      'Not known. The Voynich script is unknown.',
-  },
-  {
-    term: 'expectation',
-    definition:
-      'A belief about what will happen. Expectations affect perception.',
-  },
-  {
-    term: 'sensation',
-    definition:
-      'A physical feeling. Sensations can be false.',
-  },
-  {
-    term: 'priming',
-    definition:
-      'Preparing the mind for a stimulus. Priming causes false detection.',
-  },
-  {
-    term: 'detection',
-    definition:
-      'The act of noticing. Detection can be erroneous.',
-  },
-  {
-    term: 'error',
-    definition:
-      'A mistake. Perceptual errors are systematic.',
-  },
-  {
-    term: 'phone',
-    definition:
-      'A mobile device. Phone use is linked to phantom vibrations.',
   },
   {
     term: 'brain',
@@ -9602,6 +8622,76 @@ const TERMS: LessonGlossaryEntry[] = [
     term: 'turbine',
     definition:
       'A machine that extracts energy from a moving fluid, such as steam, water, or air, by turning a shaft. Turbines drive generators and jet engines.',
+  },
+  {
+    term: 'digit',
+    definition:
+      'A single symbol used to write a number, such as 0 to 9 in the decimal system. The word comes from Latin digitus, finger, because people once counted on their fingers.',
+  },
+  {
+    term: 'cipher',
+    definition:
+      'A secret method of writing, either by substituting symbols for letters or by hiding a message inside another one. A cipher is different from a code, which replaces whole words or phrases with agreed signs.',
+  },
+  {
+    term: 'code',
+    definition:
+      'An agreed system of signs that stands for words or ideas, used to send messages secretly or efficiently. Morse code, for example, replaces letters with dots and dashes.',
+  },
+  {
+    term: 'conlang',
+    definition:
+      'Short for constructed language: a language invented by a person rather than grown naturally in a community, such as Esperanto or Klingon.',
+  },
+  {
+    term: 'language isolate',
+    definition:
+      'A language with no known relatives. Basque, Korean, and the Pirahã language of the Amazon are all isolates: they cannot be traced back to a shared ancestor with any other living language.',
+  },
+  {
+    term: 'numeral',
+    definition:
+      'A word or symbol that stands for a number, such as the English word seven or the Roman numeral VII. Different languages use different numeral systems.',
+  },
+  {
+    term: 'olfactory',
+    definition:
+      'Relating to the sense of smell. Olfactory signals are chemical messages carried through the air, used by many animals and, in a few human societies, deliberately as a signalling channel.',
+  },
+  {
+    term: 'larva',
+    definition:
+      'The immature feeding stage of an insect that undergoes complete metamorphosis, such as a maggot or a caterpillar. The larva looks nothing like the adult and usually eats different food.',
+  },
+  {
+    term: 'succession',
+    definition:
+      'The predictable order in which different species arrive and replace each other in a habitat over time, such as insects colonising a corpse in stages as decomposition proceeds.',
+  },
+  {
+    term: 'entomology',
+    definition:
+      'The scientific study of insects. Forensic entomology applies insect evidence to legal questions, especially estimating time since death.',
+  },
+  {
+    term: 'forensic',
+    definition:
+      'Relating to the use of scientific evidence in courts of law. Forensic science covers everything from fingerprints to insect evidence.',
+  },
+  {
+    term: 'blowfly',
+    definition:
+      'A family of flies, Calliphoridae, that lays eggs on dead animals within hours of death. Blowflies are usually the first insects to colonise a corpse and are the mainstay of forensic entomology.',
+  },
+  {
+    term: 'maggot',
+    definition:
+      'The larva of a fly. Maggots are legless, soft-bodied and eat decaying tissue; their size and stage of development reveal their age.',
+  },
+  {
+    term: 'postmortem interval',
+    definition:
+      'The time that has passed since death. In forensic work it is usually estimated as a minimum, because the evidence can only prove the body has been dead at least that long.',
   },
 ];
 
