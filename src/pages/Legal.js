@@ -2,7 +2,8 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import TermsScreen from '../screens/Terms';
 import PrivacyScreen from '../screens/Privacy';
-import RoadmapScreen from '../screens/Roadmap';
+// Roadmap pulls the curriculum counts; load it only when the roadmap is opened.
+const RoadmapScreen = React.lazy(() => import('../screens/Roadmap'));
 
 /**
  * The three documents, reused rather than rewritten.
