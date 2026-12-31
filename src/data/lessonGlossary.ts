@@ -863,6 +863,46 @@ const TERMS: LessonGlossaryEntry[] = [
       'The study of all the proteins a cell or organism produces, including their modifications. It sits one step below the genome in the flow of information.',
   },
   {
+    term: 'cell',
+    definition:
+      'The basic unit of life. Every living organism is made of one or more cells, and all the processes of life happen inside them.',
+  },
+  {
+    term: 'cell wall',
+    definition:
+      'A rigid layer outside the cell membrane that gives cells shape and protection. Bacteria and plant cells have one; animal cells do not.',
+  },
+  {
+    term: 'endospore',
+    definition:
+      'A dormant, highly resistant structure formed by some bacteria. It can survive boiling, radiation and long periods without nutrients.',
+  },
+  {
+    term: 'protist',
+    definition:
+      'A single-celled eukaryote that is not a plant, animal or fungus. The group is not a natural clade but a useful bucket for organisms like amoebas and paramecia.',
+  },
+  {
+    term: 'endosymbiont',
+    definition:
+      'An organism living inside another cell. Mitochondria and chloroplasts are thought to have evolved from ancient endosymbionts — bacteria that were engulfed but not digested.',
+  },
+  {
+    term: 'symbiosis',
+    definition:
+      'A close, long-term relationship between two different species. It can be mutualistic (both benefit), commensal (one benefits, the other is unaffected) or parasitic (one benefits at the other\'s expense).',
+  },
+  {
+    term: 'mycelium',
+    definition:
+      'The branching network of hyphae that forms the body of a fungus. A single mycelium can cover square kilometres and weigh tonnes.',
+  },
+  {
+    term: 'vector',
+    definition:
+      'An organism that transmits a pathogen from one host to another without being infected itself. Mosquitoes are the vector for malaria; ticks carry Lyme disease.',
+  },
+  {
     term: 'free indirect discourse',
     definition:
       'A narrative mode in which a character\'s thoughts are reported in the character\'s own idiom, without quotation marks, so narrator and character blur.',

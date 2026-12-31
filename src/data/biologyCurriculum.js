@@ -3,6 +3,9 @@ import { BIOLOGY_HEREDITY } from './lessonHeredity';
 import { BIOLOGY_MUTATIONS } from './lessonMutations';
 import { BIOLOGY_GENETIC_DISORDERS } from './lessonGeneticDisorders';
 import { BIOLOGY_GENOMICS } from './lessonGenomics';
+import { BIOLOGY_BACTERIA } from './lessonBacteria';
+import { BIOLOGY_FUNGI } from './lessonFungi';
+import { BIOLOGY_PROTOZOA } from './lessonProtozoa';
 /**
  * Biology curriculum for VELORA.
  *
@@ -299,3 +302,6 @@ BIOLOGY_CURRICULUM.modules.push(BIOLOGY_HEREDITY);
 BIOLOGY_CURRICULUM.modules.push(BIOLOGY_MUTATIONS);
 BIOLOGY_CURRICULUM.modules.push(BIOLOGY_GENETIC_DISORDERS);
 BIOLOGY_CURRICULUM.modules.push(BIOLOGY_GENOMICS);
+BIOLOGY_CURRICULUM.modules.push(BIOLOGY_BACTERIA);
+BIOLOGY_CURRICULUM.modules.push(BIOLOGY_FUNGI);
+BIOLOGY_CURRICULUM.modules.push(BIOLOGY_PROTOZOA);
