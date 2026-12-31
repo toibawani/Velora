@@ -3338,6 +3338,11 @@ const TERMS: LessonGlossaryEntry[] = [
       "The band above the gap in which electrons can move freely and carry current.",
   },
   {
+    term: "dielectric",
+    definition:
+      "An insulating material placed between a capacitor's plates. It reduces the electric field for a given charge, which raises the stored energy.",
+  },
+  {
     term: "dopant",
     definition:
       "An impurity atom added to a crystal to change its carrier type and density.",

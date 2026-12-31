@@ -2,7 +2,7 @@ export const MEDICINE_EPIDEMIOLOGY = {
   id: 'medicine-epidemiology',
   title: 'Epidemiology',
   intro:
-    'Epidemiology is the study of how diseases spread and can be controlled in populations. and can be controlled in populations. Epidemiology tracks disease patterns, identifies risk factors, and evaluates interventions to improve public health.',
+    'Epidemiology is the study of how diseases spread and can be controlled in populations. It asks who gets sick, why, and what can be done about it.',
   topics: [
     {
       id: 'epidemiology',
@@ -11,45 +11,53 @@ export const MEDICINE_EPIDEMIOLOGY = {
       minutes: 20,
       reviewed: false,
       story:
-        'Epidemiology studies how diseases affect populations. [[epidemiology]] is essential for public health. rather than individuals. It asks questions like: how many people are sick, where are they, what caused the illness, and what can be done to prevent it. The field grew from tracking outbreaks of infectious disease, but now covers chronic diseases, injuries, and health behaviours. John Snow mapped cholera cases in London in 1854 and found the source was a water pump. That single study founded modern epidemiology. Today, epidemiologists use large datasets and statistical methods to find patterns that save lives.',
+        'In the summer of 1854, London was in the middle of its third cholera outbreak in a decade. A physician named John Snow did not accept the prevailing theory that cholera was carried by bad air. He mapped every death he could find, dot by dot, on a street plan of Soho, and the dots clustered around a single public water pump on Broad Street. When the pump handle was removed — though some historians doubt whether that alone stopped the outbreak — the deaths fell. Snow had just demonstrated that a disease could be traced to a specific source in the environment, and in doing so he founded modern [[epidemiology]]: the science of finding patterns in disease that no individual doctor could see.',
       sections: [
         {
-          heading: 'Descriptive epidemiology',
+          heading: 'What epidemiology actually studies',
           body:
-            'Descriptive epidemiology answers who, what, where, and when. It counts cases, maps locations, and tracks trends over time. The basic measures are incidence (new cases per unit time) and prevalence (total cases at a point in time). A line list records each case with details like age, sex, and location. Descriptive studies generate hypotheses but cannot test them. They are the first step in any outbreak investigation.',
+            'Medicine treats patients one at a time. Epidemiology studies the population those patients come from. It asks different questions: not "why is this person sick" but "why are these people sick and those people not?" The field covers infectious diseases, chronic conditions like heart disease and cancer, injuries, mental health, and the social conditions that shape all of them. Its methods — counting cases, comparing groups, testing interventions — are designed for a world where you cannot run controlled experiments on entire cities. When COVID-19 arrived in 2020, epidemiologists were the ones tracking case counts, modelling spread, and evaluating whether masks and lockdowns worked, often in real time and under public scrutiny.',
         },
         {
-          heading: 'Analytic epidemiology',
+          heading: 'The two basic numbers',
           body:
-            'Analytic epidemiology tests hypotheses about causes. It compares groups to find risk factors and protective factors. Cohort studies follow people over time to see who gets sick. Case-control studies compare sick people to healthy people to find exposures that differ. Randomised controlled trials are the gold standard but are not always possible. Each design has strengths and weaknesses. The choice depends on the question, the disease, and the resources available.',
+            'Every epidemiological study starts with two counts. Incidence is the number of new cases per unit time — how fast the disease is appearing. Prevalence is the total number of cases at a point in time — how much of the disease is already there. A disease can have high incidence and low prevalence if people recover quickly, like the common cold. It can have low incidence and high prevalence if it is chronic and rarely fatal, like diabetes. Confusing the two leads to real errors: during an outbreak, prevalence lags behind incidence, so a falling case count can mean either that the epidemic is ending or that testing has collapsed.',
         },
         {
-          heading: 'Measures of association',
+          heading: 'From description to cause',
           body:
-            'Epidemiologists use relative risk and odds ratios to measure how strongly an exposure relates to disease. A relative risk of 2 means the exposed group has twice the risk. An odds ratio approximates relative risk when disease is rare. Confidence intervals show the range of plausible values. A confidence interval that includes 1 means the association may not be real. These measures help distinguish true risk factors from chance findings.',
+            'The first step in any investigation is descriptive: who is getting sick (age, sex, occupation), where (mapping cases), and when (an epidemic curve). These patterns generate hypotheses — a cluster among meatpackers suggests a workplace exposure, a spike after a festival suggests food or water. Analytic epidemiology then tests those hypotheses by comparing groups. Cohort studies follow people forward in time to see who develops the disease; case-control studies start with sick people and look back at what they were exposed to. The gold standard is the randomised controlled trial, where participants are randomly assigned to treatment or control, because randomisation balances out confounders — the hidden variables that make exposed and unexposed groups different in ways unrelated to the exposure.',
         },
         {
-          heading: 'Outbreak investigation',
+          heading: 'Association is not causation',
           body:
-            'An outbreak investigation has clear steps. First, verify the diagnosis and confirm an outbreak exists. Then define a case and count cases. Next, describe the outbreak by person, place, and time. Then form hypotheses about the source. Test hypotheses with analytic studies. Finally, implement control measures and communicate findings. Each step builds on the last. Speed matters because outbreaks grow exponentially. The investigation must balance thoroughness with urgency.',
+            'Epidemiology rarely proves cause directly; it builds a case for it. In 1965 Sir Richard Doll and Austin Bradford Hill published the first study linking smoking to lung cancer, and Hill followed it with criteria for judging causation: strength of association, consistency across studies, temporality (the cause must precede the effect), dose-response relationship, and biological plausibility. These are guidelines, not laws — no single criterion is decisive. The classic cautionary tale is the association between coffee and heart disease reported in the 1970s, which dissolved when researchers realised coffee drinkers were also more likely to smoke. Confounding — a third variable driving both exposure and outcome — is the permanent enemy of observational epidemiology.',
         },
         {
-          heading: 'Epidemiology in practice',
+          heading: 'The outbreak investigation',
           body:
-            'Modern epidemiology uses big data, genomics, and advanced statistics. Surveillance systems track diseases in real time. Genomic epidemiology traces pathogen evolution and spread. Pharmacoepidemiology studies drug safety and effectiveness in populations. Social epidemiology examines how income, education, and environment affect health. The field continues to evolve as new diseases emerge and new data sources become available.',
+            'When a cluster of illness appears, epidemiologists follow a roughly standard sequence. First, verify that the cases are real and that the number is unusual for the place and season. Then define a case precisely — what symptoms, what tests, what time window — and count every case that fits. Describe the outbreak by person, place, and time to find the pattern. Form hypotheses about the source, then test them: compare sick people to healthy ones for exposures like food, water, travel, or contacts. Finally, implement control measures — recalling contaminated food, closing a water source, isolating cases — and communicate findings so the public and other agencies can act. Speed matters because most infectious diseases grow exponentially: a delay of a few days can mean the difference between dozens of cases and thousands.',
+        },
+        {
+          heading: 'The modern toolkit',
+          body:
+            'Contemporary epidemiology runs on data and computation that Snow could not have imagined. Surveillance systems track reportable diseases in real time. Genomic epidemiology sequences the genomes of pathogens to trace transmission chains — during COVID-19, sequencing showed how variants like Delta and Omicron moved through populations and which mutations mattered. Big data from electronic health records lets researchers study millions of patients rather than hundreds. But the field still rests on the same logic Snow used: careful counting, honest comparison, and the humility to say "we do not know yet" when the evidence is thin.',
         },
       ],
       connections: [
         'Epidemiology is the foundation of public health.',
         'It provides the evidence for health policy decisions.',
+        'The same methods — counting, comparing, testing hypotheses — underlie all population science.',
       ],
       uncertainty:
-        'Observational studies can show association but not causation. Confounding variables may explain apparent links.',
+        'Observational studies can show association but not causation. Confounding variables may explain apparent links. Even randomised trials have limits: they are expensive, can be unethical for harmful exposures, and may not generalise to real-world populations.',
       career:
         'Epidemiologists, public health officers, and health researchers.',
       sources: [
-        { label: 'Wikipedia, "Epidemiology"', url: 'https://en.wikipedia.org/wiki/Epidemiology' },
+        { label: 'John Snow, "On the Mode of Communication of Cholera" (1855)', url: 'https://en.wikipedia.org/wiki/On_the_Mode_of_Communication_of_Cholera' },
         { label: 'CDC, "Principles of Epidemiology"', url: 'https://www.cdc.gov/csels/dsepd/ss1978/lesson1/section1.html' },
+        { label: 'Wikipedia, "Epidemiology"', url: 'https://en.wikipedia.org/wiki/Epidemiology' },
+        { label: 'Wikipedia, "Bradford Hill criteria"', url: 'https://en.wikipedia.org/wiki/Bradford_Hill_criteria' },
       ],
     },
   ],
