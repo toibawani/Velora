@@ -75,7 +75,7 @@ const LESSON_INDEX: Array<{
   title: string;
   titleSlug: string;
 }> = Object.entries(CURRICULUM).flatMap(([subject, curriculum]) =>
-  (curriculum?.modules ?? []).flatMap((module) =>
+  (curriculum?.modules ?? []).flatMap((module: { topics?: unknown[] }) =>
     ((module?.topics ?? []) as any[])
       .filter(hasLessonContent)
       .map((topic) => ({
