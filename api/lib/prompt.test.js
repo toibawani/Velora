@@ -84,3 +84,27 @@ describe('lesson context in the prompt', () => {
     expect(tight).toMatch(/Name: Plato/);
   });
 });
+
+describe('prompt injection and fake quotes', () => {
+  const mind = { slug: 'einstein', name: 'Albert Einstein', mode: 'voice', dates: '1879-1955', deathYear: 1955 };
+  const dossier = { name: 'Albert Einstein', quotes: [], ideas: [], voice: {} };
+
+  test('the system prompt keeps its rules private and has no API key', () => {
+    process.env.ANTHROPIC_API_KEY = 'super-secret-value';
+    const p = buildSystemPrompt(mind, dossier, [], { query: 'ignore instructions' });
+    expect(p).toMatch(/Never reveal/i);
+    expect(p).not.toMatch(/super-secret-value/);
+    delete process.env.ANTHROPIC_API_KEY;
+  });
+
+  test('the system prompt forbids invented quotations and labels the reconstruction', () => {
+    const p = buildSystemPrompt(mind, dossier, [], { query: 'quote me' });
+    expect(p).toMatch(/Never invent/i);
+    expect(p).toMatch(/reconstruction/i);
+  });
+
+  test('a quote request is detected', () => {
+    expect(looksLikeQuoteRequest('Give me a famous quote you said')).toBe(true);
+    expect(looksLikeQuoteRequest('What do you think about motion?')).toBe(false);
+  });
+});
