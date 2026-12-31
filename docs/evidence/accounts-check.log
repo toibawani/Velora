@@ -1,0 +1,29 @@
+Accounts and data environment check — 2026-12-31
+$ which docker
+(no output; exit 1)
+$ docker info
+bash: docker: command not found
+$ which supabase
+(no output; exit 1)
+Result: Docker Desktop and Supabase CLI are NOT installed.
+Real Supabase account tests (signup, login, reset, expiry, user A vs user B) are UNVERIFIED on this machine.
+The fixture-backend browser tests (test-journey, test-authflows, test-account) use scripts/lib/fixtureBackend.js and are NOT proof for real Supabase.
+
+Exact install commands (macOS, Homebrew):
+  brew install --cask docker
+  open -a Docker        # wait until Docker Desktop reports the engine is running
+  brew install supabase/tap/supabase
+  supabase --version
+
+Then run a local Supabase stack and real account tests:
+  cd /Users/apple/velora
+  supabase init        # only if ./supabase is not configured
+  supabase start
+  supabase status      # copy API URL and anon key into .env.local
+  # .env.local:
+  # REACT_APP_SUPABASE_URL=http://127.0.0.1:54321
+  # REACT_APP_SUPABASE_ANON_KEY=<anon key from supabase status>
+  npm start
+  # Verify: signup, email confirm link, login, logout, forgot/reset password,
+  # expired session, refresh, and two users A/B cannot read each other's rows.
+  # Apply migrations from supabase/migrations first with: supabase db reset

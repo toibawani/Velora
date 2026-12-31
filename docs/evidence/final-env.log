@@ -1,0 +1,5 @@
+
+> velora@0.1.0 test:env
+> node scripts/check-env.js
+
+Env drift check passed (27 vars).

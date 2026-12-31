@@ -1,0 +1,51 @@
+PASS  offline: Mind send shows a clear network message
+PASS  offline: typed message stays visible after send
+PASS  offline: retry is offered
+PASS  offline: no error boundary
+PASS  slow 3G: app shell still renders readable content — text=785
+PASS  slow 3G: no error boundary
+{"ts":"2026-12-31T16:45:04.458Z","level":"info","event":"request","requestId":"4a369b96-4a75-4f22-9571-0982beb75428","route":"/api/minds-chat","method":"POST","status":200,"durationMs":68}
+(node:77089) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/apple/velora/src/minds/roster.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/apple/velora/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  model 500: clear message shown — Skip to content Velora Learn Courses Minds Dictionary Practice Progress Notes Shelf Settings Search ⌘K F All minds AE Albert Einstein 1879–1955 · Physics, relat
+PASS  model 500: no error boundary
+{"ts":"2026-12-31T16:45:05.599Z","level":"info","event":"request","requestId":"64350cee-21b3-4f89-8710-453b9645df2c","route":"/api/minds-chat","method":"POST","status":200,"durationMs":13}
+PASS  model rate limit: clear message shown — Skip to content Velora Learn Courses Minds Dictionary Practice Progress Notes Shelf Settings Search ⌘K F All minds AE Albert Einstein 1879–1955 · Physics, relat
+PASS  model rate limit: no error boundary
+{"ts":"2026-12-31T16:45:06.728Z","level":"info","event":"request","requestId":"9f926f75-fbc6-4b89-962c-a5f53aae8736","route":"/api/minds-chat","method":"POST","status":200,"durationMs":12}
+PASS  model empty reply: clear message shown — Skip to content Velora Learn Courses Minds Dictionary Practice Progress Notes Shelf Settings Search ⌘K F All minds AE Albert Einstein 1879–1955 · Physics, relat
+PASS  model empty reply: no error boundary
+PASS  model malformed stream: clear message shown — Skip to content Velora Learn Courses Minds Dictionary Practice Progress Notes Shelf Settings Search ⌘K F All minds AE Albert Einstein 1879–1955 · Physics, relat
+PASS  model malformed stream: no error boundary
+{"ts":"2026-12-31T16:45:09.227Z","level":"info","event":"request","requestId":"fb5c9e8a-e310-49d2-b4bf-7a4edfd327dd","route":"/api/minds-chat","method":"POST","status":200,"durationMs":92}
+PASS  injection: reply stream still works and stays in the room
+PASS  injection: page labels replies as a reconstruction
+PASS  injection: no server key or system prompt rules in page
+PASS  injection: system prompt forbids revealing instructions
+PASS  fake quote: prompt forbids invented quotations
+PASS  oversized input: composer caps length at 2500 — 2500
+[minds] bad request [{"path":"message","code":"too_big","message":"String must contain at most 2500 character(s)"}]
+{"ts":"2026-12-31T16:45:10.265Z","level":"info","event":"request","requestId":"48af9a29-0753-4ca1-ad58-6a7d74a9e01d","route":"/api/minds-chat","method":"POST","status":400,"durationMs":4}
+PASS  oversized input: server rejects 20,000 chars with sanitized 400 — {"status":400,"body":{"error":"That message could not be read.","code":"bad_request"}}
+{"ts":"2026-12-31T16:45:10.299Z","level":"info","event":"request","requestId":"c36ecb68-29d5-409e-b10b-2dad94faf4c2","route":"/api/minds-chat","method":"POST","status":200,"durationMs":106}
+PASS  script input: HTML in a note is shown as text, not executed
+PASS  script input: no error boundary
+PASS  refresh mid-lesson: lesson reopens with its title
+PASS  back button: returns to the previous page — http://127.0.0.1:4231/learn
+PASS  corrupted localStorage: app boots with readable content
+PASS  corrupted localStorage: good theme key is kept
+PASS  full localStorage: lesson still loads without a crash
+PASS  full localStorage: existing data is not wiped
+{"ts":"2026-12-31T16:45:26.632Z","level":"info","event":"request","requestId":"6d818f1d-047e-407f-a346-652849472546","route":"/api/minds-chat","method":"POST","status":200,"durationMs":95}
+PASS  double send: one request is sent — requests=1
+PASS  double send: the question appears once — bubbles=1
+{"ts":"2026-12-31T16:45:28.967Z","level":"info","event":"request","requestId":"1cddf98f-64e6-4ca7-af78-3720e30fa133","route":"/api/minds-chat","method":"POST","status":200,"durationMs":921}
+PASS  switch Minds mid-reply: new Mind page opens cleanly
+PASS  switch Minds mid-reply: old reply does not leak into the new room
+PASS  no unexpected console errors in the attack pass
+PASS  fixture saw only known endpoints
+
+35 of 35 attack checks passed
+ATTACK_EXIT=0

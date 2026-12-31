@@ -1,0 +1,15 @@
+
+> velora@0.1.0 lh
+> node scripts/lighthouse.js
+
+
+route      | perf | a11y | best | LCP ms | CLS   | TBT ms | KB    | requests
+-----------+------+------+------+--------+-------+--------+-------+---------
+/          |   41 |  100 |   96 |  89951 |     0 |   2582 | 17009 | 19
+/login     |   39 |  100 |   96 |  90082 | 0.079 |   2912 | 17023 | 19
+/privacy   |   41 |  100 |   96 |  91457 |     0 |   3153 | 17234 | 21
+
+written to docs/lighthouse-round4.json
+protected routes (home, lesson, deep read, minds) were not measured:
+they redirect a sessionless browser to /login.
+LH=0

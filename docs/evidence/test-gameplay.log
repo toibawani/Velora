@@ -1,0 +1,62 @@
+
+> velora@0.1.0 test:gameplay
+> node scripts/gamePlayAudit.js
+
+[PASS] mouse    quiz           instructions and answer options are clear
+[FAIL] mouse    quiz           deck count matches the question bank — 79 questions
+[FAIL] mouse    quiz           playthrough completed — Target not found: {"selector":".quiz-option"}
+[PASS] mouse    scrabble       instructions, definition and letter rack are shown
+[FAIL] mouse    scrabble       playthrough completed — Timed out after 3000ms waiting for scrabble wrong feedback
+[PASS] mouse    chain          instructions name the chain and how to build it
+[FAIL] mouse    chain          playthrough completed — Target not found: {"text":"Proteins","exact":true,"selector":".concept-btn"}
+[PASS] mouse    duel           definition, input and 60s clock are shown
+[PASS] mouse    duel           the input is not autofocused on a touch screen
+[FAIL] mouse    duel           playthrough completed — Timed out after 2500ms waiting for duel correct Opportunity Cost
+[PASS] mouse    brain          all four mental game tabs are present
+[PASS] mouse    brain          all four arcade games are present
+[FAIL] mouse    brain          playthrough completed — Timed out after 4000ms waiting for reflex round 1
+[PASS] touch    quiz           instructions and answer options are clear
+[FAIL] touch    quiz           deck count matches the question bank — 79 questions
+[FAIL] touch    quiz           playthrough completed — Timed out after 4000ms waiting for quiz feedback
+[PASS] touch    scrabble       instructions, definition and letter rack are shown
+[FAIL] touch    scrabble       playthrough completed — Target not found: {"selector":"button[aria-label=\"Letter A\"]:not(.used)"}
+[PASS] touch    chain          instructions name the chain and how to build it
+[FAIL] touch    chain          playthrough completed — Target not found: {"selector":".btn-submit-chain"}
+[PASS] touch    duel           definition, input and 60s clock are shown
+[PASS] touch    duel           the input is not autofocused on a touch screen
+[PASS] touch    duel           definition and input are below the header with room for a keyboard
+[FAIL] touch    duel           playthrough completed — Timed out after 2500ms waiting for duel correct Opportunity Cost
+[PASS] touch    brain          all four mental game tabs are present
+[PASS] touch    brain          all four arcade games are present
+[FAIL] touch    brain          playthrough completed — Timed out after 4000ms waiting for reflex go 1
+[PASS] keyboard quiz           instructions and answer options are clear
+[FAIL] keyboard quiz           deck count matches the question bank — 79 questions
+[PASS] keyboard quiz           every question gives right/wrong feedback with an explanation
+[PASS] keyboard quiz           all questions in the deck were played
+[FAIL] keyboard quiz           score is 10 points per correct answer — 20 vs 200
+[PASS] keyboard quiz           percentage equals correct / attempted
+[PASS] keyboard quiz           missed answers are reviewed on the end screen
+[FAIL] keyboard quiz           best score is saved
+[PASS] keyboard quiz           Play again restarts from the first question at zero
+[FAIL] keyboard quiz           result survives refresh on Practice hub — {"key":"quiz","bests":[]}
+[PASS] keyboard quiz           Back returns to /practice
+[PASS] keyboard quiz           no console errors
+[PASS] keyboard scrabble       instructions, definition and letter rack are shown
+[PASS] keyboard scrabble       every level advances after a correct word
+[PASS] keyboard scrabble       final score is 100 points per solved word
+[FAIL] keyboard scrabble       best score is saved with the right maximum
+[PASS] keyboard scrabble       Play again restarts at level one with score zero
+[FAIL] keyboard scrabble       result survives refresh on Practice hub — {"key":"scrabble","bests":[]}
+[PASS] keyboard scrabble       Back returns to /practice
+[PASS] keyboard scrabble       no console errors
+[PASS] keyboard chain          instructions name the chain and how to build it
+[FAIL] keyboard chain          playthrough completed — Target not found: {"text":"Mass","exact":true,"selector":".concept-btn"}
+[PASS] keyboard duel           definition, input and 60s clock are shown
+[PASS] keyboard duel           the input is not autofocused on a touch screen
+[FAIL] keyboard duel           playthrough completed — Timed out after 2500ms waiting for duel correct Opportunity Cost
+[PASS] keyboard brain          all four mental game tabs are present
+[PASS] keyboard brain          all four arcade games are present
+[FAIL] keyboard brain          playthrough completed — Timed out after 4000ms waiting for reflex round 1
+
+34 passed, 21 failed
+TEST_gameplay=1

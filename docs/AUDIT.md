@@ -40,10 +40,10 @@ done; **BLOCKED** = needs an owner action or a service not available here;
 | A9 | High | Error fallback showed raw error text and component stack, and recovery was reload-only. | Throw in a child component. | `src/components/ErrorBoundary.js` | FIXED — no stack rendered, "Try again" remounts children. Tests added. |
 | A10 | High | Only one app-level error boundary existed; one broken feature could blank the app. | Make any route module throw. | `src/App.js` | FIXED — every route is wrapped in its own `FeatureBoundary`; boundary resets on navigation. |
 | A11 | Medium | New language quota env names were missing from env drift docs. | `npm run test:env` failed with 9 failures. | `.env.example`, `docs/MERGE_CHECKLIST.md` | FIXED — variables listed; `npm run test:env` passes. |
-| A12 | Medium | Storage reads are versioned and wrapped, but not every key is schema-validated with Zod on read. | Write a malformed-but-JSON payload into a key; domain code may accept partial data. | `src/utils/storage.js` and callers | OPEN — current layer recovers corrupt JSON and quotas without wiping data; per-key Zod validation is not complete. |
-| A13 | Medium | `npm audit --omit=dev` reports 47 findings (1 critical, 26 high) mostly in CRA build tooling and router/zod advisories. | `npm audit --omit=dev` | `package-lock.json` | OPEN — fixing needs breaking upgrades (CRA migration, router 7, zod 4). Documented in `docs/LIMITATIONS.md`; no `--force` used. |
+| A12 | Medium | Storage reads are versioned and wrapped, but not every key is schema-validated with Zod on read. | Write a malformed-but-JSON payload into a key; domain code may accept partial data. | `src/utils/storage.js` and callers | FIXED — every registered key and runtime key family has a Zod schema; invalid reads return the fallback and keep the raw value on disk. Regression tests in `storageRegistry.test.js`; evidence in `docs/AUDIT-ROUND-2.md`. |
+| A13 | Medium | `npm audit --omit=dev` reports 47 findings (1 critical, 26 high) mostly in CRA build tooling and router/zod advisories. | `npm audit --omit=dev` | `package-lock.json` | CLASSIFIED — none are user-reachable in this client-only app: router advisories need attacker-controlled redirects/SSR, zod needs oversized constrained collections, and the rest are CRA build/dev tooling not shipped in `build/`. Breaking upgrades (CRA migration, router 7, zod 4) still need an owner decision; no `--force` used. Details in `docs/AUDIT-ROUND-2.md`. |
 | A14 | High | Live accounts (signup, login, reset, expired session, duplicate email, refresh) not tested against a real Supabase or Docker instance. | Run against local Supabase; Docker unavailable here. | `src/auth/*`, `supabase/*` | BLOCKED — unverified; fixture tests are not proof. |
-| A15 | High | Full manual click-through of every route/control on desktop and 360px in a real browser was not run this session. | Run browser audits with Chrome and the fixture build. | `scripts/*` | UNVERIFIED — prior audit records exist; this session ran focused Jest, API tests, build and lint only. |
+| A15 | High | Full manual click-through of every route/control on desktop and 360px in a real browser was not run this session. | Run browser audits with Chrome and the fixture build. | `scripts/*` | TESTED — feature map, map-driven Chrome crawler at 1440/360, attack suite, Minds fake-model suite and fixture flows are recorded in `docs/AUDIT-ROUND-2.md` and `docs/evidence/`. Real hosted-Supabase accounts remain A14. |
 | A16 | Low | Languages feature routes are hidden by default (`FEATURES.languages = false`). | Visit `/languages`; falls through to 404. | `src/config/features.js`, `src/App.js` | Known state — routes still exist and are boundary-wrapped when enabled; not changed. |
 | A17 | Low | Secrets scan of history: only variable names and fixtures found; no live key detected. | `git log --all -p` scan. | repo history | PASS — if any key exists in local `.env` it is git-ignored and must still be rotated if shared. |
 
@@ -51,15 +51,16 @@ done; **BLOCKED** = needs an owner action or a service not available here;
 
 | Command | Result |
 | --- | --- |
-| `npm run test:api` | PASS — 12 suites, 62 tests |
+| `npm run test:api` | PASS — 12 suites, 65 tests |
 | `npm run lint:all` | PASS — 0 warnings, 0 errors |
 | `npm run typecheck` | PASS |
 | `npm run build` | PASS |
-| `npm run test:env` | PASS after A11 fix |
+| `npm run test:env` | PASS — 27 vars (round 2 rerun) |
 | Focused Jest (`ErrorBoundary`, `App.test`, `QuantumQuiz`, `Quiz`) | PASS — 3 suites, 42 tests |
 | Secret scan of `build/` | PASS — no secret markers or server-only env names |
 | `git log --all -p` secret scan | PASS — names only, no live key |
-| `npm audit --omit=dev` | 47 findings (documented, open) |
+| `npm audit --omit=dev` | 47 findings (classified in `docs/AUDIT-ROUND-2.md`) |
+| Browser round 2 | See `docs/AUDIT-ROUND-2.md` and `docs/evidence/` |
 
 ## Owner steps still needed
 

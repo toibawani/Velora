@@ -1,0 +1,30 @@
+
+> velora@0.1.0 test:authflows
+> node scripts/authFlowCheck.js
+
+PASS  a wrong password names the problem and keeps the form
+PASS  a correct password signs in and lands on the app
+PASS  log out returns the visitor to the cover and closes the app
+PASS  a reload keeps the reader signed in
+PASS  an expired session refreshes itself and stays in the app
+PASS  a dead session lands on sign in, not a blank screen
+… checking two tabs
+PASS  log out in one tab signs the other tab out
+… checking slow network
+PASS  a slow sign-in shows a pending button and cannot be sent twice — {"text":"Signing in…","disabled":true}
+PASS  a slow sign-in still finishes
+PASS  a mismatched confirmation stops sign-up
+PASS  sign-up lands on the confirmation screen with a resend option
+PASS  the confirmation screen can resend the link
+PASS  a recovery link saves the new password
+PASS  the new password signs in after recovery
+PASS  a reset link opened on another device explains itself and offers a new link
+PASS  a used reset link no longer works and says so
+PASS  an already-registered email says so and keeps one account
+PASS  a weak password is refused before an account is made
+PASS  double-clicking sign in sends one request and signs in once — token requests: 1
+PASS  an expired email link explains itself and does not confirm the address
+PASS  a used email link cannot be used again
+
+21 of 21 checks passed
+TEST_authflows=0

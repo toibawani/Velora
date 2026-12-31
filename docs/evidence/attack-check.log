@@ -1,0 +1,37 @@
+35 of 35 attack checks passed
+
+PASS  offline: Mind send shows a clear network message
+PASS  offline: typed message stays visible after send
+PASS  offline: retry is offered
+PASS  offline: no error boundary
+PASS  slow 3G: app shell still renders readable content — text=785
+PASS  slow 3G: no error boundary
+PASS  model 500: clear message shown — Skip to content Velora Learn Courses Minds Dictionary Practice Progress Notes Shelf Settings Search ⌘K F All minds AE Albert Einstein 1879–1955 · Physics, relat
+PASS  model 500: no error boundary
+PASS  model rate limit: clear message shown — Skip to content Velora Learn Courses Minds Dictionary Practice Progress Notes Shelf Settings Search ⌘K F All minds AE Albert Einstein 1879–1955 · Physics, relat
+PASS  model rate limit: no error boundary
+PASS  model empty reply: clear message shown — Skip to content Velora Learn Courses Minds Dictionary Practice Progress Notes Shelf Settings Search ⌘K F All minds AE Albert Einstein 1879–1955 · Physics, relat
+PASS  model empty reply: no error boundary
+PASS  model malformed stream: clear message shown — Skip to content Velora Learn Courses Minds Dictionary Practice Progress Notes Shelf Settings Search ⌘K F All minds AE Albert Einstein 1879–1955 · Physics, relat
+PASS  model malformed stream: no error boundary
+PASS  injection: reply stream still works and stays in the room
+PASS  injection: page labels replies as a reconstruction
+PASS  injection: no server key or system prompt rules in page
+PASS  injection: system prompt forbids revealing instructions
+PASS  fake quote: prompt forbids invented quotations
+PASS  oversized input: composer caps length at 2500 — 2500
+PASS  oversized input: server rejects 20,000 chars with sanitized 400 — {"status":400,"body":{"error":"That message could not be read.","code":"bad_request"}}
+PASS  script input: HTML in a note is shown as text, not executed
+PASS  script input: no error boundary
+PASS  refresh mid-lesson: lesson reopens with its title
+PASS  back button: returns to the previous page — http://127.0.0.1:4231/learn
+PASS  corrupted localStorage: app boots with readable content
+PASS  corrupted localStorage: good theme key is kept
+PASS  full localStorage: lesson still loads without a crash
+PASS  full localStorage: existing data is not wiped
+PASS  double send: one request is sent — requests=1
+PASS  double send: the question appears once — bubbles=1
+PASS  switch Minds mid-reply: new Mind page opens cleanly
+PASS  switch Minds mid-reply: old reply does not leak into the new room
+PASS  no unexpected console errors in the attack pass
+PASS  fixture saw only known endpoints

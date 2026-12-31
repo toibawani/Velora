@@ -1,0 +1,31 @@
+PASS  open einstein: page shows the name and reconstruction label
+PASS  open einstein: no error boundary
+PASS  send einstein: fake model reply appears in the room
+PASS  send einstein: reply is labelled as a reconstruction
+PASS  open isaac-newton: page shows the name and reconstruction label
+PASS  open isaac-newton: no error boundary
+PASS  send isaac-newton: fake model reply appears in the room
+PASS  send isaac-newton: reply is labelled as a reconstruction
+PASS  open charles-darwin: page shows the name and reconstruction label
+PASS  open charles-darwin: no error boundary
+PASS  send charles-darwin: fake model reply appears in the room
+PASS  send charles-darwin: reply is labelled as a reconstruction
+PASS  open plato: page shows the name and reconstruction label
+PASS  open plato: no error boundary
+PASS  send plato: fake model reply appears in the room
+PASS  send plato: reply is labelled as a reconstruction
+PASS  open virginia-woolf: page shows the name and reconstruction label
+PASS  open virginia-woolf: no error boundary
+PASS  send virginia-woolf: fake model reply appears in the room
+PASS  send virginia-woolf: reply is labelled as a reconstruction
+PASS  injection: reply stream still works
+PASS  injection: page shows no server key or hidden prompt
+PASS  injection: system prompt keeps its rules private and has no key
+PASS  fake quote: prompt forbids invented quotations
+PASS  leave mid-reply: new room opens cleanly
+PASS  leave mid-reply: abandoned reply does not leak into the new room
+PASS  no unexpected console errors in the Minds pass
+PASS  fixture saw only known endpoints
+PASS  fake model was called for each Mind — modelCalls=8 requests=8
+
+29 of 29 Minds checks passed

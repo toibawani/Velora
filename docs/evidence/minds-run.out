@@ -1,0 +1,44 @@
+PASS  open einstein: page shows the name and reconstruction label
+PASS  open einstein: no error boundary
+(node:77280) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/apple/velora/src/minds/roster.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/apple/velora/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"ts":"2026-12-31T16:46:06.533Z","level":"info","event":"request","requestId":"b41bbfde-de70-447d-a60b-fa61c9250652","route":"/api/minds-chat","method":"POST","status":200,"durationMs":196}
+PASS  send einstein: fake model reply appears in the room
+PASS  send einstein: reply is labelled as a reconstruction
+PASS  open isaac-newton: page shows the name and reconstruction label
+PASS  open isaac-newton: no error boundary
+{"ts":"2026-12-31T16:46:08.113Z","level":"info","event":"request","requestId":"b6e636ae-7f53-4020-bee0-9cdec5a7b9e5","route":"/api/minds-chat","method":"POST","status":200,"durationMs":68}
+PASS  send isaac-newton: fake model reply appears in the room
+PASS  send isaac-newton: reply is labelled as a reconstruction
+PASS  open charles-darwin: page shows the name and reconstruction label
+PASS  open charles-darwin: no error boundary
+{"ts":"2026-12-31T16:46:09.885Z","level":"info","event":"request","requestId":"48131a89-c26d-448f-8d15-9ea9be408e53","route":"/api/minds-chat","method":"POST","status":200,"durationMs":54}
+PASS  send charles-darwin: fake model reply appears in the room
+PASS  send charles-darwin: reply is labelled as a reconstruction
+PASS  open plato: page shows the name and reconstruction label
+PASS  open plato: no error boundary
+{"ts":"2026-12-31T16:46:11.338Z","level":"info","event":"request","requestId":"f8e3de5c-1817-4f9a-8880-8d44f0321ea2","route":"/api/minds-chat","method":"POST","status":200,"durationMs":56}
+PASS  send plato: fake model reply appears in the room
+PASS  send plato: reply is labelled as a reconstruction
+PASS  open virginia-woolf: page shows the name and reconstruction label
+PASS  open virginia-woolf: no error boundary
+{"ts":"2026-12-31T16:46:14.107Z","level":"info","event":"request","requestId":"a31938ac-939a-494d-839b-31287bb6ba54","route":"/api/minds-chat","method":"POST","status":200,"durationMs":87}
+PASS  send virginia-woolf: fake model reply appears in the room
+PASS  send virginia-woolf: reply is labelled as a reconstruction
+{"ts":"2026-12-31T16:46:16.173Z","level":"info","event":"request","requestId":"92ab64f7-f4a1-4144-8651-8bf146fa4f1a","route":"/api/minds-chat","method":"POST","status":200,"durationMs":68}
+PASS  injection: reply stream still works
+PASS  injection: page shows no server key or hidden prompt
+PASS  injection: system prompt keeps its rules private and has no key
+PASS  fake quote: prompt forbids invented quotations
+{"ts":"2026-12-31T16:46:16.799Z","level":"info","event":"request","requestId":"3cb51f88-803d-4585-af94-fa7732c6aaf2","route":"/api/minds-chat","method":"POST","status":200,"durationMs":69}
+{"ts":"2026-12-31T16:46:18.230Z","level":"info","event":"request","requestId":"94f55787-b3af-4697-9432-bbf11e27d81b","route":"/api/minds-chat","method":"POST","status":200,"durationMs":943}
+PASS  leave mid-reply: new room opens cleanly
+PASS  leave mid-reply: abandoned reply does not leak into the new room
+PASS  no unexpected console errors in the Minds pass
+PASS  fixture saw only known endpoints
+PASS  fake model was called for each Mind — modelCalls=8 requests=8
+
+29 of 29 Minds checks passed
+MINDS_EXIT=0

@@ -1,38 +1,38 @@
 {
-  "measuredAt": "2026-12-29T04:37:06.670Z",
+  "measuredAt": "2026-12-31T16:54:00.465Z",
   "routes": [
     {
       "route": "/",
-      "performance": 64,
+      "performance": 69,
       "accessibility": 100,
-      "bestPractices": 100,
-      "lcpMs": 21153,
+      "bestPractices": 96,
+      "lcpMs": 6133,
       "cls": 0,
-      "tbtMs": 275,
-      "transferKb": 3860,
-      "requests": 19
+      "tbtMs": 225,
+      "transferKb": 779,
+      "requests": 17
     },
     {
       "route": "/login",
-      "performance": 63,
+      "performance": 66,
       "accessibility": 100,
-      "bestPractices": 100,
-      "lcpMs": 21462,
-      "cls": 0,
-      "tbtMs": 305,
-      "transferKb": 3873,
-      "requests": 19
+      "bestPractices": 96,
+      "lcpMs": 6234,
+      "cls": 0.079,
+      "tbtMs": 274,
+      "transferKb": 795,
+      "requests": 18
     },
     {
       "route": "/privacy",
-      "performance": 62,
+      "performance": 57,
       "accessibility": 100,
-      "bestPractices": 100,
-      "lcpMs": 22845,
+      "bestPractices": 96,
+      "lcpMs": 5687,
       "cls": 0,
-      "tbtMs": 346,
-      "transferKb": 4084,
-      "requests": 21
+      "tbtMs": 654,
+      "transferKb": 787,
+      "requests": 17
     }
   ]
 }

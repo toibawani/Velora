@@ -1,0 +1,69 @@
+
+> velora@0.1.0 test:layout
+> node scripts/layoutCheck.js
+
+1440px Front              h1=Black holes              offenders=0
+1440px Home               h1=Black holes              offenders=0
+1440px Learn              h1=Learn                    offenders=0
+1440px Courses            h1=Courses                  offenders=0
+1440px Course: overview   h1=Artificial Intelligence  offenders=0
+1440px Course: lesson     h1=What a computer is       offenders=0
+1440px Learn: field       h1=Science                  offenders=0
+1440px Learn: discipline  h1=Physics                  offenders=0
+1440px Learn: topic       h1=Motion                   offenders=0
+1440px Dialogues          h1=Dialogues                offenders=0
+1440px Dialogue: figure   h1=Intellectual Dialogues   offenders=0
+1440px Deep read          h1=Black holes              offenders=0
+1440px Minds              h1=Conversations with the p offenders=0
+1440px Mind: chat         h1=Albert Einstein          offenders=0
+1440px Dictionary         h1=Dictionary               offenders=0
+1440px Dictionary: entry  h1=Momentum                 offenders=0
+1440px Practice           h1=Practice                 offenders=0
+1440px Practice: game     h1=Concept Check            offenders=0
+1440px Me                 h1=Me                       offenders=0
+1440px Me: progress       h1=Progress                 offenders=0
+1440px Me: notes          h1=Notes and questions      offenders=0
+1440px Me: shelf          h1=Things you can explain   offenders=0
+1440px Me: next up        h1=Next up                  offenders=0
+1440px Me: settings       h1=Settings                 offenders=0
+1440px Me: account        h1=Account settings         offenders=0
+1440px Me: about          h1=About                    offenders=0
+1440px Auth callback      h1=Finishing sign-in        offenders=0
+1440px Privacy            h1=Privacy                  offenders=0
+1440px Terms              h1=Terms                    offenders=0
+1440px lesson:chemistry   offenders=0
+1440px lesson:biology     offenders=0
+375px Front              h1=Black holes              offenders=0
+375px Home               h1=Black holes              offenders=0
+375px Learn              h1=Learn                    offenders=0
+375px Courses            h1=Courses                  offenders=0
+375px Course: overview   h1=Artificial Intelligence  offenders=0
+375px Course: lesson     h1=What a computer is       offenders=0
+375px Learn: field       h1=Science                  offenders=0
+375px Learn: discipline  h1=Physics                  offenders=0
+375px Learn: topic       h1=Motion                   offenders=0
+375px Dialogues          h1=Dialogues                offenders=0
+375px Dialogue: figure   h1=Intellectual Dialogues   offenders=0
+375px Deep read          h1=Black holes              offenders=0
+375px Minds              h1=Conversations with the p offenders=0
+375px Mind: chat         h1=Albert Einstein          offenders=0
+375px Dictionary         h1=Dictionary               offenders=0
+375px Dictionary: entry  h1=Momentum                 offenders=0
+375px Practice           h1=Practice                 offenders=0
+375px Practice: game     h1=Concept Check            offenders=0
+375px Me                 h1=Me                       offenders=0
+375px Me: progress       h1=Progress                 offenders=0
+375px Me: notes          h1=Notes and questions      offenders=0
+375px Me: shelf          h1=Things you can explain   offenders=0
+375px Me: next up        h1=Next up                  offenders=0
+375px Me: settings       h1=Settings                 offenders=0
+375px Me: account        h1=Account settings         offenders=0
+375px Me: about          h1=About                    offenders=0
+375px Auth callback      h1=Finishing sign-in        offenders=0
+375px Privacy            h1=Privacy                  offenders=0
+375px Terms              h1=Terms                    offenders=0
+375px lesson:chemistry   offenders=0
+375px lesson:biology     offenders=0
+
+layout check passed: every route and two lessons fit both widths
+TEST_layout=0
