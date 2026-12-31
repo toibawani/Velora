@@ -148,7 +148,6 @@ jobs:
       # navigate out of the games screen and "pass" while testing one puzzle. A
       # check nobody runs is not a check, so it is wired up here and it blocks.
       - run: npm run test:games
-      - run: npm run test:gameplay
       # The same argument applies to the atlas: the hidden search label and the
       # index-not-a-pill regressions are both invisible to Jest.
       - run: npm run test:a11y

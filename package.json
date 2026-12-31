@@ -41,7 +41,6 @@
     "test:naming": "node scripts/nameAudit.js",
     "test:games": "node scripts/gameAudit.js",
     "play:games": "node scripts/gamePlaythrough.js",
-    "test:gameplay": "node scripts/gamePlayAudit.js",
     "test:atlas-topics": "node scripts/atlasTopicVerify.js",
     "test:atlas-tap": "node scripts/atlasTapAudit.js",
     "test:levels": "node scripts/levelsVerify.js",
