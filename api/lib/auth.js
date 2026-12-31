@@ -38,11 +38,18 @@ const bearer = (req) => {
  * address was never confirmed) or 'not_configured'.
  */
 async function requireUser(req) {
-  const supabase = client();
-  if (!supabase) return { reason: 'not_configured' };
+  if (!configured()) return { reason: 'not_configured' };
 
   const token = bearer(req);
   if (!token) return { reason: 'missing' };
+  // The anon key is public and is not a user session. Passing it as a bearer
+  // token must not count as a caller.
+  if (token === String(process.env.SUPABASE_ANON_KEY || '').trim()) {
+    return { reason: 'invalid' };
+  }
+
+  const supabase = client();
+  if (!supabase) return { reason: 'not_configured' };
 
   // A stalled Supabase call must not hold the request open. Fail closed after
   // 5s rather than letting the caller hang.
@@ -219,8 +226,6 @@ function releaseIdempotency(userId, key) {
  * same-origin (or a server) and is let through, because browsers always send
  * Origin on a cross-site request and never in a form POST to its own page.
  */
-const LOCAL_ORIGINS = ['http://localhost:3000', 'http://127.0.0.1:3000'];
-
 const isLoopbackOrigin = (origin) => {
   try {
     const { protocol, hostname } = new URL(origin);
@@ -237,8 +242,9 @@ function allowOrigin(origin) {
   if (!origin) return null;
   const configuredOrigin = process.env.MINDS_ALLOWED_ORIGIN;
   if (configuredOrigin && origin === configuredOrigin) return origin;
+  // Loopback origins are for local development only. In production the
+  // configured origin is the only one accepted.
   if (process.env.NODE_ENV !== 'production' && isLoopbackOrigin(origin)) return origin;
-  if (LOCAL_ORIGINS.includes(origin)) return origin;
   return null;
 }
 
@@ -253,6 +259,16 @@ function corsHeaders(req, { allowAuthorization = true } = {}) {
   const allowed = allowOrigin(origin);
   if (allowed) headers['Access-Control-Allow-Origin'] = allowed;
   return headers;
+}
+
+/** Hard cap on a JSON request body, checked before parsing. */
+const MAX_BODY_BYTES = 64 * 1024;
+
+function bodyTooLarge(req) {
+  const length = Number(req.headers?.['content-length']);
+  if (Number.isFinite(length) && length > MAX_BODY_BYTES) return true;
+  if (typeof req.body === 'string') return Buffer.byteLength(req.body, 'utf8') > MAX_BODY_BYTES;
+  return false;
 }
 
 /** True when the request comes from somewhere this deployment does not serve. */
@@ -272,4 +288,6 @@ module.exports = {
   corsHeaders,
   blockedOrigin,
   configured,
+  bodyTooLarge,
+  MAX_BODY_BYTES,
 };

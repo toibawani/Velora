@@ -6,6 +6,8 @@ const {
   corsHeaders,
   blockedOrigin,
   configured,
+  requireUser,
+  bodyTooLarge,
 } = require('./auth');
 
 describe('auth lib', () => {
@@ -56,5 +58,38 @@ describe('auth lib', () => {
     delete process.env.SUPABASE_URL;
     delete process.env.SUPABASE_ANON_KEY;
     expect(configured()).toBe(false);
+  });
+
+  test('a bearer token equal to the anon key is not a user', async () => {
+    process.env.SUPABASE_URL = 'https://example.supabase.co';
+    process.env.SUPABASE_ANON_KEY = 'public-anon-key';
+    const result = await requireUser({
+      headers: { authorization: 'Bearer public-anon-key' },
+    });
+    expect(result.reason).toBe('invalid');
+    expect(result.user).toBeUndefined();
+    delete process.env.SUPABASE_URL;
+    delete process.env.SUPABASE_ANON_KEY;
+  });
+
+  test('production blocks a loopback origin', () => {
+    process.env.NODE_ENV = 'production';
+    delete process.env.MINDS_ALLOWED_ORIGIN;
+    expect(blockedOrigin({ headers: { origin: 'http://localhost:3000' } })).toBe(true);
+    expect(blockedOrigin({ headers: { origin: 'http://127.0.0.1:3001' } })).toBe(true);
+    delete process.env.NODE_ENV;
+  });
+
+  test('development allows a loopback origin on any port', () => {
+    process.env.NODE_ENV = 'development';
+    const h = corsHeaders({ headers: { origin: 'http://localhost:3002' } });
+    expect(h['Access-Control-Allow-Origin']).toBe('http://localhost:3002');
+    delete process.env.NODE_ENV;
+  });
+
+  test('bodyTooLarge reads content-length and string body', () => {
+    expect(bodyTooLarge({ headers: { 'content-length': String(70 * 1024) } })).toBe(true);
+    expect(bodyTooLarge({ headers: {}, body: 'a'.repeat(70 * 1024) })).toBe(true);
+    expect(bodyTooLarge({ headers: {}, body: '{"ok":true}' })).toBe(false);
   });
 });
