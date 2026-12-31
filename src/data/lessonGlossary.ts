@@ -9533,6 +9533,176 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A rare bioluminescent phenomenon in which vast areas of ocean glow steadily for nights at a time, bright enough to be seen from satellites; caused by luminous bacteria.',
   },
+  {
+    term: 'adaptive reuse',
+    definition:
+      'The repurposing of an existing building for a use different from its original design, saving embodied carbon and cultural memory.',
+  },
+  {
+    term: 'embodied carbon',
+    definition:
+      'The greenhouse gas emissions associated with the extraction, manufacture, transport and assembly of building materials, distinct from operational emissions.',
+  },
+  {
+    term: 'historic preservation',
+    definition:
+      'The practice of protecting and conserving buildings, objects and landscapes of historical significance for future generations.',
+  },
+  {
+    term: 'infill development',
+    definition:
+      'The development of vacant or underused land within existing urban areas, as opposed to expansion into undeveloped land at the edges.',
+  },
+  {
+    term: 'mixed-use development',
+    definition:
+      'Urban development that combines residential, commercial, cultural and recreational uses within the same area or building.',
+  },
+  {
+    term: 'urban sprawl',
+    definition:
+      'The uncontrolled expansion of urban areas into surrounding countryside, characterized by low-density, car-dependent development.',
+  },
+  {
+    term: 'alzheimer',
+    definition:
+      'A progressive neurodegenerative disease that destroys memory and cognitive function; the most common cause of dementia.',
+  },
+  {
+    term: 'amygdala',
+    definition:
+      'A brain region critical for emotional processing, especially fear and threat detection; it modulates memory consolidation for emotionally arousing events.',
+  },
+  {
+    term: 'neocortex',
+    definition:
+      'The outer layer of the brain responsible for higher cognitive functions including perception, language, memory and conscious thought.',
+  },
+  {
+    term: 'consolidation',
+    definition:
+      'The process by which short-term memories are stabilized and transferred to long-term storage, involving the hippocampus and neocortex.',
+  },
+  {
+    term: 'confabulation',
+    definition:
+      'The production of false or distorted memories with sincere conviction, often seen in memory disorders and normal recall.',
+  },
+  {
+    term: 'semantic memory',
+    definition:
+      'The memory system for general knowledge and facts about the world, as distinct from episodic memory for specific events.',
+  },
+  {
+    term: 'flashbulb memory',
+    definition:
+      'A vivid, detailed memory of the circumstances surrounding a shocking or emotionally significant event, often recalled with high confidence but imperfect accuracy.',
+  },
+  {
+    term: 'infantile amnesia',
+    definition:
+      'The phenomenon that memories from early childhood (before about age 3) are not retained into adulthood.',
+  },
+  {
+    term: 'reminiscence bump',
+    definition:
+      'The concentration of autobiographical memories from ages 10 to 30, the period when identity is forming.',
+  },
+  {
+    term: 'trauma',
+    definition:
+      'A deeply distressing or disturbing experience that overwhelms the ability to cope; traumatic memories are often vivid and persistent.',
+  },
+  {
+    term: 'education',
+    definition:
+      'The process of facilitating learning and acquiring knowledge, skills, values and habits through teaching, training or research.',
+  },
+  {
+    term: 'biomimicry',
+    definition:
+      'The practice of designing systems and materials by imitating nature\'s solutions to problems, also called biomimetics or bionics.',
+  },
+  {
+    term: 'lotus effect',
+    definition:
+      'The self-cleaning property of lotus leaves, caused by microscopic surface structures that repel water and dirt; replicated in architectural coatings.',
+  },
+  {
+    term: 'gecko adhesion',
+    definition:
+      'The ability of gecko feet to adhere to surfaces through van der Waals forces; inspired the development of dry adhesives.',
+  },
+  {
+    term: 'generative design',
+    definition:
+      'A design method that uses algorithms to generate multiple design options based on constraints, which designers then evaluate and refine.',
+  },
+  {
+    term: 'biosemiotics',
+    definition:
+      'The interdisciplinary field studying signs, codes and communication processes in living systems, at the intersection of semiotics and biology.',
+  },
+  {
+    term: 'semiosis',
+    definition:
+      'The process of sign production and interpretation; the fundamental activity of living systems in biosemiotic theory.',
+  },
+  {
+    term: 'umwelt',
+    definition:
+      'The subjective world of an organism — the environment as experienced and interpreted by that organism, which differs across species.',
+  },
+  {
+    term: 'zoosemiotics',
+    definition:
+      'The study of animal communication — vocalizations, displays and chemical signals — within the framework of biosemiotics.',
+  },
+  {
+    term: 'phytosemiotics',
+    definition:
+      'The study of plant communication and signaling — through volatile chemicals, electrical signals or root networks — within biosemiotics.',
+  },
+  {
+    term: 'icon',
+    definition:
+      'A sign that resembles what it represents, like a portrait or a diagram (Peirce\'s classification).',
+  },
+  {
+    term: 'index',
+    definition:
+      'A sign connected to what it represents by a physical or causal relationship, like smoke indicating fire or a footprint indicating a foot.',
+  },
+  {
+    term: 'symbol',
+    definition:
+      'A sign connected to what it represents by convention or agreement, like a word or a flag.',
+  },
+  {
+    term: 'signal transduction',
+    definition:
+      'The process by which cells convert external signals — hormones, neurotransmitters, growth factors — into internal responses through cascades of molecular events.',
+  },
+  {
+    term: 'transmission spectroscopy',
+    definition:
+      'A technique that analyzes starlight filtered through a planet\'s atmosphere during transit to determine its atmospheric composition.',
+  },
+  {
+    term: 'emission spectroscopy',
+    definition:
+      'A technique that analyzes the thermal emission from a planet\'s atmosphere to determine its composition and temperature.',
+  },
+  {
+    term: 'phase curve',
+    definition:
+      'The variation in a planet\'s brightness as it orbits its star, revealing information about its atmosphere, rotation and surface.',
+  },
+  {
+    term: 'james webb space telescope',
+    definition:
+      'The largest and most powerful space telescope, launched in 2021, capable of analyzing the atmospheres of exoplanets through infrared spectroscopy.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */

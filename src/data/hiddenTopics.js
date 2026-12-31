@@ -14,14 +14,9 @@
  * (circular-chain check) — do not hand-edit entries one by one.
  */
 export const HIDDEN_TOPICS = new Set([
-  'deep-dives/adaptive-reuse-of-historic-buildings',
   'deep-dives/ancient-earthquake-resistant-architecture',
   'deep-dives/ancient-indian-shipbuilding',
   'deep-dives/ancient-water-management-systems',
-  'deep-dives/autobiographical-memory',
-  'deep-dives/biomimetic-architecture',
-  'deep-dives/biosemiotics-signs-and-communication-in-living-systems',
-  'deep-dives/biosignatures-on-exoplanets',
   'deep-dives/blood-falls-in-antarctica',
   'deep-dives/brinicles',
   'deep-dives/brinicles-underwater-ice-fingers',
