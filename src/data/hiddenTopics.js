@@ -15,15 +15,10 @@
  */
 export const HIDDEN_TOPICS = new Set([
   'deep-dives/adaptive-reuse-of-historic-buildings',
-  'deep-dives/algorithmic-information-theory',
-  'deep-dives/algorithmic-radicalisation',
   'deep-dives/ancient-earthquake-resistant-architecture',
   'deep-dives/ancient-indian-shipbuilding',
   'deep-dives/ancient-water-management-systems',
-  'deep-dives/archaic-human-interbreeding',
-  'deep-dives/astrobiology-the-study-of-life-beyond-earth',
   'deep-dives/autobiographical-memory',
-  'deep-dives/bioluminescent-beaches',
   'deep-dives/biomimetic-architecture',
   'deep-dives/biosemiotics-signs-and-communication-in-living-systems',
   'deep-dives/biosignatures-on-exoplanets',

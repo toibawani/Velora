@@ -9393,6 +9393,146 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The ability of a system to handle more load by adding resources, rather than breaking or slowing down. A model that serves ten users and one that serves ten million are different engineering problems.',
   },
+  {
+    term: 'kolmogorov complexity',
+    definition:
+      'The length of the shortest computer program that produces a given string. It measures the intrinsic complexity of an object, independent of any probability model.',
+  },
+  {
+    term: 'solomonoff induction',
+    definition:
+      'A theory of prediction that weights all programs consistent with observed data by their length, formalizing Occam\'s razor as a universal prior.',
+  },
+  {
+    term: 'minimum description length',
+    definition:
+      'A principle for model selection: prefer the model that compresses the data best, balancing model complexity against goodness of fit.',
+  },
+  {
+    term: 'turing machine',
+    definition:
+      'An abstract model of computation consisting of a tape, a head and a set of rules. Anything computable can be computed by a Turing machine.',
+  },
+  {
+    term: 'halting problem',
+    definition:
+      'The undecidable question of whether a given program will ever stop running. Proven unsolvable by Alan Turing in 1936.',
+  },
+  {
+    term: 'randomness',
+    definition:
+      'In algorithmic information theory, a property of individual strings: a string is random if it cannot be compressed, if its Kolmogorov complexity is close to its length.',
+  },
+  {
+    term: 'information theory',
+    definition:
+      'Claude Shannon\'s mathematical framework for measuring information as a function of probability distributions, quantifying surprise and channel capacity.',
+  },
+  {
+    term: 'recommendation system',
+    definition:
+      'An information filtering system that suggests items a user is likely to want, used by streaming services, search engines and social media platforms.',
+  },
+  {
+    term: 'engagement',
+    definition:
+      'A metric of user interaction with content — clicks, watch time, likes, shares — that platforms optimize their algorithms to maximize.',
+  },
+  {
+    term: 'social media',
+    definition:
+      'Online platforms that allow users to create and share content and to interact with each other, such as YouTube, Facebook, Instagram and TikTok.',
+  },
+  {
+    term: 'echo chamber',
+    definition:
+      'An environment, online or offline, where beliefs are reinforced and dissenting views are excluded, so that members rarely encounter opposing perspectives.',
+  },
+  {
+    term: 'filter bubble',
+    definition:
+      'A state of intellectual isolation created when personalized algorithms show each user a different version of reality based on their history and preferences.',
+  },
+  {
+    term: 'neanderthal',
+    definition:
+      'An extinct lineage of archaic humans that inhabited Europe and western Asia until about 40,000 years ago; modern non-Africans carry 1–4% Neanderthal DNA.',
+  },
+  {
+    term: 'denisovan',
+    definition:
+      'An extinct archaic human lineage known mainly from DNA evidence; Denisovan ancestry is strongest in Melanesian populations, reaching 4–6%.',
+  },
+  {
+    term: 'adaptive introgression',
+    definition:
+      'The spread of an introgressed (archaic) genetic variant through a population because it confers a survival or reproductive advantage.',
+  },
+  {
+    term: 'gene flow',
+    definition:
+      'The transfer of genetic material between populations through migration and interbreeding, which tends to make populations more similar.',
+  },
+  {
+    term: 'habitable zone',
+    definition:
+      'The region around a star where temperatures allow liquid water to exist on a planet\'s surface; also called the Goldilocks zone.',
+  },
+  {
+    term: 'extremophile',
+    definition:
+      'An organism that thrives in extreme conditions — extreme temperature, pressure, salinity, acidity or radiation — such as bacteria in hydrothermal vents or tardigrades in vacuum.',
+  },
+  {
+    term: 'biosignature',
+    definition:
+      'A phenomenon that can only be explained by biological processes, used in the search for extraterrestrial life; candidate biosignatures include atmospheric oxygen-methane disequilibrium.',
+  },
+  {
+    term: 'technosignature',
+    definition:
+      'Evidence of technology produced by intelligent beings — such as radio signals, artificial pollutants or megastructures — used in the search for extraterrestrial intelligence.',
+  },
+  {
+    term: 'drake equation',
+    definition:
+      'A probabilistic formula that estimates the number of communicative civilizations in the Milky Way by multiplying factors like star formation rate and the fraction of planets that develop life.',
+  },
+  {
+    term: 'Fermi question',
+    definition:
+      'The question, attributed to Enrico Fermi, of why we have not detected extraterrestrial civilizations if the galaxy is old and intelligent life is common.',
+  },
+  {
+    term: 'SETI',
+    definition:
+      'The Search for Extraterrestrial Intelligence: a set of projects, mostly radio astronomy, aimed at detecting signals from intelligent civilizations beyond Earth.',
+  },
+  {
+    term: 'origin of life',
+    definition:
+      'The scientific problem of how non-living chemistry became living biology — how self-replicating molecules, cells and metabolism first arose.',
+  },
+  {
+    term: 'rna world',
+    definition:
+      'A hypothesis that RNA — which can store information and catalyze reactions — preceded DNA and proteins as the first self-replicating molecule of life.',
+  },
+  {
+    term: 'panspermia',
+    definition:
+      'The hypothesis that life exists throughout the universe and is distributed by comets, asteroids or other cosmic bodies, rather than arising independently on each planet.',
+  },
+  {
+    term: 'dinoflagellate',
+    definition:
+      'A single-celled marine plankton, many species of which produce bioluminescent flashes when mechanically disturbed; some cause red tides.',
+  },
+  {
+    term: 'milky seas',
+    definition:
+      'A rare bioluminescent phenomenon in which vast areas of ocean glow steadily for nights at a time, bright enough to be seen from satellites; caused by luminous bacteria.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
