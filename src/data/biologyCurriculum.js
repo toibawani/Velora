@@ -1,5 +1,8 @@
 import { BIOLOGY_VIRUSES } from './lessonViruses';
 import { BIOLOGY_HEREDITY } from './lessonHeredity';
+import { BIOLOGY_MUTATIONS } from './lessonMutations';
+import { BIOLOGY_GENETIC_DISORDERS } from './lessonGeneticDisorders';
+import { BIOLOGY_GENOMICS } from './lessonGenomics';
 /**
  * Biology curriculum for VELORA.
  *
@@ -293,3 +296,6 @@ export const BIOLOGY_CURRICULUM = {
 };
 BIOLOGY_CURRICULUM.modules.push(BIOLOGY_VIRUSES);
 BIOLOGY_CURRICULUM.modules.push(BIOLOGY_HEREDITY);
+BIOLOGY_CURRICULUM.modules.push(BIOLOGY_MUTATIONS);
+BIOLOGY_CURRICULUM.modules.push(BIOLOGY_GENETIC_DISORDERS);
+BIOLOGY_CURRICULUM.modules.push(BIOLOGY_GENOMICS);

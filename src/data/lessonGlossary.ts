@@ -783,6 +783,86 @@ const TERMS: LessonGlossaryEntry[] = [
       'A length of DNA that carries the instructions for making a product, usually a protein, or for a trait. Genes are the units of heredity.',
   },
   {
+    term: 'DNA',
+    definition:
+      'Deoxyribonucleic acid, the molecule that stores genetic information. It is a double helix built from four bases: adenine, thymine, guanine and cytosine.',
+  },
+  {
+    term: 'mutation',
+    definition:
+      'A heritable change in the sequence of DNA. Mutations are the raw material of evolution and the cause of many genetic disorders.',
+  },
+  {
+    term: 'codon',
+    definition:
+      'A group of three bases in DNA or RNA that specifies one amino acid. The genetic code is read three letters at a time.',
+  },
+  {
+    term: 'genetic drift',
+    definition:
+      'Random change in the frequency of alleles from one generation to the next, caused by chance rather than selection. It matters most in small populations.',
+  },
+  {
+    term: 'variant',
+    definition:
+      'A difference between the DNA sequence of two individuals. Most variants are harmless; some cause disease.',
+  },
+  {
+    term: 'carrier',
+    definition:
+      'A person who has one copy of a recessive disease allele and one normal copy. Carriers are usually healthy but can pass the allele to children.',
+  },
+  {
+    term: 'founder effect',
+    definition:
+      'When a small group founds a population, its limited genetic diversity is amplified in descendants. Ashkenazi Jewish populations carry several founder mutations.',
+  },
+  {
+    term: 'penetrance',
+    definition:
+      'The probability that a person with a disease-causing genotype will actually develop the disease. Not all disease alleles are fully penetrant.',
+  },
+  {
+    term: 'expressivity',
+    definition:
+      'How severe a genetic disorder is when it appears. The same mutation can produce very different severity in different people.',
+  },
+  {
+    term: 'x-linked',
+    definition:
+      'Inherited on the X chromosome. Because males have one X and one Y, a single defective copy on the X usually causes disease in males.',
+  },
+  {
+    term: 'neutral mutation',
+    definition:
+      'A mutation that does not affect survival or reproduction. Most molecular evolution is driven by neutral mutations and drift, not selection.',
+  },
+  {
+    term: 'sanger sequencing',
+    definition:
+      'A method that reads DNA one base at a time using chain-terminating nucleotides and fluorescent labels. It produced the first genome sequences.',
+  },
+  {
+    term: 'next-generation sequencing',
+    definition:
+      'High-throughput sequencing that reads millions of short DNA fragments in parallel. It dropped the cost of a human genome from billions of dollars to hundreds.',
+  },
+  {
+    term: 'transcriptomics',
+    definition:
+      'The study of all the RNA molecules a cell produces at a given time, showing which genes are switched on.',
+  },
+  {
+    term: 'crispr',
+    definition:
+      'Clustered regularly interspaced short palindromic repeats, a bacterial immune system adapted into a tool for editing DNA at chosen locations. It works like molecular scissors with a programmable address.',
+  },
+  {
+    term: 'proteomics',
+    definition:
+      'The study of all the proteins a cell or organism produces, including their modifications. It sits one step below the genome in the flow of information.',
+  },
+  {
     term: 'free indirect discourse',
     definition:
       'A narrative mode in which a character\'s thoughts are reported in the character\'s own idiom, without quotation marks, so narrator and character blur.',

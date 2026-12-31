@@ -237,7 +237,7 @@ describe('fieldCoverage', () => {
     expect(coverage.written + coverage.unwritten + coverage.unmapped).toBe(topics.length);
     // Measured against the resolver after the latest content batches. If a
     // lesson lands, raise this in the same commit as the content.
-    expect(coverage.written).toBe(125);
+    expect(coverage.written).toBe(128);
     expect(coverage.unmapped).toBe(0);
   });
 
@@ -279,10 +279,11 @@ describe('fieldCoverage', () => {
       return kind === 'lesson' || kind === 'deep-read';
     }).length;
 
-    // 411 after the generated filler lessons were hidden: they resolved as
-    // 'lesson' while they existed, and now honestly report 'unwritten'. The
-    // count rose by four when the first hand-written rewrites went live.
-    expect(written).toBe(411);
+    // 414 after the mutations, genetic-disorders and genomics biology
+    // lessons landed on top of the 411 that remained once the generated
+    // filler lessons were hidden: they resolved as 'lesson' while they
+    // existed, and now honestly report 'unwritten'.
+    expect(written).toBe(414);
     expect(all.length).toBeGreaterThan(500);
   });
 
@@ -316,7 +317,7 @@ describe('fieldCoverage', () => {
     // guess is worse than none, because the guess reads as knowledge.
     //
     // Written counts are measured against the resolver, field by field.
-    expect(perField.science.written).toBe(125);
+    expect(perField.science.written).toBe(128);
     // Philosophy is 22: ten deep-read topics, Stoicism and Existentialism by
     // exact title, Philosophy of Science, and eight topics now reached through
     // the lesson aliases (Truth; Duty and Virtue; Deductive Reasoning and
@@ -338,7 +339,7 @@ describe('fieldCoverage', () => {
     // And the parts still have to add up to the whole, which is what catches a
     // field being added to the map but never counted.
     const summed = Object.values(perField).reduce((total, field) => total + field.written, 0);
-    expect(summed).toBe(411);
+    expect(summed).toBe(414);
   });
 
   test('every written philosophy lesson is reachable from at least one Atlas topic', () => {
