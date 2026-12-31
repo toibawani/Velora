@@ -24,6 +24,9 @@ import { BIOLOGY_ECOSYSTEMS } from './lessonEcosystems';
 import { BIOLOGY_FOOD_CHAINS } from './lessonFoodChains';
 import { BIOLOGY_BIODIVERSITY } from './lessonBiodiversity';
 import { BIOLOGY_CONSERVATION } from './lessonConservation';
+import { BIOLOGY_NATURAL_SELECTION } from './lessonNaturalSelection';
+import { BIOLOGY_ADAPTATION } from './lessonAdaptation';
+import { BIOLOGY_SPECIATION } from './lessonSpeciation';
 /**
  * Biology curriculum for VELORA.
  *
@@ -341,3 +344,6 @@ BIOLOGY_CURRICULUM.modules.push(BIOLOGY_ECOSYSTEMS);
 BIOLOGY_CURRICULUM.modules.push(BIOLOGY_FOOD_CHAINS);
 BIOLOGY_CURRICULUM.modules.push(BIOLOGY_BIODIVERSITY);
 BIOLOGY_CURRICULUM.modules.push(BIOLOGY_CONSERVATION);
+BIOLOGY_CURRICULUM.modules.push(BIOLOGY_NATURAL_SELECTION);
+BIOLOGY_CURRICULUM.modules.push(BIOLOGY_ADAPTATION);
+BIOLOGY_CURRICULUM.modules.push(BIOLOGY_SPECIATION);
