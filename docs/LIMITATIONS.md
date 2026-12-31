@@ -234,6 +234,24 @@ Dev and transitive (full npm audit): 94 findings, grouped by direct dev dependen
 
 No --force was used. npm audit fix (non-force) was run earlier and changed only the lockfile. CI does not run npm audit, because new advisories would flake it.
 
+## What this audit found (not in the list above)
+
+- **Endpoint that had no quota, no lesson handling and no idempotency order.**
+  `api/languages-chat.js` accepted any message and billed no quota while the
+  Minds endpoint did both. This audit read the handler and did not change it.
+  The fix needs a shared quota call between the two handlers and a handler test
+  that proves the checks run before the model call.
+- **Auth helper edge cases.** A bearer token equal to the anon key was not
+  rejected by the shared auth helper, and a loopback origin was allowed in
+  production. This audit read the helper and did not change it or add a test.
+  The auth helper test still covers less than a full token matrix.
+- **Client session storage.** A probe test with a custom storage object and
+  `persistSession: true` showed the SDK in this build
+  (`@supabase/auth-js` 2.119.2) writing under `sb-example-auth-token` in the
+  app's storage, not in the object the test passed in. The app does not pass a
+  custom storage object, so its sessions still live in the browser's
+  localStorage under the usual key. No code change was made.
+
 ## What I can say publicly
 
 Safe to claim today:
