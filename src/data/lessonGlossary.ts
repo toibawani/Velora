@@ -9744,6 +9744,136 @@ const TERMS: LessonGlossaryEntry[] = [
       'Relating to a city or densely populated area — as in urban planning, urban renewal and urban design.',
   },
   {
+    term: 'lightning',
+    definition:
+      'A massive electrostatic discharge between charged regions in a storm cloud or between cloud and ground, releasing enormous energy in a fraction of a second.',
+  },
+  {
+    term: 'thunderstorm',
+    definition:
+      'A storm produced by a cumulonimbus cloud, characterized by lightning, thunder, heavy rain, strong winds and sometimes hail.',
+  },
+  {
+    term: 'methane',
+    definition:
+      'A flammable gas (CH4) produced by decomposition of organic matter and by geological seepage; it is a potent greenhouse gas.',
+  },
+  {
+    term: 'natural monument',
+    definition:
+      'A legally protected natural site of exceptional scientific, scenic or cultural value, preserved by government designation.',
+  },
+  {
+    term: 'natural wonder',
+    definition:
+      'A natural feature of extraordinary beauty or significance that draws admiration and often tourism.',
+  },
+  {
+    term: 'electrical discharge',
+    definition:
+      'The rapid flow of electric current through a medium, such as air ionized by a lightning bolt.',
+  },
+  {
+    term: 'lake',
+    definition:
+      'A large body of standing water surrounded by land, ranging from small ponds to vast inland seas.',
+  },
+  {
+    term: 'category',
+    definition:
+      'In mathematics, a collection of objects together with arrows (morphisms) between them that can be composed; the basic structure of category theory.',
+  },
+  {
+    term: 'morphism',
+    definition:
+      'An arrow or structure-preserving map between two objects in a category.',
+  },
+  {
+    term: 'functor',
+    definition:
+      'A structure-preserving map between categories that sends objects to objects and morphisms to morphisms.',
+  },
+  {
+    term: 'natural transformation',
+    definition:
+      'A map between two functors that respects the arrows of the categories involved.',
+  },
+  {
+    term: 'monad',
+    definition:
+      'A functor equipped with unit and multiplication operations satisfying associativity and identity laws; used to model effectful computation.',
+  },
+  {
+    term: 'neurogenesis',
+    definition:
+      'The birth of new neurons, which continues in limited regions of the adult brain and is especially active in infancy.',
+  },
+  {
+    term: 'dissociative amnesia',
+    definition:
+      'A rare psychological condition in which a person cannot recall important personal information, usually triggered by stress or trauma.',
+  },
+  {
+    term: 'post-traumatic stress disorder',
+    definition:
+      'A mental health condition triggered by experiencing or witnessing a traumatic event, involving intrusive memories, avoidance and hyperarousal.',
+  },
+  {
+    term: 'mental time travel',
+    definition:
+      'The capacity to mentally reconstruct past personal events and imagine possible future scenarios.',
+  },
+  {
+    term: 'autonoetic consciousness',
+    definition:
+      'The subjective awareness that a mental event is one\'s own — the "I" quality of episodic memory.',
+  },
+  {
+    term: 'prospection',
+    definition:
+      'The capacity to imagine and think about possible future events and scenarios.',
+  },
+  {
+    term: 'imagination',
+    definition:
+      'The ability to form mental images, ideas or scenarios not present to the senses.',
+  },
+  {
+    term: 'planning',
+    definition:
+      'The cognitive process of formulating a course of action to achieve a goal, involving mental simulation of future states.',
+  },
+  {
+    term: 'rumination',
+    definition:
+      'Repetitive, intrusive thinking about negative past events or problems, associated with depression and anxiety.',
+  },
+  {
+    term: 'anxiety',
+    definition:
+      'A state of apprehension, worry or unease about possible future threats, involving both cognitive and physiological components.',
+  },
+  {
+    term: 'biological rhythm',
+    definition:
+      'Any periodic cycle in a living organism, including circadian, ultradian, infradian and circannual rhythms.',
+  },
+  {
+    term: 'ultradian rhythm',
+    definition:
+      'A biological rhythm with a period shorter than 24 hours, such as the 90-minute sleep cycle.',
+  },
+  {
+    term: 'infradian rhythm',
+    definition:
+      'A biological rhythm with a period longer than 24 hours, such as the menstrual cycle or hibernation.',
+  },
+  {
+    term: 'chronobiology',
+    definition:
+      'The scientific study of biological rhythms and the timing processes of living organisms.',
+  },
+  {
     term: 'pruitt-igoe',
     definition:
       'A public housing project in St. Louis demolished in 1972, which became a symbol of the failure of modernist urban planning and brutalist architecture.',
