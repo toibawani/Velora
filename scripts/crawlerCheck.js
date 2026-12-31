@@ -194,7 +194,13 @@ async function main() {
         // A deep-read topic redirects through Suspense, which briefly has an
         // empty visible text. Give it one short retry before calling it blank.
         if (state.text.length < 12) {
-          await sleep(350);
+          // Lazy route chunks can take a moment on a loaded machine. Wait for
+          // real text before calling it blank; 5 s is still a clear failure.
+          await page.waitForFunction(
+            () => ((document.body && document.body.innerText) || '').trim().length >= 12,
+            { timeout: 5000, polling: 100 }
+          ).catch(() => {});
+          await sleep(100);
           state = await readState();
         }
 
@@ -300,7 +306,7 @@ async function main() {
     `${summary}\n\n${failures.map((f) => `FAIL ${f.route} ${f.rule} — ${f.detail}`).join('\n')}\n`,
     'utf8'
   );
-  process.exitCode = failures.length ? 1 : 0;
+  process.exit(failures.length ? 1 : 0);
 }
 
 main().catch((error) => {

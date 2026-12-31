@@ -220,7 +220,7 @@ const sendMind = async (page, text) => {
   const summary = `${passed} of ${results.length} Minds checks passed`;
   console.log(`\n${summary}`);
   fs.writeFileSync(path.join(EVIDENCE, 'minds-check.log'), `${results.map((r) => `${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.detail ? ` — ${r.detail}` : ''}`).join('\n')}\n\n${summary}\n`, 'utf8');
-  process.exitCode = passed === results.length ? 0 : 1;
+  process.exit(passed === results.length ? 0 : 1);
 })().catch((error) => {
   console.error(error);
   fs.writeFileSync(path.join(EVIDENCE, 'minds-check.log'), `${error.stack || error}\n`, 'utf8');

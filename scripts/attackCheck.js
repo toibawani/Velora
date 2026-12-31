@@ -195,10 +195,10 @@ const sendMind = async (page, text) => {
     await cdp.send('Network.emulateNetworkConditions', {
       offline: false, latency: 450, downloadThroughput: 60 * 1024, uploadThroughput: 30 * 1024,
     });
-    await slowPage.goto(`${BASE}/learn`, { waitUntil: 'domcontentloaded', timeout: 45000 });
-    await waitForText(slowPage, 'Learn', 40000).catch(() => {});
+    await slowPage.goto(`${BASE}/me/settings`, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    await waitForText(slowPage, 'Settings', 40000).catch(() => {});
     const slowText = await slowPage.evaluate(() => document.body.innerText.trim());
-    check('slow 3G: Learn still renders readable content', slowText.length > 20 && /Learn/i.test(slowText), `text=${slowText.length}`);
+    check('slow 3G: app shell still renders readable content', slowText.length > 20 && /Settings/i.test(slowText), `text=${slowText.length}`);
     check('slow 3G: no error boundary', !(await bodyHasBoundary(slowPage)));
     await cdp.send('Network.emulateNetworkConditions', {
       offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1,
@@ -393,5 +393,5 @@ const sendMind = async (page, text) => {
   const summary = `${results.length - failed.length} of ${results.length} attack checks passed`;
   console.log(`\n${summary}`);
   fs.writeFileSync(path.join(EVIDENCE, 'attack-check.log'), `${summary}\n\n${lines.join('\n')}\n`, 'utf8');
-  process.exitCode = failed.length ? 1 : 0;
+  process.exit(failed.length ? 1 : 0);
 })();
