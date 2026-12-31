@@ -9004,6 +9004,46 @@ const TERMS: LessonGlossaryEntry[] = [
       'A model that assigns probabilities to sequences of text, typically by predicting each token given the preceding context. Modern language models are [[transformer|Transformer]]-based and trained on massive text corpora.',
   },
   {
+    term: 'state',
+    definition:
+      'In reinforcement learning, the current configuration of the environment that the agent observes. The state determines which actions are available and what rewards are possible.',
+  },
+  {
+    term: 'action',
+    definition:
+      'In reinforcement learning, a choice the agent can make at each time step. The action affects the next state and determines the immediate reward.',
+  },
+  {
+    term: 'reward',
+    definition:
+      'In reinforcement learning, a scalar signal indicating whether an action was good or bad. The agent\'s goal is to maximise cumulative reward over time.',
+  },
+  {
+    term: 'policy',
+    definition:
+      'In reinforcement learning, a mapping from states to actions that defines the agent\'s behaviour. Learning means finding a policy that maximises expected reward.',
+  },
+  {
+    term: 'markov decision process',
+    definition:
+      'A mathematical framework for sequential decision-making under uncertainty, consisting of states, actions, transition probabilities, rewards and a discount factor. It is the formal model underlying reinforcement learning.',
+  },
+  {
+    term: 'partially observable markov decision process',
+    definition:
+      'A generalisation of the Markov decision process where the agent cannot see the full state, only observations that depend on it. It requires the agent to maintain a belief state or use memory.',
+  },
+  {
+    term: 'intersection over union',
+    definition:
+      'A metric for object detection and segmentation that measures the overlap between predicted and ground-truth regions as the ratio of their intersection to their union. Higher is better.',
+  },
+  {
+    term: 'rlhf',
+    definition:
+      'Reinforcement learning from human feedback: a technique where a reward model is trained on human preferences and used to fine-tune a model via reinforcement learning. It is how large language models learn to be helpful and harmless.',
+  },
+  {
     term: 'accuracy',
     definition:
       'The proportion of predictions a model gets right. It is the simplest evaluation metric but can be misleading when classes are imbalanced: a model that always predicts the majority class can have high accuracy and be useless.',
