@@ -10,6 +10,9 @@ import { BIOLOGY_PLANT_STRUCTURE } from './lessonPlantStructure';
 import { BIOLOGY_PLANT_PHYSIOLOGY } from './lessonPlantPhysiology';
 import { BIOLOGY_REPRODUCTION } from './lessonReproduction';
 import { BIOLOGY_PLANT_EVOLUTION } from './lessonPlantEvolution';
+import { BIOLOGY_ANIMAL_ANATOMY } from './lessonAnimalAnatomy';
+import { BIOLOGY_ANIMAL_PHYSIOLOGY } from './lessonAnimalPhysiology';
+import { BIOLOGY_ANIMAL_BEHAVIOUR } from './lessonAnimalBehaviour';
 /**
  * Biology curriculum for VELORA.
  *
@@ -313,3 +316,6 @@ BIOLOGY_CURRICULUM.modules.push(BIOLOGY_PLANT_STRUCTURE);
 BIOLOGY_CURRICULUM.modules.push(BIOLOGY_PLANT_PHYSIOLOGY);
 BIOLOGY_CURRICULUM.modules.push(BIOLOGY_REPRODUCTION);
 BIOLOGY_CURRICULUM.modules.push(BIOLOGY_PLANT_EVOLUTION);
+BIOLOGY_CURRICULUM.modules.push(BIOLOGY_ANIMAL_ANATOMY);
+BIOLOGY_CURRICULUM.modules.push(BIOLOGY_ANIMAL_PHYSIOLOGY);
+BIOLOGY_CURRICULUM.modules.push(BIOLOGY_ANIMAL_BEHAVIOUR);

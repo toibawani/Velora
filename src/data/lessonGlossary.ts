@@ -978,6 +978,126 @@ const TERMS: LessonGlossaryEntry[] = [
       'Change in the heritable characteristics of populations over generations, driven by mutation, selection, drift and other mechanisms.',
   },
   {
+    term: 'tissue',
+    definition:
+      'A group of similar cells working together for a shared function — muscle tissue contracts, nervous tissue conducts signals, epithelial tissue lines surfaces.',
+  },
+  {
+    term: 'organ',
+    definition:
+      'A structure made of several tissues cooperating to perform a specific function — the heart pumps, the liver detoxifies, the lung exchanges gases.',
+  },
+  {
+    term: 'organism',
+    definition:
+      'An individual living thing — a bacterium, a mushroom, a blue whale. Organisms are the units that grow, reproduce and die.',
+  },
+  {
+    term: 'organ system',
+    definition:
+      'A set of organs that work together — the digestive system breaks down food, the circulatory system transports it, the respiratory system supplies oxygen.',
+  },
+  {
+    term: 'homeostasis',
+    definition:
+      'The maintenance of a stable internal environment despite external change — constant temperature, blood sugar, pH and water balance, achieved by feedback loops.',
+  },
+  {
+    term: 'hormone',
+    definition:
+      'A chemical messenger released into the blood by an endocrine gland that acts on distant target organs — adrenaline raises heart rate, insulin lowers blood sugar.',
+  },
+  {
+    term: 'muscle',
+    definition:
+      'A tissue of contractile cells that produces force and movement. Skeletal muscle moves bones, cardiac muscle pumps the heart, smooth muscle lines organs.',
+  },
+  {
+    term: 'skeleton',
+    definition:
+      'The structural framework of an animal — bone in vertebrates, exoskeleton in arthropods, hydrostatic skeleton in worms. It supports the body and anchors muscles.',
+  },
+  {
+    term: 'ecosystem',
+    definition:
+      'A community of interacting organisms plus their physical environment — a pond, a forest, a coral reef. Energy flows through it and nutrients cycle.',
+  },
+  {
+    term: 'habitat',
+    definition:
+      'The place where an organism lives — its physical environment plus the resources it uses. Habitat loss is the leading driver of extinction.',
+  },
+  {
+    term: 'prey',
+    definition:
+      'An organism hunted by a [[predator]] for food. Prey evolve defences — speed, camouflage, toxins, armour — in response to predation pressure.',
+  },
+  {
+    term: 'instinct',
+    definition:
+      'An innate, stereotyped behaviour that does not need to be learned — a spider spinning its web, a bird migrating. The behaviour is built into the genome.',
+  },
+  {
+    term: 'endotherm',
+    definition:
+      'A "warm-blooded" animal that generates its own body heat — mammals and birds. Endothermy allows activity in cold environments but costs far more energy than ectothermy.',
+  },
+  {
+    term: 'ectotherm',
+    definition:
+      'A "cold-blooded" animal that relies on external heat sources — reptiles, amphibians, fish. Ectothermy is energy-cheap but limits activity in cold conditions.',
+  },
+  {
+    term: 'natural selection',
+    definition:
+      'The differential survival and reproduction of individuals with heritable traits better suited to their environment. It is the main mechanism of [[evolution]].',
+  },
+  {
+    term: 'adaptation',
+    definition:
+      'A trait that evolved because it improves survival or reproduction in a particular environment — camouflage, thick fur, a streamlined body.',
+  },
+  {
+    term: 'speciation',
+    definition:
+      'The formation of new [[species]] — the splitting of one lineage into two when populations become genetically isolated and diverge.',
+  },
+  {
+    term: 'learning',
+    definition:
+      'A change in behaviour produced by experience rather than genes — habituation, conditioning, trial and error, imitation. Learned behaviour complements instinct.',
+  },
+  {
+    term: 'imprinting',
+    definition:
+      'A form of [[learning]] during a brief critical period early in life — a duckling following the first moving object it sees. Konrad Lorenz first described it.',
+  },
+  {
+    term: 'pheromone',
+    definition:
+      'A chemical signal released by an animal that influences the behaviour or physiology of others of the same species — trails, alarm signals, mating cues.',
+  },
+  {
+    term: 'camouflage',
+    definition:
+      'Colouration or patterning that makes an animal hard to see against its background — an [[adaptation]] against [[predators|predator]] or for ambush hunting.',
+  },
+  {
+    term: 'nervous system',
+    definition:
+      'The network of [[neurons|neuron]] that carries signals through an animal\'s body — a central brain plus peripheral nerves. It controls movement, sensation and coordination.',
+  },
+  {
+    term: 'individual',
+    definition:
+      'A single organism — one ant, one oak tree, one human. Individuals are the units that reproduce and die; populations are collections of individuals.',
+  },
+  {
+    term: 'insulin',
+    definition:
+      'A [[hormone]] released by the pancreas that lowers blood sugar by helping cells absorb glucose. Its absence or resistance causes diabetes.',
+  },
+  {
     term: 'free indirect discourse',
     definition:
       'A narrative mode in which a character\'s thoughts are reported in the character\'s own idiom, without quotation marks, so narrator and character blur.',
