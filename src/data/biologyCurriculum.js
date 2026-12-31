@@ -27,6 +27,10 @@ import { BIOLOGY_CONSERVATION } from './lessonConservation';
 import { BIOLOGY_NATURAL_SELECTION } from './lessonNaturalSelection';
 import { BIOLOGY_ADAPTATION } from './lessonAdaptation';
 import { BIOLOGY_SPECIATION } from './lessonSpeciation';
+import { BIOLOGY_CELL_STRUCTURE } from './lessonCellStructure';
+import { BIOLOGY_ORGANELLES } from './lessonOrganelles';
+import { BIOLOGY_CELL_DIVISION } from './lessonCellDivision';
+import { BIOLOGY_CELL_SIGNALING } from './lessonCellSignaling';
 /**
  * Biology curriculum for VELORA.
  *
@@ -347,3 +351,7 @@ BIOLOGY_CURRICULUM.modules.push(BIOLOGY_CONSERVATION);
 BIOLOGY_CURRICULUM.modules.push(BIOLOGY_NATURAL_SELECTION);
 BIOLOGY_CURRICULUM.modules.push(BIOLOGY_ADAPTATION);
 BIOLOGY_CURRICULUM.modules.push(BIOLOGY_SPECIATION);
+BIOLOGY_CURRICULUM.modules.push(BIOLOGY_CELL_STRUCTURE);
+BIOLOGY_CURRICULUM.modules.push(BIOLOGY_ORGANELLES);
+BIOLOGY_CURRICULUM.modules.push(BIOLOGY_CELL_DIVISION);
+BIOLOGY_CURRICULUM.modules.push(BIOLOGY_CELL_SIGNALING);
