@@ -90,7 +90,7 @@ const lesson = {
     {
       heading: 'From snowflake to blue ice',
       body:
-        'Glaciers begin with snowfall. When winter snow accumulates faster than summer melting can remove it, the snow piles up. The weight of later snow buries and compresses earlier layers. Air pockets are squeezed out, and the grains recrystallise into denser ice. Given enough time, the mass becomes thick enough to move downhill under gravity.\n\nThe colour of the ice tells a story. USGS explains that dense glacier ice reflects mainly blue because it absorbs the other colours of the spectrum. White ice still contains many tiny air bubbles. Old glacier ice can last a very long time: in some Canadian Arctic ice caps, ice at the base is over 100,000 years old. North America’s longest glacier is Alaska’s Bering Glacier, about 127 miles or 204 kilometres long, and Antarctic ice shelves can calve icebergs over 50 miles or 80 kilometres long. Glaciers are found at almost all latitudes, even near the Equator in Ecuador, Kenya, Uganda and New Guinea, though only at high altitude.',
+        'Glaciers begin with snowfall. When winter snow accumulates faster than summer melting can remove it, the snow piles up. The weight of later snow buries and compresses earlier layers. Air pockets are squeezed out, and the grains recrystallise into denser ice. Given enough time, the mass becomes thick enough to move downhill under gravity.\n\nThe colour of the ice tells a story. USGS notes that dense glacier ice often appears blue. White ice still contains many tiny air bubbles. Old glacier ice can last a very long time: in some Canadian Arctic ice caps, ice at the base is over 100,000 years old. North America’s longest glacier is Alaska’s Bering Glacier, about 127 miles or 204 kilometres long, and Antarctic ice shelves can calve icebergs over 50 miles or 80 kilometres long. Glaciers are found at almost all latitudes, even near the Equator in Ecuador, Kenya, Uganda and New Guinea, though only at high altitude.',
     },
     {
       heading: 'The budget: accumulation versus ablation',
@@ -108,14 +108,14 @@ const lesson = {
         'Glaciers do not merely respond to climate; they can influence it. Britannica points to the high [[albedo]] of dry snow. Snow reflects far more sunlight than most other surfaces, so when an ice sheet expands, it can send more solar radiation back to space and help cool the planet. A thicker and wider ice sheet also reaches higher into the atmosphere, where lower temperatures can produce more [[orographic precipitation]] as snow. That also encourages growth. These are feedback mechanisms: changes that reinforce themselves.\n\nOther processes work in the opposite direction. Portions of an ice sheet called [[ice streams|ice stream]] can move rapidly outward, perhaps because of a thick layer of wet, deformable material beneath the ice. If an ice stream speeds up and thins, or if an ice shelf collapses and removes the buttress that slowed the inland ice, more ice can reach the ocean. Scientists agree that the world’s ice cover and climate are in a delicate balance.',
     },
     {
-      heading: 'Worked example: Earth’s water in a thousand litres',
+      heading: 'Earth’s water, measured in a thousand litres',
       body:
-        'The USGS gives a simple set of shares. Of all the water on Earth, about 97.2 percent is in the oceans and inland seas. About 2.1 percent is frozen in glaciers. About 0.6 percent is in groundwater and soil moisture. The rest — less than 1 percent each — is in the atmosphere, lakes, rivers and living things.\n\nImagine all Earth’s water as 1,000 litres. Then about 972 litres would be ocean water. About 21 litres would be glacier ice. About 6 litres would be groundwater and soil moisture combined. The remaining 1 litre would cover the atmosphere, lakes, rivers and living things. The point is that glaciers are the second-largest store of water on the planet and the largest store of fresh water. They hold roughly three-quarters of the freshwater, while liquid fresh water in lakes and rivers is a tiny share. That is why the loss of glacier ice matters far beyond the view from a mountain trail.',
+        'The USGS gives a simple set of shares. Of all the water on Earth, about 97.2 percent is in the oceans and inland seas. About 2.1 percent is frozen in glaciers. About 0.6 percent is in groundwater and soil moisture. The rest — less than 1 percent each — is in the atmosphere, lakes, rivers and living things.\n\nImagine all Earth’s water as 1,000 litres. Then about 972 litres would be ocean water. About 21 litres would be glacier ice. About 6 litres would be groundwater and soil moisture combined. The remaining 1 litre would cover the atmosphere, lakes, rivers and living things. The point is that glaciers are the second-largest store of water on the planet and the largest store of fresh water. They hold roughly three-quarters of the freshwater, while liquid fresh water in lakes and rivers is a tiny share. The loss of glacier ice therefore matters far beyond the view from a mountain trail.',
     },
     {
-      heading: 'Ice ages and what remains unknown',
+      heading: 'Ice ages and the limits of the record',
       body:
-        'Glaciers have expanded and shrunk many times. USGS notes that during the last [[ice age]], about 20,000 years ago, ice extended deep into Europe and over Canada and into the northern United States, covered almost one-third of the land, and lowered sea level by about 400 feet (122 metres). Britannica records that the causes of the ice-age fluctuations are still not completely understood. Changes in the heat Earth receives from the Sun, caused by shifts in Earth’s orbit, match the timing of major advances and retreats on long timescales. But the ice sheets themselves contain instability mechanisms that may have amplified the changes.\n\nEven the total volume of glacier ice is uncertain. USGS says there is still some uncertainty about the full volume of glaciers and ice caps, while giving the same approximate 70 metres of sea-level rise if all melted. Local effects can be very different: some glaciers advance even while the global total shrinks, because local snowfall increases. What is clear is that a glacier is a slow, heavy, responsive system, and its budget is being changed by a warming climate.',
+        'Glaciers have expanded and shrunk many times. USGS notes that during the last [[ice age]], about 20,000 years ago, ice extended deep into Europe and over Canada and into the northern United States, covered almost one-third of the land, and lowered sea level by about 400 feet (122 metres). Britannica records that the causes of the ice-age fluctuations are still not completely understood. Changes in the heat Earth receives from the Sun, caused by shifts in Earth’s orbit, match the timing of major advances and retreats on long timescales. But the ice sheets themselves contain instability mechanisms that may have amplified the changes.\n\nEven the total volume of glacier ice is uncertain. USGS says there is still some uncertainty about the full volume of glaciers and ice caps, while giving the same approximate 70 metres of sea-level rise if all melted. Local effects can differ: glaciers periodically advance or retreat as snow accumulation and melt vary. What is clear is that a glacier is a slow, heavy, responsive system, and its budget is being changed by a warming climate.',
     },
   ],
   connections: [
@@ -136,6 +136,14 @@ const lesson = {
     {
       label: 'U.S. Geological Survey, "Glaciers and Icecaps"',
       url: 'https://www.usgs.gov/water-science-school/science/glaciers-and-icecaps',
+    },
+    {
+      label: "National Snow and Ice Data Center: Glaciers",
+      url: "https://nsidc.org/learn/parts-cryosphere/glaciers",
+    },
+    {
+      label: "U.S. Geological Survey: How would sea level change if all glaciers melted?",
+      url: "https://www.usgs.gov/faqs/how-would-sea-level-change-if-all-glaciers-melted",
     },
   ],
 };
