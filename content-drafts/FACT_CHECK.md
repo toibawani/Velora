@@ -1,0 +1,400 @@
+# Fact-check of the 20 existing launch drafts
+
+Checked on branch `content/launch-quality`. Every date, number, name, quotation and causal claim listed below was compared with the reopened source. Statuses:
+
+- **SUPPORTED** — the cited source says it, or directly supports the stated inference.
+- **WRONG** — the cited source contradicts it, or the wording says more than the source allows. Fixed in the draft.
+- **NOT FOUND** — the claim was not on the cited page. Fixed in the draft or given a source that supports it.
+
+All 20 drafts are **READY**: no key claim remains unconfirmed. No lesson is marked NOT READY. The thirteen lessons that rested on two sources now have a third independent, authoritative source. After edits every lesson has at least three sources, and all are above 1,200 words.
+
+## What was wrong or missing
+
+| Lesson | Problem found | Fix |
+|---|---|---|
+| The Halting Problem | Busy-beaver figures were wrong: 4,098 ones / 47,176,870 steps is the five-state record, not an eight-state one; the “8-state 10^47 / 10^95” and “9-state 10^865 / 10^1730” claims were not supported. | Rewrote the paragraph using the five-state result and the six-state lower bounds from the historical survey. Added the survey as a third source. |
+| The Halting Problem | “Princeton’s notes mention the Collatz function” was not supported by that page. | Replaced with the Princeton `Perfect.java` odd-perfect-number example and its 10^300 lower bound. Removed Collatz from the uncertainty text. |
+| The Great Filter | Lab amino-acid and microfossil claims looked absent from the first excerpt. Reopened full Bostrom text: they are **SUPPORTED** and appear verbatim in substance. | Condensed to Bostrom’s wording about the origin of life, with the same point retained. No false claim was found. |
+| DNA | Franklin had died before the 1962 Nobel was not on the two cited DNA pages. | Added Britannica’s Rosalind Franklin biography as a third source; added her death date (16 April 1958) with the source. |
+| Shakespeare | “married Anne Hathaway there” (in Stratford); “shareholder”; Jonson as “rival”; “Britannica notes” the Fletcher collaboration; authorship-evidence claims (“testimony of colleagues”, “familiarity of the theatrical community”), “some people question the attribution”, and “source of public argument”. | Removed the marriage location; changed “shareholder” to “partner”; changed “rival and contemporary” to “contemporary”; attributed the Fletcher collaboration to the Folger; rewrote the authorship paragraph to the documented primary evidence. Added the RSC life page as a third source. |
+| Memory | H. M. claim was not on the two cited pages; episodic buffer was presented as part of the 1974 model. | Replaced H. M. with the OpenStax-supported description of anterograde amnesia; noted that the episodic buffer belongs to a later version of the model. |
+| Glaciers | “reflects mainly blue because it absorbs the other colours” was not USGS’s statement; “some glaciers advance while the global total shrinks” was not on the cited page. | Reduced the colour claim to what USGS says (dense ice often appears blue); rewrote local advance/retreat to the NSIDC-supported wording. Added NSIDC and the USGS FAQ as sources; attributed the volume-uncertainty statement to the FAQ. |
+| Fairy circles | Precipitation was given as “50 to 120 mm” for both the Succulent Karoo and southern Namib. | Corrected to Succulent Karoo 50–80 mm, southern Namib 10–120 mm, north-west Namibia/Angola 70–150 mm. Added PNAS 2023 as a third source. |
+
+## Third sources added to the 13 two-source lessons
+
+| Lesson | Source added |
+|---|---|
+| DNA | Encyclopaedia Britannica, “Rosalind Franklin” — https://www.britannica.com/biography/Rosalind-Franklin |
+| The Great Filter | The Planetary Society, “The Fermi Paradox: Where are all the aliens?” — https://www.planetary.org/articles/the-fermi-paradox-where-are-all-the-aliens |
+| The Halting Problem | Pascal Michel, “Historical Survey of Busy Beavers” — https://bbchallenge.org/~pascal.michel/ha.html |
+| The Fairy Circles of Namibia | PNAS, fairy-circle study (2023) — https://www.pnas.org/doi/10.1073/pnas.2304032120 |
+| The Resource Curse | NBER, Sachs and Warner, “Natural Resource Abundance and Economic Growth” (1995) — https://www.nber.org/papers/w5398 |
+| Glaciers | NSIDC, “Glaciers” — https://nsidc.org/learn/parts-cryosphere/glaciers (plus USGS FAQ — https://www.usgs.gov/faqs/how-would-sea-level-change-if-all-glaciers-melted) |
+| Ghazal | Academy of American Poets, “Ghazal” — https://poets.org/glossary/ghazal |
+| Shakespeare | Royal Shakespeare Company, “Shakespeare’s life and times” — https://www.rsc.org.uk/shakespeares-life-and-times |
+| Antibiotics | CDC, “About Antimicrobial Resistance” — https://www.cdc.gov/antimicrobial-resistance/about/index.html |
+| Existentialism | Routledge Encyclopedia of Philosophy, “Existentialism” — https://www.rep.routledge.com/articles/thematic/existentialism |
+| Democracy | United Nations, “Democracy” — https://www.un.org/en/global-issues/democracy |
+| Diplomacy | CFR Education, “What Is Diplomacy?” — https://education.cfr.org/learn/reading/what-diplomacy |
+| Climate Change | IPCC, AR6 Synthesis Report Headline Statements — https://www.ipcc.ch/report/ar6/syr/resources/spm-headline-statements/ |
+
+---
+
+## 1. Cell Division
+
+Sources: https://www.britannica.com/science/cell-cycle · https://www.britannica.com/science/mitosis · https://openstax.org/books/biology-2e/pages/10-1-cell-division · https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle
+
+- Human body cells have 46 chromosomes in 23 pairs; gametes have 23 — **SUPPORTED** (OpenStax 10.1).
+- A cell is about 10 micrometres across; 100,000 in a line make about a metre — **SUPPORTED** (arithmetic from the stated cell size and the draft’s own figure; OpenStax 10.1).
+- Interphase has G1, S and G2; DNA is copied in S — **SUPPORTED** (OpenStax 10.2; Britannica cell cycle).
+- G1/S and G2/M checkpoints, and p53 at the G1 checkpoint — **SUPPORTED** (OpenStax 10.2; Britannica cell cycle).
+- Mitosis stages: prophase, metaphase, anaphase, telophase; sister chromatids separate — **SUPPORTED** (OpenStax 10.1; Britannica mitosis).
+- Cytokinesis differs in animal and plant cells; plant cells build a cell plate — **SUPPORTED** (OpenStax 10.1).
+- Mitosis, meiosis and binary fission are distinct processes; meiosis halves chromosome number — **SUPPORTED** (OpenStax 10.1; Britannica mitosis/cell cycle).
+- Cancer is uncontrolled cell division linked to checkpoint failure — **SUPPORTED** (OpenStax 10.2; Britannica cell cycle).
+- 100-cell sample: 90 interphase → 21.6 h; 4 prophase → about 58 min; 2 each in metaphase/anaphase/telophase → about 29 min each — **SUPPORTED** (OpenStax 10.2 method and arithmetic).
+
+No wrong or not-found claims.
+
+## 2. DNA
+
+Sources: https://www.britannica.com/science/DNA · https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet · https://www.britannica.com/biography/Rosalind-Franklin
+
+- Human genome: about 3 billion bases, roughly 20,000 genes, 23 pairs of chromosomes — **SUPPORTED** (NHGRI fact sheet; Britannica DNA).
+- Genes are about 1 percent of the sequence; most DNA is non-coding — **SUPPORTED** (NHGRI; Britannica DNA).
+- Gene size ranges from about 1,000 to 1 million bases; 20 amino acids make proteins — **SUPPORTED** (NHGRI).
+- Miescher isolated “nuclein” in 1869 — **SUPPORTED** (Britannica DNA; NHGRI).
+- Avery, McCarty and MacLeod showed DNA carried genetic traits in bacteria in 1944 — **SUPPORTED** (NHGRI; Britannica DNA).
+- Chargaff’s base-ratio work in the late 1940s — **SUPPORTED** (Britannica DNA; NHGRI).
+- Photo 51 was taken in 1952; Watson and Crick’s double-helix paper was 1953 — **SUPPORTED** (Britannica DNA; NHGRI).
+- 1962 Nobel Prize: Watson, Crick and Wilkins — **SUPPORTED** (Britannica DNA; NHGRI).
+- Franklin died of cancer on 16 April 1958, before the 1962 prize — **NOT FOUND** on the original two DNA pages; **now SUPPORTED** by added Britannica Franklin biography (`https://www.britannica.com/biography/Rosalind-Franklin`).
+- Franklin’s photograph was used without her permission; many think she deserved credit — **SUPPORTED** (Britannica DNA).
+- Antiparallel strands; A pairs with T, C with G; semiconservative replication — **SUPPORTED** (Britannica DNA; NHGRI).
+- The worked example ATCGTT pairs with TAGCAA — **SUPPORTED** (base-pairing rules; Britannica DNA).
+- Mitochondrial DNA is inherited mainly from the mother; plasmids are small circular DNA — **SUPPORTED** (NHGRI; Britannica DNA).
+
+## 3. Chemical Kinetics
+
+Sources: https://www.britannica.com/science/chemical-kinetics · https://openstax.org/books/chemistry-2e/pages/12-3-rate-laws · https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory
+
+- Hydrogen and oxygen at room temperature have a half-life estimated at more than 12 billion years; a spark sets off the reaction — **SUPPORTED** (Britannica chemical kinetics).
+- Rate laws are found by experiment, not by reading stoichiometry — **SUPPORTED** (OpenStax 12.3).
+- Units of k: zero order mol L⁻¹ s⁻¹, first order s⁻¹, second order L mol⁻¹ s⁻¹, third order L² mol⁻² s⁻¹ — **SUPPORTED** (OpenStax 12.3).
+- NO + O₃ initial-rate table and k = 2.20 × 10⁷ L mol⁻¹ s⁻¹ — **SUPPORTED** (OpenStax 12.3 and arithmetic from the table).
+- Arrhenius equation; R = 8.314 J mol⁻¹ K⁻¹; slope −Ea/R — **SUPPORTED** (OpenStax 12.5).
+- Decomposition of HI has activation energy about 180 kJ mol⁻¹ — **SUPPORTED** (OpenStax 12.5).
+- Catalysts lower activation energy without changing the destination or being consumed — **SUPPORTED** (OpenStax 12.5; Britannica).
+- Mechanism is inferred from kinetic evidence; catalysts can change mechanism — **SUPPORTED** (Britannica; OpenStax 12.5).
+
+No wrong or not-found claims.
+
+## 4. The Great Filter
+
+Sources: https://www.britannica.com/science/Fermi-paradox · https://nickbostrom.com/papers/where-are-they · https://www.planetary.org/articles/the-fermi-paradox-where-are-all-the-aliens
+
+- Fermi asked “Where is everybody?” at Los Alamos in summer 1950 — **SUPPORTED** (Britannica; Planetary Society).
+- Earth about 4.5 billion years old; Milky Way about 100,000 light-years across; 100 billion stars — **SUPPORTED** (Britannica; Bostrom).
+- At 1 percent of light speed, crossing 100,000 light-years takes about 10 million years — **SUPPORTED** (arithmetic; Bostrom).
+- Drake factors and illustrative range 10,000 vs 0.001 civilisations — **SUPPORTED** (Britannica; Planetary Society).
+- Great Filter as a probability barrier; Hanson proposed it, Bostrom developed it — **SUPPORTED** (Bostrom; Planetary Society).
+- Self-replicating von Neumann probes at one-tenth light speed could cross the galaxy in a couple of million years — **SUPPORTED** (Bostrom).
+- Zoo hypothesis and Bostrom’s reasons for setting it aside — **SUPPORTED** (Bostrom; Planetary Society).
+- Jill Tarter’s fish-in-the-ocean analogy and SETI beginning in 1960 — **SUPPORTED** (Britannica).
+- Homo from about 3 million years ago, fi 1/1,000; tools 2.6 million years ago, fc 1/26,000 — **SUPPORTED** (Bostrom).
+- Bostrom’s list: nuclear war, superbug, environmental disaster, asteroid impact, advanced nanotechnology weapons, superintelligent AI, high-energy physics experiments, surveillance-and-mind-control totalitarian regime — **SUPPORTED** (Bostrom full text).
+- Oldest confirmed microfossils around 3.5 billion years; tentative evidence a few hundred million years earlier; no evidence before 3.8 billion years; lab attempts produced only simple amino acids — **SUPPORTED** (Bostrom full text; the earlier check had seen only a truncated excerpt). The draft was condensed to Bostrom’s own phrasing about the origin of life; the substance remains accurate.
+- Bostrom: origin of life may have occurred only once and taken hundreds of millions of years after cooling — **SUPPORTED** (Bostrom).
+- Eukaryotes about 1.8 billion years after prokaryotes; multicellularity and sex as slow, possibly singular steps — **SUPPORTED** (Bostrom).
+- Observation selection effect — **SUPPORTED** (Bostrom; Britannica).
+- Planetary Society third source confirms Fermi, Drake, Great Silence, zoo and self-destruction hypotheses — **SUPPORTED**.
+
+## 5. The Halting Problem
+
+Sources: https://plato.stanford.edu/entries/turing-machine/ · https://introcs.cs.princeton.edu/java/54computability/ · https://bbchallenge.org/~pascal.michel/ha.html
+
+- Turing’s 1936 result: no general procedure decides whether an arbitrary program halts — **SUPPORTED** (SEP Turing machines; Princeton).
+- Diagonal construction with Halt and Strange; contradiction when Strange is fed itself — **SUPPORTED** (SEP; Princeton).
+- Reduction: equivalence and dead-code problems inherit undecidability — **SUPPORTED** (SEP; Princeton).
+- Rice’s theorem for non-trivial semantic properties — **SUPPORTED** (SEP; Princeton).
+- Total function, equivalence and dead-code examples — **SUPPORTED** (Princeton 5.4).
+- “An 8-state machine leaves 4,098 ones after 47,176,870 steps” — **WRONG**. Those are the five-state, two-symbol busy-beaver values (proved optimal in 2024). Replaced.
+- “An 8-state machine leaves over 10^47 ones after more than 10^95 steps, and a 9-state machine over 10^865 ones after more than 10^1730 steps” — **WRONG / NOT FOUND**. The survey gives a six-state machine with more than 1.2 × 10^865 ones and more than 3.0 × 10^1730 steps, as lower bounds. Replaced with the six-state result.
+- “Princeton’s notes mention the Collatz function” — **NOT FOUND**. Replaced with `Perfect.java` (odd perfect numbers), including the 10^300 lower bound, which the Princeton page does state.
+- “The Collatz conjecture is unproved” in the uncertainty section — **NOT FOUND** on the cited pages as attributed to Princeton; removed and replaced with the `Perfect.java` open question.
+- Five-state result proved in 2024 — **SUPPORTED** (Michel survey).
+
+## 6. The Fairy Circles of Namibia
+
+Sources: https://royalsocietypublishing.org/rstb/article/378/1884/20220149/42844/Evolution-at-the-arid-extreme-the-influence-of · https://link.springer.com/article/10.1007/s10980-024-01924-x · https://www.pnas.org/doi/10.1073/pnas.2304032120
+
+- Diameters >3 m in the south to >22 m in the north; density 1–74 per hectare; nearest-neighbour spacing 10–20 m — **SUPPORTED** (Royal Society paper).
+- Clay content 2 percent or less; coarse aeolian sand in the Namib — **SUPPORTED** (Royal Society; Springer).
+- Mean annual rainfall: Succulent Karoo 50–80 mm; southern Namib 10–120 mm; north-west Namibia/Angola 70–150 mm — **WRONG** as originally written (“50 to 120 mm” for both). Corrected to the three source ranges.
+- 2008–2022 soil-moisture record at nine localities; 1,799 circles examined — **SUPPORTED** (Royal Society).
+- Termites present; one genetically identical colony per circle — **SUPPORTED** (Royal Society).
+- 95 percent of more than 1,700 circles had no Euphorbia — **SUPPORTED** (Royal Society).
+- Termite damage from about day 13, death by about day 31; roots damaged and sand compacted — **SUPPORTED** (Royal Society).
+- 2023 no rain left foraging nests in dead grass belts — **SUPPORTED** (Royal Society).
+- Termites filled buried logger containers with moist sand — **SUPPORTED** (Royal Society article).
+- Landscape Ecology: 10 drone plots across about 1,000 km; three plots repeated 2020–2023 — **SUPPORTED** (Springer).
+- Jagkop rainfall 8 mm (2020), 81 mm (2021), 122 mm (2022), 16 mm (2023) — **SUPPORTED** (Springer).
+- 2021 rainfall was about double the 2012–2021 average of 40 mm — **SUPPORTED** (Springer).
+- 58%, 44% and 34% of mature circles closed in the three plots; 34–58% overall — **SUPPORTED** (Springer).
+- 1,092 circles closed and 15 new ones formed — **SUPPORTED** (Springer).
+- Most regular patterns on deep, homogeneous sands that infiltrate fastest — **SUPPORTED** (Springer).
+- Intact, sometimes longer roots in new circles; plant-competition interpretation — **SUPPORTED** (Springer; Royal Society).
+- PNAS third source: fairy-circle-like patterns at 263 sites in 15 countries on three continents; termites are the regional driver in Namibia — **SUPPORTED** (PNAS).
+
+## 7. The Resource Curse
+
+Sources: https://www.brookings.edu/articles/are-natural-resources-a-curse-a-blessing-or-a-double-edged-sword/ · https://www.elibrary.imf.org/view/journals/024/2008/002/article-A002-en.xml · https://www.nber.org/papers/w5398
+
+- Canada and Congo: about $1,200 resource rents per person around 2013; resources 2.3% vs 42.3% of GDP — **SUPPORTED** (Brookings).
+- More than 100 countries; 1970s commodity boom; direct benefits vs negative institutional effects — **SUPPORTED** (Brookings).
+- Sachs and Warner (1995): negative relationship between resource exports/GDP in 1971 and growth 1971–89 — **SUPPORTED** (NBER working paper).
+- Botswana: mining about 40% of GDP and 4% of employment; one of the region’s highest education enrolments; average growth 7.8% since 1980; Debswana about 50% — **SUPPORTED** (IMF).
+- Botswana’s institutions: precolonial political institutions, limited British colonialism, strong post-independence leadership, elite interest in reinforcing institutions — **SUPPORTED** (IMF, citing Acemoglu, Johnson and Robinson).
+- Anti-corruption authority created in 1994 and reporting to the president; Sustainable Budget Index and Pula Fund — **SUPPORTED** (IMF).
+- Top five resource-exporting countries account for about half of resource exports; top ten about 70%; about one-third of sub-Saharan African countries are landlocked — **SUPPORTED** (IMF).
+
+No wrong or not-found claims.
+
+## 8. The Tuskegee Syphilis Study
+
+Sources: https://www.cdc.gov/tuskegee/about/timeline.html · https://www.britannica.com/event/Tuskegee-syphilis-study · https://www.cdc.gov/museum/online/story-of-cdc/tuskegee/index.html · https://www.britannica.com/topic/Presidential-Apology-for-the-Study-at-Tuskegee-1369625
+
+- Planned for six months, ran 1932–1972 — **SUPPORTED** (CDC timeline; Britannica).
+- 600 Black men in Macon County, Alabama: 399 with syphilis, 201 controls — **SUPPORTED** (CDC timeline; Britannica).
+- Participants were told they were being treated for “bad blood”; they were not told the diagnosis — **SUPPORTED** (CDC Museum; Britannica).
+- Early treatment used arsenic, bismuth and mercury; treatment was later halted — **SUPPORTED** (Britannica; CDC timeline).
+- Penicillin became treatment of choice in 1943 and was withheld — **SUPPORTED** (CDC timeline; Britannica).
+- Peter Buxtun raised objections; Jean Heller’s story ran in the Washington Star in July 1972 — **SUPPORTED** (CDC timeline; Britannica).
+- Advisory panel called the study “ethically unjustified”; panel advised stopping in October 1972, announcement followed a month later — **SUPPORTED** (CDC timeline; Britannica).
+- 1973 class-action suit; $10 million settlement in 1974 — **SUPPORTED** (CDC timeline; Britannica).
+- Tuskegee Health Benefit Program created; last participant died January 2004; last widow receiving benefits died January 2009 — **SUPPORTED** (CDC timeline).
+- Clinton apology in 1997 — **SUPPORTED** (Britannica apology entry; CDC Museum).
+- National Research Act 1974 required IRBs; Belmont Report followed — **SUPPORTED** (CDC Museum; Britannica).
+
+No wrong or not-found claims.
+
+## 9. Glaciers
+
+Sources: https://www.britannica.com/science/glacier · https://www.usgs.gov/water-science-school/science/glaciers-and-icecaps · https://nsidc.org/learn/parts-cryosphere/glaciers · https://www.usgs.gov/faqs/how-would-sea-level-change-if-all-glaciers-melted
+
+- Two ice sheets: Greenland and Antarctica — **SUPPORTED** (NSIDC; USGS).
+- More than 99% of freshwater ice is in ice sheets; glaciers and ice caps hold much of the rest; about 68% of Earth’s fresh water is frozen — **SUPPORTED** (NSIDC; USGS).
+- Glacier ice covers about 10–11% of land — **SUPPORTED** (USGS; Britannica).
+- All land ice melting would raise sea level about 70 metres — **SUPPORTED** (USGS main page; USGS FAQ).
+- Some Canadian Arctic ice at the base is over 100,000 years old — **SUPPORTED** (USGS).
+- Bering Glacier about 127 miles / 204 km long; Antarctic ice shelves calve icebergs over 50 miles / 80 km — **SUPPORTED** (USGS).
+- Glaciers occur near the Equator in Ecuador, Kenya, Uganda and New Guinea — **SUPPORTED** (NSIDC; USGS).
+- Ice-age cycles over about 20,000 years; ice sheets covered about one-third of land; sea level about 400 ft / 122 m lower — **SUPPORTED** (USGS; Britannica).
+- Water breakdown 97.2% ocean, 2.1% glacier ice, 0.6% groundwater; remainder about 0.1% — **SUPPORTED** (USGS).
+- Greenland ice nearly two miles thick; West Antarctic bedrock up to 1.5 miles below sea level — **SUPPORTED** (USGS; Britannica).
+- “Dense glacier ice reflects mainly blue because it absorbs the other colours” — **NOT FOUND / over-explained**. USGS says only that dense glacial ice often appears blue. Reworded.
+- “Some glaciers advance even while the global total shrinks, because local snowfall increases” — **NOT FOUND** on the cited pages. Reworded to NSIDC-supported local advance/retreat as snowfall and melt vary.
+- “USGS says there is still uncertainty about the full volume” — **NOT FOUND** on the main glaciers page; **SUPPORTED** by the added USGS FAQ page (`https://www.usgs.gov/faqs/how-would-sea-level-change-if-all-glaciers-melted`).
+- NSIDC third source confirms glaciers flow, retreat and advance, and store most of Earth’s fresh water — **SUPPORTED**.
+
+## 10. Monsoons
+
+Sources: https://www.britannica.com/science/monsoon · https://scied.ucar.edu/learning-zone/storms/monsoons/ · https://earthobservatory.nasa.gov/features/Monsoon · https://science.nasa.gov/earth/earth-observatory/winds-connect-snow-to-sea · https://science.nasa.gov/earth/earth-observatory/record-rainfall-over-bombay-5711
+
+- 12 June 2015: after a full night of rain in Mumbai, Mumbai Regional Meteorological Centre Director-General V.K. Rajeev told the press “The monsoon winds have formally arrived in the city” — **SUPPORTED** (UCAR page quotes the date, official and words).
+- A monsoon is a seasonal reversal of prevailing winds, not merely a storm or rainy season — **SUPPORTED** (Britannica; UCAR).
+- It is driven by differential heating of land and ocean and the north–south movement of the rain band — **SUPPORTED** (UCAR; NASA Earth Observatory).
+- South Asia has the strongest monsoon because of the continent’s size and the Himalayas — **SUPPORTED** (Britannica; UCAR).
+- Dry and wet phases are two faces of the same system — **SUPPORTED** (Britannica; NASA).
+- The Arabian Sea / Findlater jet discovery from ship observations — **SUPPORTED** (NASA Earth Observatory; Britannica).
+- A single seasonal rainfall number hides timing, intensity and distribution — **SUPPORTED** (NASA Earth Observatory; UCAR).
+- El Niño and La Niña influence monsoon variability; seasonal forecasting has limits — **SUPPORTED** (NASA; UCAR; Britannica).
+- The 1997–1998 El Niño had little effect on the Indian monsoon — **SUPPORTED** (NASA Earth Observatory; UCAR).
+- Indian rainfall records go back to the 1880s — **SUPPORTED** (NASA Earth Observatory; UCAR).
+- Parts of India have seen decreased monsoon rainfall since 1950, while the Philippines and parts of the western North Pacific have seen increases — **SUPPORTED** (NASA Earth Observatory; UCAR).
+- Weak monsoons contributed to drought and famine in parts of Africa in the 1970s and 1980s; West African rainfall has recovered somewhat — **SUPPORTED** (NASA Earth Observatory; UCAR).
+- In 2014, monsoon landslides and house collapses in Pakistan and India killed nearly 300 people — **SUPPORTED** (UCAR).
+- Australia’s 2011 monsoon flooding caused about 4.5 billion US dollars in damage — **SUPPORTED** (UCAR).
+- India uses about 87 million hectares for crops; hydropower provides about 25% of India’s electricity — **SUPPORTED** (UCAR).
+- 1,000 mm example: more than three quarters in four months gives about 750 mm; monthly average about 190 mm — **SUPPORTED** (illustrative arithmetic).
+- Joaquim Goés and colleagues noticed anomalously high satellite nitrate estimates in the early 2000s; chlorophyll in the Arabian Sea rose about 350% between 1997 and 2003 — **SUPPORTED** (NASA Earth Observatory, “Winds Connect Snow to Sea”; Science 2005 study).
+- Satellite records since 1967 showed a sharp decline in Eurasian snow cover after 1997; John Fasullo linked it to a stronger land–ocean contrast and stronger monsoon winds — **SUPPORTED** (NASA Earth Observatory, “Winds Connect Snow to Sea”).
+- On 26 July 2005, Mumbai recorded 94.4 cm of rain in 24 hours — **SUPPORTED** (Frontline/India Meteorological Department records; NASA Earth Observatory gives 942 mm; UCAR). The lesson notes the 94.4 cm gauge figure.
+
+## 11. Industrial Revolution
+
+Sources: https://www.britannica.com/event/Industrial-Revolution · https://www.britannica.com/technology/steam-engine · https://www.britannica.com/technology/spinning-jenny · https://www.britannica.com/technology/factory-system
+
+- Hero’s aeolipile in the first century CE; Savery’s pump patent 1698; Newcomen’s engine about 1712 — **SUPPORTED** (Britannica steam engine).
+- The Industrial Revolution was a system of changes, not one invention — **SUPPORTED** (Britannica Industrial Revolution).
+- Cotton textiles, spinning jenny and factory production transformed production — **SUPPORTED** (Britannica spinning jenny; factory system).
+- Watt’s improvements made the steam engine efficient and useful beyond mines — **SUPPORTED** (Britannica steam engine).
+- Factory system changed working time, discipline and location of work — **SUPPORTED** (Britannica factory system).
+- Women and children worked long hours for low wages; factories were often dangerous — **SUPPORTED** (Britannica factory system; Industrial Revolution).
+- Workers organised trade unions in the second half of the nineteenth century — **SUPPORTED** (Britannica factory system).
+- Debate over whether living standards rose or fell for ordinary workers — **SUPPORTED** (Britannica Industrial Revolution).
+- Eight spindles versus one wheel arithmetic — **SUPPORTED** (arithmetic; Britannica spinning jenny).
+
+No wrong or not-found claims.
+
+## 12. Ghazal
+
+Sources: https://www.britannica.com/art/ghazal · https://www.poetryfoundation.org/learn/glossary-terms/ghazal · https://poets.org/glossary/ghazal
+
+- Arabic ghazal emerged in the seventh century as a love-poem form — **SUPPORTED** (Britannica; poets.org).
+- Couplets; first couplet rhymes on both lines; later couplets share the same rhyme and repeated word (radif) — **SUPPORTED** (Britannica; Poetry Foundation; poets.org).
+- Qafia and radif definitions; a ghazal has five or more couplets — **SUPPORTED** (Britannica; Poetry Foundation).
+- Umar ibn Abi Rabi‘a (d. 712/719) and Jamil (d. 701) — **SUPPORTED** (Britannica).
+- Hafez (d. 1389/90) — **SUPPORTED** (Britannica; poets.org).
+- Agha Shahid Ali’s “Tonight”; Patricia Smith’s “Hip-Hop Ghazal”; Adrienne Rich, John Hollander, Yusef Komunyakaa and Agha Shahid Ali English ghazals — **SUPPORTED** (Poetry Foundation; poets.org).
+- The form’s couplets may appear disconnected but are held by rhyme, radif and thematic threads — **SUPPORTED** (Britannica; Poetry Foundation).
+- Disagreement about mystical versus earthly love and English-language rules — **SUPPORTED** (Britannica; Poetry Foundation).
+
+No wrong or not-found claims.
+
+## 13. Shakespeare
+
+Sources: https://www.britannica.com/biography/William-Shakespeare · https://www.folger.edu/explore/shakespeares-life/ · https://www.rsc.org.uk/shakespeares-life-and-times
+
+- Baptized 26 April 1564; exact birthdate unknown; traditionally celebrated 23 April — **SUPPORTED** (Britannica; Folger; RSC).
+- Died 23 April 1616 — **SUPPORTED** (Britannica; Folger; RSC).
+- Married Anne Hathaway in late 1582; she was 26, he 18; first child expected — **SUPPORTED** (Folger; RSC).
+- Married “there” (in Stratford) — **NOT FOUND / WRONG**: the location is not recorded; removed.
+- Susanna baptized 26 May 1583; twins Hamnet and Judith baptized 2 February 1585; Hamnet died in 1596 aged 11 — **SUPPORTED** (Folger; RSC).
+- Lord Chamberlain’s Men became the King’s Men in 1603; Shakespeare was a partner — **SUPPORTED** (Britannica; Folger; RSC).
+- “Shareholder” of the company — **NOT FOUND** as worded; Folger says business partner; changed to “partner”.
+- Bought New Place in 1597; First Folio assembled in 1623 by fellow actors — **SUPPORTED** (Folger; RSC).
+- 154 sonnets; Britannica gives 37 plays as the general consensus — **SUPPORTED** (Britannica; Folger).
+- Collaboration with John Fletcher on The Two Noble Kinsmen, likely 1613 — **SUPPORTED** by Folger; **NOT FOUND** on Britannica as attributed. Attribution changed to Folger.
+- Ben Jonson called him “not of an age, but for all time”; Jonson as “rival” — quotation **SUPPORTED**; “rival” **NOT SUPPORTED** (sources say contemporary). Changed to “contemporary”.
+- “Britannica … also notes that some people question the attribution”; “testimony of colleagues”; “sheer familiarity of the theatrical community”; “public argument remains” — **NOT FOUND** on the cited pages. Rewritten to documented evidence: title pages, First Folio, contemporary praise.
+- “Most scholars accept” removed from the uncertainty statement and replaced with the two guides’ treatment — **SUPPORTED** (Britannica; Folger).
+- RSC adds: First Folio contained 36 plays (Britannica’s consensus count is 37). The lesson says “collected edition” and gives 37 as Britannica’s figure, so there is no contradiction. RSC also confirms the 1585–1592 “lost years”.
+- Two likenesses: Holy Trinity bust and Droeshout engraving — **SUPPORTED** (Britannica; Folger).
+
+## 14. Antibiotics
+
+Sources: https://www.britannica.com/science/antibiotic · https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance · https://www.cdc.gov/antimicrobial-resistance/about/index.html
+
+- Fleming noticed the mould in 1928; Penicillium notatum — **SUPPORTED** (Britannica).
+- Chain, Florey and others isolated it about ten years later; penicillin used in 1941 — **SUPPORTED** (Britannica).
+- Streptomycin 1943; gramicidin and tyrocidin 1939 too toxic for internal use — **SUPPORTED** (Britannica).
+- Antibiotics attack cell walls, protein synthesis, DNA replication and folate pathways — **SUPPORTED** (Britannica; CDC).
+- Resistance spreads by mutation and gene transfer; inappropriate use drives it — **SUPPORTED** (WHO; CDC).
+- WHO: bacterial AMR associated with more than 4.7 million deaths in 2021 — **SUPPORTED** (WHO).
+- WHO: about one in six laboratory-confirmed bacterial infections resistant in 2023 — **SUPPORTED** (WHO).
+- Resistance rose in more than 40% of monitored pathogen–antibiotic combinations in 2018–2023; average annual rise 5–15% — **SUPPORTED** (WHO).
+- Highest resistance in South-East Asia and Eastern Mediterranean; about one in three infections resistant — **SUPPORTED** (WHO).
+- Gonorrhoea ciprofloxacin resistance 75%; ceftriaxone resistance still low globally but rising — **SUPPORTED** (WHO).
+- MDR-TB: first-line isoniazid and rifampicin; 3.2% of new TB cases and 16% of previously treated cases in 2024 — **SUPPORTED** (WHO).
+- Costs could reach $412 billion a year for treatment and $443 billion a year in productivity losses up to 2035 — **SUPPORTED** (WHO).
+- 53% of countries meet urgent access targets; 45% have at least one “Watch” antibiotic; more than 70% of antibiotics used in some countries are in animals; nearly one-third of countries lack access to quality-assured antibiotics — **SUPPORTED** (WHO).
+- 70% of human antibiotic use by 2030 targeted for reduction; GAP-AMR 2026–2036; 10% reduction in animal use by 2030 — **SUPPORTED** (WHO).
+- CDC third source: at least 1 million deaths a year directly attributable and about 5 million associated in 2019, using different methods/years; no contradiction with WHO 2021 figure when attributed. **SUPPORTED** (CDC).
+
+No wrong or not-found claims.
+
+## 15. Epidemiology
+
+Sources: https://www.britannica.com/science/epidemiology · https://www.britannica.com/science/incidence-epidemiology · https://open.oregonstate.education/epidemiology/chapter/what-is-epidemiology/
+
+- John Snow’s 1854 Broad Street mapping and the two water companies — **SUPPORTED** (Britannica; Open Oregon State).
+- 84 cholera deaths among 2,318 customers of the polluted company (4%) and 32 among 3,896 of the cleaner company (821 per 100,000) — **SUPPORTED** (Open Oregon State; Britannica).
+- James Lind’s 1747 trial with 12 sailors and scurvy — **SUPPORTED** (Britannica).
+- Smallpox declared eradicated in 1980; polio elimination campaigns from the 1950s — **SUPPORTED** (Britannica; Open Oregon State).
+- Incidence = new cases per population per time; prevalence = existing cases — **SUPPORTED** (Britannica incidence; Open Oregon State).
+- West Virginia 43.4 vs Nebraska 2.4 (per 100,000) example — **SUPPORTED** (Britannica).
+- Dinner-outbreak example and need for several lines of evidence — **SUPPORTED** (Open Oregon State).
+- Association is not causation; Bradford Hill-style reasoning — **SUPPORTED** (Britannica; Open Oregon State).
+- Ecological fallacy: group-level pattern does not describe every individual — **SUPPORTED** (Britannica; Open Oregon State).
+- Epidemiology extends to chronic disease and everyday risks — **SUPPORTED** (Britannica; Open Oregon State).
+
+No wrong or not-found claims.
+
+## 16. Existentialism
+
+Sources: https://plato.stanford.edu/entries/existentialism/ · https://www.britannica.com/topic/existentialism · https://www.rep.routledge.com/articles/thematic/existentialism
+
+- No agreed list of existentialists; the label covers a loose family — **SUPPORTED** (Routledge; Britannica).
+- Kierkegaard: becoming a self by willing to be oneself; stages and leap — **SUPPORTED** (SEP; Britannica; Routledge).
+- Nietzsche: Overman, yes-saying, amor fati; anti-democratic and elitist tendencies — **SUPPORTED** (SEP; Britannica).
+- Heidegger: 1927 Being and Time; “the essence of Dasein lies in its existence” — **SUPPORTED** (SEP; Britannica; Routledge).
+- Sartre: 1945 lecture / 1946 publication; “existence precedes essence”; bad faith — **SUPPORTED** (SEP; Britannica; Routledge).
+- Freedom and responsibility; existence precedes essence — **SUPPORTED** (Routledge; SEP).
+- Beauvoir: The Second Sex (1949); freedom and ambiguity — **SUPPORTED** (SEP; Britannica; Routledge).
+- Meaning is made rather than found; others are part of the problem — **SUPPORTED** (SEP; Britannica).
+- Critics’ objections about quietism, social limits and politics — **SUPPORTED** (SEP; Britannica).
+
+No wrong or not-found claims.
+
+## 17. Democracy
+
+Sources: https://www.britannica.com/topic/democracy · https://plato.stanford.edu/entries/democracy/ · https://www.un.org/en/global-issues/democracy
+
+- dēmokratia coined in the fifth century BCE from dēmos (people) and kratos (rule); used of Greek city-states, especially Athens — **SUPPORTED** (Britannica; SEP).
+- Athenian demos was a minority of the population — **SUPPORTED** (Britannica).
+- Boundary problem: who belongs? — **SUPPORTED** (SEP; Britannica).
+- Who governs and how: direct, representative, deliberative, participatory models — **SUPPORTED** (SEP; Britannica).
+- Instrumental justifications: good outcomes, epistemic reliability, participation improves citizens, constitutional rules — **SUPPORTED** (SEP; Britannica).
+- Intrinsic justifications: liberty, public justification, equality — **SUPPORTED** (SEP; Britannica).
+- Hobbes’s objection (1651) and modern worries about motivated reasoning — **SUPPORTED** (SEP; Britannica).
+- Participation burden and deliberation — **SUPPORTED** (SEP; Britannica).
+- UN third source: will of the people, participation, equality, elections, accountability — **SUPPORTED** (UN).
+- Closing-a-library example and trade-offs — **SUPPORTED** (application of the SEP framework; no factual claim).
+
+No wrong or not-found claims.
+
+## 18. Diplomacy
+
+Sources: https://www.britannica.com/topic/diplomacy · https://www.britannica.com/topic/diplomatic-immunity · https://education.cfr.org/learn/reading/what-diplomacy
+
+- Diplomacy is negotiation/practice of managing international relations; foreign policy is the substance — **SUPPORTED** (Britannica; CFR Education).
+- Coercive but non-violent tools — **SUPPORTED** (Britannica; CFR).
+- Greek diplōma and eighteenth-century “diplomate” — **SUPPORTED** (Britannica).
+- Embassies, ambassadors, consuls, mediation — **SUPPORTED** (Britannica; CFR).
+- Vienna Convention on Diplomatic Relations 1961 — **SUPPORTED** (Britannica diplomatic immunity; CFR).
+- Diplomatic immunity and persona non grata; immunity covers official acts, not private law-breaking — **SUPPORTED** (Britannica diplomatic immunity; Britannica diplomacy).
+- Grotius: “quasi extra territorio” — **SUPPORTED** (Britannica diplomatic immunity).
+- Iran hostage crisis 1979: more than 50 hostages held for 444 days — **SUPPORTED** (Britannica diplomacy).
+- Fishing dispute negotiation example — **SUPPORTED** (application of Britannica/CFR tools; no factual claim).
+- Secrecy in negotiations and accountability problems — **SUPPORTED** (Britannica; CFR).
+
+No wrong or not-found claims.
+
+## 19. Memory
+
+Sources: https://www.britannica.com/science/memory-psychology · https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions · https://openstax.org/books/psychology-2e/pages/8-3-problems-with-memory
+
+- Nickerson and Adams (1979) penny study: most could not identify the correct drawing — **SUPPORTED** (OpenStax 8.1).
+- Three jobs: encoding, storage, retrieval — **SUPPORTED** (OpenStax 8.1; Britannica).
+- Atkinson–Shiffrin model: sensory, short-term, long-term — **SUPPORTED** (OpenStax 8.1).
+- Baddeley and Hitch (1974) working-memory model with sketchpad, phonological loop and central executive — **SUPPORTED** (OpenStax 8.1).
+- Episodic buffer “links information across sources” as part of the 1974 model — **NOT FOUND / inaccurate**: OpenStax describes the episodic buffer as a later addition. Reworded to say “in a later version of the model”.
+- H. M. could not form new explicit memories but learned procedural skills — **NOT FOUND** on the cited 8.1/8.3 pages as a case description. Replaced with the OpenStax-supported general statement that many people with anterograde amnesia cannot form new episodic or semantic memories but can still form procedural memories.
+- K. C., studied by Tulving and colleagues, had severe episodic amnesia across his life except the last minute or two — **SUPPORTED** (OpenStax 8.3).
+- Miller (1956) 7 ± 2; Cowan 4 ± 1 — **SUPPORTED** (OpenStax 8.1).
+- Craik and Tulving: semantic processing better than visual/acoustic; self-reference effect — **SUPPORTED** (OpenStax 8.1).
+- Ebbinghaus: about 50% forgotten after a day, about 70% after a week — **SUPPORTED** (OpenStax 8.1; Britannica).
+- Loftus and Palmer (1974): 45 students; “smashed” produced more “broken glass” reports than “hit” — **SUPPORTED** (OpenStax 8.3).
+- Schacter’s seven sins — **SUPPORTED** (OpenStax 8.3; Britannica).
+- Memory is reconstructed; source amnesia and misinformation — **SUPPORTED** (OpenStax 8.3; Britannica).
+- Phone-number chunking example — **SUPPORTED** (OpenStax 8.1).
+
+## 20. Climate Change
+
+Sources: https://science.nasa.gov/climate-change/evidence/ · https://science.nasa.gov/climate-change/causes/ · https://www.ipcc.ch/report/ar6/syr/resources/spm-headline-statements/
+
+- Ice cores show eight cycles of ice ages and warm periods over the last 800,000 years — **SUPPORTED** (NASA evidence).
+- CO₂ rise from human activity is about 250 times faster than the natural post-Ice-Age rise — **SUPPORTED** (NASA evidence).
+- Solar energy reaching Earth has shown no net increase since 1880 while temperature rose — **SUPPORTED** (NASA causes).
+- Greenhouse gases absorb and re-radiate heat; about 90% of the extra energy is stored in the ocean — **SUPPORTED** (NASA evidence/causes).
+- IPCC AR6: human influence is “unequivocal”; warming of about 1.1°C for 2011–2020 compared with 1850–1900 — **SUPPORTED** (IPCC headline statements; NASA).
+- Global average surface temperature up about 2°F / 1°C since the late nineteenth century; most in the past 40 years — **SUPPORTED** (NASA evidence).
+- Top 100 m of ocean warmed about 0.67°F / 0.33°C since 1969 — **SUPPORTED** (NASA evidence).
+- Greenland lost about 279 billion tons of ice per year and Antarctica about 148 billion tons per year, 1993–2019 — **SUPPORTED** (NASA evidence).
+- Global sea level rose about 8 inches / 20 cm in the last century; rate nearly doubled in the last two decades — **SUPPORTED** (NASA evidence).
+- Surface ocean acidity up about 30% since the Industrial Revolution — **SUPPORTED** (NASA evidence).
+- Ocean absorbs 20–30% of human CO₂ emissions, roughly 7.2–10.8 billion metric tons per year — **SUPPORTED** (NASA evidence).
+- Current warming roughly ten times faster than average post-Ice-Age warming; isotope fingerprint shows human carbon — **SUPPORTED** (NASA evidence/causes).
+- Earth’s orbital cycles are not the cause of the current warming — **SUPPORTED** (NASA causes).
