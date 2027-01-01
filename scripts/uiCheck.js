@@ -112,7 +112,8 @@ const PUBLIC = new Set(['/', '/login', '/signup', '/forgot-password', '/reset-pa
     for (const route of list) {
       consoleErrors = [];
       const requested = `${BASE}${route}`;
-      await page.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });
+      // Let this setup page finish, or its aborted downloads are blamed on the route.
+      await page.goto(`${BASE}/`, { waitUntil: 'networkidle0' });
       await page.evaluate(() => {
         localStorage.setItem('velora_theme_preference', 'dark');
         localStorage.setItem('velora_onboarding_done', '1');
@@ -186,6 +187,9 @@ const PUBLIC = new Set(['/', '/login', '/signup', '/forgot-password', '/reset-pa
           const rect = el.getBoundingClientRect();
           if (rect.width === 0 || rect.height === 0) return;
           if (el.tagName === 'A' && el.closest('p, li, figcaption')) return;
+          // A glossary word is an inline target in a sentence, like a link:
+          // WCAG 2.5.8 exempts it from the size rule.
+          if (el.classList.contains('gt-trigger') && el.closest('p, li, figcaption, td')) return;
           if (Math.min(rect.width, rect.height) < 44) {
             small.push(`${el.tagName.toLowerCase()}${el.className ? `.${String(el.className).split(' ')[0]}` : ''} ${Math.round(rect.width)}x${Math.round(rect.height)}`);
           }
@@ -267,8 +271,8 @@ const PUBLIC = new Set(['/', '/login', '/signup', '/forgot-password', '/reset-pa
         account: Boolean(document.querySelector('.ui-topbar-actions')),
       }));
       const wanted = languagesEnabled
-        ? ['Learn', 'Minds', 'Dictionary', 'Languages']
-        : ['Learn', 'Minds', 'Dictionary'];
+        ? ['Learn', 'Courses', 'Minds', 'Dictionary', 'Languages']
+        : ['Learn', 'Courses', 'Minds', 'Dictionary'];
       if (nav.shell && JSON.stringify(nav.items) === JSON.stringify(wanted) && nav.logo && nav.account) {
         pass('/home', `nav (signed-in) is logo + ${wanted.join(' + ')} + account`);
       } else {
