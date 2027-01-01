@@ -75,8 +75,10 @@ export default function LanguagePartner() {
     setStreamError(null);
 
     const history = messages
-      .filter((m) => m.role && m.parsed)
-      .map((m) => ({ role: m.role, content: m.content }));
+      .filter((m) => m.content && !m.pending && !m.error)
+      // The server refuses an item over 2500 characters, and more than 20.
+      .map((m) => ({ role: m.role, content: String(m.content).slice(0, 2400) }))
+      .slice(-20);
 
     const userMsg = { role: 'user', content, ts: Date.now(), parsed: null };
     const assistantMsg = { role: 'assistant', content: '', parsed: null, pending: true, ts: Date.now() };
@@ -136,6 +138,9 @@ export default function LanguagePartner() {
       }
     );
   };
+
+  // Leaving the page stops the reply, so nothing keeps streaming unseen.
+  useEffect(() => () => abortRef.current?.abort(), [langId]);
 
   const handleSuggested = (text) => send(text);
 

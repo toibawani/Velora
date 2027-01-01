@@ -471,6 +471,17 @@ function MindChat({ mind, onBack }) {
     };
   }, [mind.slug]);
 
+  // Leaving this Mind stops its reply, so it cannot keep spending or land in
+  // another conversation.
+  useEffect(
+    () => () => {
+      abortRef.current?.abort();
+      abortRef.current = null;
+      setStreaming(false);
+    },
+    [mind.slug]
+  );
+
   // Load this account's conversation for this Mind once, when it opens.
   useEffect(() => {
     let alive = true;
@@ -601,6 +612,9 @@ function MindChat({ mind, onBack }) {
           },
         }
       ).finally(() => {
+        // A stopped reply can settle after the next one has started. It must
+        // not mark that newer reply as finished.
+        if (abortRef.current !== controller) return;
         setStreaming(false);
         abortRef.current = null;
         setMessages((prev) => {

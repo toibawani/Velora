@@ -82,6 +82,7 @@ export async function streamLanguageReply(
   const decoder = new TextDecoder();
   let buffer = '';
   let sawDone = false;
+  let sawError = false;
 
   try {
     for (;;) {
@@ -107,6 +108,7 @@ export async function streamLanguageReply(
             sawDone = true;
             onDone?.();
           } else if (event.type === 'error') {
+            sawError = true;
             onError?.(
               new LanguageBotApiError(event.message || 'The partner could not answer right now.', 0, event.code || '')
             );
@@ -114,7 +116,7 @@ export async function streamLanguageReply(
         }
       }
     }
-    if (!sawDone) onDone?.();
+    if (!sawDone && !sawError) onDone?.();
   } catch (err) {
     if (err?.name === 'AbortError') return;
     onError?.(new LanguageBotApiError(LOCAL_TEXT.dropped, 0, 'stream'));
