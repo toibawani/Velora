@@ -32,6 +32,11 @@ export const GLOSSARY = [
       'An indirect reference to another text, person or event. Shakespeare’s allusions do not prove his personal biography.',
   },
   {
+    term: 'blank verse',
+    definition:
+      'Unrhymed lines with a regular pulse, usually five beats. Shakespeare wrote most of his plays in it, and shifts into prose are part of the drama.',
+  },
+  {
     term: 'authorship question',
     definition:
       'The debate over whether the actor from Stratford wrote the plays attributed to him. Britannica and the Folger Shakespeare Library treat him as the author.',
@@ -60,7 +65,7 @@ const lesson = {
     {
       heading: 'A writer shaped by the theatre business',
       body:
-        'Shakespeare’s [[sonnets|sonnet]] number 154, and Britannica gives the general consensus for his plays as 37, though the exact count is disputed. Britannica describes his plays as written in the late sixteenth and early seventeenth centuries for a small [[repertory theatre]]. That detail matters. He was not a solitary genius writing for readers in a quiet study. He wrote for actors who had to hold an audience, for a company that needed new plays, and for a theatre that was a commercial enterprise. His name did not even appear on the first quartos of some early plays; later title pages used it as a selling point.\n\nHis output crossed genres. There were [[tragedies|tragedy]] such as Hamlet, King Lear, Macbeth and Othello, histories such as Richard III and Henry V, and comedies such as A Midsummer Night’s Dream and Much Ado About Nothing. The Folger Shakespeare Library notes that he collaborated with other playwrights, including John Fletcher on The Two Noble Kinsmen, likely in 1613. The plays include lines still quoted without anyone remembering where they came from, and characters who seem to have a life beyond the page. Ben Jonson, a contemporary, predicted that Shakespeare "was not of an age, but for all time." That prediction now looks modest. His plays are performed and read more widely than ever.',
+        'Shakespeare’s [[sonnets|sonnet]] number 154, and Britannica gives the general consensus for his plays as 37, though the exact count is disputed. Britannica describes his plays as written in the late sixteenth and early seventeenth centuries for a small [[repertory theatre]]. That detail matters. He was not a solitary genius writing for readers in a quiet study. He wrote for actors who had to hold an audience, for a company that needed new plays, and for a theatre that was a commercial enterprise. His name did not even appear on the first quartos of some early plays; later title pages used it as a selling point. Most of the plays are in [[blank verse]], unrhymed lines with a pulse close to speech.\n\nHis output crossed genres. There were [[tragedies|tragedy]] such as Hamlet, King Lear, Macbeth and Othello, histories such as Richard III and Henry V, and comedies such as A Midsummer Night’s Dream and Much Ado About Nothing. The Folger Shakespeare Library notes that he collaborated with other playwrights, including John Fletcher on The Two Noble Kinsmen, likely in 1613. The plays include lines still quoted without anyone remembering where they came from, and characters who seem to have a life beyond the page. Ben Jonson, a contemporary, predicted that Shakespeare "was not of an age, but for all time." That prediction now looks modest. His plays are performed and read more widely than ever.',
     },
     {
       heading: 'Why his characters feel alive',
@@ -110,6 +115,10 @@ const lesson = {
     {
       label: "Royal Shakespeare Company: Shakespeare's life and times",
       url: "https://www.rsc.org.uk/shakespeares-life-and-times",
+    },
+    {
+      label: "Encyclopaedia Britannica: Blank Verse",
+      url: "https://www.britannica.com/art/blank-verse",
     },
   ],
 };

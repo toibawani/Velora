@@ -255,7 +255,7 @@ No wrong or not-found claims.
 
 ## 13. Shakespeare
 
-Sources: https://www.britannica.com/biography/William-Shakespeare · https://www.folger.edu/explore/shakespeares-life/ · https://www.rsc.org.uk/shakespeares-life-and-times
+Sources: https://www.britannica.com/biography/William-Shakespeare · https://www.folger.edu/explore/shakespeares-life/ · https://www.rsc.org.uk/shakespeares-life-and-times · https://www.britannica.com/art/blank-verse
 
 - Baptized 26 April 1564; exact birthdate unknown; traditionally celebrated 23 April — **SUPPORTED** (Britannica; Folger; RSC).
 - Died 23 April 1616 — **SUPPORTED** (Britannica; Folger; RSC).
@@ -270,6 +270,7 @@ Sources: https://www.britannica.com/biography/William-Shakespeare · https://www
 - Ben Jonson called him “not of an age, but for all time”; Jonson as “rival” — quotation **SUPPORTED**; “rival” **NOT SUPPORTED** (sources say contemporary). Changed to “contemporary”.
 - “Britannica … also notes that some people question the attribution”; “testimony of colleagues”; “sheer familiarity of the theatrical community”; “public argument remains” — **NOT FOUND** on the cited pages. Rewritten to documented evidence: title pages, First Folio, contemporary praise.
 - “Most scholars accept” removed from the uncertainty statement and replaced with the two guides’ treatment — **SUPPORTED** (Britannica; Folger).
+- Most plays are in blank verse: unrhymed lines with a flexible pulse close to speech — **SUPPORTED** (Britannica, “Blank verse”, added as a source). The term was already in `lessonGlossary`; integration failed until the draft used it, so the sentence and glossary entry were added.
 - RSC adds: First Folio contained 36 plays (Britannica’s consensus count is 37). The lesson says “collected edition” and gives 37 as Britannica’s figure, so there is no contradiction. RSC also confirms the 1585–1592 “lost years”.
 - Two likenesses: Holy Trinity bust and Droeshout engraving — **SUPPORTED** (Britannica; Folger).
 
