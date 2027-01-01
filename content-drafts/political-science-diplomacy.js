@@ -100,7 +100,7 @@ const lesson = {
     {
       heading: 'Tools of peace and pressure',
       body:
-        'Diplomats resolve disagreements through negotiation, compromise and, when useful, [[mediation]]. In mediation, a neutral third party helps the disputing states reduce their differences. International law recognises several peaceful methods: negotiation, mediation, inquiry and conciliation. Diplomacy also builds and tends alliances, tries to keep potential enemies neutral and helps end wars.\n\nNot every diplomatic tool is gentle. Britannica says diplomacy may involve coercive threats of economic or other punitive measures, or demonstrations of military capability. A government might threaten sanctions, expel diplomats, recall its ambassador or stage military exercises to signal resolve. The aim is often to force the other side to negotiate on better terms without actually going to war. That is why diplomats often keep negotiations confidential: private talks allow governments to make small concessions without losing face in public.',
+        'Diplomats resolve disagreements through negotiation, compromise and, when useful, [[mediation]]. In mediation, a neutral third party helps the disputing states reduce their differences. International law recognises several peaceful methods: negotiation, mediation, inquiry and conciliation. Diplomacy also builds and tends alliances, tries to keep potential enemies neutral and helps end wars.\n\nNot every diplomatic tool is gentle. Britannica says diplomacy may involve coercive threats of economic or other punitive measures, or demonstrations of military capability. A government might threaten sanctions, expel diplomats, recall its ambassador or stage military exercises to signal resolve. The aim is often to force the other side to negotiate on better terms without actually going to war. Diplomats often keep negotiations confidential: private talks allow governments to make small concessions without losing face in public.',
     },
     {
       heading: 'The strange rules of diplomatic immunity',
@@ -108,12 +108,12 @@ const lesson = {
         '[[Diplomatic immunity]] is the set of protections that let diplomats work without fear. Britannica explains that envoys and their families are protected from arrest and prosecution and are largely exempt from the host country’s criminal and civil laws. Their homes and the embassy property are inviolable, and the host state must protect the mission from intrusion or damage. They are generally exempt from taxes and military obligations. The [[Vienna Convention]] on Diplomatic Relations of 1961 codified many of these rules and restricted some of the wider privileges that had grown up over centuries.\n\nThe concept has deep roots. Traditional societies gave messengers safe-conduct, often backed by religious rules of hospitality. Custom and reciprocity strengthened the protection. After the Reformation, states turned to the legal fiction of [[extraterritoriality]], treating diplomats and their residences as if they were outside the host country. Hugo Grotius developed the idea of quasi extra territorio — as if outside the territory. Over time, critics pointed to abuses, such as giving asylum in embassies to criminals and smugglers, and legal positivists pushed for narrower privileges based on treaties and precedent. The 1961 convention was the result.\n\nImmunity is not absolute. Staff members generally receive immunity only for acts committed in the course of their official duties. The host country can declare a diplomat persona non grata and expel them. The sending country can waive immunity so the host can prosecute. Immunity protects the mission, not a licence for crime without consequences.',
     },
     {
-      heading: 'Worked example: a fishing dispute',
+      heading: 'A fishing dispute at the negotiating table',
       body:
         'Suppose two neighbouring countries claim the same fishing ground. Their leaders set a foreign-policy goal: secure access for their fishing fleets without starting a shooting conflict. Diplomats from both sides meet. They exchange catch data, propose a temporary quota and argue over monitoring. A neutral third country offers mediation. If the talks succeed, the foreign ministers sign an agreement and embassies explain it to the public and to industry groups. If the talks fail, one side may impose port restrictions or naval patrols, and diplomats continue meeting through the crisis.\n\nThe example shows how foreign policy and diplomacy differ. The leaders decide what they want and what pressure they are willing to use. The diplomats try to turn those goals into an agreement that the other side will accept. They also gather information: how serious is the other government’s threat? Which fishing communities have political influence? What can be offered without looking weak? The work is mostly talk, but the talk has consequences measured in fish, money and peace.',
     },
     {
-      heading: 'What is disputed and uncertain',
+      heading: 'Accountability in an unequal system',
       body:
         'Diplomacy faces several open arguments. How much secrecy should negotiations have? Confidential talks can make compromise easier, but the public may distrust deals made out of sight. [[Public diplomacy]], aimed at foreign publics rather than only governments, is increasingly important, yet its effects are hard to measure.\n\nThere is also disagreement about coercion. Economic sanctions can pressure a government to negotiate, but they also harm ordinary people and may entrench the regime they target. Small countries can sometimes play a large role in [[multilateral]] negotiations because they are acceptable brokers; at other times they are squeezed out by larger powers. Non-governmental organisations influence diplomacy, but their authority is not democratic and their accountability varies.\n\nThe protective rules of diplomatic immunity remain contested when they shield officials from serious crimes. The Iran embassy seizure in November 1979, when supporters of the Islamic revolution held more than 50 American diplomatic personnel hostage for 444 days, remains a stark example of how fragile diplomatic protection can be. Diplomacy is a system built on mutual restraint. When restraint breaks, the consequences can last for years.',
     },
@@ -136,6 +136,10 @@ const lesson = {
     {
       label: 'Encyclopaedia Britannica, "Diplomatic immunity"',
       url: 'https://www.britannica.com/topic/diplomatic-immunity',
+    },
+    {
+      label: "CFR Education: What Is Diplomacy?",
+      url: "https://education.cfr.org/learn/reading/what-diplomacy",
     },
   ],
 };
