@@ -10514,6 +10514,116 @@ const TERMS: LessonGlossaryEntry[] = [
       'Aboriginal Australian oral traditions that encode geography, history and law in song — allowing navigation and knowledge transmission across vast distances.',
   },
   {
+    term: 'agriculture',
+    definition:
+      'The practice of cultivating plants and raising animals for food — requiring planning for seasons and long-term thinking.',
+  },
+  {
+    term: 'amnesia',
+    definition:
+      'The loss of memory — either temporary or permanent — ranging from mild forgetfulness to complete inability to recall past events.',
+  },
+  {
+    term: 'animals',
+    definition:
+      'Living organisms that are not plants, fungi or microbes — ranging from insects to mammals, all of which navigate complex environments without clock time.',
+  },
+  {
+    term: 'biological rhythms',
+    definition:
+      'Periodic cycles in living organisms — circadian, ultradian, infradian and circannual — that organize physiology and behavior independently of clock time.',
+  },
+  {
+    term: 'children',
+    definition:
+      'Young humans who develop the concept of time gradually — infants live in the present, and the full concept emerges around age four.',
+  },
+  {
+    term: 'chronesthesia',
+    definition:
+      'The capacity for mental time travel — the ability to mentally reconstruct past events and imagine future scenarios.',
+  },
+  {
+    term: 'circadian rhythms',
+    definition:
+      'Approximately 24-hour biological cycles governing sleep-wake patterns, body temperature, hormone secretion and metabolism.',
+  },
+  {
+    term: 'clock time',
+    definition:
+      'The standardized measurement of duration using mechanical or electronic clocks — a cultural invention, not a natural fact.',
+  },
+  {
+    term: 'cyclical time',
+    definition:
+      'A concept of time as repeating cycles rather than linear progression — found in many Indigenous and Eastern traditions.',
+  },
+  {
+    term: 'digital age',
+    definition:
+      'The current era defined by digital technology, the internet and instant communication — dependent on timestamps and scheduled systems.',
+  },
+  {
+    term: 'dopamine',
+    definition:
+      'A neurotransmitter involved in motivation, reward and time perception — its dysregulation affects the experience of duration.',
+  },
+  {
+    term: 'event-based time',
+    definition:
+      'A concept of time measured by events rather than clocks — when the salmon run rather than at 3pm.',
+  },
+  {
+    term: 'hunter-gatherer',
+    definition:
+      'People who obtain food by hunting and gathering rather than farming — living without clock time for hundreds of thousands of years.',
+  },
+  {
+    term: 'industry',
+    definition:
+      'Large-scale production of goods using machinery and division of labor — requiring scheduling, coordination and clock time.',
+  },
+  {
+    term: 'mortality',
+    definition:
+      'The awareness that life is finite and that time is limited — a uniquely human burden enabled by the concept of time.',
+  },
+  {
+    term: 'parkinson\'s disease',
+    definition:
+      'A neurodegenerative disorder affecting movement and cognition, including distorted time perception and planning deficits.',
+  },
+  {
+    term: 'planning deficits',
+    definition:
+      'Impairments in the ability to formulate and execute plans — associated with damage to the prefrontal cortex and executive function.',
+  },
+  {
+    term: 'polychronic time',
+    definition:
+      'A cultural orientation where multiple things happen simultaneously rather than sequentially — common in Mediterranean and Latin American cultures.',
+  },
+  {
+    term: 'regret',
+    definition:
+      'The emotion of sadness or disappointment about past events — enabled by the ability to mentally revisit the past.',
+  },
+  {
+    term: 'scientific revolution',
+    definition:
+      'The period of rapid scientific advancement in the 16th-17th centuries — enabled by measurement, experimentation and the concept of time.',
+  },
+  {
+    term: 'seasonal cues',
+    definition:
+      'Environmental signals — like length of day, temperature and food availability — that trigger biological and behavioral changes across seasons.',
+  },
+  {
+    term: 'time perception',
+    definition:
+      'The subjective experience of duration — how long things feel — which depends on attention, emotion and biological rhythms.',
+  },
+  {
     term: 'pruitt-igoe',
     definition:
       'A public housing project in St. Louis demolished in 1972, which became a symbol of the failure of modernist urban planning and brutalist architecture.',
