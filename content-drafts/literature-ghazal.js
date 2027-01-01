@@ -73,7 +73,7 @@ const lesson = {
         'The Poetry Foundation describes the ghazal as a series of syntactically and grammatically complete [[couplets|couplet]]. The couplets are not usually enjambed, meaning a sentence does not normally spill over from one couplet into the next. Each couplet can be read alone. The form holds together through sound and theme rather than through a plot.\n\nAt the end of each couplet comes the [[radif]], the same word or phrase repeated exactly. Just before it comes the [[qafia]], the rhyming word. In the first couplet, the qafia appears twice, once at the end of each line. In later couplets it appears once, before the radif. The closing couplet traditionally includes a proper name, often the poet’s own name. In the Persian tradition, every couplet shares the same [[meter]] and length.\n\nThat sounds rigid, but the rigidity is only at the edges. The middle of each couplet is free. A poet can move from complaint to praise, from observation to paradox, from the street to the cosmos. The repeated ending acts like a refrain in music: it does not tell you what the next line means, but it tells you that the next line belongs to the same song.',
     },
     {
-      heading: 'A small example, built to show the pattern',
+      heading: 'Building a ghazal, couplet by couplet',
       body:
         'Suppose a ghazal uses the radif "again" and rhymes its qafia on the long sound in "rain". The first couplet must rhyme twice before the radif. It could have the shape:\n\n"Rain on the roof, and then the sound of rain again,\nThe street fills up with silver, and I hear rain again."\n\nA later couplet need not rhyme inside itself. It only needs its qafia before the same radif:\n\n"The train goes north without me, leaving streaks of rain again,\nI count the stations backwards and I say your name again."\n\nNotice what is fixed. Every line ends with the same radif, "again". The word before it rhymes with "rain". Notice what is free: the first couplet has two rhymes, while the later couplet has one; the images can change completely. In a real ghazal the poet would handle meter and syntax with far more care, and the repeated ending would gather meaning as the poem went on. But the sketch shows why the form can feel both strict and loose at once.',
     },
@@ -93,7 +93,7 @@ const lesson = {
         'The first mistake is to treat the ghazal as a song chorus with verses attached. A pop song often repeats one refrain after different verses, and the refrain stays the same while the story moves forward. A ghazal repeats the radif, but the couplets are not chapters of one plot. They are separate units, and the repeated ending is an architectural support rather than a summary of the poem.\n\nThe second mistake is to assume every ghazal is only about romantic love. Love is central in the early Arabic tradition, and it remains a major theme. But Persian and later traditions also use the form for religious longing, philosophical reflection and social criticism. The beloved can be human or divine. A poem that seems to be about a beautiful face may also be about the difficulty of knowing anything at all.\n\nA third mistake is to demand that the symbols mean one thing. If the wine is always wine, or the beloved is always one person, the poem can collapse into a puzzle with a single key. The ghazal often works because several meanings remain possible at once.',
     },
     {
-      heading: 'What is still argued about',
+      heading: 'Who owns the ghazal?',
       body:
         'Scholars and translators still argue about how to define the ghazal across its many histories. How much of the Persian mystical reading is built into the poems, and how much is supplied by later readers? How should a translator handle the radif when the target language does not have the same sounds? Can an English poem with no qafia still be a ghazal, or is it a poem in the ghazal spirit? These are not minor technicalities. They decide which poems are taught as part of the tradition and which are treated as experiments.\n\nThere is also the question of what the repeated ending does to meaning. Does the radif close each couplet, or does it keep opening it? Does the last couplet, with the poet’s name, feel like a signature, an ending, or a shift into another voice? The sources here describe the structure clearly, but they do not settle how a reader should weigh each element. That is left to the reader and the poet.',
     },
@@ -116,6 +116,10 @@ const lesson = {
     {
       label: 'Poetry Foundation, "Ghazal"',
       url: 'https://www.poetryfoundation.org/learn/glossary-terms/ghazal',
+    },
+    {
+      label: "Academy of American Poets: Ghazal",
+      url: "https://poets.org/glossary/ghazal",
     },
   ],
 };
