@@ -100,6 +100,25 @@ describe('content security policy', () => {
   });
 });
 
+describe('features that need the browser to allow them', () => {
+  const vercel = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
+  const header = (key) =>
+    vercel.headers.flatMap((rule) => rule.headers).find((entry) => entry.key === key)?.value || '';
+
+  test('the pronunciation recorder may ask for the microphone', () => {
+    expect(header('Permissions-Policy')).toContain('microphone=(self)');
+  });
+
+  test('a recording can be played back from its blob: address', () => {
+    expect(sources('media-src')).toContain('blob:');
+    expect(header('Content-Security-Policy')).toContain("media-src 'self' blob:");
+  });
+
+  test('every server file loaded at run time is shipped with its function', () => {
+    expect(vercel.functions['api/languages-chat.js'].includeFiles).toBe('src/languages/bot/**');
+  });
+});
+
 describe('referrer policy', () => {
   test('sends no referrer to the sites a lesson cites', () => {
     expect(html).toMatch(/<meta\s+name="referrer"\s+content="no-referrer"\s*\/?>/i);
