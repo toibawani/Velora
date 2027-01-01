@@ -10274,6 +10274,101 @@ const TERMS: LessonGlossaryEntry[] = [
       'Infectious agents that replicate inside host cells, consisting of genetic material in a protein coat — evolving entities that are not alive by most definitions.',
   },
   {
+    term: 'active learning',
+    definition:
+      'Learning through doing, trying, failing and correcting rather than through passive reception of information.',
+  },
+  {
+    term: 'apprenticeships',
+    definition:
+      'A system of learning where a novice trains under a master practitioner, embedding education in real work with immediate feedback.',
+  },
+  {
+    term: 'autodidacts',
+    definition:
+      'People who are self-taught — who educate themselves through reading, experimentation and practice rather than formal schooling.',
+  },
+  {
+    term: 'content knowledge',
+    definition:
+      'Factual and conceptual knowledge — the what of education, as distinct from skills, credentials or social outcomes.',
+  },
+  {
+    term: 'credentials',
+    definition:
+      'Documents or qualifications that signal that a person has been trained or certified — degrees, licenses, certifications.',
+  },
+  {
+    term: 'critical thinking',
+    definition:
+      'The ability to analyze, evaluate and synthesize information — to question assumptions and reason logically rather than accept claims uncritically.',
+  },
+  {
+    term: 'democratic participation',
+    definition:
+      'The degree to which citizens engage in political life — voting, deliberation, civic action — which requires informed and educated citizens.',
+  },
+  {
+    term: 'educational inequality',
+    definition:
+      'The uneven distribution of educational opportunities and outcomes across social groups — often correlated with income, race and geography.',
+  },
+  {
+    term: 'homeschooling',
+    definition:
+      'Education provided at home rather than in a school, ranging from structured curriculum to unstructured self-directed learning.',
+  },
+  {
+    term: 'learning pyramid',
+    definition:
+      'A folk-wisdom model claiming people retain different percentages of what they hear, read, see and do — influential but not scientifically validated.',
+  },
+  {
+    term: 'lifelong learning',
+    definition:
+      'The idea that education continues throughout life rather than ending at a fixed age — increasingly necessary as knowledge changes rapidly.',
+  },
+  {
+    term: 'literacy',
+    definition:
+      'The ability to read, write and understand text — a foundational skill for education, employment and civic participation.',
+  },
+  {
+    term: 'open educational resources',
+    definition:
+      'Freely available educational materials — courses, textbooks, tutorials — that can be accessed without cost or permission.',
+  },
+  {
+    term: 'project-based learning',
+    definition:
+      'An educational approach where students learn by completing substantial projects — designing, building, investigating — rather than through lectures.',
+  },
+  {
+    term: 'social networks',
+    definition:
+      'The web of relationships — family, friends, colleagues, mentors — that provide information, support and opportunity.',
+  },
+  {
+    term: 'standardized testing',
+    definition:
+      'Examinations administered and scored uniformly, used to compare students and provide credentials — efficient but controversial.',
+  },
+  {
+    term: 'structure',
+    definition:
+      'An organized framework that sequences learning and provides scaffolding — schedules, curricula, milestones — that makes complex learning manageable.',
+  },
+  {
+    term: 'unschoolers',
+    definition:
+      'Children educated without a formal curriculum — learning through self-directed exploration, play and real-world experience.',
+  },
+  {
+    term: 'unschooling',
+    definition:
+      'A practice of self-driven informal learning characterized by a lesson-free and curriculum-free implementation of homeschooling.',
+  },
+  {
     term: 'pruitt-igoe',
     definition:
       'A public housing project in St. Louis demolished in 1972, which became a symbol of the failure of modernist urban planning and brutalist architecture.',
