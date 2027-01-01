@@ -208,7 +208,7 @@ async function streamChat({ system, messages, maxTokens, signal, onDelta }) {
       const retryable = RETRYABLE_STATUS.has(upstream.status) && attempt < MAX_RETRIES;
       if (!retryable) {
         signal?.removeEventListener?.('abort', opened.forward);
-        return { ok: false, status: upstream.status, retryAfter };
+        return { ok: false, status: upstream.status, ...(retryAfter ? { retryAfter } : {}) };
       }
       const wait = backoff(attempt, upstream.headers?.get?.('retry-after'));
       signal?.removeEventListener?.('abort', opened.forward);

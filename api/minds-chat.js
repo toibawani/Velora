@@ -31,6 +31,8 @@ const {
   rateLimit,
   costCap,
   claimIdempotency,
+  abortOnDisconnect,
+  oversized,
   releaseIdempotency,
   corsHeaders,
   blockedOrigin,
@@ -167,7 +169,7 @@ function send(res, payload) {
   if (!res.writableEnded) res.write(`data: ${JSON.stringify(payload)}\n\n`);
 }
 
-async function main(req, res) {
+async function main(req, res, claimed) {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
 
@@ -215,6 +217,7 @@ async function main(req, res) {
     return res.end(waitText(cap.retryAfter));
   }
 
+  if (oversized(req.body)) return jsonError(req, res, 413, 'bad_request');
   let body = req.body;
   if (typeof body === 'string') {
     try {
@@ -243,6 +246,23 @@ async function main(req, res) {
     return jsonError(req, res, 400, 'bad_request');
   }
 
+  const roster = await loadRoster();
+  const mind = roster.find((entry) => entry.slug === slug);
+  if (!mind) return jsonError(req, res, 404, 'unknown_mind');
+
+  const dossier = loadDossier(slug);
+  if (!dossier) return jsonError(req, res, 404, 'unknown_mind');
+
+  // One key per message. Claimed before the allowance is spent, so a
+  // double-click costs one message, and released if nothing was answered.
+  if (!claimIdempotency(user.id, idempotencyKey)) {
+    return jsonError(req, res, 409, 'duplicate');
+  }
+  claimed.key = idempotencyKey;
+  claimed.userId = user.id;
+
+  const controller = abortOnDisconnect(res);
+
   // Spend one of today's messages, in Postgres, before a token is spent. The
   // function takes the account from the caller's own token, so this cannot be
   // asked for on someone else's behalf, and two tabs cannot both pass at the
@@ -257,28 +277,17 @@ async function main(req, res) {
       globalCap: process.env.MINDS_GLOBAL_DAILY_CAP,
     });
   } catch (error) {
+    releaseIdempotency(user.id, idempotencyKey);
     if (error?.name === 'AbortError') return undefined;
     // No silent pass: an unreachable counter is a refusal, not a free message.
     const code = error?.code === 'not_configured' ? 'misconfigured' : 'busy';
     return jsonError(req, res, 503, code);
   }
   if (!quota.allowed) {
+    releaseIdempotency(user.id, idempotencyKey);
     return jsonError(req, res, 429, 'quota_exhausted', {
       'Retry-After': String(Math.max(1, Math.ceil((Date.parse(quota.resetAt) - Date.now()) / 1000))),
     });
-  }
-
-  const roster = await loadRoster();
-  const mind = roster.find((entry) => entry.slug === slug);
-  if (!mind) return jsonError(req, res, 404, 'unknown_mind');
-
-  const dossier = loadDossier(slug);
-  if (!dossier) return jsonError(req, res, 404, 'unknown_mind');
-
-  // Claim the key only when every check has passed. A failed attempt releases
-  // it below, so the reader's retry is not refused as a duplicate.
-  if (!claimIdempotency(user.id, idempotencyKey)) {
-    return jsonError(req, res, 409, 'duplicate');
   }
 
   const tight = config.provider === 'openai';
@@ -378,11 +387,6 @@ async function main(req, res) {
   });
 
   // Stop paying for tokens the moment the tab goes away.
-  const controller = new AbortController();
-  const abort = () => controller.abort();
-  req.on('close', abort);
-  req.on('aborted', abort);
-
   let result;
   try {
     result = await streamChat({
@@ -428,15 +432,15 @@ async function main(req, res) {
 module.exports = async function handler(req, res) {
   const request = beginRequest(req, '/api/minds-chat');
   res.setHeader('X-Request-Id', request.id);
+  const claimed = {};
   try {
-    await main(req, res);
+    await main(req, res, claimed);
     request.done(res.statusCode || 200);
   } catch (error) {
     console.error('[minds] unhandled', error?.message || error);
     request.fail(error);
+    if (claimed.key) releaseIdempotency(claimed.userId, claimed.key);
     if (!res.headersSent) {
-      // Release the claim made without a reply; the try/catch has no key in
-      // scope here, so duplicate suppression expires on its own.
       jsonError(req, res, 500, 'upstream');
     } else if (!res.writableEnded) {
       send(res, { type: 'error', message: ERROR_TEXT.stream, code: 'stream' });

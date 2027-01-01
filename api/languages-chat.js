@@ -8,10 +8,14 @@ const {
   rateLimit,
   costCap,
   claimIdempotency,
+  releaseIdempotency,
+  abortOnDisconnect,
+  oversized,
   corsHeaders,
   blockedOrigin,
 } = require('./lib/auth');
 const { getConfig } = require('./lib/config');
+const { consumeQuota } = require('./lib/quota');
 const { beginRequest } = require('./lib/log');
 const { streamChat, completeText } = require('./lib/model');
 
@@ -50,6 +54,7 @@ const ERROR_TEXT = {
   forbidden_origin: 'This request is not allowed from this address.',
   bad_request: 'That message could not be read.',
   rate_limited: 'You have sent a lot of messages. Wait a few minutes and try again.',
+  quota_exhausted: 'You have used today\'s messages. The count resets at midnight UTC.',
   busy: 'The partner is not answering right now. Try again in a moment.',
   duplicate: 'That message is already being answered.',
   misconfigured: 'Languages is misconfigured on this deployment.',
@@ -85,7 +90,7 @@ async function loadPromptBuilder() {
   return promptBuilder;
 }
 
-async function main(req, res) {
+async function main(req, res, claimed) {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
 
@@ -118,6 +123,7 @@ async function main(req, res) {
     return jsonError(req, res, 429, 'rate_limited', { 'Retry-After': String(cap.retryAfter) });
   }
 
+  if (oversized(req.body)) return jsonError(req, res, 413, 'bad_request');
   let body = req.body;
   if (typeof body === 'string') {
     try { body = JSON.parse(body); } catch { body = null; }
@@ -132,6 +138,30 @@ async function main(req, res) {
   }
   if (!claimIdempotency(user.id, idempotencyKey)) {
     return jsonError(req, res, 409, 'duplicate');
+  }
+
+  claimed.key = idempotencyKey;
+  claimed.userId = user.id;
+  const controller = abortOnDisconnect(res);
+
+  // The same database allowance Minds spends from. The in-memory ceilings above
+  // reset on every cold start, so on their own they do not bound the bill.
+  let quota;
+  try {
+    quota = await consumeQuota({
+      baseUrl: process.env.SUPABASE_URL,
+      serviceKey: process.env.SUPABASE_SERVICE_ROLE_KEY,
+      userId: user.id,
+      userCap: process.env.MINDS_USER_DAILY_CAP || process.env.MINDS_DAILY_CAP,
+      globalCap: process.env.MINDS_GLOBAL_DAILY_CAP,
+    });
+  } catch (error) {
+    releaseIdempotency(user.id, idempotencyKey);
+    return jsonError(req, res, 503, error?.code === 'not_configured' ? 'misconfigured' : 'busy');
+  }
+  if (!quota.allowed) {
+    releaseIdempotency(user.id, idempotencyKey);
+    return jsonError(req, res, 429, 'quota_exhausted');
   }
 
   const buildPrompt = await loadPromptBuilder();
@@ -151,10 +181,6 @@ async function main(req, res) {
   const recent = history.slice(-RECENT_TURNS);
 
   const messages = [...recent, { role: 'user', content: message }];
-  if (rollingSummary) {
-    // inject as system suffix
-  }
-
   const fullSystem = rollingSummary ? `${system}\n\nCONVERSATION SO FAR:\n${rollingSummary}` : system;
 
   res.writeHead(200, headers(req, {
@@ -171,11 +197,6 @@ async function main(req, res) {
 
   send(res, { type: 'meta', summary: rollingSummary || undefined });
 
-  const controller = new AbortController();
-  const abort = () => controller.abort();
-  req.on('close', abort);
-  req.on('aborted', abort);
-
   let result;
   try {
     result = await streamChat({
@@ -189,6 +210,7 @@ async function main(req, res) {
     clearInterval(heartbeat);
   }
 
+  if (!result.ok) releaseIdempotency(user.id, idempotencyKey);
   if (result.ok) {
     send(res, { type: 'done' });
   } else if (result.status !== 499) {
@@ -200,12 +222,14 @@ async function main(req, res) {
 module.exports = async function handler(req, res) {
   const request = beginRequest(req, '/api/languages-chat');
   res.setHeader('X-Request-Id', request.id);
+  const claimed = {};
   try {
-    await main(req, res);
+    await main(req, res, claimed);
     request.done(res.statusCode || 200);
   } catch (error) {
     console.error('[languages] unhandled', error?.message || error);
     request.fail(error);
+    if (claimed.key) releaseIdempotency(claimed.userId, claimed.key);
     if (!res.headersSent) {
       jsonError(req, res, 500, 'upstream');
     } else if (!res.writableEnded) {

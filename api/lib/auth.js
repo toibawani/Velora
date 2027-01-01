@@ -261,7 +261,31 @@ function blockedOrigin(req) {
   return Boolean(origin) && !allowOrigin(origin);
 }
 
+/**
+ * Abort when the reader goes away. This listens on the response: on current
+ * Node the request's own 'close' fires once its body has been read, so a
+ * listener added there afterwards never hears the tab closing.
+ */
+function abortOnDisconnect(res) {
+  const controller = new AbortController();
+  if (res.destroyed) controller.abort();
+  else {
+    res.on('close', () => {
+      if (!res.writableEnded) controller.abort();
+    });
+  }
+  return controller;
+}
+
+/** True when a parsed body is far larger than any request the app sends. */
+function oversized(body, maxChars = 100000) {
+  if (body == null) return false;
+  return (typeof body === 'string' ? body : JSON.stringify(body)).length > maxChars;
+}
+
 module.exports = {
+  abortOnDisconnect,
+  oversized,
   bearer,
   requireUser,
   rateLimit,
