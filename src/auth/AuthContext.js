@@ -497,7 +497,7 @@ export function AuthProvider({ children }) {
    * user that token belongs to, with the service role key that only the server
    * holds. Profiles and chats go with it by cascade.
    */
-  const deleteAccount = useCallback(async () => {
+  const deleteAccount = useCallback(async (password) => {
     const session = await readSession();
     const token = session?.access_token;
     if (!token) throw new AuthError(AUTH_ERROR.UNKNOWN, 'Sign in again, then delete the account.');
@@ -506,7 +506,9 @@ export function AuthProvider({ children }) {
     try {
       response = await fetch(`${API_ROOT}/delete-account`, {
         method: 'POST',
-        headers: { Authorization: `Bearer ${token}` },
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        // The server checks this itself; a token alone cannot delete.
+        body: JSON.stringify({ password }),
       });
     } catch (error) {
       throw new AuthError(AUTH_ERROR.NETWORK, 'Could not reach the server. Try again.');

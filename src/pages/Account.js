@@ -190,7 +190,7 @@ export default function Account() {
     try {
       // Recent sign-in, re-proven with the password, before the server is asked.
       await verifyPassword(deletePassword);
-      await deleteAccount();
+      await deleteAccount(deletePassword);
     } catch (error) {
       setDeleteError(
         error.code === 'current_password_wrong'

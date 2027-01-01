@@ -7,9 +7,10 @@
  *   3. deletes exactly that user with a service-role client that exists only
  *      inside this invocation.
  *
- * The request body is not read at all: there is no user id to forge, which is
- * the whole point. profiles and mind_chats are removed by the foreign keys'
- * on delete cascade, so nothing can be left half-deleted.
+ * The only thing read from the body is the current password, so that a stolen
+ * access token is not enough to destroy an account. No user id is ever read.
+ * An account with no password (social sign-in) must have signed in within the
+ * last ten minutes. Rows are removed by on delete cascade.
  *
  * Env (server-side only):
  *   SUPABASE_URL               required
@@ -18,7 +19,7 @@
  */
 
 const { createClient } = require('@supabase/supabase-js');
-const { requireUser, corsHeaders, blockedOrigin } = require('./lib/auth');
+const { requireUser, rateLimit, corsHeaders, blockedOrigin } = require('./lib/auth');
 const { beginRequest } = require('./lib/log');
 
 const json = (res, status, body, extra = {}) => {
@@ -31,6 +32,36 @@ const json = (res, status, body, extra = {}) => {
   });
   res.end(JSON.stringify(body));
 };
+
+const RECENT_SIGN_IN_MS = 10 * 60 * 1000;
+
+function passwordFrom(req) {
+  let body = req.body;
+  if (typeof body === 'string') {
+    try {
+      body = JSON.parse(body);
+    } catch {
+      return '';
+    }
+  }
+  const value = body && body.password;
+  return typeof value === 'string' && value.length <= 200 ? value : '';
+}
+
+/** True when the caller has just proved they are the account's owner. */
+async function reauthenticated(user, password) {
+  const providers = user.app_metadata?.providers || [user.app_metadata?.provider || 'email'];
+  if (!providers.includes('email')) {
+    return Date.now() - Date.parse(user.last_sign_in_at || '') < RECENT_SIGN_IN_MS;
+  }
+  if (!password) return false;
+  // A throwaway client: the shared verification client must never hold a session.
+  const check = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_ANON_KEY, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+  });
+  const { data, error } = await check.auth.signInWithPassword({ email: user.email, password });
+  return !error && data?.user?.id === user.id;
+}
 
 module.exports = async function handler(req, res) {
   const request = beginRequest(req, '/api/delete-account');
@@ -69,6 +100,18 @@ module.exports = async function handler(req, res) {
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !serviceKey) {
     return json(res, 503, { error: 'Account deletion is not configured on this deployment.' });
+  }
+
+  // Guessing a password through this route has to be slow.
+  const limited = rateLimit(req, `delete:${user.id}`, { userMax: 5, ipMax: 60, windowMs: 10 * 60 * 1000 });
+  if (limited.limited) {
+    return json(res, 429, { error: 'Too many attempts. Wait a few minutes.' }, {
+      ...corsHeaders(req),
+      'Retry-After': String(limited.retryAfter),
+    });
+  }
+  if (!(await reauthenticated(user, passwordFrom(req)))) {
+    return json(res, 403, { error: 'Confirm your password to delete the account.' }, corsHeaders(req));
   }
 
   const admin = createClient(url, serviceKey, {

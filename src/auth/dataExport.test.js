@@ -71,7 +71,8 @@ test('every account table cascades when the auth user is deleted', () => {
 
 test('delete-account deletes the verified auth user and never reads a body id', () => {
   expect(deleteSource).toMatch(/admin\.auth\.admin\.deleteUser\(user\.id\)/);
-  expect(deleteSource).not.toMatch(/req\.body/);
+  // The body supplies the password to confirm with, and never whose account.
+  expect(deleteSource).not.toMatch(/body\??\.(user_?id|id)\b/i);
 });
 
 test('the export strips anything that looks like a credential', () => {
