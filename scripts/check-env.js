@@ -18,8 +18,8 @@ function collectEnvVars(dirs) {
     for (const f of fs.readdirSync(d)) {
       const full = path.join(d, f);
       const st = fs.statSync(full);
-      if (st.isDirectory()) { walk(full); return; }
-      if (!/\.(js|ts|jsx|tsx|mjs|cjs)$/.test(f)) return;
+      if (st.isDirectory()) { walk(full); continue; }
+      if (!/\.(js|ts|jsx|tsx|mjs|cjs)$/.test(f)) continue;
       const text = fs.readFileSync(full, 'utf8');
       for (const m of text.matchAll(re)) add(m[1], full);
       for (const m of text.matchAll(re2)) add(m[1], full);
@@ -49,7 +49,8 @@ for (const [v, files] of found) {
   if (builtins.has(v)) continue;
   if (!exampleKeys.has(v)) fail(`${v} is read in code but missing from .env.example (${[...files].join(', ')})`);
   if (!checklist.includes(v)) fail(`${v} is read in code but missing from MERGE_CHECKLIST.md`);
-  const isClient = [...files].some((f) => f.startsWith('src/'));
+  // Tests run in Node and are not in the bundle.
+  const isClient = [...files].some((f) => f.startsWith('src/') && !/\.test\./.test(f));
   const isClientPrefixed = CLIENT_PREFIXES.some((p) => v.startsWith(p));
   if (isClient && !isClientPrefixed && !builtins.has(v)) {
     // server-only var read in client code

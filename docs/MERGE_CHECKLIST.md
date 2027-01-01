@@ -115,3 +115,25 @@ The app is served under `/Velora`. Three settings look alike but take different 
 - Pages cannot run `/api/*`; the app calls the Vercel API origin.
 - Merge after hosting setup, not before: a Pages build triggered by the merge must already have a working API origin.
 - Rerere is enabled in the rehearsal worktree; on a fresh clone run `git config rerere.enabled true`. Recorded resolutions live in `.git/rr-cache` and are not pushed.
+
+## Other variables read by the code
+
+Optional build, tooling and switch variables:
+
+- `REACT_APP_BUILD_SHA`
+- `REACT_APP_BUILD_BRANCH`
+- `REACT_APP_APP_ORIGIN`
+- `MINDS_USER_DAILY_CAP`
+- `MINDS_GLOBAL_DAILY_CAP`
+- `AUTH_PORT`
+- `GAME_ONLY`
+- `PLAY_MODES`
+- `PLAY_OUT`
+- `AZURE_SPEECH_KEY`
+- `AZURE_SPEECH_REGION`
+- `VELORA_SHA`
+- `PRODUCTION_SUPABASE_URL`
+- `LIVE_API_BASE_URL`
+- `PIPER_BIN`
+- `PIPER_MODEL`
+- `UI_MODES`
