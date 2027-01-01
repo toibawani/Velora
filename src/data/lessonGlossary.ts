@@ -10624,6 +10624,96 @@ const TERMS: LessonGlossaryEntry[] = [
       'The subjective experience of duration — how long things feel — which depends on attention, emotion and biological rhythms.',
   },
   {
+    term: 'astrobiology',
+    definition:
+      'The study of life in the universe — its origin, distribution and future — including the search for life beyond Earth.',
+  },
+  {
+    term: 'brown dwarfs',
+    definition:
+      'Substellar objects too massive to sustain hydrogen fusion but massive enough to fuse deuterium — with surface temperatures as low as 300 Kelvin.',
+  },
+  {
+    term: 'dusty plasma crystals',
+    definition:
+      'Self-organizing structures of charged dust particles in plasma — laboratory examples of spontaneous order in ionized matter.',
+  },
+  {
+    term: 'exoplanets',
+    definition:
+      'Planets orbiting stars other than the Sun — thousands have been discovered, including potentially habitable worlds.',
+  },
+  {
+    term: 'hot jupiters',
+    definition:
+      'Gas giant exoplanets orbiting very close to their stars — too hot for life but useful for understanding planetary formation.',
+  },
+  {
+    term: 'liquid water',
+    definition:
+      'Water in liquid form — essential for life as we know it — requiring temperatures between 0°C and 100°C at standard pressure.',
+  },
+  {
+    term: 'neutron stars',
+    definition:
+      'The collapsed cores of massive stars — incredibly dense objects with extreme gravity and magnetic fields.',
+  },
+  {
+    term: 'nitrogen',
+    definition:
+      'A chemical element essential for life — a component of proteins, DNA and RNA — created in stellar nucleosynthesis.',
+  },
+  {
+    term: 'organic molecules',
+    definition:
+      'Carbon-based molecules — the building blocks of life — including amino acids, sugars, lipids and nucleic acids.',
+  },
+  {
+    term: 'oxygen',
+    definition:
+      'A chemical element essential for life — a component of water, respiration and many organic molecules — created in stellar nucleosynthesis.',
+  },
+  {
+    term: 'planetary systems',
+    definition:
+      'A star and its orbiting planets, moons, asteroids and comets — the typical configuration for planetary formation.',
+  },
+  {
+    term: 'plasma',
+    definition:
+      'A state of matter consisting of ionized gas — electrons and ions separated — found in stars, lightning and laboratory experiments.',
+  },
+  {
+    term: 'plasma life',
+    definition:
+      'A hypothetical form of life based on plasma physics rather than carbon chemistry — speculated but not proven to exist.',
+  },
+  {
+    term: 'red giants',
+    definition:
+      'Evolved stars in the late stages of life — expanded and cooler than main-sequence stars, with surface temperatures of 3,000-4,000 Kelvin.',
+  },
+  {
+    term: 'stellar nucleosynthesis',
+    definition:
+      'The process by which stars fuse lighter elements into heavier ones — creating carbon, oxygen, nitrogen and all elements heavier than hydrogen and helium.',
+  },
+  {
+    term: 'sun',
+    definition:
+      'The star at the center of our solar system — a main-sequence star with a core temperature of ~15 million Kelvin.',
+  },
+  {
+    term: 'super-earths',
+    definition:
+      'Exoplanets larger than Earth but smaller than Neptune — potentially rocky worlds that could be habitable.',
+  },
+  {
+    term: 'temperature',
+    definition:
+      'A measure of the average kinetic energy of particles — determining whether chemical bonds can form and whether life can exist.',
+  },
+  {
     term: 'pruitt-igoe',
     definition:
       'A public housing project in St. Louis demolished in 1972, which became a symbol of the failure of modernist urban planning and brutalist architecture.',
