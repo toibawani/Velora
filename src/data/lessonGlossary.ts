@@ -10714,6 +10714,46 @@ const TERMS: LessonGlossaryEntry[] = [
       'A measure of the average kinetic energy of particles — determining whether chemical bonds can form and whether life can exist.',
   },
   {
+    term: 'cell assemblies',
+    definition:
+      'Groups of neurons that fire together to encode a memory or concept — the distributed pattern of connections that constitutes memory.',
+  },
+  {
+    term: 'digital immortality',
+    definition:
+      'The idea of preserving a person\'s mind or memories in digital form — uploading consciousness to computers or AI systems.',
+  },
+  {
+    term: 'engram cells',
+    definition:
+      'The specific neurons that encode a particular memory — identified and manipulated using optogenetics.',
+  },
+  {
+    term: 'engrams',
+    definition:
+      'The physical traces of memory in the brain — patterns of strengthened synaptic connections between neurons.',
+  },
+  {
+    term: 'identity',
+    definition:
+      'The sense of self — who you are — shaped by memories, experiences, relationships and the continuity of consciousness.',
+  },
+  {
+    term: 'memory enhancement',
+    definition:
+      'The use of technology or drugs to improve memory — from mnemonics to brain implants to genetic modification.',
+  },
+  {
+    term: 'optogenetics',
+    definition:
+      'A technique using light-sensitive proteins to control neuron activity — enabling precise manipulation of brain circuits.',
+  },
+  {
+    term: 'synaptic plasticity',
+    definition:
+      'The ability of synaptic connections to strengthen or weaken with use — the molecular basis of learning and memory.',
+  },
+  {
     term: 'pruitt-igoe',
     definition:
       'A public housing project in St. Louis demolished in 1972, which became a symbol of the failure of modernist urban planning and brutalist architecture.',
