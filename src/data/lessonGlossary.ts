@@ -10884,6 +10884,76 @@ const TERMS: LessonGlossaryEntry[] = [
       'A CRDT that replicates full state and merges using a join operation — simpler but potentially expensive for large data.',
   },
   {
+    term: 'baconian method',
+    definition:
+      'The systematic method of scientific inquiry — careful observation, documentation and induction — named for Francis Bacon and central to cryptozoological fieldwork.',
+  },
+  {
+    term: 'bigfoot',
+    definition:
+      'A large hairy bipedal creature reported across North America — the most famous cryptid, with thousands of sightings but no conclusive physical evidence.',
+  },
+  {
+    term: 'chupacabra',
+    definition:
+      'A goat-sucking creature reported in Puerto Rico and the Americas — likely a misidentified coyote or dog with mange.',
+  },
+  {
+    term: 'cryptid',
+    definition:
+      'A creature whose existence is reported but not confirmed by science — the subject of cryptozoology.',
+  },
+  {
+    term: 'cryptozoology',
+    definition:
+      'The study of animals whose existence is reported but not confirmed — occupying the boundary between zoology and folklore.',
+  },
+  {
+    term: 'deep-sea creatures',
+    definition:
+      'Organisms living in the ocean depths — many species remain undiscovered, making the deep sea a legitimate frontier for new animal discoveries.',
+  },
+  {
+    term: 'okapi',
+    definition:
+      'A giraffe relative discovered by Western science in 1901 — previously known only to local people — proving that unknown large mammals can be real.',
+  },
+  {
+    term: 'pareidolia',
+    definition:
+      'The tendency to perceive meaningful patterns in random or ambiguous stimuli — explaining why blurry photos and footprints seem to show cryptids.',
+  },
+  {
+    term: 'precautionary principle',
+    definition:
+      'The principle that potential harm justifies preventive action even without full proof — applied differently by cryptozoology believers and skeptics.',
+  },
+  {
+    term: 'pseudoscience',
+    definition:
+      'Claims presented as scientific but lacking empirical support or methodological rigor — a label critics apply to much cryptozoology.',
+  },
+  {
+    term: 'saola',
+    definition:
+      'A forest antelope discovered in Vietnam in 1992 — among the rarest large mammals on Earth — proving cryptids can be real.',
+  },
+  {
+    term: 'the loch ness monster',
+    definition:
+      'A lake-dwelling serpent reported in Scotland since 1933 — the most famous lake cryptid, with disputed photographs but no verified specimen.',
+  },
+  {
+    term: 'yeti',
+    definition:
+      'A Himalayan ape-like creature reported since the 19th century — subject of expeditions including a 2019 DNA study that identified bear and other animal DNA.',
+  },
+  {
+    term: 'thylacine',
+    definition:
+      'The Tasmanian tiger — a marsupial wolf declared extinct in 1936 but with persistent unconfirmed sightings.',
+  },
+  {
     term: 'pruitt-igoe',
     definition:
       'A public housing project in St. Louis demolished in 1972, which became a symbol of the failure of modernist urban planning and brutalist architecture.',
