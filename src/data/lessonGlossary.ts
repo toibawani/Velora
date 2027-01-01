@@ -10754,6 +10754,31 @@ const TERMS: LessonGlossaryEntry[] = [
       'The ability of synaptic connections to strengthen or weaken with use — the molecular basis of learning and memory.',
   },
   {
+    term: 'cosmic topology',
+    definition:
+      'The global shape of the universe — whether space wraps around on itself — distinct from local curvature and potentially unobservable if the universe is very large.',
+  },
+  {
+    term: 'curvature',
+    definition:
+      'The bending of spacetime caused by mass and energy — measured in cosmology through the geometry of the early universe.',
+  },
+  {
+    term: 'flat universe',
+    definition:
+      'A universe with zero spatial curvature where Euclidean geometry holds — consistent with current measurements but possibly finite if topology is non-trivial.',
+  },
+  {
+    term: 'the arrow of time',
+    definition:
+      'The observed direction of time from past to future — linked to entropy increase and potentially affected by the universe\'s global structure.',
+  },
+  {
+    term: 'three-torus',
+    definition:
+      'A finite flat three-dimensional space made by identifying opposite faces of a cube — unbounded despite having finite volume.',
+  },
+  {
     term: 'pruitt-igoe',
     definition:
       'A public housing project in St. Louis demolished in 1972, which became a symbol of the failure of modernist urban planning and brutalist architecture.',
