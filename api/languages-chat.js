@@ -8,10 +8,13 @@ const {
   rateLimit,
   costCap,
   claimIdempotency,
+  releaseIdempotency,
   corsHeaders,
   blockedOrigin,
+  bodyTooLarge,
 } = require('./lib/auth');
 const { getConfig } = require('./lib/config');
+const { consumeQuota } = require('./lib/quota');
 const { beginRequest } = require('./lib/log');
 const { streamChat, completeText } = require('./lib/model');
 
@@ -50,6 +53,8 @@ const ERROR_TEXT = {
   forbidden_origin: 'This request is not allowed from this address.',
   bad_request: 'That message could not be read.',
   rate_limited: 'You have sent a lot of messages. Wait a few minutes and try again.',
+  quota_exhausted: 'You have used today\'s messages. The count resets at midnight UTC.',
+  too_large: 'That request is too large.',
   busy: 'The partner is not answering right now. Try again in a moment.',
   duplicate: 'That message is already being answered.',
   misconfigured: 'Languages is misconfigured on this deployment.',
@@ -98,6 +103,7 @@ async function main(req, res) {
     return res.end(JSON.stringify({ error: 'Method not allowed' }));
   }
   if (blockedOrigin(req)) return jsonError(req, res, 403, 'forbidden_origin');
+  if (bodyTooLarge(req)) return jsonError(req, res, 413, 'too_large');
 
   const { user, reason } = await requireUser(req);
   if (reason === 'not_configured') return jsonError(req, res, 503, 'not_configured');
@@ -130,6 +136,30 @@ async function main(req, res) {
   if (idempotencyKey && !/^[\w:.-]{8,128}$/.test(idempotencyKey)) {
     return jsonError(req, res, 400, 'bad_request');
   }
+
+  // Spend one of today's messages before a token is spent, the same way the
+  // Minds endpoint does. The account comes from the verified token, never the
+  // body, and an unreachable counter refuses instead of passing free traffic.
+  let quota;
+  try {
+    quota = await consumeQuota({
+      baseUrl: process.env.SUPABASE_URL,
+      serviceKey: process.env.SUPABASE_SERVICE_ROLE_KEY,
+      userId: user.id,
+      userCap: process.env.LANG_USER_DAILY_CAP || process.env.LANG_DAILY_CAP,
+      globalCap: process.env.LANG_GLOBAL_DAILY_CAP || process.env.MINDS_GLOBAL_DAILY_CAP,
+    });
+  } catch (error) {
+    if (error?.name === 'AbortError') return undefined;
+    const code = error?.code === 'not_configured' ? 'misconfigured' : 'busy';
+    return jsonError(req, res, 503, code);
+  }
+  if (!quota.allowed) {
+    return jsonError(req, res, 429, 'quota_exhausted', {
+      'Retry-After': String(Math.max(1, Math.ceil((Date.parse(quota.resetAt) - Date.now()) / 1000))),
+    });
+  }
+
   if (!claimIdempotency(user.id, idempotencyKey)) {
     return jsonError(req, res, 409, 'duplicate');
   }
@@ -189,6 +219,7 @@ async function main(req, res) {
     clearInterval(heartbeat);
   }
 
+  if (!result.ok) releaseIdempotency(user.id, idempotencyKey);
   if (result.ok) {
     send(res, { type: 'done' });
   } else if (result.status !== 499) {

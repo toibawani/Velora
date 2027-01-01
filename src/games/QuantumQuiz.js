@@ -1263,10 +1263,14 @@ function QuantumQuiz({ onBack }) {
         setBestStreak((best) => (nextStreak > best ? nextStreak : best));
       } else {
         setStreak(0);
-        setMissed((prev) => (prev.includes(currentQuestion) ? prev : [...prev, currentQuestion]));
+        // Store the source question, not the position in the current deck: a
+        // category round's deck is a subset, so the position is not an index
+        // into QUIZ_QUESTIONS and the review and practice round showed the
+        // wrong questions after any narrow round.
+        setMissed((prev) => (prev.includes(questionIndex) ? prev : [...prev, questionIndex]));
       }
     },
-    [answered, currentQuestion, question.correct, streak]
+    [answered, question.correct, questionIndex, streak]
   );
 
   const handleNext = useCallback(() => {

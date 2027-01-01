@@ -1,0 +1,4 @@
+
+> velora@0.1.0 lint:all
+> eslint --max-warnings=0 --ext .js,.jsx,.ts,.tsx src
+

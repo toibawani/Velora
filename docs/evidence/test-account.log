@@ -1,0 +1,16 @@
+
+> velora@0.1.0 test:account
+> node scripts/accountCheck.js
+
+PASS  a wrong current password is refused
+PASS  a correct current password is accepted
+PASS  a pending email does not replace the current address
+PASS  a reset request gives the same answer for any address
+PASS  an unconfirmed account can resend the link
+PASS  a valid confirmation link signs the reader in and confirms the email
+PASS  an expired confirmation link explains itself and offers a new one — Velora That link did not work The link may have expired, or it was opened in a different browser from the one that asked for it. Ask for a new one and open it i
+PASS  an invalid confirmation code explains itself
+PASS  an expired recovery link explains itself and offers a new one — Velora New password This page only works from the link in your email. That link may have expired, or already been used. Send a new link Back to sign in
+
+9 of 9 checks passed
+TEST_account=0

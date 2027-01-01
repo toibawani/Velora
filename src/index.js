@@ -9,6 +9,10 @@ import '@fontsource-variable/public-sans';
 import './index.css';
 import './styles/design-tokens.css';
 import App from './App';
+// Global app-shell styles include shared .ui-btn and page layout classes used by
+// public pages too; keep them in the main stylesheet so lazy-loading AppShell
+// does not strip button sizing from landing or auth screens.
+import './styles/app-shell.css';
 import { applyTextSize, getTextSize } from './utils/textSize';
 import './styles/global-compat.css';
 

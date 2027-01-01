@@ -427,6 +427,7 @@ function MindChat({ mind, onBack }) {
   const [showAllOpeners, setShowAllOpeners] = useState(false);
 
   const abortRef = useRef(null);
+  const streamingRef = useRef(false);
   const threadRef = useRef(null);
   const restoredRef = useRef(false);
   const loadedRef = useRef(false);
@@ -552,6 +553,7 @@ function MindChat({ mind, onBack }) {
   const run = useCallback(
     (content, history, idempotencyKey) => {
       setStreaming(true);
+      streamingRef.current = true;
       setStreamError(null);
       setFailed(null);
 
@@ -583,6 +585,14 @@ function MindChat({ mind, onBack }) {
             patchAssistant({ content: assembled });
           },
           onDone: () => {
+            if (!assembled.trim()) {
+              // An empty or malformed stream is a failure, not a blank answer.
+              patchAssistant({ pending: false, error: true });
+              setStreamError({ message: 'The Mind sent an empty reply. Try again.', code: 'empty' });
+              setFailed({ content, history, idempotencyKey });
+              setStreaming(false);
+              return;
+            }
             patchAssistant({ pending: false });
             recordEvent('mind_message_sent');
           },
@@ -602,6 +612,7 @@ function MindChat({ mind, onBack }) {
         }
       ).finally(() => {
         setStreaming(false);
+        streamingRef.current = false;
         abortRef.current = null;
         setMessages((prev) => {
           const next = [...prev];
@@ -619,7 +630,8 @@ function MindChat({ mind, onBack }) {
   const send = useCallback(
     (text) => {
       const content = (text ?? input).trim();
-      if (!content || streaming) return;
+      if (!content || streaming || streamingRef.current) return;
+      streamingRef.current = true;
       setInput('');
 
       const history = messages
@@ -641,7 +653,7 @@ function MindChat({ mind, onBack }) {
   );
 
   const retry = useCallback(() => {
-    if (!failed || streaming) return;
+    if (!failed || streaming || streamingRef.current) return;
     setMessages((prev) => {
       const next = [...prev];
       const last = next[next.length - 1];
@@ -656,7 +668,15 @@ function MindChat({ mind, onBack }) {
 
   const stop = useCallback(() => {
     abortRef.current?.abort();
+    streamingRef.current = false;
     setStreaming(false);
+  }, []);
+
+  // Leaving the room cancels an answer in flight: no wasted tokens and no
+  // state update after unmount.
+  useEffect(() => () => {
+    abortRef.current?.abort();
+    abortRef.current = null;
   }, []);
 
   const clearChat = () => {

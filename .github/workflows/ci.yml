@@ -164,6 +164,12 @@ jobs:
       # the deletion are proved end to end rather than assumed: the fixture
       # forgets nothing, and the test fails if a row outlives the account.
       - run: npm run test:journey
+      # Map-driven Chrome crawler at desktop and phone widths, then the
+      # adversarial pass and the fake-model Minds pass. All use the fixture.
+      - run: CRAWL_WIDTH=1440 CRAWL_PORT=4221 npm run test:crawl
+      - run: CRAWL_WIDTH=360 CRAWL_PORT=4222 npm run test:crawl
+      - run: npm run test:attack
+      - run: npm run test:minds
       # axe-core at WCAG 2.2 AA across every route, both modes, both themes.
       # The contrast gate is a pure-node check on the tokens; this one measures
       # what the browser actually paints, including states the tokens do not

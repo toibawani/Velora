@@ -15,7 +15,8 @@ const languagesEnabled = /languages:\s*true/.test(
 
 if (!languagesEnabled) {
   console.log('languages-a11y: Languages is hidden behind the languages flag; skipped.');
-  process.exit(0);
+  process.exitCode = 0;
+  return;
 }
 
 if (!fs.existsSync(path.join(ROOT, 'build', 'index.html'))) {

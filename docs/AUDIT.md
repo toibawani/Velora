@@ -1,203 +1,78 @@
-# VELORA audit and launch gate
+# VELORA hardening audit
 
-Last updated: 29 December 2026. Branch: `fix/tests-and-origins-lesson`
-(PR #78). Staging is not deployed and PR #78 is not merged.
+Date: 31 December 2026. Branch: `fix/hardening-audit` (from `main` at
+`0c7478c`). No deploy, no hosted Supabase change, no Vercel change.
 
-**How to read the status column**
+## Phase 0 — repository state
 
-- **PASS** — a command or check was run in this session and its result was read.
-- **FAIL** — the check was run and failed, or the work is not done yet.
-- **BLOCKED** — needs an owner action (a real Supabase test project, keys,
-  Vercel deploy, real inbox) that has not happened yet.
+- `main` was the newest branch and matched `origin/main` (`0c7478c`).
+- Local uncommitted work was preserved and finished, not discarded:
+  `docs/LIMITATIONS.md`, `src/games/QuantumQuiz.js`, and
+  `src/data/contentRewrites/` (7 files, including a syntax error in
+  `modernism.js`).
+- Open PRs (#6, #7, #8, #9, #14, #16, #21) are older content/design branches.
+  They are behind `main` and were not modified.
+- Docker is not available on this machine, so local Supabase auth flows are
+  **unverified** (a fixture is not proof). No hosted service was touched.
+- `pages.yml` is `workflow_dispatch` only. Vercel auto-deploy from `main`
+  could not be ruled out, so work was pushed to a feature branch and not merged
+  into `main`.
+- Secret scan of the tracked tree and full git history found variable **names**
+  in docs and SQL grants, but no live key value. `build/` contains no
+  `sk-ant-`, `service_role` or server-only env names.
 
-`[fixture]` means the browser ran against a build compiled with
-`REACT_APP_SUPABASE_URL=https://ci-fixture.supabase.co` and the in-process
-fixture backend in `scripts/lib/fixtureBackend.js`. It proves the app and the
-real `api/*.js` handlers against a model. It is **not** a live Supabase or real
-email result. Live results are marked `[live]`.
+## Issues found and status
 
-## Stage 1 — login and existing features
+Status: **FIXED** = change made and checked in this session; **OPEN** = not
+done; **BLOCKED** = needs an owner action or a service not available here;
+**UNVERIFIED** = code exists but was not exercised.
 
-| Requirement | Status | Evidence |
-| --- | --- | --- |
-| Staging hosted on a real Supabase test project | BLOCKED | Owner must create the project and set env vars; exact clicks in `docs/STAGING.md`. No project, key or deploy was added by this session. |
-| Signup with clear messages | PASS `[fixture]` | `npm run test:authflows` 14/14 (`a mismatched confirmation stops sign-up`, `sign-up lands on the confirmation screen with a resend option`). Live email: BLOCKED. |
-| Email verification | PASS `[fixture]` | `npm run test:account` 9/9 (valid link, expired link, invalid code); `npm run test:journey` 21/21; `npm run test:authflows` resend check. Live inbox: BLOCKED. |
-| Login | PASS `[fixture]` | `npm run test:authflows`: `a correct password signs in and lands on the app`. |
-| Logout | PASS `[fixture]` | `npm run test:authflows`: `log out returns the visitor to the cover and closes the app`. |
-| Password reset, including saving the new password | PASS `[fixture]` | Defect fixed (below). `npm run test:authflows`: `a recovery link saves the new password`, `the new password signs in after recovery`; expired recovery link covered by `test:account` 9/9. Live email: BLOCKED. |
-| Session expiry | PASS `[fixture]` | `npm run test:authflows`: `an expired session refreshes itself and stays in the app`, `a dead session lands on sign in, not a blank screen`. |
-| Refresh keeps session | PASS `[fixture]` | `npm run test:authflows`: `a reload keeps the reader signed in`. |
-| Two tabs | PASS `[fixture]` | `npm run test:authflows`: `log out in one tab signs the other tab out`. |
-| Wrong password | PASS `[fixture]` | `npm run test:authflows`: `a wrong password names the problem and keeps the form`. |
-| Slow network | PASS `[fixture]` | `npm run test:authflows` with a 1.5 s delay on the token endpoint: `a slow sign-in shows a pending button and cannot be sent twice`, `a slow sign-in still finishes`. |
-| Account deletion (with export) | PASS `[fixture]` | `npm run test:journey` 21/21: sign-up to deletion via the real `/api/delete-account` and `/api/data-export` handlers; fixture proves rows and sessions are gone. Live deletion: BLOCKED. |
-| No dead ends or blank screens on these flows | PASS `[fixture]` | `readableScreen()` assertions in `scripts/authFlowCheck.js` and `scripts/accountCheck.js` reject raw errors and stuck spinners. Exhaustive live check: BLOCKED. |
-| Finish `test:atlas-topics` | PASS `[fixture]` | `npm run test:atlas-topics` passes: 36 fields; 19 empty one-discipline fields now verified by their honest "Nothing written here yet." note. |
-| Finish `test:atlas-tap` | PASS `[fixture]` | `npm run test:atlas-tap` passes: every field/discipline tapped; empty fields show the honest note rather than a dead link. |
-| Finish `test:levels` | PASS `[fixture]` | `npm run test:levels` passes: black-holes 8, philosophy-core 6, history-core 5, cs-core 6 levels render real content. |
-| Finish `test:naming` | PASS `[fixture]` | `npm run test:naming` passes at 1440 and 375: every control has an accessible name and decorative icons are hidden. (A first launch collided with a stale port; the clean run passed.) |
-| List every game, simulation, button, link and page | PASS | Listed below from `src/navigation.js`, `src/App.js`, `src/screens/Games.js` and `src/components/PhysicsSimulations.js`. |
-| Play every game, simulation, button, link and page in a real browser on phone and desktop, by touch, mouse and keyboard | FAIL | Partial: `test:layout`, `test:naming` at 1440 and 375; `test:ui` 0 failures at 360; `test:journey` 21/21 at desktop; `test:games` 11 routes interactive; `gamePlaythrough` 11 entries, 0 console errors (mouse clicks at 1280, not touch events, not 375, not full keyboard traversal of every control). Still to do. |
-| Each game has clear instructions, feedback, restart and saved progress | PASS (component/browser checks, with gaps) | Quiz, Scrabble, Chain, Duel: existing end screens/replay/instruction text and `recordGameResult`; Brain games: Arcade Blitz saved, Connect gained Start over + saved best, True/Myth gained Start over (best streak was already saved), Explain It Back has Try Again and saved explanations. Covered by 104 focused tests and `gamePlaythrough` (0 errors; Duel end reached). Not every restart was clicked in a browser. |
-| Each simulation responds correctly and teaches a real idea, with tests for the maths and science | PASS (unit tests) | `src/utils/physics.test.js` covers free fall, air drag, Newton friction (Coulomb), projectile range/height/time, orbit speeds and classification, and now double-slit fringe spacing/intensity; `RelativityLab.test.jsx` and `PhysicsSimulations.test.jsx` cover bounds, reduced motion, live numbers and labels. Not re-checked live on staging. |
-| Fix every game/simulation/button/link/page that is broken, confusing or pointless | FAIL | Fixed the defects found (below). Known open: Definition Duel on a phone can have the keyboard cover the definition (not fixed or re-measured); Languages destination is still visible though its audio is not approved. |
+| ID | Sev | Issue | Reproduce | File | Status |
+| --- | --- | --- | --- | --- | --- |
+| A1 | High | Untracked `modernism.js` had raw double quotes inside double-quoted strings, breaking `tsc` and the build. | `npm run typecheck` before the fix reported TS1005 on lines 11, 31, 35. | `src/data/contentRewrites/modernism.js` | FIXED — quotes escaped; `npm run typecheck` passes. |
+| A2 | High | Quiz missed-question list stored the deck position, not the source question. A category round then showed wrong questions in review/practice. Also an unnecessary hook dependency. | Play a category round, miss a question, open review. | `src/games/QuantumQuiz.js` | FIXED — stores `questionIndex`; stale dep removed; `QuantumQuiz.test.jsx` passes (42 focused tests total). |
+| A3 | Medium | `lessonBackpropagation.js` had a sparse-array comma and a section object placed inside `connections`. | `npm run lint:all` failed with `no-sparse-arrays`. | `src/data/lessonBackpropagation.js` | FIXED — section moved into `sections`; lint passes. |
+| A4 | Low | `lessonNLP.js` had 8 unnecessary escaped quotes. | `npm run lint:all` warnings. | `src/data/lessonNLP.js` | FIXED — escapes removed; lint passes. |
+| A5 | High | Shared auth helper accepted the public anon key as a bearer token. | Send `Authorization: Bearer <anon key>` to `/api/minds-chat` or `/api/languages-chat`. | `api/lib/auth.js` | FIXED — rejected as `invalid` before any Supabase call; regression test added. |
+| A6 | High | Any loopback origin was allowed even in production. | In production, send `Origin: http://localhost:3000`; CORS allowed it. | `api/lib/auth.js` | FIXED — loopback only when `NODE_ENV !== 'production'`; regression test added. |
+| A7 | High | `/api/languages-chat` had no quota, did not release idempotency keys on failure, and had no body-size cap. | Send repeated language bot requests with quota exhausted; model was still called. | `api/languages-chat.js` | FIXED — `consumeQuota` before model, idempotency released on failure, `bodyTooLarge` returns 413. Tests in `api/languages-chat.test.js` prove guards run before `streamChat`. |
+| A8 | Medium | `/api/minds-chat` had no raw body-size cap before parsing. | POST a body over 64 KB. | `api/minds-chat.js` | FIXED — rejects with 413 before auth/model. |
+| A9 | High | Error fallback showed raw error text and component stack, and recovery was reload-only. | Throw in a child component. | `src/components/ErrorBoundary.js` | FIXED — no stack rendered, "Try again" remounts children. Tests added. |
+| A10 | High | Only one app-level error boundary existed; one broken feature could blank the app. | Make any route module throw. | `src/App.js` | FIXED — every route is wrapped in its own `FeatureBoundary`; boundary resets on navigation. |
+| A11 | Medium | New language quota env names were missing from env drift docs. | `npm run test:env` failed with 9 failures. | `.env.example`, `docs/MERGE_CHECKLIST.md` | FIXED — variables listed; `npm run test:env` passes. |
+| A12 | Medium | Storage reads are versioned and wrapped, but not every key is schema-validated with Zod on read. | Write a malformed-but-JSON payload into a key; domain code may accept partial data. | `src/utils/storage.js` and callers | FIXED — every registered key and runtime key family has a Zod schema; invalid reads return the fallback and keep the raw value on disk. Regression tests in `storageRegistry.test.js`; evidence in `docs/AUDIT-ROUND-2.md`. |
+| A13 | Medium | `npm audit --omit=dev` reports 47 findings (1 critical, 26 high) mostly in CRA build tooling and router/zod advisories. | `npm audit --omit=dev` | `package-lock.json` | CLASSIFIED — none are user-reachable in this client-only app: router advisories need attacker-controlled redirects/SSR, zod needs oversized constrained collections, and the rest are CRA build/dev tooling not shipped in `build/`. Breaking upgrades (CRA migration, router 7, zod 4) still need an owner decision; no `--force` used. Details in `docs/AUDIT-ROUND-2.md`. |
+| A14 | High | Live accounts (signup, login, reset, expired session, duplicate email, refresh) not tested against a real Supabase or Docker instance. | Run against local Supabase; Docker unavailable here. | `src/auth/*`, `supabase/*` | BLOCKED — unverified; fixture tests are not proof. |
+| A15 | High | Full manual click-through of every route/control on desktop and 360px in a real browser was not run this session. | Run browser audits with Chrome and the fixture build. | `scripts/*` | TESTED — feature map, map-driven Chrome crawler at 1440/360, attack suite, Minds fake-model suite and fixture flows are recorded in `docs/AUDIT-ROUND-2.md` and `docs/evidence/`. Real hosted-Supabase accounts remain A14. |
+| A16 | Low | Languages feature routes are hidden by default (`FEATURES.languages = false`). | Visit `/languages`; falls through to 404. | `src/config/features.js`, `src/App.js` | Known state — routes still exist and are boundary-wrapped when enabled; not changed. |
+| A17 | Low | Secrets scan of history: only variable names and fixtures found; no live key detected. | `git log --all -p` scan. | repo history | PASS — if any key exists in local `.env` it is git-ignored and must still be rotated if shared. |
 
-### Defects fixed in this stage
+## Checks run this session
 
-| id | Area | Defect | Fix |
-| --- | --- | --- | --- |
-| S1-A | Auth | `/reset-password` called `updatePassword(newPassword)` while the context function expects `(currentPassword, password)`. Every reset attempt would fail with "That password could not be saved." | Added `setNewPassword(password)` for the recovery session only; Account's change-password still re-verifies the current password. Added `ResetPassword.test.js` and the browser check in `scripts/authFlowCheck.js`. |
-| S1-B | Practice | `GamePage` gave every game and simulation `onBack={() => {}}`, so each in-game Back and "Back to Games" button did nothing. | `GamePage` now passes `navigate('/practice')`. |
-| S1-C | Relativity Lab | Raw LaTeX (`$M$`, `$r_s$`, `$\gamma_g$`, `$\theta$`, `$10^{-6} M_\odot$`) was shown as text; "time stops at r = 1.0 r_s" was misleading; no Reset; sliders had no accessible names. | Plain symbols and units, accurate wording, Reset button, `aria-label` on each slider, Back label fixed. |
-| S1-D | Brain games | Connect the Concept had no restart and saved nothing; True/Myth had no restart. | Connect saves its best completed round and has Start over; True/Myth has Start over and keeps the best streak; a one-line instruction was added. Tests added. |
-| S1-E | Audits | `atlasTopicVerify` and `atlasTapAudit` failed on fields whose one discipline has nothing written yet, because they only waited for topic rows. | Both accept the honest empty note and still fail if a field/discipline has no rows and no note. |
-| S1-F | Account | The Settings copy said signing out lives on the account page, but only "Sign out everywhere" was there. | Added a plain Sign out on `/me/account` and corrected the Me list copy. |
-
-### Games, simulations and pages (complete list)
-
-Games (all reachable from `/practice` and `/practice/games/:id`):
-
-1. Concept Check — `/practice/games/quiz`
-2. Concept Scrabble — `/practice/games/scrabble`
-3. Knowledge Chain — `/practice/games/chain`
-4. Definition Duel — `/practice/games/duel`
-5. Brain games — `/practice/games/brain`: Arcade Blitz (Reflex Rush), Connect the Concept, Counterintuitive (True/Myth), Explain It Back
-
-Simulations:
-
-6. Relativity Lab — `/practice/games/relativity`
-7. Newton's 2nd Law — `/practice/games/sim-newton`
-8. Projectile Motion — `/practice/games/sim-projectile`
-9. Vacuum vs Air Drop — `/practice/games/sim-freefall`
-10. Wave Interference — `/practice/games/sim-waves`
-11. Orbital Mechanics — `/practice/games/sim-orbit`
-
-Pages and routes:
-
-- Public: `/`, `/login`, `/signup`, `/forgot-password`, `/verify-email`,
-  `/auth/callback`, `/reset-password`, `/privacy`, `/terms`, `*` (not found).
-- App: `/home`, `/learn`, `/learn/:fieldId`, `/learn/:fieldId/:disciplineId`,
-  `/learn/:fieldId/:disciplineId/:topicSlug`, `/deep/:readId`,
-  `/learn/dialogues`, `/learn/dialogues/:figureId`, `/minds`, `/minds/:slug`,
-  `/dictionary`, `/dictionary/:termId`, `/practice`, `/practice/games/:gameId`,
-  `/me`, `/me/progress`, `/me/notes`, `/me/next-up`, `/me/shelf`,
-  `/me/settings`, `/me/account`, `/me/about`, `/me/about/roadmap`.
-- Languages (visible in navigation; audio approval is a launch-gate item):
-  `/languages`, `/languages/:langId`, its lesson, warm-up, studio, words,
-  revision, dictionary, partner and alphabet routes.
-
-### Checks run this session (29 December 2026)
-
-All browser checks used the fixture build unless stated.
-
-| Check | Result |
+| Command | Result |
 | --- | --- |
-| `npm run build` (fixture env and normal env) | PASS |
+| `npm run test:api` | PASS — 12 suites, 65 tests |
+| `npm run lint:all` | PASS — 0 warnings, 0 errors |
 | `npm run typecheck` | PASS |
-| `npm run lint:all` | PASS |
-| Focused Jest (`physics`, `BrainGames`, `GamePage`, `RelativityLab`, `ResetPassword`, `accountPage`, `authContext`, `AccountSection`) | PASS — 8 suites, 104 tests |
-| `npm run test:authflows` (new) | PASS — 14/14 `[fixture]` |
-| `npm run test:account` | PASS — 9/9 `[fixture]` |
-| `npm run test:journey` | PASS — 21/21 `[fixture]` |
-| `npm run test:layout` | PASS — every route and two lessons fit 1440 and 375 `[fixture]` |
-| `npm run test:ui` | PASS — 0 failures `[fixture]` |
-| `npm run test:axe` | PASS — 16/16 `[fixture]` |
-| `npm run test:games` | PASS — 11 game/simulation routes reachable and interactive `[fixture]` |
-| `node scripts/gamePlaythrough.js` (PLAY_LIMIT=120) | PASS — 11 entries, 0 console errors; Duel end reached `[fixture]` |
-| `npm run test:atlas-topics` | PASS — 36 fields `[fixture]` |
-| `npm run test:atlas-tap` | PASS — all fields/disciplines `[fixture]` |
-| `npm run test:levels` | PASS — 4 deep reads, 25 levels `[fixture]` |
-| `npm run test:naming` | PASS `[fixture]` |
-| `npm run test:popover` | PASS — all popover checks passed `[fixture]` |
-| `npm run db:all` (from PR #78 earlier, unchanged) | PASS — 104 RLS + 24 delete checks |
-| Full Jest suite | PASS — 157 suites, 1519 tests |
-| Live staging sign-up → reset → delete with a real inbox | BLOCKED — owner steps pending |
+| `npm run build` | PASS |
+| `npm run test:env` | PASS — 27 vars (round 2 rerun) |
+| Focused Jest (`ErrorBoundary`, `App.test`, `QuantumQuiz`, `Quiz`) | PASS — 3 suites, 42 tests |
+| Secret scan of `build/` | PASS — no secret markers or server-only env names |
+| `git log --all -p` secret scan | PASS — names only, no live key |
+| `npm audit --omit=dev` | 47 findings (classified in `docs/AUDIT-ROUND-2.md`) |
+| Browser round 2 | See `docs/AUDIT-ROUND-2.md` and `docs/evidence/` |
 
-## Stage 2 — Velora Minds
+## Owner steps still needed
 
-| Requirement | Status | Evidence |
-| --- | --- | --- |
-| At least 3 Minds per group (scientists, philosophers, writers/poets, artists/musicians, psychologists, reformers, spiritual thinkers, leaders, mathematicians, explorers, women who changed history) | FAIL | Not started. Existing roster is smaller. |
-| Every Mind: researched dossier, real sources, distinct voice, honest limits, great opening questions | FAIL | Not started this stage. |
-| Conversations warm, sharp, specific, remember context, good follow-ups, no invented quotes, say when uncertain | FAIL | Not started this stage. |
-| Label conversations as AI reconstructions | FAIL | Needs review/verification. |
-| Live multi-turn evals for every Mind including prompt injection, sample transcripts | BLOCKED | Needs `ANTHROPIC_API_KEY` and cost approval; offline evals pass from PR #78. |
-| Handle API failures, timeouts, rate limits, long chats; daily caps and kill switch | FAIL | Code exists from PR #78; live failure tests not run. |
-| Show estimated API cost before using a key | BLOCKED | Estimate to be shown before any key is added. |
-
-## Stage 3 — Content
-
-| Requirement | Status | Evidence |
-| --- | --- | --- |
-| Re-run inventory | PASS (from PR #78) | `npm run inventory:check` passed; 310 lessons, 1,615 glossary entries. Re-run at Stage 3 start for fresh numbers. |
-| At least 851 of 1,215 topics open a verified read (70%), without deleting topics or redirecting many to one page | FAIL | Not started; current coverage is far below 70%. |
-| Every read meets `docs/CONTENT_STANDARD.md`, opens with a hook, specific, tap-to-define, onward links | FAIL | Existing content to be audited/improved in Stage 3; `content:check` passes the legacy gate with 132 legacy-debt lessons. |
-| Verify facts against sources actually opened; no invented sources | FAIL | Existing debt (e.g. 35 of 131 lessons had no source in an earlier audit) to be resolved in Stage 3. |
-| Fill strongest fields first in batches of 25; stop after first batch for quality judgement; report every 100 | FAIL | Not started. |
-| Checks catch repeated sentences, repeated structure and filler | FAIL | Not added yet. |
-| Hide whatever is still empty | FAIL | Empty fields show an honest note, but empty fields/topics are still listed; hiding is Stage 3. |
-
-## Stage 4 — safety and production
-
-| Requirement | Status | Evidence |
-| --- | --- | --- |
-| Auth on every endpoint; prove user A cannot access user B's data | PASS (fixture/local checks from PR #78) | `db:all` 104 RLS + 24 delete checks; `test:rls`, `test:api` passed from PR #78. Live project check: BLOCKED. |
-| RLS, rate limits, XSS, CSRF, injection, secure sessions, secret scan, safe dependency upgrades | FAIL | Several checks exist and passed earlier; full checklist including fresh dependency audit and secret scan not rerun this stage. |
-| Mobile LCP under 2.5 s (prerender, lazy-load Supabase, split curriculum chunk) | FAIL | Not started. Earlier baseline LCP ~21 s was an uncompressed local laptop harness; no real-device measurement yet. |
-| 404 and 500 pages, loading, empty and error states, offline and slow network | FAIL | 404 exists; 500, offline and error states not fully checked. |
-| Chrome, Safari, Firefox | FAIL | Only Chrome is automated here. |
-| Accessibility WCAG 2.2 AA | PASS (automated) / FAIL (manual) | `test:axe` 16/16, naming/layout audits pass; manual screen-reader and keyboard pass not done. |
-| CI before deploy | PASS (workflow exists) | `.github/workflows/ci.yml` runs lint/tests/build/browser audits; `test:authflows` added. Not verified on GitHub for this branch yet. |
-| Separate staging and production, backups with a TESTED restore, rollback, monitoring, alerts, spend limits | BLOCKED | Staging project not created; restore test, monitoring and alerts not done. |
-| Privacy-respecting analytics | PASS (code from PR #78) | Four events in `src/backend/api.js`, no PII; live verification BLOCKED. |
-| SEO, sitemap, robots.txt, structured data, privacy, terms, data export | FAIL | Privacy/terms/export exist; sitemap, robots.txt and structured data not verified/added. |
-| Check current Indian law on under-18 users and give options | FAIL | Not researched yet. |
-| SPF, DKIM, DMARC and real emails that arrive | BLOCKED | Needs owner SMTP/domain setup and a real inbox test. |
-| Languages hidden unless its audio plays and sounds right | FAIL | Languages is still a visible navigation destination; audio approval not established. |
-
-## Launch gate
-
-| # | Condition | Status | Evidence |
-| --- | --- | --- | --- |
-| 1 | Signup to reset works on staging with real email | BLOCKED | Fixture PASS; real staging project not created. |
-| 2 | Every game and simulation works | FAIL | Automated route/play checks pass with 0 errors, but full phone/touch/keyboard playthrough and Definition Duel mobile keyboard overlap remain. |
-| 3 | Every Mind passes live evals | BLOCKED | Needs model key and cost approval. |
-| 4 | At least 851 topics open a verified read | FAIL | Not at 70%. |
-| 5 | No console errors, broken links or crashes in full journey tests | PASS `[fixture]` | `test:journey` 21/21; `test:ui` 0 failures; `test:games` 0 errors; `gamePlaythrough` 0 console errors. Live: BLOCKED. |
-| 6 | Security tests and restore test pass | FAIL | RLS suite passes; restore test not run. |
-| 7 | 10 real people have used it and serious problems are fixed | FAIL | Not started. |
-| — | Languages stays hidden unless its audio plays and sounds right | FAIL | Still visible in navigation. |
-
-## How to reproduce the Stage 1 checks
-
-```
-REACT_APP_SUPABASE_URL=https://ci-fixture.supabase.co \
-REACT_APP_SUPABASE_ANON_KEY=ci-fixture-anon-key npm run build
-
-env -u PORT VELORA_FIXTURE=1 npm run test:authflows
-env -u PORT VELORA_FIXTURE=1 npm run test:account
-env -u PORT VELORA_FIXTURE=1 npm run test:journey
-env -u PORT VELORA_FIXTURE=1 npm run test:layout
-env -u PORT VELORA_FIXTURE=1 npm run test:ui
-env -u PORT VELORA_FIXTURE=1 npm run test:axe
-env -u PORT VELORA_FIXTURE=1 npm run test:games
-env -u PORT VELORA_FIXTURE=1 npm run test:atlas-topics
-env -u PORT VELORA_FIXTURE=1 npm run test:atlas-tap
-env -u PORT VELORA_FIXTURE=1 npm run test:levels
-env -u PORT VELORA_FIXTURE=1 npm run test:naming
-env -u PORT VELORA_FIXTURE=1 npm run test:popover
-env -u PORT VELORA_FIXTURE=1 PLAY_LIMIT=120 node scripts/gamePlaythrough.js
-```
-
-Live staging is a separate, owner-run checklist in `docs/STAGING.md`. Its
-results belong in this file marked `[live]`, not `[fixture]`.
-
-## Courses (added 2026-12-29)
-
-| Requirement | Status | Evidence |
-|-------------|--------|----------|
-| Courses navigation below Learn | PASS | `src/navigation.js` adds `courses` destination after `learn`; Languages stays hidden via `FEATURES.languages = false` |
-| AI/ML course syllabus | PASS | `src/data/aiMLCurriculum.js` contains 15 modules, 60 lessons |
-| Courses page | PASS | `src/pages/CoursesPage.js` renders syllabus; route `/courses` in `src/App.js` |
-| Lesson pages with examples, code, quizzes | BLOCKED | Not yet implemented; only syllabus exists |
+1. If any API keys were ever shared or committed elsewhere, rotate them.
+   Rotate anything in local `.env` that was copied to another machine.
+2. Test accounts against a real local Supabase (Docker) or a staging project:
+   signup, email confirmation, login, logout, password reset, wrong password,
+   duplicate email, expired session, refresh while signed in.
+3. Run the browser audits on a machine with Chrome:
+   `npm run test:ui`, `npm run test:journey`, `npm run test:axe`,
+   `npm run test:layout` (desktop and 360/375), and check `/Velora` deep-link
+   refresh and back/forward.
+4. Decide on dependency upgrades (CRA migration, react-router 7, zod 4).
+5. Decide whether to merge `fix/hardening-audit` into `main`; confirm first
+   that Vercel does not auto-deploy `main`.

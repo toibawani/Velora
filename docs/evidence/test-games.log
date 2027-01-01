@@ -1,0 +1,18 @@
+
+> velora@0.1.0 test:games
+> node scripts/gameAudit.js
+
+quiz           h1=Concept Check            controls=10
+scrabble       h1=Concept Scrabble         controls=19
+chain          h1=Knowledge Chain          controls=14
+duel           h1=Definition Duel          controls=9
+relativity     h1=Relativity Lab           controls=15
+brain          h1=Brain games              controls=14
+sim-newton     h1=Newton’s 2nd Law (F=ma)  controls=15
+sim-projectile h1=Projectile Motion        controls=17
+sim-freefall   h1=Vacuum vs Air Drop       controls=15
+sim-waves      h1=Wave Interference        controls=15
+sim-orbit      h1=Orbital Mechanics        controls=14
+
+game audit passed: every game and simulation is reachable and interactive
+TEST_games=0

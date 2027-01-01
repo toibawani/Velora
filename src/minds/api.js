@@ -102,6 +102,7 @@ export async function streamMindReply(
   const decoder = new TextDecoder();
   let buffer = '';
   let sawDone = false;
+  let sawError = false;
 
   try {
     for (;;) {
@@ -127,6 +128,7 @@ export async function streamMindReply(
             sawDone = true;
             onDone?.();
           } else if (event.type === 'error') {
+            sawError = true;
             onError?.(
               new MindsApiError(event.message || 'The Mind could not answer right now.', 0, event.code || '')
             );
@@ -135,7 +137,9 @@ export async function streamMindReply(
       }
     }
     // A stream that ends without done and without an error is a truncation.
-    if (!sawDone) onDone?.();
+    // After an explicit error event the failure has already been reported;
+    // calling onDone here would turn it into a false "empty reply".
+    if (!sawDone && !sawError) onDone?.();
   } catch (err) {
     if (err?.name === 'AbortError') return;
     onError?.(new MindsApiError(LOCAL_TEXT.dropped, 0, 'stream'));

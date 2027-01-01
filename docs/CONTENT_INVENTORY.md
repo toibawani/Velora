@@ -17,23 +17,23 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 36 |
 | Disciplines | 68 |
 | Atlas topics | 1215 |
-| Topics that open a read | 856 (70%) |
-| Lessons | 818 (686 done to the bar) |
+| Topics that open a read | 468 (39%) |
+| Lessons | 430 (298 done to the bar) |
 | Concept entries | 38 (34 done to the bar) |
 | Written but below the bar | 136 |
-| Empty (no read) | 359 |
+| Empty (no read) | 747 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 4 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 9 |
-| Inline glossary links, resolved / total | 15070 / 15070 |
+| Inline glossary links, resolved / total | 5386 / 5386 |
 
 ## By field
 
 | Field | topics | lessons (done) | entries (done) | thin | empty | avg words | median | sourced | linked | sim/game |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Science | 188 | 110 (29) | 15 (12) | 84 | 63 | 978 | 785 | 125 | 100 | 9 |
+| Science | 188 | 142 (61) | 15 (12) | 84 | 31 | 1053 | 978 | 157 | 138 | 9 |
 | Philosophy | 88 | 16 (0) | 11 (10) | 17 | 61 | 744 | 479 | 27 | 16 | 0 |
 | History | 78 | 13 (5) | 12 (12) | 8 | 53 | 932 | 1203 | 25 | 25 | 0 |
 | Political Science | 73 | 19 (12) | 0 (0) | 7 | 54 | 1436 | 1211 | 19 | 19 | 0 |
@@ -42,32 +42,32 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Mathematics | 15 | 15 (14) | 0 (0) | 1 | 0 | 1359 | 1304 | 15 | 15 | 0 |
 | Psychology | 14 | 14 (13) | 0 (0) | 1 | 0 | 1261 | 1266 | 14 | 14 | 0 |
 | Economics | 14 | 14 (14) | 0 (0) | 0 | 0 | 1432 | 1266 | 14 | 14 | 0 |
-| Medicine | 9 | 9 (7) | 0 (0) | 2 | 0 | 1186 | 1258 | 9 | 9 | 0 |
+| Medicine | 9 | 9 (7) | 0 (0) | 2 | 0 | 1232 | 1258 | 9 | 9 | 0 |
 | Law | 10 | 10 (10) | 0 (0) | 0 | 0 | 2321 | 2277 | 10 | 10 | 0 |
 | Religion | 10 | 10 (10) | 0 (0) | 0 | 0 | 2094 | 2160 | 10 | 10 | 0 |
 | Sociology | 10 | 10 (10) | 0 (0) | 0 | 0 | 1852 | 1841 | 10 | 10 | 0 |
 | Advanced Physics & Theoretical Science | 25 | 25 (25) | 0 (0) | 0 | 0 | 1784 | 1750 | 25 | 25 | 0 |
-| Cognitive Science & Perception | 25 | 25 (25) | 0 (0) | 0 | 0 | 1354 | 1324 | 25 | 25 | 0 |
+| Cognitive Science & Perception | 25 | 24 (24) | 0 (0) | 0 | 1 | 1326 | 1324 | 24 | 24 | 0 |
 | Weird Biology & Unusual Life Forms | 37 | 37 (37) | 0 (0) | 0 | 0 | 2132 | 1766 | 37 | 37 | 0 |
-| Ancient Engineering & Forgotten Technologies | 25 | 25 (25) | 0 (0) | 0 | 0 | 1547 | 1202 | 25 | 25 | 0 |
-| Linguistic Mysteries & Unusual Languages | 25 | 25 (25) | 0 (0) | 0 | 0 | 2738 | 2090 | 25 | 25 | 0 |
-| Law, Crime & Forensic Science | 25 | 25 (25) | 0 (0) | 0 | 0 | 4574 | 4581 | 25 | 25 | 0 |
-| Oceanography & Deep-Sea Mysteries | 25 | 25 (25) | 0 (0) | 0 | 0 | 4572 | 4570 | 25 | 25 | 0 |
-| Architecture, Urbanism & Design | 25 | 25 (25) | 0 (0) | 0 | 0 | 4575 | 4581 | 25 | 25 | 0 |
-| Food Science & Culinary Anthropology | 25 | 25 (25) | 0 (0) | 0 | 0 | 4574 | 4570 | 25 | 25 | 0 |
-| Education, Knowledge & Intellectual History | 25 | 25 (25) | 0 (0) | 0 | 0 | 4579 | 4581 | 25 | 25 | 0 |
-| Human Origins & Evolutionary Anthropology | 25 | 25 (25) | 0 (0) | 0 | 0 | 4581 | 4581 | 25 | 25 | 0 |
-| Media, Information & Digital Culture | 25 | 25 (25) | 0 (0) | 0 | 0 | 4569 | 4570 | 25 | 25 | 0 |
-| Space Exploration & Astrobiology | 25 | 25 (25) | 0 (0) | 0 | 0 | 4570 | 4570 | 25 | 25 | 0 |
-| Rare Philosophy & Ethical Dilemmas | 25 | 25 (25) | 0 (0) | 0 | 0 | 4575 | 4581 | 25 | 25 | 0 |
-| Hidden Histories of Science | 25 | 25 (25) | 0 (0) | 0 | 0 | 4584 | 4581 | 25 | 25 | 0 |
-| Strange Natural Phenomena | 25 | 25 (25) | 0 (0) | 0 | 0 | 4567 | 4570 | 25 | 25 | 0 |
-| Economics of Power & Global Systems | 20 | 20 (20) | 0 (0) | 0 | 0 | 4573 | 4570 | 20 | 20 | 0 |
-| Rare Topics in Computer Science | 25 | 25 (25) | 0 (0) | 0 | 0 | 4554 | 4548 | 25 | 25 | 0 |
-| Psychology of Time, Memory & Identity | 25 | 25 (25) | 0 (0) | 0 | 0 | 4566 | 4570 | 25 | 25 | 0 |
-| Extraordinary Questions About Civilisation | 20 | 20 (20) | 0 (0) | 0 | 0 | 4600 | 4603 | 20 | 20 | 0 |
-| Obscure & Fascinating Research Fields | 25 | 25 (25) | 0 (0) | 0 | 0 | 4602 | 4603 | 25 | 25 | 0 |
-| The Strangest Scientific Questions | 20 | 20 (20) | 0 (0) | 0 | 0 | 4600 | 4603 | 20 | 20 | 0 |
+| Ancient Engineering & Forgotten Technologies | 25 | 13 (13) | 0 (0) | 0 | 12 | 1359 | 1204 | 13 | 13 | 0 |
+| Linguistic Mysteries & Unusual Languages | 25 | 2 (2) | 0 (0) | 0 | 23 | 1229 | 1239 | 2 | 2 | 0 |
+| Law, Crime & Forensic Science | 25 | 1 (1) | 0 (0) | 0 | 24 | 1297 | 1297 | 1 | 1 | 0 |
+| Oceanography & Deep-Sea Mysteries | 25 | 1 (1) | 0 (0) | 0 | 24 | 1214 | 1214 | 1 | 1 | 0 |
+| Architecture, Urbanism & Design | 25 | 3 (3) | 0 (0) | 0 | 22 | 1235 | 1215 | 3 | 3 | 0 |
+| Food Science & Culinary Anthropology | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Education, Knowledge & Intellectual History | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Human Origins & Evolutionary Anthropology | 25 | 1 (1) | 0 (0) | 0 | 24 | 1211 | 1211 | 1 | 1 | 0 |
+| Media, Information & Digital Culture | 25 | 2 (2) | 0 (0) | 0 | 23 | 1238 | 1263 | 2 | 2 | 0 |
+| Space Exploration & Astrobiology | 25 | 1 (1) | 0 (0) | 0 | 24 | 1206 | 1206 | 1 | 1 | 0 |
+| Rare Philosophy & Ethical Dilemmas | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Hidden Histories of Science | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Strange Natural Phenomena | 25 | 4 (4) | 0 (0) | 0 | 21 | 1243 | 1231 | 4 | 4 | 0 |
+| Economics of Power & Global Systems | 20 | 0 (0) | 0 (0) | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
+| Rare Topics in Computer Science | 25 | 4 (4) | 0 (0) | 0 | 21 | 1243 | 1261 | 4 | 4 | 0 |
+| Psychology of Time, Memory & Identity | 25 | 3 (3) | 0 (0) | 0 | 22 | 1237 | 1221 | 3 | 3 | 0 |
+| Extraordinary Questions About Civilisation | 20 | 1 (1) | 0 (0) | 0 | 19 | 1259 | 1259 | 1 | 1 | 0 |
+| Obscure & Fascinating Research Fields | 25 | 4 (4) | 0 (0) | 0 | 21 | 1234 | 1248 | 4 | 4 | 0 |
+| The Strangest Scientific Questions | 20 | 1 (1) | 0 (0) | 0 | 19 | 1238 | 1238 | 1 | 1 | 0 |
 | Kashmiri Culture, Religion & History | 12 | 12 (12) | 0 (0) | 0 | 0 | 1778 | 1756 | 12 | 12 | 0 |
 
 ## By discipline (thinnest first)
@@ -85,18 +85,36 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Geography / Geospatial Science | 6 | 0 (0) | 0 (0) | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | Literature / World Literature | 12 | 0 (0) | 0 (0) | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
 | Literature / Indian Literature | 12 | 0 (0) | 0 (0) | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
+| Food Science & Culinary Anthropology / Food Science | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Education, Knowledge & Intellectual History / Education Studies | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Rare Philosophy & Ethical Dilemmas / Ethics | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Hidden Histories of Science / History of Science | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Economics of Power & Global Systems / Global Political Economy | 20 | 0 (0) | 0 (0) | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
 | Geography / Human Geography | 9 | 1 (0) | 0 (0) | 1 | 8 | 871 | 871 | 1 | 1 | 0 |
 | Literature / Major Authors | 18 | 1 (0) | 0 (0) | 1 | 17 | 871 | 871 | 1 | 1 | 0 |
+| Law, Crime & Forensic Science / Forensic and Legal Studies | 25 | 1 (1) | 0 (0) | 0 | 24 | 1297 | 1297 | 1 | 1 | 0 |
+| Oceanography & Deep-Sea Mysteries / Oceanography | 25 | 1 (1) | 0 (0) | 0 | 24 | 1214 | 1214 | 1 | 1 | 0 |
+| Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | 25 | 1 (1) | 0 (0) | 0 | 24 | 1211 | 1211 | 1 | 1 | 0 |
+| Space Exploration & Astrobiology / Astrobiology | 25 | 1 (1) | 0 (0) | 0 | 24 | 1206 | 1206 | 1 | 1 | 0 |
+| Extraordinary Questions About Civilisation / Civilisation Studies | 20 | 1 (1) | 0 (0) | 0 | 19 | 1259 | 1259 | 1 | 1 | 0 |
+| The Strangest Scientific Questions / Foundations of Science | 20 | 1 (1) | 0 (0) | 0 | 19 | 1238 | 1238 | 1 | 1 | 0 |
 | History / Indian History | 16 | 2 (0) | 0 (0) | 2 | 14 | 1695 | 2127 | 2 | 2 | 0 |
 | Political Science / Indian Politics | 16 | 2 (2) | 0 (0) | 0 | 14 | 2960 | 3451 | 2 | 2 | 0 |
 | Political Science / International Relations | 13 | 2 (1) | 0 (0) | 1 | 11 | 1428 | 1983 | 2 | 2 | 0 |
 | Literature / Literary Movements | 15 | 2 (1) | 0 (0) | 1 | 13 | 1231 | 1601 | 2 | 2 | 0 |
 | Literature / Literary Analysis | 13 | 2 (1) | 0 (0) | 1 | 11 | 1651 | 2074 | 2 | 2 | 0 |
+| Linguistic Mysteries & Unusual Languages / Linguistics | 25 | 2 (2) | 0 (0) | 0 | 23 | 1229 | 1239 | 2 | 2 | 0 |
+| Media, Information & Digital Culture / Media Studies | 25 | 2 (2) | 0 (0) | 0 | 23 | 1238 | 1263 | 2 | 2 | 0 |
 | Philosophy / Philosophical Traditions | 25 | 2 (0) | 1 (1) | 2 | 22 | 415 | 479 | 3 | 1 | 0 |
 | History / Prehistory | 6 | 3 (3) | 0 (0) | 0 | 3 | 1232 | 1225 | 3 | 3 | 0 |
 | Political Science / Political Institutions | 10 | 3 (0) | 0 (0) | 3 | 7 | 881 | 900 | 3 | 3 | 0 |
-| Medicine / Public Health | 3 | 3 (2) | 0 (0) | 1 | 0 | 965 | 1207 | 3 | 3 | 0 |
+| Medicine / Public Health | 3 | 3 (2) | 0 (0) | 1 | 0 | 1104 | 1207 | 3 | 3 | 0 |
+| Architecture, Urbanism & Design / Architecture and Urbanism | 25 | 3 (3) | 0 (0) | 0 | 22 | 1235 | 1215 | 3 | 3 | 0 |
+| Psychology of Time, Memory & Identity / Psychology of Time and Self | 25 | 3 (3) | 0 (0) | 0 | 22 | 1237 | 1221 | 3 | 3 | 0 |
 | History / Modern History | 12 | 0 (0) | 4 (4) | 0 | 8 | 285 | 276 | 4 | 4 | 0 |
+| Strange Natural Phenomena / Natural Phenomena | 25 | 4 (4) | 0 (0) | 0 | 21 | 1243 | 1231 | 4 | 4 | 0 |
+| Rare Topics in Computer Science / Theoretical Computer Science | 25 | 4 (4) | 0 (0) | 0 | 21 | 1243 | 1261 | 4 | 4 | 0 |
+| Obscure & Fascinating Research Fields / Interdisciplinary Research | 25 | 4 (4) | 0 (0) | 0 | 21 | 1234 | 1248 | 4 | 4 | 0 |
 | Science / Earth & Environmental Science | 16 | 5 (0) | 0 (0) | 5 | 11 | 905 | 778 | 5 | 5 | 0 |
 | Literature / Literary Forms | 22 | 6 (1) | 0 (0) | 5 | 16 | 963 | 854 | 6 | 6 | 0 |
 | Mathematics / Applied Mathematics | 6 | 6 (6) | 0 (0) | 0 | 0 | 1243 | 1245 | 6 | 6 | 0 |
@@ -112,40 +130,22 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Law / Law | 10 | 10 (10) | 0 (0) | 0 | 0 | 2321 | 2277 | 10 | 10 | 0 |
 | Religion / Religion | 10 | 10 (10) | 0 (0) | 0 | 0 | 2094 | 2160 | 10 | 10 | 0 |
 | Sociology / Sociology | 10 | 10 (10) | 0 (0) | 0 | 0 | 1852 | 1841 | 10 | 10 | 0 |
-| Science / Biology | 43 | 11 (2) | 0 (0) | 9 | 32 | 896 | 739 | 11 | 3 | 0 |
 | Science / Space Science | 23 | 11 (5) | 1 (1) | 6 | 11 | 1494 | 1277 | 12 | 12 | 1 |
 | Science / Computer Science | 19 | 1 (0) | 11 (8) | 4 | 7 | 446 | 389 | 12 | 9 | 0 |
 | Political Science / Political Theory | 19 | 12 (9) | 0 (0) | 3 | 7 | 1322 | 1234 | 12 | 12 | 0 |
 | Kashmiri Culture, Religion & History / Kashmir Studies | 12 | 12 (12) | 0 (0) | 0 | 0 | 1778 | 1756 | 12 | 12 | 0 |
-| Economics of Power & Global Systems / Global Political Economy | 20 | 20 (20) | 0 (0) | 0 | 0 | 4573 | 4570 | 20 | 20 | 0 |
-| Extraordinary Questions About Civilisation / Civilisation Studies | 20 | 20 (20) | 0 (0) | 0 | 0 | 4600 | 4603 | 20 | 20 | 0 |
-| The Strangest Scientific Questions / Foundations of Science | 20 | 20 (20) | 0 (0) | 0 | 0 | 4600 | 4603 | 20 | 20 | 0 |
+| Ancient Engineering & Forgotten Technologies / Ancient Engineering | 25 | 13 (13) | 0 (0) | 0 | 12 | 1359 | 1204 | 13 | 13 | 0 |
 | Philosophy / Branches | 37 | 14 (0) | 10 (9) | 15 | 13 | 786 | 479 | 24 | 15 | 0 |
+| Cognitive Science & Perception / Cognitive Science | 25 | 24 (24) | 0 (0) | 0 | 1 | 1326 | 1324 | 24 | 24 | 0 |
 | Advanced Physics & Theoretical Science / Theoretical Physics | 25 | 25 (25) | 0 (0) | 0 | 0 | 1784 | 1750 | 25 | 25 | 0 |
-| Cognitive Science & Perception / Cognitive Science | 25 | 25 (25) | 0 (0) | 0 | 0 | 1354 | 1324 | 25 | 25 | 0 |
-| Ancient Engineering & Forgotten Technologies / Ancient Engineering | 25 | 25 (25) | 0 (0) | 0 | 0 | 1547 | 1202 | 25 | 25 | 0 |
-| Linguistic Mysteries & Unusual Languages / Linguistics | 25 | 25 (25) | 0 (0) | 0 | 0 | 2738 | 2090 | 25 | 25 | 0 |
-| Law, Crime & Forensic Science / Forensic and Legal Studies | 25 | 25 (25) | 0 (0) | 0 | 0 | 4574 | 4581 | 25 | 25 | 0 |
-| Oceanography & Deep-Sea Mysteries / Oceanography | 25 | 25 (25) | 0 (0) | 0 | 0 | 4572 | 4570 | 25 | 25 | 0 |
-| Architecture, Urbanism & Design / Architecture and Urbanism | 25 | 25 (25) | 0 (0) | 0 | 0 | 4575 | 4581 | 25 | 25 | 0 |
-| Food Science & Culinary Anthropology / Food Science | 25 | 25 (25) | 0 (0) | 0 | 0 | 4574 | 4570 | 25 | 25 | 0 |
-| Education, Knowledge & Intellectual History / Education Studies | 25 | 25 (25) | 0 (0) | 0 | 0 | 4579 | 4581 | 25 | 25 | 0 |
-| Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | 25 | 25 (25) | 0 (0) | 0 | 0 | 4581 | 4581 | 25 | 25 | 0 |
-| Media, Information & Digital Culture / Media Studies | 25 | 25 (25) | 0 (0) | 0 | 0 | 4569 | 4570 | 25 | 25 | 0 |
-| Space Exploration & Astrobiology / Astrobiology | 25 | 25 (25) | 0 (0) | 0 | 0 | 4570 | 4570 | 25 | 25 | 0 |
-| Rare Philosophy & Ethical Dilemmas / Ethics | 25 | 25 (25) | 0 (0) | 0 | 0 | 4575 | 4581 | 25 | 25 | 0 |
-| Hidden Histories of Science / History of Science | 25 | 25 (25) | 0 (0) | 0 | 0 | 4584 | 4581 | 25 | 25 | 0 |
-| Strange Natural Phenomena / Natural Phenomena | 25 | 25 (25) | 0 (0) | 0 | 0 | 4567 | 4570 | 25 | 25 | 0 |
-| Rare Topics in Computer Science / Theoretical Computer Science | 25 | 25 (25) | 0 (0) | 0 | 0 | 4554 | 4548 | 25 | 25 | 0 |
-| Psychology of Time, Memory & Identity / Psychology of Time and Self | 25 | 25 (25) | 0 (0) | 0 | 0 | 4566 | 4570 | 25 | 25 | 0 |
-| Obscure & Fascinating Research Fields / Interdisciplinary Research | 25 | 25 (25) | 0 (0) | 0 | 0 | 4602 | 4603 | 25 | 25 | 0 |
-| Science / Chemistry | 32 | 32 (15) | 0 (0) | 17 | 0 | 1198 | 1006 | 32 | 25 | 0 |
+| Science / Chemistry | 32 | 32 (15) | 0 (0) | 17 | 0 | 1224 | 1085 | 32 | 25 | 0 |
 | Weird Biology & Unusual Life Forms / Unusual Biology | 37 | 37 (37) | 0 (0) | 0 | 0 | 2132 | 1766 | 37 | 37 | 0 |
-| Science / Physics | 55 | 50 (7) | 3 (3) | 43 | 2 | 872 | 782 | 53 | 46 | 8 |
+| Science / Biology | 43 | 43 (34) | 0 (0) | 9 | 0 | 1209 | 1210 | 43 | 41 | 0 |
+| Science / Physics | 55 | 50 (7) | 3 (3) | 43 | 2 | 876 | 782 | 53 | 46 | 8 |
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 856 rows.
+Every topic that opens a read, with its measured length. 468 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -174,56 +174,22 @@ Every topic that opens a read, with its measured length. 856 rows.
 | Advanced Physics & Theoretical Science / Theoretical Physics | The Unruh Effect | lesson | 1980 | 9 | 3 | 10 | 4 | done |
 | Advanced Physics & Theoretical Science / Theoretical Physics | The Wheeler-DeWitt Equation | lesson | 1750 | 8 | 3 | 8 | 5 | done |
 | Advanced Physics & Theoretical Science / Theoretical Physics | Vacuum Energy | lesson | 1587 | 7 | 3 | 15 | 2 | done |
-| Ancient Engineering & Forgotten Technologies / Ancient Engineering | Ancient Earthquake-Resistant Architecture | lesson | 1201 | 7 | 3 | 13 | 0 | done |
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | Ancient Greek Automata | lesson | 1564 | 9 | 3 | 8 | 2 | done |
-| Ancient Engineering & Forgotten Technologies / Ancient Engineering | Ancient Indian Shipbuilding | lesson | 1219 | 7 | 3 | 9 | 0 | done |
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | Ancient Water Clocks | lesson | 1200 | 7 | 3 | 8 | 1 | done |
-| Ancient Engineering & Forgotten Technologies / Ancient Engineering | Ancient Water Management Systems | lesson | 1204 | 7 | 3 | 8 | 0 | done |
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | Inca Stone Masonry | lesson | 1200 | 7 | 3 | 10 | 0 | done |
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | Roman Concrete and Its Durability | lesson | 1745 | 9 | 3 | 8 | 0 | done |
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | The Ancient Indian Iron Pillar | lesson | 1200 | 7 | 3 | 13 | 1 | done |
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | The Antikythera Gear System | lesson | 1351 | 8 | 3 | 8 | 0 | done |
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | The Archimedes Screw | lesson | 1365 | 8 | 3 | 8 | 0 | done |
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | The Baghdad Battery Debate | lesson | 1813 | 9 | 3 | 8 | 1 | done |
-| Ancient Engineering & Forgotten Technologies / Ancient Engineering | The Construction of Gobekli Tepe | lesson | 1202 | 7 | 3 | 9 | 1 | done |
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | The Damascus Steel Mystery | lesson | 1201 | 8 | 3 | 14 | 1 | done |
-| Ancient Engineering & Forgotten Technologies / Ancient Engineering | The Engineering of Himalayan Monasteries | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Ancient Engineering & Forgotten Technologies / Ancient Engineering | The Engineering of Persian Qanats | lesson | 1201 | 7 | 3 | 9 | 2 | done |
-| Ancient Engineering & Forgotten Technologies / Ancient Engineering | The History of Alchemy | lesson | 1204 | 6 | 3 | 8 | 0 | done |
-| Ancient Engineering & Forgotten Technologies / Ancient Engineering | The History of Ancient Surgical Instruments | lesson | 4592 | 9 | 2 | 24 | 0 | done |
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | The History of Lost Metallurgical Techniques | lesson | 1200 | 7 | 3 | 8 | 0 | done |
-| Ancient Engineering & Forgotten Technologies / Ancient Engineering | The History of Mechanical Clocks | lesson | 1200 | 7 | 3 | 9 | 1 | done |
-| Ancient Engineering & Forgotten Technologies / Ancient Engineering | The Invention of Zero in India | lesson | 1201 | 7 | 3 | 11 | 4 | done |
-| Ancient Engineering & Forgotten Technologies / Ancient Engineering | The Mathematics of Temple Architecture | lesson | 1225 | 7 | 3 | 8 | 1 | done |
-| Ancient Engineering & Forgotten Technologies / Ancient Engineering | The Origins of Paper | lesson | 1200 | 7 | 3 | 10 | 2 | done |
+| Ancient Engineering & Forgotten Technologies / Ancient Engineering | The Invention of Zero in India | lesson | 1421 | 9 | 3 | 10 | 4 | done |
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | The Roman Aqueduct Network | lesson | 1202 | 7 | 3 | 11 | 1 | done |
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | The Stepwells of India | lesson | 1204 | 7 | 3 | 9 | 2 | done |
-| Ancient Engineering & Forgotten Technologies / Ancient Engineering | The Technology of Medieval Islamic Astronomy | lesson | 1202 | 7 | 3 | 8 | 0 | done |
-| Architecture, Urbanism & Design / Architecture and Urbanism | Adaptive Reuse of Historic Buildings | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Architecture, Urbanism & Design / Architecture and Urbanism | Biomimetic Architecture | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Architecture, Urbanism & Design / Architecture and Urbanism | Brutalist Architecture | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Architecture, Urbanism & Design / Architecture and Urbanism | Hostile Architecture | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Architecture, Urbanism & Design / Architecture and Urbanism | Invisible Infrastructure of Cities | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Architecture, Urbanism & Design / Architecture and Urbanism | The 15-Minute City | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Architecture, Urbanism & Design / Architecture and Urbanism | The Architecture of Disaster-Resilient Cities | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Architecture, Urbanism & Design / Architecture and Urbanism | The Architecture of Memory | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Architecture, Urbanism & Design / Architecture and Urbanism | The Architecture of Prisons | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Architecture, Urbanism & Design / Architecture and Urbanism | The Architecture of Sacred Spaces | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Architecture, Urbanism & Design / Architecture and Urbanism | The Concept of Defensive Architecture | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Architecture, Urbanism & Design / Architecture and Urbanism | The Concept of Invisible Design | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Architecture, Urbanism & Design / Architecture and Urbanism | The Concept of Third Places | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Architecture, Urbanism & Design / Architecture and Urbanism | The Death and Life of Great American Cities | lesson | 4614 | 9 | 2 | 24 | 0 | done |
-| Architecture, Urbanism & Design / Architecture and Urbanism | The Ethics of Smart Cities | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Architecture, Urbanism & Design / Architecture and Urbanism | The Future of Floating Cities | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Architecture, Urbanism & Design / Architecture and Urbanism | The Future of Vertical Forests | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Architecture, Urbanism & Design / Architecture and Urbanism | The History of Kashmir's Wooden Architecture | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Architecture, Urbanism & Design / Architecture and Urbanism | The Mathematics of Urban Growth | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Architecture, Urbanism & Design / Architecture and Urbanism | The Philosophy of Public Spaces | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Architecture, Urbanism & Design / Architecture and Urbanism | The Psychology of Ceiling Heights | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Architecture, Urbanism & Design / Architecture and Urbanism | The Psychology of Urban Spaces | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Architecture, Urbanism & Design / Architecture and Urbanism | The Sociology of Housing | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Architecture, Urbanism & Design / Architecture and Urbanism | Underground Cities | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Architecture, Urbanism & Design / Architecture and Urbanism | Vernacular Architecture of the Himalayas | lesson | 4581 | 9 | 2 | 24 | 0 | done |
+| Architecture, Urbanism & Design / Architecture and Urbanism | Adaptive Reuse of Historic Buildings | lesson | 1212 | 7 | 4 | 9 | 1 | done |
+| Architecture, Urbanism & Design / Architecture and Urbanism | Biomimetic Architecture | lesson | 1215 | 7 | 4 | 9 | 2 | done |
+| Architecture, Urbanism & Design / Architecture and Urbanism | Brutalist Architecture | lesson | 1279 | 7 | 4 | 10 | 1 | done |
 | Cognitive Science & Perception / Cognitive Science | Blindsight | lesson | 1385 | 7 | 3 | 8 | 1 | done |
 | Cognitive Science & Perception / Cognitive Science | Change Blindness | lesson | 1384 | 7 | 3 | 8 | 3 | done |
 | Cognitive Science & Perception / Cognitive Science | Inattentional Blindness | lesson | 1426 | 7 | 3 | 12 | 1 | done |
@@ -244,7 +210,6 @@ Every topic that opens a read, with its measured length. 856 rows.
 | Cognitive Science & Perception / Cognitive Science | The McGurk Effect | lesson | 1436 | 7 | 3 | 12 | 1 | done |
 | Cognitive Science & Perception / Cognitive Science | The Memory Consolidation Process | lesson | 1219 | 10 | 3 | 15 | 1 | done |
 | Cognitive Science & Perception / Cognitive Science | The Peak-End Rule | lesson | 1218 | 9 | 3 | 8 | 1 | done |
-| Cognitive Science & Perception / Cognitive Science | The Phantom Vibration Phenomenon | lesson | 2035 | 6 | 3 | 14 | 0 | done |
 | Cognitive Science & Perception / Cognitive Science | The Positivity Effect | lesson | 1324 | 9 | 3 | 9 | 1 | done |
 | Cognitive Science & Perception / Cognitive Science | The Rubber Hand Illusion | lesson | 1540 | 7 | 3 | 10 | 0 | done |
 | Cognitive Science & Perception / Cognitive Science | The Stroop Effect | lesson | 1357 | 7 | 3 | 9 | 0 | done |
@@ -263,96 +228,7 @@ Every topic that opens a read, with its measured length. 856 rows.
 | Economics / Microeconomics | Supply and Demand | lesson | 1284 | 14 | 2 | 58 | 4 | done |
 | Economics / Microeconomics | Tariffs | lesson | 1266 | 15 | 2 | 64 | 0 | done |
 | Economics / Macroeconomics | Unemployment | lesson | 1245 | 13 | 2 | 54 | 2 | done |
-| Economics of Power & Global Systems / Global Political Economy | The Bretton Woods Agreement | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Economics of Power & Global Systems / Global Political Economy | The Cantillon Effect | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Economics of Power & Global Systems / Global Political Economy | The Dutch Disease | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Economics of Power & Global Systems / Global Political Economy | The Economics of Intellectual Property | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Economics of Power & Global Systems / Global Political Economy | The Economics of Rare Earth Elements | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Economics of Power & Global Systems / Global Political Economy | The Economics of Sanctions | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Economics of Power & Global Systems / Global Political Economy | The Financialisation of Everyday Life | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Economics of Power & Global Systems / Global Political Economy | The Global Semiconductor Race | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Economics of Power & Global Systems / Global Political Economy | The Global Supply Chain Problem | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Economics of Power & Global Systems / Global Political Economy | The History of Offshore Tax Havens | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Economics of Power & Global Systems / Global Political Economy | The Petrodollar System | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Economics of Power & Global Systems / Global Political Economy | The Political Economy of Energy | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Economics of Power & Global Systems / Global Political Economy | The Political Economy of Scarcity | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Economics of Power & Global Systems / Global Political Economy | The Prisoner's Dilemma in International Trade | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Economics of Power & Global Systems / Global Political Economy | The Resource Curse | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Economics of Power & Global Systems / Global Political Economy | The Shadow Banking System | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Economics of Power & Global Systems / Global Political Economy | The Sovereign Debt Trap | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Economics of Power & Global Systems / Global Political Economy | The Triffin Dilemma | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Economics of Power & Global Systems / Global Political Economy | The Washington Consensus | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Economics of Power & Global Systems / Global Political Economy | The Weaponisation of Trade | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Education, Knowledge & Intellectual History / Education Studies | The Concept of Epistemic Injustice | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Education, Knowledge & Intellectual History / Education Studies | The Dreyfus Model of Skill Acquisition | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Education, Knowledge & Intellectual History / Education Studies | The Future of Personalised Learning | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Education, Knowledge & Intellectual History / Education Studies | The Hidden Curriculum | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Education, Knowledge & Intellectual History / Education Studies | The History of Academic Censorship | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Education, Knowledge & Intellectual History / Education Studies | The History of Academic Publishing | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Education, Knowledge & Intellectual History / Education Studies | The History of Oral Knowledge Transmission | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Education, Knowledge & Intellectual History / Education Studies | The History of Scientific Paradigm Shifts | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Education, Knowledge & Intellectual History / Education Studies | The History of Universities | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Education, Knowledge & Intellectual History / Education Studies | The History of Women's Education | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Education, Knowledge & Intellectual History / Education Studies | The Matthew Effect in Education | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Education, Knowledge & Intellectual History / Education Studies | The Open Science Movement | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Education, Knowledge & Intellectual History / Education Studies | The Philosophy of Education | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Education, Knowledge & Intellectual History / Education Studies | The Philosophy of Ignorance | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Education, Knowledge & Intellectual History / Education Studies | The Philosophy of Scientific Progress | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Education, Knowledge & Intellectual History / Education Studies | The Politics of Language in Education | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Education, Knowledge & Intellectual History / Education Studies | The Politics of Textbook Writing | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Education, Knowledge & Intellectual History / Education Studies | The Problem of Knowledge Silos | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Education, Knowledge & Intellectual History / Education Studies | The Relationship Between Curiosity and Intelligence | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Education, Knowledge & Intellectual History / Education Studies | The Replication Crisis in Academia | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Education, Knowledge & Intellectual History / Education Studies | The Science of Deliberate Practice | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Education, Knowledge & Intellectual History / Education Studies | The Science of Expertise | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Education, Knowledge & Intellectual History / Education Studies | The Sociology of Intellectual Conformity | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Education, Knowledge & Intellectual History / Education Studies | The Sociology of Intellectual Elites | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Education, Knowledge & Intellectual History / Education Studies | The Socratic Method | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Extraordinary Questions About Civilisation / Civilisation Studies | Can a Nation Exist Without a Shared History? | lesson | 4614 | 9 | 2 | 24 | 0 | done |
-| Extraordinary Questions About Civilisation / Civilisation Studies | Can a Society Function Without Prisons? | lesson | 4592 | 9 | 2 | 24 | 1 | done |
-| Extraordinary Questions About Civilisation / Civilisation Studies | Can a Society Have Morality Without Religion? | lesson | 4603 | 9 | 2 | 24 | 0 | done |
-| Extraordinary Questions About Civilisation / Civilisation Studies | Can Knowledge Survive Without Institutions? | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Extraordinary Questions About Civilisation / Civilisation Studies | Can Technology Create a Post-Scarcity Society? | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Extraordinary Questions About Civilisation / Civilisation Studies | Could a Civilisation Exist Without Money? | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Extraordinary Questions About Civilisation / Civilisation Studies | Could Artificial Intelligence Become a New Social Class? | lesson | 4614 | 9 | 2 | 24 | 0 | done |
-| Extraordinary Questions About Civilisation / Civilisation Studies | Could Cities Exist Entirely Underground? | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Extraordinary Questions About Civilisation / Civilisation Studies | Could Humanity Abandon the Concept of Ownership? | lesson | 4603 | 9 | 2 | 24 | 0 | done |
-| Extraordinary Questions About Civilisation / Civilisation Studies | Could Humanity Function Without Formal Education? | lesson | 4592 | 9 | 2 | 24 | 1 | done |
-| Extraordinary Questions About Civilisation / Civilisation Studies | Could Humans Develop a Universal Language? | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Extraordinary Questions About Civilisation / Civilisation Studies | Could Humans Develop Without Written Language? | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Extraordinary Questions About Civilisation / Civilisation Studies | Could Humans Live Without a Concept of Time? | lesson | 4614 | 9 | 2 | 24 | 0 | done |
-| Extraordinary Questions About Civilisation / Civilisation Studies | How Would Humanity Rebuild After a Global Collapse? | lesson | 4614 | 9 | 2 | 24 | 0 | done |
-| Extraordinary Questions About Civilisation / Civilisation Studies | What Happens When a Language Dies? | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Extraordinary Questions About Civilisation / Civilisation Studies | What Makes a Civilisation Collapse? | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Extraordinary Questions About Civilisation / Civilisation Studies | What Would a Society Without Social Hierarchies Look Like? | lesson | 4625 | 9 | 2 | 24 | 0 | done |
-| Extraordinary Questions About Civilisation / Civilisation Studies | What Would a World Without Advertising Look Like? | lesson | 4614 | 9 | 2 | 24 | 0 | done |
-| Extraordinary Questions About Civilisation / Civilisation Studies | What Would a World Without Borders Look Like? | lesson | 4614 | 9 | 2 | 24 | 0 | done |
-| Extraordinary Questions About Civilisation / Civilisation Studies | What Would Happen if the Internet Disappeared? | lesson | 4603 | 9 | 2 | 24 | 0 | done |
-| Food Science & Culinary Anthropology / Food Science | Molecular Gastronomy | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Food Science & Culinary Anthropology / Food Science | The Anthropology of Bread | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Food Science & Culinary Anthropology / Food Science | The Anthropology of Feasting | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Food Science & Culinary Anthropology / Food Science | The Anthropology of Food Taboos | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Food Science & Culinary Anthropology / Food Science | The Chemistry of Aromas | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Food Science & Culinary Anthropology / Food Science | The Chemistry of Taste | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Food Science & Culinary Anthropology / Food Science | The Cultural History of Fasting | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Food Science & Culinary Anthropology / Food Science | The Evolution of Cooking | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Food Science & Culinary Anthropology / Food Science | The Evolution of Culinary Traditions | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Food Science & Culinary Anthropology / Food Science | The Evolution of Human Diets | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Food Science & Culinary Anthropology / Food Science | The Fifth Taste: Umami | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Food Science & Culinary Anthropology / Food Science | The Future of Cultivated Meat | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Food Science & Culinary Anthropology / Food Science | The History of Food Preservation | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Food Science & Culinary Anthropology / Food Science | The History of Kashmiri Cuisine | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Food Science & Culinary Anthropology / Food Science | The History of Salt | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Food Science & Culinary Anthropology / Food Science | The History of Spices | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Food Science & Culinary Anthropology / Food Science | The History of Tea Culture | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Food Science & Culinary Anthropology / Food Science | The Maillard Reaction | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Food Science & Culinary Anthropology / Food Science | The Microbiology of Sourdough | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Food Science & Culinary Anthropology / Food Science | The Microbiome of Fermented Foods | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Food Science & Culinary Anthropology / Food Science | The Origins of Chocolate | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Food Science & Culinary Anthropology / Food Science | The Science of Capsaicin | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Food Science & Culinary Anthropology / Food Science | The Science of Fermentation | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Food Science & Culinary Anthropology / Food Science | The Science of Food Cravings | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Food Science & Culinary Anthropology / Food Science | The Science of Food Texture | lesson | 4581 | 9 | 2 | 24 | 0 | done |
+| Extraordinary Questions About Civilisation / Civilisation Studies | Could a Civilisation Exist Without Money? | lesson | 1259 | 7 | 4 | 11 | 2 | done |
 | Geography / Physical Geography | Caves | lesson | 1230 | 8 | 3 | 4 | 1 | thin |
 | Geography / Physical Geography | Glaciers | lesson | 848 | 10 | 3 | 9 | 0 | thin |
 | Geography / Physical Geography | Monsoons | lesson | 842 | 10 | 3 | 7 | 0 | thin |
@@ -361,31 +237,6 @@ Every topic that opens a read, with its measured length. 856 rows.
 | Geography / Physical Geography | Rivers | lesson | 850 | 10 | 3 | 9 | 0 | thin |
 | Geography / Physical Geography | Tides | lesson | 862 | 10 | 3 | 8 | 0 | thin |
 | Geography / Human Geography | Urban Geography | lesson | 871 | 10 | 3 | 12 | 0 | thin |
-| Hidden Histories of Science / History of Science | The Cold War's Secret Scientific Projects | lesson | 4592 | 9 | 2 | 24 | 1 | done |
-| Hidden Histories of Science / History of Science | The Discovery of Cosmic Microwave Background Radiation | lesson | 4603 | 9 | 2 | 24 | 0 | done |
-| Hidden Histories of Science / History of Science | The Discovery of Plate Tectonics | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Hidden Histories of Science / History of Science | The Forgotten History of Indian Mathematics | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Hidden Histories of Science / History of Science | The Forgotten Origins of Computing | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Hidden Histories of Science / History of Science | The Forgotten Women of Mathematics | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Hidden Histories of Science / History of Science | The History of Al-Khwarizmi's Algebra | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Hidden Histories of Science / History of Science | The History of Early Cybernetics | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Hidden Histories of Science / History of Science | The History of Eugenics | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Hidden Histories of Science / History of Science | The History of Human Radiation Experiments | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Hidden Histories of Science / History of Science | The History of Intelligence Testing | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Hidden Histories of Science / History of Science | The History of Islamic Optics | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Hidden Histories of Science / History of Science | The History of Lysenkoism | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Hidden Histories of Science / History of Science | The History of Scientific Racism | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Hidden Histories of Science / History of Science | The History of Scientific Whistleblowers | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Hidden Histories of Science / History of Science | The History of the Ether Theory | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Hidden Histories of Science / History of Science | The History of the Germ Theory | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Hidden Histories of Science / History of Science | The History of the Human Genome Project | lesson | 4603 | 9 | 2 | 24 | 0 | done |
-| Hidden Histories of Science / History of Science | The History of the Kerala School of Mathematics | lesson | 4614 | 9 | 2 | 24 | 0 | done |
-| Hidden Histories of Science / History of Science | The Origins of Modern Psychiatry | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Hidden Histories of Science / History of Science | The Race to Discover DNA's Structure | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Hidden Histories of Science / History of Science | The Radium Girls | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Hidden Histories of Science / History of Science | The Scientific Legacy of Aryabhata | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Hidden Histories of Science / History of Science | The Soviet Science Tradition | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Hidden Histories of Science / History of Science | The Tuskegee Syphilis Study | lesson | 4570 | 9 | 2 | 24 | 0 | done |
 | History / Early Modern History | Age of Exploration | deep-read | 302 | 4 | 1 | 1 | 1 | done |
 | History / Ancient History | Ancient China | lesson | 1894 | 14 | 5 | 4 | 2 | thin |
 | History / Ancient History | Ancient Egypt | deep-read | 341 | 4 | 1 | 1 | 1 | done |
@@ -411,31 +262,7 @@ Every topic that opens a read, with its measured length. 856 rows.
 | History / Prehistory | Stone Age | lesson | 1203 | 13 | 2 | 54 | 1 | done |
 | History / Early Modern History | The Renaissance | lesson | 1301 | 12 | 5 | 6 | 2 | thin |
 | History / Modern History | World War I | deep-read | 276 | 4 | 1 | 1 | 0 | done |
-| Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | Archaic Human Interbreeding | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | The Aquatic Ape Hypothesis | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | The Denisovan Contribution to Modern Humans | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | The Evolution of Human Adolescence | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | The Evolution of Human Aesthetic Preferences | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | The Evolution of Human Altruism | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | The Evolution of Human Bipedalism | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | The Evolution of Human Childhood | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | The Evolution of Human Curiosity | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | The Evolution of Human Food Sharing | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | The Evolution of Human Laughter | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | The Evolution of Human Morality | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | The Evolution of Human Skin Pigmentation | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | The Evolution of Human Social Hierarchies | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | The Evolution of Human Storytelling | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | The Evolution of Pair Bonding | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | The Evolutionary Origins of Religion | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | The Multiregional Evolution Hypothesis | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | The Origins of Childhood Play | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | The Origins of Human Cooperation | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | The Origins of Human Language | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | The Origins of Human Warfare | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | The Origins of Menopause | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | The Origins of Music in Human Evolution | lesson | 4603 | 9 | 2 | 24 | 0 | done |
-| Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | The Out-of-Africa Theory | lesson | 4559 | 9 | 2 | 24 | 0 | done |
+| Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | Archaic Human Interbreeding | lesson | 1211 | 7 | 4 | 12 | 2 | done |
 | Kashmiri Culture, Religion & History / Kashmir Studies | Amarnath and the Pilgrimage Traditions of Kashmir | lesson | 1882 | 8 | 3 | 10 | 0 | done |
 | Kashmiri Culture, Religion & History / Kashmir Studies | Kashmiri Cuisine and the Wazwan | lesson | 1756 | 8 | 3 | 8 | 0 | done |
 | Kashmiri Culture, Religion & History / Kashmir Studies | Kashmiri Folk Music and the Chakri Tradition | lesson | 1661 | 8 | 3 | 8 | 0 | done |
@@ -458,56 +285,9 @@ Every topic that opens a read, with its measured length. 856 rows.
 | Law / Law | The corporation as a person | lesson | 1922 | 11 | 5 | 8 | 1 | done |
 | Law / Law | The Rule of Law | lesson | 1637 | 14 | 4 | 25 | 6 | done |
 | Law / Law | Torture and necessity | lesson | 2277 | 12 | 5 | 8 | 2 | done |
-| Law, Crime & Forensic Science / Forensic and Legal Studies | Forensic Anthropology | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Law, Crime & Forensic Science / Forensic and Legal Studies | Forensic Entomology | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Law, Crime & Forensic Science / Forensic and Legal Studies | Forensic Linguistics | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Law, Crime & Forensic Science / Forensic and Legal Studies | The Concept of Corporate Personhood | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Law, Crime & Forensic Science / Forensic and Legal Studies | The Concept of Universal Jurisdiction | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Law, Crime & Forensic Science / Forensic and Legal Studies | The CSI Effect | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Law, Crime & Forensic Science / Forensic and Legal Studies | The Ethics of Criminal Profiling | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Law, Crime & Forensic Science / Forensic and Legal Studies | The Ethics of Facial Recognition | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Law, Crime & Forensic Science / Forensic and Legal Studies | The Ethics of Genetic Forensics | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Law, Crime & Forensic Science / Forensic and Legal Studies | The Ethics of Predictive Policing | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Law, Crime & Forensic Science / Forensic and Legal Studies | The History of False Confessions | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Law, Crime & Forensic Science / Forensic and Legal Studies | The History of Jury Systems | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Law, Crime & Forensic Science / Forensic and Legal Studies | The History of Legal Personhood | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Law, Crime & Forensic Science / Forensic and Legal Studies | The History of Secret Trials | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Law, Crime & Forensic Science / Forensic and Legal Studies | The Innocence Project | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Law, Crime & Forensic Science / Forensic and Legal Studies | The International Criminal Court | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Law, Crime & Forensic Science / Forensic and Legal Studies | The Mystery of Unidentified Human Remains | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Law, Crime & Forensic Science / Forensic and Legal Studies | The Nuremberg Defence | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Law, Crime & Forensic Science / Forensic and Legal Studies | The Philosophy of Legal Responsibility | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Law, Crime & Forensic Science / Forensic and Legal Studies | The Problem of Digital Evidence | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Law, Crime & Forensic Science / Forensic and Legal Studies | The Psychology of Interrogation | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Law, Crime & Forensic Science / Forensic and Legal Studies | The Reliability of Eyewitness Identification | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Law, Crime & Forensic Science / Forensic and Legal Studies | The Reliability of Polygraph Tests | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Law, Crime & Forensic Science / Forensic and Legal Studies | The Right to Remain Silent | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Law, Crime & Forensic Science / Forensic and Legal Studies | The Science of Lie Detection | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Linguistic Mysteries & Unusual Languages / Linguistics | The Decipherment of Linear B | lesson | 2090 | 6 | 3 | 10 | 0 | done |
-| Linguistic Mysteries & Unusual Languages / Linguistics | The Etruscan Language Mystery | lesson | 1829 | 6 | 3 | 10 | 0 | done |
-| Linguistic Mysteries & Unusual Languages / Linguistics | The Evolution of Human Writing | lesson | 2037 | 6 | 3 | 10 | 0 | done |
-| Linguistic Mysteries & Unusual Languages / Linguistics | The Evolution of Sign Languages | lesson | 2090 | 6 | 3 | 10 | 0 | done |
-| Linguistic Mysteries & Unusual Languages / Linguistics | The Grammar of Ancient Sanskrit | lesson | 2056 | 6 | 3 | 9 | 0 | done |
-| Linguistic Mysteries & Unusual Languages / Linguistics | The History of Cuneiform | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Linguistic Mysteries & Unusual Languages / Linguistics | The Language of Animal Communication | lesson | 2061 | 6 | 3 | 9 | 0 | done |
-| Linguistic Mysteries & Unusual Languages / Linguistics | The Language of Political Euphemisms | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Linguistic Mysteries & Unusual Languages / Linguistics | The Language of the Sentinelese | lesson | 1209 | 6 | 3 | 8 | 0 | done |
-| Linguistic Mysteries & Unusual Languages / Linguistics | The Linear A Script | lesson | 2096 | 6 | 3 | 11 | 0 | done |
-| Linguistic Mysteries & Unusual Languages / Linguistics | The Linguistic Relativity of Colour | lesson | 2044 | 6 | 3 | 11 | 0 | done |
-| Linguistic Mysteries & Unusual Languages / Linguistics | The Linguistic Structure of Klingon | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Linguistic Mysteries & Unusual Languages / Linguistics | The Linguistics of Endangered Himalayan Languages | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Linguistic Mysteries & Unusual Languages / Linguistics | The Linguistics of Internet Slang | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Linguistic Mysteries & Unusual Languages / Linguistics | The Nicaraguan Sign Language Emergence | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Linguistic Mysteries & Unusual Languages / Linguistics | The Origins of Pidgin and Creole Languages | lesson | 2104 | 6 | 3 | 9 | 0 | done |
-| Linguistic Mysteries & Unusual Languages / Linguistics | The Origins of Proto-Indo-European | lesson | 1498 | 6 | 3 | 8 | 0 | done |
-| Linguistic Mysteries & Unusual Languages / Linguistics | The Origins of the Brahmi Script | lesson | 2060 | 6 | 3 | 9 | 0 | done |
-| Linguistic Mysteries & Unusual Languages / Linguistics | The Phaistos Disc | lesson | 2104 | 6 | 3 | 11 | 0 | done |
-| Linguistic Mysteries & Unusual Languages / Linguistics | The Piraha Language Debate | lesson | 1247 | 7 | 3 | 9 | 0 | done |
-| Linguistic Mysteries & Unusual Languages / Linguistics | The Rongorongo Script | lesson | 2066 | 6 | 3 | 11 | 0 | done |
-| Linguistic Mysteries & Unusual Languages / Linguistics | The Sapir-Whorf Debate Revisited | lesson | 2043 | 6 | 3 | 9 | 0 | done |
-| Linguistic Mysteries & Unusual Languages / Linguistics | The Science of Code-Switching | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Linguistic Mysteries & Unusual Languages / Linguistics | The Ugaritic Alphabet | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Linguistic Mysteries & Unusual Languages / Linguistics | Whistled Languages | lesson | 1201 | 7 | 3 | 8 | 0 | done |
+| Law, Crime & Forensic Science / Forensic and Legal Studies | Forensic Entomology | lesson | 1297 | 8 | 3 | 9 | 0 | done |
+| Linguistic Mysteries & Unusual Languages / Linguistics | The Piraha Language Debate | lesson | 1218 | 8 | 4 | 8 | 0 | done |
+| Linguistic Mysteries & Unusual Languages / Linguistics | Whistled Languages | lesson | 1239 | 8 | 3 | 9 | 0 | done |
 | Literature / Literary Analysis | Allegory | lesson | 2074 | 10 | 4 | 14 | 0 | done |
 | Literature / Literary Forms | Epic | lesson | 1590 | 8 | 4 | 8 | 0 | done |
 | Literature / Literary Forms | Ghazal | lesson | 806 | 10 | 3 | 6 | 0 | thin |
@@ -534,90 +314,22 @@ Every topic that opens a read, with its measured length. 856 rows.
 | Mathematics / Applied Mathematics | Statistics | lesson | 1309 | 14 | 2 | 39 | 2 | done |
 | Mathematics / Pure Mathematics | Symmetry | lesson | 1236 | 13 | 2 | 32 | 3 | done |
 | Mathematics / Pure Mathematics | Topology | lesson | 1632 | 8 | 4 | 8 | 1 | done |
-| Media, Information & Digital Culture / Media Studies | Algorithmic Radicalisation | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Media, Information & Digital Culture / Media Studies | Context Collapse on Social Media | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Media, Information & Digital Culture / Media Studies | Deepfake Politics | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Media, Information & Digital Culture / Media Studies | Digital Minimalism | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Media, Information & Digital Culture / Media Studies | Memetics | lesson | 4537 | 9 | 2 | 24 | 0 | done |
-| Media, Information & Digital Culture / Media Studies | Online Disinhibition Effect | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Media, Information & Digital Culture / Media Studies | Parasocial Relationships | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Media, Information & Digital Culture / Media Studies | The Attention Economy | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Media, Information & Digital Culture / Media Studies | The Cultural Impact of Memes | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Media, Information & Digital Culture / Media Studies | The Culture of Virality | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Media, Information & Digital Culture / Media Studies | The Dead Internet Theory | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Media, Information & Digital Culture / Media Studies | The Digital Divide | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Media, Information & Digital Culture / Media Studies | The Echo Chamber Effect | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Media, Information & Digital Culture / Media Studies | The Economics of Influencer Marketing | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Media, Information & Digital Culture / Media Studies | The Ethics of Content Moderation | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Media, Information & Digital Culture / Media Studies | The Ethics of Digital Archiving | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Media, Information & Digital Culture / Media Studies | The Filter Bubble | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Media, Information & Digital Culture / Media Studies | The History of Anonymous Online Communities | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Media, Information & Digital Culture / Media Studies | The History of Internet Censorship | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Media, Information & Digital Culture / Media Studies | The History of Internet Subcultures | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Media, Information & Digital Culture / Media Studies | The Political Economy of News | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Media, Information & Digital Culture / Media Studies | The Preservation of Internet History | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Media, Information & Digital Culture / Media Studies | The Psychology of Doomscrolling | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Media, Information & Digital Culture / Media Studies | The Psychology of Online Outrage | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Media, Information & Digital Culture / Media Studies | The Sociology of Internet Fame | lesson | 4581 | 9 | 2 | 24 | 0 | done |
+| Media, Information & Digital Culture / Media Studies | Algorithmic Radicalisation | lesson | 1213 | 7 | 4 | 9 | 2 | done |
+| Media, Information & Digital Culture / Media Studies | Context Collapse | lesson | 1263 | 7 | 4 | 8 | 0 | done |
 | Medicine / Medical Sciences | Antibiotics | lesson | 1398 | 9 | 3 | 4 | 2 | thin |
 | Medicine / Medical Sciences | Cancer | lesson | 1284 | 9 | 3 | 14 | 0 | done |
 | Medicine / Public Health | Clinical Trials | lesson | 1229 | 7 | 3 | 14 | 1 | done |
-| Medicine / Public Health | Epidemiology | lesson | 458 | 6 | 2 | 1 | 0 | thin |
+| Medicine / Public Health | Epidemiology | lesson | 875 | 7 | 4 | 1 | 0 | thin |
 | Medicine / Medical Sciences | Immunity | lesson | 1258 | 9 | 2 | 13 | 1 | done |
 | Medicine / Medical Sciences | Pandemics | lesson | 1301 | 9 | 3 | 14 | 0 | done |
 | Medicine / Public Health | Screening | lesson | 1207 | 7 | 2 | 8 | 1 | done |
 | Medicine / Medical Sciences | The Heart | lesson | 1254 | 9 | 3 | 15 | 0 | done |
 | Medicine / Medical Sciences | Vaccines | lesson | 1283 | 8 | 3 | 13 | 0 | done |
-| Obscure & Fascinating Research Fields / Interdisciplinary Research | Astrobiology - The Study of Life Beyond Earth | lesson | 4614 | 9 | 2 | 24 | 0 | done |
-| Obscure & Fascinating Research Fields / Interdisciplinary Research | Biosemiotics - Signs and Communication in Living Systems | lesson | 4614 | 9 | 2 | 24 | 0 | done |
-| Obscure & Fascinating Research Fields / Interdisciplinary Research | Chronobiology - The Study of Biological Time | lesson | 4603 | 9 | 2 | 24 | 0 | done |
-| Obscure & Fascinating Research Fields / Interdisciplinary Research | Computational Social Science - Studying Society Through Data | lesson | 4614 | 9 | 2 | 24 | 0 | done |
-| Obscure & Fascinating Research Fields / Interdisciplinary Research | Cryptozoology - The Study of Reported Unknown Animals | lesson | 4614 | 9 | 2 | 24 | 0 | done |
-| Obscure & Fascinating Research Fields / Interdisciplinary Research | Deep Time Studies - Understanding Geological Time | lesson | 4603 | 9 | 2 | 24 | 0 | done |
-| Obscure & Fascinating Research Fields / Interdisciplinary Research | Ethnomathematics - Mathematics Across Cultures | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Obscure & Fascinating Research Fields / Interdisciplinary Research | Ethnomusicology - Music Across Cultures | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Obscure & Fascinating Research Fields / Interdisciplinary Research | Forensic Archaeology - Archaeology in Legal Investigations | lesson | 4603 | 9 | 2 | 24 | 0 | done |
-| Obscure & Fascinating Research Fields / Interdisciplinary Research | Futurology - The Study of Possible Futures | lesson | 4603 | 9 | 2 | 24 | 0 | done |
-| Obscure & Fascinating Research Fields / Interdisciplinary Research | Geomythology - Geological Events in Ancient Myths | lesson | 4603 | 9 | 2 | 24 | 0 | done |
-| Obscure & Fascinating Research Fields / Interdisciplinary Research | Limnology - The Study of Inland Waters | lesson | 4603 | 9 | 2 | 24 | 0 | done |
-| Obscure & Fascinating Research Fields / Interdisciplinary Research | Memetics - The Study of Cultural Replication | lesson | 4603 | 9 | 2 | 24 | 0 | done |
-| Obscure & Fascinating Research Fields / Interdisciplinary Research | Myrmecology - The Study of Ants | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Obscure & Fascinating Research Fields / Interdisciplinary Research | Neuroaesthetics - The Neuroscience of Art and Beauty | lesson | 4614 | 9 | 2 | 24 | 0 | done |
-| Obscure & Fascinating Research Fields / Interdisciplinary Research | Nocturnal Ecology - Ecosystems After Dark | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Obscure & Fascinating Research Fields / Interdisciplinary Research | Oneirology - The Study of Dreams | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Obscure & Fascinating Research Fields / Interdisciplinary Research | Paleogenetics - Ancient DNA Research | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Obscure & Fascinating Research Fields / Interdisciplinary Research | Palynology - The Study of Pollen and Spores | lesson | 4614 | 9 | 2 | 24 | 0 | done |
-| Obscure & Fascinating Research Fields / Interdisciplinary Research | Phonosemantics - Sound Symbolism in Language | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Obscure & Fascinating Research Fields / Interdisciplinary Research | Phylogeography - The Geography of Evolution | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Obscure & Fascinating Research Fields / Interdisciplinary Research | Psychogeography - The Psychological Experience of Places | lesson | 4603 | 9 | 2 | 24 | 0 | done |
-| Obscure & Fascinating Research Fields / Interdisciplinary Research | Sociolinguistic Anthropology - Language and Society | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Obscure & Fascinating Research Fields / Interdisciplinary Research | Taphonomy - The Study of What Happens to Organisms After Death | lesson | 4647 | 9 | 2 | 24 | 0 | done |
-| Obscure & Fascinating Research Fields / Interdisciplinary Research | Thanatology - The Study of Death | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Oceanography & Deep-Sea Mysteries / Oceanography | Brinicles - Underwater Ice Fingers | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Oceanography & Deep-Sea Mysteries / Oceanography | Deep-Sea Gigantism | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Oceanography & Deep-Sea Mysteries / Oceanography | Hydrothermal Vent Ecosystems | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Oceanography & Deep-Sea Mysteries / Oceanography | Methane Seeps | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Oceanography & Deep-Sea Mysteries / Oceanography | Ocean Memory and Climate | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Oceanography & Deep-Sea Mysteries / Oceanography | Oceanic Anoxic Events | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Oceanography & Deep-Sea Mysteries / Oceanography | Submarine Canyons | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Oceanography & Deep-Sea Mysteries / Oceanography | The Antarctic Under-Ice Lakes | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Oceanography & Deep-Sea Mysteries / Oceanography | The Biology of Giant Squids | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Oceanography & Deep-Sea Mysteries / Oceanography | The Deep Biosphere Beneath the Seafloor | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Oceanography & Deep-Sea Mysteries / Oceanography | The Deep Scattering Layer | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Oceanography & Deep-Sea Mysteries / Oceanography | The Ecology of Cold Seeps | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Oceanography & Deep-Sea Mysteries / Oceanography | The Ecology of Seamounts | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Oceanography & Deep-Sea Mysteries / Oceanography | The Formation of Rogue Waves | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Oceanography & Deep-Sea Mysteries / Oceanography | The Global Conveyor Belt | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Oceanography & Deep-Sea Mysteries / Oceanography | The Lost Continent of Zealandia | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Oceanography & Deep-Sea Mysteries / Oceanography | The Mariana Trench Ecosystem | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Oceanography & Deep-Sea Mysteries / Oceanography | The Mystery of Ocean Quakes | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Oceanography & Deep-Sea Mysteries / Oceanography | The Ocean Twilight Zone | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Oceanography & Deep-Sea Mysteries / Oceanography | The Ocean's Hidden Carbon Cycle | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Oceanography & Deep-Sea Mysteries / Oceanography | The Ocean's Midnight Zone | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Oceanography & Deep-Sea Mysteries / Oceanography | The Possibility of Subsurface Ocean Life on Europa | lesson | 4614 | 9 | 2 | 24 | 0 | done |
-| Oceanography & Deep-Sea Mysteries / Oceanography | The Soundscape of the Deep Ocean | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Oceanography & Deep-Sea Mysteries / Oceanography | Underwater Archaeological Cities | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Oceanography & Deep-Sea Mysteries / Oceanography | Underwater Brine Pools | lesson | 4559 | 9 | 2 | 24 | 0 | done |
+| Obscure & Fascinating Research Fields / Interdisciplinary Research | Astrobiology: The Study of Life Beyond Earth | lesson | 1215 | 7 | 4 | 12 | 2 | done |
+| Obscure & Fascinating Research Fields / Interdisciplinary Research | Biosemiotics: Signs and Communication in Living Systems | lesson | 1214 | 7 | 4 | 10 | 1 | done |
+| Obscure & Fascinating Research Fields / Interdisciplinary Research | Chronobiology — The Study of Biological Time | lesson | 1257 | 7 | 4 | 8 | 2 | done |
+| Obscure & Fascinating Research Fields / Interdisciplinary Research | Computational Social Science | lesson | 1248 | 7 | 4 | 13 | 3 | done |
+| Oceanography & Deep-Sea Mysteries / Oceanography | Brinicles: Underwater Ice Fingers | lesson | 1214 | 7 | 4 | 8 | 1 | done |
 | Philosophy / Branches | Aesthetics | lesson | 2557 | 15 | 6 | 6 | 1 | thin |
 | Philosophy / Branches | Aesthetics | lesson | 2557 | 15 | 6 | 6 | 1 | thin |
 | Philosophy / Branches | Aesthetics | lesson | 2557 | 15 | 6 | 6 | 1 | thin |
@@ -678,81 +390,13 @@ Every topic that opens a read, with its measured length. 856 rows.
 | Psychology / Cognitive Psychology | Sleep | lesson | 1284 | 12 | 2 | 40 | 2 | done |
 | Psychology / Cognitive Psychology | The Brain | lesson | 1258 | 11 | 2 | 45 | 2 | done |
 | Psychology / Social Psychology | Therapy | lesson | 1266 | 13 | 2 | 57 | 0 | done |
-| Psychology of Time, Memory & Identity / Psychology of Time and Self | Autobiographical Memory | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Psychology of Time, Memory & Identity / Psychology of Time and Self | Childhood Amnesia | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Psychology of Time, Memory & Identity / Psychology of Time and Self | Chronesthesia | lesson | 4537 | 9 | 2 | 24 | 0 | done |
-| Psychology of Time, Memory & Identity / Psychology of Time and Self | Memory Reconsolidation | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Psychology of Time, Memory & Identity / Psychology of Time and Self | Mental Time Travel | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Psychology of Time, Memory & Identity / Psychology of Time and Self | Temporal Discounting | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Psychology of Time, Memory & Identity / Psychology of Time and Self | The Construction of Autobiographical Narratives | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Psychology of Time, Memory & Identity / Psychology of Time and Self | The End-of-History Illusion | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Psychology of Time, Memory & Identity / Psychology of Time and Self | The Experience of Time During Trauma | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Psychology of Time, Memory & Identity / Psychology of Time and Self | The Extended Mind Thesis | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Psychology of Time, Memory & Identity / Psychology of Time and Self | The Flashbulb Memory Debate | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Psychology of Time, Memory & Identity / Psychology of Time and Self | The Future-Self Continuity Problem | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Psychology of Time, Memory & Identity / Psychology of Time and Self | The Illusion of a Continuous Self | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Psychology of Time, Memory & Identity / Psychology of Time and Self | The Memory Palace Technique | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Psychology of Time, Memory & Identity / Psychology of Time and Self | The Minimal Self | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Psychology of Time, Memory & Identity / Psychology of Time and Self | The Narrative Self | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Psychology of Time, Memory & Identity / Psychology of Time and Self | The Neuroscience of Nostalgia | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Psychology of Time, Memory & Identity / Psychology of Time and Self | The Philosophy of Personal Continuity | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Psychology of Time, Memory & Identity / Psychology of Time and Self | The Planning Fallacy | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Psychology of Time, Memory & Identity / Psychology of Time and Self | The Psychology of Anticipation | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Psychology of Time, Memory & Identity / Psychology of Time and Self | The Psychology of Regret | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Psychology of Time, Memory & Identity / Psychology of Time and Self | The Psychology of Waiting | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Psychology of Time, Memory & Identity / Psychology of Time and Self | The Relationship Between Memory and Identity | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Psychology of Time, Memory & Identity / Psychology of Time and Self | The Reminiscence Bump | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Psychology of Time, Memory & Identity / Psychology of Time and Self | The Science of Mental Imagery | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Rare Philosophy & Ethical Dilemmas / Ethics | The Doctrine of Double Effect | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Rare Philosophy & Ethical Dilemmas / Ethics | The Ethics of Creating Conscious Beings | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Rare Philosophy & Ethical Dilemmas / Ethics | The Ethics of Future Generations | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Rare Philosophy & Ethical Dilemmas / Ethics | The Ethics of Human Cloning | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Rare Philosophy & Ethical Dilemmas / Ethics | The Ethics of Memory Manipulation | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Rare Philosophy & Ethical Dilemmas / Ethics | The Ethics of Reproductive Technologies | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Rare Philosophy & Ethical Dilemmas / Ethics | The Ethics of Uncertainty | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Rare Philosophy & Ethical Dilemmas / Ethics | The Experience Machine | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Rare Philosophy & Ethical Dilemmas / Ethics | The Infinite Ethics Problem | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Rare Philosophy & Ethical Dilemmas / Ethics | The Moral Status of Animals | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Rare Philosophy & Ethical Dilemmas / Ethics | The Non-Identity Problem | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Rare Philosophy & Ethical Dilemmas / Ethics | The Paradox of Moral Luck | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Rare Philosophy & Ethical Dilemmas / Ethics | The Paradox of Self-Sacrifice | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Rare Philosophy & Ethical Dilemmas / Ethics | The Philosophy of Forgiveness | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Rare Philosophy & Ethical Dilemmas / Ethics | The Philosophy of Regret | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Rare Philosophy & Ethical Dilemmas / Ethics | The Problem of Dirty Hands | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Rare Philosophy & Ethical Dilemmas / Ethics | The Problem of Moral Disagreement | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Rare Philosophy & Ethical Dilemmas / Ethics | The Repugnant Conclusion | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Rare Philosophy & Ethical Dilemmas / Ethics | The Rights of Artificial Minds | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Rare Philosophy & Ethical Dilemmas / Ethics | The Shipwrecked Sailors Dilemma | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Rare Philosophy & Ethical Dilemmas / Ethics | The Ticking Time Bomb Dilemma | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Rare Philosophy & Ethical Dilemmas / Ethics | The Transplant Surgeon Dilemma | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Rare Philosophy & Ethical Dilemmas / Ethics | The Trolley Problem's Fat Man Variant | lesson | 4592 | 9 | 2 | 24 | 1 | done |
-| Rare Philosophy & Ethical Dilemmas / Ethics | The Utility Monster | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Rare Philosophy & Ethical Dilemmas / Ethics | The Veil of Ignorance | lesson | 4570 | 9 | 2 | 24 | 1 | done |
-| Rare Topics in Computer Science / Theoretical Computer Science | Algorithmic Information Theory | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Rare Topics in Computer Science / Theoretical Computer Science | Byzantine Fault Tolerance | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Rare Topics in Computer Science / Theoretical Computer Science | Category Theory in Programming | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Rare Topics in Computer Science / Theoretical Computer Science | Computational Irreducibility | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Rare Topics in Computer Science / Theoretical Computer Science | CRDTs | lesson | 4537 | 9 | 2 | 24 | 0 | done |
-| Rare Topics in Computer Science / Theoretical Computer Science | Distributed Consensus | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Rare Topics in Computer Science / Theoretical Computer Science | DNA Computing | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Rare Topics in Computer Science / Theoretical Computer Science | Formal Verification | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Rare Topics in Computer Science / Theoretical Computer Science | Homotopy Type Theory | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Rare Topics in Computer Science / Theoretical Computer Science | Kolmogorov Complexity | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Rare Topics in Computer Science / Theoretical Computer Science | Lambda Calculus | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Rare Topics in Computer Science / Theoretical Computer Science | Memcomputing | lesson | 4537 | 9 | 2 | 24 | 0 | done |
-| Rare Topics in Computer Science / Theoretical Computer Science | Probabilistic Programming | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Rare Topics in Computer Science / Theoretical Computer Science | Reservoir Computing | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Rare Topics in Computer Science / Theoretical Computer Science | Reversible Computing | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Rare Topics in Computer Science / Theoretical Computer Science | Rice's Theorem | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Rare Topics in Computer Science / Theoretical Computer Science | Self-Stabilising Systems | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Rare Topics in Computer Science / Theoretical Computer Science | The Actor Model | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Rare Topics in Computer Science / Theoretical Computer Science | The CAP Theorem | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Rare Topics in Computer Science / Theoretical Computer Science | The Curry-Howard Correspondence | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Rare Topics in Computer Science / Theoretical Computer Science | The End-to-End Principle | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Rare Topics in Computer Science / Theoretical Computer Science | The Halting Problem | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Rare Topics in Computer Science / Theoretical Computer Science | The Limits of Computation | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Rare Topics in Computer Science / Theoretical Computer Science | The Pigeonhole Principle in Computing | lesson | 4581 | 9 | 2 | 24 | 1 | done |
-| Rare Topics in Computer Science / Theoretical Computer Science | Type Theory | lesson | 4548 | 9 | 2 | 24 | 0 | done |
+| Psychology of Time, Memory & Identity / Psychology of Time and Self | Autobiographical Memory | lesson | 1221 | 7 | 4 | 17 | 2 | done |
+| Psychology of Time, Memory & Identity / Psychology of Time and Self | Childhood Amnesia | lesson | 1219 | 7 | 4 | 10 | 0 | done |
+| Psychology of Time, Memory & Identity / Psychology of Time and Self | Chronesthesia | lesson | 1271 | 7 | 4 | 9 | 1 | done |
+| Rare Topics in Computer Science / Theoretical Computer Science | Algorithmic Information Theory | lesson | 1276 | 7 | 4 | 8 | 2 | done |
+| Rare Topics in Computer Science / Theoretical Computer Science | Byzantine Fault Tolerance | lesson | 1211 | 7 | 4 | 12 | 1 | done |
+| Rare Topics in Computer Science / Theoretical Computer Science | Category Theory in Programming | lesson | 1261 | 7 | 4 | 8 | 1 | done |
+| Rare Topics in Computer Science / Theoretical Computer Science | Computational Irreducibility | lesson | 1225 | 7 | 4 | 17 | 1 | done |
 | Religion / Religion | Apocalypse and end times | lesson | 2625 | 13 | 5 | 8 | 2 | done |
 | Religion / Religion | Death and the dead | lesson | 2185 | 12 | 5 | 8 | 0 | done |
 | Religion / Religion | New religious movements | lesson | 2423 | 13 | 5 | 8 | 0 | done |
@@ -763,29 +407,39 @@ Every topic that opens a read, with its measured length. 856 rows.
 | Religion / Religion | Sacrifice | lesson | 1951 | 11 | 5 | 8 | 1 | done |
 | Religion / Religion | Silence and mysticism | lesson | 1823 | 11 | 5 | 8 | 2 | done |
 | Religion / Religion | What Religion Is | lesson | 1616 | 14 | 4 | 19 | 2 | done |
+| Science / Biology | Adaptation | lesson | 1211 | 7 | 4 | 12 | 3 | done |
 | Science / Computer Science | Algorithms & Data Structures | deep-read | 356 | 4 | 1 | 2 | 0 | done |
+| Science / Biology | Animal Anatomy | lesson | 1220 | 7 | 4 | 23 | 2 | done |
+| Science / Biology | Animal Behaviour | lesson | 1215 | 7 | 4 | 15 | 1 | done |
+| Science / Biology | Animal Physiology | lesson | 1207 | 7 | 4 | 19 | 3 | done |
 | Science / Computer Science | Artificial Intelligence | deep-read | 382 | 4 | 1 | 0 | 0 | thin |
 | Science / Space Science | Astrobiology | lesson | 780 | 11 | 3 | 2 | 1 | thin |
 | Science / Physics | Astrophysics | lesson | 769 | 10 | 3 | 2 | 0 | thin |
 | Science / Physics | Atomic Physics | lesson | 993 | 11 | 4 | 2 | 2 | thin |
 | Science / Chemistry | Atomic Structure | lesson | 610 | 9 | 3 | 0 | 2 | thin |
+| Science / Biology | Bacteria | lesson | 1200 | 8 | 4 | 8 | 1 | done |
 | Science / Space Science | Big Bang | lesson | 2299 | 11 | 5 | 17 | 5 | done |
+| Science / Biology | Biodiversity | lesson | 1211 | 7 | 4 | 8 | 1 | done |
+| Science / Biology | Bioinformatics | lesson | 1200 | 7 | 4 | 20 | 1 | done |
 | Science / Chemistry | Biomolecules | lesson | 862 | 10 | 2 | 2 | 2 | thin |
 | Science / Physics | Biophysics | lesson | 771 | 10 | 3 | 2 | 4 | thin |
+| Science / Biology | Biotechnology | lesson | 1201 | 7 | 4 | 17 | 2 | done |
 | Science / Space Science | Black Holes | deep-read | 260 | 4 | 1 | 2 | 3 | done |
 | Science / Chemistry | Carbohydrates | lesson | 857 | 10 | 2 | 2 | 1 | thin |
-| Science / Biology | Cell Division | lesson | 726 | 9 | 4 | 0 | 2 | thin |
-| Science / Biology | Cell Signaling | lesson | 739 | 9 | 3 | 0 | 0 | thin |
-| Science / Biology | Cell Structure | lesson | 768 | 9 | 3 | 0 | 1 | thin |
+| Science / Biology | Cell Division | lesson | 1052 | 7 | 4 | 3 | 7 | thin |
+| Science / Biology | Cell Signaling | lesson | 1064 | 7 | 4 | 1 | 3 | thin |
+| Science / Biology | Cell Structure | lesson | 1008 | 7 | 4 | 1 | 4 | thin |
 | Science / Chemistry | Chemical Analysis | lesson | 898 | 10 | 2 | 2 | 4 | thin |
 | Science / Chemistry | Chemical Bonding | lesson | 824 | 12 | 4 | 2 | 7 | thin |
 | Science / Chemistry | Chemical Equilibrium | lesson | 645 | 9 | 3 | 0 | 2 | thin |
 | Science / Chemistry | Chemical Kinetics | lesson | 638 | 9 | 3 | 0 | 4 | thin |
 | Science / Chemistry | Chromatography | lesson | 1416 | 10 | 4 | 9 | 1 | done |
+| Science / Biology | Circulatory System | lesson | 1227 | 7 | 4 | 13 | 2 | done |
 | Science / Earth & Environmental Science | Climate Change | lesson | 778 | 11 | 3 | 2 | 3 | thin |
 | Science / Chemistry | Computational Chemistry | lesson | 972 | 10 | 3 | 4 | 5 | thin |
 | Science / Computer Science | Computer Architecture | deep-read | 399 | 4 | 1 | 2 | 1 | done |
 | Science / Computer Science | Computer Networks | deep-read | 344 | 4 | 1 | 0 | 0 | thin |
+| Science / Biology | Conservation | lesson | 1220 | 7 | 4 | 11 | 0 | done |
 | Science / Chemistry | Coordination Chemistry | lesson | 1597 | 10 | 6 | 11 | 5 | done |
 | Science / Physics | Cosmology | lesson | 782 | 10 | 3 | 2 | 1 | thin |
 | Science / Physics | Crystals | lesson | 768 | 12 | 3 | 2 | 2 | thin |
@@ -796,38 +450,50 @@ Every topic that opens a read, with its measured length. 856 rows.
 | Science / Computer Science | Databases | deep-read | 337 | 4 | 1 | 2 | 0 | done |
 | Science / Computer Science | Deep Learning | deep-read | 389 | 4 | 1 | 0 | 0 | thin |
 | Science / Physics | Diffraction | lesson | 551 | 5 | 4 | 1 | 1 | thin |
+| Science / Biology | Digestive System | lesson | 1211 | 7 | 4 | 9 | 3 | done |
 | Science / Computer Science | Distributed Systems | deep-read | 341 | 4 | 1 | 1 | 0 | done |
-| Science / Biology | DNA | lesson | 762 | 9 | 4 | 0 | 1 | thin |
+| Science / Biology | DNA | lesson | 1117 | 7 | 4 | 3 | 4 | thin |
 | Science / Chemistry | DNA & RNA | lesson | 1808 | 12 | 5 | 15 | 1 | done |
 | Science / Earth & Environmental Science | Earthquakes | lesson | 769 | 11 | 3 | 2 | 2 | thin |
+| Science / Biology | Ecosystems | lesson | 1212 | 7 | 4 | 11 | 2 | done |
 | Science / Physics | Electric Charge | lesson | 518 | 5 | 3 | 0 | 0 | thin |
 | Science / Physics | Electric Fields | lesson | 496 | 5 | 3 | 0 | 2 | thin |
-| Science / Physics | Electric Potential | lesson | 469 | 5 | 3 | 1 | 2 | thin |
+| Science / Physics | Electric Potential | lesson | 577 | 6 | 3 | 2 | 2 | thin |
 | Science / Chemistry | Electrochemistry | lesson | 631 | 9 | 3 | 0 | 2 | thin |
 | Science / Physics | Electromagnetic Induction | lesson | 530 | 5 | 3 | 1 | 2 | thin |
+| Science / Biology | Endocrine System | lesson | 1206 | 7 | 4 | 8 | 1 | done |
 | Science / Physics | Entropy | lesson | 917 | 11 | 4 | 2 | 2 | thin |
 | Science / Chemistry | Environmental Chemistry | lesson | 956 | 10 | 3 | 2 | 4 | thin |
 | Science / Chemistry | Enzymes | lesson | 1712 | 10 | 4 | 12 | 4 | done |
 | Science / Space Science | Exoplanets | lesson | 783 | 12 | 3 | 2 | 1 | thin |
 | Science / Space Science | Expansion of Universe | lesson | 2405 | 11 | 5 | 10 | 3 | done |
+| Science / Biology | Food Chains & Webs | lesson | 1208 | 7 | 4 | 12 | 1 | done |
 | Science / Physics | Force | lesson | 1213 | 14 | 3 | 22 | 2 | done |
 | Science / Chemistry | Functional Groups | lesson | 1563 | 11 | 5 | 10 | 0 | done |
+| Science / Biology | Fungi | lesson | 1210 | 8 | 4 | 8 | 2 | done |
 | Science / Space Science | Galaxies | lesson | 779 | 11 | 3 | 2 | 0 | thin |
-| Science / Biology | Gene Expression | lesson | 716 | 9 | 3 | 0 | 2 | thin |
+| Science / Biology | Gene Expression | lesson | 1101 | 7 | 4 | 4 | 2 | thin |
 | Science / Physics | General Relativity | deep-read | 270 | 4 | 1 | 2 | 0 | done |
+| Science / Biology | Genetic Disorders | lesson | 1213 | 8 | 4 | 11 | 2 | done |
+| Science / Biology | Genetics & Genomics | lesson | 1299 | 7 | 4 | 14 | 4 | done |
+| Science / Biology | Genomics | lesson | 1203 | 7 | 4 | 8 | 1 | done |
 | Science / Earth & Environmental Science | Geology | lesson | 1431 | 8 | 3 | 5 | 3 | thin |
 | Science / Physics | Gravitation | lesson | 811 | 11 | 3 | 3 | 1 | thin |
 | Science / Physics | Heat | lesson | 970 | 11 | 3 | 5 | 0 | thin |
 | Science / Physics | Heat Engines | lesson | 963 | 11 | 3 | 3 | 2 | thin |
 | Science / Biology | Heredity | lesson | 1801 | 9 | 4 | 16 | 1 | done |
+| Science / Biology | Human Anatomy | lesson | 1213 | 7 | 4 | 12 | 2 | done |
+| Science / Biology | Human Physiology | lesson | 1213 | 7 | 4 | 12 | 4 | done |
 | Science / Chemistry | Hydrocarbons | lesson | 1749 | 10 | 4 | 12 | 1 | done |
+| Science / Biology | Immunology | lesson | 1237 | 7 | 4 | 8 | 0 | done |
 | Science / Chemistry | Industrial Chemistry | lesson | 894 | 10 | 3 | 2 | 1 | thin |
 | Science / Physics | Interference | lesson | 953 | 11 | 3 | 2 | 3 | thin |
 | Science / Physics | Laws of Thermodynamics | lesson | 920 | 11 | 3 | 7 | 3 | thin |
 | Science / Physics | Lenses | lesson | 840 | 10 | 3 | 2 | 1 | thin |
 | Science / Chemistry | Lipids | lesson | 857 | 10 | 2 | 3 | 2 | thin |
 | Science / Computer Science | Machine Learning | deep-read | 387 | 4 | 1 | 5 | 0 | done |
-| Science / Physics | Magnetism | lesson | 477 | 5 | 4 | 0 | 2 | thin |
+| Science / Physics | Magnetism | lesson | 601 | 6 | 4 | 0 | 2 | thin |
+| Science / Biology | Marine Biology | lesson | 1213 | 7 | 4 | 9 | 3 | done |
 | Science / Chemistry | Materials Chemistry | lesson | 978 | 10 | 3 | 2 | 0 | thin |
 | Science / Physics | Maxwell’s Equations | lesson | 487 | 5 | 4 | 0 | 1 | thin |
 | Science / Physics | Mechanical Waves | lesson | 520 | 5 | 3 | 0 | 1 | thin |
@@ -839,23 +505,30 @@ Every topic that opens a read, with its measured length. 856 rows.
 | Science / Physics | Momentum | lesson | 856 | 11 | 3 | 2 | 2 | thin |
 | Science / Physics | Motion | lesson | 985 | 11 | 4 | 2 | 2 | thin |
 | Science / Space Science | Multiverse Theories | lesson | 2639 | 11 | 5 | 12 | 7 | done |
-| Science / Biology | Natural Selection | lesson | 802 | 11 | 3 | 2 | 2 | thin |
+| Science / Biology | Mutations | lesson | 1209 | 8 | 4 | 10 | 2 | done |
+| Science / Biology | Natural Selection | lesson | 1035 | 7 | 4 | 7 | 4 | thin |
+| Science / Biology | Nervous System | lesson | 1205 | 7 | 4 | 10 | 2 | done |
+| Science / Biology | Neuroscience | lesson | 1209 | 7 | 4 | 9 | 3 | done |
 | Science / Space Science | Neutron Stars | lesson | 796 | 12 | 3 | 2 | 2 | thin |
 | Science / Chemistry | Non-metals | lesson | 1688 | 12 | 5 | 12 | 2 | done |
 | Science / Chemistry | Nuclear Chemistry | lesson | 2050 | 11 | 4 | 15 | 4 | done |
 | Science / Physics | Nuclear Physics | lesson | 480 | 5 | 4 | 1 | 0 | thin |
 | Science / Computer Science | Operating Systems | lesson | 1205 | 8 | 3 | 4 | 1 | thin |
-| Science / Biology | Organelles | lesson | 662 | 9 | 3 | 0 | 2 | thin |
+| Science / Biology | Organelles | lesson | 1005 | 7 | 4 | 0 | 3 | thin |
 | Science / Physics | Oscillations | lesson | 843 | 11 | 3 | 2 | 0 | thin |
 | Science / Physics | Particle Physics | lesson | 910 | 11 | 4 | 2 | 1 | thin |
 | Science / Chemistry | Periodic Table | lesson | 1596 | 12 | 5 | 20 | 1 | done |
 | Science / Physics | Photoelectric Effect | lesson | 813 | 10 | 3 | 4 | 1 | thin |
+| Science / Biology | Plant Evolution | lesson | 1215 | 9 | 4 | 9 | 3 | done |
+| Science / Biology | Plant Physiology | lesson | 1208 | 8 | 4 | 8 | 3 | done |
+| Science / Biology | Plant Structure | lesson | 1216 | 8 | 4 | 8 | 2 | done |
 | Science / Physics | Plasma Physics | lesson | 782 | 10 | 2 | 2 | 3 | thin |
 | Science / Physics | Polarization | lesson | 493 | 5 | 3 | 0 | 0 | thin |
-| Science / Chemistry | Polymers | lesson | 268 | 5 | 2 | 0 | 0 | thin |
+| Science / Chemistry | Polymers | lesson | 1085 | 7 | 3 | 0 | 2 | thin |
 | Science / Computer Science | Programming | deep-read | 402 | 4 | 1 | 2 | 0 | done |
-| Science / Biology | Protein Synthesis | lesson | 570 | 5 | 4 | 0 | 1 | thin |
+| Science / Biology | Protein Synthesis | lesson | 1213 | 7 | 4 | 4 | 2 | thin |
 | Science / Chemistry | Proteins | lesson | 1628 | 11 | 6 | 12 | 2 | done |
+| Science / Biology | Protozoa | lesson | 1205 | 8 | 4 | 8 | 0 | done |
 | Science / Physics | Quantum Computing | deep-read | 402 | 4 | 1 | 3 | 1 | done |
 | Science / Computer Science | Quantum Computing | deep-read | 402 | 4 | 1 | 3 | 1 | done |
 | Science / Physics | Quantum Entanglement | lesson | 764 | 10 | 3 | 2 | 2 | thin |
@@ -866,14 +539,17 @@ Every topic that opens a read, with its measured length. 856 rows.
 | Science / Chemistry | Reactions | lesson | 1805 | 12 | 5 | 11 | 0 | done |
 | Science / Physics | Reflection | lesson | 963 | 11 | 3 | 2 | 0 | thin |
 | Science / Physics | Refraction | lesson | 978 | 11 | 4 | 3 | 0 | thin |
+| Science / Biology | Reproduction | lesson | 1221 | 9 | 4 | 10 | 1 | done |
 | Science / Physics | Resonance | lesson | 499 | 5 | 4 | 1 | 0 | thin |
-| Science / Biology | RNA | lesson | 687 | 9 | 3 | 0 | 1 | thin |
+| Science / Biology | Respiratory System | lesson | 1224 | 7 | 4 | 10 | 3 | done |
+| Science / Biology | RNA | lesson | 1114 | 7 | 4 | 0 | 2 | thin |
 | Science / Physics | Rotational Motion | lesson | 858 | 11 | 4 | 2 | 2 | thin |
 | Science / Physics | Semiconductors | lesson | 2174 | 10 | 5 | 15 | 8 | done |
 | Science / Physics | Solids | lesson | 781 | 12 | 3 | 2 | 2 | thin |
 | Science / Chemistry | Solutions | lesson | 642 | 9 | 3 | 0 | 4 | thin |
 | Science / Physics | Sound | lesson | 491 | 5 | 4 | 1 | 2 | thin |
 | Science / Physics | Special Relativity | deep-read | 300 | 4 | 1 | 2 | 0 | done |
+| Science / Biology | Speciation | lesson | 1204 | 7 | 4 | 13 | 2 | done |
 | Science / Chemistry | Spectroscopy | lesson | 1487 | 10 | 4 | 12 | 2 | done |
 | Science / Space Science | Stars | lesson | 1277 | 8 | 3 | 4 | 1 | thin |
 | Science / Space Science | Stellar Physics | lesson | 2624 | 11 | 5 | 24 | 6 | done |
@@ -898,76 +574,12 @@ Every topic that opens a read, with its measured length. 856 rows.
 | Sociology / Sociology | Surveillance and the panopticon | lesson | 2225 | 12 | 5 | 8 | 1 | done |
 | Sociology / Sociology | Trust | lesson | 1752 | 11 | 5 | 8 | 2 | done |
 | Sociology / Sociology | What Sociology Is | lesson | 1457 | 15 | 4 | 18 | 0 | done |
-| Space Exploration & Astrobiology / Astrobiology | Biosignatures on Exoplanets | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Space Exploration & Astrobiology / Astrobiology | Directed Panspermia | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Space Exploration & Astrobiology / Astrobiology | Interstellar Archaeology | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Space Exploration & Astrobiology / Astrobiology | Ocean Worlds | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Space Exploration & Astrobiology / Astrobiology | Planetary Protection | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Space Exploration & Astrobiology / Astrobiology | Rogue Planets | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Space Exploration & Astrobiology / Astrobiology | The Dark Forest Hypothesis | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Space Exploration & Astrobiology / Astrobiology | The Drake Equation | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Space Exploration & Astrobiology / Astrobiology | The Ethics of Extraterrestrial Contact | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Space Exploration & Astrobiology / Astrobiology | The Formation of Habitable Planets | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Space Exploration & Astrobiology / Astrobiology | The Future of Space Telescopes | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Space Exploration & Astrobiology / Astrobiology | The Great Filter | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Space Exploration & Astrobiology / Astrobiology | The Habitability of Enceladus | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Space Exploration & Astrobiology / Astrobiology | The Habitability of Titan | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Space Exploration & Astrobiology / Astrobiology | The Limits of Interstellar Communication | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Space Exploration & Astrobiology / Astrobiology | The Origins of Organic Molecules in Space | lesson | 4603 | 9 | 2 | 24 | 0 | done |
-| Space Exploration & Astrobiology / Astrobiology | The Panspermia Hypothesis | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Space Exploration & Astrobiology / Astrobiology | The Possibility of Ancient Alien Civilisations | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Space Exploration & Astrobiology / Astrobiology | The Possibility of Life in Venusian Clouds | lesson | 4603 | 9 | 2 | 24 | 0 | done |
-| Space Exploration & Astrobiology / Astrobiology | The Problem of Cosmic Distances | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Space Exploration & Astrobiology / Astrobiology | The Rare Earth Hypothesis | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Space Exploration & Astrobiology / Astrobiology | The Search for Dyson Structures | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Space Exploration & Astrobiology / Astrobiology | The Search for Life on Europa | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Space Exploration & Astrobiology / Astrobiology | The Search for Technosignatures | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Space Exploration & Astrobiology / Astrobiology | The Zoo Hypothesis | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Strange Natural Phenomena / Natural Phenomena | Bioluminescent Beaches | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Strange Natural Phenomena / Natural Phenomena | Blood Falls in Antarctica | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Strange Natural Phenomena / Natural Phenomena | Brinicles | lesson | 4537 | 9 | 2 | 24 | 0 | done |
-| Strange Natural Phenomena / Natural Phenomena | Catatumbo Lightning | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Strange Natural Phenomena / Natural Phenomena | Fire Rainbows | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Strange Natural Phenomena / Natural Phenomena | Frost Flowers | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Strange Natural Phenomena / Natural Phenomena | Lenticular Clouds | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Strange Natural Phenomena / Natural Phenomena | Morning Glory Clouds | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Strange Natural Phenomena / Natural Phenomena | Sailing Stones | lesson | 4548 | 9 | 2 | 24 | 0 | done |
-| Strange Natural Phenomena / Natural Phenomena | The Blood Rain Phenomenon | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Strange Natural Phenomena / Natural Phenomena | The Boiling River of the Amazon | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Strange Natural Phenomena / Natural Phenomena | The Door to Hell: Darvaza Gas Crater | lesson | 4603 | 9 | 2 | 24 | 0 | done |
-| Strange Natural Phenomena / Natural Phenomena | The Eternal Flame Falls | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Strange Natural Phenomena / Natural Phenomena | The Great Blue Hole | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Strange Natural Phenomena / Natural Phenomena | The Green Flash at Sunset | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| Strange Natural Phenomena / Natural Phenomena | The Hessdalen Light Phenomenon | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Strange Natural Phenomena / Natural Phenomena | The Kimberley Moon | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| Strange Natural Phenomena / Natural Phenomena | The Morning Glory Cloud | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Strange Natural Phenomena / Natural Phenomena | The Movile Cave Ecosystem | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Strange Natural Phenomena / Natural Phenomena | The Mysterious Fairy Circles of Namibia | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Strange Natural Phenomena / Natural Phenomena | The Sailing Ice Discs | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Strange Natural Phenomena / Natural Phenomena | The Sailing Stones of Death Valley | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Strange Natural Phenomena / Natural Phenomena | The Sailing Stones of Racetrack Playa | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| Strange Natural Phenomena / Natural Phenomena | The Singing Sand Dunes | lesson | 4570 | 9 | 2 | 24 | 0 | done |
-| Strange Natural Phenomena / Natural Phenomena | Underwater Crop Circles | lesson | 4559 | 9 | 2 | 24 | 0 | done |
-| The Strangest Scientific Questions / Foundations of Science | Can a Black Hole Contain an Entire Universe? | lesson | 4614 | 9 | 2 | 24 | 0 | done |
-| The Strangest Scientific Questions / Foundations of Science | Can a Machine Discover New Laws of Physics? | lesson | 4614 | 9 | 2 | 24 | 0 | done |
-| The Strangest Scientific Questions / Foundations of Science | Can an Object Have Multiple Histories? | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| The Strangest Scientific Questions / Foundations of Science | Can Information Exist Without Matter? | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| The Strangest Scientific Questions / Foundations of Science | Can Life Exist Without DNA or RNA? | lesson | 4603 | 9 | 2 | 24 | 0 | done |
-| The Strangest Scientific Questions / Foundations of Science | Can Randomness Be Truly Random? | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| The Strangest Scientific Questions / Foundations of Science | Can Time Emerge From Quantum Entanglement? | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| The Strangest Scientific Questions / Foundations of Science | Could a Planet Have No Day-Night Cycle? | lesson | 4603 | 9 | 2 | 24 | 0 | done |
-| The Strangest Scientific Questions / Foundations of Science | Could an Organism Evolve Without Reproduction? | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| The Strangest Scientific Questions / Foundations of Science | Could Consciousness Be a Fundamental Property of Nature? | lesson | 4614 | 9 | 2 | 24 | 0 | done |
-| The Strangest Scientific Questions / Foundations of Science | Could Life Exist Inside Stars? | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| The Strangest Scientific Questions / Foundations of Science | Could Memories Be Transferred Between Brains? | lesson | 4592 | 9 | 2 | 24 | 0 | done |
-| The Strangest Scientific Questions / Foundations of Science | Could the Universe Be Finite but Unbounded? | lesson | 4603 | 9 | 2 | 24 | 0 | done |
-| The Strangest Scientific Questions / Foundations of Science | Could There Be Forms of Intelligence Without Consciousness? | lesson | 4614 | 9 | 2 | 24 | 0 | done |
-| The Strangest Scientific Questions / Foundations of Science | Is Mathematics Discovered or Invented? | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| The Strangest Scientific Questions / Foundations of Science | Is the Concept of Species Scientifically Absolute? | lesson | 4603 | 9 | 2 | 24 | 0 | done |
-| The Strangest Scientific Questions / Foundations of Science | Is the Universe Fundamentally Mathematical? | lesson | 4581 | 9 | 2 | 24 | 0 | done |
-| The Strangest Scientific Questions / Foundations of Science | Is There a Limit to How Much We Can Know? | lesson | 4636 | 9 | 2 | 24 | 1 | done |
-| The Strangest Scientific Questions / Foundations of Science | Is There a Physical Limit to Intelligence? | lesson | 4603 | 9 | 2 | 24 | 1 | done |
-| The Strangest Scientific Questions / Foundations of Science | What Would Science Look Like to an Alien Civilisation? | lesson | 4625 | 9 | 2 | 24 | 0 | done |
+| Space Exploration & Astrobiology / Astrobiology | Biosignatures on Exoplanets | lesson | 1206 | 7 | 4 | 9 | 0 | done |
+| Strange Natural Phenomena / Natural Phenomena | Bioluminescent Beaches | lesson | 1208 | 7 | 4 | 8 | 2 | done |
+| Strange Natural Phenomena / Natural Phenomena | Blood Falls in Antarctica | lesson | 1231 | 7 | 4 | 8 | 0 | done |
+| Strange Natural Phenomena / Natural Phenomena | Brinicles | lesson | 1203 | 7 | 4 | 9 | 0 | done |
+| Strange Natural Phenomena / Natural Phenomena | Catatumbo Lightning | lesson | 1328 | 7 | 4 | 11 | 0 | done |
+| The Strangest Scientific Questions / Foundations of Science | Could a Planet Have No Day-Night Cycle? | lesson | 1238 | 7 | 4 | 8 | 1 | done |
 | Weird Biology & Unusual Life Forms / Unusual Biology | Bacterial Quorum Sensing | lesson | 1678 | 10 | 3 | 8 | 5 | done |
 | Weird Biology & Unusual Life Forms / Unusual Biology | Cancer as an Evolutionary Process | lesson | 1919 | 10 | 5 | 11 | 1 | done |
 | Weird Biology & Unusual Life Forms / Unusual Biology | Carnivorous Plants: Hunting on a Budget | lesson | 4774 | 18 | 21 | 36 | 4 | done |
@@ -1009,13 +621,9 @@ Every topic that opens a read, with its measured length. 856 rows.
 ## Thinnest written topics
 
 - Existence (Philosophy / Branches): 228 words, 4 parts, 1 sources, 1 links
-- Polymers (Science / Chemistry): 268 words, 5 parts, 2 sources, 0 links
 - Computer Networks (Science / Computer Science): 344 words, 4 parts, 1 sources, 0 links
 - Artificial Intelligence (Science / Computer Science): 382 words, 4 parts, 1 sources, 0 links
 - Deep Learning (Science / Computer Science): 389 words, 4 parts, 1 sources, 0 links
-- Epidemiology (Medicine / Public Health): 458 words, 6 parts, 2 sources, 1 links
-- Electric Potential (Science / Physics): 469 words, 5 parts, 3 sources, 1 links
-- Magnetism (Science / Physics): 477 words, 5 parts, 4 sources, 0 links
 - Ethics (Philosophy / Branches): 479 words, 9 parts, 4 sources, 0 links
 - Ethics (Philosophy / Branches): 479 words, 9 parts, 4 sources, 0 links
 - Political Philosophy (Philosophy / Branches): 479 words, 8 parts, 3 sources, 0 links
@@ -1028,6 +636,10 @@ Every topic that opens a read, with its measured length. 856 rows.
 - Sound (Science / Physics): 491 words, 5 parts, 4 sources, 1 links
 - Polarization (Science / Physics): 493 words, 5 parts, 3 sources, 0 links
 - Current Electricity (Science / Physics): 496 words, 5 parts, 4 sources, 2 links
+- Electric Fields (Science / Physics): 496 words, 5 parts, 3 sources, 0 links
+- Resonance (Science / Physics): 499 words, 5 parts, 4 sources, 1 links
+- Epistemology (Philosophy / Branches): 501 words, 9 parts, 4 sources, 0 links
+- Logic (Philosophy / Branches): 501 words, 8 parts, 3 sources, 0 links
 
 ## Reads that name a dictionary term but link to no entry
 
@@ -1042,11 +654,11 @@ The dictionary has entries for these words, and the read mentions them without a
 - Political Philosophy: Veil of Ignorance, Pragmatism, Civil Disobedience, Social Contract
 - Stoicism: Stoicism
 - Atomic Structure: Function, Probability
-- Cell Division: Mitosis, Meiosis
-- Cell Structure: Limit
 - Chemical Equilibrium: Concentration, Logarithm
 - Chemical Kinetics: Quantum Tunnelling, Activation Energy, Concentration, Enzymes
-- DNA: Function
 - Electric Fields: Momentum, Infinity
+- Electrochemistry: Mole, Zero
+- Magnetism: Magnetic Field, Zero
+- Maxwell’s Equations: Magnetic Field
 
 Measured from src/data + src/minds + src/games by `scripts/inventory.js`. No counts are typed by hand.

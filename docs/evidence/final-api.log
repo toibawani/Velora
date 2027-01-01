@@ -1,0 +1,67 @@
+
+> velora@0.1.0 test:api
+> jest --testMatch='**/api/**/*.test.js'
+
+PASS api/delete-account.test.js
+PASS api/minds-chat.test.js
+PASS api/languages-chat.test.js
+  ● Console
+
+    console.error
+      {"ts":"2026-12-31T17:09:40.439Z","level":"error","event":"request","requestId":"1a42ff0c-69d9-4fe0-92d2-1ef1a1d02f5d","route":"/api/languages-chat","method":"POST","status":503,"durationMs":0}
+
+      30 |     ...fields,
+      31 |   });
+    > 32 |   if (level === 'error') console.error(line);
+         |                                  ^
+      33 |   else console.log(line);
+      34 | }
+      35 |
+
+      at logLine (api/lib/log.js:32:34)
+      at Object.done (api/lib/log.js:49:7)
+      at handler (api/languages-chat.js:236:13)
+      at Object.<anonymous> (api/languages-chat.test.js:80:5)
+
+    console.log
+      {"ts":"2026-12-31T17:09:40.451Z","level":"info","event":"request","requestId":"b38837a5-30c2-4060-be28-954fd8992d86","route":"/api/languages-chat","method":"POST","status":413,"durationMs":0}
+
+      at logLine (api/lib/log.js:33:16)
+
+    console.log
+      {"ts":"2026-12-31T17:09:40.451Z","level":"info","event":"request","requestId":"e6eaca2c-b4a8-4646-8be3-b6cf47455856","route":"/api/languages-chat","method":"POST","status":429,"durationMs":0}
+
+      at logLine (api/lib/log.js:33:16)
+
+PASS api/lib/prompt.test.js
+PASS api/lib/auth.test.js
+PASS api/lib/quota.test.js
+PASS api/data-export.test.js
+PASS api/health.test.js
+  ● Console
+
+    console.log
+      {"ts":"2026-12-31T17:09:40.583Z","level":"info","event":"request","requestId":"a33d14ca-4cf7-4268-bd7d-67bdd57f8b09","route":"/api/health","method":"GET","status":200,"durationMs":0}
+
+      at logLine (api/lib/log.js:33:16)
+
+    console.log
+      {"ts":"2026-12-31T17:09:40.586Z","level":"info","event":"request","requestId":"a77e4817-6170-4bbd-ae67-0f48a0a0c2ac","route":"/api/health","method":"HEAD","status":200,"durationMs":0}
+
+      at logLine (api/lib/log.js:33:16)
+
+    console.log
+      {"ts":"2026-12-31T17:09:40.587Z","level":"info","event":"request","requestId":"2e0882bf-9196-46e3-9d39-07a1bed118e0","route":"/api/health","method":"POST","status":405,"durationMs":0}
+
+      at logLine (api/lib/log.js:33:16)
+
+PASS api/lib/config.test.js
+PASS api/lib/log.test.js
+PASS api/lib/model.test.js
+PASS api/lib/retrieval.test.js
+
+Test Suites: 12 passed, 12 total
+Tests:       65 passed, 65 total
+Snapshots:   0 total
+Time:        0.547 s, estimated 1 s
+Ran all test suites.

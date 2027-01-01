@@ -338,7 +338,15 @@
 .chain-actions,
 .puzzle-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-4);
+  max-width: 100%;
+}
+
+.game-actions > button,
+.chain-actions > button,
+.puzzle-actions > button {
+  min-width: 0;
 }
 
 .btn-submit,

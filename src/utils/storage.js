@@ -16,6 +16,7 @@
 
 // Privacy-respecting storage module.
 // All data stays on-device.
+import { z } from 'zod';
 
 /** Session-scoped keys: survive a redirect, not a closed tab. */
 export const SESSION_KEYS = {
@@ -363,6 +364,91 @@ export const FAILURE = {
 export const isAvailable = () => storage() !== null;
 
 /**
+ * Zod schemas for every stored key, direct or in a runtime family.
+ *
+ * The goal is a safe read, not a rigid rewrite of old data: a payload that
+ * fails its schema returns the caller's fallback and stays on disk, so a
+ * corrupt read never wipes good data. Families with free-form preference
+ * values accept any JSON value.
+ */
+const anyJson = z.union([
+  z.string(),
+  z.number(),
+  z.boolean(),
+  z.null(),
+  z.array(z.unknown()),
+  z.record(z.unknown()),
+]);
+const list = z.array(z.unknown());
+const record = z.record(z.unknown());
+const listOrRecord = z.union([list, record]);
+
+const SCHEMAS = {
+  [KEYS.THEME]: z.string(),
+  [KEYS.TEXT_SIZE]: anyJson,
+  [KEYS.PREFERENCES]: record,
+  [KEYS.ONBOARDING_DONE]: z.boolean(),
+  [KEYS.ONBOARDING_PREFERENCES]: record,
+  [KEYS.LOCAL_PROFILE]: z.object({ name: z.string(), createdAt: z.string().nullable().optional() }),
+  [KEYS.QUESTION_DESK]: list,
+  [KEYS.LEARNING_ANALYTICS]: record,
+  [KEYS.EVENTS]: list,
+  [KEYS.REVIEWS]: listOrRecord,
+  [KEYS.REVISION_SCHEDULE]: listOrRecord,
+  [KEYS.PERFORMANCE_LOG]: list,
+  [KEYS.LAST_ERROR]: z.string(),
+  [KEYS.LAST_OPERATION_ERROR]: record,
+  [KEYS.MY_EXPLANATIONS]: list,
+  [KEYS.MYTH_STREAK]: z.number(),
+  [KEYS.TASKS]: list,
+  [KEYS.PREFERENCE_PREFIX]: anyJson,
+  [KEYS.EXPLANATION_BOARD_PREFIX]: listOrRecord,
+  [KEYS.ANALYTICS_OPTIN]: z.boolean(),
+  [KEYS.RETURN_VISITS]: record,
+  [KEYS.TODAY_QUESTION]: record,
+  [KEYS.PROGRESS_EVENTS]: list,
+  [KEYS.LAST_LESSON]: record,
+  [KEYS.GAME_RESULTS]: record,
+  // Older builds wrote a raw '1'/1; accept it so the first-topic question still shows.
+  [KEYS.FIRST_TOPIC_QUESTION_PENDING]: z.union([z.boolean(), z.number(), z.string()]),
+  [KEYS.FIRST_TOPIC_FEEDBACK]: record,
+  [KEYS.SYNC_OUTBOX]: list,
+  [KEYS.SYNC_MERGED]: list,
+  [KEYS.TOPIC_NOTES]: list,
+  [KEYS.SHELF]: list,
+  [KEYS.RECENT_TERMS]: list,
+  [KEYS.DIALOGUE_PREFIX]: list,
+  [KEYS.CHUNK_RECOVERY]: anyJson,
+  [KEYS.MIND_CHAT_PREFIX]: list,
+  [KEYS.MIND_SUMMARY_PREFIX]: z.string(),
+  [KEYS.LANGUAGE_PROGRESS]: record,
+  [KEYS.LANGUAGE_REVIEW_WORDS]: list,
+  [KEYS.LANGUAGE_TUTOR]: record,
+  [KEYS.LANGUAGE_MISTAKES]: record,
+  [KEYS.LANGUAGE_SYNTHETIC_AUDIO]: z.boolean(),
+  [KEYS.COURSE_PROGRESS]: record,
+};
+
+/** The schema that covers a stored key, or null for an unregistered key. */
+export const schemaForStoredKey = (key) => {
+  if (typeof key !== 'string') return null;
+  if (SCHEMAS[key]) return SCHEMAS[key];
+  const families = [
+    [KEYS.PREFERENCE_PREFIX, anyJson],
+    [KEYS.EXPLANATION_BOARD_PREFIX, listOrRecord],
+    [KEYS.MIND_CHAT_PREFIX, list],
+    [KEYS.MIND_SUMMARY_PREFIX, z.string()],
+    [KEYS.DIALOGUE_PREFIX, list],
+  ];
+  for (const [prefix, schema] of families) {
+    if (key.startsWith(prefix)) return schema;
+  }
+  // Peer explanation boards and per-user secure records use compound keys.
+  if (key.includes('_u') || /_peer_/.test(key)) return listOrRecord;
+  return null;
+};
+
+/**
  * Reads a key, migrating it if needed. Never throws: a malformed value reads as
  * the fallback, which is the behaviour every call site in this app already
  * depended on from safeGet.
@@ -387,10 +473,19 @@ export const readValue = (key, fallback = null) => {
     return raw;
   }
 
+  let value;
   if (parsed && typeof parsed === 'object' && typeof parsed.v === 'number' && 'data' in parsed) {
-    return migrate(key, parsed.v, parsed.data);
+    value = migrate(key, parsed.v, parsed.data);
+  } else {
+    value = migrate(key, 0, parsed);
   }
-  return migrate(key, 0, parsed);
+
+  const schema = schemaForStoredKey(key);
+  if (!schema) return value;
+  const checked = schema.safeParse(value);
+  // A failing schema is a corrupt or foreign shape: return the fallback and
+  // leave the stored value intact so a later build or backup can recover it.
+  return checked.success ? checked.data : fallback;
 };
 
 /**

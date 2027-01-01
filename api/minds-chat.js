@@ -34,6 +34,7 @@ const {
   releaseIdempotency,
   corsHeaders,
   blockedOrigin,
+  bodyTooLarge,
 } = require('./lib/auth');
 const { getConfig } = require('./lib/config');
 const { consumeQuota } = require('./lib/quota');
@@ -180,6 +181,10 @@ async function main(req, res) {
     return res.end(JSON.stringify({ error: 'Method not allowed' }));
   }
   if (blockedOrigin(req)) return jsonError(req, res, 403, 'forbidden_origin');
+  if (bodyTooLarge(req)) {
+    res.writeHead(413, headers(req, { 'Content-Type': 'application/json' }));
+    return res.end(JSON.stringify({ error: 'That message could not be read.', code: 'bad_request' }));
+  }
 
   const { user, reason } = await requireUser(req);
   if (reason === 'not_configured') return jsonError(req, res, 503, 'not_configured');

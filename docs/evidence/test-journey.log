@@ -1,0 +1,38 @@
+
+> velora@0.1.0 test:journey
+> node scripts/journeyCheck.js
+
+PASS  sign up creates an unconfirmed account and asks for the email
+PASS  the confirmation link confirms the address and lands on Home
+PASS  the confirmed account can sign in
+PASS  Learn opens field, discipline, topic and a written lesson — Motion
+PASS  the finished lesson writes a progress event to the account
+PASS  a note is written and shown on the lesson
+PASS  a simulation opens with live controls — Newton’s 2nd Law (F=ma), 2 controls
+PASS  a game plays to its result screen — 158 interactions
+{"ts":"2026-12-31T17:11:16.057Z","level":"info","event":"request","requestId":"5bed3e27-587f-4a28-9ff6-3a31125b202b","route":"/api/minds-chat","method":"POST","status":200,"durationMs":58}
+(node:80427) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/apple/velora/src/minds/roster.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/apple/velora/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  the Mind conversation is saved to the account
+PASS  a Minds message gets a reply and the daily counter moves — 39 of 40 messages left today
+{"ts":"2026-12-31T17:11:19.967Z","level":"info","event":"request","requestId":"31ceb394-1402-4984-8beb-f8e99557aed1","route":"/api/data-export","method":"POST","status":200,"durationMs":11}
+{"ts":"2026-12-31T17:11:20.007Z","level":"info","event":"request","requestId":"0e652f06-6d03-475a-a34a-ede199f2f323","route":"/api/data-export","method":"POST","status":200,"durationMs":2}
+PASS  the export succeeds for the signed-in account
+PASS  the export holds the note, game, chat, progress, events and profile — note=true game=true chat=true progress=true events=true profile=true
+PASS  the export holds no rows that belong to another account
+PASS  the export holds no password, token or key
+PASS  the export names every account-owned table
+PASS  a protected route redirects to login and returns to the same page
+PASS  a second protected route also returns to where it was asked for
+PASS  deletion with a wrong password is refused and the account stays
+{"ts":"2026-12-31T17:11:23.618Z","level":"info","event":"request","requestId":"ab0ee6bf-35f3-4427-98b8-103ba10e9a84","route":"/api/delete-account","method":"POST","status":200,"durationMs":1}
+PASS  double-clicking delete removes the account once — DELETE calls: 1
+PASS  delete account removes the auth user
+PASS  delete account removes every row the account owned
+PASS  the deleted account cannot sign in again
+PASS  the browser logged no error during the journey
+
+23 of 23 checks passed in 26.7s
+TEST_journey=0

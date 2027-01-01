@@ -1,0 +1,148 @@
+
+> velora@0.1.0 test:ui
+> node scripts/uiCheck.js
+
+
+=== signed-out ===
+PASS  /learn  signed-out gate redirects to /login and keeps the return path
+PASS  /courses  signed-out gate redirects to /login and keeps the return path
+PASS  /minds  signed-out gate redirects to /login and keeps the return path
+PASS  /dictionary  signed-out gate redirects to /login and keeps the return path
+PASS  /home  signed-out gate redirects to /login and keeps the return path
+PASS  /me  signed-out gate redirects to /login and keeps the return path
+PASS  /  console/network
+PASS  /  layout/tokens
+PASS  /  focus ring
+PASS  /courses/ai-ml  signed-out gate redirects to /login and keeps the return path
+PASS  /courses/ai-ml/m1/m1-l1  signed-out gate redirects to /login and keeps the return path
+PASS  /learn/science  signed-out gate redirects to /login and keeps the return path
+PASS  /learn/science/physics  signed-out gate redirects to /login and keeps the return path
+PASS  /learn/science/physics/motion  signed-out gate redirects to /login and keeps the return path
+PASS  /learn/dialogues  signed-out gate redirects to /login and keeps the return path
+PASS  /learn/dialogues/einstein  signed-out gate redirects to /login and keeps the return path
+PASS  /deep/black-holes  signed-out gate redirects to /login and keeps the return path
+PASS  /minds/einstein  signed-out gate redirects to /login and keeps the return path
+PASS  /dictionary/momentum  signed-out gate redirects to /login and keeps the return path
+PASS  /practice  signed-out gate redirects to /login and keeps the return path
+PASS  /practice/games/quiz  signed-out gate redirects to /login and keeps the return path
+PASS  /me/progress  signed-out gate redirects to /login and keeps the return path
+PASS  /me/notes  signed-out gate redirects to /login and keeps the return path
+PASS  /me/shelf  signed-out gate redirects to /login and keeps the return path
+PASS  /me/next-up  signed-out gate redirects to /login and keeps the return path
+PASS  /me/settings  signed-out gate redirects to /login and keeps the return path
+PASS  /me/account  signed-out gate redirects to /login and keeps the return path
+PASS  /me/about  signed-out gate redirects to /login and keeps the return path
+PASS  /auth/callback  console/network
+PASS  /auth/callback  layout/tokens
+PASS  /auth/callback  focus ring
+PASS  /reset-password  console/network
+PASS  /reset-password  layout/tokens
+PASS  /reset-password  focus ring
+PASS  /privacy  console/network
+PASS  /privacy  layout/tokens
+PASS  /privacy  focus ring
+PASS  /terms  console/network
+PASS  /terms  layout/tokens
+PASS  /terms  focus ring
+PASS  /login  auth chrome: wordmark + "Sign in" + form, no app nav
+PASS  /signup  auth chrome: wordmark + "Create account" + form, no app nav
+
+=== signed-in ===
+PASS  /learn  console/network
+PASS  /learn  layout/tokens
+PASS  /learn  focus ring
+PASS  /courses  console/network
+PASS  /courses  layout/tokens
+PASS  /courses  focus ring
+PASS  /minds  console/network
+PASS  /minds  layout/tokens
+PASS  /minds  focus ring
+PASS  /dictionary  console/network
+PASS  /dictionary  layout/tokens
+PASS  /dictionary  focus ring
+PASS  /home  console/network
+PASS  /home  layout/tokens
+PASS  /home  focus ring
+PASS  /me  console/network
+PASS  /me  layout/tokens
+PASS  /me  focus ring
+PASS  /  console/network
+PASS  /  layout/tokens
+PASS  /  focus ring
+PASS  /courses/ai-ml  console/network
+PASS  /courses/ai-ml  layout/tokens
+PASS  /courses/ai-ml  focus ring
+PASS  /courses/ai-ml/m1/m1-l1  console/network
+PASS  /courses/ai-ml/m1/m1-l1  layout/tokens
+PASS  /courses/ai-ml/m1/m1-l1  focus ring
+PASS  /learn/science  console/network
+PASS  /learn/science  layout/tokens
+PASS  /learn/science  focus ring
+PASS  /learn/science/physics  console/network
+PASS  /learn/science/physics  layout/tokens
+PASS  /learn/science/physics  focus ring
+PASS  /learn/science/physics/motion  console/network
+PASS  /learn/science/physics/motion  layout/tokens
+PASS  /learn/science/physics/motion  focus ring
+PASS  /learn/dialogues  console/network
+PASS  /learn/dialogues  layout/tokens
+PASS  /learn/dialogues  focus ring
+PASS  /learn/dialogues/einstein  console/network
+PASS  /learn/dialogues/einstein  layout/tokens
+PASS  /learn/dialogues/einstein  focus ring
+PASS  /deep/black-holes  console/network
+PASS  /deep/black-holes  layout/tokens
+PASS  /deep/black-holes  focus ring
+PASS  /minds/einstein  console/network
+PASS  /minds/einstein  layout/tokens
+PASS  /minds/einstein  focus ring
+PASS  /dictionary/momentum  console/network
+PASS  /dictionary/momentum  layout/tokens
+PASS  /dictionary/momentum  focus ring
+PASS  /practice  console/network
+PASS  /practice  layout/tokens
+PASS  /practice  focus ring
+PASS  /practice/games/quiz  console/network
+PASS  /practice/games/quiz  layout/tokens
+PASS  /practice/games/quiz  focus ring
+PASS  /me/progress  console/network
+PASS  /me/progress  layout/tokens
+PASS  /me/progress  focus ring
+PASS  /me/notes  console/network
+PASS  /me/notes  layout/tokens
+PASS  /me/notes  focus ring
+PASS  /me/shelf  console/network
+PASS  /me/shelf  layout/tokens
+PASS  /me/shelf  focus ring
+PASS  /me/next-up  console/network
+PASS  /me/next-up  layout/tokens
+PASS  /me/next-up  focus ring
+PASS  /me/settings  console/network
+PASS  /me/settings  layout/tokens
+PASS  /me/settings  focus ring
+PASS  /me/account  console/network
+PASS  /me/account  layout/tokens
+PASS  /me/account  focus ring
+PASS  /me/about  console/network
+PASS  /me/about  layout/tokens
+PASS  /me/about  focus ring
+PASS  /auth/callback  console/network
+PASS  /auth/callback  layout/tokens
+PASS  /auth/callback  focus ring
+PASS  /reset-password  console/network
+PASS  /reset-password  layout/tokens
+PASS  /reset-password  focus ring
+PASS  /privacy  console/network
+PASS  /privacy  layout/tokens
+PASS  /privacy  focus ring
+PASS  /terms  console/network
+PASS  /terms  layout/tokens
+PASS  /terms  focus ring
+PASS  /home  nav (signed-in) is logo + Learn + Courses + Minds + Dictionary + account
+
+checked signed-out: 30 route(s)
+checked signed-in:  30 route(s)
+skips: 0
+
+0 failure(s)
+TEST_ui=0

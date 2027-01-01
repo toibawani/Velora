@@ -187,7 +187,8 @@ export default function LessonPage() {
     );
   }
 
-  const words = lesson.sections.reduce((total, section) => total + plain(section.body).split(/\s+/).length, 0);
+  const sections = Array.isArray(lesson.sections) ? lesson.sections : [];
+  const words = sections.reduce((total, section) => total + plain(section.body).split(/\s+/).length, 0);
   const lessonRoute = `/learn/${field.id}/${discipline.id}/${topicSlug}`;
 
   return (

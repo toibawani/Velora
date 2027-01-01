@@ -103,10 +103,13 @@ The app is served under `/Velora`. Three settings look alike but take different 
 - `MINDS_ALLOWED_ORIGIN` — the Pages origin, e.g. `https://toibawani.github.io`. CORS allowlist entry.
 - `MINDS_CHAT_ENABLED` — set to `false` to disable Minds chat (returns 503). Defaults to enabled when unset.
 - `LANG_BOT_ENABLED` — set to `false` to disable the Persian language tutor bot. Defaults to enabled when unset.
+- `MINDS_GLOBAL_DAILY_CAP` — global daily cap for Minds messages.
+- `LANG_USER_DAILY_CAP`, `LANG_DAILY_CAP`, `LANG_GLOBAL_DAILY_CAP` — daily caps for the language bot.
+- `AUTH_PORT` — port used by the account browser audit script.
 - `REACT_APP_SUPABASE_URL`, `REACT_APP_SUPABASE_ANON_KEY` — client Supabase.
 - `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` — server-side.
 - Server-only Minds config: `MINDS_MODEL`, `MINDS_MAX_TOKENS`, `MINDS_SUMMARY_TOKENS`, `MINDS_BASE_URL`, `MINDS_DAILY_CAP`, `MINDS_HOURLY_CAP`, `ANTHROPIC_MODEL`, `ANTHROPIC_API_KEY`, `MINDS_CHAT_ENABLED`, `MINDS_ALLOWED_ORIGIN`.
-- Dev/test tooling (not production): `VELORA_FIXTURE`, `VELORA_FIXTURE_MODE`, `VELORA_A11Y_DEBUG`, `DEV_API_PORT`, `JOURNEY_PORT`, `LAYOUT_WIDTHS`, `PLAY_LIMIT`.
+- Dev/test tooling (not production): `VELORA_FIXTURE`, `VELORA_FIXTURE_MODE`, `VELORA_A11Y_DEBUG`, `DEV_API_PORT`, `JOURNEY_PORT`, `LAYOUT_WIDTHS`, `PLAY_LIMIT, `CRAWL_WIDTH`, `CRAWL_PORT`, `CRAWL_LESSON_CLICKS`, `ATTACK_PORT`, `MINDS_PORT``.
 - `ANTHROPIC_API_KEY` (or `OPENAI_API_KEY` + `MINDS_PROVIDER=openai`) — Minds model.
 - `REACT_APP_API_BASE_URL` — where the Pages build calls the API.
 
