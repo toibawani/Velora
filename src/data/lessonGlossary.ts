@@ -10434,6 +10434,86 @@ const TERMS: LessonGlossaryEntry[] = [
       'A proposed simplified version of English with 850 words, created by C.K. Ogden in 1930 as an international auxiliary language.',
   },
   {
+    term: 'agricultural societies',
+    definition:
+      'Societies based on farming rather than hunting and gathering, which developed cities, states and writing independently in several regions.',
+  },
+  {
+    term: 'digital orality',
+    definition:
+      'The blending of oral and literate modes in digital media — voice messages, video, podcasts — where speech and text combine in new ways.',
+  },
+  {
+    term: 'early mesopotamian cities',
+    definition:
+      'The first cities in human history, emerging in Mesopotamia around 4000 BCE — predating writing and demonstrating that civilization does not require literacy.',
+  },
+  {
+    term: 'epic poetry',
+    definition:
+      'Long narrative poems — like the Iliad and Odyssey — traditionally composed and transmitted orally before being written down.',
+  },
+  {
+    term: 'historical record',
+    definition:
+      'The documented account of past events — written records, artifacts and oral histories — used to reconstruct history.',
+  },
+  {
+    term: 'homeric question',
+    definition:
+      'The scholarly debate about how the Iliad and Odyssey were composed — oral tradition, written composition or a combination — resolved by Milman Parry\'s work on oral-formulaic composition.',
+  },
+  {
+    term: 'hunter-gatherer societies',
+    definition:
+      'The earliest human societies, living by hunting animals and gathering plants — persisting for hundreds of thousands of years without writing.',
+  },
+  {
+    term: 'law',
+    definition:
+      'A system of rules enforced by institutions — requiring written codes for complexity at scale, though customary law can operate orally.',
+  },
+  {
+    term: 'legal systems',
+    definition:
+      'The institutions and processes for creating, interpreting and enforcing rules — from customary law to formal legal codes.',
+  },
+  {
+    term: 'method of loci',
+    definition:
+      'A mnemonic technique associating information with familiar places — used by ancient orators to memorize long speeches.',
+  },
+  {
+    term: 'mnemonics',
+    definition:
+      'Techniques for improving memory — including rhythm, rhyme, visualization and the method of loci — essential for oral knowledge preservation.',
+  },
+  {
+    term: 'oral tradition',
+    definition:
+      'The transmission of knowledge, art, beliefs and culture through speech and song across generations — the primary mode of human communication before writing.',
+  },
+  {
+    term: 'oral-formulaic composition',
+    definition:
+      'A technique for composing epic poetry orally using stock phrases and repeated structures — enabling improvisation within tradition.',
+  },
+  {
+    term: 'orality and literacy',
+    definition:
+      'The distinction between oral and literate consciousness — how the medium of communication shapes thought and knowledge.',
+  },
+  {
+    term: 'science',
+    definition:
+      'The systematic study of the natural world through observation, experiment and theory — requiring accumulation of knowledge that writing enables at scale.',
+  },
+  {
+    term: 'songlines',
+    definition:
+      'Aboriginal Australian oral traditions that encode geography, history and law in song — allowing navigation and knowledge transmission across vast distances.',
+  },
+  {
     term: 'pruitt-igoe',
     definition:
       'A public housing project in St. Louis demolished in 1972, which became a symbol of the failure of modernist urban planning and brutalist architecture.',

@@ -29,7 +29,6 @@ export const HIDDEN_TOPICS = new Set([
   'deep-dives/can-randomness-be-truly-random',
   'deep-dives/can-technology-create-a-post-scarcity-society',
   'deep-dives/can-time-emerge-from-quantum-entanglement',
-  'deep-dives/could-humans-develop-without-written-language',
   'deep-dives/could-humans-live-without-a-concept-of-time',
   'deep-dives/could-life-exist-inside-stars',
   'deep-dives/could-memories-be-transferred-between-brains',
