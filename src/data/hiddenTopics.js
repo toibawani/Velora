@@ -29,7 +29,6 @@ export const HIDDEN_TOPICS = new Set([
   'deep-dives/can-randomness-be-truly-random',
   'deep-dives/can-technology-create-a-post-scarcity-society',
   'deep-dives/can-time-emerge-from-quantum-entanglement',
-  'deep-dives/could-there-be-forms-of-intelligence-without-consciousness',
   'deep-dives/crdts',
   'deep-dives/cryptozoology-the-study-of-reported-unknown-animals',
   'deep-dives/deep-sea-gigantism',

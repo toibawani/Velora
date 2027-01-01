@@ -10779,6 +10779,51 @@ const TERMS: LessonGlossaryEntry[] = [
       'A finite flat three-dimensional space made by identifying opposite faces of a cube — unbounded despite having finite volume.',
   },
   {
+    term: 'consciousness',
+    definition:
+      'The subjective experience of being — the felt quality of thoughts, sensations and perceptions, distinct from the information processing that produces them.',
+  },
+  {
+    term: 'global workspace',
+    definition:
+      'A proposed mechanism of consciousness where information becomes globally available to the whole system — the broadcast that makes content conscious.',
+  },
+  {
+    term: 'global workspace theory',
+    definition:
+      'A theory of consciousness proposing that the brain has a global workspace where information is broadcast to all modules — consciousness is the sharing, not the processing.',
+  },
+  {
+    term: 'hard problem of consciousness',
+    definition:
+      'Chalmers\' formulation of why physical processes give rise to subjective experience — why there is something it is like to be a system rather than nothing.',
+  },
+  {
+    term: 'intelligence',
+    definition:
+      'The capacity to learn, reason, solve problems and adapt — defined by what a system can do rather than what it is like to be it.',
+  },
+  {
+    term: 'philosophical zombies',
+    definition:
+      'Hypothetical beings physically identical to humans but lacking consciousness — their conceivability suggests intelligence and consciousness are independent properties.',
+  },
+  {
+    term: 'split-brain',
+    definition:
+      'A condition where the corpus callosum is severed, disconnecting the brain\'s hemispheres — revealing that intelligent processing and conscious awareness can operate independently.',
+  },
+  {
+    term: 'subliminal processing',
+    definition:
+      'The processing of stimuli below the threshold of conscious awareness — showing that the brain handles information without awareness.',
+  },
+  {
+    term: 'chinese room',
+    definition:
+      'Searle\'s argument that a person manipulating symbols in a room produces intelligent-looking output without understanding — syntax is not semantics, computation is not mind.',
+  },
+  {
     term: 'pruitt-igoe',
     definition:
       'A public housing project in St. Louis demolished in 1972, which became a symbol of the failure of modernist urban planning and brutalist architecture.',
