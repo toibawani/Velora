@@ -1,4 +1,3 @@
-import { CURRICULUM } from '../data/curriculum';
 import { KEYS, FAILURE, readValue, writeValue } from '../utils/storage';
 import { getAnalytics } from '../utils/analytics';
 import { backendEnabled } from './supabaseClient';
@@ -64,7 +63,15 @@ export const subscribe = (listener) => {
 
 /* ------------------------------------------------------------------ ids --- */
 
-const titleIndex = (() => {
+/*
+ * The curriculum is many megabytes and this module is loaded on every page, so
+ * it is fetched only when there is an old title-only record to resolve.
+ */
+let titleIndex = null;
+
+export const loadTitleIndex = async () => {
+  if (titleIndex) return;
+  const { CURRICULUM } = await import('../data/curriculum');
   const index = new Map();
   Object.entries(CURRICULUM).forEach(([subject, record]) => {
     (record.modules || []).forEach((module) => {
@@ -73,8 +80,8 @@ const titleIndex = (() => {
       });
     });
   });
-  return index;
-})();
+  titleIndex = index;
+};
 
 /** `physics:motion`. The stable id, built from the slug rather than the title. */
 export const topicIdFor = (subject, topicSlug) =>
@@ -87,7 +94,7 @@ export const topicIdFor = (subject, topicSlug) =>
  * server that no screen can ever resolve.
  */
 export const resolveTopicId = (subject, title) => {
-  if (!subject || typeof title !== 'string') return null;
+  if (!titleIndex || !subject || typeof title !== 'string') return null;
   return titleIndex.get(`${subject}:${title.trim().toLowerCase()}`) || null;
 };
 
@@ -210,6 +217,9 @@ export function syncNow() {
   inFlight = (async () => {
     setState({ status: SYNC_STATUS.SYNCING, error: null });
     try {
+      if (getAnalytics().some((event) => event && event.name === 'lesson_completed')) {
+        await loadTitleIndex();
+      }
       const remote = await fetchProgress();
       const merged = mergeEvents(collectLocalProgress(), remote);
       writeLocalEvents(merged);

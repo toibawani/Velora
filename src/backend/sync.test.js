@@ -16,6 +16,7 @@ import {
   readLocalEvents,
   recordProgressEvent,
   resolveTopicId,
+  loadTitleIndex,
   retryNow,
   stopSync,
   subscribe,
@@ -43,6 +44,8 @@ beforeEach(() => {
   fetchProgress.mockResolvedValue([]);
   pushProgress.mockResolvedValue(0);
 });
+
+beforeAll(() => loadTitleIndex());
 
 describe('topic ids', () => {
   test('a title resolves to subject:slug, and a title outside the curriculum does not resolve', () => {

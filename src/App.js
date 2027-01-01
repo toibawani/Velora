@@ -129,9 +129,8 @@ function DevResetPage() {
  * signedIn: false and a finished lesson never reached progress_events. The
  * journey test found it by exporting the account and finding the table empty.
  *
- * The import is dynamic on purpose: sync.js reads the whole curriculum to
- * resolve a lesson title to a slug, and a static import moved that data into the
- * main chunk and took it from 599 KB to 1010 KB past the perf budget.
+ * The import is dynamic so that sync and its backend calls stay out of the main
+ * chunk. sync.js itself fetches the curriculum only when it needs it.
  */
 function SyncWatcher() {
   React.useEffect(() => {
