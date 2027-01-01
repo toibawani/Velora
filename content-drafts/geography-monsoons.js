@@ -65,7 +65,7 @@ const lesson = {
     {
       heading: 'A continent-sized heat engine',
       body:
-        'The basic cause is that land and ocean do not heat alike. Water can mix heat downward and store it, while land surfaces warm quickly and release heat back into the air. In summer, the land heats more than the nearby ocean. Warm air rises over the land, surface pressure falls, and moist air from the ocean flows in to take its place. In winter the pattern flips: land cools faster, dry air sinks over the continent and the wind blows out toward the sea.\n\nThat simple contrast sits inside a larger system. Sunlight heats the tropics, warm air rises in the [[intertropical convergence zone]], spreads poleward high in the atmosphere and sinks in the subtropics. Near the surface the return flow forms the [[trade winds]]. The whole loop is called the [[Hadley circulation]]. Because the sun is overhead north of the equator in June and July and south of it in December and January, the rising band shifts north and south through the year. Monsoon rainfall moves with it.\n\nThis is why the wet season in India and the wet season in northern Australia do not happen at the same time. From June to September the rain band lies over South and Southeast Asia. From December to February it lies south of the equator, over Australia and southern Africa. The ocean stores heat and releases it slowly, so the wind reversal lags behind the sun. Monsoons are a response to a seasonal rhythm, not a daily weather event.',
+        'The basic cause is that land and ocean do not heat alike. Water can mix heat downward and store it, while land surfaces warm quickly and release heat back into the air. In summer, the land heats more than the nearby ocean. Warm air rises over the land, surface pressure falls, and moist air from the ocean flows in to take its place. In winter the pattern flips: land cools faster, dry air sinks over the continent and the wind blows out toward the sea.\n\nThat simple contrast sits inside a larger system. Sunlight heats the tropics, warm air rises in the [[intertropical convergence zone]], spreads poleward high in the atmosphere and sinks in the subtropics. Near the surface the return flow forms the [[trade winds]]. The whole loop is called the [[Hadley circulation]]. Because the sun is overhead north of the equator in June and July and south of it in December and January, the rising band shifts north and south through the year. Monsoon rainfall moves with it.\n\nThe wet season in India and the wet season in northern Australia therefore do not happen at the same time. From June to September the rain band lies over South and Southeast Asia. From December to February it lies south of the equator, over Australia and southern Africa. The ocean stores heat and releases it slowly, so the wind reversal lags behind the sun. Monsoons are a response to a seasonal rhythm, not a daily weather event.',
     },
     {
       heading: 'Why South Asia is the strongest stage',
@@ -90,7 +90,7 @@ const lesson = {
     {
       heading: 'El Niño, La Niña and the limits of forecasting',
       body:
-        'The Pacific cycle is one powerful influence on the monsoon. In general, [[El Niño]] conditions are linked with less summer rain in India, while [[La Niña]] conditions are linked with more. But the relationship is not a switch. The strongest El Niño of the twentieth century, in 1997–1998, had little effect on the Indian monsoon. Other influences clearly matter, including snow cover, ocean temperatures outside the Pacific, land surfaces and [[aerosol]] pollution.\n\nThat is why seasonal forecasts come with uncertainty and why researchers call this an active area of study. Rainfall records for India go back to the 1880s and show large year-to-year swings. Parts of India have seen a decrease in monsoon rainfall since 1950, while the Philippines and parts of the western North Pacific have seen an increase. Weak monsoons contributed to drought and famine in parts of Africa in the 1970s and 1980s, but West African monsoon rain has recovered somewhat since then. Averages over a century do not tell a farmer what will happen in the next three weeks.',
+        'The Pacific cycle is one powerful influence on the monsoon. In general, [[El Niño]] conditions are linked with less summer rain in India, while [[La Niña]] conditions are linked with more. But the relationship is not a switch. The strongest El Niño of the twentieth century, in 1997–1998, had little effect on the Indian monsoon. Other influences clearly matter, including snow cover, ocean temperatures outside the Pacific, land surfaces and [[aerosol]] pollution.\n\nSeasonal forecasts therefore come with uncertainty and why researchers call this an active area of study. Rainfall records for India go back to the 1880s and show large year-to-year swings. Parts of India have seen a decrease in monsoon rainfall since 1950, while the Philippines and parts of the western North Pacific have seen an increase. Weak monsoons contributed to drought and famine in parts of Africa in the 1970s and 1980s, but West African monsoon rain has recovered somewhat since then. Averages over a century do not tell a farmer what will happen in the next three weeks.',
     },
     {
       heading: 'Life and death between the seasons',
@@ -98,7 +98,7 @@ const lesson = {
         'The dry phase is not harmless simply because it is dry. Descending air suppresses clouds, and the land dries out. Winter monsoon conditions can deepen drought and reduce soil moisture before the next summer crop is planted. The wet phase brings the opposite risks. In 2014, landslides and house collapses during the summer monsoon in Pakistan and India killed nearly 300 people, according to UCAR. Australia’s 2011 monsoon flooding caused about 4.5 billion US dollars in damage. Coastal fishing communities can lose work when strong winds make the sea unsafe, even if the rain itself is welcome inland.\n\nThe health effects follow the water. Floodwater can drown people, damage homes and spread contamination. Drought can reduce clean water and crop yields. Heavy rain can also fill storage for drinking water and recharge groundwater, which is why a failed monsoon can be a slow disaster rather than a single dramatic one.',
     },
     {
-      heading: 'What is still unknown',
+      heading: 'The monsoon under a warmer sky',
       body:
         'Climate change is changing the amount of water the atmosphere can hold. Warmer air can hold more moisture, so wet regions might get heavier rain if circulation does not shift enough to cancel the effect. Whether winds will change more or less than moisture will change is less clear, especially over land. Monsoon rainfall is also affected year to year by natural variability, so a short record can hide a long trend.\n\nScientists also disagree about how aerosols and land-use change alter clouds and regional circulation. Aerosols can cool surfaces, change cloud brightness and compete with greenhouse warming. The monsoon is a large, messy system with feedbacks at every scale, from a single cloud to the whole tropical belt. The honest position is not that the monsoon is a mystery. It is that the direction of future change in a particular valley or farm is much less certain than the physical mechanism that drives the seasonal reversal.',
     },
@@ -125,6 +125,14 @@ const lesson = {
     {
       label: 'NASA Earth Observatory, "Winds Connect Snow to Sea"',
       url: 'https://earthobservatory.nasa.gov/features/Monsoon',
+    },
+    {
+      label: "NASA Earth Observatory: Winds Connect Snow to Sea",
+      url: "https://science.nasa.gov/earth/earth-observatory/winds-connect-snow-to-sea",
+    },
+    {
+      label: "NASA Earth Observatory: Record Rainfall over Bombay",
+      url: "https://science.nasa.gov/earth/earth-observatory/record-rainfall-over-bombay-5711",
     },
   ],
 };
