@@ -10824,6 +10824,66 @@ const TERMS: LessonGlossaryEntry[] = [
       'Searle\'s argument that a person manipulating symbols in a room produces intelligent-looking output without understanding — syntax is not semantics, computation is not mind.',
   },
   {
+    term: 'associative',
+    definition:
+      'A mathematical property where grouping does not matter: (a op b) op c = a op (b op c) — required for CRDT merge operations.',
+  },
+  {
+    term: 'cap theorem',
+    definition:
+      'The theorem that a distributed system can guarantee at most two of consistency, availability and partition tolerance — explaining why CRDTs choose availability.',
+  },
+  {
+    term: 'commutative',
+    definition:
+      'A mathematical property where order does not matter: a op b = b op a — required for CRDT merge operations so concurrent updates converge.',
+  },
+  {
+    term: 'crdt',
+    definition:
+      'A data structure replicated across machines that guarantees convergence — any replicas applying the same operations reach the same state regardless of order.',
+  },
+  {
+    term: 'distributed systems',
+    definition:
+      'Systems where components run on multiple machines connected by a network — requiring coordination, replication and fault tolerance.',
+  },
+  {
+    term: 'eventual consistency',
+    definition:
+      'The guarantee that replicas of data will eventually agree if no new updates are made — achievable without coordination in distributed systems.',
+  },
+  {
+    term: 'idempotent',
+    definition:
+      'A mathematical property where applying an operation multiple times has the same effect as applying it once — required for CRDT merge operations.',
+  },
+  {
+    term: 'last-writer-wins register',
+    definition:
+      'A CRDT that resolves concurrent writes by keeping the one with the latest timestamp — simple but can lose updates.',
+  },
+  {
+    term: 'local-first software',
+    definition:
+      'Applications designed to work primarily on the local device, with synchronization to other devices happening in the background.',
+  },
+  {
+    term: 'operation-based crdt',
+    definition:
+      'A CRDT that replicates operations rather than state — more efficient but requires causal ordering to ensure correct convergence.',
+  },
+  {
+    term: 'or-set',
+    definition:
+      'An observed-remove set CRDT that tracks unique tags for each addition so removals only delete what they observed — concurrent additions survive.',
+  },
+  {
+    term: 'state-based crdt',
+    definition:
+      'A CRDT that replicates full state and merges using a join operation — simpler but potentially expensive for large data.',
+  },
+  {
     term: 'pruitt-igoe',
     definition:
       'A public housing project in St. Louis demolished in 1972, which became a symbol of the failure of modernist urban planning and brutalist architecture.',
