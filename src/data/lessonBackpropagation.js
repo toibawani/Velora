@@ -48,17 +48,16 @@ export const DEEP_ML_B = {
           body:
             'Every modern AI system, from chatbots to image generators, is trained using backpropagation. The algorithm runs trillions of times during training, adjusting billions of weights. Understanding it gives insight into why training is expensive, why models behave the way they do, and why some architectures are easier to train than others.',
         },
+        {
+          heading: 'Key terms in one place',
+          body:
+            'The core ideas are [[algorithm]], [[derivative]], [[momentum]], and the chain rule. An [[algorithm]] is a step-by-step procedure. A [[derivative]] measures how fast something changes. [[momentum]] helps smooth the steps. Together they make [[algorithm]]s that learn possible.',
+        },
       ],
       connections: [
         'Gradient descent: backpropagation provides the gradients.',
         'Chain rule: the mathematical foundation.',
         'Automatic differentiation: frameworks compute gradients automatically.',
-      ,
-        {
-          heading: 'Key terms in one place',
-          body:
-            'The core ideas are [[algorithm]], [[derivative]], [[momentum]], and the chain rule. An [[algorithm]] is a step-by-step procedure. A [[derivative]] measures how fast something changes. [[momentum]] helps smooth the steps. Together they make [[algorithm]]s that learn possible.',
-        }
       ],
       uncertainty:
         'The theoretical understanding of why deep networks train well with gradient descent is still incomplete, and researchers continue to study the loss landscape.',
