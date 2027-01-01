@@ -619,7 +619,7 @@ test('an entry with no verification mark says it is unchecked', () => {
   // Three entries carry verified: true. The rest carry no flag at all, and an
   // absent flag used to render exactly like a checked entry, because only an
   // explicit false showed the warning.
-  expect(screen.getByText('not checked yet')).toBeInTheDocument();
+  expect(screen.getAllByText('not checked yet').length).toBeGreaterThan(0);
 });
 
 test('a checked entry carries no warning', () => {

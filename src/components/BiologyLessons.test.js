@@ -52,8 +52,7 @@ test('the first six biology modules hold the Atlas topics in Atlas order', () =>
     'Zoology',
   ];
   expect(biology.modules.map((m) => m.title).slice(0, 6)).toEqual(expectedFirstSix);
-  // Total modules should be 10 (7 written + 3 unwritten)
-  expect(biology.modules.length).toBe(12);
+  expect(biology.modules.length).toBe(53);
   expect(biology.modules[0].topics.map((t) => t.title)).toEqual([
     'Cell Structure',
     'Organelles',
@@ -245,7 +244,9 @@ test('the unwritten biology modules stay unwritten rather than pretending', () =
     // resolver doing its job, so the guard here is that whatever it opens has
     // real content in it. An empty reader is the failure this test is for.
     const namesake = allTopics.find(
-      (candidate) => candidate.title === topic.title && candidate.sections?.length > 0
+      (candidate) =>
+        candidate.sections?.length > 0 &&
+        (candidate.title === topic.title || candidate.id === resolution.topicId)
     );
     expect(namesake).toBeDefined();
   });

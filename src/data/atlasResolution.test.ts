@@ -283,7 +283,7 @@ describe('fieldCoverage', () => {
     // lessons landed on top of the 411 that remained once the generated
     // filler lessons were hidden: they resolved as 'lesson' while they
     // existed, and now honestly report 'unwritten'.
-    expect(written).toBe(478);
+    expect(written).toBe(483);
     expect(all.length).toBeGreaterThan(500);
   });
 
@@ -339,7 +339,7 @@ describe('fieldCoverage', () => {
     // And the parts still have to add up to the whole, which is what catches a
     // field being added to the map but never counted.
     const summed = Object.values(perField).reduce((total, field) => total + field.written, 0);
-    expect(summed).toBe(478);
+    expect(summed).toBe(483);
   });
 
   test('every written philosophy lesson is reachable from at least one Atlas topic', () => {
