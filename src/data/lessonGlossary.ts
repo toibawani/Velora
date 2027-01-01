@@ -10369,6 +10369,71 @@ const TERMS: LessonGlossaryEntry[] = [
       'A practice of self-driven informal learning characterized by a lesson-free and curriculum-free implementation of homeschooling.',
   },
   {
+    term: 'double coincidence of wants',
+    definition:
+      'The requirement in barter that each party must have what the other wants at the same time — a problem that money and shared languages both solve.',
+  },
+  {
+    term: 'english',
+    definition:
+      'The most widely spoken Germanic language and the current global lingua franca, used in science, business, aviation and the internet.',
+  },
+  {
+    term: 'esperanto',
+    definition:
+      'The most widely spoken constructed auxiliary language, created by L.L. Zamenhof in 1887 as an international second language.',
+  },
+  {
+    term: 'large language models',
+    definition:
+      'AI systems trained on massive text corpora to predict and generate language — the basis of modern machine translation and chatbots.',
+  },
+  {
+    term: 'lingua francas',
+    definition:
+      'Languages used for communication between speakers of different native languages — such as English, Swahili or Arabic in their regions.',
+  },
+  {
+    term: 'linguistic relativity',
+    definition:
+      'The hypothesis that language influences or determines thought — that different languages encode different worldviews.',
+  },
+  {
+    term: 'lojban',
+    definition:
+      'A constructed logical language based on predicate logic, designed to eliminate ambiguity in communication, especially for human-machine interaction.',
+  },
+  {
+    term: 'machine translation',
+    definition:
+      'The automatic translation of text or speech from one language to another using computational methods.',
+  },
+  {
+    term: 'neural machine translation',
+    definition:
+      'Machine translation based on neural networks, achieving near-human quality for major languages.',
+  },
+  {
+    term: 'pidgins',
+    definition:
+      'Simplified contact languages that emerge when speakers of different languages need to communicate — with reduced grammar and vocabulary.',
+  },
+  {
+    term: 'pidgins and creoles',
+    definition:
+      'Contact languages that emerge from language contact — pidgins are simplified trade languages, creoles are pidgins that become native languages.',
+  },
+  {
+    term: 'toki pona',
+    definition:
+      'A minimalist constructed language with only about 120 words, designed to express complex ideas through simplicity.',
+  },
+  {
+    term: 'universal basic english',
+    definition:
+      'A proposed simplified version of English with 850 words, created by C.K. Ogden in 1930 as an international auxiliary language.',
+  },
+  {
     term: 'pruitt-igoe',
     definition:
       'A public housing project in St. Louis demolished in 1972, which became a symbol of the failure of modernist urban planning and brutalist architecture.',
