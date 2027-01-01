@@ -10274,6 +10274,686 @@ const TERMS: LessonGlossaryEntry[] = [
       'Infectious agents that replicate inside host cells, consisting of genetic material in a protein coat — evolving entities that are not alive by most definitions.',
   },
   {
+    term: 'active learning',
+    definition:
+      'Learning through doing, trying, failing and correcting rather than through passive reception of information.',
+  },
+  {
+    term: 'apprenticeships',
+    definition:
+      'A system of learning where a novice trains under a master practitioner, embedding education in real work with immediate feedback.',
+  },
+  {
+    term: 'autodidacts',
+    definition:
+      'People who are self-taught — who educate themselves through reading, experimentation and practice rather than formal schooling.',
+  },
+  {
+    term: 'content knowledge',
+    definition:
+      'Factual and conceptual knowledge — the what of education, as distinct from skills, credentials or social outcomes.',
+  },
+  {
+    term: 'credentials',
+    definition:
+      'Documents or qualifications that signal that a person has been trained or certified — degrees, licenses, certifications.',
+  },
+  {
+    term: 'critical thinking',
+    definition:
+      'The ability to analyze, evaluate and synthesize information — to question assumptions and reason logically rather than accept claims uncritically.',
+  },
+  {
+    term: 'democratic participation',
+    definition:
+      'The degree to which citizens engage in political life — voting, deliberation, civic action — which requires informed and educated citizens.',
+  },
+  {
+    term: 'educational inequality',
+    definition:
+      'The uneven distribution of educational opportunities and outcomes across social groups — often correlated with income, race and geography.',
+  },
+  {
+    term: 'homeschooling',
+    definition:
+      'Education provided at home rather than in a school, ranging from structured curriculum to unstructured self-directed learning.',
+  },
+  {
+    term: 'learning pyramid',
+    definition:
+      'A folk-wisdom model claiming people retain different percentages of what they hear, read, see and do — influential but not scientifically validated.',
+  },
+  {
+    term: 'lifelong learning',
+    definition:
+      'The idea that education continues throughout life rather than ending at a fixed age — increasingly necessary as knowledge changes rapidly.',
+  },
+  {
+    term: 'literacy',
+    definition:
+      'The ability to read, write and understand text — a foundational skill for education, employment and civic participation.',
+  },
+  {
+    term: 'open educational resources',
+    definition:
+      'Freely available educational materials — courses, textbooks, tutorials — that can be accessed without cost or permission.',
+  },
+  {
+    term: 'project-based learning',
+    definition:
+      'An educational approach where students learn by completing substantial projects — designing, building, investigating — rather than through lectures.',
+  },
+  {
+    term: 'social networks',
+    definition:
+      'The web of relationships — family, friends, colleagues, mentors — that provide information, support and opportunity.',
+  },
+  {
+    term: 'standardized testing',
+    definition:
+      'Examinations administered and scored uniformly, used to compare students and provide credentials — efficient but controversial.',
+  },
+  {
+    term: 'structure',
+    definition:
+      'An organized framework that sequences learning and provides scaffolding — schedules, curricula, milestones — that makes complex learning manageable.',
+  },
+  {
+    term: 'unschoolers',
+    definition:
+      'Children educated without a formal curriculum — learning through self-directed exploration, play and real-world experience.',
+  },
+  {
+    term: 'unschooling',
+    definition:
+      'A practice of self-driven informal learning characterized by a lesson-free and curriculum-free implementation of homeschooling.',
+  },
+  {
+    term: 'double coincidence of wants',
+    definition:
+      'The requirement in barter that each party must have what the other wants at the same time — a problem that money and shared languages both solve.',
+  },
+  {
+    term: 'english',
+    definition:
+      'The most widely spoken Germanic language and the current global lingua franca, used in science, business, aviation and the internet.',
+  },
+  {
+    term: 'esperanto',
+    definition:
+      'The most widely spoken constructed auxiliary language, created by L.L. Zamenhof in 1887 as an international second language.',
+  },
+  {
+    term: 'large language models',
+    definition:
+      'AI systems trained on massive text corpora to predict and generate language — the basis of modern machine translation and chatbots.',
+  },
+  {
+    term: 'lingua francas',
+    definition:
+      'Languages used for communication between speakers of different native languages — such as English, Swahili or Arabic in their regions.',
+  },
+  {
+    term: 'linguistic relativity',
+    definition:
+      'The hypothesis that language influences or determines thought — that different languages encode different worldviews.',
+  },
+  {
+    term: 'lojban',
+    definition:
+      'A constructed logical language based on predicate logic, designed to eliminate ambiguity in communication, especially for human-machine interaction.',
+  },
+  {
+    term: 'machine translation',
+    definition:
+      'The automatic translation of text or speech from one language to another using computational methods.',
+  },
+  {
+    term: 'neural machine translation',
+    definition:
+      'Machine translation based on neural networks, achieving near-human quality for major languages.',
+  },
+  {
+    term: 'pidgins',
+    definition:
+      'Simplified contact languages that emerge when speakers of different languages need to communicate — with reduced grammar and vocabulary.',
+  },
+  {
+    term: 'pidgins and creoles',
+    definition:
+      'Contact languages that emerge from language contact — pidgins are simplified trade languages, creoles are pidgins that become native languages.',
+  },
+  {
+    term: 'toki pona',
+    definition:
+      'A minimalist constructed language with only about 120 words, designed to express complex ideas through simplicity.',
+  },
+  {
+    term: 'universal basic english',
+    definition:
+      'A proposed simplified version of English with 850 words, created by C.K. Ogden in 1930 as an international auxiliary language.',
+  },
+  {
+    term: 'agricultural societies',
+    definition:
+      'Societies based on farming rather than hunting and gathering, which developed cities, states and writing independently in several regions.',
+  },
+  {
+    term: 'digital orality',
+    definition:
+      'The blending of oral and literate modes in digital media — voice messages, video, podcasts — where speech and text combine in new ways.',
+  },
+  {
+    term: 'early mesopotamian cities',
+    definition:
+      'The first cities in human history, emerging in Mesopotamia around 4000 BCE — predating writing and demonstrating that civilization does not require literacy.',
+  },
+  {
+    term: 'epic poetry',
+    definition:
+      'Long narrative poems — like the Iliad and Odyssey — traditionally composed and transmitted orally before being written down.',
+  },
+  {
+    term: 'historical record',
+    definition:
+      'The documented account of past events — written records, artifacts and oral histories — used to reconstruct history.',
+  },
+  {
+    term: 'homeric question',
+    definition:
+      'The scholarly debate about how the Iliad and Odyssey were composed — oral tradition, written composition or a combination — resolved by Milman Parry\'s work on oral-formulaic composition.',
+  },
+  {
+    term: 'hunter-gatherer societies',
+    definition:
+      'The earliest human societies, living by hunting animals and gathering plants — persisting for hundreds of thousands of years without writing.',
+  },
+  {
+    term: 'law',
+    definition:
+      'A system of rules enforced by institutions — requiring written codes for complexity at scale, though customary law can operate orally.',
+  },
+  {
+    term: 'legal systems',
+    definition:
+      'The institutions and processes for creating, interpreting and enforcing rules — from customary law to formal legal codes.',
+  },
+  {
+    term: 'method of loci',
+    definition:
+      'A mnemonic technique associating information with familiar places — used by ancient orators to memorize long speeches.',
+  },
+  {
+    term: 'mnemonics',
+    definition:
+      'Techniques for improving memory — including rhythm, rhyme, visualization and the method of loci — essential for oral knowledge preservation.',
+  },
+  {
+    term: 'oral tradition',
+    definition:
+      'The transmission of knowledge, art, beliefs and culture through speech and song across generations — the primary mode of human communication before writing.',
+  },
+  {
+    term: 'oral-formulaic composition',
+    definition:
+      'A technique for composing epic poetry orally using stock phrases and repeated structures — enabling improvisation within tradition.',
+  },
+  {
+    term: 'orality and literacy',
+    definition:
+      'The distinction between oral and literate consciousness — how the medium of communication shapes thought and knowledge.',
+  },
+  {
+    term: 'science',
+    definition:
+      'The systematic study of the natural world through observation, experiment and theory — requiring accumulation of knowledge that writing enables at scale.',
+  },
+  {
+    term: 'songlines',
+    definition:
+      'Aboriginal Australian oral traditions that encode geography, history and law in song — allowing navigation and knowledge transmission across vast distances.',
+  },
+  {
+    term: 'agriculture',
+    definition:
+      'The practice of cultivating plants and raising animals for food — requiring planning for seasons and long-term thinking.',
+  },
+  {
+    term: 'amnesia',
+    definition:
+      'The loss of memory — either temporary or permanent — ranging from mild forgetfulness to complete inability to recall past events.',
+  },
+  {
+    term: 'animals',
+    definition:
+      'Living organisms that are not plants, fungi or microbes — ranging from insects to mammals, all of which navigate complex environments without clock time.',
+  },
+  {
+    term: 'biological rhythms',
+    definition:
+      'Periodic cycles in living organisms — circadian, ultradian, infradian and circannual — that organize physiology and behavior independently of clock time.',
+  },
+  {
+    term: 'children',
+    definition:
+      'Young humans who develop the concept of time gradually — infants live in the present, and the full concept emerges around age four.',
+  },
+  {
+    term: 'chronesthesia',
+    definition:
+      'The capacity for mental time travel — the ability to mentally reconstruct past events and imagine future scenarios.',
+  },
+  {
+    term: 'circadian rhythms',
+    definition:
+      'Approximately 24-hour biological cycles governing sleep-wake patterns, body temperature, hormone secretion and metabolism.',
+  },
+  {
+    term: 'clock time',
+    definition:
+      'The standardized measurement of duration using mechanical or electronic clocks — a cultural invention, not a natural fact.',
+  },
+  {
+    term: 'cyclical time',
+    definition:
+      'A concept of time as repeating cycles rather than linear progression — found in many Indigenous and Eastern traditions.',
+  },
+  {
+    term: 'digital age',
+    definition:
+      'The current era defined by digital technology, the internet and instant communication — dependent on timestamps and scheduled systems.',
+  },
+  {
+    term: 'dopamine',
+    definition:
+      'A neurotransmitter involved in motivation, reward and time perception — its dysregulation affects the experience of duration.',
+  },
+  {
+    term: 'event-based time',
+    definition:
+      'A concept of time measured by events rather than clocks — when the salmon run rather than at 3pm.',
+  },
+  {
+    term: 'hunter-gatherer',
+    definition:
+      'People who obtain food by hunting and gathering rather than farming — living without clock time for hundreds of thousands of years.',
+  },
+  {
+    term: 'industry',
+    definition:
+      'Large-scale production of goods using machinery and division of labor — requiring scheduling, coordination and clock time.',
+  },
+  {
+    term: 'mortality',
+    definition:
+      'The awareness that life is finite and that time is limited — a uniquely human burden enabled by the concept of time.',
+  },
+  {
+    term: 'parkinson\'s disease',
+    definition:
+      'A neurodegenerative disorder affecting movement and cognition, including distorted time perception and planning deficits.',
+  },
+  {
+    term: 'planning deficits',
+    definition:
+      'Impairments in the ability to formulate and execute plans — associated with damage to the prefrontal cortex and executive function.',
+  },
+  {
+    term: 'polychronic time',
+    definition:
+      'A cultural orientation where multiple things happen simultaneously rather than sequentially — common in Mediterranean and Latin American cultures.',
+  },
+  {
+    term: 'regret',
+    definition:
+      'The emotion of sadness or disappointment about past events — enabled by the ability to mentally revisit the past.',
+  },
+  {
+    term: 'scientific revolution',
+    definition:
+      'The period of rapid scientific advancement in the 16th-17th centuries — enabled by measurement, experimentation and the concept of time.',
+  },
+  {
+    term: 'seasonal cues',
+    definition:
+      'Environmental signals — like length of day, temperature and food availability — that trigger biological and behavioral changes across seasons.',
+  },
+  {
+    term: 'time perception',
+    definition:
+      'The subjective experience of duration — how long things feel — which depends on attention, emotion and biological rhythms.',
+  },
+  {
+    term: 'astrobiology',
+    definition:
+      'The study of life in the universe — its origin, distribution and future — including the search for life beyond Earth.',
+  },
+  {
+    term: 'brown dwarfs',
+    definition:
+      'Substellar objects too massive to sustain hydrogen fusion but massive enough to fuse deuterium — with surface temperatures as low as 300 Kelvin.',
+  },
+  {
+    term: 'dusty plasma crystals',
+    definition:
+      'Self-organizing structures of charged dust particles in plasma — laboratory examples of spontaneous order in ionized matter.',
+  },
+  {
+    term: 'exoplanets',
+    definition:
+      'Planets orbiting stars other than the Sun — thousands have been discovered, including potentially habitable worlds.',
+  },
+  {
+    term: 'hot jupiters',
+    definition:
+      'Gas giant exoplanets orbiting very close to their stars — too hot for life but useful for understanding planetary formation.',
+  },
+  {
+    term: 'liquid water',
+    definition:
+      'Water in liquid form — essential for life as we know it — requiring temperatures between 0°C and 100°C at standard pressure.',
+  },
+  {
+    term: 'neutron stars',
+    definition:
+      'The collapsed cores of massive stars — incredibly dense objects with extreme gravity and magnetic fields.',
+  },
+  {
+    term: 'nitrogen',
+    definition:
+      'A chemical element essential for life — a component of proteins, DNA and RNA — created in stellar nucleosynthesis.',
+  },
+  {
+    term: 'organic molecules',
+    definition:
+      'Carbon-based molecules — the building blocks of life — including amino acids, sugars, lipids and nucleic acids.',
+  },
+  {
+    term: 'oxygen',
+    definition:
+      'A chemical element essential for life — a component of water, respiration and many organic molecules — created in stellar nucleosynthesis.',
+  },
+  {
+    term: 'planetary systems',
+    definition:
+      'A star and its orbiting planets, moons, asteroids and comets — the typical configuration for planetary formation.',
+  },
+  {
+    term: 'plasma',
+    definition:
+      'A state of matter consisting of ionized gas — electrons and ions separated — found in stars, lightning and laboratory experiments.',
+  },
+  {
+    term: 'plasma life',
+    definition:
+      'A hypothetical form of life based on plasma physics rather than carbon chemistry — speculated but not proven to exist.',
+  },
+  {
+    term: 'red giants',
+    definition:
+      'Evolved stars in the late stages of life — expanded and cooler than main-sequence stars, with surface temperatures of 3,000-4,000 Kelvin.',
+  },
+  {
+    term: 'stellar nucleosynthesis',
+    definition:
+      'The process by which stars fuse lighter elements into heavier ones — creating carbon, oxygen, nitrogen and all elements heavier than hydrogen and helium.',
+  },
+  {
+    term: 'sun',
+    definition:
+      'The star at the center of our solar system — a main-sequence star with a core temperature of ~15 million Kelvin.',
+  },
+  {
+    term: 'super-earths',
+    definition:
+      'Exoplanets larger than Earth but smaller than Neptune — potentially rocky worlds that could be habitable.',
+  },
+  {
+    term: 'temperature',
+    definition:
+      'A measure of the average kinetic energy of particles — determining whether chemical bonds can form and whether life can exist.',
+  },
+  {
+    term: 'cell assemblies',
+    definition:
+      'Groups of neurons that fire together to encode a memory or concept — the distributed pattern of connections that constitutes memory.',
+  },
+  {
+    term: 'digital immortality',
+    definition:
+      'The idea of preserving a person\'s mind or memories in digital form — uploading consciousness to computers or AI systems.',
+  },
+  {
+    term: 'engram cells',
+    definition:
+      'The specific neurons that encode a particular memory — identified and manipulated using optogenetics.',
+  },
+  {
+    term: 'engrams',
+    definition:
+      'The physical traces of memory in the brain — patterns of strengthened synaptic connections between neurons.',
+  },
+  {
+    term: 'identity',
+    definition:
+      'The sense of self — who you are — shaped by memories, experiences, relationships and the continuity of consciousness.',
+  },
+  {
+    term: 'memory enhancement',
+    definition:
+      'The use of technology or drugs to improve memory — from mnemonics to brain implants to genetic modification.',
+  },
+  {
+    term: 'optogenetics',
+    definition:
+      'A technique using light-sensitive proteins to control neuron activity — enabling precise manipulation of brain circuits.',
+  },
+  {
+    term: 'synaptic plasticity',
+    definition:
+      'The ability of synaptic connections to strengthen or weaken with use — the molecular basis of learning and memory.',
+  },
+  {
+    term: 'cosmic topology',
+    definition:
+      'The global shape of the universe — whether space wraps around on itself — distinct from local curvature and potentially unobservable if the universe is very large.',
+  },
+  {
+    term: 'curvature',
+    definition:
+      'The bending of spacetime caused by mass and energy — measured in cosmology through the geometry of the early universe.',
+  },
+  {
+    term: 'flat universe',
+    definition:
+      'A universe with zero spatial curvature where Euclidean geometry holds — consistent with current measurements but possibly finite if topology is non-trivial.',
+  },
+  {
+    term: 'the arrow of time',
+    definition:
+      'The observed direction of time from past to future — linked to entropy increase and potentially affected by the universe\'s global structure.',
+  },
+  {
+    term: 'three-torus',
+    definition:
+      'A finite flat three-dimensional space made by identifying opposite faces of a cube — unbounded despite having finite volume.',
+  },
+  {
+    term: 'consciousness',
+    definition:
+      'The subjective experience of being — the felt quality of thoughts, sensations and perceptions, distinct from the information processing that produces them.',
+  },
+  {
+    term: 'global workspace',
+    definition:
+      'A proposed mechanism of consciousness where information becomes globally available to the whole system — the broadcast that makes content conscious.',
+  },
+  {
+    term: 'global workspace theory',
+    definition:
+      'A theory of consciousness proposing that the brain has a global workspace where information is broadcast to all modules — consciousness is the sharing, not the processing.',
+  },
+  {
+    term: 'hard problem of consciousness',
+    definition:
+      'Chalmers\' formulation of why physical processes give rise to subjective experience — why there is something it is like to be a system rather than nothing.',
+  },
+  {
+    term: 'intelligence',
+    definition:
+      'The capacity to learn, reason, solve problems and adapt — defined by what a system can do rather than what it is like to be it.',
+  },
+  {
+    term: 'philosophical zombies',
+    definition:
+      'Hypothetical beings physically identical to humans but lacking consciousness — their conceivability suggests intelligence and consciousness are independent properties.',
+  },
+  {
+    term: 'split-brain',
+    definition:
+      'A condition where the corpus callosum is severed, disconnecting the brain\'s hemispheres — revealing that intelligent processing and conscious awareness can operate independently.',
+  },
+  {
+    term: 'subliminal processing',
+    definition:
+      'The processing of stimuli below the threshold of conscious awareness — showing that the brain handles information without awareness.',
+  },
+  {
+    term: 'chinese room',
+    definition:
+      'Searle\'s argument that a person manipulating symbols in a room produces intelligent-looking output without understanding — syntax is not semantics, computation is not mind.',
+  },
+  {
+    term: 'associative',
+    definition:
+      'A mathematical property where grouping does not matter: (a op b) op c = a op (b op c) — required for CRDT merge operations.',
+  },
+  {
+    term: 'cap theorem',
+    definition:
+      'The theorem that a distributed system can guarantee at most two of consistency, availability and partition tolerance — explaining why CRDTs choose availability.',
+  },
+  {
+    term: 'commutative',
+    definition:
+      'A mathematical property where order does not matter: a op b = b op a — required for CRDT merge operations so concurrent updates converge.',
+  },
+  {
+    term: 'crdt',
+    definition:
+      'A data structure replicated across machines that guarantees convergence — any replicas applying the same operations reach the same state regardless of order.',
+  },
+  {
+    term: 'distributed systems',
+    definition:
+      'Systems where components run on multiple machines connected by a network — requiring coordination, replication and fault tolerance.',
+  },
+  {
+    term: 'eventual consistency',
+    definition:
+      'The guarantee that replicas of data will eventually agree if no new updates are made — achievable without coordination in distributed systems.',
+  },
+  {
+    term: 'idempotent',
+    definition:
+      'A mathematical property where applying an operation multiple times has the same effect as applying it once — required for CRDT merge operations.',
+  },
+  {
+    term: 'last-writer-wins register',
+    definition:
+      'A CRDT that resolves concurrent writes by keeping the one with the latest timestamp — simple but can lose updates.',
+  },
+  {
+    term: 'local-first software',
+    definition:
+      'Applications designed to work primarily on the local device, with synchronization to other devices happening in the background.',
+  },
+  {
+    term: 'operation-based crdt',
+    definition:
+      'A CRDT that replicates operations rather than state — more efficient but requires causal ordering to ensure correct convergence.',
+  },
+  {
+    term: 'or-set',
+    definition:
+      'An observed-remove set CRDT that tracks unique tags for each addition so removals only delete what they observed — concurrent additions survive.',
+  },
+  {
+    term: 'state-based crdt',
+    definition:
+      'A CRDT that replicates full state and merges using a join operation — simpler but potentially expensive for large data.',
+  },
+  {
+    term: 'baconian method',
+    definition:
+      'The systematic method of scientific inquiry — careful observation, documentation and induction — named for Francis Bacon and central to cryptozoological fieldwork.',
+  },
+  {
+    term: 'bigfoot',
+    definition:
+      'A large hairy bipedal creature reported across North America — the most famous cryptid, with thousands of sightings but no conclusive physical evidence.',
+  },
+  {
+    term: 'chupacabra',
+    definition:
+      'A goat-sucking creature reported in Puerto Rico and the Americas — likely a misidentified coyote or dog with mange.',
+  },
+  {
+    term: 'cryptid',
+    definition:
+      'A creature whose existence is reported but not confirmed by science — the subject of cryptozoology.',
+  },
+  {
+    term: 'cryptozoology',
+    definition:
+      'The study of animals whose existence is reported but not confirmed — occupying the boundary between zoology and folklore.',
+  },
+  {
+    term: 'deep-sea creatures',
+    definition:
+      'Organisms living in the ocean depths — many species remain undiscovered, making the deep sea a legitimate frontier for new animal discoveries.',
+  },
+  {
+    term: 'okapi',
+    definition:
+      'A giraffe relative discovered by Western science in 1901 — previously known only to local people — proving that unknown large mammals can be real.',
+  },
+  {
+    term: 'pareidolia',
+    definition:
+      'The tendency to perceive meaningful patterns in random or ambiguous stimuli — explaining why blurry photos and footprints seem to show cryptids.',
+  },
+  {
+    term: 'precautionary principle',
+    definition:
+      'The principle that potential harm justifies preventive action even without full proof — applied differently by cryptozoology believers and skeptics.',
+  },
+  {
+    term: 'pseudoscience',
+    definition:
+      'Claims presented as scientific but lacking empirical support or methodological rigor — a label critics apply to much cryptozoology.',
+  },
+  {
+    term: 'saola',
+    definition:
+      'A forest antelope discovered in Vietnam in 1992 — among the rarest large mammals on Earth — proving cryptids can be real.',
+  },
+  {
+    term: 'the loch ness monster',
+    definition:
+      'A lake-dwelling serpent reported in Scotland since 1933 — the most famous lake cryptid, with disputed photographs but no verified specimen.',
+  },
+  {
+    term: 'yeti',
+    definition:
+      'A Himalayan ape-like creature reported since the 19th century — subject of expeditions including a 2019 DNA study that identified bear and other animal DNA.',
+  },
+  {
+    term: 'thylacine',
+    definition:
+      'The Tasmanian tiger — a marsupial wolf declared extinct in 1936 but with persistent unconfirmed sightings.',
+  },
+  {
     term: 'pruitt-igoe',
     definition:
       'A public housing project in St. Louis demolished in 1972, which became a symbol of the failure of modernist urban planning and brutalist architecture.',
