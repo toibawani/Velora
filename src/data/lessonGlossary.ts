@@ -12028,6 +12028,56 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The constant A in the Arrhenius equation, related to how often molecules collide in a useful orientation.',
   },
+  {
+    term: 'electric potential',
+    definition:
+      'The electric potential energy per unit charge at a point, measured in joules per coulomb, or volts.',
+  },
+  {
+    term: 'potential difference',
+    definition:
+      'The difference in electric potential between two points. It is what a voltmeter measures and what people usually mean by voltage.',
+  },
+  {
+    term: 'volt',
+    definition:
+      'The unit of potential difference. One volt is one joule per coulomb, so a charge of one coulomb moving through one volt gains or loses one joule.',
+  },
+  {
+    term: 'coulomb',
+    definition:
+      'The unit of electric charge. One coulomb is a large amount of charge; a current of one ampere moves one coulomb per second.',
+  },
+  {
+    term: 'joule',
+    definition:
+      'The unit of energy. One joule is the energy needed to lift a small apple about one metre, or one watt of power for one second.',
+  },
+  {
+    term: 'electronvolt',
+    definition:
+      'The energy gained by one electron when it is accelerated through one volt. It equals about 1.60 x 10^-19 joules.',
+  },
+  {
+    term: 'capacitor',
+    definition:
+      'A device that stores charge and electric potential energy on two conducting plates separated by an insulator.',
+  },
+  {
+    term: 'capacitance',
+    definition:
+      'The charge a capacitor stores per volt, written C = Q/V and measured in farads.',
+  },
+  {
+    term: 'farad',
+    definition:
+      'The unit of capacitance. One farad is one coulomb per volt, and is so large that most capacitors are measured in microfarads or nanofarads.',
+  },
+  {
+    term: 'electromotive force',
+    definition:
+      'The energy supplied per unit charge around a circuit by a source such as a battery or generator, often called emf. Around a changing magnetic field it is more useful than a single voltage.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
