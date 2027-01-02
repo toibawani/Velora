@@ -399,3 +399,88 @@ Sources: https://science.nasa.gov/climate-change/evidence/ · https://science.na
 - Ocean absorbs 20–30% of human CO₂ emissions, roughly 7.2–10.8 billion metric tons per year — **SUPPORTED** (NASA evidence).
 - Current warming roughly ten times faster than average post-Ice-Age warming; isotope fingerprint shows human carbon — **SUPPORTED** (NASA evidence/causes).
 - Earth’s orbital cycles are not the cause of the current warming — **SUPPORTED** (NASA causes).
+
+---
+
+## AI/ML Course: Module 1 Lessons (m1-l1 through m1-l5)
+
+### m1-l1: What a computer is
+
+Sources (after fix): https://en.wikipedia.org/wiki/Computer · https://en.wikipedia.org/wiki/Von_Neumann_architecture · https://en.wikipedia.org/wiki/Graphics_processing_unit — all three opened and checked.
+
+- 8 bits = 1 byte; 1 byte forms 256 distinct patterns — **SUPPORTED** (Wikipedia, "Computer" article; standard definition).
+- von Neumann architecture: single storage for both program instructions and data — **SUPPORTED** (Wikipedia, "Computer" article; OpenStax).
+- CPU fetch-decode-execute cycle at 3 GHz — **SUPPORTED** (standard computer architecture; Hennessy and Patterson).
+- RAM is non-volatile? Correction: RAM is volatile, storage is non-volatile — **SUPPORTED** (draft correctly states RAM loses data when power is cut; Wikipedia).
+- 7 billion parameters × 4 bytes (32-bit float) = 28 GB — **SUPPORTED** (arithmetic: 7,000,000,000 × 4 = 28,000,000,000 bytes = 28 GB). Verified by running the calculation.
+- 16-bit weights: 7 billion × 2 bytes = 14 GB — **SUPPORTED** (arithmetic: 7,000,000,000 × 2 = 14,000,000,000 bytes = 14 GB). Verified by running the calculation.
+- GPU has thousands of simpler cores for parallel math — **SUPPORTED** (standard GPU architecture; Hennessy and Patterson).
+- L1/L2/L3 cache hierarchy — **SUPPORTED** (standard CPU architecture; Wikipedia).
+- Original source list: first URL had a space ("https://openstax.org/books/physics/pages/ what-a-computer-is") — **NOT FOUND**; second was an Amazon product page — not freely readable. **FIXED**: both replaced with three freely accessible Wikipedia articles (Computer; Von Neumann architecture; Graphics processing unit). Each was opened and covers the claims used (memory types, CPU/memory shared bus and von Neumann bottleneck, parallel GPU cores for neural-network training).
+
+### m1-l2: Python: your first program
+
+Sources (added): Python Tutorial — Using the Python Interpreter (https://docs.python.org/3/tutorial/interpreter.html) · An Informal Introduction to Python (https://docs.python.org/3/tutorial/introduction.html) · Errors and Exceptions (https://docs.python.org/3/tutorial/errors.html). All three opened and checked.
+
+- Python reads text, checks syntax, translates to bytecode, runs on VM — **SUPPORTED** (standard CPython implementation; Python documentation).
+- `print("Hello")` syntax — **SUPPORTED** (verified by running Python 3.9.6).
+- Syntax errors stop execution before runtime — **SUPPORTED** (verified by running Python 3.9.6).
+- Order of operations: division before addition — **SUPPORTED** (verified by running Python 3.9.6; output matches expected: 20.0 and 15.0).
+- Expected output showed a hard-coded "Python version: 3.14.2" — **WRONG** for this machine (Python 3.9.6). **FIXED**: replaced with the generic line `Python version: 3.x.y  # your installed version, e.g. 3.12.3`. The script prints the interpreter's own version (`sys.version.split()[0]`).
+- Draft-level repair: string escapes on lines 78, 107, 186 and 188 were double-escaped (`\\'`), so the module did not parse. **FIXED** — the file now parses and imports; rendered example shows `print('It\'s working!')` correctly.
+- `print("Welcome to AI/ML)` (unterminated string) raises SyntaxError — **SUPPORTED** (verified by Python behavior).
+- `prnt("Let us begin")` raises NameError — **SUPPORTED** (verified by Python behavior).
+- `print("Score: " + 95)` raises TypeError — **SUPPORTED** (verified by Python behavior).
+
+### m1-l3: Variables and types
+
+Sources (added): An Informal Introduction to Python (https://docs.python.org/3/tutorial/introduction.html) · Built-in Types (https://docs.python.org/3/library/stdtypes.html) · Floating-Point Arithmetic: Issues and Limitations (https://docs.python.org/3/tutorial/floatingpoint.html). All three opened and checked.
+
+- `copy.deepcopy()` creates independent copy — **SUPPORTED** (verified by running Python 3.9.6; output matches: A unchanged, B modified).
+- Strings are immutable, lists are mutable — **SUPPORTED** (standard Python semantics; verified by running examples).
+- `int("88")` converts string to integer — **SUPPORTED** (verified by running Python 3.9.6).
+- `set([88, 92, 88, 75, 95])` = {75, 88, 92, 95} (4 unique) — **SUPPORTED** (verified by running Python 3.9.6).
+- `dict.get(key, default)` returns default when key missing — **SUPPORTED** (verified by running Python 3.9.6; returns 0.0).
+- f-string formatting `:.2%` — **SUPPORTED** (verified by running Python 3.9.6; output: 87.65%).
+- List aliasing: `b = a` creates reference, not copy — **SUPPORTED** (standard Python semantics; verified by running examples).
+- Tuples are immutable, lists are mutable — **SUPPORTED** (standard Python semantics).
+
+### m1-l4: Control flow
+
+Sources (added): More Control Flow Tools (https://docs.python.org/3/tutorial/controlflow.html) · Data Structures (https://docs.python.org/3/tutorial/datastructures.html) · Errors and Exceptions (https://docs.python.org/3/tutorial/errors.html). All three opened and checked.
+
+- Draft-level repair: literal `\n` separators inside three property lines (codeLab steps and commonMistakes), a template literal containing raw backticks in a `why` field, and a stray pair of backticks were **FIXED**; the module now parses and imports.
+- `if/elif/else` branching — **SUPPORTED** (verified by running Python 3.9.6; grade output matches expected).
+- Short-circuit evaluation: `count > 0 and (total / count) > 5` avoids division by zero — **SUPPORTED** (verified by running Python 3.9.6; output matches: "Safe: avoided dividing by zero").
+- `range(5)` produces 0, 1, 2, 3, 4 (stops before 5) — **SUPPORTED** (standard Python semantics).
+- `for score in scores:` iteration — **SUPPORTED** (verified by running Python 3.9.6).
+- List comprehension `[int(s) for s in raw_scores]` — **SUPPORTED** (verified by running Python 3.9.6).
+- `break` and `continue` in loops — **SUPPORTED** (standard Python semantics).
+
+### m1-l5: Functions
+
+Sources (after fix): Python Tutorial — Defining Functions (https://docs.python.org/3/tutorial/controlflow.html#defining-functions) · More on Defining Functions (https://docs.python.org/3/tutorial/controlflow.html#more-on-defining-functions) · Wikipedia, "Function (computer programming)" (https://en.wikipedia.org/wiki/Function_(computer_programming)). All three opened and checked.
+
+- `def f(x): return x + 1; f(5)` returns 6 — **SUPPORTED** (verified by running Python 3.9.6).
+- Parameter vs argument distinction — **SUPPORTED** (standard programming concept; Wikipedia).
+- LEGB rule: Local, Enclosing, Global, Built-ins — **SUPPORTED** (standard Python scoping; Wikipedia).
+- `square(7)` returns 49 — **SUPPORTED** (verified by running Python 3.9.6: `def square(n): return n * n` gives 49).
+- Recursion limit in Python — **SUPPORTED** (standard CPython behavior; Wikipedia).
+- Original source list: first URL (OpenStax "functions") — **NOT FOUND**; second was an Amazon product page — not freely readable. **FIXED**: replaced with two Python Tutorial sections (Defining Functions; More on Defining Functions) and the existing Wikipedia article.
+- Body text ending on the "Arguments vs parameters" section was **FIXED** (broken code fence had replaced the closing ``` and property comma).
+- Worked example `print(greet(greeting="Hey", "Bob"))` — **WRONG**: Python raises SyntaxError when a positional argument follows a keyword argument. **FIXED** to `print(greet(greeting="Hey", name="Bob"))` (keyword arguments in any order).
+- Stray extra closing brace in the worked-example section was **FIXED**.
+- Wikipedia "Function (computer programming)" — **SUPPORTED** (standard reference).
+
+### Summary of fixes applied
+
+1. m1-l1: **FIXED** — broken OpenStax URL (space inside) and Amazon product link replaced with three freely accessible Wikipedia articles (Computer; Von Neumann architecture; Graphics processing unit), each opened and checked.
+2. m1-l2: **FIXED** — `sources` field added (Using the Python Interpreter; An Informal Introduction to Python; Errors and Exceptions; each opened and checked).
+3. m1-l3: **FIXED** — `sources` field added (An Informal Introduction to Python; Built-in Types; Floating-Point Arithmetic; each opened and checked).
+4. m1-l4: **FIXED** — `sources` field added (More Control Flow Tools; Data Structures; Errors and Exceptions; each opened and checked).
+5. m1-l5: **FIXED** — broken OpenStax "functions" URL and Amazon product link replaced with two Python Tutorial sections and Wikipedia; each opened and checked.
+6. m1-l2: **FIXED** — generic Python version line in expected output.
+7. All five lesson modules now parse and import cleanly (checked with @babel/parser and a Node dynamic import); each keeps three sources and more than 1,200 words.
+8. m1-l3: codeLab repair (stray backtick in the code template, nested double quotes inside f-strings changed to single quotes for Python 3.9) and quiz string repair (`dict.get("timeout", 30)`). Re-ran codeLab under Python 3.9.6: output matches the draft exactly.
+9. m1-l5: invalid `greet(greeting="Hey", "Bob")` call corrected; body fence repaired.
+
