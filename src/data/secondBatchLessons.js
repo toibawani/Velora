@@ -90,75 +90,25 @@ export const GEOGRAPHY_EXTRA = {
   title: 'Water underground',
   intro: 'The landscape that is built by being dissolved.',
   topics: [
-    {
-      id: 'caves',
-      title: 'Caves',
-      kicker: 'A hole in the rock that water made by taking it away',
-      minutes: 14,
-      reviewed: false,
-      story:
-        'In 1940 four teenagers followed their dog into a hole in the hills of southern France and found a gallery of painted animals. The cave at Lascaux is dated to roughly 17,000 to 21,000 years ago, and the paintings are among the best evidence of what people were doing before writing. The cave itself is older still, and it was made by a process that has nothing to do with people. Rain fell on a [[limestone]] hillside, picked up carbon dioxide from the soil, and became a weak acid. Over hundreds of thousands of years that acid dissolved the rock along cracks and carried the calcium away in solution. The empty space is the negative of the stone that left. A cave is not a hole that water flowed through, and a [[karst]] landscape is what the surface looks like when the process has been at work for a long time. It is a hole that water took away, molecule by molecule.',
-      sections: [
-        {
-          heading: 'Limestone and weak acid',
-          body:
-            'Most large caves form in [[limestone]], a rock made mainly of calcium carbonate, which is the same material as chalk and seashells. Rain is naturally slightly acidic because it dissolves carbon dioxide from the air, and it becomes more acidic as it passes through soil, where decaying plants add more. The acid reacts with calcium carbonate and converts it into calcium bicarbonate, which dissolves in water. The reaction is reversible, which is the key to everything that follows. Where water flows and carries the bicarbonate away, rock is removed. Where water evaporates or loses carbon dioxide, the reaction runs backwards and calcium carbonate is deposited again. One reaction, two directions, and the whole landscape is built from the difference.',
-        },
-        {
-          heading: 'How a passage grows',
-          body:
-            'Water finds the smallest crack, because that is where it can move. It widens the crack by dissolving the walls, which lets more water through, which widens it further. The feedback is the same shape as the one that makes a river bend. Most of the growth happens at the water table, where the water is in contact with the rock for longest, and the result is often a network of horizontal passages rather than a single tunnel. When the land rises or the water table falls, the passages drain and a new level forms below. That is why many cave systems have several stacked floors, and why a cave that is dry today may have been full of water in the past. The shape records the history of the water table. A passage that is now a dry upper gallery and a wet lower one is not two caves. It is one cave at two moments, and the vertical distance between them is a measure of how far the water table has fallen.',
-        },
-        {
-          heading: 'Stalactites, stalagmites and a very slow clock',
-          body:
-            'A cave that drains begins to decorate itself. Water dripping from the roof loses carbon dioxide to the cave air, becomes less able to hold the dissolved carbonate, and deposits a ring of calcite where the drop hangs. Over centuries the ring becomes a spike, and the spike becomes a stalactite. Water that falls to the floor deposits another ring there, and the pile grows upward as a stalagmite. When the two meet, the column is called a pillar. Growth rates are typically a fraction of a millimetre a year for a [[speleothem]], so a metre-tall formation can be tens of thousands of years old. That slowness is what makes them useful: the layers inside record the chemistry of the water at the time, and the oxygen isotopes in the calcite track temperature and rainfall.',
-        },
-        {
-          heading: 'Worked example: dating a stalagmite',
-          body:
-            'A stalagmite is a layered record, so read it like one. Take a cross-section and count the visible bands, which usually represent annual growth but not always. Sample thin layers from bottom to top. Measure uranium and thorium isotopes: uranium-238 decays to thorium-230 with a half-life of about 75,000 years, and because the calcite takes up uranium but almost no thorium when it forms, the ratio gives the age since each layer was deposited. Plot age against depth and check that the order is consistent. Then measure oxygen isotopes in the same layers. A shift toward heavier oxygen often indicates a drier or cooler period, depending on the region. Finally compare the record with an independent one, such as a nearby lake core or an ice core. If two records from different archives agree, the conclusion is strong. If they disagree, the disagreement is the interesting result.',
-        },
-        {
-          heading: 'Life in the dark',
-          body:
-            'Caves are not empty. Some animals live their whole lives in them and have lost eyes and pigment, because both cost energy and neither is useful in permanent darkness. Others use caves for part of the year, as roosts or hibernation sites, and depend on the cave for protection from weather and predators. Microbes live in the rock and in the water, and some get their energy from chemical reactions rather than sunlight. That last point matters beyond the cave: a community that runs on chemistry rather than light shows that life does not need the Sun directly, which is relevant to the search for life elsewhere. It also makes caves a place where an oil spill or a change in groundwater can do damage that is invisible from the surface.',
-        },
-        {
-          heading: 'The mistake: caves are random holes',
-          body:
-            'The first mistake is to think a cave is a random void. Its shape is determined by the rock, the joints, the water table and the direction of flow, and a trained eye can read the sequence. The second is to think that the formations are permanent. A stalactite grows for millennia and can be broken by a single careless visitor, and many caves are now closed or routed to protect them. The third is to treat groundwater as a separate subject. A cave system is a plumbing network, and what enters it at a sinkhole can appear in a spring kilometres away. Pollution that vanishes underground has not vanished; it has been stored or moved, and the timetable is not visible from the surface. A spring that runs clear for decades can carry a plume that entered a crack twenty years earlier, which is why tracing groundwater is an exercise in delayed evidence. The cave is the place where that delay becomes visible, if anyone is looking.',
-        },
-        {
-          heading: 'What is not settled',
-          body:
-            'The dating of cave art is argued, because the paintings themselves are hard to date directly and the charcoal or calcite associated with them may be older or younger than the painting. The origins of some cave systems are also debated: dissolution is the standard explanation, but some passages fit a model in which water flowed under pressure from below. And the microbial communities are so poorly sampled that the estimate of how much of the deep biosphere is known is closer to a guess than a measurement. The caves themselves are not mysterious. They are a chemical process running slowly in the dark, and that is strange enough.',
-        },
-      ],
-      connections: [
-        'The rivers lesson is the surface version of the same water, and a cave is what happens when it goes underground.',
-        'The chemistry of acids and bases explains both the dissolving and the depositing, which is one reaction run in two directions.',
-        'Archaeology and palaeontology use caves as archives, because they preserve material that the open air destroys.',
-      ],
-      uncertainty:
-        'The age of cave art, the origin of some deep passages, and the size of the cave microbial biosphere are all uncertain. Dating depends on material that may not belong to the painting.',
-      career:
-        'Hydrology, environmental monitoring, tourism, archaeology and conservation all meet underground, and each depends on reading a cave correctly.',
-      sources: [
-        {
-          label: 'USGS, Karst aquifers and cave formation',
-          url: 'https://www.usgs.gov/centers/water-resources/science/karst-aquifers',
-        },
-        {
-          label: 'Wikipedia, Cave (formation, speleothems and cave life)',
-          url: 'https://en.wikipedia.org/wiki/Cave',
-        },
-        {
-          label: 'Wikipedia, Lascaux (the 1940 discovery and the paintings)',
-          url: 'https://en.wikipedia.org/wiki/Lascaux',
-        },
-      ],
-    },
+    { id: "caves", title: "Caves", kicker: "A hole in the rock that water made by taking it away", minutes: 14,
+        story: "In 1940 four teenagers followed their dog into a hole in the hills of southern France and found a gallery of painted animals. The cave at Lascaux is dated to roughly 17,000 to 21,000 years ago, and the paintings are among the best evidence of what people were doing before writing. The cave itself is older still, and it was made by a process that has nothing to do with people. Rain fell on a [[limestone]] hillside, picked up [[carbon dioxide|carbon dioxide]] from the soil, and became a weak acid. Over hundreds of thousands of years that acid dissolved the rock along cracks and carried the calcium away in solution. The empty space is the negative of the stone that left. A cave is not a hole that water flowed through, and a [[karst]] landscape is what the surface looks like when the process has been at work for a long time. It is a hole that water took away, molecule by molecule.",
+        sections: [
+          { heading: "Limestone and weak acid", body: "Most large caves form in [[limestone]], a rock made mainly of calcium carbonate, which is the same material as chalk and seashells. Rain is naturally slightly acidic because it dissolves carbon dioxide from the air, and it becomes more acidic as it passes through soil, where decaying plants add more. The acid reacts with calcium carbonate and converts it into calcium bicarbonate, which dissolves in water. The reaction is reversible, which is the key to everything that follows. Where water flows and carries the bicarbonate away, rock is removed. Where water evaporates or loses carbon dioxide, the reaction runs backwards and calcium carbonate is deposited again. One reaction, two directions, and the whole landscape is built from the difference." },
+          { heading: "How a passage grows", body: "Water finds the smallest crack, because that is where it can move. It widens the crack by dissolving the walls, which lets more water through, which widens it further. The [[feedback|feedback]] is the same shape as the one that makes a river bend. Most of the growth happens at the water table, where the water is in contact with the rock for longest, and the result is often a network of horizontal passages rather than a single tunnel. When the land rises or the water table falls, the passages drain and a new level forms below. That is why many cave systems have several stacked floors, and why a cave that is dry today may have been full of water in the past. The shape records the history of the water table. A passage that is now a dry upper gallery and a wet lower one is not two caves. It is one cave at two moments, and the vertical distance between them is a measure of how far the water table has fallen." },
+          { heading: "Stalactites, stalagmites and a very slow clock", body: "A cave that drains begins to decorate itself. Water dripping from the roof loses carbon dioxide to the cave air, becomes less able to hold the dissolved carbonate, and deposits a ring of calcite where the drop hangs. Over centuries the ring becomes a spike, and the spike becomes a stalactite. Water that falls to the floor deposits another ring there, and the pile grows upward as a stalagmite. When the two meet, the column is called a pillar. Growth rates are typically a fraction of a millimetre a year for a [[speleothem]], so a metre-tall formation can be tens of thousands of years old. That slowness is what makes them useful: the layers inside record the chemistry of the water at the time, and the oxygen isotopes in the calcite track [[temperature|temperature]] and rainfall." },
+          { heading: "Worked example: dating a stalagmite", body: "A stalagmite is a layered record, so read it like one. Take a cross-section and count the visible bands, which usually represent annual growth but not always. Sample thin layers from bottom to top. Measure uranium and thorium isotopes: uranium-238 decays to thorium-230 with a [[half-life|half-life]] of about 75,000 years, and because the calcite takes up uranium but almost no thorium when it forms, the ratio gives the age since each layer was deposited. Plot age against depth and check that the order is consistent. Then measure oxygen isotopes in the same layers. A shift toward heavier oxygen often indicates a drier or cooler period, depending on the region. Finally compare the record with an independent one, such as a nearby lake core or an ice core. If two records from different archives agree, the conclusion is strong. If they disagree, the disagreement is the interesting result." },
+          { heading: "Life in the dark", body: "Caves are not empty. Some animals live their whole lives in them and have lost eyes and pigment, because both cost energy and neither is useful in permanent darkness. Others use caves for part of the year, as roosts or [[hibernation|hibernation]] sites, and depend on the cave for protection from weather and predators. Microbes live in the rock and in the water, and some get their energy from chemical reactions rather than sunlight. That last point matters beyond the cave: a community that runs on chemistry rather than light shows that life does not need the Sun directly, which is relevant to the search for life elsewhere. It also makes caves a place where an oil spill or a change in groundwater can do damage that is invisible from the surface." },
+          { heading: "The mistake: caves are random holes", body: "The first mistake is to think a cave is a random void. Its shape is determined by the rock, the joints, the water table and the direction of flow, and a trained eye can read the sequence. The second is to think that the formations are permanent. A stalactite grows for millennia and can be broken by a single careless visitor, and many caves are now closed or routed to protect them. The third is to treat groundwater as a separate subject. A cave system is a plumbing network, and what enters it at a sinkhole can appear in a spring kilometres away. Pollution that vanishes underground has not vanished; it has been stored or moved, and the timetable is not visible from the surface. A spring that runs clear for decades can carry a plume that entered a crack twenty years earlier, which is why tracing groundwater is an exercise in delayed evidence. The cave is the place where that delay becomes visible, if anyone is looking." },
+          { heading: "What is not settled", body: "The dating of cave art is argued, because the paintings themselves are hard to date directly and the charcoal or calcite associated with them may be older or younger than the painting. The origins of some cave systems are also debated: dissolution is the standard explanation, but some passages fit a model in which water flowed under pressure from below. And the microbial communities are so poorly sampled that the estimate of how much of the deep [[biosphere|biosphere]] is known is closer to a guess than a measurement. The caves themselves are not mysterious. They are a chemical process running slowly in the dark, and that is strange enough." },
+        ],
+        connections: ["The rivers lesson is the surface version of the same water, and a cave is what happens when it goes underground.", "The chemistry of acids and bases explains both the dissolving and the depositing, which is one reaction run in two directions.", "Archaeology and palaeontology use caves as archives, because they preserve material that the open air destroys."],
+        uncertainty: "The age of cave art, the origin of some deep passages, and the size of the cave microbial biosphere are all uncertain. Dating depends on material that may not belong to the painting.",
+        career: "Hydrology, environmental monitoring, tourism, archaeology and conservation all meet underground, and each depends on reading a cave correctly.",
+        sources: [
+          { label: "USGS, Karst aquifers and cave formation", url: "https://www.usgs.gov/centers/water-resources/science/karst-aquifers" },
+          { label: "Wikipedia, Cave (formation, speleothems and cave life)", url: "https://en.wikipedia.org/wiki/Cave" },
+          { label: "Wikipedia, Lascaux (the 1940 discovery and the paintings)", url: "https://en.wikipedia.org/wiki/Lascaux" },
+        ] },
   ],
 };
 
