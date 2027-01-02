@@ -98,17 +98,6 @@
     "deep-dives/backpropagation",
     "deep-dives/transformers",
     "deep-dives/attention",
-    "deep-dives/large-language-model",
-    "deep-dives/reinforcement-learning",
-    "deep-dives/deep-learning",
-    "deep-dives/computer-vision",
-    "deep-dives/natural-language-processing",
-    "deep-dives/machine-learning",
-    "deep-dives/neural-network",
-    "deep-dives/mlops",
-    "deep-dives/ai-ethics",
-    "deep-dives/model-evaluation",
-    "deep-dives/capstone-project",
-    "deep-dives/statistics"
+    "deep-dives/deep-learning"
   ]
 }
