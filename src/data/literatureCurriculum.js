@@ -68,63 +68,29 @@ export const LITERATURE_CURRICULUM = {
       title: 'Short forms',
       intro: 'Two shapes that do a lot in a small space: the story read in one sitting, and the poem built from separate couplets.',
       topics: [
-        {
-          id: 'short-story',
-          title: 'Short Story',
-          kicker: 'A form built to be read without stopping',
-          minutes: 15,
-          story: 'A novel can afford to lose you for twenty pages and win you back. A short story cannot, which is why it is not a small novel but a different machine. Edgar Allan Poe said the whole thing in 1842: a tale should be read at a single sitting, because any interruption breaks the spell it is trying to work. Everything about the form follows from that one constraint.',
-          sections: [
-            {
-              heading: 'Poe’s rule, and what it costs',
-              body: 'Poe’s review of Hawthorne’s tales argued for {{unity of effect}}: a story should aim at one impression and let nothing distract from it. That rules out subplots, most of a childhood, and the kind of detail a novel uses to build a world. What is left is compression, and compression is the form’s whole pleasure. A story can begin after the argument has started and end before the consequences arrive, which is why the best ones feel like a window opened on something already in progress.',
-            },
-            {
-              heading: 'Where the form came from',
-              body: 'The short story has two parents. One is the oral tale, and its written descendant is Boccaccio’s Decameron of 1353, a hundred stories told by ten people hiding from a plague. The other is the nineteenth-century magazine. Cheap printing created a market for fiction that would fit between advertisements, and writers wrote to that size: Maupassant in France, Chekhov in Russia, and in the twentieth century Katherine Mansfield, whose “The Garden Party” is about a party and a death and does not raise its voice once. The form is a product of its market as much as of its art.',
-            },
-            {
-              heading: 'The ending that is not a twist',
-              body: 'Twist endings are the form’s cheapest trick and its most imitated. The more durable modern ending is the {{epiphany}}: a character realises something the story has quietly been arranging, and nothing else happens. Joyce built Dubliners out of these moments, and “The Dead” ends with snow falling over Ireland while Gabriel Conroy understands something about himself that he cannot use. The reader gets the understanding and the character gets it a second too late, which is the effect no longer fiction can reach as cleanly. Alice Munro, who won the Nobel Prize in 2013, worked at this scale for fifty years and arranged her collections so that separate stories share a town, a family and a history, which is how a writer of stories ends up with a body of work that reads like one long book about a place.',
-            },
-            {
-              heading: 'The one idea',
-              body: 'A short story is built to produce one effect in one sitting, and its craft is the removal of everything that would dilute that effect.',
-            },
-            {
-              heading: 'Worked example',
-              body: 'Take Chekhov’s “The Lady with the Dog” and notice what he refuses to explain. Two people meet in Yalta, begin an affair, and the story follows them back to their ordinary lives, where each is married and neither can leave. The final paragraph does not resolve anything: it says they see that the hardest part is only beginning. Now imagine the same material as a novel and you would get the marriages, the negotiations, the children, the money. Chekhov gives you the moment when the possibility is understood and stops. The stopping is the form.',
-            },
-            {
-              heading: 'Common mistake',
-              body: 'People treat a short story as a novel that ran out of material. It is more useful to think of the opposite: the story is the form that can only do one thing, and does it completely. The second mistake is to read flash fiction, which is usually anything under a thousand words, as a stunt. It is the same discipline taken to a smaller budget, and the six-word story attributed to Hemingway is a reminder that the constraint is the point, not a party trick.',
-            },
-            {
-              heading: 'Remember it',
-              body: 'One sitting, one effect. Three checks: (1) What does Poe’s rule forbid, and why? (2) Find an epiphany ending and say what the character now knows. (3) Name the two parents of the form: the tale and the magazine.',
-            },
-            {
-              heading: 'Go deeper',
-              body: 'Read Poe’s review of Hawthorne, which is short and still the clearest statement of the form’s rules. Then read Dubliners in order, because Joyce arranged the stories so that childhood gives way to public life and public life to death, which is a unity of effect built across a whole book. Then read a contemporary story from a magazine and count how much it assumes you already know.',
-            },
-            {
-              heading: 'Difficult words',
-              body: '{{unity of effect}}: one impression, nothing wasted. {{epiphany}}: the quiet moment of understanding that ends a modern story.',
-            },
-          ],
-          connections: [
-            'The novel is the same material at a different scale, and the two forms borrow endings from each other.',
-            'Magazine publishing is the economic history behind the form, which is literary history with numbers in it.',
-            'The epiphany is a narrative device, so it belongs with point of view and characterization.',
-          ],
-          uncertainty: 'What separates a short story from a novella is a matter of convention rather than of length, and the boundaries move with the market. Whether the modern story is in decline, as the collapse of the paying magazine market suggests, or merely moved online, is a question nobody can answer yet with data.',
-          career: 'Journalism, screenwriting, game narrative and advertising all work inside the same discipline: say one thing completely in the space you are given.',
-          sources: [
-            { label: 'Encyclopaedia Britannica, “Short story” (the form and its history)', url: 'https://www.britannica.com/art/short-story' },
-            { label: 'Wikipedia, “Short story” (Poe, the magazine market and the modern form)', url: 'https://en.wikipedia.org/wiki/Short_story' },
-            { label: 'Wikipedia, “Epiphany (narrative)” (Joyce and the modern ending)', url: 'https://en.wikipedia.org/wiki/Epiphany_(narrative)' },
-          ],
-        },
+        { id: "short-story", title: "Short Story", kicker: "A form built to be read without stopping", minutes: 15,
+        story: "A novel can afford to lose you for twenty pages and win you back. A short story cannot, which is why it is not a small novel but a different machine. Edgar Allan Poe said the whole thing in 1842: a tale should be read at a single sitting, because any interruption breaks the spell it is trying to work. Everything about the form follows from that one constraint.",
+        sections: [
+          { heading: "Poe’s rule, and what it costs", body: "Poe’s review of Hawthorne’s tales argued for {{unity of effect}}: a story should aim at one impression and let nothing distract from it. That rules out subplots, most of a childhood, and the kind of detail a novel uses to build a world. What is left is compression, and compression is the form’s whole pleasure. A story can begin after the argument has started and end before the consequences arrive, which is why the best ones feel like a window opened on something already in progress." },
+          { heading: "Where the form came from", body: "The short story has two parents. One is the oral tale, and its written descendant is Boccaccio’s Decameron of 1353, a hundred stories told by ten people hiding from a plague. The other is the nineteenth-century magazine. Cheap printing created a market for fiction that would fit between advertisements, and writers wrote to that size: Maupassant in France, Chekhov in Russia, and in the twentieth century Katherine Mansfield, whose “The Garden Party” is about a party and a death and does not raise its voice once. The form is a product of its market as much as of its art." },
+          { heading: "The ending that is not a twist", body: "Twist endings are the form’s cheapest trick and its most imitated. The more durable modern ending is the {{epiphany}}: a character realises something the story has quietly been arranging, and nothing else happens. Joyce built Dubliners out of these moments, and “The Dead” ends with snow falling over Ireland while Gabriel Conroy understands something about himself that he cannot use. The reader gets the understanding and the character gets it a second too late, which is the effect no longer fiction can reach as cleanly. Alice Munro, who won the Nobel Prize in 2013, worked at this scale for fifty years and arranged her collections so that separate stories share a town, a family and a history, which is how a writer of stories ends up with a body of work that reads like one long book about a place." },
+          { heading: "The one idea", body: "A short story is built to produce one effect in one sitting, and its craft is the removal of everything that would dilute that effect." },
+          { heading: "Worked example", body: "Take Chekhov’s “The Lady with the Dog” and notice what he refuses to explain. Two people meet in Yalta, begin an affair, and the story follows them back to their ordinary lives, where each is married and neither can leave. The final paragraph does not resolve anything: it says they see that the hardest part is only beginning. Now imagine the same material as a novel and you would get the marriages, the negotiations, the [[children|children]], the money. Chekhov gives you the moment when the possibility is understood and stops. The stopping is the form." },
+          { heading: "Common mistake", body: "People treat a short story as a novel that ran out of material. It is more useful to think of the opposite: the story is the form that can only do one thing, and does it completely. The second mistake is to read flash fiction, which is usually anything under a thousand words, as a stunt. It is the same discipline taken to a smaller budget, and the six-word story attributed to Hemingway is a reminder that the constraint is the point, not a party trick." },
+          { heading: "Remember it", body: "One sitting, one effect. Three checks: (1) What does Poe’s rule forbid, and why? (2) Find an epiphany ending and say what the character now knows. (3) Name the two parents of the form: the tale and the magazine." },
+          { heading: "Go deeper", body: "Read Poe’s review of Hawthorne, which is short and still the clearest statement of the form’s rules. Then read Dubliners in order, because Joyce arranged the stories so that childhood gives way to public life and public life to death, which is a unity of effect built across a whole book. Then read a contemporary story from a magazine and count how much it assumes you already know." },
+          { heading: "Difficult words", body: "{{unity of effect}}: one impression, nothing wasted. {{epiphany}}: the quiet moment of understanding that ends a modern story." },
+          { heading: "Where the modern form came from", body: "Before the 19th century the short story was not treated as its own genre. Brief prose still goes back almost as far as [[language|language]]: jests, anecdotes, allegorical romances, fairy tales, myths and short legends. Britannica calls the tale older than the sketch. The tale-teller links a culture's past to its present, while the sketch writer shows one [[culture|culture]] to another.\n\nAround the early 19th century, writers such as Hawthorne, Gogol, Hoffmann, Kleist, Merimee and Poe mixed elements of the tale and the sketch. First true collections appeared between 1810 and 1830. The term short story took its modern meaning in the 1880s. In 1884 the American professor Brander Matthews published The Philosophy of the Short-Story, and is credited with naming the new genre.\n\nThe magazine market built the form. From 1850 to 1900, growing print magazines wanted short fiction of about 3,000 to 15,000 words. In the 1890s, British periodicals such as The Yellow Book and The Strand Magazine made short stories popular. It was a market, not just a theory, that fixed the size of the story. Most are between 1,000 and 4,000 words; stories under 1,000 are often called flash fiction. For the [[Nebula|nebula]] Awards, [[science|science]] fiction and fantasy stories count as short below 7,500 words.\n\nPoe, in The Philosophy of Composition in 1846, argued for a single effect, and the classic test is that a story can be read in one sitting. Britannica also notes the habit of starting in the middle of things, [[in medias res|in medias res]], with the past filled in later by flashback." },
+          { heading: "The writers who shaped it", body: "Britannica names Poe for tales of mystery and the macabre, Hemingway for spare prose, Chekhov as a master who showed character through small details, and Borges as a 20th-century classic. Guy de Maupassant is known for the objective story and for irony, as in The Necklace. O. Henry is remembered for stories such as The Gift of the Magi.\n\nLater, Hemingway's work marked a new phase, shaped by Stephen Crane and Jack London. In 1917 Blanche Colton Williams published A Handbook on Short Story Writing, which helped make the form a subject of study. In 1948 Shirley Jackson's The Lottery brought the strongest reader response in the history of The New Yorker up to then. In Uruguay, Horacio Quiroga, working under Poe's influence, became one of the most influential story writers in Spanish." },
+        ],
+        connections: ["The novel is the same material at a different scale, and the two forms borrow endings from each other.", "Magazine publishing is the economic history behind the form, which is literary history with numbers in it.", "The epiphany is a narrative device, so it belongs with point of view and characterization."],
+        uncertainty: "What separates a short story from a novella is a matter of convention rather than of length, and the boundaries move with the market. Whether the modern story is in decline, as the collapse of the paying magazine market suggests, or merely moved online, is a question nobody can answer yet with data.",
+        career: "Journalism, screenwriting, game narrative and advertising all work inside the same discipline: say one thing completely in the space you are given.",
+        sources: [
+          { label: "Encyclopaedia Britannica, “Short story” (the form and its history)", url: "https://www.britannica.com/art/short-story" },
+          { label: "Wikipedia, “Short story” (Poe, the magazine market and the modern form)", url: "https://en.wikipedia.org/wiki/Short_story" },
+          { label: "Wikipedia, “Epiphany (narrative)” (Joyce and the modern ending)", url: "https://en.wikipedia.org/wiki/Epiphany_(narrative)" },
+        ] },
         { id: "ghazal", title: "Ghazal", kicker: "A poem of separate rooms with the same door", minutes: 17,
         story: "Imagine a poem that refuses to build a single argument. Its first pair of lines ends on the same rhyme and the same repeated word. Every later pair keeps that repeated word, but the lines between the endings can leap from a lost lover to a wine cup, from a city street to God. Somehow the poem holds together. That form is the [[ghazal]]. It began as an Arabic love [[lyric]] more than thirteen centuries ago, became one of the great forms of Persian poetry, and travelled through Turkish and Urdu before reaching English-language poets. Its strangest feature is also its engine: each couplet is a separate room, and the repeating sound at the end is the door that connects them. Read one couplet and you have a complete thought. Read the whole poem and you have a sequence of moods, images and questions that do not have to explain themselves to one another.",
         sections: [
