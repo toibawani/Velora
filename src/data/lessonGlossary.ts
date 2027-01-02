@@ -11133,6 +11133,66 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The idea that the available evidence may be compatible with more than one theory, so the evidence alone does not pick out a single winner.',
   },
+  {
+    term: 'polymer',
+    definition:
+      'A large molecule built from many repeating small units called monomers. Cellulose, rubber, proteins and PET are all polymers.',
+  },
+  {
+    term: 'monomer',
+    definition:
+      'The small molecule that repeats in a polymer. Ethene is the monomer of polyethylene; glucose is the monomer of starch and cellulose.',
+  },
+  {
+    term: 'addition polymerization',
+    definition:
+      'A way of making a polymer in which monomers with carbon-carbon double bonds join without losing any atoms. Polyethylene is made this way.',
+  },
+  {
+    term: 'condensation polymerization',
+    definition:
+      'A way of making a polymer in which monomers join and release a small molecule, usually water. Polyesters and polyamides form this way.',
+  },
+  {
+    term: 'thermoplastic',
+    definition:
+      'A polymer whose chains are not permanently linked. It softens or melts when heated and can be reshaped, as PET and polyethylene can.',
+  },
+  {
+    term: 'thermoset',
+    definition:
+      'A polymer with a permanent three-dimensional network of cross-links. It cannot be melted and reshaped; Bakelite is the classic example.',
+  },
+  {
+    term: 'glass transition temperature',
+    definition:
+      'The temperature at which an amorphous polymer changes from a hard, glassy solid into a soft, rubbery material. It is written as Tg.',
+  },
+  {
+    term: 'crystallite',
+    definition:
+      'A small ordered region in a polymer where chains lie close together in a regular pattern. Crystallites make a polymer stiffer and harder.',
+  },
+  {
+    term: 'elastomer',
+    definition:
+      'A polymer that stretches and springs back. Natural rubber is an elastomer: its chains are flexible, irregular and lightly cross-linked.',
+  },
+  {
+    term: 'vulcanization',
+    definition:
+      'Heating rubber with sulfur so that sulfur bridges form between chains. It makes rubber stronger, less sticky and elastic over a wider temperature range.',
+  },
+  {
+    term: 'cross-link',
+    definition:
+      'A chemical bond joining two polymer chains. A few cross-links make rubber elastic; a dense network turns a polymer into a thermoset.',
+  },
+  {
+    term: 'plasticizer',
+    definition:
+      'A small molecule added between polymer chains to make them slide more easily. It turns rigid PVC into a supple material.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
