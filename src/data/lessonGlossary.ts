@@ -12153,6 +12153,41 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The idea that extraterrestrial civilisations exist but deliberately avoid contacting or revealing themselves to us.',
   },
+  {
+    term: 'decision problem',
+    definition:
+      'A question that expects a yes-or-no answer for every possible input, such as “does this program halt?”.',
+  },
+  {
+    term: 'undecidability',
+    definition:
+      'The property of a decision problem for which no general algorithm can always give a correct yes-or-no answer.',
+  },
+  {
+    term: 'diagonalization',
+    definition:
+      'A proof technique that builds an object differing from every item on a list, showing that some case escapes the list or that a supposed universal procedure contradicts itself.',
+  },
+  {
+    term: 'self-reference',
+    definition:
+      'When a statement, program or proof refers to itself. The halting proof uses a program that takes its own code as input.',
+  },
+  {
+    term: 'busy beaver',
+    definition:
+      'For an n-state Turing machine, the maximum number of symbols it can leave on a blank tape before halting. The busy beaver function grows faster than any computable function.',
+  },
+  {
+    term: 'reduction',
+    definition:
+      'Translating one problem into another so that a solution to the second would solve the first. Reductions spread undecidability from one problem to many others.',
+  },
+  {
+    term: 'church-turing thesis',
+    definition:
+      'The proposal that any reasonably effective computation can be carried out by a Turing machine. It lets results about Turing machines apply to ordinary programming languages.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */

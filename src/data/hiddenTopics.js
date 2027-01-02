@@ -220,7 +220,6 @@ export const HIDDEN_TOPICS = new Set([
   'deep-dives/the-green-flash-at-sunset',
   'deep-dives/the-habitability-of-enceladus',
   'deep-dives/the-habitability-of-titan',
-  'deep-dives/the-halting-problem',
   'deep-dives/the-hessdalen-light-phenomenon',
   'deep-dives/the-hidden-curriculum',
   'deep-dives/the-history-of-academic-censorship',
