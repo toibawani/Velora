@@ -11353,6 +11353,71 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'An approach that recognises the links between human health, animal health and the environment in controlling disease and resistance.',
   },
+  {
+    term: 'ice sheet',
+    definition:
+      'A continent-sized mass of glacial ice that spreads outward in all directions, such as those over Greenland and Antarctica.',
+  },
+  {
+    term: 'ice cap',
+    definition:
+      'A smaller ice mass that also spreads outward in all directions, usually covering a mountain or island plateau.',
+  },
+  {
+    term: 'ice shelf',
+    definition:
+      'A floating platform of glacial ice that extends from land out over the ocean.',
+  },
+  {
+    term: 'piedmont glacier',
+    definition:
+      'A glacier that spreads out on level ground at the foot of a mountain range.',
+  },
+  {
+    term: 'ice field',
+    definition:
+      'A complex of mountain glaciers that buries much of a mountain range.',
+  },
+  {
+    term: 'accumulation',
+    definition:
+      'The gain of snow or other solid precipitation to a glacier. It is the income side of the glacier’s mass balance.',
+  },
+  {
+    term: 'ablation',
+    definition:
+      'The loss of glacier ice through melting, runoff or the breaking off of icebergs.',
+  },
+  {
+    term: 'mass balance',
+    definition:
+      'The difference between a glacier’s accumulation and ablation. Positive balance means growth; negative means shrinkage.',
+  },
+  {
+    term: 'albedo',
+    definition:
+      'The fraction of solar radiation a surface reflects. Snow and ice have very high albedo, so they bounce much sunlight back to space.',
+  },
+  {
+    term: 'orographic precipitation',
+    definition:
+      'Rain or snow caused when moist air is forced upward over higher ground and cools.',
+  },
+  {
+    term: 'ice stream',
+    definition:
+      'A fast-moving portion of an ice sheet that can carry ice rapidly outward.',
+  },
+  {
+    term: 'ice age',
+    definition:
+      'A long period when ice sheets and glaciers expand far beyond their present limits.',
+  },
+  {
+    term: 'freshwater',
+    definition:
+      'Water with low salt content, suitable for drinking and for most land life. Most of Earth’s freshwater is stored as ice.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
