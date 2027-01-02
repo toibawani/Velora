@@ -290,7 +290,6 @@ export const HIDDEN_TOPICS = new Set([
   'deep-dives/the-morning-glory-cloud',
   'deep-dives/the-movile-cave-ecosystem',
   'deep-dives/the-multiregional-evolution-hypothesis',
-  'deep-dives/the-mysterious-fairy-circles-of-namibia',
   'deep-dives/the-mystery-of-ocean-quakes',
   'deep-dives/the-mystery-of-unidentified-human-remains',
   'deep-dives/the-narrative-self',

@@ -12188,6 +12188,61 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The proposal that any reasonably effective computation can be carried out by a Turing machine. It lets results about Turing machines apply to ordinary programming languages.',
   },
+  {
+    term: 'fairy circle',
+    definition:
+      'A circular bare patch of sandy soil with a ring of taller grass around it, found in the Namib Desert and a few other arid regions.',
+  },
+  {
+    term: 'namib desert',
+    definition:
+      'A narrow, hyperarid coastal desert along the western edge of southern Africa, spanning Angola, Namibia and north-western South Africa.',
+  },
+  {
+    term: 'sand termite',
+    definition:
+      'Psammotermes allocerus, a termite that builds tunnels and colonies in the sandy soils of the Namib and has been proposed as the creator of fairy circles.',
+  },
+  {
+    term: 'hyperarid',
+    definition:
+      'Extremely dry. Parts of the Namib receive well under 10 millimetres of rain in an average year.',
+  },
+  {
+    term: 'biomass-water feedback',
+    definition:
+      'A loop in which plants change the water available to nearby plants, which changes plant growth, which changes the water again.',
+  },
+  {
+    term: 'self-organization',
+    definition:
+      'A pattern that emerges from local interactions among many parts, without a central planner or an external blueprint.',
+  },
+  {
+    term: 'tussock',
+    definition:
+      'A dense clump of grass growing from a single base. The tall tussocks around a fairy circle often form its visible ring.',
+  },
+  {
+    term: 'aeolian sand',
+    definition:
+      'Sand deposited or shaped by wind. The deep, coarse aeolian sands of the Namib drain water quickly.',
+  },
+  {
+    term: 'infiltration',
+    definition:
+      'The movement of water from the surface down into soil. Faster infiltration can make water less available near the surface.',
+  },
+  {
+    term: 'herbivory',
+    definition:
+      'The eating of plants by animals. The sand-termite hypothesis relies on termites damaging the roots of young grasses.',
+  },
+  {
+    term: 'allelopathy',
+    definition:
+      'The release of chemicals by one plant that inhibit the growth of another. The Euphorbia hypothesis proposed this as a cause of fairy circles.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
