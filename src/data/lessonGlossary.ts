@@ -11243,6 +11243,71 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'When newly learned information makes it harder to recall older information.',
   },
+  {
+    term: 'industrial revolution',
+    definition:
+      'The long transformation from an agricultural and handicraft economy to one dominated by industry, machines and factories, beginning in Britain in the eighteenth century.',
+  },
+  {
+    term: 'domestic system',
+    definition:
+      'A system of production in which independent workers made goods with hand tools in their homes or small workshops.',
+  },
+  {
+    term: 'factory system',
+    definition:
+      'A system of manufacturing that concentrates workers and power-driven machinery in large specialised buildings under an employer’s control.',
+  },
+  {
+    term: 'division of labour',
+    definition:
+      'Splitting production into specialised tasks so that each worker repeats a specific part of the process.',
+  },
+  {
+    term: 'spinning jenny',
+    definition:
+      'A hand-powered, multiple-spindle machine invented by James Hargreaves around 1764 that let one worker spin several threads at once.',
+  },
+  {
+    term: 'water frame',
+    definition:
+      'A water-powered spinning machine patented by Richard Arkwright in 1769 that produced stronger yarn and encouraged large mills.',
+  },
+  {
+    term: 'spinning mule',
+    definition:
+      'A machine invented by Samuel Crompton in 1779 that could spin fine and coarse yarn, eventually allowing one operator to work more than 1,000 spindles.',
+  },
+  {
+    term: 'steam engine',
+    definition:
+      'A machine that uses steam pressure to drive a piston or turbine and turn heat into motion.',
+  },
+  {
+    term: 'separate condenser',
+    definition:
+      'James Watt’s improvement of 1765, which condensed steam outside the cylinder so the cylinder did not have to be heated and cooled each stroke.',
+  },
+  {
+    term: 'interchangeable parts',
+    definition:
+      'Identical machine-made components that can replace one another in any product of the same design.',
+  },
+  {
+    term: 'mass production',
+    definition:
+      'Large-scale manufacturing of standardised goods, often from interchangeable parts and divided tasks.',
+  },
+  {
+    term: 'urbanisation',
+    definition:
+      'The movement of people from rural areas into towns and cities, often driven by industrial employment.',
+  },
+  {
+    term: 'economic transformation',
+    definition:
+      'A broad change in how an economy produces and distributes goods, not just the invention of one machine.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
