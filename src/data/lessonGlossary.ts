@@ -11193,6 +11193,56 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A small molecule added between polymer chains to make them slide more easily. It turns rigid PVC into a supple material.',
   },
+  {
+    term: 'storage',
+    definition:
+      'The creation and keeping of a record of information in memory.',
+  },
+  {
+    term: 'sensory memory',
+    definition:
+      'Very brief storage of sights, sounds, tastes and other sensory events, lasting up to a couple of seconds.',
+  },
+  {
+    term: 'short-term memory',
+    definition:
+      'A temporary storage system that holds information for about 15 to 30 seconds unless it is rehearsed or moved into long-term memory.',
+  },
+  {
+    term: 'working memory',
+    definition:
+      'The system that holds information while attention is focused on it and manipulates that information for a short time.',
+  },
+  {
+    term: 'long-term memory',
+    definition:
+      'The relatively continuous store of information that can last for days, years or a lifetime.',
+  },
+  {
+    term: 'explicit memory',
+    definition:
+      'Memories that a person can consciously recall and put into words, such as facts and personal events.',
+  },
+  {
+    term: 'implicit memory',
+    definition:
+      'Memories that affect behaviour without conscious recall, such as skills, priming and conditioned emotional responses.',
+  },
+  {
+    term: 'blocking',
+    definition:
+      'A retrieval failure in which stored information cannot be reached for the moment, as in the tip-of-the-tongue feeling.',
+  },
+  {
+    term: 'proactive interference',
+    definition:
+      'When old information makes it harder to learn or recall new information.',
+  },
+  {
+    term: 'retroactive interference',
+    definition:
+      'When newly learned information makes it harder to recall older information.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
