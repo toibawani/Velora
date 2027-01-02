@@ -11768,6 +11768,61 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The study of experience as it appears to a person, rather than from a detached scientific viewpoint.',
   },
+  {
+    term: 'climate change',
+    definition:
+      'A long-term shift in the Earth’s climate, including average temperature, rainfall, ice cover and sea level.',
+  },
+  {
+    term: 'greenhouse effect',
+    definition:
+      'The process by which gases in the atmosphere trap heat radiating from Earth and slow its loss to space.',
+  },
+  {
+    term: 'greenhouse gas',
+    definition:
+      'A gas that absorbs infrared radiation from Earth’s surface and re-radiates some of it back down.',
+  },
+  {
+    term: 'carbon dioxide',
+    definition:
+      'A gas released by burning coal, oil and gas, and by some natural processes. It is a major long-lived greenhouse gas.',
+  },
+  {
+    term: 'nitrous oxide',
+    definition:
+      'A potent greenhouse gas released by fertiliser use, burning fossil fuels and burning vegetation.',
+  },
+  {
+    term: 'chlorofluorocarbon',
+    definition:
+      'A synthetic industrial gas once used in refrigerants and spray cans. It is not found in nature and is a greenhouse gas.',
+  },
+  {
+    term: 'water vapor',
+    definition:
+      'Water in gas form. It is the most abundant greenhouse gas, but it is treated as a feedback rather than a direct cause of warming.',
+  },
+  {
+    term: 'feedback',
+    definition:
+      'A process that amplifies or reduces a change. Warming raises water vapour and can add further warming.',
+  },
+  {
+    term: 'solar irradiance',
+    definition:
+      'The amount of energy Earth receives from the Sun. Measurements show no net increase since 1880.',
+  },
+  {
+    term: 'ice core',
+    definition:
+      'A cylinder of ice drilled from an ice sheet or glacier. Trapped air bubbles record past atmospheric composition.',
+  },
+  {
+    term: 'ocean acidification',
+    definition:
+      'The drop in ocean pH caused by seawater absorbing carbon dioxide from the atmosphere.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
