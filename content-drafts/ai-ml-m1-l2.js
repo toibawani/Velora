@@ -75,7 +75,7 @@ const lesson = {
     {
       heading: 'Anatomy of print: strings, comments, arguments, and indentation',
       body:
-        'Even a one‑line program teaches four core habits. Text inside quotes — `\"Hello\"` or `\\'Hello\\'` — is a [[string]]. Without quotes, Python thinks `Hello` is the name of a variable and complains if no such variable exists.\n\nAnything inside the parentheses of `print(...)` is an [[argument]] you are handing to the `print` function. Good code also uses [[comments|comment]] starting with `#` to explain *why* something matters, leaving *what* the code does to clear naming.\n\nFinally, Python cares deeply about [[indentation]] (leading spaces at the start of a line). Top‑level statements must start flush at column zero with zero extra spaces before them. Inside blocks you will learn in Lesson 4 and 5 (`if`, `for`, `def`), indentation marks which lines belong to the block — by universal convention, exactly 4 spaces per level.',
+        'Even a one‑line program teaches four core habits. Text inside quotes — `\"Hello\"` or `\'Hello\'` — is a [[string]]. Without quotes, Python thinks `Hello` is the name of a variable and complains if no such variable exists.\n\nAnything inside the parentheses of `print(...)` is an [[argument]] you are handing to the `print` function. Good code also uses [[comments|comment]] starting with `#` to explain *why* something matters, leaving *what* the code does to clear naming.\n\nFinally, Python cares deeply about [[indentation]] (leading spaces at the start of a line). Top‑level statements must start flush at column zero with zero extra spaces before them. Inside blocks you will learn in Lesson 4 and 5 (`if`, `for`, `def`), indentation marks which lines belong to the block — by universal convention, exactly 4 spaces per level.',
     },
     {
       heading: 'The three kinds of errors every programmer hits',
@@ -104,7 +104,7 @@ const lesson = {
         },
         {
           label: 'Re-run and fix the Runtime Error',
-          explanation: 'Now line 1 prints `Welcome to AI/ML`, and line 2 crashes with `NameError: name \\'prnt\\' is not defined`. Fix the typo from `prnt` to `print`.',
+          explanation: 'Now line 1 prints `Welcome to AI/ML`, and line 2 crashes with `NameError: name \'prnt\' is not defined`. Fix the typo from `prnt` to `print`.',
           code: `print(\"Welcome to AI/ML\")\nprint(\"Let us begin\")`,
           output: `Welcome to AI/ML\nLet us begin`,
         },
@@ -133,7 +133,7 @@ const lesson = {
     language: 'python',
     description: 'Run this clean script to see print formatting, escape characters, operator precedence, and Python\'s version info in action.',
     code: `# first_program.py\nimport sys\n\nprint(\"=== Python Environment ===\")\nprint(\"Python version:\", sys.version.split()[0])\n\nprint(\"\\n=== Formatting with print() ===\")\nprint(\"Step\", 1, \"Read the traceback\", sep=\" | \")\nprint(\"First line\\\\nSecond line\")\n\nprint(\"\\n=== Order of Operations ===\")\nwrong_avg = 10 + 20 / 2\nright_avg = (10 + 20) / 2\nprint(\"Without parentheses:\", wrong_avg)\nprint(\"With parentheses:   \", right_avg)`,
-    output: `=== Python Environment ===\nPython version: 3.14.2\n\n=== Formatting with print() ===\nStep | 1 | Read the traceback\nFirst line\nSecond line\n\n=== Order of Operations ===\nWithout parentheses: 20.0\nWith parentheses:    15.0`,
+    output: `=== Python Environment ===\nPython version: 3.x.y  # your installed version, e.g. 3.12.3\n\n=== Formatting with print() ===\nStep | 1 | Read the traceback\nFirst line\nSecond line\n\n=== Order of Operations ===\nWithout parentheses: 20.0\nWith parentheses:    15.0`,
     experiments: [
       'Change `sep=\" | \"` to `sep=\" -> \"` and observe how the output updates.',
       'Remove one closing quote from any string and run the script to see the exact `SyntaxError` message Python prints.',
@@ -183,10 +183,10 @@ const lesson = {
     {
       id: 'm1-l2-ex3',
       difficulty: 'Stretch',
-      prompt: 'Look at the broken line `print("It\\'s working!")` vs `print(\\'It\\'s working!\\')`. Which one raises a `SyntaxError`, why, and give two valid ways to fix the broken one.',
+      prompt: 'Look at the broken line `print("It\'s working!")` vs `print(\'It\'s working!\')`. Which one raises a `SyntaxError`, why, and give two valid ways to fix the broken one.',
       hint: 'An apostrophe inside single quotes ends the string early.',
-      solution: '`print(\\'It\\'s working!\\')` fails because the apostrophe in `It\\'s` closes the opening single quote, leaving `s working!\\'` as invalid syntax. Fix it either by wrapping the string in double quotes (`"It\\'s working!"`) or escaping the apostrophe (`\\'It\\\\\\'s working!\\'`).',
-      solutionCode: `print("It\'s working!")\nprint('It\\\\'s working!')`,
+      solution: '`print(\'It\\\'s working!\')` fails because the apostrophe in `It\\\'s` closes the opening single quote, leaving `s working!\'` as invalid syntax. Fix it either by wrapping the string in double quotes (`"It\\\'s working!"`) or escaping the apostrophe (`\'It\\\'s working!\'`).',
+      solutionCode: `print("It\\'s working!")\nprint('It\\'s working!')`,
     },
   ],
   quiz: [
@@ -232,6 +232,20 @@ const lesson = {
       options: ['15', '15.0', '20.0', 'TypeError'],
       answerIndex: 2,
       explanation: 'Division runs before addition (20 / 2 = 10.0), then 10 + 10.0 = 20.0. Always use parentheses when you want addition first.',
+    },
+  ],
+  sources: [
+    {
+      label: 'Python Tutorial, "Using the Python Interpreter"',
+      url: 'https://docs.python.org/3/tutorial/interpreter.html',
+    },
+    {
+      label: 'Python Tutorial, "An Informal Introduction to Python"',
+      url: 'https://docs.python.org/3/tutorial/introduction.html',
+    },
+    {
+      label: 'Python Tutorial, "Errors and Exceptions"',
+      url: 'https://docs.python.org/3/tutorial/errors.html',
     },
   ],
 };
