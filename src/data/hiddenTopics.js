@@ -217,7 +217,6 @@ export const HIDDEN_TOPICS = new Set([
   'deep-dives/the-global-supply-chain-problem',
   'deep-dives/the-grammar-of-ancient-sanskrit',
   'deep-dives/the-great-blue-hole',
-  'deep-dives/the-great-filter',
   'deep-dives/the-green-flash-at-sunset',
   'deep-dives/the-habitability-of-enceladus',
   'deep-dives/the-habitability-of-titan',

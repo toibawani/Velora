@@ -12118,6 +12118,41 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The process by which motion in an electrically conducting liquid, such as the Earth outer core, generates and sustains a magnetic field.',
   },
+  {
+    term: 'fermi paradox',
+    definition:
+      'The contradiction between the apparent likelihood of intelligent life elsewhere in the universe and the absence of any detected evidence for it.',
+  },
+  {
+    term: 'great filter',
+    definition:
+      'Robin Hanson’s name for one or more highly improbable steps that prevent most habitable worlds from producing detectable, space-faring civilisations.',
+  },
+  {
+    term: 'abiogenesis',
+    definition:
+      'The natural origin of life from non-living chemistry. Nobody has observed it happening in a laboratory or in nature.',
+  },
+  {
+    term: 'existential risk',
+    definition:
+      'A risk that could annihilate Earth-originating intelligent life or permanently and drastically curtail its future potential.',
+  },
+  {
+    term: 'von neumann probe',
+    definition:
+      'A hypothetical self-replicating spacecraft that could travel to other star systems, mine material and build copies of itself.',
+  },
+  {
+    term: 'observation selection effect',
+    definition:
+      'The bias that arises because observers can only observe situations in which observers exist. Earth is not a random sample of planets.',
+  },
+  {
+    term: 'zoo hypothesis',
+    definition:
+      'The idea that extraterrestrial civilisations exist but deliberately avoid contacting or revealing themselves to us.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
