@@ -105,7 +105,7 @@ const lesson = {
     {
       heading: 'The five everyday single-value types',
       body:
-        'Almost every program starts from five built-in scalar types: [[integer|integer]] (`int`) for exact whole numbers like `0`, `-4`, or `1_000_000`; [[float|float]] for fractional numbers like `3.14` or `0.001`; [[string|string]] (`str`) for text wrapped in quotes; [[boolean|boolean]] (`bool`) for `True` or `False`; and [[None|none]] to explicitly mark “no value here yet”.\n\nOne classic shock awaits every newcomer to computing: **[[float]] arithmetic is slightly imprecise in binary**. Just as `1/3` cannot terminate in base 10 (`0.3333...`), `0.1` and `0.2` cannot terminate cleanly in base 2. So `0.1 + 0.2` evaluates to `0.30000000000000004`, and `0.1 + 0.2 == 0.3` is `False`! Never compare two floats for exact equality — check whether their difference is smaller than a tiny tolerance like `abs(a - b) < 1e-9` (or use `math.isclose(a, b)`).\n\nAlso remember [[type casting]]: when data arrives from a user or a CSV file, numbers arrive as strings like `"42"`. Convert them explicitly with `int("42")` or `float("0.75")`. And for displaying values cleanly inside text, prefer an [[f-string]] like `f"Loss: {loss:.4f}"'.',
+        'Almost every program starts from five built-in scalar types: [[integer|integer]] (`int`) for exact whole numbers like `0`, `-4`, or `1_000_000`; [[float|float]] for fractional numbers like `3.14` or `0.001`; [[string|string]] (`str`) for text wrapped in quotes; [[boolean|boolean]] (`bool`) for `True` or `False`; and [[None|none]] to explicitly mark “no value here yet”.\n\nOne classic shock awaits every newcomer to computing: **[[float]] arithmetic is slightly imprecise in binary**. Just as `1/3` cannot terminate in base 10 (`0.3333...`), `0.1` and `0.2` cannot terminate cleanly in base 2. So `0.1 + 0.2` evaluates to `0.30000000000000004`, and `0.1 + 0.2 == 0.3` is `False`! Never compare two floats for exact equality — check whether their difference is smaller than a tiny tolerance like `abs(a - b) < 1e-9` (or use `math.isclose(a, b)`).\n\nAlso remember [[type casting]]: when data arrives from a user or a CSV file, numbers arrive as strings like `"42"`. Convert them explicitly with `int("42")` or `float("0.75")`. And for displaying values cleanly inside text, prefer an [[f-string]] like `f"Loss: {loss:.4f}"`.',
     },
     {
       heading: 'Four containers: list, tuple, dict, and set',
@@ -152,7 +152,7 @@ const lesson = {
     language: 'python',
     description:
       'Run this script to see real ML-style data represented with Python\'s core types: list, tuple, dict, set, type casting, safe lookup, and f-string formatting.',
-    code: `# variables_lab.py\nraw_scores = ["88", "92", "88", "75", "95"]\n\n# Type cast strings from CSV/input to integers\nscores = [int(s) for s in raw_scores]\nunique_scores = set(scores)\nimage_shape = (224, 224, 3)  # fixed tuple: (height, width, channels)\n\n# Experiment metadata dictionary\nrun = {\n    "name": "baseline_v1",\n    "accuracy": 0.87654,\n    "image_shape": image_shape,\n    "notes": None,\n}\n\nprint("Raw (str):     ", raw_scores)\nprint("Parsed (int):  ", scores)\nprint("Unique count:  ", len(unique_scores), sorted(unique_scores))\nprint("First & Last:  ", scores[0], "and", scores[-1])\nprint(f"Run {run["name"]}: acc={run["accuracy"]:.2%}, shape={run["image_shape"]}`)\nprint("Safe missing key:", run.get("dropout", 0.0))`,
+    code: `# variables_lab.py\nraw_scores = ["88", "92", "88", "75", "95"]\n\n# Type cast strings from CSV/input to integers\nscores = [int(s) for s in raw_scores]\nunique_scores = set(scores)\nimage_shape = (224, 224, 3)  # fixed tuple: (height, width, channels)\n\n# Experiment metadata dictionary\nrun = {\n    "name": "baseline_v1",\n    "accuracy": 0.87654,\n    "image_shape": image_shape,\n    "notes": None,\n}\n\nprint("Raw (str):     ", raw_scores)\nprint("Parsed (int):  ", scores)\nprint("Unique count:  ", len(unique_scores), sorted(unique_scores))\nprint("First & Last:  ", scores[0], "and", scores[-1])\nprint(f"Run {run['name']}: acc={run['accuracy']:.2%}, shape={run['image_shape']}")\nprint("Safe missing key:", run.get("dropout", 0.0))`,
     output: `Raw (str):      ['88', '92', '88', '75', '95']\nParsed (int):   [88, 92, 88, 75, 95]\nUnique count:   4 [75, 88, 92, 95]\nFirst & Last:   88 and 95\nRun baseline_v1: acc=87.65%, shape=(224, 224, 3)\nSafe missing key: 0.0`,
     experiments: [
       'Change `run.get("dropout", 0.0)` to `run["dropout"]` and observe the `KeyError` you get when reading a missing dict key directly.',
@@ -243,10 +243,24 @@ const lesson = {
     },
     {
       id: 'm1-l3-q4',
-      question: 'What does `dict.get("timeout', 30)` return when `"timeout"` is NOT in the dictionary?',
+      question: 'What does `dict.get("timeout", 30)` return when `"timeout"` is NOT in the dictionary?',
       options: ['Raises KeyError', 'Returns None', 'Returns 30', 'Returns False'],
       answerIndex: 2,
       explanation: '`.get(key, default)` safely returns the fallback value (`30`) instead of crashing with `KeyError`.',
+    },
+  ],
+  sources: [
+    {
+      label: 'Python Tutorial, "An Informal Introduction to Python"',
+      url: 'https://docs.python.org/3/tutorial/introduction.html',
+    },
+    {
+      label: 'Python Standard Library, "Built-in Types"',
+      url: 'https://docs.python.org/3/library/stdtypes.html',
+    },
+    {
+      label: 'Python Tutorial, "Floating-Point Arithmetic: Issues and Limitations"',
+      url: 'https://docs.python.org/3/tutorial/floatingpoint.html',
     },
   ],
 };
