@@ -11823,6 +11823,56 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The drop in ocean pH caused by seawater absorbing carbon dioxide from the atmosphere.',
   },
+  {
+    term: 'distribution',
+    definition:
+      'The pattern of a health condition by person, place and time: who is affected, where, and when.',
+  },
+  {
+    term: 'determinant',
+    definition:
+      'Anything that changes the likelihood of a health outcome. It can raise or lower risk.',
+  },
+  {
+    term: 'incidence proportion',
+    definition:
+      'The number of new cases during a period divided by the number of people at risk at the start. It estimates risk.',
+  },
+  {
+    term: 'incidence rate',
+    definition:
+      'The number of new cases divided by the total time at risk, often measured in person-years.',
+  },
+  {
+    term: 'person-time',
+    definition:
+      'The combined time that people in a study are observed and at risk. One person followed for five years contributes five person-years.',
+  },
+  {
+    term: 'attack rate',
+    definition:
+      'The share of a group that becomes ill during a limited outbreak, usually calculated as cases divided by the group at risk.',
+  },
+  {
+    term: 'relative risk',
+    definition:
+      'The risk of illness in one group divided by the risk in another. A value above one means higher risk in the first group.',
+  },
+  {
+    term: 'descriptive epidemiology',
+    definition:
+      'The first step of an investigation: describing who is sick, where and when, without yet testing a cause.',
+  },
+  {
+    term: 'controlled trial',
+    definition:
+      'A study that compares a treatment with a comparison group, ideally chosen so the groups differ only in the treatment.',
+  },
+  {
+    term: 'ecological fallacy',
+    definition:
+      'An error in reasoning that treats a pattern found in a group as if it must apply to each individual in that group.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
