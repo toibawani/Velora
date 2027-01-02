@@ -167,74 +167,25 @@ export const LITERATURE_EXTRA = {
   title: 'Figures of speech',
   intro: 'The smallest machine in a poem.',
   topics: [
-    {
-      id: 'metaphor',
-      title: 'Metaphor',
-      kicker: 'The lie that tells a truth faster than the truth could',
-      minutes: 14,
-      reviewed: false,
-      story:
-        'In 1946 George Orwell wrote that political language is designed to make lies sound truthful and murder respectable. He did not say it plainly. He said it with a metaphor about language being designed, as if words were furniture, and the metaphor is why the sentence is remembered. A literal version would be accurate and forgettable. This is the puzzle of [[metaphor]]: it is false on its face and useful in practice. When Shakespeare calls the road a ribbon of moonlight, the road is not a ribbon and the sentence is not a mistake. The comparison borrows the qualities of one thing to describe another, and the borrowing happens faster than any explanation could.',
-      sections: [
-        {
-          heading: 'The mechanics in one example',
-          body:
-            'Take "the argument was a war". The words are ordinary and the sentence is false. Call it a [[conceptual metaphor]] and the mechanism becomes easier to see: no one was hurt, no territory changed hands. What the sentence does is map a structure. A war has sides, attacks, defences, casualties and a winner. An argument has positions, objections, concessions and a conclusion. The metaphor invites the reader to carry the second structure onto the first, and the carry is selective: nobody thinks the argument had soldiers. That selectivity is the interesting part. A metaphor is not a comparison of everything to everything; it is a set of invitations, and the reader decides which ones to accept. This is why the same metaphor can be illuminating to one reader and misleading to another.',
-        },
-        {
-          heading: 'Not a decoration',
-          body:
-            'The older textbooks treated metaphor as ornament, a way of making an idea pretty. Cognitive linguists George Lakoff and Mark Johnson argued in 1980 that it is closer to the opposite: much of ordinary thought is structured by metaphor, and the metaphors are so common that they stop looking like metaphors. We talk about time as money (spend it, save it, waste it), about theories as buildings (foundations, frameworks, collapse), and about understanding as sight (I see what you mean). Each of these carries assumptions. If an argument is a building, then it can collapse, and a collapse sounds more final than a disagreement. The metaphor is doing logical work, and the work can be examined. The test is simple to state and hard to apply: remove the metaphor and ask what claim is left. If the claim is unaffected, the comparison was decoration. If the claim changes, the comparison was part of the argument and deserves to be assessed like one.',
-        },
-        {
-          heading: 'Where a metaphor goes wrong',
-          body:
-            'A metaphor fails when the carried structure contradicts the thing being described. Calling a disease a battle gives patients a role, an enemy and a victory, which can help some people and harm others: those who do not recover have, on that framing, lost. Susan Sontag argued in Illness as Metaphor (1978) that the military language around cancer added fear and blame without adding understanding. The failure is not that the metaphor is false. All metaphors are false. The failure is that the borrowed structure imports an implication that the writer did not intend and cannot control. A good metaphor is not one that is true; it is one whose implications are the ones you want.',
-        },
-        {
-          heading: 'Metaphor in science, where it can mislead',
-          body: 'Science has to describe things nobody can see, so it borrows constantly. The atom was a plum pudding, then a solar system, then a cloud of probability. Each model was useful and each was retired, and the retirement is the interesting part. A metaphor directs attention, and what it directs attention away from becomes invisible until someone builds an instrument that shows it. The gene as a blueprint is the standard modern example: a blueprint specifies a building exactly, while a gene specifies a protein under conditions that the cell controls. A reader who takes the blueprint literally expects one gene to mean one trait, and is surprised by a single gene with several effects. Richard Lewontin and others criticised the metaphor for exactly this reason. The lesson is not to avoid metaphor in science. It is to know which parts of the comparison are load-bearing and to drop it when the measurements stop fitting.',
-        },
-        {
-          heading: 'Worked example: unpacking two lines',
-          body:
-            'Take two descriptions of old age. "The evening of life" borrows from a day: light fading, work ending, rest coming. It is gentle and it implies a natural cycle that everyone passes through. "The last chapter" borrows from a book: a story with an author, a plot and a final page. It implies meaning and completion, and it also implies that someone wrote it. A third, "the scrap heap", borrows from a factory: worn-out objects, no further use. Each is a metaphor for the same stage of life, and each carries a different judgement. Reading them side by side is the exercise. Ask what is borrowed, what is left behind, and what the borrowing makes you feel before you have decided whether to agree. That is what close reading of a figure actually is, and it can be learned. The exercise also works backwards. When a writer reaches for a comparison, the choice is a clue to what they think the subject is like, and the clue is often clearer than the argument that follows it. A politician who calls a policy a burden has told you something before the sentence ends.',
-        },
-        {
-          heading: 'The mistake: metaphor is just decoration, or just lying',
-          body:
-            'The first mistake is to think that because a metaphor is not literally true it is optional. Try to remove metaphor from an explanation and you will usually find another one underneath. The second is to think that any vivid comparison is a good one. Vividness and accuracy are different virtues, and a comparison can be memorable and wrong. The third is to confuse metaphor with [[simile]]. A simile says one thing is like another and keeps the distance; a metaphor says it is the other and closes the distance. That difference is not trivial, because the closed version is harder to argue with, which is exactly why it is persuasive.',
-        },
-        {
-          heading: 'What is not settled',
-          body:
-            'Why metaphor works at all is still argued. One account says it is a compressed comparison and the mind unpacks it. Another says it is a mapping between conceptual structures, which is why some metaphors feel natural and others do not. A third, from literary study, says the effect depends on context and convention, so no general theory will capture it. Each account predicts something different about how a reader will react to a new comparison, and the predictions have not been tested at the scale that would settle the question. That is part of why the debate lasts. The disagreement is not academic for people who build language systems: a machine that treats metaphor as a literal falsehood will fail on ordinary speech, and one that treats every comparison as equally valid will produce nonsense. How human readers choose which implications to carry is not fully understood, and that is the open question.',
-        },
-      ],
-      connections: [
-        'The sonnet lesson shows metaphor doing structural work inside a fixed form.',
-        'Philosophy of language asks what a sentence means when it is not literally true, which is this lesson\'s question in another vocabulary.',
-        'Psychology studies how framing changes judgement, and a metaphor is a frame in one sentence.',
-      ],
-      uncertainty:
-        'Why some metaphors feel natural and others forced is not explained by any single theory. The boundary between a dead metaphor and an ordinary word is a matter of convention rather than a test.',
-      career:
-        'Writing, editing, advertising, law and teaching all use this material. So does any argument that wants to be remembered.',
-      sources: [
-        {
-          label: 'Wikipedia, Metaphor (definition, simile and conceptual metaphor)',
-          url: 'https://en.wikipedia.org/wiki/Metaphor',
-        },
-        {
-          label: 'Stanford Encyclopedia of Philosophy, Metaphor',
-          url: 'https://plato.stanford.edu/entries/metaphor/',
-        },
-        {
-          label: 'Wikipedia, Illness as Metaphor (Sontag, 1978)',
-          url: 'https://en.wikipedia.org/wiki/Illness_as_Metaphor',
-        },
-      ],
-    },
+    { id: "metaphor", title: "Metaphor", kicker: "The lie that tells a truth faster than the truth could", minutes: 14,
+        story: "In 1946 George Orwell wrote that political [[language|language]] is designed to make lies sound truthful and murder respectable. He did not say it plainly. He said it with a metaphor about language being designed, as if words were furniture, and the metaphor is why the sentence is remembered. A literal version would be accurate and forgettable. This is the puzzle of [[metaphor]]: it is false on its face and useful in practice. When Shakespeare calls the road a ribbon of moonlight, the road is not a ribbon and the sentence is not a mistake. The comparison borrows the qualities of one thing to describe another, and the borrowing happens faster than any explanation could.",
+        sections: [
+          { heading: "The mechanics in one example", body: "Take \"the argument was a war\". The words are ordinary and the sentence is false. Call it a [[conceptual metaphor]] and the [[mechanism|mechanism]] becomes easier to see: no one was hurt, no territory changed hands. What the sentence does is map a [[structure|structure]]. A war has sides, attacks, defences, casualties and a winner. An argument has positions, objections, concessions and a conclusion. The metaphor invites the reader to carry the second structure onto the first, and the carry is selective: nobody thinks the argument had soldiers. That selectivity is the interesting part. A metaphor is not a comparison of everything to everything; it is a set of invitations, and the reader decides which ones to accept. This is why the same metaphor can be illuminating to one reader and misleading to another." },
+          { heading: "Not a decoration", body: "The older textbooks treated metaphor as ornament, a way of making an idea pretty. Cognitive linguists George Lakoff and Mark Johnson argued in 1980 that it is closer to the opposite: much of ordinary thought is structured by metaphor, and the metaphors are so common that they stop looking like metaphors. We talk about time as money (spend it, save it, waste it), about theories as buildings (foundations, frameworks, collapse), and about understanding as sight (I see what you mean). Each of these carries assumptions. If an argument is a building, then it can collapse, and a collapse sounds more final than a disagreement. The metaphor is doing logical work, and the work can be examined. The test is simple to state and hard to apply: remove the metaphor and ask what claim is left. If the claim is unaffected, the comparison was decoration. If the claim changes, the comparison was part of the argument and deserves to be assessed like one." },
+          { heading: "Where a metaphor goes wrong", body: "A metaphor fails when the carried structure contradicts the thing being described. Calling a disease a battle gives patients a role, an enemy and a victory, which can help some people and harm others: those who do not recover have, on that framing, lost. Susan Sontag argued in Illness as Metaphor (1978) that the military language around cancer added fear and blame without adding understanding. The failure is not that the metaphor is false. All metaphors are false. The failure is that the borrowed structure imports an implication that the writer did not intend and cannot control. A good metaphor is not one that is true; it is one whose implications are the ones you want." },
+          { heading: "Metaphor in science, where it can mislead", body: "Science has to describe things nobody can see, so it borrows constantly. The atom was a plum pudding, then a [[solar system|solar system]], then a cloud of [[probability|probability]]. Each model was useful and each was retired, and the retirement is the interesting part. A metaphor directs [[attention|attention]], and what it directs attention away from becomes invisible until someone builds an instrument that shows it. The gene as a blueprint is the standard modern example: a blueprint specifies a building exactly, while a gene specifies a protein under conditions that the cell controls. A reader who takes the blueprint literally expects one gene to mean one trait, and is surprised by a single gene with several effects. Richard Lewontin and others criticised the metaphor for exactly this reason. The lesson is not to avoid metaphor in science. It is to know which parts of the comparison are load-bearing and to drop it when the measurements stop fitting." },
+          { heading: "Worked example: unpacking two lines", body: "Take two descriptions of old age. \"The evening of life\" borrows from a day: light fading, work ending, rest coming. It is gentle and it implies a natural cycle that everyone passes through. \"The last chapter\" borrows from a book: a story with an author, a plot and a final page. It implies meaning and completion, and it also implies that someone wrote it. A third, \"the scrap heap\", borrows from a factory: worn-out objects, no further use. Each is a metaphor for the same stage of life, and each carries a different judgement. Reading them side by side is the exercise. Ask what is borrowed, what is left behind, and what the borrowing makes you feel before you have decided whether to agree. That is what close reading of a figure actually is, and it can be learned. The exercise also works backwards. When a writer reaches for a comparison, the choice is a clue to what they think the subject is like, and the clue is often clearer than the argument that follows it. A politician who calls a policy a burden has told you something before the sentence ends." },
+          { heading: "The mistake: metaphor is just decoration, or just lying", body: "The first mistake is to think that because a metaphor is not literally true it is optional. Try to remove metaphor from an explanation and you will usually find another one underneath. The second is to think that any vivid comparison is a good one. Vividness and [[accuracy|accuracy]] are different virtues, and a comparison can be memorable and wrong. The third is to confuse metaphor with [[simile]]. A simile says one thing is like another and keeps the distance; a metaphor says it is the other and closes the distance. That difference is not trivial, because the closed version is harder to argue with, which is exactly why it is persuasive." },
+          { heading: "What is not settled", body: "Why metaphor works at all is still argued. One account says it is a compressed comparison and the mind unpacks it. Another says it is a mapping between conceptual structures, which is why some metaphors feel natural and others do not. A third, from literary study, says the effect depends on context and convention, so no general theory will capture it. Each account predicts something different about how a reader will react to a new comparison, and the predictions have not been tested at the scale that would settle the question. That is part of why the debate lasts. The disagreement is not academic for people who build language systems: a machine that treats metaphor as a literal falsehood will fail on ordinary speech, and one that treats every comparison as equally valid will produce nonsense. How human readers choose which implications to carry is not fully understood, and that is the open question." },
+        ],
+        connections: ["The sonnet lesson shows metaphor doing structural work inside a fixed form.", "Philosophy of language asks what a sentence means when it is not literally true, which is this lesson's question in another vocabulary.", "Psychology studies how framing changes judgement, and a metaphor is a frame in one sentence."],
+        uncertainty: "Why some metaphors feel natural and others forced is not explained by any single theory. The boundary between a dead metaphor and an ordinary word is a matter of convention rather than a test.",
+        career: "Writing, editing, advertising, law and teaching all use this material. So does any argument that wants to be remembered.",
+        sources: [
+          { label: "Wikipedia, Metaphor (definition, simile and conceptual metaphor)", url: "https://en.wikipedia.org/wiki/Metaphor" },
+          { label: "Stanford Encyclopedia of Philosophy, Metaphor", url: "https://plato.stanford.edu/entries/metaphor/" },
+          { label: "Wikipedia, Illness as Metaphor (Sontag, 1978)", url: "https://en.wikipedia.org/wiki/Illness_as_Metaphor" },
+        ] },
   ],
 };
 
