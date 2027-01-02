@@ -109,16 +109,16 @@ const lesson = {
     'Computer hardware engineer, system architect, AI infrastructure engineer. The work combines knowledge of digital logic, memory hierarchies, and performance optimisation.',
   sources: [
     {
-      label: 'OpenStax College Physics, Chapter on Computers and AI',
-      url: 'https://openstax.org/books/physics/pages/ what-a-computer-is',
-    },
-    {
-      label: 'Hennessy and Patterson, Computer Architecture: A Quantitative Approach, 6th edition',
-      url: 'https://www.amazon.com/Computer-Architecture-Quantitative-Approach-6th/dp/0124077269',
-    },
-    {
       label: 'Wikipedia, "Computer"',
       url: 'https://en.wikipedia.org/wiki/Computer',
+    },
+    {
+      label: 'Wikipedia, "Von Neumann architecture"',
+      url: 'https://en.wikipedia.org/wiki/Von_Neumann_architecture',
+    },
+    {
+      label: 'Wikipedia, "Graphics processing unit"',
+      url: 'https://en.wikipedia.org/wiki/Graphics_processing_unit',
     },
   ],
 };
