@@ -11983,6 +11983,51 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'Rosalind Franklin’s 1952 X-ray diffraction image that revealed the helical shape of DNA.',
   },
+  {
+    term: 'chemical kinetics',
+    definition:
+      'The study of how fast chemical reactions happen and by what molecular steps they proceed.',
+  },
+  {
+    term: 'reaction rate',
+    definition:
+      'The change in concentration of a reactant or product per unit time, often in moles per litre per second.',
+  },
+  {
+    term: 'concentration',
+    definition:
+      'The amount of a substance in a given volume, usually moles per litre in chemistry.',
+  },
+  {
+    term: 'rate law',
+    definition:
+      'An equation that links reaction rate to reactant concentrations and a rate constant, with exponents found by experiment.',
+  },
+  {
+    term: 'rate constant',
+    definition:
+      'The constant k in a rate law. It depends on the reaction and temperature, not on reactant concentrations.',
+  },
+  {
+    term: 'reaction order',
+    definition:
+      'The exponent of a reactant’s concentration in the rate law. The overall order is the sum of those exponents.',
+  },
+  {
+    term: 'collision theory',
+    definition:
+      'The idea that reactions occur when particles collide with enough energy and the right orientation.',
+  },
+  {
+    term: 'arrhenius equation',
+    definition:
+      'The equation k = A e raised to the power −Ea/RT, linking rate constant to activation energy and temperature.',
+  },
+  {
+    term: 'frequency factor',
+    definition:
+      'The constant A in the Arrhenius equation, related to how often molecules collide in a useful orientation.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
