@@ -11583,6 +11583,71 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A deliberate, principled and normally public breach of law used to appeal to the conscience of a community or to press for reform.',
   },
+  {
+    term: 'democracy',
+    definition:
+      'A method of collective decision making in which participants have a kind of equality at an essential stage of the process.',
+  },
+  {
+    term: 'demos',
+    definition:
+      'The people who count as full members of a democracy. Deciding who belongs to the demos is one of the hardest political questions.',
+  },
+  {
+    term: 'direct democracy',
+    definition:
+      'A system in which citizens themselves decide on laws or policies, often by assembly or referendum.',
+  },
+  {
+    term: 'representative democracy',
+    definition:
+      'A system in which citizens choose representatives who make decisions for the larger group.',
+  },
+  {
+    term: 'deliberative democracy',
+    definition:
+      'A model in which decisions are legitimate when citizens or their representatives justify them through free and reasoned debate among equals.',
+  },
+  {
+    term: 'majority rule',
+    definition:
+      'The decision rule that gives the larger share of votes the victory. It is a way to settle disagreement, not a complete definition of democracy.',
+  },
+  {
+    term: 'instrumental justification',
+    definition:
+      'A reason to support democracy that points to the good results it produces, such as better laws or better citizens.',
+  },
+  {
+    term: 'intrinsic justification',
+    definition:
+      'A reason to support democracy that points to a value built into the process itself, such as liberty, equality or public justification.',
+  },
+  {
+    term: 'epistemic justification',
+    definition:
+      'An argument that democracy produces better or more reliable decisions than alternatives, not just fairer ones.',
+  },
+  {
+    term: 'boundary problem',
+    definition:
+      'The question of who should be included in the group that makes democratic decisions.',
+  },
+  {
+    term: 'public justification',
+    definition:
+      'The idea that laws should be defended with reasons that other citizens could reasonably accept.',
+  },
+  {
+    term: 'political equality',
+    definition:
+      'The condition in which each member has an equal voice and vote in collective decisions.',
+  },
+  {
+    term: 'political authority',
+    definition:
+      'The right to make decisions that bind others, and the corresponding reason to obey them.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
