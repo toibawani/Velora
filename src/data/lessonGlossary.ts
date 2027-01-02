@@ -11308,6 +11308,51 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A broad change in how an economy produces and distributes goods, not just the invention of one machine.',
   },
+  {
+    term: 'bacteria',
+    definition:
+      'Single-celled microorganisms. Some are useful, and some cause disease. Antibiotics target them but not viruses.',
+  },
+  {
+    term: 'virus',
+    definition:
+      'A tiny infectious agent that can reproduce only inside living cells. Antibiotics do not work against viruses.',
+  },
+  {
+    term: 'penicillin',
+    definition:
+      'The first widely used antibiotic, noticed by Alexander Fleming in 1928 and introduced for medical use in 1941.',
+  },
+  {
+    term: 'sulfonamide',
+    definition:
+      'A class of antibiotics that blocks the production of folic acid, which bacteria need to make nucleic acids.',
+  },
+  {
+    term: 'quinolone',
+    definition:
+      'A class of antibiotics that interrupts bacterial DNA replication.',
+  },
+  {
+    term: 'broad-spectrum antibiotic',
+    definition:
+      'An antibiotic that acts against many different kinds of bacteria, such as tetracyclines.',
+  },
+  {
+    term: 'antimicrobial resistance',
+    definition:
+      'The broader problem of bacteria, viruses, fungi and parasites no longer responding to the medicines used against them.',
+  },
+  {
+    term: 'gene exchange',
+    definition:
+      'The transfer of genetic material between organisms. Bacteria can pass resistance genes to one another.',
+  },
+  {
+    term: 'one health',
+    definition:
+      'An approach that recognises the links between human health, animal health and the environment in controlling disease and resistance.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
