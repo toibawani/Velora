@@ -11418,6 +11418,46 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'Water with low salt content, suitable for drinking and for most land life. Most of Earth’s freshwater is stored as ice.',
   },
+  {
+    term: 'sonnet',
+    definition:
+      'A fourteen-line poem with a fixed rhyme scheme. Shakespeare wrote 154 sonnets.',
+  },
+  {
+    term: 'repertory theatre',
+    definition:
+      'A theatre company that performs a rotating set of plays with an established company of actors.',
+  },
+  {
+    term: 'quarto',
+    definition:
+      'A small printed book made from sheets folded four times. Early editions of Shakespeare’s plays appeared as quartos.',
+  },
+  {
+    term: 'first folio',
+    definition:
+      'The 1623 collected edition of Shakespeare’s plays, published by his friends and colleagues seven years after his death.',
+  },
+  {
+    term: 'tragedy',
+    definition:
+      'A serious drama in which the protagonist faces suffering or downfall, often through conflict with fate or their own character.',
+  },
+  {
+    term: 'allusion',
+    definition:
+      'An indirect reference to another text, person or event. Shakespeare’s allusions do not prove his personal biography.',
+  },
+  {
+    term: 'authorship question',
+    definition:
+      'The debate over whether the actor from Stratford wrote the plays attributed to him. Britannica and the Folger Shakespeare Library treat him as the author.',
+  },
+  {
+    term: 'grammar school',
+    definition:
+      'A school teaching Latin grammar and classical texts. Shakespeare probably attended the one in Stratford.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
