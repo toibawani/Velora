@@ -484,3 +484,72 @@ Sources (after fix): Python Tutorial — Defining Functions (https://docs.python
 8. m1-l3: codeLab repair (stray backtick in the code template, nested double quotes inside f-strings changed to single quotes for Python 3.9) and quiz string repair (`dict.get("timeout", 30)`). Re-ran codeLab under Python 3.9.6: output matches the draft exactly.
 9. m1-l5: invalid `greet(greeting="Hey", "Bob")` call corrected; body fence repaired.
 
+---
+
+## Visible Thin-Lesson Batch: Five Replacements (polymers, ethics, political philosophy, electric potential, magnetism)
+
+### chemistry/polymers: Polymers
+
+Sources: Britannica "Polymer" (https://www.britannica.com/science/polymer) · Britannica "Vulcanization" (https://www.britannica.com/technology/vulcanization) · OpenStax Organic Chemistry 31.1 (https://openstax.org/books/organic-chemistry/pages/31-1-chain-growth-polymers) · OpenStax Organic Chemistry 31.7 (https://openstax.org/books/organic-chemistry/pages/31-7-polymer-structure-and-physical-properties) · Britannica "Bakelite", added (https://www.britannica.com/science/Bakelite). All five opened and checked.
+
+- Vulcanization discovered in 1839 by Charles Goodyear; heating rubber with sulfur improves strength, swelling resistance and elasticity over temperature — **SUPPORTED** (Britannica "Vulcanization").
+- Reactions between rubber and sulfur are not fully understood; sulfur is chemically combined, mostly as cross-links, or bridges — **SUPPORTED** (Britannica "Vulcanization").
+- Carbon black or zinc oxide and antioxidants are added; antioxidants retard deterioration by oxygen and ozone — **SUPPORTED** (Britannica "Vulcanization").
+- Natural polymers include cellulose, lignin and plant resins; proteins are polymers of amino acids, nucleic acids of nucleotides, starch of glucose — **SUPPORTED** (Britannica "Polymer").
+- Polyethylene may have as many as 10,000 monomers joined in long coiled chains — **SUPPORTED** (Britannica "Polymer", Synthetic polymers section).
+- OpenStax calls chain-growth and step-growth categories "somewhat imprecise but nevertheless provide a useful distinction" — **SUPPORTED** (OpenStax 31.1).
+- HDPE chains pack closely and are highly crystalline; PMMA (Plexiglas) is amorphous because its chains cannot pack regularly; Tm for crystalline regions, Tg for amorphous softening — **SUPPORTED** (OpenStax 31.7).
+- Bakelite first produced in 1907, a thermosetting resin from phenol and formaldehyde — **SUPPORTED** (OpenStax 31.7; Britannica "Bakelite").
+- Chain arithmetic: 10,000 × 28 g/mol = 280,000 g/mol — **SUPPORTED** (arithmetic).
+- Fix applied: added the Britannica "Bakelite" source so the phenol-formaldehyde claim has a cited page.
+
+### philosophy/ethics: Ethics
+
+Sources: SEP "Consequentialism" (https://plato.stanford.edu/entries/consequentialism/) · SEP "Deontological Ethics" (https://plato.stanford.edu/entries/ethics-deontological/) · SEP "Virtue Ethics" (https://plato.stanford.edu/entries/ethics-virtue/). All three opened and checked.
+
+- Classic utilitarianism's proponents: Bentham (1789), Mill (1861), Sidgwick (1907); the "greatest happiness for the greatest number" slogan is misleading — **SUPPORTED** (SEP "Consequentialism").
+- Mill distinguished higher and lower qualities of pleasure (push-pin versus poetry) — **SUPPORTED** (SEP "Consequentialism").
+- Deontology takes its name from duty; for Kant the only thing unqualifiedly good is a good will; maxims willed as universal law; not using others as mere means — **SUPPORTED** (SEP "Deontological Ethics", §2.4).
+- Doctrine of double effect is a long-established Catholic doctrine; the doctrine of doing and allowing — **SUPPORTED** (SEP "Deontological Ethics").
+- Virtue ethics roots: arete, phronesis, eudaimonia; for Aristotle virtue is necessary but not sufficient, and external goods are a matter of luck — **SUPPORTED** (SEP "Virtue Ethics").
+- Fix applied: reworded the opening paragraph so the three-family division is not attributed to a single SEP page; the entries are cited for each family instead.
+
+### philosophy/political-philosophy: Political Philosophy
+
+Sources: IEP "Political Philosophy: Methodology" (https://iep.utm.edu/polphil/) · SEP "John Rawls" (https://plato.stanford.edu/entries/rawls/) · SEP "Jean Jacques Rousseau" (https://plato.stanford.edu/entries/rousseau/) · SEP "Positive and Negative Liberty" (https://plato.stanford.edu/entries/liberty-positive-negative/) · SEP "Civil Disobedience" (https://plato.stanford.edu/entries/civil-disobedience/). All five opened and checked.
+
+- IEP: debate about the rights of the individual versus the rights of the group, and rights and obligations; Hobbes leaned to a more authoritarian contract to keep peace, Locke to limited government, Rousseau to a thoroughly democratic vision — **SUPPORTED** (IEP, §3).
+- Rawls's two principles and their priorities (equal basic liberties first; fair equality of opportunity before the difference principle); the veil of ignorance hides race, class, gender, age, natural endowments and current social facts; the parties prefer the principles to average utility, which might restrict a weak minority's liberties — **SUPPORTED** (SEP "John Rawls", §§4.3, 4.6, 4.7).
+- The general will is ambiguous; those subject to it are "forced to be free" (Book 1, ch. 7); women are subject to the state but have no voice in forming the general will — **SUPPORTED** (SEP "Rousseau", §3).
+- Berlin's essay first published in 1958; negative and positive liberty as rival interpretations of one ideal; republican freedom as non-domination; the entry closes by asking whether the distinction is still useful — **SUPPORTED** (SEP "Positive and Negative Liberty").
+- Thoreau widely credited with coining the term; refused his poll tax over slavery, the treatment of Native Americans and the war with Mexico; jailed in 1846; Gandhi, Rosa Parks, Martin Luther King Jr. and Nelson Mandela named as famous disobedients; Rawls's phrase "addresses the sense of justice of the majority" — **SUPPORTED** (SEP "Civil Disobedience", §§1, 1.1, 1.2.1).
+- Fixes applied: four sentences trimmed to match the wording of the cited pages (IEP summary; Hobbes–Locke–Rousseau summary; what the veil hides; how the liberty entry ends).
+
+### physics/electric-potential: Electric Potential
+
+Sources: OpenStax College Physics 2e 19.1 (https://openstax.org/books/college-physics-2e/pages/19-1-electric-potential-energy-potential-difference) · 19.5 (https://openstax.org/books/college-physics-2e/pages/19-5-capacitors-and-dielectrics) · 19.7 (https://openstax.org/books/college-physics-2e/pages/19-7-energy-stored-in-capacitors) · Britannica "Electric potential" (https://www.britannica.com/science/electric-potential). All four opened and checked.
+
+- 12.0 V motorcycle battery × 5,000 C = 6.00 × 10^4 J; 12.0 V car battery × 60,000 C = 7.20 × 10^5 J; voltage is not energy — **SUPPORTED** (OpenStax 19.1, Example 19.1).
+- "Whenever a voltage is quoted, it is understood to be the potential difference between two points"; the zero point is arbitrary — **SUPPORTED** (OpenStax 19.1).
+- Electron volt: the energy given to a fundamental charge through 1 V; 50 V gives 50 eV; a doubly charged ion through 100 V gets 200 eV — **SUPPORTED** (OpenStax 19.1, "The Electron Volt").
+- E = QV/2 = CV²/2 = Q²/(2C) — **SUPPORTED** (OpenStax 19.7).
+- Defibrillator: 400 J from 10,000 V gives C = 8.00 μF — **SUPPORTED** (OpenStax 19.7, Example 19.11).
+- Parallel plates 1.00 m², 1.00 mm apart give 8.85 nF; water has dielectric constant about 80; a dielectric multiplies capacitance by κ; dielectric strength sets a voltage limit — **SUPPORTED** (OpenStax 19.5).
+- Path independence unless the unit charge crosses a changing magnetic field — **SUPPORTED** (Britannica "Electric potential").
+- Worked example: 100 μF at 300 V gives E = 4.5 J; at 600 V it gives 18 J — **SUPPORTED** (arithmetic, checked).
+
+### physics/magnetism: Magnetism
+
+Sources: Britannica "Magnetism" (https://www.britannica.com/science/magnetism) · Britannica "Curie point" (https://www.britannica.com/science/Curie-point) · OpenStax 22.9 (https://openstax.org/books/college-physics-2e/pages/22-9-magnetic-fields-produced-by-currents-amperes-law) · OpenStax 22.11 (https://openstax.org/books/college-physics-2e/pages/22-11-more-applications-of-magnetism). All four opened and checked.
+
+- Ørsted 1820: a current in a wire affected a compass needle, and it was "not dealing with extremely large currents" — **SUPPORTED** (OpenStax 22.9).
+- Magnetism from moving charges, and spin; the magnetic force is at right angles to both field and velocity and deflects without changing speed — **SUPPORTED** (Britannica "Magnetism").
+- B = μ0 I/(2πr); 25 A at 5.0 cm gives 1.0 × 10^-4 T, twice Earth's field of about 5.0 × 10^-5 T — **SUPPORTED** (OpenStax 22.9, Example 22.6).
+- Earth's field about 4 × 10^-5 T at the equator; geomagnetic dynamo driven by motion in the conducting liquid outer core, heat from freezing of the core and possibly radioactive elements, Coriolis force twisting the fluid; field mostly dipolar — **SUPPORTED** (Britannica "Magnetism").
+- Domains in iron; NdFeB alloys keep their domains aligned; no magnetic monopole found despite many searches; the force on a current-carrying wire is the basis of electric motors; Faraday found a changing field could produce a current, and Maxwell unified the two — **SUPPORTED** (Britannica "Magnetism").
+- Curie point about 770 °C for iron and about 570 °C for magnetite; above it only weak paramagnetism remains — **SUPPORTED** (Britannica "Curie point").
+- MRI: nuclear magnetic resonance with hydrogen nuclei, radio frequencies absorbed and re-emitted depend on field and tissue; main magnet typically 1–2 T; images "with none of the hazards of x-rays" — **SUPPORTED** (OpenStax 22.11).
+- Fixes applied: removed two statements not on the cited pages (that OpenStax credits Maxwell's equations with leading to relativity; the bone-break comparison attributed to OpenStax), reworded the MRI naming sentence, and replaced the relativity paragraph with the Faraday/Maxwell wording that Britannica supports.
+- Worked example arithmetic: 10 A at 2 cm gives 1.0 × 10^-4 T — **SUPPORTED** (arithmetic, checked).
+
+All five lessons parse and import cleanly (checked with @babel/parser and a Node dynamic import), each has at least three sources, and each is above 1,200 words. No key claim is unconfirmed; all five are **READY**.
