@@ -15,63 +15,29 @@ export const LITERATURE_CURRICULUM = {
       title: 'Poetry and fiction',
       intro: 'Start with two shapes that survived: the fourteen-line argument, and the long book about private life.',
       topics: [
-        {
-          id: 'sonnet',
-          title: 'Sonnet',
-          kicker: 'Fourteen lines with a hinge in the middle',
-          minutes: 14,
-          story: 'A sonnet is fourteen lines, a rhyme scheme, and a turn. That is the whole machine, and it has been running for seven hundred years. Francesco Petrarca fixed the shape in fourteenth-century Italy, mostly in poems about a woman called Laura he almost certainly never spoke to. English poets took it up in the 1530s, made it clumsier, then made it their own, and then spent four centuries arguing with Petrarch inside his own form. The subject is free. The length and the turn are not.',
-          sections: [
-            {
-              heading: 'The shape, counted',
-              body: 'Fourteen lines in {{iambic pentameter}}, which is ten syllables per line with the beat on every second syllable. The Italian arrangement is an eight-line {{petrarchan}} opening, rhyming abbaabba, then six lines rhyming cdecde or cdcdcd. The English arrangement, which Henry Howard, Earl of Surrey, worked out around 1540, is three {{quatrain}}s rhyming abab cdcd efef and a closing couplet, gg. Neither arrangement is a rule of nature. They are two solutions to the same problem: how to build an argument that a reader can hear building.',
-            },
-            {
-              heading: 'Two rooms and a door',
-              body: 'The eight-line opening, the octave, sets out a situation or a complaint. The six-line sestet answers it, complicates it, or gives up on it. The moment of change is the {{volta}}, and the whole form is built to deliver it. In an Italian sonnet the door usually opens at line nine. John Milton kept the Italian rhyme in “When I Consider How My Light Is Spent” but delayed his turn to the word “But” in the middle of the eighth line, and the pause lands harder for arriving early. Wordsworth opened “The world is too much with us” with an accusation and let the sestet begin with “Great God!”, which is nearer a shout than a turn.',
-            },
-            {
-              heading: 'What Shakespeare does with the turn',
-              body: 'In Sonnet 18 the first eight lines compare a friend to a summer’s day and find the friend better: less windy, less short-lived, less extreme. Then line nine begins, “But thy eternal summer shall not fade”, and the poem stops talking about summer. From there it talks about the poem itself, and the couplet says the quiet part out loud: as long as people can breathe and see, this verse lives, and it is what keeps the friend alive. The form allows a compliment to become a claim about immortality in twelve lines, and a reader feels the swerve rather than being told about it.',
-            },
-            {
-              heading: 'The one idea',
-              body: 'A sonnet is fourteen lines that change their mind: the shape is fixed so that the turn can be felt.',
-            },
-            {
-              heading: 'Worked example',
-              body: 'Mark Sonnet 18 on paper. Lines 1 and 3 rhyme (day, May), so do 2 and 4 (temperate, date): that is quatrain one. Lines 5 to 8 rhyme shines, dimm’d, declines, untrimm’d, so that is quatrain two. Lines 9 to 12 (fade, ow’st, shade, grow’st) are quatrain three, and 13 and 14 are the couplet. Count line 1 aloud: “Shall I com-PARE thee TO a SUM-mer’s DAY” is ten syllables with five beats. Then find the sentence that stops the previous sentence’s work. It is line 9. You have just found the volta by reading, not by being told where it is.',
-            },
-            {
-              heading: 'Common mistake',
-              body: 'People treat “sonnet” as a word for a love poem. It is a length and a structure, and poets have used it for politics, for grief, for a bad review of their own face. Sonnet 130 spends twelve lines saying the mistress is nothing like the usual comparisons and one couplet saying the comparison was always the wrong test. Others assume Shakespeare invented the form, or that every line must be strictly regular. Gerard Manley Hopkins wrote “Pied Beauty” as a curtal sonnet of ten and a half lines, and it is still a sonnet because the argument still turns.',
-            },
-            {
-              heading: 'Remember it',
-              body: 'Fourteen lines, a rhyme scheme, a turn. Three checks: (1) Where does the octave end in a Petrarchan sonnet, and why does that matter to the reader? (2) What changes at line nine of Sonnet 18? (3) Recite one line of iambic pentameter and count the beats on your fingers.',
-            },
-            {
-              heading: 'Go deeper',
-              body: 'Take Petrarch’s Rime 190 and Sir Thomas Wyatt’s “I find no peace, and all my war is done”, which is the same poem in English and a different animal. Then read Shakespeare’s Sonnet 130 beside Sonnet 18, because the second is the first with the joke removed. Then read Edna St Vincent Millay’s “What lips my lips have kissed, and where, and why” (1923), a Petrarchan sonnet by a woman taking the tradition’s own furniture apart.',
-            },
-            {
-              heading: 'Difficult words',
-              body: '{{volta}}: the turn. {{iambic pentameter}}: five stressed beats in ten syllables. {{quatrain}}: a four-line rhyming unit. {{petrarchan}}: the Italian eight-plus-six shape. Tap any of them in the text above to read the definition without leaving the page.',
-            },
-          ],
-          connections: [
-            'The turn is a dramatic device, so the sonnet leads straight into tragedy.',
-            'Fixed forms in other literatures, such as the ghazal, solve the same problem differently.',
-            'Reading for structure is the skill that literary analysis asks for by name.',
-          ],
-          uncertainty: 'How strictly a sonnet has to keep iambic pentameter is argued rather than settled, and the argument is really about whether metre is a rule or a pattern. Hopkins, Milton and Wyatt all failed the textbook test in different ways, and all three are taught as sonneteers.',
-          career: 'Copywriting, songwriting, speechwriting and editorial work all use the same skill: knowing where a sentence should turn so that the last line lands.',
-          sources: [
-            { label: 'Encyclopaedia Britannica, “Sonnet” (the Italian and English arrangements)', url: 'https://www.britannica.com/art/sonnet' },
-            { label: 'Folger Shakespeare Library, Shakespeare’s Sonnets', url: 'https://www.folger.edu/explore/shakespeares-works/shakespeares-sonnets/' },
-            { label: 'Wikipedia, “Sonnet” (Wyatt, Surrey and the 1530s import into English)', url: 'https://en.wikipedia.org/wiki/Sonnet' },
-          ],
-        },
+        { id: "sonnet", title: "Sonnet", kicker: "Fourteen lines with a hinge in the middle", minutes: 14,
+        story: "A sonnet is fourteen lines, a rhyme scheme, and a turn. That is the whole machine, and it has been running for seven hundred years. Francesco Petrarca fixed the shape in fourteenth-century Italy, mostly in poems about a woman called Laura he almost certainly never spoke to. English poets took it up in the 1530s, made it clumsier, then made it their own, and then spent four centuries arguing with Petrarch inside his own form. The subject is free. The length and the turn are not.",
+        sections: [
+          { heading: "The shape, counted", body: "Fourteen lines in {{iambic pentameter}}, which is ten syllables per line with the beat on every second syllable. The Italian arrangement is an eight-line {{petrarchan}} opening, rhyming abbaabba, then six lines rhyming cdecde or cdcdcd. The English arrangement, which Henry Howard, Earl of Surrey, worked out around 1540, is three {{quatrain}}s rhyming abab cdcd efef and a closing couplet, gg. Neither arrangement is a rule of nature. They are two solutions to the same problem: how to build an argument that a reader can hear building." },
+          { heading: "Two rooms and a door", body: "The eight-line opening, the octave, sets out a situation or a complaint. The six-line sestet answers it, complicates it, or gives up on it. The moment of change is the {{volta}}, and the whole form is built to deliver it. In an Italian sonnet the door usually opens at line nine. John Milton kept the Italian rhyme in “When I Consider How My Light Is Spent” but delayed his turn to the word “But” in the middle of the eighth line, and the pause lands harder for arriving early. Wordsworth opened “The world is too much with us” with an accusation and let the sestet begin with “Great God!”, which is nearer a shout than a turn." },
+          { heading: "What Shakespeare does with the turn", body: "In Sonnet 18 the first eight lines compare a friend to a summer’s day and find the friend better: less windy, less short-lived, less extreme. Then line nine begins, “But thy eternal summer shall not fade”, and the poem stops talking about summer. From there it talks about the poem itself, and the couplet says the quiet part out loud: as long as people can breathe and see, this verse lives, and it is what keeps the friend alive. The form allows a compliment to become a claim about immortality in twelve lines, and a reader feels the swerve rather than being told about it." },
+          { heading: "The one idea", body: "A sonnet is fourteen lines that change their mind: the shape is fixed so that the turn can be felt." },
+          { heading: "Worked example", body: "Mark Sonnet 18 on paper. Lines 1 and 3 rhyme (day, May), so do 2 and 4 (temperate, date): that is quatrain one. Lines 5 to 8 rhyme shines, dimm’d, declines, untrimm’d, so that is quatrain two. Lines 9 to 12 (fade, ow’st, shade, grow’st) are quatrain three, and 13 and 14 are the couplet. Count line 1 aloud: “Shall I com-PARE thee TO a SUM-mer’s DAY” is ten syllables with five beats. Then find the sentence that stops the previous sentence’s work. It is line 9. You have just found the volta by reading, not by being told where it is." },
+          { heading: "Common mistake", body: "People treat “sonnet” as a word for a love poem. It is a length and a [[structure|structure]], and poets have used it for politics, for grief, for a bad review of their own face. Sonnet 130 spends twelve lines saying the mistress is nothing like the usual comparisons and one couplet saying the comparison was always the wrong test. Others assume Shakespeare invented the form, or that every line must be strictly regular. Gerard Manley Hopkins wrote “Pied Beauty” as a curtal sonnet of ten and a half lines, and it is still a sonnet because the argument still turns." },
+          { heading: "Remember it", body: "Fourteen lines, a rhyme scheme, a turn. Three checks: (1) Where does the octave end in a Petrarchan sonnet, and why does that matter to the reader? (2) What changes at line nine of Sonnet 18? (3) Recite one line of iambic pentameter and count the beats on your fingers." },
+          { heading: "Go deeper", body: "Take Petrarch’s Rime 190 and Sir Thomas Wyatt’s “I find no peace, and all my war is done”, which is the same poem in English and a different animal. Then read Shakespeare’s Sonnet 130 beside Sonnet 18, because the second is the first with the joke removed. Then read Edna St Vincent Millay’s “What lips my lips have kissed, and where, and why” (1923), a Petrarchan sonnet by a woman taking the tradition’s own furniture apart." },
+          { heading: "Difficult words", body: "{{volta}}: the turn. {{iambic pentameter}}: five stressed beats in ten syllables. {{quatrain}}: a four-line rhyming unit. {{petrarchan}}: the Italian eight-plus-six shape. Tap any of them in the text above to read the definition without leaving the page." },
+          { heading: "Where the 14 lines came from", body: "The form began in the 13th century among court poets in Sicily, who borrowed from the love poetry of Provençal troubadours. It moved to Tuscany, where Guittone d'Arezzo wrote almost 250 sonnets. Its high point came with Petrarch in the 14th century. His Canzoniere holds 317 sonnets addressed to a woman he called Laura.\n\nPetrarch fixed the Italian shape. The octave of eight lines rhymes abbaabba and raises a problem or a tension. The sestet of six lines answers it, usually rhymed cdecde or cdccdc. Dante also wrote sonnets in La Vita Nuova before Petrarch. From Italy the form spread to Spain, Portugal and France, where poets often used the 12-syllable alexandrine instead of the 10-syllable line.\n\nEngland received it in the 16th century through Sir Thomas Wyatt and Henry Howard, Earl of Surrey. Some 25 of Wyatt's poems draw on Petrarch, as translations or imitations. Surrey handled iambic pentameter more smoothly and used the pattern that later took Shakespeare's name: three quatrains and a couplet, abab cdcd efef gg. Because English has fewer rhymes than Italian, the new shape uses more rhyme sounds and is easier to sustain." },
+          { heading: "Spenser, Shakespeare and after", body: "Edmund Spenser's Amoretti, published in 1591, used a linked variant: abab bcbc cdcd ee. The Spenserian sonnet keeps the English three-quatrain room but ties each quatrain to the next by rhyme.\n\nShakespeare's sonnets were first printed in 1609 in a quarto published by Thomas Thorpe. There are 154 of them. Two, Sonnets 138 and 144, had already appeared in the 1599 miscellany The Passionate Pilgrim. In 1640 John Benson reprinted the sequence in a different order, with [[individual|individual]] titles. Modern editions, including the Folger, follow the 1609 text.\n\nBritannica describes the sequence as addressed to a young man and a dark lady. The Folger says almost all are love poems, and that the reflections on time and art, growth and decay, and fame and fortune matter more than the story. Later writers took the form away from love. John Donne wrote religious sonnets, and in the Romantic age Wordsworth, Keats and Elizabeth Barrett Browning returned to the Petrarchan shape." },
+        ],
+        connections: ["The turn is a dramatic device, so the sonnet leads straight into tragedy.", "Fixed forms in other literatures, such as the ghazal, solve the same problem differently.", "Reading for structure is the skill that literary analysis asks for by name."],
+        uncertainty: "How strictly a sonnet has to keep iambic pentameter is argued rather than settled, and the argument is really about whether metre is a rule or a pattern. Hopkins, Milton and Wyatt all failed the textbook test in different ways, and all three are taught as sonneteers.",
+        career: "Copywriting, songwriting, speechwriting and editorial work all use the same skill: knowing where a sentence should turn so that the last line lands.",
+        sources: [
+          { label: "Encyclopaedia Britannica, “Sonnet” (the Italian and English arrangements)", url: "https://www.britannica.com/art/sonnet" },
+          { label: "Folger Shakespeare Library, Shakespeare’s Sonnets", url: "https://www.folger.edu/explore/shakespeares-works/shakespeares-sonnets/" },
+          { label: "Wikipedia, “Sonnet” (Wyatt, Surrey and the 1530s import into English)", url: "https://en.wikipedia.org/wiki/Sonnet" },
+        ] },
         {
           id: 'novel',
           title: 'Novel',
