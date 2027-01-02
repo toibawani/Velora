@@ -269,74 +269,24 @@ export const HISTORY_EXTRA = {
   title: 'Empires of the subcontinent',
   intro: 'One more empire, and the evidence problem it leaves.',
   topics: [
-    {
-      id: 'mauryan-empire',
-      title: 'Mauryan Empire',
-      kicker: 'An empire that left its laws on stone',
-      minutes: 15,
-      reviewed: false,
-      story:
-        'In 1837 a British official named James Prinsep worked out how to read a script that had been carved on rocks and pillars across India for two thousand years. The inscriptions were orders, and they were issued in the name of a king called Devanampiya Piyadasi, beloved of the gods, of pleasant appearance. Prinsep and others identified him with Ashoka, the Mauryan emperor whose story was known from Buddhist texts. The identification turned scattered stones into a political programme. Here was a ruler who had carved his own version of his reign into the landscape, in public, in a language ordinary people could hear. It is one of the rare cases in ancient history where a state speaks to us in its own words rather than through the account of a later admirer or enemy, and the words are more interesting than the legend.',
-      sections: [
-        {
-          heading: 'From Magadha to an empire',
-          body:
-            'The Mauryas began in Magadha, in the eastern Ganges plain, where a kingdom had been building for two centuries. Chandragupta Maurya took the throne around 321 BCE, according to the traditional chronology, and expanded west into the Indus region as the Nanda dynasty fell. Greek sources, including Megasthenes, an ambassador at his court, describe a large standing army and a highly organised administration. Chandragupta\'s son Bindusara held the empire together, and Ashoka, who came to the throne around 268 BCE, inherited most of the subcontinent. The empire at its height covered an area comparable to modern India without the north-east and the far south, and it was governed from a capital at Pataliputra, near modern Patna, whose wooden palisade was described by Megasthenes and has been partly excavated.',
-        },
-        {
-          heading: 'Kalinga and the turn',
-          body:
-            'Ashoka\'s thirteenth rock edict describes a war against Kalinga, on the eastern coast, in which many thousands were killed and deported. The numbers are the king\'s own and are not independently checkable. What matters is what he says next: he was moved by remorse, and he turned from conquest to what he called dhamma, the word [[dhamma]], which can mean law, duty or teaching, and which he never defines as a single doctrine. The edicts instead list practices: respect for parents and teachers, generosity to brahmins and ascetics, tolerance between religious groups, and humane treatment of servants and animals. He appointed officials to spread the policy and to report on it. Whether this was a genuine conversion, a political strategy after a costly war, or both at once is the central argument about him, and the evidence does not settle it.',
-        },
-        {
-          heading: 'What the edicts are and are not',
-          body:
-            'The [[edicts|edict]] are inscriptions on rock faces, polished stone pillars and cave walls, in Prakrit written in [[brahmi|brahmi]], with versions in Greek and Aramaic at the western edges of the empire. They are not a chronicle. They do not give a year-by-year account, they do not name Ashoka directly in every version, and they were composed to be heard and remembered rather than archived. They are also not a legal code: they do not list offences or punishments. They are a royal statement of values, repeated across the territory so that a traveller would meet the king\'s voice in the landscape. Reading them as though they were a constitution or a newspaper is the common error. Reading them as propaganda alone is also too simple, because the practices they recommend can be checked against archaeology, and some of them show up in the record.',
-        },
-        {
-          heading: 'Worked example: what a pillar can tell you',
-          body:
-            'Take one of the polished sandstone pillars. Step one: read the edict and note what it commands. Step two: note where it stands. A pillar on a trade route reaches a different audience from one in a capital, and the distribution of the edicts is evidence about how the empire communicated. Step three: examine the stone. The pillars were quarried at Chunar, near Varanasi, and moved hundreds of kilometres, which requires transport, labour and an organisation that can plan. Step four: look for the Mauryan polish, a lustre produced by a technique not fully reproduced. Step five: compare the message with the archaeology of the same period. If an edict recommends care for animals, does the bone record change? If it recommends tolerance, do settlements show mixed populations? Each answer is partial, and together they turn a text into a claim about a state.',
-        },
-        {
-          heading: 'Decline, and the problem with the story',
-          body:
-            'The empire did not outlast Ashoka by much. His successors held parts of it, and the last Mauryan king was killed around 185 BCE by a general who founded the Shunga dynasty. The usual explanation is a combination of succession disputes, the cost of holding a huge territory and the rise of regional powers. That explanation is a list, not a mechanism, and the sources are thin. The Buddhist texts that give the fullest narrative were written centuries later, by people with a religious interest in Ashoka as a model king. The Puranic king lists give names and reign lengths that historians treat with caution. The result is a period where the outline is clear and the causes are guesswork. A related problem is the word empire itself. The Mauryan state issued edicts across a huge area, but an edict at a rock face in the south-west does not prove a governor, a garrison or a tax collector. Historians therefore distinguish a core territory, where administration is visible, from a sphere of influence, where the claim is acknowledged without being enforced. That distinction is not a technicality. It decides whether the Mauryas were an early state of a modern kind or a network of alliances around a powerful capital, and the answer changes how their achievement is described. This is not unusual in ancient history, but the Mauryas are a good case for noticing how much of a standard narrative is inference.',
-        },
-        {
-          heading: 'The mistake: Ashoka invented non-violence',
-          body:
-            'Ashoka did not invent ahimsa, and he did not abolish the death penalty, though one edict gives condemned prisoners three days to prepare. He was not a Buddhist emperor in the sense of making Buddhism the state religion, and his dhamma was deliberately broader than any one sect. The opposite mistake is to dismiss the edicts as pure public relations. A ruler who spends years carving the same message across a continent is doing something, even if the motive is reputation. The useful question is not whether Ashoka was sincere, which cannot be answered, but what the inscriptions did: who could hear them, what behaviour they rewarded, and how they shaped the idea of kingship that later rulers inherited.',
-        },
-        {
-          heading: 'What is not settled',
-          body:
-            'The chronology is debated, with some scholars moving the start of the dynasty and Ashoka\'s accession by decades. The extent of direct Mauryan control outside the Ganges core is uncertain, because an edict at the edge can mean administration or diplomacy. The Kalinga casualty figures are unverifiable. And the question of how much of Ashoka\'s policy was implemented rather than proclaimed is exactly the kind of question that archaeology can sometimes answer and has not yet answered. The edicts are a rare and valuable voice. They are not a transcript of the empire, and treating them as one is the mistake this lesson is meant to prevent.',
-        },
-      ],
-      connections: [
-        'The Indus lesson is the earlier half of the same story: a civilisation whose words are lost, and an empire whose words survive.',
-        'The political science lesson on sovereignty asks who has the final word, which is the question an edict answers in public.',
-        'The history of religion in India begins with the interaction between Ashoka\'s dhamma and the Buddhist community that remembered him.',
-      ],
-      uncertainty:
-        'The chronology, the real extent of Mauryan control, the Kalinga figures and the degree to which the edicts were implemented are all uncertain. The later Buddhist accounts are not contemporary.',
-      career:
-        'Archaeology, epigraphy, museum work and heritage policy all rest on reading objects like these, and on being clear about what they cannot say.',
-      sources: [
-        {
-          label: 'Wikipedia, Ashoka (the edicts, Kalinga and the dhamma policy)',
-          url: 'https://en.wikipedia.org/wiki/Ashoka',
-        },
-        {
-          label: 'Wikipedia, Edicts of Ashoka (locations, languages and content)',
-          url: 'https://en.wikipedia.org/wiki/Edicts_of_Ashoka',
-        },
-        {
-          label: 'Wikipedia, Maurya Empire (Chandragupta, Megasthenes and the administration)',
-          url: 'https://en.wikipedia.org/wiki/Maurya_Empire',
-        },
-      ],
-    },
+    { id: "mauryan-empire", title: "Mauryan Empire", kicker: "An empire that left its laws on stone", minutes: 15,
+        story: "In 1837 a British official named James Prinsep worked out how to read a script that had been carved on rocks and pillars across India for two thousand years. The inscriptions were orders, and they were issued in the name of a king called Devanampiya Piyadasi, beloved of the gods, of pleasant appearance. Prinsep and others identified him with Ashoka, the Mauryan emperor whose story was known from Buddhist texts. The identification turned scattered stones into a political programme. Here was a ruler who had carved his own version of his reign into the landscape, in public, in a language ordinary people could hear. It is one of the rare cases in ancient history where a state speaks to us in its own words rather than through the account of a later admirer or enemy, and the words are more interesting than the legend.",
+        sections: [
+          { heading: "From Magadha to an empire", body: "The Mauryas began in Magadha, in the eastern Ganges plain, where a kingdom had been building for two centuries. Chandragupta Maurya took the throne around 321 BCE, according to the traditional chronology, and expanded west into the Indus region as the Nanda dynasty fell. Greek sources, including Megasthenes, an [[ambassador|ambassador]] at his court, describe a large standing army and a highly organised administration. Chandragupta's son Bindusara held the empire together, and Ashoka, who came to the throne around 268 BCE, inherited most of the subcontinent. The empire at its height covered an area comparable to modern India without the north-east and the far south, and it was governed from a capital at Pataliputra, near modern Patna, whose wooden palisade was described by Megasthenes and has been partly excavated." },
+          { heading: "Kalinga and the turn", body: "Ashoka's thirteenth rock edict describes a war against Kalinga, on the eastern coast, in which many thousands were killed and deported. The numbers are the king's own and are not independently checkable. What matters is what he says next: he was moved by remorse, and he turned from conquest to what he called dhamma, the word [[dhamma]], which can mean law, duty or teaching, and which he never defines as a single doctrine. The edicts instead list practices: respect for parents and teachers, generosity to brahmins and ascetics, tolerance between religious groups, and humane treatment of servants and animals. He appointed officials to spread the policy and to report on it. Whether this was a genuine conversion, a political strategy after a costly war, or both at once is the central argument about him, and the evidence does not settle it." },
+          { heading: "What the edicts are and are not", body: "The [[edicts|edict]] are inscriptions on rock faces, polished stone pillars and cave walls, in Prakrit written in [[brahmi|brahmi]], with versions in Greek and Aramaic at the western edges of the empire. They are not a chronicle. They do not give a year-by-year account, they do not name Ashoka directly in every version, and they were composed to be heard and remembered rather than archived. They are also not a legal code: they do not list offences or punishments. They are a royal statement of values, repeated across the territory so that a traveller would meet the king's voice in the landscape. Reading them as though they were a constitution or a newspaper is the common error. Reading them as [[propaganda|propaganda]] alone is also too simple, because the practices they recommend can be checked against archaeology, and some of them show up in the record." },
+          { heading: "Worked example: what a pillar can tell you", body: "Take one of the polished sandstone pillars. Step one: read the edict and note what it commands. Step two: note where it stands. A pillar on a trade route reaches a different audience from one in a capital, and the [[distribution|distribution]] of the edicts is evidence about how the empire communicated. Step three: examine the stone. The pillars were quarried at Chunar, near Varanasi, and moved hundreds of kilometres, which requires transport, labour and an organisation that can plan. Step four: look for the Mauryan polish, a lustre produced by a technique not fully reproduced. Step five: compare the message with the archaeology of the same period. If an edict recommends care for animals, does the bone record change? If it recommends tolerance, do settlements show mixed populations? Each answer is partial, and together they turn a text into a claim about a state." },
+          { heading: "Decline, and the problem with the story", body: "The empire did not outlast Ashoka by much. His successors held parts of it, and the last Mauryan king was killed around 185 BCE by a general who founded the Shunga dynasty. The usual explanation is a combination of [[succession|succession]] disputes, the cost of holding a huge territory and the rise of regional powers. That explanation is a list, not a [[mechanism|mechanism]], and the sources are thin. The Buddhist texts that give the fullest narrative were written centuries later, by people with a religious interest in Ashoka as a model king. The Puranic king lists give names and reign lengths that historians treat with caution. The result is a period where the outline is clear and the causes are guesswork. A related problem is the word empire itself. The Mauryan state issued edicts across a huge area, but an edict at a rock face in the south-west does not prove a governor, a garrison or a tax collector. Historians therefore distinguish a core territory, where administration is visible, from a sphere of influence, where the claim is acknowledged without being enforced. That distinction is not a technicality. It decides whether the Mauryas were an early state of a modern kind or a network of alliances around a powerful capital, and the answer changes how their achievement is described. This is not unusual in ancient history, but the Mauryas are a good case for noticing how much of a standard narrative is inference." },
+          { heading: "The mistake: Ashoka invented non-violence", body: "Ashoka did not invent ahimsa, and he did not abolish the death penalty, though one edict gives condemned prisoners three days to prepare. He was not a Buddhist emperor in the sense of making Buddhism the state religion, and his dhamma was deliberately broader than any one sect. The opposite mistake is to dismiss the edicts as pure public relations. A ruler who spends years carving the same message across a continent is doing something, even if the motive is [[reputation|reputation]]. The useful question is not whether Ashoka was sincere, which cannot be answered, but what the inscriptions did: who could hear them, what behaviour they rewarded, and how they shaped the idea of kingship that later rulers inherited." },
+          { heading: "What is not settled", body: "The chronology is debated, with some scholars moving the start of the dynasty and Ashoka's [[accession|accession]] by decades. The extent of direct Mauryan control outside the Ganges core is uncertain, because an edict at the edge can mean administration or diplomacy. The Kalinga casualty figures are unverifiable. And the question of how much of Ashoka's policy was implemented rather than proclaimed is exactly the kind of question that archaeology can sometimes answer and has not yet answered. The edicts are a rare and valuable voice. They are not a transcript of the empire, and treating them as one is the mistake this lesson is meant to prevent." },
+        ],
+        connections: ["The Indus lesson is the earlier half of the same story: a civilisation whose words are lost, and an empire whose words survive.", "The political science lesson on sovereignty asks who has the final word, which is the question an edict answers in public.", "The history of religion in India begins with the interaction between Ashoka's dhamma and the Buddhist community that remembered him."],
+        uncertainty: "The chronology, the real extent of Mauryan control, the Kalinga figures and the degree to which the edicts were implemented are all uncertain. The later Buddhist accounts are not contemporary.",
+        career: "Archaeology, epigraphy, museum work and heritage policy all rest on reading objects like these, and on being clear about what they cannot say.",
+        sources: [
+          { label: "Wikipedia, Ashoka (the edicts, Kalinga and the dhamma policy)", url: "https://en.wikipedia.org/wiki/Ashoka" },
+          { label: "Wikipedia, Edicts of Ashoka (locations, languages and content)", url: "https://en.wikipedia.org/wiki/Edicts_of_Ashoka" },
+          { label: "Wikipedia, Maurya Empire (Chandragupta, Megasthenes and the administration)", url: "https://en.wikipedia.org/wiki/Maurya_Empire" },
+        ] },
   ],
 };
