@@ -11648,6 +11648,76 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The right to make decisions that bind others, and the corresponding reason to obey them.',
   },
+  {
+    term: 'diplomacy',
+    definition:
+      'The practice of influencing foreign governments and peoples through dialogue, negotiation and other measures short of war or violence.',
+  },
+  {
+    term: 'foreign policy',
+    definition:
+      'A government’s goals and strategies for dealing with other countries. Diplomacy is one instrument for carrying it out.',
+  },
+  {
+    term: 'diplomat',
+    definition:
+      'A specialist who represents a country abroad, carries messages, gathers information and negotiates with foreign governments.',
+  },
+  {
+    term: 'envoy',
+    definition:
+      'An accredited representative sent by one state or organisation to another.',
+  },
+  {
+    term: 'embassy',
+    definition:
+      'The official mission of one country in another. It represents its government, protects its citizens and negotiates with the host state.',
+  },
+  {
+    term: 'ambassador',
+    definition:
+      'The head of a diplomatic mission, responsible for managing the embassy and representing the sending state.',
+  },
+  {
+    term: 'bilateral',
+    definition:
+      'Involving two states or parties, as in bilateral talks between two countries.',
+  },
+  {
+    term: 'multilateral',
+    definition:
+      'Involving three or more states or parties, as in United Nations negotiations or international conferences.',
+  },
+  {
+    term: 'mediation',
+    definition:
+      'A method of peaceful dispute settlement in which a neutral third party helps the sides reduce their differences.',
+  },
+  {
+    term: 'diplomatic immunity',
+    definition:
+      'Special legal protection given to foreign diplomats and their families so they can do their work without coercion or harassment.',
+  },
+  {
+    term: 'vienna convention',
+    definition:
+      'The 1961 Vienna Convention on Diplomatic Relations, which codified many rules on diplomatic privileges and immunities.',
+  },
+  {
+    term: 'persona non grata',
+    definition:
+      'A diplomat declared unacceptable by the host country. The host can demand their recall or expel them.',
+  },
+  {
+    term: 'extraterritoriality',
+    definition:
+      'A legal fiction treating a diplomat or embassy as if it were outside the host country’s territory.',
+  },
+  {
+    term: 'public diplomacy',
+    definition:
+      'Efforts to influence foreign publics and build long-term relationships, not only foreign governments.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
