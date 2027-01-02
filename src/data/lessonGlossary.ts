@@ -11033,6 +11033,106 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A set of rules governing how computers communicate and exchange data, ensuring interoperability and reliability in networks.',
   },
+  {
+    term: 'polarization',
+    definition:
+      'The geometrical orientation of the oscillations of a transverse wave, such as light or a radio wave. For light, the direction is usually given by the electric field.',
+  },
+  {
+    term: 'polarizing filter',
+    definition:
+      'A sheet or crystal whose axis transmits one component of the electric field and blocks the perpendicular component. Polaroid sheets are made from long aligned molecules.',
+  },
+  {
+    term: 'malus\' law',
+    definition:
+      'The intensity of polarized light after passing through a polarizing filter is I = I0 cos^2 θ, where I0 is the intensity of the polarized light before the filter and θ is the angle between its polarization direction and the filter\'s axis.',
+  },
+  {
+    term: 'brewster\'s angle',
+    definition:
+      'The angle of incidence at which light reflected from a transparent surface is completely polarized. It satisfies tan θb = n2/n1.',
+  },
+  {
+    term: 'birefringence',
+    definition:
+      'The property of some crystals, such as calcite, that splits an incoming light ray into two rays with perpendicular polarizations and slightly different paths.',
+  },
+  {
+    term: 'quarter-wave plate',
+    definition:
+      'An optical device that introduces a phase shift of a quarter wavelength between two polarization components, converting linearly polarized light to circularly polarized light and back.',
+  },
+  {
+    term: 'half-wave plate',
+    definition:
+      'An optical device that introduces a phase shift of half a wavelength between two polarization components, rotating the direction of linearly polarized light.',
+  },
+  {
+    term: 'scattering',
+    definition:
+      'The process by which light or other radiation is deflected by particles or irregularities in a medium. Scattered light is often partially polarized.',
+  },
+  {
+    term: 'sound',
+    definition:
+      'A mechanical wave that travels through a medium such as air, water or a solid. In air it is a longitudinal pressure wave of compressions and rarefactions.',
+  },
+  {
+    term: 'amplitude',
+    definition:
+      'The maximum variation of a wave from its rest value. For sound in air, a larger pressure amplitude means a louder sound.',
+  },
+  {
+    term: 'loudness',
+    definition:
+      'The human perception of sound intensity. It depends on amplitude and frequency, and differs between listeners and with age.',
+  },
+  {
+    term: 'doppler effect',
+    definition:
+      'The change in observed frequency when the source or the observer moves relative to the medium.',
+  },
+  {
+    term: 'proton',
+    definition:
+      'A positively charged particle found in the nucleus of every atom.',
+  },
+  {
+    term: 'neutron',
+    definition:
+      'A particle with no electric charge, found in the nucleus alongside protons.',
+  },
+  {
+    term: 'nucleon',
+    definition:
+      'A collective name for the protons and neutrons inside a nucleus.',
+  },
+  {
+    term: 'demarcation',
+    definition:
+      'The problem of drawing a line between science and non-science. Popper\'s proposed answer was falsifiability.',
+  },
+  {
+    term: 'induction',
+    definition:
+      'Reasoning from specific observations to a general conclusion. The problem of induction asks whether such reasoning can be logically justified.',
+  },
+  {
+    term: 'paradigm',
+    definition:
+      'Kuhn\'s term for the shared theories, methods, values and exemplars that a scientific community uses to solve problems.',
+  },
+  {
+    term: 'anti-realism',
+    definition:
+      'The view that scientific theories are instruments for prediction and need not be read as describing an underlying reality.',
+  },
+  {
+    term: 'underdetermination',
+    definition:
+      'The idea that the available evidence may be compatible with more than one theory, so the evidence alone does not pick out a single winner.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
