@@ -11718,6 +11718,56 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'Efforts to influence foreign publics and build long-term relationships, not only foreign governments.',
   },
+  {
+    term: 'existentialism',
+    definition:
+      'A loose family of philosophies that stress concrete human existence, freedom, choice and the problem of meaning.',
+  },
+  {
+    term: 'existence',
+    definition:
+      'The fact of being here as a particular person in a particular situation, not just the abstract property of being real.',
+  },
+  {
+    term: 'essence',
+    definition:
+      'A fixed nature or set of properties that makes a thing what it is. Existentialists deny that humans have one given in advance.',
+  },
+  {
+    term: 'facticity',
+    definition:
+      'The un chosen facts of a life: where and when you were born, your body, your language, your past and your material limits.',
+  },
+  {
+    term: 'transcendence',
+    definition:
+      'In existentialism, the capacity to go beyond one’s given situation through choice, interpretation and action.',
+  },
+  {
+    term: 'bad faith',
+    definition:
+      'Sartre and Beauvoir’s term for self-deception in which a person denies either their freedom or their limits.',
+  },
+  {
+    term: 'authenticity',
+    definition:
+      'A lucid acceptance of one’s freedom and limits, and a willingness to take responsibility for what one does.',
+  },
+  {
+    term: 'absurd',
+    definition:
+      'The clash between the human demand for meaning and a world that gives none. Camus made this clash central to his work.',
+  },
+  {
+    term: 'dasein',
+    definition:
+      'Heidegger’s word for human being as "being-there": existing in a world, with others, toward death.',
+  },
+  {
+    term: 'phenomenology',
+    definition:
+      'The study of experience as it appears to a person, rather than from a detached scientific viewpoint.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
