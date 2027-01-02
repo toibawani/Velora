@@ -243,70 +243,24 @@ export const PHILOSOPHY_EXTRA = {
   title: 'Time and change',
   intro: 'The question that gets harder the longer you look at it.',
   topics: [
-    {
-      id: 'time',
-      title: 'Time',
-      kicker: 'The thing you measure with a clock, and cannot find',
-      minutes: 14,
-      reviewed: false,
-      story:
-        'In 1908 the philosopher J. M. E. McTaggart published an argument that time does not exist. It was not a joke and it was not a paradox in the cheap sense. He distinguished two ways of ordering events. One orders them as past, present and future. The other orders them as earlier and later, without saying which is now. Then he argued that the first ordering is contradictory, because every event is past, present and future at different times, and the second ordering cannot generate change without the first. Therefore time is unreal. Most philosophers think the argument fails. Almost none think it is trivial, and the fact that a century of work has not produced agreement is a fair measure of how strange the subject is.',
-      sections: [
-        {
-          heading: 'Two ways to order events',
-          body:
-            'The A-series is the tensed order: some events are past, some present, some future, and which is which changes. The B-series is the tensed-free order: event X is earlier than event Y, full stop, and that relation never changes. McTaggart\'s argument is that the B-series cannot be the whole story, because a world with only earlier-and-later would have no now and therefore no change. But the A-series, he claimed, is contradictory, because an event cannot be past and present at once. The standard reply is that it is past at one time and present at another, which is exactly what a tensed order means. McTaggart saw that reply and rejected it as circular, since it uses time to explain time. Whether that is a fatal objection or a misunderstanding is still debated.',
-        },
-        {
-          heading: 'Presentism and eternalism',
-          body:
-            'One family of views says only the present exists. The past is gone and the future is not yet, so the only things that are real are the things that are now. This is [[presentism]], and it matches how most people talk. The other family says past, present and future are equally real, and the present is simply where a particular observer is located. This is eternalism, sometimes called the [[block universe]], and it follows naturally from relativity. If simultaneity depends on the observer, then a fact about what is happening now is not absolute, and a universe with one moving present becomes hard to state without choosing a privileged frame. Eternalism is the view most physicists assume, often without arguing for it.',
-        },
-        {
-          heading: 'What relativity actually says',
-          body:
-            'Special relativity does not say that time is an illusion. It says that the time between two events depends on the observer\'s motion relative to them, and that there is no universal now. Two events that are simultaneous for one observer can be ordered differently for another, provided no signal could pass between them. This is not a trick of measurement; clocks really do run at different rates, and the effect is measured in GPS satellites every day. What relativity removes is the idea of a single global present. It does not remove local time, [[causality]] or the difference between earlier and later inside a [[light cone]]. The block universe is one interpretation of the mathematics, not a theorem forced by it. The practical side is worth stating because it is easy to miss. A clock is not a window on a universal flow; it is a physical system whose repetitions are counted. The second is defined by the vibration of caesium atoms, and the definition is chosen because the atoms are identical everywhere and the transition is sharp. Optical clocks now lose less than a second in the age of the universe. That precision is what makes the relativity measurable: two clocks at different heights run at different rates, and the difference is now large enough to detect across a single flight of stairs. Time is not only a philosophical puzzle. It is the most precisely measured quantity in science, and the precision is what turned a thought experiment into an engineering fact.',
-        },
-        {
-          heading: 'Worked example: the twin paradox, carefully',
-          body:
-            'Two twins, one stays on Earth, one travels to a star at 0.8 times the speed of light and returns. The travelling twin ages less, and the asymmetry is not a paradox once the trip is described properly. The stay-at-home twin has one inertial frame. The traveller has two, one outbound and one inbound, and turning round changes frames. The time elapsed on a clock is the length of its path through spacetime, and different paths between the same two events have different lengths. This is exactly like two cars taking different routes between two towns: both arrive, and the odometers disagree. The twin who turns round takes the shorter path through time, which is why the result is not symmetrical. The calculation, with the Lorentz factor for 0.8 c equal to 1.667, gives the traveller about 60 percent of the stay-at-home twin\'s elapsed time for the round trip. The numbers are simple. The conceptual point is that time is a path length, not a universal ticking.',
-        },
-        {
-          heading: 'The mistake: time is a river that carries everything',
-          body:
-            'The river metaphor is so common that it feels like a description. It implies a thing called time that flows, and that everything is carried along by it. But a flow needs a rate, and a rate is already a change in time, so the metaphor explains nothing. Augustine saw the difficulty in the fourth century and said that if nobody asks him what time is, he knows, and if someone asks, he does not. The second mistake is to think that because relativity makes time relative, anything goes. It does not. Order within a light cone is absolute, cause precedes effect, and the mathematics is strict. What is lost is only the global present, which is a specific and narrow casualty.',
-        },
-        {
-          heading: 'What is not settled',
-          body:
-            'Whether the block universe is the right interpretation of relativity, or whether a tensed view can be made consistent with it, is an open question in metaphysics and physics alike. The arrow of time is a second open problem. The laws of physics are almost symmetric in time, yet the world has a clear direction: eggs break and do not unbreak. The standard explanation points to the low-entropy condition of the early universe, but why the universe began in that state is not explained by the same laws. A third question is whether time is fundamental or emerges from something deeper, as some approaches to quantum gravity suggest. A lesson that claimed to answer any of these would be overreaching, and the honest state of the subject is that the questions are better stated than they were a century ago and no closer to settled. That is not a failure. It is what a hard question looks like when it is taken seriously, and it is the reason the subject still attracts people who like their problems unfinished.',
-        },
-      ],
-      connections: [
-        'The physics lessons on relativity are the technical side of this argument.',
-        'Thermodynamics supplies the arrow of time, and entropy is the reason there is one.',
-        'The philosophy of mind asks whether the experience of time passing can be explained by a physical account.',
-      ],
-      uncertainty:
-        'Whether the block universe is correct, why time has an arrow, and whether time is fundamental are all open. Interpretations of relativity differ, and no experiment yet chooses between them. What can be checked is the mathematics, and it has survived every test so far.',
-      career:
-        'Physics, metrology, navigation and any system that depends on precise timing, from GPS to financial settlement, rest on the practical side of this material.',
-      sources: [
-        {
-          label: 'Stanford Encyclopedia of Philosophy, Time',
-          url: 'https://plato.stanford.edu/entries/time/',
-        },
-        {
-          label: 'Wikipedia, Philosophy of space and time (presentism and eternalism)',
-          url: 'https://en.wikipedia.org/wiki/Philosophy_of_space_and_time',
-        },
-        {
-          label: 'Wikipedia, Twin paradox (the relativistic calculation)',
-          url: 'https://en.wikipedia.org/wiki/Twin_paradox',
-        },
-      ],
-    },
+    { id: "time", title: "Time", kicker: "The thing you measure with a clock, and cannot find", minutes: 14,
+        story: "In 1908 the philosopher J. M. E. McTaggart published an argument that time does not exist. It was not a joke and it was not a paradox in the cheap sense. He distinguished two ways of ordering events. One orders them as past, present and future. The other orders them as earlier and later, without saying which is now. Then he argued that the first ordering is contradictory, because every event is past, present and future at different times, and the second ordering cannot generate change without the first. Therefore time is unreal. Most philosophers think the argument fails. Almost none think it is trivial, and the fact that a century of work has not produced agreement is a fair measure of how strange the subject is.",
+        sections: [
+          { heading: "Two ways to order events", body: "The A-series is the tensed order: some events are past, some present, some future, and which is which changes. The B-series is the tensed-free order: event X is earlier than event Y, full stop, and that relation never changes. McTaggart's argument is that the B-series cannot be the whole story, because a world with only earlier-and-later would have no now and therefore no change. But the A-series, he claimed, is contradictory, because an event cannot be past and present at once. The standard reply is that it is past at one time and present at another, which is exactly what a tensed order means. McTaggart saw that reply and rejected it as circular, since it uses time to explain time. Whether that is a fatal objection or a misunderstanding is still debated." },
+          { heading: "Presentism and eternalism", body: "One family of views says only the present exists. The past is gone and the future is not yet, so the only things that are real are the things that are now. This is [[presentism]], and it matches how most people talk. The other family says past, present and future are equally real, and the present is simply where a particular observer is located. This is eternalism, sometimes called the [[block universe]], and it follows naturally from relativity. If simultaneity depends on the observer, then a fact about what is happening now is not absolute, and a universe with one moving present becomes hard to state without choosing a privileged frame. Eternalism is the view most physicists assume, often without arguing for it." },
+          { heading: "What relativity actually says", body: "Special relativity does not say that time is an illusion. It says that the time between two events depends on the observer's motion relative to them, and that there is no universal now. Two events that are simultaneous for one observer can be ordered differently for another, provided no signal could pass between them. This is not a trick of measurement; clocks really do run at different rates, and the effect is measured in GPS satellites every day. What relativity removes is the idea of a single global present. It does not remove local time, [[causality]] or the difference between earlier and later inside a [[light cone]]. The block universe is one interpretation of the mathematics, not a theorem forced by it. The practical side is worth stating because it is easy to miss. A clock is not a window on a universal flow; it is a physical system whose repetitions are counted. The second is defined by the vibration of caesium atoms, and the definition is chosen because the atoms are identical everywhere and the transition is sharp. Optical clocks now lose less than a second in the age of the universe. That precision is what makes the relativity measurable: two clocks at different heights run at different rates, and the difference is now large enough to detect across a single flight of stairs. Time is not only a philosophical puzzle. It is the most precisely measured quantity in science, and the precision is what turned a thought experiment into an engineering fact." },
+          { heading: "Worked example: the twin paradox, carefully", body: "Two twins, one stays on Earth, one travels to a star at 0.8 times the speed of light and returns. The travelling twin ages less, and the asymmetry is not a paradox once the trip is described properly. The stay-at-home twin has one inertial frame. The traveller has two, one outbound and one inbound, and turning round changes frames. The time elapsed on a clock is the length of its path through [[spacetime|spacetime]], and different paths between the same two events have different lengths. This is exactly like two cars taking different routes between two towns: both arrive, and the odometers disagree. The twin who turns round takes the shorter path through time, which is why the result is not symmetrical. The calculation, with the Lorentz factor for 0.8 c equal to 1.667, gives the traveller about 60 percent of the stay-at-home twin's elapsed time for the [[round trip|round trip]]. The numbers are simple. The conceptual point is that time is a path length, not a universal ticking." },
+          { heading: "The mistake: time is a river that carries everything", body: "The river [[metaphor|metaphor]] is so common that it feels like a description. It implies a thing called time that flows, and that everything is carried along by it. But a flow needs a rate, and a rate is already a change in time, so the metaphor explains nothing. Augustine saw the difficulty in the fourth century and said that if nobody asks him what time is, he knows, and if someone asks, he does not. The second mistake is to think that because relativity makes time relative, anything goes. It does not. Order within a light cone is absolute, cause precedes effect, and the mathematics is strict. What is lost is only the global present, which is a specific and narrow casualty." },
+          { heading: "What is not settled", body: "Whether the block universe is the right interpretation of relativity, or whether a tensed view can be made consistent with it, is an open question in [[metaphysics|metaphysics]] and physics alike. [[The arrow of time|the arrow of time]] is a second open problem. The laws of physics are almost symmetric in time, yet the world has a clear direction: eggs break and do not unbreak. The standard explanation points to the low-entropy condition of the early universe, but why the universe began in that state is not explained by the same laws. A third question is whether time is fundamental or emerges from something deeper, as some approaches to [[quantum gravity|quantum gravity]] suggest. A lesson that claimed to answer any of these would be overreaching, and the honest state of the subject is that the questions are better stated than they were a century ago and no closer to settled. That is not a failure. It is what a hard question looks like when it is taken seriously, and it is the reason the subject still attracts people who like their problems unfinished." },
+        ],
+        connections: ["The physics lessons on relativity are the technical side of this argument.", "Thermodynamics supplies the arrow of time, and entropy is the reason there is one.", "The philosophy of mind asks whether the experience of time passing can be explained by a physical account."],
+        uncertainty: "Whether the block universe is correct, why time has an arrow, and whether time is fundamental are all open. Interpretations of relativity differ, and no experiment yet chooses between them. What can be checked is the mathematics, and it has survived every test so far.",
+        career: "Physics, metrology, navigation and any system that depends on precise timing, from GPS to financial settlement, rest on the practical side of this material.",
+        sources: [
+          { label: "Stanford Encyclopedia of Philosophy, Time", url: "https://plato.stanford.edu/entries/time/" },
+          { label: "Wikipedia, Philosophy of space and time (presentism and eternalism)", url: "https://en.wikipedia.org/wiki/Philosophy_of_space_and_time" },
+          { label: "Wikipedia, Twin paradox (the relativistic calculation)", url: "https://en.wikipedia.org/wiki/Twin_paradox" },
+        ] },
   ],
 };
 
