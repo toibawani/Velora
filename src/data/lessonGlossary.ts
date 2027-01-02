@@ -11548,6 +11548,41 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A thought experiment in which a runaway trolley threatens several people and the agent can redirect it toward one person. It is used to test intuitions about consequences, intentions and doing versus allowing.',
   },
+  {
+    term: 'political philosophy',
+    definition:
+      'The study of how people should live together: what justice requires, when political authority is legitimate, and what duties citizens have to obey or resist.',
+  },
+  {
+    term: 'legitimacy',
+    definition:
+      'The moral right of a government or institution to make and enforce rules. A government can be effective without being legitimate.',
+  },
+  {
+    term: 'social contract',
+    definition:
+      'A theory that political authority arises from an agreement, real or hypothetical, among people to live under common rules for mutual benefit.',
+  },
+  {
+    term: 'general will',
+    definition:
+      'Rousseau\'s term for the collective will of citizens aimed at the common good, as distinct from the sum of private selfish desires.',
+  },
+  {
+    term: 'negative liberty',
+    definition:
+      'Freedom as the absence of obstacles or interference from others. It answers the question of what area one is left free to act in without interference.',
+  },
+  {
+    term: 'positive liberty',
+    definition:
+      'Freedom as self-mastery or the ability to realize one\'s fundamental purposes. It asks who or what is the source of control in one\'s life.',
+  },
+  {
+    term: 'civil disobedience',
+    definition:
+      'A deliberate, principled and normally public breach of law used to appeal to the conscience of a community or to press for reform.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
