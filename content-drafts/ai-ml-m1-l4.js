@@ -116,12 +116,14 @@ const lesson = {
         {
           label: 'Ordered grading branches',
           explanation: 'Notice how checking the highest threshold first ensures `94` receives `"A"` instead of being swallowed by `>= 60`.',
-          code: `scores = [94, 76, 52, 0]\n\nfor score in scores:\n    if score >= 90:\n        grade = "A"\n    elif score >= 75:\n        grade = "B"\n    elif score >= 60:\n        grade = "C"\n    else:\n        grade = "Needs review"\n    print(f"Score {score:3} -> {grade}")`,\n        output: `Score  94 -> A\nScore  76 -> B\nScore  52 -> Needs review\nScore   0 -> Needs review`,
+          code: `scores = [94, 76, 52, 0]\n\nfor score in scores:\n    if score >= 90:\n        grade = "A"\n    elif score >= 75:\n        grade = "B"\n    elif score >= 60:\n        grade = "C"\n    else:\n        grade = "Needs review"\n    print(f"Score {score:3} -> {grade}")`,
+        output: `Score  94 -> A\nScore  76 -> B\nScore  52 -> Needs review\nScore   0 -> Needs review`,
         },
         {
           label: 'Safe short-circuit check',
           explanation: 'The `count > 0 and (total / count) > 5` pattern prevents crashing when `count == 0`. Python evaluates `count > 0` first; if it is False, the whole expression is False without ever attempting the division.',
-          code: `count, total = 0, 0\nif count > 0 and (total / count) > 5:\n    print("Average above 5")\nelse:\n    print("Safe: avoided dividing by zero")`,\n        output: `Safe: avoided dividing by zero`,
+          code: `count, total = 0, 0\nif count > 0 and (total / count) > 5:\n    print("Average above 5")\nelse:\n    print("Safe: avoided dividing by zero")`,
+        output: `Safe: avoided dividing by zero`,
         },
       ],
       takeaway: 'Fixing one error often reveals the next one underneath it — that is normal progress, not regression. Always fix the first error Python reports and re-run.',
@@ -137,12 +139,15 @@ const lesson = {
     },
     {
       title: 'Forgetting that `range(5)` stops before `5`',
-      wrong: `for i in range(5):\n    print(i)  # prints 0,1,2,3,4,5 — one too many`,\n      right: `for i in range(5):\n    print(i)  # prints 0,1,2,3,4`,\n      why: `range(5)` yields `0, 1, 2, 3, 4` (five numbers, stopping before `5`). The half-open interval is the most common source of off-by-one bugs.',
+      wrong: `for i in range(5):\n    print(i)  # prints 0,1,2,3,4,5 — one too many`,
+      right: `for i in range(5):\n    print(i)  # prints 0,1,2,3,4`,
+      why: '`range(5)` yields `0, 1, 2, 3, 4` (five numbers, stopping before `5`). The half-open interval is the most common source of off-by-one bugs.',
       fix: 'Always remember: `range(n)` yields numbers from `0` to `n-1`. Use `range(start, stop)` for custom ranges.',
     },
     {
       title: 'Modifying a list while iterating over it',
-      wrong: `names = ["Alice", "Bob", "Charlie"]\nfor name in names:\n    if name == "Bob":\n        names.remove("Bob")  # skips the next element or raises an error`,\n      right: `names = ["Alice", "Bob", "Charlie"]\nfor name in names[:]:  # iterate over a copy\n    if name == "Bob":\n        names.remove("Bob")`,
+      wrong: `names = ["Alice", "Bob", "Charlie"]\nfor name in names:\n    if name == "Bob":\n        names.remove("Bob")  # skips the next element or raises an error`,
+      right: `names = ["Alice", "Bob", "Charlie"]\nfor name in names[:]:  # iterate over a copy\n    if name == "Bob":\n        names.remove("Bob")`,
       why: 'Removing an item from a list while Python is iterating over it changes the indices of the remaining items, causing some items to be skipped or the loop to behave unexpectedly.',
       fix: 'Iterate over a copy of the list (`names[:]` or `list(names)`) if you must mutate the original list inside the loop.',
     },
@@ -216,6 +221,20 @@ const lesson = {
       options: ['15', '15.0', '20.0', 'TypeError'],
       answerIndex: 2,
       explanation: 'Division runs before addition (20 / 2 = 10.0), then 10 + 10.0 = 20.0. Always use parentheses when you want addition first.',
+    },
+  ],
+  sources: [
+    {
+      label: 'Python Tutorial, "More Control Flow Tools"',
+      url: 'https://docs.python.org/3/tutorial/controlflow.html',
+    },
+    {
+      label: 'Python Tutorial, "Data Structures"',
+      url: 'https://docs.python.org/3/tutorial/datastructures.html',
+    },
+    {
+      label: 'Python Tutorial, "Errors and Exceptions"',
+      url: 'https://docs.python.org/3/tutorial/errors.html',
     },
   ],
 };
