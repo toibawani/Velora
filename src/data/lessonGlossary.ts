@@ -11458,6 +11458,51 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A school teaching Latin grammar and classical texts. Shakespeare probably attended the one in Stratford.',
   },
+  {
+    term: 'ghazal',
+    definition:
+      'A short lyric poem made of separate couplets, with a rhyme and usually a repeated word or phrase at the end of each couplet.',
+  },
+  {
+    term: 'lyric',
+    definition:
+      'A poem that expresses feeling or thought in a musical, compact way rather than telling a long story.',
+  },
+  {
+    term: 'nasib',
+    definition:
+      'The amorous opening section of an older Arabic ode, from which the ghazal developed.',
+  },
+  {
+    term: 'qasida',
+    definition:
+      'A longer Arabic ode with a set form. Its opening love passage, the nasib, became a model for the ghazal.',
+  },
+  {
+    term: 'couplet',
+    definition:
+      'Two lines of verse treated as a unit. In a ghazal each couplet can stand on its own.',
+  },
+  {
+    term: 'radif',
+    definition:
+      'The same word or phrase repeated at the end of every couplet, after the rhyme.',
+  },
+  {
+    term: 'qafia',
+    definition:
+      'The rhyming word or sound that comes before the radif. It appears twice in the first couplet.',
+  },
+  {
+    term: 'meter',
+    definition:
+      'The measured pattern of stress or syllable length in a line of poetry. Classical Persian ghazals keep one meter throughout.',
+  },
+  {
+    term: 'mysticism',
+    definition:
+      'A search for direct experience of the divine or ultimate reality, often described through poetry, symbol and paradox.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
