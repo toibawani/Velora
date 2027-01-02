@@ -17,24 +17,24 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Fields | 36 |
 | Disciplines | 68 |
 | Atlas topics | 1215 |
-| Topics that open a read | 468 (39%) |
-| Lessons | 430 (298 done to the bar) |
+| Topics that open a read | 483 (40%) |
+| Lessons | 445 (317 done to the bar) |
 | Concept entries | 38 (34 done to the bar) |
-| Written but below the bar | 136 |
-| Empty (no read) | 747 |
+| Written but below the bar | 132 |
+| Empty (no read) | 732 |
 | Dictionary entries | 186 (3 read back against the source) |
 | Minds | 5 (5 dossiers on disk) |
 | Games | 4 + 4 brain games |
 | Simulations | 6 |
 | Topics with a simulation or game attached in the data | 9 |
-| Inline glossary links, resolved / total | 5386 / 5386 |
+| Inline glossary links, resolved / total | 5714 / 5714 |
 
 ## By field
 
 | Field | topics | lessons (done) | entries (done) | thin | empty | avg words | median | sourced | linked | sim/game |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Science | 188 | 142 (61) | 15 (12) | 84 | 31 | 1053 | 978 | 157 | 138 | 9 |
-| Philosophy | 88 | 16 (0) | 11 (10) | 17 | 61 | 744 | 479 | 27 | 16 | 0 |
+| Science | 188 | 142 (64) | 15 (12) | 81 | 31 | 1073 | 993 | 157 | 139 | 9 |
+| Philosophy | 88 | 16 (1) | 11 (10) | 16 | 61 | 777 | 479 | 27 | 17 | 0 |
 | History | 78 | 13 (5) | 12 (12) | 8 | 53 | 932 | 1203 | 25 | 25 | 0 |
 | Political Science | 73 | 19 (12) | 0 (0) | 7 | 54 | 1436 | 1211 | 19 | 19 | 0 |
 | Geography | 55 | 8 (0) | 0 (0) | 8 | 47 | 907 | 862 | 8 | 8 | 0 |
@@ -63,11 +63,11 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Hidden Histories of Science | 25 | 0 (0) | 0 (0) | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Strange Natural Phenomena | 25 | 4 (4) | 0 (0) | 0 | 21 | 1243 | 1231 | 4 | 4 | 0 |
 | Economics of Power & Global Systems | 20 | 0 (0) | 0 (0) | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
-| Rare Topics in Computer Science | 25 | 4 (4) | 0 (0) | 0 | 21 | 1243 | 1261 | 4 | 4 | 0 |
+| Rare Topics in Computer Science | 25 | 5 (5) | 0 (0) | 0 | 20 | 1246 | 1256 | 5 | 5 | 0 |
 | Psychology of Time, Memory & Identity | 25 | 3 (3) | 0 (0) | 0 | 22 | 1237 | 1221 | 3 | 3 | 0 |
-| Extraordinary Questions About Civilisation | 20 | 1 (1) | 0 (0) | 0 | 19 | 1259 | 1259 | 1 | 1 | 0 |
-| Obscure & Fascinating Research Fields | 25 | 4 (4) | 0 (0) | 0 | 21 | 1234 | 1248 | 4 | 4 | 0 |
-| The Strangest Scientific Questions | 20 | 1 (1) | 0 (0) | 0 | 19 | 1238 | 1238 | 1 | 1 | 0 |
+| Extraordinary Questions About Civilisation | 20 | 8 (8) | 0 (0) | 0 | 12 | 1257 | 1256 | 8 | 8 | 0 |
+| Obscure & Fascinating Research Fields | 25 | 5 (5) | 0 (0) | 0 | 20 | 1237 | 1248 | 5 | 5 | 0 |
+| The Strangest Scientific Questions | 20 | 7 (7) | 0 (0) | 0 | 13 | 1289 | 1257 | 7 | 7 | 0 |
 | Kashmiri Culture, Religion & History | 12 | 12 (12) | 0 (0) | 0 | 0 | 1778 | 1756 | 12 | 12 | 0 |
 
 ## By discipline (thinnest first)
@@ -96,8 +96,6 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Oceanography & Deep-Sea Mysteries / Oceanography | 25 | 1 (1) | 0 (0) | 0 | 24 | 1214 | 1214 | 1 | 1 | 0 |
 | Human Origins & Evolutionary Anthropology / Evolutionary Anthropology | 25 | 1 (1) | 0 (0) | 0 | 24 | 1211 | 1211 | 1 | 1 | 0 |
 | Space Exploration & Astrobiology / Astrobiology | 25 | 1 (1) | 0 (0) | 0 | 24 | 1206 | 1206 | 1 | 1 | 0 |
-| Extraordinary Questions About Civilisation / Civilisation Studies | 20 | 1 (1) | 0 (0) | 0 | 19 | 1259 | 1259 | 1 | 1 | 0 |
-| The Strangest Scientific Questions / Foundations of Science | 20 | 1 (1) | 0 (0) | 0 | 19 | 1238 | 1238 | 1 | 1 | 0 |
 | History / Indian History | 16 | 2 (0) | 0 (0) | 2 | 14 | 1695 | 2127 | 2 | 2 | 0 |
 | Political Science / Indian Politics | 16 | 2 (2) | 0 (0) | 0 | 14 | 2960 | 3451 | 2 | 2 | 0 |
 | Political Science / International Relations | 13 | 2 (1) | 0 (0) | 1 | 11 | 1428 | 1983 | 2 | 2 | 0 |
@@ -113,9 +111,9 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Psychology of Time, Memory & Identity / Psychology of Time and Self | 25 | 3 (3) | 0 (0) | 0 | 22 | 1237 | 1221 | 3 | 3 | 0 |
 | History / Modern History | 12 | 0 (0) | 4 (4) | 0 | 8 | 285 | 276 | 4 | 4 | 0 |
 | Strange Natural Phenomena / Natural Phenomena | 25 | 4 (4) | 0 (0) | 0 | 21 | 1243 | 1231 | 4 | 4 | 0 |
-| Rare Topics in Computer Science / Theoretical Computer Science | 25 | 4 (4) | 0 (0) | 0 | 21 | 1243 | 1261 | 4 | 4 | 0 |
-| Obscure & Fascinating Research Fields / Interdisciplinary Research | 25 | 4 (4) | 0 (0) | 0 | 21 | 1234 | 1248 | 4 | 4 | 0 |
 | Science / Earth & Environmental Science | 16 | 5 (0) | 0 (0) | 5 | 11 | 905 | 778 | 5 | 5 | 0 |
+| Rare Topics in Computer Science / Theoretical Computer Science | 25 | 5 (5) | 0 (0) | 0 | 20 | 1246 | 1256 | 5 | 5 | 0 |
+| Obscure & Fascinating Research Fields / Interdisciplinary Research | 25 | 5 (5) | 0 (0) | 0 | 20 | 1237 | 1248 | 5 | 5 | 0 |
 | Literature / Literary Forms | 22 | 6 (1) | 0 (0) | 5 | 16 | 963 | 854 | 6 | 6 | 0 |
 | Mathematics / Applied Mathematics | 6 | 6 (6) | 0 (0) | 0 | 0 | 1243 | 1245 | 6 | 6 | 0 |
 | Medicine / Medical Sciences | 6 | 6 (5) | 0 (0) | 1 | 0 | 1296 | 1284 | 6 | 6 | 0 |
@@ -125,6 +123,8 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Psychology / Social Psychology | 7 | 7 (7) | 0 (0) | 0 | 0 | 1242 | 1246 | 7 | 7 | 0 |
 | Economics / Macroeconomics | 7 | 7 (7) | 0 (0) | 0 | 0 | 1606 | 1257 | 7 | 7 | 0 |
 | Economics / Microeconomics | 7 | 7 (7) | 0 (0) | 0 | 0 | 1258 | 1266 | 7 | 7 | 0 |
+| The Strangest Scientific Questions / Foundations of Science | 20 | 7 (7) | 0 (0) | 0 | 13 | 1289 | 1257 | 7 | 7 | 0 |
+| Extraordinary Questions About Civilisation / Civilisation Studies | 20 | 8 (8) | 0 (0) | 0 | 12 | 1257 | 1256 | 8 | 8 | 0 |
 | History / Ancient History | 11 | 6 (2) | 3 (3) | 4 | 2 | 1232 | 1286 | 9 | 9 | 0 |
 | Mathematics / Pure Mathematics | 9 | 9 (8) | 0 (0) | 1 | 0 | 1437 | 1377 | 9 | 9 | 0 |
 | Law / Law | 10 | 10 (10) | 0 (0) | 0 | 0 | 2321 | 2277 | 10 | 10 | 0 |
@@ -135,17 +135,17 @@ A topic that opens a short entry is not a finished read, and the two columns bel
 | Political Science / Political Theory | 19 | 12 (9) | 0 (0) | 3 | 7 | 1322 | 1234 | 12 | 12 | 0 |
 | Kashmiri Culture, Religion & History / Kashmir Studies | 12 | 12 (12) | 0 (0) | 0 | 0 | 1778 | 1756 | 12 | 12 | 0 |
 | Ancient Engineering & Forgotten Technologies / Ancient Engineering | 25 | 13 (13) | 0 (0) | 0 | 12 | 1359 | 1204 | 13 | 13 | 0 |
-| Philosophy / Branches | 37 | 14 (0) | 10 (9) | 15 | 13 | 786 | 479 | 24 | 15 | 0 |
+| Philosophy / Branches | 37 | 14 (1) | 10 (9) | 14 | 13 | 822 | 479 | 24 | 16 | 0 |
 | Cognitive Science & Perception / Cognitive Science | 25 | 24 (24) | 0 (0) | 0 | 1 | 1326 | 1324 | 24 | 24 | 0 |
 | Advanced Physics & Theoretical Science / Theoretical Physics | 25 | 25 (25) | 0 (0) | 0 | 0 | 1784 | 1750 | 25 | 25 | 0 |
 | Science / Chemistry | 32 | 32 (15) | 0 (0) | 17 | 0 | 1224 | 1085 | 32 | 25 | 0 |
 | Weird Biology & Unusual Life Forms / Unusual Biology | 37 | 37 (37) | 0 (0) | 0 | 0 | 2132 | 1766 | 37 | 37 | 0 |
 | Science / Biology | 43 | 43 (34) | 0 (0) | 9 | 0 | 1209 | 1210 | 43 | 41 | 0 |
-| Science / Physics | 55 | 50 (7) | 3 (3) | 43 | 2 | 876 | 782 | 53 | 46 | 8 |
+| Science / Physics | 55 | 50 (10) | 3 (3) | 40 | 2 | 933 | 811 | 53 | 47 | 8 |
 
 ## Written topics
 
-Every topic that opens a read, with its measured length. 468 rows.
+Every topic that opens a read, with its measured length. 483 rows.
 
 | Field / discipline | Topic | Kind | Words | Parts | Sources | Links | Dict terms | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -229,6 +229,13 @@ Every topic that opens a read, with its measured length. 468 rows.
 | Economics / Microeconomics | Tariffs | lesson | 1266 | 15 | 2 | 64 | 0 | done |
 | Economics / Macroeconomics | Unemployment | lesson | 1245 | 13 | 2 | 54 | 2 | done |
 | Extraordinary Questions About Civilisation / Civilisation Studies | Could a Civilisation Exist Without Money? | lesson | 1259 | 7 | 4 | 11 | 2 | done |
+| Extraordinary Questions About Civilisation / Civilisation Studies | Could AI Become a New Social Class? | lesson | 1292 | 7 | 4 | 17 | 1 | done |
+| Extraordinary Questions About Civilisation / Civilisation Studies | Could Cities Exist Entirely Underground? | lesson | 1250 | 7 | 4 | 21 | 0 | done |
+| Extraordinary Questions About Civilisation / Civilisation Studies | Could Humanity Abandon the Concept of Ownership? | lesson | 1237 | 7 | 4 | 14 | 0 | done |
+| Extraordinary Questions About Civilisation / Civilisation Studies | Could Humanity Function Without Formal Education? | lesson | 1246 | 7 | 4 | 24 | 2 | done |
+| Extraordinary Questions About Civilisation / Civilisation Studies | Could Humans Develop a Universal Language? | lesson | 1262 | 7 | 4 | 16 | 0 | done |
+| Extraordinary Questions About Civilisation / Civilisation Studies | Could Humans Develop Without Written Language? | lesson | 1256 | 7 | 4 | 24 | 0 | done |
+| Extraordinary Questions About Civilisation / Civilisation Studies | Could Humans Live Without a Concept of Time? | lesson | 1251 | 7 | 4 | 41 | 2 | done |
 | Geography / Physical Geography | Caves | lesson | 1230 | 8 | 3 | 4 | 1 | thin |
 | Geography / Physical Geography | Glaciers | lesson | 848 | 10 | 3 | 9 | 0 | thin |
 | Geography / Physical Geography | Monsoons | lesson | 842 | 10 | 3 | 7 | 0 | thin |
@@ -329,6 +336,7 @@ Every topic that opens a read, with its measured length. 468 rows.
 | Obscure & Fascinating Research Fields / Interdisciplinary Research | Biosemiotics: Signs and Communication in Living Systems | lesson | 1214 | 7 | 4 | 10 | 1 | done |
 | Obscure & Fascinating Research Fields / Interdisciplinary Research | Chronobiology — The Study of Biological Time | lesson | 1257 | 7 | 4 | 8 | 2 | done |
 | Obscure & Fascinating Research Fields / Interdisciplinary Research | Computational Social Science | lesson | 1248 | 7 | 4 | 13 | 3 | done |
+| Obscure & Fascinating Research Fields / Interdisciplinary Research | Cryptozoology: The Study of Reported Unknown Animals | lesson | 1250 | 7 | 4 | 23 | 1 | done |
 | Oceanography & Deep-Sea Mysteries / Oceanography | Brinicles: Underwater Ice Fingers | lesson | 1214 | 7 | 4 | 8 | 1 | done |
 | Philosophy / Branches | Aesthetics | lesson | 2557 | 15 | 6 | 6 | 1 | thin |
 | Philosophy / Branches | Aesthetics | lesson | 2557 | 15 | 6 | 6 | 1 | thin |
@@ -349,7 +357,7 @@ Every topic that opens a read, with its measured length. 468 rows.
 | Philosophy / Branches | Morality | deep-read | 402 | 4 | 1 | 2 | 0 | done |
 | Philosophy / Branches | Philosophy of Language | lesson | 2117 | 15 | 7 | 6 | 0 | thin |
 | Philosophy / Branches | Philosophy of Mind | lesson | 531 | 8 | 3 | 0 | 3 | thin |
-| Philosophy / Branches | Philosophy of Science | lesson | 488 | 8 | 4 | 0 | 1 | thin |
+| Philosophy / Branches | Philosophy of Science | lesson | 1372 | 10 | 6 | 8 | 2 | done |
 | Philosophy / Branches | Political Philosophy | lesson | 479 | 8 | 3 | 0 | 4 | thin |
 | Philosophy / Branches | Political Philosophy | lesson | 479 | 8 | 3 | 0 | 4 | thin |
 | Philosophy / Branches | Reality | deep-read | 264 | 4 | 1 | 2 | 0 | done |
@@ -397,6 +405,7 @@ Every topic that opens a read, with its measured length. 468 rows.
 | Rare Topics in Computer Science / Theoretical Computer Science | Byzantine Fault Tolerance | lesson | 1211 | 7 | 4 | 12 | 1 | done |
 | Rare Topics in Computer Science / Theoretical Computer Science | Category Theory in Programming | lesson | 1261 | 7 | 4 | 8 | 1 | done |
 | Rare Topics in Computer Science / Theoretical Computer Science | Computational Irreducibility | lesson | 1225 | 7 | 4 | 17 | 1 | done |
+| Rare Topics in Computer Science / Theoretical Computer Science | CRDTs: Conflict-Free Replicated Data Types | lesson | 1256 | 7 | 4 | 15 | 0 | done |
 | Religion / Religion | Apocalypse and end times | lesson | 2625 | 13 | 5 | 8 | 2 | done |
 | Religion / Religion | Death and the dead | lesson | 2185 | 12 | 5 | 8 | 0 | done |
 | Religion / Religion | New religious movements | lesson | 2423 | 13 | 5 | 8 | 0 | done |
@@ -512,7 +521,7 @@ Every topic that opens a read, with its measured length. 468 rows.
 | Science / Space Science | Neutron Stars | lesson | 796 | 12 | 3 | 2 | 2 | thin |
 | Science / Chemistry | Non-metals | lesson | 1688 | 12 | 5 | 12 | 2 | done |
 | Science / Chemistry | Nuclear Chemistry | lesson | 2050 | 11 | 4 | 15 | 4 | done |
-| Science / Physics | Nuclear Physics | lesson | 480 | 5 | 4 | 1 | 0 | thin |
+| Science / Physics | Nuclear Physics | lesson | 1486 | 11 | 9 | 9 | 8 | done |
 | Science / Computer Science | Operating Systems | lesson | 1205 | 8 | 3 | 4 | 1 | thin |
 | Science / Biology | Organelles | lesson | 1005 | 7 | 4 | 0 | 3 | thin |
 | Science / Physics | Oscillations | lesson | 843 | 11 | 3 | 2 | 0 | thin |
@@ -523,7 +532,7 @@ Every topic that opens a read, with its measured length. 468 rows.
 | Science / Biology | Plant Physiology | lesson | 1208 | 8 | 4 | 8 | 3 | done |
 | Science / Biology | Plant Structure | lesson | 1216 | 8 | 4 | 8 | 2 | done |
 | Science / Physics | Plasma Physics | lesson | 782 | 10 | 2 | 2 | 3 | thin |
-| Science / Physics | Polarization | lesson | 493 | 5 | 3 | 0 | 0 | thin |
+| Science / Physics | Polarization | lesson | 1542 | 10 | 7 | 9 | 2 | done |
 | Science / Chemistry | Polymers | lesson | 1085 | 7 | 3 | 0 | 2 | thin |
 | Science / Computer Science | Programming | deep-read | 402 | 4 | 1 | 2 | 0 | done |
 | Science / Biology | Protein Synthesis | lesson | 1213 | 7 | 4 | 4 | 2 | thin |
@@ -547,7 +556,7 @@ Every topic that opens a read, with its measured length. 468 rows.
 | Science / Physics | Semiconductors | lesson | 2174 | 10 | 5 | 15 | 8 | done |
 | Science / Physics | Solids | lesson | 781 | 12 | 3 | 2 | 2 | thin |
 | Science / Chemistry | Solutions | lesson | 642 | 9 | 3 | 0 | 4 | thin |
-| Science / Physics | Sound | lesson | 491 | 5 | 4 | 1 | 2 | thin |
+| Science / Physics | Sound | lesson | 1479 | 10 | 7 | 9 | 1 | done |
 | Science / Physics | Special Relativity | deep-read | 300 | 4 | 1 | 2 | 0 | done |
 | Science / Biology | Speciation | lesson | 1204 | 7 | 4 | 13 | 2 | done |
 | Science / Chemistry | Spectroscopy | lesson | 1487 | 10 | 4 | 12 | 2 | done |
@@ -580,6 +589,12 @@ Every topic that opens a read, with its measured length. 468 rows.
 | Strange Natural Phenomena / Natural Phenomena | Brinicles | lesson | 1203 | 7 | 4 | 9 | 0 | done |
 | Strange Natural Phenomena / Natural Phenomena | Catatumbo Lightning | lesson | 1328 | 7 | 4 | 11 | 0 | done |
 | The Strangest Scientific Questions / Foundations of Science | Could a Planet Have No Day-Night Cycle? | lesson | 1238 | 7 | 4 | 8 | 1 | done |
+| The Strangest Scientific Questions / Foundations of Science | Could an Organism Evolve Without Reproduction? | lesson | 1257 | 7 | 4 | 12 | 2 | done |
+| The Strangest Scientific Questions / Foundations of Science | Could Consciousness Be a Fundamental Property of Nature? | lesson | 1288 | 7 | 4 | 16 | 0 | done |
+| The Strangest Scientific Questions / Foundations of Science | Could Life Exist Inside Stars? | lesson | 1276 | 7 | 4 | 24 | 0 | done |
+| The Strangest Scientific Questions / Foundations of Science | Could Memories Be Transferred Between Brains? | lesson | 1226 | 7 | 4 | 12 | 0 | done |
+| The Strangest Scientific Questions / Foundations of Science | Could the Universe Be Finite but Unbounded? | lesson | 1226 | 7 | 4 | 12 | 3 | done |
+| The Strangest Scientific Questions / Foundations of Science | Could There Be Forms of Intelligence Without Consciousness? | lesson | 1511 | 7 | 4 | 24 | 2 | done |
 | Weird Biology & Unusual Life Forms / Unusual Biology | Bacterial Quorum Sensing | lesson | 1678 | 10 | 3 | 8 | 5 | done |
 | Weird Biology & Unusual Life Forms / Unusual Biology | Cancer as an Evolutionary Process | lesson | 1919 | 10 | 5 | 11 | 1 | done |
 | Weird Biology & Unusual Life Forms / Unusual Biology | Carnivorous Plants: Hunting on a Budget | lesson | 4774 | 18 | 21 | 36 | 4 | done |
@@ -629,17 +644,17 @@ Every topic that opens a read, with its measured length. 468 rows.
 - Political Philosophy (Philosophy / Branches): 479 words, 8 parts, 3 sources, 0 links
 - Political Philosophy (Philosophy / Branches): 479 words, 8 parts, 3 sources, 0 links
 - Stoicism (Philosophy / Philosophical Traditions): 479 words, 9 parts, 3 sources, 0 links
-- Nuclear Physics (Science / Physics): 480 words, 5 parts, 4 sources, 1 links
 - Existentialism (Philosophy / Philosophical Traditions): 482 words, 9 parts, 3 sources, 0 links
 - Maxwell’s Equations (Science / Physics): 487 words, 5 parts, 4 sources, 0 links
-- Philosophy of Science (Philosophy / Branches): 488 words, 8 parts, 4 sources, 0 links
-- Sound (Science / Physics): 491 words, 5 parts, 4 sources, 1 links
-- Polarization (Science / Physics): 493 words, 5 parts, 3 sources, 0 links
 - Current Electricity (Science / Physics): 496 words, 5 parts, 4 sources, 2 links
 - Electric Fields (Science / Physics): 496 words, 5 parts, 3 sources, 0 links
 - Resonance (Science / Physics): 499 words, 5 parts, 4 sources, 1 links
 - Epistemology (Philosophy / Branches): 501 words, 9 parts, 4 sources, 0 links
 - Logic (Philosophy / Branches): 501 words, 8 parts, 3 sources, 0 links
+- Logic (Philosophy / Branches): 501 words, 8 parts, 3 sources, 0 links
+- Wave Motion (Science / Physics): 511 words, 5 parts, 3 sources, 1 links
+- Mirrors (Science / Physics): 513 words, 5 parts, 3 sources, 0 links
+- Electric Charge (Science / Physics): 518 words, 5 parts, 3 sources, 0 links
 
 ## Reads that name a dictionary term but link to no entry
 
@@ -649,7 +664,6 @@ The dictionary has entries for these words, and the read mentions them without a
 - Ethics: Virtue Ethics, Trolley Problem
 - Ethics: Virtue Ethics, Trolley Problem
 - Philosophy of Mind: Qualia, Dualism, Function
-- Philosophy of Science: Falsifiability
 - Political Philosophy: Veil of Ignorance, Pragmatism, Civil Disobedience, Social Contract
 - Political Philosophy: Veil of Ignorance, Pragmatism, Civil Disobedience, Social Contract
 - Stoicism: Stoicism
@@ -660,5 +674,6 @@ The dictionary has entries for these words, and the read mentions them without a
 - Electrochemistry: Mole, Zero
 - Magnetism: Magnetic Field, Zero
 - Maxwell’s Equations: Magnetic Field
+- Mechanical Waves: Probability
 
 Measured from src/data + src/minds + src/games by `scripts/inventory.js`. No counts are typed by hand.
