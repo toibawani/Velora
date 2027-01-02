@@ -7,6 +7,11 @@ export const GLOSSARY = [
       'The set of effects produced by magnetic fields, which arise from moving electric charges and from the intrinsic spin of particles such as electrons.',
   },
   {
+    term: 'geodynamo',
+    definition:
+      'The process by which motion in an electrically conducting liquid, such as the Earth outer core, generates and sustains a magnetic field.',
+  },
+  {
     term: 'magnetic field',
     definition:
       'A region around a magnet, current or changing electric field where magnetic forces act on moving charges and magnetic materials. Its strength is measured in tesla.',

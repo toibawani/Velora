@@ -12078,6 +12078,46 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The energy supplied per unit charge around a circuit by a source such as a battery or generator, often called emf. Around a changing magnetic field it is more useful than a single voltage.',
   },
+  {
+    term: 'magnetism',
+    definition:
+      'The set of effects produced by magnetic fields, which arise from moving electric charges and from the intrinsic spin of particles such as electrons.',
+  },
+  {
+    term: 'magnetic field',
+    definition:
+      'A region around a magnet, current or changing electric field where magnetic forces act on moving charges and magnetic materials. Its strength is measured in tesla.',
+  },
+  {
+    term: 'right-hand rule',
+    definition:
+      'A way to find directions in electromagnetism. Point the right thumb along the current and the fingers curl the way the magnetic field circles a wire.',
+  },
+  {
+    term: 'ferromagnetic',
+    definition:
+      'Describing materials such as iron, nickel and cobalt whose atomic magnets can align and reinforce one another, producing strong attraction to magnets.',
+  },
+  {
+    term: 'domain',
+    definition:
+      'A small region in a ferromagnetic material where atomic magnetic moments point the same way. An unmagnetized piece has domains that cancel overall.',
+  },
+  {
+    term: 'electromagnet',
+    definition:
+      'A coil of wire that becomes magnetic when current flows through it. Its field can be switched on and off and strengthened by wrapping the coil around iron.',
+  },
+  {
+    term: 'magnetic resonance imaging',
+    definition:
+      'A medical imaging method that uses strong magnetic fields and radio waves to interact with hydrogen nuclei in the body and build detailed images without x-rays.',
+  },
+  {
+    term: 'geodynamo',
+    definition:
+      'The process by which motion in an electrically conducting liquid, such as the Earth outer core, generates and sustains a magnetic field.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
