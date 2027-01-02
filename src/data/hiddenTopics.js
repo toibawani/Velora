@@ -366,7 +366,6 @@ export const HIDDEN_TOPICS = new Set([
   'deep-dives/the-reminiscence-bump',
   'deep-dives/the-replication-crisis-in-academia',
   'deep-dives/the-repugnant-conclusion',
-  'deep-dives/the-resource-curse',
   'deep-dives/the-right-to-remain-silent',
   'deep-dives/the-rights-of-artificial-minds',
   'deep-dives/the-rongorongo-script',

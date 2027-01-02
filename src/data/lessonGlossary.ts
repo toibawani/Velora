@@ -12243,6 +12243,56 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The release of chemicals by one plant that inhibit the growth of another. The Euphorbia hypothesis proposed this as a cause of fairy circles.',
   },
+  {
+    term: 'resource abundance',
+    definition:
+      'The total amount of natural resources a country has per person. Abundance is different from dependence on resources.',
+  },
+  {
+    term: 'resource dependence',
+    definition:
+      'The share of a country’s economy, exports or government revenue that comes from natural resources. High dependence is more strongly linked to the curse than abundance alone.',
+  },
+  {
+    term: 'rentier state',
+    definition:
+      'A state that gets much of its income from selling resources rather than taxing citizens, which can weaken the link between government and public accountability.',
+  },
+  {
+    term: 'rent seeking',
+    definition:
+      'Spending effort on capturing a share of resource revenues through political connections or favours instead of producing new goods and services.',
+  },
+  {
+    term: 'institution',
+    definition:
+      'The formal and informal rules of a society: laws, courts, property rights, anti-corruption bodies and conventions that shape how people cooperate.',
+  },
+  {
+    term: 'commodity price volatility',
+    definition:
+      'Large, unpredictable swings in the prices of raw materials such as oil, copper or diamonds, which make government revenue and investment planning unstable.',
+  },
+  {
+    term: 'sovereign wealth fund',
+    definition:
+      'A state-owned investment fund that saves resource revenues for future generations or for times when prices fall.',
+  },
+  {
+    term: 'fiscal rule',
+    definition:
+      'A self-imposed limit on government taxes, spending or borrowing, such as a rule that mineral revenues may only finance investment, not routine spending.',
+  },
+  {
+    term: 'diversification',
+    definition:
+      'Broadening an economy so it produces many kinds of goods and services rather than depending on one export.',
+  },
+  {
+    term: 'patronage',
+    definition:
+      'The use of government jobs, contracts or money to reward supporters and build political loyalty.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
