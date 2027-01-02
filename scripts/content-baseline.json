@@ -25,10 +25,7 @@
     "history/ancient-civilizations",
     "history/medieval-era",
     "history/modern-era",
-    "literature/magical-realism",
-    "literature/novel",
     "literature/short-story",
-    "literature/tragedy",
     "philosophy/epistemology",
     "philosophy/logic",
     "philosophy/philosophy-of-mind",
@@ -70,7 +67,6 @@
     "physics/work-energy-power",
     "political-science/constitution",
     "political-science/electoral-systems",
-    "political-science/federalism",
     "deep-dives/backpropagation",
     "deep-dives/transformers"
   ]
