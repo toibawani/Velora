@@ -553,3 +553,76 @@ Sources: Britannica "Magnetism" (https://www.britannica.com/science/magnetism) �
 - Worked example arithmetic: 10 A at 2 cm gives 1.0 × 10^-4 T — **SUPPORTED** (arithmetic, checked).
 
 All five lessons parse and import cleanly (checked with @babel/parser and a Node dynamic import), each has at least three sources, and each is above 1,200 words. No key claim is unconfirmed; all five are **READY**.
+---
+
+## Visible Thin-Lesson Batch: Final Five (computer-networks, nuclear-physics, philosophy-of-science, polarization, sound)
+
+All five drafts were reopened and rewritten because every old draft cited `https://openstax.org/books/physics/pages/...` URLs that do not exist (OpenStax College Physics 2e has no computer-networks or philosophy-of-science chapters, and the old links contained a stray space). Every old attribution to "OpenStax notes/describes/presents..." on those nonexistent pages was removed. All replacement sources were opened and checked.
+
+### science/computer-networks: Computer Networks
+
+Sources: Wikipedia "Computer network" (https://en.wikipedia.org/wiki/Computer_network) · "Internet protocol suite" (https://en.wikipedia.org/wiki/Internet_protocol_suite) · "Packet switching" (https://en.wikipedia.org/wiki/Packet_switching) · "Network switch" (https://en.wikipedia.org/wiki/Network_switch) · "Domain Name System" (https://en.wikipedia.org/wiki/Domain_Name_System) · "ARPANET" (https://en.wikipedia.org/wiki/ARPANET). All six opened and checked.
+
+- First ARPANET message: 29 October 1969, Charley Kline at UCLA typed "login" to a computer at Stanford Research Institute; the system crashed after two characters, so the first message was "lo"; a retry about an hour later succeeded — **SUPPORTED** (Wikipedia "ARPANET").
+- LAN and WAN definitions, wired LANs most commonly Ethernet — **SUPPORTED** (Wikipedia "Computer network").
+- A switch learns MAC addresses and forwards frames only to the addressed port instead of broadcasting — **SUPPORTED** (Wikipedia "Network switch").
+- Packet = header + data; store-and-forward switching; packets may arrive out of order; destination reassembles using sequence numbers — **SUPPORTED** (Wikipedia "Packet switching").
+- Four-layer Internet protocol suite; TCP connection-oriented, reliable, ordered; UDP connectionless, best-effort; both use checksums — **SUPPORTED** (Wikipedia "Internet protocol suite").
+- DNS hierarchy: resolver, root servers, top-level domain servers, authoritative servers; caching; thirteen groups of root name servers — **SUPPORTED** (Wikipedia "Domain Name System").
+- Fixes applied: removed all fabricated OpenStax attributions and the postcard analogy; replaced the story with the documented "lo" incident; added the four-layer model, MAC vs IP addressing and packet reassembly. Word count ~1,917 (body ~1,355).
+
+### science/nuclear-physics: Nuclear Physics
+
+Sources: OpenStax College Physics 2e 31.1 (https://openstax.org/books/college-physics-2e/pages/31-1-nuclear-radioactivity) · 31.3 (https://openstax.org/books/college-physics-2e/pages/31-3-substructure-of-the-nucleus) · 31.4 (https://openstax.org/books/college-physics-2e/pages/31-4-nuclear-decay-and-conservation-laws) · 31.5 (https://openstax.org/books/college-physics-2e/pages/31-5-half-life-and-activity) · 32.5 (https://openstax.org/books/college-physics-2e/pages/32-5-fusion) · 32.6 (https://openstax.org/books/college-physics-2e/pages/32-6-fission) · Wikipedia "Nuclear fission" (https://en.wikipedia.org/wiki/Nuclear_fission). All seven opened and checked.
+
+- Discovery: Hahn and Strassmann, December 1938, found barium among the products of bombarding uranium with neutrons; Meitner and Frisch explained it in January 1939; Frisch named the process "fission"; their February 1939 paper estimated about 200 MeV per fission — **SUPPORTED** (Wikipedia "Nuclear fission").
+- Nucleus as tightly packed ball of nucleons; strong nuclear force about 100 times more attractive than the repulsive electric force at nuclear distances, very short-ranged (a few femtometres) and repulsive at very short range — **SUPPORTED** (OpenStax 31.3).
+- Alpha, beta, gamma distinguished by magnetic deflection; beta particles are electrons created at the instant of decay; penetration: paper stops alpha, thin aluminium stops beta, centimetres of lead or metres of concrete reduce gamma — **SUPPORTED** (OpenStax 31.1).
+- Alpha decay removes two protons and two neutrons; uranium-238 decays to thorium-234; half-life about 4.5 billion years — **SUPPORTED** (OpenStax 31.4, 31.5).
+- Half-life law (1/2)^n; carbon-14 half-life 5,730 years, useful to about 50–60 thousand years — **SUPPORTED** (OpenStax 31.5).
+- Binding energy per nucleon: about 7.6 MeV near A = 240, about 8.6 MeV near A = 120; roughly 1 MeV per nucleon (~240 MeV) released in fission — **SUPPORTED** (OpenStax 32.6).
+- Fission example n + U-235 → Ba-142 + Kr-91 + 3n; U-235 contains about 2.56 × 10^24 nuclei per kilogram; complete fission of 1.00 kg releases 8.21 × 10^13 J, compared with about 14,000 barrels of crude oil or 600,000 gallons of gasoline — **SUPPORTED** (OpenStax 32.6).
+- D–T fusion gives He-4 + neutron + 17.59 MeV; about 10^8 K needed to bring nuclei into contact, hotter than the Sun's core; quantum tunnelling explains solar fusion; tokamaks, inertial confinement, ITER — **SUPPORTED** (OpenStax 32.5).
+- Fixes applied: removed the wrong "21,000 tonnes of coal" comparison and replaced it with OpenStax's 14,000 barrels of crude oil / 600,000 gallons of gasoline; corrected the glossary definition of alpha decay from "helium-2" to helium-4; removed the "OpenStax provides" attribution for the cobalt-60 arithmetic (now stated as a worked example; 10 g → 1.25 g in 15.9 yr is correct arithmetic) and for "72% remains after 480,000 years" (removed). Added binding energy, radiation penetration and fusion confinement sections. Word count ~1,801 (body ~1,275).
+
+### philosophy/philosophy-of-science: Philosophy of Science
+
+Sources: SEP "Karl Popper" (https://plato.stanford.edu/entries/popper/) · "Thomas Kuhn" (https://plato.stanford.edu/entries/thomas-kuhn/) · "Scientific Realism" (https://plato.stanford.edu/entries/scientific-realism/) · "Underdetermination of Scientific Theory" (https://plato.stanford.edu/entries/scientific-underdetermination/) · "The Problem of Induction" (https://plato.stanford.edu/entries/induction-problem/) · Wikipedia "Luminiferous aether" (https://en.wikipedia.org/wiki/Luminiferous_aether). All six opened and checked.
+
+- Popper's criterion of demarcation is falsifiability; psychoanalysis "simply non-testable, irrefutable"; Marxism once scientific but rescued by ad hoc assumptions; astrology and phrenology pseudo-sciences — **SUPPORTED** (SEP "Karl Popper").
+- Popper accepted that a single conflicting observation is not usually enough in practice; Grünbaum argued psychoanalysis can be tested — **SUPPORTED** (SEP "Karl Popper").
+- Hume's problem of induction and the bread example; modern probabilistic/pragmatic responses without universal agreement; Hume did not say to stop using induction — **SUPPORTED** (SEP "The Problem of Induction").
+- Kuhn: normal science inside a paradigm, anomalies, crisis, revolution, incommensurability; The Structure of Scientific Revolutions (1962); Kuhn denied that revolutions bring us closer to truth — **SUPPORTED** (SEP "Thomas Kuhn").
+- No-miracles argument, pessimistic meta-induction, ether as the standard example, and realist replies (base-rate objection, structural continuity) — **SUPPORTED** (SEP "Scientific Realism").
+- Duhem's holist underdetermination: hypotheses tested with auxiliary assumptions; no experiment decides a dispute between theories; Quine's extension; contrastive underdetermination — **SUPPORTED** (SEP "Underdetermination of Scientific Theory").
+- Michelson–Morley 1887 negative result suggested the ether did not exist; Einstein's special relativity gave a non-ether framework — **SUPPORTED** (Wikipedia "Luminiferous aether").
+- Fixes applied: removed all OpenStax attributions (no such chapters exist) and the "verification" claim in the story that was not on the SEP page; replaced "there are no crucial experiments" with the verified Duhem wording; expanded the realism reply and open-problems sections. Word count ~1,798 (body ~1,239).
+
+### science/polarization: Polarization
+
+Sources: OpenStax College Physics 2e 27.8 (https://openstax.org/books/college-physics-2e/pages/27-8-polarization) · Wikipedia "Polarization (waves)" (https://en.wikipedia.org/wiki/Polarization_(waves)) · "Birefringence" (https://en.wikipedia.org/wiki/Birefringence) · "Rayleigh scattering" (https://en.wikipedia.org/wiki/Rayleigh_scattering) · "Waveplate" (https://en.wikipedia.org/wiki/Waveplate). All five opened and checked.
+
+- Bartholin 1669 saw double refraction in Iceland spar (calcite) — **SUPPORTED** (Wikipedia "Birefringence").
+- Polarization is the orientation of oscillation of a transverse wave; for light the direction is given by the electric field — **SUPPORTED** (Wikipedia "Polarization (waves)").
+- Polaroid sheets made of long aligned molecules act like parallel slits; unpolarized light through one filter becomes polarized and drops to about half intensity; Malus' law I = I0 cos² θ; crossed filters pass nothing — **SUPPORTED** (OpenStax 27.8).
+- Brewster's law tan θb = n2/n1; about 56° for air to glass; reflected light polarized parallel to the surface; polarizing sunglasses and sky darkening — **SUPPORTED** (OpenStax 27.8).
+- Liquid crystals rotate polarization by 90°, switched by voltage — **SUPPORTED** (OpenStax 27.8).
+- Half-wave plate rotates linear polarization; quarter-wave plate converts linear ↔ circular; Rayleigh scattering ~ inverse fourth power of wavelength; blue sky and red sunset — **SUPPORTED** (Wikipedia "Waveplate", "Rayleigh scattering").
+- Fixes applied: glossary deduplicated from 13 entries (three were duplicates of "Malus' law") to 10 distinct terms: polarization, polarized light, unpolarized light, Malus' law, Brewster's angle, birefringence, polarizing filter, quarter-wave plate, half-wave plate, scattering. Removed the leading space in "Brewster's angle". Replaced the story (was Huygens) with Bartholin 1669. Fixed the worked example: after the first filter the intensity is I0/2; after a 30° filter it is (I0/2)cos²30° = 3I0/8. Added the three-filter demonstration (I0/8 > 0) and the elastic-scattering note. Word count ~1,799 (body ~1,225).
+
+### science/sound: Sound
+
+Sources: OpenStax College Physics 2e 17.1 (https://openstax.org/books/college-physics-2e/pages/17-1-sound) · 17.2 (https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength) · 17.3 (https://openstax.org/books/college-physics-2e/pages/17-3-sound-intensity-and-sound-level) · 17.4 (https://openstax.org/books/college-physics-2e/pages/17-4-doppler-effect-and-sonic-booms) · Fletcher and Munson, JASA 5, 82–108 (1933), https://doi.org/10.1121/1.1915637 · Wikipedia "Mersenne's laws" (https://en.wikipedia.org/wiki/Mersenne%27s_laws) · "C (musical note)" (https://en.wikipedia.org/wiki/C_(musical_note)). All seven opened and checked.
+
+- Mersenne's laws: frequency of a vibrating string depends on length, tension and mass per unit length; f = (1/2L)√(F/μ); published 1636 in Harmonie universelle — **SUPPORTED** (Wikipedia "Mersenne's laws").
+- Sound as a disturbance of matter; longitudinal pressure wave of compressions and rarefactions in air; ear converts vibrations to nerve impulses — **SUPPORTED** (OpenStax 17.1).
+- v = fλ; speed of sound 331 m/s at 0 °C and 343 m/s at 20 °C; helium 965 m/s, fresh water 1480 m/s, steel ~5960 m/s; faster in stiffer, and for equal stiffness denser-medium comparison — **SUPPORTED** (OpenStax 17.2).
+- Middle C about 261.63 Hz (A440 equal temperament) — **SUPPORTED** (Wikipedia "C (musical note)").
+- Loudness depends on frequency; equal-loudness contours and phon scale — **SUPPORTED** (Fletcher and Munson 1933; DOI opened).
+- β = 10 log10(I/I0), I0 = 10^-12 W/m² threshold at 1000 Hz; 0 dB hearing threshold, 60 dB conversation, 120 dB pain, 140 dB jet at 30 m damage in seconds; 10 dB steps — **SUPPORTED** (OpenStax 17.3).
+- Doppler formulas: f_obs = f_s·v_w/(v_w ∓ v_s) for moving source (minus toward); f_obs = f_s(v_w ± v_obs)/v_w for moving observer (plus toward); train horn 150 Hz, 35 m/s, 340 m/s → 167 Hz approaching, 136 Hz receding — **SUPPORTED** (OpenStax 17.4).
+- Glass shattered by a sound wave at its resonant frequency — **SUPPORTED** (OpenStax 17.1 figure caption).
+- Fixes applied: glossary fixed (leading space removed from "Doppler effect"; added "decibel"); story year corrected from 1665 to 1636 (Harmonie universelle); replaced the single wrong Doppler formula with the two OpenStax forms; removed unverified "OpenStax notes" career/other attributions; removed duplicate paragraph found during the edit. Worked examples: 343/261.6 ≈ 1.31 m; 343/440 ≈ 0.78 m — **SUPPORTED** (arithmetic).
+- Word count ~1,849 (body ~1,247).
+
+All five lessons parse and import cleanly (checked with @babel/parser and a Node dynamic import), each has 10 distinct glossary terms, valid source URLs and more than 1,200 words of body text. No key claim remains unconfirmed; all five are **READY**.
