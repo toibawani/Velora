@@ -11948,6 +11948,41 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A bead-like unit of chromatin in which DNA wraps around a core of eight histone proteins.',
   },
+  {
+    term: 'phosphate',
+    definition:
+      'A chemical group in DNA that links nucleotides together and forms part of the sugar-phosphate backbone.',
+  },
+  {
+    term: 'adenine',
+    definition:
+      'One of the four DNA bases. It pairs with thymine.',
+  },
+  {
+    term: 'thymine',
+    definition:
+      'One of the four DNA bases. It pairs with adenine.',
+  },
+  {
+    term: 'guanine',
+    definition:
+      'One of the four DNA bases. It pairs with cytosine.',
+  },
+  {
+    term: 'cytosine',
+    definition:
+      'One of the four DNA bases. It pairs with guanine.',
+  },
+  {
+    term: 'mrna',
+    definition:
+      'Messenger RNA, a temporary copy of a DNA sequence that carries instructions to the cell’s protein-making machinery.',
+  },
+  {
+    term: 'photo 51',
+    definition:
+      'Rosalind Franklin’s 1952 X-ray diffraction image that revealed the helical shape of DNA.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
