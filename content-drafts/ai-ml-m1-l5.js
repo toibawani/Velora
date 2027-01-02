@@ -65,7 +65,7 @@ const lesson = {
     {
       heading: 'Arguments vs parameters',
       body:
-        'A [[parameter]] is a variable listed inside the function definition that receives the argument value when the function is called. An [[argument]] is the actual value you supply in the call. Python supports positional arguments (position matters), default arguments (the parameter assumes a value if you omit it), and keyword arguments (identified by parameter name, not position).\n\nExample:\n```python\ndef greet(name, greeting="Hello"):\n    return f"{greeting}, {name}!"\n\nprint(greet("Alice"))           # "Hello, Alice!" — uses default\nprint(greet("Alice", "Hi"))    # "Hi, Alice!" — overrides default\nprint(greet(greeting="Hey", "Bob"))  # "Hey, Bob!" — keyword first, then positional'`,\n      ',
+        'A [[parameter]] is a variable listed inside the function definition that receives the argument value when the function is called. An [[argument]] is the actual value you supply in the call. Python supports positional arguments (position matters), default arguments (the parameter assumes a value if you omit it), and keyword arguments (identified by parameter name, not position).\n\nExample:\n```python\ndef greet(name, greeting="Hello"):\n    return f"{greeting}, {name}!"\n\nprint(greet("Alice"))           # "Hello, Alice!" — uses default\nprint(greet("Alice", "Hi"))    # "Hi, Alice!" — overrides default\nprint(greet(greeting="Hey", name="Bob"))  # "Hey, Bob!" — keyword arguments in any order\n```',
     },
     {
       heading: 'Scope: local vs global',
@@ -81,7 +81,6 @@ const lesson = {
       heading: 'A worked example: function for model hyperparameter config',
       body:
         'Suppose you want to create configuration dictionaries for three ML experiments, each with a different learning rate and number of layers. Instead of writing the dictionary three times, you can write one function that returns the dict with different values each time you call it.\n\n```python\ndef make_config(layers, lr):\n    return {"layers": layers, "lr": lr}\n\nexp_a = make_config([64, 32], 0.01)\nexp_b = make_config([128, 64, 32], 0.001)\nexp_c = make_config([256], 0.1)\n\nprint("A:", exp_a)\nprint("B:", exp_b)\nprint("C:", exp_c)\n```\n\nThis pattern prevents the aliasing bug: each call to `make_config` creates a brand‑new dictionary object, so `exp_a`, `exp_b`, and `exp_c` are independent. If you had written the dictionaries by hand and then did `exp_b = exp_a`, both variables would point to the same object (aliasing), and changing one would silently change the other.\n\n**Takeaway**. Whenever you find yourself writing the same code structure with only the data changing, wrap it in a function. It reduces repetition, prevents aliasing bugs, and makes your intent clearer.',
-      },
     },
     {
       heading: 'Default and keyword arguments',
@@ -105,12 +104,12 @@ const lesson = {
     'Software engineer, data engineer, ML engineer. The work combines clean code practices, problem decomposition, and system design.',
   sources: [
     {
-      label: 'OpenStax College Physics, Chapter on Programming and AI',
-      url: 'https://openstax.org/books/physics/functions',
+      label: 'Python Tutorial, "Defining Functions"',
+      url: 'https://docs.python.org/3/tutorial/controlflow.html#defining-functions',
     },
     {
-      label: 'Flatt, Programming in Python 3: A Complete Introduction to the Python Language, 2nd edition',
-      url: 'https://www.amazon.com/Programming-Python-3-Complete-Introduction/dp/0134278525',
+      label: 'Python Tutorial, "More on Defining Functions"',
+      url: 'https://docs.python.org/3/tutorial/controlflow.html#more-on-defining-functions',
     },
     {
       label: 'Wikipedia, "Function (computer programming)"',
