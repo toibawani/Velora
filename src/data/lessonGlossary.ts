@@ -12293,6 +12293,41 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'The use of government jobs, contracts or money to reward supporters and build political loyalty.',
   },
+  {
+    term: 'syphilis',
+    definition:
+      'A sexually transmitted infection caused by a bacterium. Without effective treatment it can progress over years and damage many organs.',
+  },
+  {
+    term: 'bad blood',
+    definition:
+      'A local phrase used in the rural American South for a range of ailments, including syphilis, anemia and fatigue. It is not a medical diagnosis.',
+  },
+  {
+    term: 'bioethics',
+    definition:
+      'The study of moral questions raised by medicine and research, including consent, fairness, risk and the treatment of human subjects.',
+  },
+  {
+    term: 'institutional review board',
+    definition:
+      'An independent committee that reviews research involving human subjects before it begins, to check that participants are protected.',
+  },
+  {
+    term: 'therapeutic misconception',
+    definition:
+      'When a research participant assumes that a study is designed to give them personal medical care, rather than to produce knowledge.',
+  },
+  {
+    term: 'sharecropper',
+    definition:
+      'A farmer who works land owned by someone else and pays rent with a share of the crop. Many Tuskegee participants were poor sharecroppers.',
+  },
+  {
+    term: 'public health service',
+    definition:
+      'The United States Public Health Service, the federal agency that ran the Tuskegee study with Tuskegee Institute.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */

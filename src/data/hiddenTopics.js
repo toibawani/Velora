@@ -402,7 +402,6 @@ export const HIDDEN_TOPICS = new Set([
   'deep-dives/the-transplant-surgeon-dilemma',
   'deep-dives/the-triffin-dilemma',
   'deep-dives/the-trolley-problems-fat-man-variant',
-  'deep-dives/the-tuskegee-syphilis-study',
   'deep-dives/the-ugaritic-alphabet',
   'deep-dives/the-utility-monster',
   'deep-dives/the-veil-of-ignorance',
