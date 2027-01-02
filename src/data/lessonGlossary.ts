@@ -11503,6 +11503,51 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'A search for direct experience of the divine or ultimate reality, often described through poetry, symbol and paradox.',
   },
+  {
+    term: 'normative ethics',
+    definition:
+      'The branch of ethics that asks which actions or character traits are morally right, good or required, rather than merely describing what people believe.',
+  },
+  {
+    term: 'consequentialism',
+    definition:
+      'The family of theories that judge an action by its consequences. Utilitarianism is the classic example.',
+  },
+  {
+    term: 'utilitarianism',
+    definition:
+      'A consequentialist theory that judges actions by how much overall good they produce, classically pleasure or happiness and the absence of pain.',
+  },
+  {
+    term: 'deontology',
+    definition:
+      'The family of theories that judge actions by duties, rules or rights rather than only by their outcomes. Kant is its central figure.',
+  },
+  {
+    term: 'categorical imperative',
+    definition:
+      'Kant\'s test of moral duty: act only on a principle that could be willed as a universal law, and do not treat people merely as means to an end.',
+  },
+  {
+    term: 'virtue ethics',
+    definition:
+      'The family of theories that focuses on character traits such as honesty, courage and generosity, and on what a flourishing human life requires.',
+  },
+  {
+    term: 'eudaimonia',
+    definition:
+      'An ancient Greek term usually translated as happiness or flourishing. Aristotle treats it as the goal of a good human life.',
+  },
+  {
+    term: 'doctrine of double effect',
+    definition:
+      'A traditional moral doctrine that distinguishes intended harm from foreseen side effects, and is used to defend some actions that produce both good and bad results.',
+  },
+  {
+    term: 'trolley problem',
+    definition:
+      'A thought experiment in which a runaway trolley threatens several people and the agent can redirect it toward one person. It is used to test intuitions about consequences, intentions and doing versus allowing.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */
