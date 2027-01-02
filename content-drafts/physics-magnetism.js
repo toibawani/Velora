@@ -60,7 +60,7 @@ const lesson = {
   minutes: 16,
   replaces: 'physics/magnetism',
   story:
-    'In 1820, Hans Christian Ørsted found that a current-carrying wire could move a compass needle. Before that, electricity and magnetism were separate subjects. After it, they were two faces of one interaction. OpenStax describes the moment plainly: when Ørsted discovered in 1820 that a current in a wire affected a compass needle, he was not dealing with extremely large currents. A wire carrying a modest current was enough to disturb a nearby compass. The effect was small, but it showed that moving electric charges create magnetic fields, and that magnetic fields push on moving charges.',
+    'In April 1820, during a lecture in Copenhagen, Hans Christian Ørsted laid a current-carrying wire beside a compass needle and watched the needle swing. Before that, electricity and magnetism were separate subjects. After it, they were two faces of one interaction. OpenStax describes the moment plainly: when Ørsted discovered in 1820 that a current in a wire affected a compass needle, he was not dealing with extremely large currents. A wire carrying a modest current was enough to disturb a nearby compass. The effect was small, but it showed that moving electric charges create magnetic fields, and that magnetic fields push on moving charges.',
   sections: [
     {
       heading: 'Moving charge makes the field',
@@ -75,7 +75,7 @@ const lesson = {
     {
       heading: 'Why the Earth has a field',
       body:
-        'Earth behaves like a giant magnet because its electrically conducting liquid outer core is moving. Britannica describes the [[geomagnetic dynamo|geodynamo]] as a process in which motion in the core generates electric currents and a magnetic field that combines with the existing field. Heat from the freezing of the liquid core and possibly radioactive decay drives the motion, and the Coriolis force twists the fluid. The result is a mostly dipolar field, like a simple bar magnet, with two poles.\n\nA compass needle is a small magnet that aligns with this field. OpenStax calls the Earth\'s field about 5.0 x 10^-5 tesla in its worked example, while Britannica gives about 4 x 10^-5 tesla at the equator. The values differ with location and measurement, but both make the same point: the Earth\'s field is weak compared with a strong laboratory magnet, yet it is strong enough to orient a compass because the needle is delicately balanced and magnetic.'
+        'Earth behaves like a giant magnet because its electrically conducting liquid outer core is moving. Britannica describes the [[geomagnetic dynamo|geodynamo]] as a process in which motion in the core generates electric currents and a magnetic field that combines with the existing field. Heat from the freezing of the liquid core and possibly radioactive decay drives the motion, and the Coriolis force twists the fluid. The result is a mostly dipolar field, like a simple bar magnet, with two poles.\n\nThe geomagnetic field is between about 25 and 65 microtesla at the surface, enough to hold a compass needle against friction and far weaker than a fridge magnet. It reverses every few hundred thousand years on average, and the last full reversal was about 780,000 years ago. A compass needle is a small magnet that aligns with this field. OpenStax calls the Earth\'s field about 5.0 x 10^-5 tesla in its worked example, while Britannica gives about 4 x 10^-5 tesla at the equator. The values differ with location and measurement, but both make the same point: the Earth\'s field is weak compared with a strong laboratory magnet, yet it is strong enough to orient a compass because the needle is delicately balanced and magnetic.'
     },
     {
       heading: 'Domains, iron and the Curie temperature',
@@ -90,7 +90,7 @@ const lesson = {
     {
       heading: 'Monopoles and the relativistic view',
       body:
-        'Cut a bar magnet in half and you get two smaller magnets, each with a north and a south pole. No one has found an isolated magnetic pole, a [[magnetic monopole]]. Britannica says electric field lines can begin and end on a charge, but no equivalent magnetic charge has been found despite many searches. That absence is built into the equations of electromagnetism.\n\nThere is a deeper connection between electricity and magnetism. Britannica describes how Faraday found that a changing magnetic field could produce an electric current, and how Maxwell\'s theory unified the two, showing that electric and magnetic fields travel together as electromagnetic waves. The theory of relativity later showed that what one observer calls a magnetic field can appear partly as an electric field to an observer moving relative to the charges. Magnetism is therefore not a separate force added to electricity; it is part of the same description.'
+        'Cut a bar magnet in half and you get two smaller magnets, each with a north and a south pole. No one has found an isolated magnetic pole, a [[magnetic monopole]]. Britannica says electric field lines can begin and end on a charge, but no equivalent magnetic charge has been found despite many searches. In 1931 Paul Dirac showed that if an isolated pole existed it would explain why charge is quantised. That absence is built into the equations of electromagnetism.\n\nThere is a deeper connection between electricity and magnetism. Britannica describes how Faraday found that a changing magnetic field could produce an electric current, and how Maxwell\'s theory unified the two, showing that electric and magnetic fields travel together as electromagnetic waves. The theory of relativity later showed that what one observer calls a magnetic field can appear partly as an electric field to an observer moving relative to the charges. Magnetism is therefore not a separate force added to electricity; it is part of the same description.'
     },
     {
       heading: 'A worked example: the field beside a cable',
@@ -124,6 +124,18 @@ const lesson = {
     {
       label: 'OpenStax College Physics 2e, 22.11 More Applications of Magnetism',
       url: 'https://openstax.org/books/college-physics-2e/pages/22-11-more-applications-of-magnetism',
+    },
+    {
+      label: 'Wikipedia, "Hans Christian Ørsted" (the April 1820 observation)',
+      url: 'https://en.wikipedia.org/wiki/Hans_Christian_%C3%98rsted',
+    },
+    {
+      label: 'Wikipedia, "Geomagnetic reversal" (the 780,000 year old Brunhes-Matuyama reversal)',
+      url: 'https://en.wikipedia.org/wiki/Geomagnetic_reversal',
+    },
+    {
+      label: 'Wikipedia, "Magnetic monopole" (Dirac, 1931, and the searches since)',
+      url: 'https://en.wikipedia.org/wiki/Magnetic_monopole',
     },
   ],
 };

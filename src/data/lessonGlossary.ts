@@ -11873,6 +11873,81 @@ const TERMS: LessonGlossaryEntry[] = [
     definition:
       'An error in reasoning that treats a pattern found in a group as if it must apply to each individual in that group.',
   },
+  {
+    term: 'cell cycle',
+    definition:
+      'The ordered sequence of growth, DNA copying and division that produces two daughter cells from one parent cell.',
+  },
+  {
+    term: 'interphase',
+    definition:
+      'The part of the cell cycle between divisions, including G1, S and G2, when the cell grows and copies its DNA.',
+  },
+  {
+    term: 'mitosis',
+    definition:
+      'The process that divides the nucleus of a eukaryotic cell into two genetically identical daughter nuclei.',
+  },
+  {
+    term: 'cytokinesis',
+    definition:
+      'The physical separation of the cytoplasm into two daughter cells after nuclear division.',
+  },
+  {
+    term: 'chromatid',
+    definition:
+      'One of two identical copies of a replicated chromosome, joined at the centromere until anaphase.',
+  },
+  {
+    term: 'centromere',
+    definition:
+      'The constricted region where sister chromatids are joined and where spindle fibres attach.',
+  },
+  {
+    term: 'kinetochore',
+    definition:
+      'A protein structure at the centromere that binds spindle microtubules and pulls chromosomes during mitosis.',
+  },
+  {
+    term: 'spindle',
+    definition:
+      'The microtubule apparatus that aligns and separates chromosomes during mitosis.',
+  },
+  {
+    term: 'checkpoint',
+    definition:
+      'A control point that stops the cell cycle until conditions such as DNA integrity or chromosome attachment are met.',
+  },
+  {
+    term: 'apoptosis',
+    definition:
+      'Programmed cell death. Cells use it to remove damaged or unnecessary cells.',
+  },
+  {
+    term: 'haploid',
+    definition:
+      'Having one set of chromosomes, as in human sperm and eggs (23 chromosomes).',
+  },
+  {
+    term: 'diploid',
+    definition:
+      'Having two matched sets of chromosomes, as in human body cells (46 chromosomes).',
+  },
+  {
+    term: 'binary fission',
+    definition:
+      'A form of cell division in prokaryotes in which a circular chromosome is copied and the cell splits in two.',
+  },
+  {
+    term: 'chromatin',
+    definition:
+      'The complex of DNA and histone proteins that packages chromosomes inside the nucleus.',
+  },
+  {
+    term: 'nucleosome',
+    definition:
+      'A bead-like unit of chromatin in which DNA wraps around a core of eight histone proteins.',
+  },
 ];
 
 /** Throws at import on a duplicate, the way the other glossaries do. */

@@ -1,7 +1,6 @@
 {
   "note": "Lessons that do not meet the bar in scripts/contentBar.js. Remove an entry when the lesson is rewritten.",
   "lessons": [
-    "biology/cell-division",
     "biology/cell-signaling",
     "biology/cell-structure",
     "biology/dna",

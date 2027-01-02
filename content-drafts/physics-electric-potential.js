@@ -70,7 +70,7 @@ const lesson = {
     {
       heading: 'Joules per coulomb',
       body:
-        '[[Electric potential]] is potential energy per unit charge. If a charge q has electric potential energy PE, the potential at that point is V = PE/q. The unit is the [[joule]] per [[coulomb]], which has its own name: the [[volt]]. One volt is one joule per coulomb. A 9 volt battery gives 9 joules of energy to each coulomb that passes through it, in principle; a 230 volt mains supply gives 230 joules per coulomb.\n\nThe familiar word voltage means [[potential difference]], the difference in potential between two points. It is always a comparison. OpenStax states this plainly: whenever a voltage is quoted, it is understood to be the difference between two points. A battery\'s voltage is the difference between its terminals, and the choice of which point to call zero volts is arbitrary.'
+        '[[Electric potential]] is potential energy per unit charge. If a charge q has electric potential energy PE, the potential at that point is V = PE/q. The unit is the [[joule]] per [[coulomb]], which has its own name: the [[volt]]. One volt is one joule per coulomb. A 9 volt battery gives 9 joules of energy to each coulomb that passes through it, in principle; a 230 volt mains supply gives 230 joules per coulomb. A kettle drawing 10 amperes from a 230 volt supply moves 10 coulombs a second, which is 2,300 joules a second, or 2.3 kilowatts.\n\nThe familiar word voltage means [[potential difference]], the difference in potential between two points. It is always a comparison. OpenStax states this plainly: whenever a voltage is quoted, it is understood to be the difference between two points. A battery\'s voltage is the difference between its terminals, and the choice of which point to call zero volts is arbitrary.'
     },
     {
       heading: 'Only differences push and pull',
@@ -80,7 +80,7 @@ const lesson = {
     {
       heading: 'The electronvolt: a small unit for small charges',
       body:
-        'An electron carries about 1.60 x 10^-19 coulombs. Accelerate one electron through a potential difference of 1 volt, and it gains 1.60 x 10^-19 joules. That is a tiny amount, so particle physicists use the [[electronvolt]] instead of the joule. One electronvolt is the energy given to a fundamental charge accelerated through 1 volt.\n\nThe scaling is simple. An electron accelerated through 50 volts gets 50 electronvolts. A particle with twice the charge passing through 100 volts gets 200 electronvolts. OpenStax uses exactly these examples. The electronvolt is not a new kind of energy; it is a convenient bookkeeping unit tied to voltage and charge.'
+        'An electron carries about 1.60 x 10^-19 coulombs. Accelerate one electron through a potential difference of 1 volt, and it gains 1.60 x 10^-19 joules. That is a tiny amount, so particle physicists use the [[electronvolt]] instead of the joule. One electronvolt is the energy given to a fundamental charge accelerated through 1 volt. The Large Hadron Collider has accelerated protons to 6.8 trillion electronvolts each, which works out at about 1.1 microjoules, roughly the energy of a raindrop falling a millimetre.\n\nThe scaling is simple. An electron accelerated through 50 volts gets 50 electronvolts. A particle with twice the charge passing through 100 volts gets 200 electronvolts. OpenStax uses exactly these examples. The electronvolt is not a new kind of energy; it is a convenient bookkeeping unit tied to voltage and charge.'
     },
     {
       heading: 'Where capacitors keep energy',
